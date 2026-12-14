@@ -204,8 +204,31 @@ int main() {
         assert(quadratic_floor_sum(l,r,u,v,w,m)==want);
     }
 
+    for(int k=0;k<120;++k) {
+        ll a=1+rng()%9,c=1+rng()%9,d=rng()%24000;
+        ll h=coeff(),j=coeff(),w=rng()%90,v=rng()%100;
+        Box box(h-w,h+w,j-v,j+v);
+        auto e=a*sq(x-h)+c*sq(y-j)<=d;
+        auto ref=brute(box,[&](ll i,ll t){return a*(i-h)*(i-h)+c*(t-j)*(t-j)<=d;});
+        verify(e,box,ref);
+        if(k%8==0) verify(e,box,ref,Engine::curves);
+    }
+    // A negative x or y reverses the orientation of the rational line.
+    for(ll a:{1,2,4,13}) for(ll d:{1,3,9}) for(ll i:{-1,1}) for(ll j:{-1,1}) {
+        Box box(i<0?-41:0,i<0?0:41,j<0?-71:0,j<0?0:71);
+        verify(d*y*y<=a*x*x,box,brute(box,[&](ll u,ll v){return d*v*v<=a*u*u;}));
+    }
+    // Both the fast strip search and its fallback must agree with direct sums.
+    for(int k=0;k<30;++k) {
+        ll den=1+ll(rng()%10000000),offset=ll(rng()%300)-150;
+        auto f=[=](ll i){return Z(i)*i+offset*i+5;};
+        Z want=0;
+        for(ll i=-400;i<600;++i) want+=floor_div(f(i),den);
+        assert(quadratic_floor_sum(-400,600,1,offset,5,den)==want);
+    }
+
 #ifndef EEZ_LATTICE_BIGINT
-    // Deterministic smoke benchmark. Check the result, never gate on runner speed.
+    // Deterministic smoke benchmark. Never gate on runner speed.
     auto measure=[](const char* name,auto work) {
         auto start=std::chrono::steady_clock::now();
         Z z=work();
@@ -226,6 +249,12 @@ int main() {
         Z z=0;
         for(ll i=1;i<=30000;++i)
             z+=count_points(23*y<=i*x+41,{-3000,3000,-10000,10000});
+        return z;
+    });
+    measure("sqrt_floor_sum",[] {
+        std::mt19937 r(555);
+        Z z=0;
+        for(int i=0;i<200000;++i) z+=sqrt_floor_sum(1,1000000001,r()%1000000000+1);
         return z;
     });
     measure("circle",[&] {

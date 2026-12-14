@@ -1,6 +1,11 @@
 #pragma once
 // eez CP Library: https://github.com/28q/eezCPLibrary
-// eezCPLibrary add-on. C++20, GCC/Clang.
+// C++20, GCC/Clang. All entry points are in namespace lattice.
+// Totals on [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),
+// sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.
+// Closed box: count_points(region,box), sum_points(region,box), contains.
+// Example: auto x=X(), y=Y(); auto region=(y<=sqrt_expr(2)*x)&&(x>0);
+// See docs/geometry/lattice.md for the API, exactness and numeric limits.
 #include <algorithm>
 #include <array>
 #include <climits>
@@ -451,8 +456,9 @@ struct U {
     int deg() const { return int(c.size())-1; }
     Z operator[](int i) const { return i>deg()?Z(0):c[i]; }
     Z eval(Z x) const {
-        Z r=0;
-        for(int i=deg();i>=0;--i) r=r*x+c[i];
+        if(c.empty()) return 0;
+        Z r=c.back();
+        for(int i=deg()-1;i>=0;--i) r=r*x+c[i];
         return r;
     }
     friend U operator+(U a,const U& b) {
@@ -1019,11 +1025,14 @@ struct Arc {
     Z scaled(ll x,Z k) const {
         Z a=p.eval(x), b=q.eval(x);
         if(!s) return fd(k*a,b);
-        Z g=gcdz(k,b);
-        k=k/g; b=b/g;
+        if(b!=1) {
+            Z g=k%b==0?b:gcdz(k,b);
+            k=k/g; b=b/g;
+        }
         Z t=d.eval(x)*k*k, z=detail::isqrt(t);
         if(s<0) z=-z-(z*z!=t);
-        return fd(k*a+z,b);
+        if(a!=0) z+=k*a;
+        return b==1?z:fd(z,b);
     }
     int cmp(ll x,const Arc& v,ll y,Z shift=0) const {
         Z u=q.eval(x),w=v.q.eval(y);
@@ -1240,6 +1249,32 @@ template<bool M> Sums plane(Z a,Z h,Z c,Box b) {
 template<bool M> Sums plane(const Poly& t,Box b) {
     return plane<M>(t.at(1,0),t.at(0,1),t.at(0,0),b);
 }
+// If the query box and an axis-aligned ellipse share an integral centre,
+// compute the positive quadrant once. Axis points need separate weights.
+inline Sums symmetric_ellipse(Z a,Z b,Z c,ll xlim,ll ylim,ll cx,ll cy) {
+    if(c<0) return {};
+    auto bound=[](Z r,ll cap) {
+        if(r>=Z(cap)*cap) return cap;
+        return static_cast<ll>(detail::isqrt(r));
+    };
+    ll w=bound(c/a,xlim),h=bound(c/b,ylim);
+    ll full=bound((c-b*h*h)/a,w);
+    Z quadrant=Z(full)*h;
+    auto rad=[&](ll x) {return c-a*x*x;};
+    auto scaled=[&](ll x,Z k) {
+        Z t=rad(x)*k*k;
+        return detail::isqrt(b==1?t:t/b);
+    };
+    auto diff=[&](ll x,ll y,Z dy) {
+        // Compare sqrt(rad(y)) - dy*sqrt(b) with sqrt(rad(x)).
+        if(dy>=0) return -1;
+        Z t=rad(y);
+        return one(t+dy*dy*b-rad(x),-2*dy,t*b);
+    };
+    if(full<w) quadrant+=curve<false>(full+1,w+1,Shape::concave,scaled,diff).count;
+    Z n=4*quadrant+2*Z(w)+2*Z(h)+1;
+    return {n,n*cx,n*cy};
+}
 template<bool M> Sums solve(const Region& f,Box b,Engine mode) {
     if(b.empty()) return {};
     b.check();
@@ -1247,6 +1282,15 @@ template<bool M> Sums solve(const Region& f,Box b,Engine mode) {
         auto& t=f.root->p;
         if(f.root->surd) return plane<M>(f.root->surd->reduce(t,b),b);
         if(t.linear()) return plane<M>(t,b);
+        if(t.c.size()<=5 && (b.xr-b.xl)%2==0 && (b.yr-b.yl)%2==0 &&
+           t.at(2,0)>0 && t.at(0,2)>0 && t.at(1,1)==0 && t.supported()) {
+            ll cx=std::midpoint(b.xl,b.xr),cy=std::midpoint(b.yl,b.yr);
+            Z a=t.at(2,0),h=t.at(0,2);
+            if(t.at(1,0)==-2*a*cx && t.at(0,1)==-2*h*cy) {
+                Z c=a*cx*cx+h*cy*cy-t.at(0,0);
+                return symmetric_ellipse(a,h,c,b.xr-cx,b.yr-cy,M?cx:0,M?cy:0);
+            }
+        }
         // A homogeneous conic in a single quadrant reduces to a line.
         if(t.c.size()==2 && t.at(2,0)<0 && t.at(0,2)>0 &&
            (b.xl>=0 || b.xr<=0) && (b.yl>=0 || b.yr<=0)) {
