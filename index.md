@@ -49,6 +49,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: fps/detail/fps998_inv_ntt.hpp
       title: fps/detail/fps998_inv_ntt.hpp
+  - name: geometry
+    pages:
+    - icon: ':warning:'
+      path: geometry/lattice.hpp
+      title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
   - name: math
     pages:
     - icon: ':heavy_check_mark:'
@@ -59,6 +64,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/lattice.cpp
+      title: tests/lattice.cpp
   verificationCategories:
   - name: .
     pages:
