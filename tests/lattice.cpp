@@ -1,5 +1,6 @@
 #include <chrono>
 #include <iostream>
+#include "../fast/geometry/lattice.hpp"
 #include "../geometry/lattice.hpp"
 #include <cassert>
 #include <random>

@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../convolution/ntt998.hpp"
+#include "../../fast/convolution/ntt998.hpp"
 
 #if defined(__GNUC__) && !defined(__clang__) && \
     (defined(__x86_64__) || defined(__i386__))
@@ -20,7 +20,7 @@
     apply_to = function)
 #endif
 
-#include "../../IO/fastio_unsafe.hpp"
+#include "../../fast/io/fastio_unsafe.hpp"
 
 int main() {
     fastio_unsafe io;

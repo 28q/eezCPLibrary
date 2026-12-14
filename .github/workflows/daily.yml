@@ -1,9 +1,9 @@
 name: Daily headers
 on:
   push:
-    paths: ["daily/**", "tests/daily.cpp", ".github/workflows/daily.yml"]
+    paths: ["daily/**", "data-structure/UnionFind.hpp", "tests/daily.cpp", ".github/workflows/daily.yml"]
   pull_request:
-    paths: ["daily/**", "tests/daily.cpp", ".github/workflows/daily.yml"]
+    paths: ["daily/**", "data-structure/UnionFind.hpp", "tests/daily.cpp", ".github/workflows/daily.yml"]
 
 permissions:
   contents: read

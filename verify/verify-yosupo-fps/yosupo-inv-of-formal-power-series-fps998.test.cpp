@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../fps/fps998.hpp"
+#include "../../fast/fps/fps998.hpp"
 
 
 int main(){

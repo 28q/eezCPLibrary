@@ -3,7 +3,7 @@
 #ifdef __linux__
 #define FASTIO_SAFE_USE_POSIX 1
 #endif
-#include "../../IO/fastio_safe.hpp"
+#include "../../fast/io/fastio_safe.hpp"
 
 int main() {
     std::int32_t a, b;

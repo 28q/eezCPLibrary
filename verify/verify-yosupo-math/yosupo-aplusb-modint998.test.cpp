@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <iostream>
 
-#include "../../math/modint998.hpp"
+#include "../../fast/math/modint998.hpp"
 
 constexpr modint998 modint998_compile_time_check = modint998(-1) * modint998(2);
 static_assert(modint998_compile_time_check.val() == modint998::MOD - 2);

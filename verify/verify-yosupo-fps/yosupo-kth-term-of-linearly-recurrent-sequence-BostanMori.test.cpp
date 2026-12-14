@@ -5,7 +5,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../fps/BostanMori.hpp"
+#include "../../fast/fps/BostanMori.hpp"
 
 int main(){
     std::cin.tie(nullptr);

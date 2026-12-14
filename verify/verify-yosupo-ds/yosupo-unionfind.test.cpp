@@ -2,7 +2,7 @@
 #include<bits/stdc++.h>
 using namespace std;
 
-#include"../../data-structure/UnionFind.hpp"
+#include"../../daily/data-structure/UnionFind.hpp"
 
 int main(){
 	cin.tie(0)->ios::sync_with_stdio(0);

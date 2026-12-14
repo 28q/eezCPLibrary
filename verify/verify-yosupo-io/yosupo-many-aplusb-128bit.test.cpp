@@ -15,7 +15,7 @@
 #define FASTIO_UNSAFE_BLOCK_LOG 12
 #endif
 
-#include "../../IO/fastio_unsafe.hpp"
+#include "../../fast/io/fastio_unsafe.hpp"
 
 int main() {
     fastio_unsafe io;

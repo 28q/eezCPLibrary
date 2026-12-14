@@ -1,6 +1,6 @@
 ---
 title: fastio_safe
-documentation_of: ../../IO/fastio_safe.hpp
+documentation_of: ../../fast/io/fastio_safe.hpp
 ---
 
 ## 概要
@@ -14,7 +14,7 @@ C++17以降向けのバッファ付き入出力である。
 ## 基本的な使い方
 
 ```cpp
-#include "IO/fastio_safe.hpp"
+#include "fast/io/fastio_safe.hpp"
 
 int main() {
     long long a, b;
@@ -87,7 +87,7 @@ fastio_safe::print(a + b);
 
 ```cpp
 #define FASTIO_SAFE_USE_POSIX 1
-#include "IO/fastio_safe.hpp"
+#include "fast/io/fastio_safe.hpp"
 ```
 
 どちらの経路も部分書き込みを処理し、`EINTR`を再試行する。

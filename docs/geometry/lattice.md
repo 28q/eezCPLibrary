@@ -1,13 +1,13 @@
 ---
 title: 格子点の数え上げ
-documentation_of: ../../geometry/lattice.hpp
+documentation_of: ../../fast/geometry/lattice.hpp
 ---
 
 有限の長方形内で、論理式を満たす整数点の個数と座標和を求める。判定は整数演算のみで、浮動小数点による境界の丸め誤差はない。
 
 ## API
 
-すべて `#include "geometry/lattice.hpp"` と `using namespace lattice;` で利用できる。**総和は半開区間 `[l,r)`、Box は両端を含む**。総和の戻り値は `Z`。負の分子・分母でも数学的な床を取る。
+すべて `#include "fast/geometry/lattice.hpp"` と `using namespace lattice;` で利用できる。**総和は半開区間 `[l,r)`、Box は両端を含む**。総和の戻り値は `Z`。負の分子・分母でも数学的な床を取る。
 
 | 欲しいもの | 関数 | 意味 |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ auto z = floor_sum(-100,101, ((2*x+3)*sqrt_expr(5)+3*x-2)/7);
 
 ```cpp
 #include <iostream>
-#include "geometry/lattice.hpp"
+#include "fast/geometry/lattice.hpp"
 
 int main() {
     using namespace lattice;

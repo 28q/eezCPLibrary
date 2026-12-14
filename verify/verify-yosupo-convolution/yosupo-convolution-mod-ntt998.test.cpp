@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#include "../../convolution/ntt998.hpp"
+#include "../../fast/convolution/ntt998.hpp"
 
 int main(){
     std::cin.tie(nullptr);
