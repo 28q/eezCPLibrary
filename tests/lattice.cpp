@@ -75,13 +75,95 @@ int main() {
     try { (void)count_points(Region(true), {0,LLONG_MAX,0,0}); assert(false); }
     catch (const std::invalid_argument&) {}
     const Z scale=1000000000000000000LL;
-#ifdef EEZ_LATTICE_BIGINT
-    const Z huge=scale*scale*scale;
-    assert(fast::floor_sum(0,5,0,huge,1)==huge*5);
-#else
-    try { (void)(scale*scale*scale); assert(false); }
-    catch (const std::overflow_error&) {}
+
+    // An irrational coefficient may multiply any affine expression. Include
+    // negative axes, zero ties, strict comparisons and two fields in one region.
+    auto root=sqrt_expr(2);
+    auto sign2=[](ll u,ll v,ll d) {
+        if(v<0) return u>=0 || u*u<=d*v*v;
+        return u>=0 && u*u>=d*v*v;
+    }; // u >= sqrt(d)*v
+    auto irrational=((root+1)*x+(2-root)*y<=3*root+4) && (y>sqrt_expr(3)*x);
+    auto predicate=[&](ll i,ll j) {
+        return sign2(4-i-2*j,i-j-3,2) && !sign2(-j,-i,3);
+    };
+    auto exact=brute(b,predicate);
+    for(auto e:{Engine::automatic,Engine::curves,Engine::columns}) verify(irrational,b,exact,e);
+    for(ll i=-12;i<=12;++i) for(ll j=-14;j<=14;++j)
+        assert(contains(irrational,i,j)==predicate(i,j));
+    verify(y<=x/(root+1),b,brute(b,[&](ll i,ll j){return sign2(-i-j,-i,2);}));
+    assert(count_points(sqrt_expr(8)*x==2*root*x,b)==27*29);
+    assert(count_points(root*x==y,b)==1);
+    assert(count_points(sqrt_expr(49)*x==y,b)==5);
+    assert(count_points(root*x>=y,b)==count_halfplanes(root*x>=y,b));
+    try { (void)sqrt_expr(-1); assert(false); } catch(const std::domain_error&) {}
+    try { (void)(root+sqrt_expr(3)); assert(false); } catch(const std::invalid_argument&) {}
+    assert(floor_sum(0,10,3,1,2)==fast::floor_sum(0,10,3,1,2));
+    assert(quadratic_floor_sum(0,10,1,2,3,4)==fast::quadratic_floor_sum(0,10,1,2,3,4));
+    for(ll d=0;d<=120;++d) {
+        Z want=0,affine=0;
+        for(ll i=-41;i<=58;++i) {
+            auto sf=[&](ll k)->Z{
+                Z t=Z(k)*k*d, r=isqrt(t);
+                return k<0?-r-(r*r!=t):r;
+            };
+            want+=sf(i);
+            affine+=floor_div(3*i-2+sf(2*i+3),7);
+        }
+        assert(sqrt_floor_sum(-41,59,d)==want);
+        assert(floor_sum(-41,59,x*sqrt_expr(d))==want);
+        assert(floor_sum(-41,59,(3*x-2+(2*x+3)*sqrt_expr(d))/7)==affine);
+    }
+    // Consecutive Pell approximations near the largest x in the box.
+    for(ll i:{1LL,2LL,5LL,12LL,169LL,470832LL,543339720LL,1000000000LL}) {
+        Z t=isqrt(Z(i)*i*2);
+        assert(sqrt_floor_sum(i,i+1,2)==t);
+        assert(count_points(y<=root*x,{i,i,1,2000000000})==t);
+    }
+    for(auto [n,d,answer]:std::vector<std::array<ll,3>>{
+            {3,2,7},{1,1,1},{27,44,2494},{98451415,98024157,491362497},
+            {1000000000,1000000000,471707364}}) {
+        Box box(1,n,1,31623*n);
+        Z v=sqrt_floor_sum(1,n+1,d);
+        assert(v%998244353==answer);
+        assert(count_points(y<=sqrt_expr(d)*x,box)==v);
+        assert(count_points(y*y<=d*x*x,box)==v);
+    }
+    // Exercise both count and moments with values outside signed 128 bits.
+    const Z bigger=scale*scale*scale;
+    assert(floor_sum(0,5,0,bigger,1)==bigger*5);
+    assert(isqrt(bigger)==scale*1000000000);
+    assert(bigger/scale==scale*scale && (-bigger)%scale==0);
+    assert(floor_div(-bigger-1,scale)==-scale*scale-1);
+    assert(count_points(bigger*x<=bigger*y,b)==count_points(x<=y,b));
+    Z n=1000000000000000LL;
+    auto big=sum_points(Region(true),{1,1000000000000000LL,1,1000000000000000LL});
+    assert(big.count==n*n && big.sum_x==n*n*(n+1)/2 && big.sum_y==big.sum_x);
+#ifndef EEZ_LATTICE_BIGINT
+    assert(!bigger.fits128());
+    try { (void)(bigger*bigger); assert(false); } catch(const std::overflow_error&) {}
+    Z edge=1;
+    for(int k=0;k<254;++k) edge*=2;
+    Z low=-edge-edge, high=edge+(edge-1);
+    assert(low/2==-edge && high/edge==1 && high%edge==edge-1);
+    try { (void)(high+1); assert(false); } catch(const std::overflow_error&) {}
+    try { (void)(low-1); assert(false); } catch(const std::overflow_error&) {}
+    try { (void)(-low); assert(false); } catch(const std::overflow_error&) {}
+    try { (void)(low/-1); assert(false); } catch(const std::overflow_error&) {}
 #endif
+    // The optimized half-plane path must agree for all orientations and boxes.
+    for(int k=0;k<800;++k) {
+        ll u=coeff(),v=coeff(),w=coeff();
+        verify(u*x+v*y<=w,b,brute(b,[&](ll i,ll j){return u*i+v*j<=w;}));
+    }
+    for(int k=0;k<1500;++k) {
+        ll u=coeff(),v=coeff(),w=coeff(),m=ll(rng()%100000)+1;
+        ll l=-int(rng()%170),r=int(rng()%180)+1;
+        Z want=0;
+        for(ll i=l;i<r;++i) want+=floor_div(u*i*i+v*i+w,m);
+        assert(quadratic_floor_sum(l,r,u,v,w,m)==want);
+    }
+
 
     // Wide, curved input: compare the sweep to an exact independent column count.
     constexpr ll radius=1000;
