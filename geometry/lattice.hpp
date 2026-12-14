@@ -1,11 +1,17 @@
 #pragma once
 // eez CP Library: https://github.com/28q/eezCPLibrary
-// eezCPLibrary add-on. C++20, GCC/Clang.
+// C++20, GCC/Clang. All entry points are in namespace lattice.
+// Totals on [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),
+// sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.
+// Closed box: count_points(region,box), sum_points(region,box), contains.
+// Example: auto x=X(), y=Y(); auto region=(y<=sqrt_expr(2)*x)&&(x>0);
+// See docs/geometry/lattice.md for the API, exactness and numeric limits.
 #include <algorithm>
 #include <array>
 #include <climits>
 #include <ostream>
 #include <cstdint>
+#include <compare>
 #include <limits>
 #include <numeric>
 #include <stdexcept>
@@ -25,41 +31,131 @@ using Z = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>
                                        boost::multiprecision::et_off>;
 inline std::string str(const Z& a) { return a.str(); }
 #else
-// Trap intermediate overflow even when the result itself would fit.
+// Two's complement. Values that fit in signed 128 bits use native arithmetic;
+// only overflowing operations or wide operands enter the checked limb code.
 struct Z {
     using I = __int128_t;
-    I v = 0;
-    constexpr Z() = default;
-    template<class T> requires (std::is_integral_v<T> || std::is_same_v<T,I>)
-    constexpr Z(T x): v(x) {}
+    using U = __uint128_t;
+    using W = std::uint64_t;
+    static constexpr U top=U(1)<<127;
+    U lo=0,hi=0;
+
+    constexpr Z()=default;
+    template<class T> requires (std::is_integral_v<T> || std::is_same_v<T,I> || std::is_same_v<T,U>)
+    constexpr Z(T x):lo(U(x)),hi(0) {
+        if constexpr(std::is_signed_v<T> || std::is_same_v<T,I>) hi=U(I(x)>>127);
+    }
+    constexpr bool fits128() const {return hi==U(I(lo)>>127);}
+    constexpr bool negative() const {return I(hi)<0;}
     explicit operator ll() const {
-        if (v < LLONG_MIN || v > LLONG_MAX) fail();
-        return ll(v);
+        if(!fits128() || I(lo)<LLONG_MIN || I(lo)>LLONG_MAX)
+            throw std::overflow_error("lattice: long long conversion");
+        return ll(lo);
     }
-    [[noreturn]] static void fail() {
-        throw std::overflow_error("lattice: use EEZ_LATTICE_BIGINT");
+    friend bool operator==(Z,Z)=default;
+    friend auto operator<=>(Z a,Z b) {
+        if(a.hi!=b.hi) return I(a.hi)<=>I(b.hi);
+        return a.lo<=>b.lo;
     }
-    friend bool operator==(Z,Z) = default;
-    friend auto operator<=>(Z,Z) = default;
-    friend Z operator+(Z a,Z b) { I r; if(__builtin_add_overflow(a.v,b.v,&r)) fail(); return r; }
-    friend Z operator-(Z a,Z b) { I r; if(__builtin_sub_overflow(a.v,b.v,&r)) fail(); return r; }
-    friend Z operator*(Z a,Z b) { I r; if(__builtin_mul_overflow(a.v,b.v,&r)) fail(); return r; }
-    friend Z operator-(Z a) { return Z(0)-a; }
-    static void check(Z a,Z b) {
-        if(!b.v) throw std::domain_error("lattice: zero divisor");
-        if(b.v==-1 && a.v==std::numeric_limits<I>::min()) fail();
+private:
+    [[noreturn]] static void fail() {throw std::overflow_error("lattice: signed 256-bit overflow, use EEZ_LATTICE_BIGINT");}
+    constexpr Z(U l,U h):lo(l),hi(h){}
+    constexpr Z negbits() const {return Z(-lo,~hi+(lo==0));}
+    constexpr Z mag() const {return negative()?negbits():*this;}
+    static Z signed_mag(Z t,bool neg) {
+        if(t.hi>=top && !(neg && t.hi==top && t.lo==0)) fail();
+        return neg?t.negbits():t;
     }
-    friend Z operator/(Z a,Z b) { check(a,b); return a.v/b.v; }
-    friend Z operator%(Z a,Z b) { check(a,b); return a.v%b.v; }
-    Z& operator+=(Z x) { return *this=*this+x; }
-    Z& operator-=(Z x) { return *this=*this-x; }
-    Z& operator*=(Z x) { return *this=*this*x; }
+    static U upper(U x,U y) {
+        U a=W(x), b=x>>64, c=W(y), d=y>>64;
+        U t=b*c+(a*c>>64);
+        return b*d+(t>>64)+((a*d+W(t))>>64);
+    }
+    [[gnu::noinline]] static Z mulwide(Z x,Z y) {
+        Z a=x.mag(), b=y.mag();
+        if(a.hi && b.hi) fail();
+        U hi=upper(a.lo,b.lo), t;
+        if((a.hi || b.hi) &&
+           (__builtin_mul_overflow(a.hi?a.hi:b.hi,a.hi?b.lo:a.lo,&t) ||
+            __builtin_add_overflow(hi,t,&hi))) fail();
+        return signed_mag(Z(a.lo*b.lo,hi),x.negative()!=y.negative());
+    }
+    static int bits128(U x) {
+        if(W(x>>64)) return 128-__builtin_clzll(W(x>>64));
+        return x?64-__builtin_clzll(W(x)):0;
+    }
+    // Unsigned long division. Normalize once, then shift a limb pair.
+    [[gnu::noinline]] static Z divwide(Z x,Z y,Z& rem) {
+        Z a=x.mag(), b=y.mag(), q;
+        if(b.hi==0 && b.lo<=UINT64_MAX) {
+            U d=b.lo, t=(a.hi%d<<64)|(a.lo>>64);
+            U u=(t%d<<64)|W(a.lo);
+            q=Z((t/d<<64)|(u/d),a.hi/d);
+            a=Z(u%d);
+        } else {
+            int s=a.bits()-b.bits();
+            if(s>=128) b=Z(0,b.lo<<(s-128));
+            else if(s>0) b=Z(b.lo<<s,(b.hi<<s)|(b.lo>>(128-s)));
+            for(;s>=0;--s) {
+                bool ge=a.hi>b.hi || (a.hi==b.hi && a.lo>=b.lo);
+                if(ge) a=Z(a.lo-b.lo,a.hi-b.hi-(a.lo<b.lo));
+                q=Z((q.lo<<1)|ge,(q.hi<<1)|(q.lo>>127));
+                b=Z((b.lo>>1)|(b.hi<<127),b.hi>>1);
+            }
+        }
+        rem=x.negative()?a.negbits():a;
+        return signed_mag(q,x.negative()!=y.negative());
+    }
+public:
+    int bits() const {return hi?128+bits128(hi):bits128(lo);}
+    friend Z operator+(Z a,Z b) {
+        I t;
+        if(a.fits128() && b.fits128() && !__builtin_add_overflow(I(a.lo),I(b.lo),&t)) return t;
+        U l=a.lo+b.lo,h=a.hi+b.hi+(l<a.lo);
+        if(((h^a.hi)&(h^b.hi))&top) fail();
+        return Z(l,h);
+    }
+    friend Z operator-(Z a,Z b) {
+        I t;
+        if(a.fits128() && b.fits128() && !__builtin_sub_overflow(I(a.lo),I(b.lo),&t)) return t;
+        U l=a.lo-b.lo,h=a.hi-b.hi-(a.lo<b.lo);
+        if(((h^a.hi)&(a.hi^b.hi))&top) fail();
+        return Z(l,h);
+    }
+    friend Z operator*(Z a,Z b) {
+        I t;
+        if(a.fits128() && b.fits128() && !__builtin_mul_overflow(I(a.lo),I(b.lo),&t)) return t;
+        return mulwide(a,b);
+    }
+    friend Z operator-(Z a) {
+        if(a.hi==top && a.lo==0) fail();
+        return a.negbits();
+    }
+    static Z divmod(Z a,Z b,Z& rem) {
+        if(b==0) throw std::domain_error("lattice: zero divisor");
+        if(a.fits128() && b.fits128() && !(a.lo==top && I(b.lo)==-1)) {
+            I x=I(a.lo), y=I(b.lo);
+            rem=x%y;
+            return x/y;
+        }
+        return divwide(a,b,rem);
+    }
+    friend Z operator/(Z a,Z b) {Z rem; return divmod(a,b,rem);}
+    friend Z operator%(Z a,Z b) {Z rem; divmod(a,b,rem); return rem;}
+    Z& operator+=(Z x) {return *this=*this+x;}
+    Z& operator-=(Z x) {return *this=*this-x;}
+    Z& operator*=(Z x) {return *this=*this*x;}
 };
 inline std::string str(Z a) {
     std::string s;
-    auto x=a.v;
-    do { int d=int(x%10); s+=char('0'+(d<0?-d:d)); x/=10; } while(x);
-    if(a<0) s+='-';
+    bool neg=a<0;
+    do {
+        Z rem;
+        a=Z::divmod(a,10,rem);
+        ll d=static_cast<ll>(rem);
+        s+=char('0'+(d<0?-d:d));
+    } while(a!=0);
+    if(neg) s+='-';
     std::reverse(s.begin(),s.end());
     return s;
 }
@@ -81,7 +177,14 @@ enum class Shape { convex, concave };
 namespace detail {
 inline int sg(Z a) { return (a>0)-(a<0); }
 inline Z absz(Z a) { return a<0?-a:a; }
-inline Z fd(Z a,Z b) { Z q=a/b; return q-((a%b!=0)&&((a<0)!=(b<0))); }
+inline Z fd(Z a,Z b) {
+#ifdef EEZ_LATTICE_BIGINT
+    Z q=a/b, r=a%b;
+#else
+    Z r, q=Z::divmod(a,b,r);
+#endif
+    return q-((r!=0)&&((a<0)!=(b<0)));
+}
 inline Z tri(Z a) { return a%2==0 ? a/2*(a+1) : a*((a+1)/2); }
 inline Z gcdz(Z a,Z b) {
     a=absz(a); b=absz(b);
@@ -94,10 +197,12 @@ inline Z isqrt(Z a) {
 #ifdef EEZ_LATTICE_BIGINT
     return boost::multiprecision::sqrt(a);
 #else
-    auto x=static_cast<__uint128_t>(a.v);
-    auto hi=static_cast<unsigned long long>(x>>64);
-    int bits=hi?128-__builtin_clzll(hi):64-__builtin_clzll((unsigned long long)x);
-    Z r=Z::I(1)<<((bits+1)/2);
+    int shift=(a.bits()+1)/2;
+    if(a.hi==0) {
+        Z::U r=Z::U(1)<<shift;
+        for(;;) { Z::U t=(r+a.lo/r)/2; if(t>=r) return r; r=t; }
+    }
+    Z r=shift==128 ? Z(Z::U(1)<<127)*2 : Z(Z::U(1)<<shift);
     for(;;) { Z t=(r+a/r)/2; if(t>=r) return r; r=t; }
 #endif
 }
@@ -133,9 +238,65 @@ template<bool Moments> Sums euclid(Z n,Z a,Z b,Z m) {
     u.count+=p*t+q*n;
     return u;
 }
+// Count-only kernel. After normalization, the total fits in n^2.
+// Each division supplies the quotient and remainder for the next rotation.
+#ifndef EEZ_LATTICE_BIGINT
+template<class U> inline Z::U reduced_sum(U n,U a,U b,U m) {
+    Z::U ans=0;
+    while(a) {
+        U y=a*n+b;
+        if(y<m) break;
+        n=y/m; b=y%m;
+        std::swap(a,m);
+        ans+=Z::U(n)*(n-1)/2*(a/m);
+        a%=m;
+        if(b>=m) {ans+=Z::U(n)*(b/m); b%=m;}
+    }
+    return ans;
+}
+inline bool native_sum(ll n,const Z& a,const Z& b,const Z& m,Z& ans) {
+    using I=Z::I; using U=Z::U;
+    if(!a.fits128() || !b.fits128() || !m.fits128() || m<=0) return false;
+    I x=I(a.lo),y=I(b.lo),z=I(m.lo),p=x/z,q=y/z;
+    x%=z; y%=z;
+    if(x<0) {--p;x+=z;}
+    if(y<0) {--q;y+=z;}
+    U u=U(n);
+    if(m.lo>UINT64_MAX && m.lo>~U(0)/(u+1)) return false;
+    U h=m.lo<=UINT64_MAX/(u+1)
+        ? reduced_sum<std::uint64_t>(n,x,y,z)
+        : reduced_sum<U>(u,x,y,z);
+    I t,s;
+    if(__builtin_mul_overflow(p,I(u*(u-1)/2),&t) ||
+       __builtin_mul_overflow(q,I(n),&s) || __builtin_add_overflow(t,s,&t) ||
+       __builtin_add_overflow(t,I(h),&t)) return false;
+    ans=t;
+    return true;
+}
+#endif
+
+// First i in [0,n) with (a*i+b) mod m < width, or n if none.
+// Reflect a large step, then recurse on the first value after each wrap.
+// The reflected step is at most m/2. Inputs are normalized and n*m fits U.
+template<class U> inline U first_hit(U n,U a,U b,U m,U width) {
+    if(!n || b<width) return 0;
+    if(!a) return n;
+    if(a>m-a) {a=m-a; b=m-b+width-1;}
+    U wraps=(a*(n-1)+b)/m;
+    if(!wraps) return n;
+    U j=first_hit(wraps,(a-m%a)%a,(a-(m-b)%a)%a,a,width);
+    if(j==wraps) return n;
+    return ((j+1)*m-b-1)/a+1;
+}
 // The intercept b is local to x=l.
 template<bool M> Sums line(ll l,ll r,Z a,Z b,Z d) {
     if(d<0) { a=-a; b=-b; d=-d; }
+#ifndef EEZ_LATTICE_BIGINT
+    if constexpr(!M) {
+        Z z;
+        if(native_sum(r-l,a,b,d,z)) return {z,0,0};
+    }
+#endif
     auto s=euclid<M>(Z(r)-l,a,b,d);
     if constexpr(M) s.sum_x+=Z(l)*s.count;
     return s;
@@ -176,20 +337,43 @@ Sums curve(ll l,ll r,Shape shape,const Floor& floor_k,const Diff& diff) {
     }
     Z lo=b-12*Z(w), hi=b+12*Z(w);
     Sums ans=line<M>(l,r,a,lo,d);
-    auto pref=[&](ll e) {
-        return line<false>(l,e,a,hi,d).count-line<false>(l,e,a,lo,d).count;
-    };
-    Z total=pref(r);
-    if(total==0) return ans;
-    auto at=[&](Z id){return first(l,r,[&](ll x){return pref(x+1)>=id;});};
     auto top=[&](ll x){return fd(hi+a*(x-l),d);};
-    ll x0=at(1); Z y0=top(x0);
-    if(total==1) {
+    ll x0=r,x1=r;
+#ifndef EEZ_LATTICE_BIGINT
+    if(d.fits128() && d.lo<=(~Z::U(0))/Z::U(r-l)) {
+        Z aa=a%d, bb=hi%d;
+        if(aa<0) aa+=d;
+        if(bb<0) bb+=d;
+        auto ends=[&]<class U>(U m) {
+            U step=U(aa.lo), b0=U(bb.lo), len=U(r-l), width=U(24)*w;
+            U i=first_hit(len,step,b0,m,width);
+            x0=l+ll(i);
+            if(i==len) return;
+            U b1=(step*(len-1)+b0)%m;
+            x1=r-1-ll(first_hit(len,step?m-step:U(0),b1,m,width));
+        };
+        if(d.lo<=UINT64_MAX/Z::U(r-l)) ends(std::uint64_t(d.lo));
+        else ends(d.lo);
+        if(x0==r) return ans;
+    } else
+#endif
+    {
+        auto pref=[&](ll e) {
+            return line<false>(l,e,a,hi,d).count-line<false>(l,e,a,lo,d).count;
+        };
+        Z total=pref(r);
+        if(total==0) return ans;
+        auto at=[&](Z id){return first(l,r,[&](ll x){return pref(x+1)>=id;});};
+        x0=at(1); x1=total==1?x0:at(total);
+    }
+    Z y0=top(x0);
+    if(x0==x1) {
         if(floor_k(x0,Z(1))>=y0) ans+={1,M?Z(x0):Z(0),M?y0:Z(0)};
         return ans;
     }
-    ll x1=at(total), n=static_cast<ll>(total);
-    ll dx=(x1-x0)/(n-1); Z dy=(top(x1)-y0)/(n-1);
+    Z dy=top(x1)-y0;
+    ll n=static_cast<ll>(gcdz(x1-x0,dy))+1;
+    ll dx=(x1-x0)/(n-1); dy=dy/(n-1);
     auto X=[&](ll i){return x0+i*dx;};
     auto ok=[&](ll i){return floor_k(X(i),Z(1))>=y0+dy*i;};
     auto add=[&](ll i,ll j) {
@@ -272,8 +456,9 @@ struct U {
     int deg() const { return int(c.size())-1; }
     Z operator[](int i) const { return i>deg()?Z(0):c[i]; }
     Z eval(Z x) const {
-        Z r=0;
-        for(int i=deg();i>=0;--i) r=r*x+c[i];
+        if(c.empty()) return 0;
+        Z r=c.back();
+        for(int i=deg()-1;i>=0;--i) r=r*x+c[i];
         return r;
     }
     friend U operator+(U a,const U& b) {
@@ -378,11 +563,50 @@ struct Oracle {
     std::function<Z(ll,Z)> floor_k;
     std::function<int(ll,ll,Z)> diff;
 };
+// Neighbouring continued-fraction convergents have determinant +/-1.
+// Stop at a semiconvergent with H < q <= 2H. No rational of denominator
+// <=H can lie between it and sqrt(D), even at the chosen rational endpoint.
+template<class T> std::pair<Z,Z> sqrt_ratio_impl(T d,T root,T h) {
+    T u=0,v=1,a=root, p0=1,q0=0,p=root,q=1;
+    for(;;) {
+        u=a*v-u; v=(d-u*u)/v; a=(root+u)/v;
+        T cap=(h-q0)/q;
+        if(a>cap) {
+            T k=cap+1;
+            return {p0+k*p,q0+k*q};
+        }
+        T pn=p0+a*p,qn=q0+a*q;
+        p0=p; q0=q; p=pn; q=qn;
+    }
+}
+inline std::pair<Z,Z> sqrt_ratio(Z d,Z h) {
+    Z root=detail::isqrt(d);
+    if(root*root==d || h==0) return {root,1};
+    if(d<=INT32_MAX && h<=1000000000000LL)
+        return sqrt_ratio_impl<ll>(static_cast<ll>(d),static_cast<ll>(root),static_cast<ll>(h));
+    return sqrt_ratio_impl<Z>(d,root,h);
+}
+struct Surd {
+    Poly coeff;
+    Z d;
+    Poly reduce(const Poly& p,Box box) const {
+        Z x=coeff.at(1,0),y=coeff.at(0,1),c=coeff.at(0,0);
+        Z xmax=x*(x>=0?box.xr:box.xl), xmin=x*(x>=0?box.xl:box.xr);
+        Z ymax=y*(y>=0?box.yr:box.yl), ymin=y*(y>=0?box.yl:box.yr);
+        Z h=std::max(absz(xmin+ymin+c),absz(xmax+ymax+c));
+        auto [a,b]=sqrt_ratio(d,h);
+        Poly r;
+        for(auto& [ij,t]:p.c) r.add(ij.first,ij.second,t*b);
+        for(auto& [ij,t]:coeff.c) r.add(ij.first,ij.second,t*a);
+        return r;
+    }
+};
 struct Node {
     using Ptr=std::shared_ptr<const Node>;
     char op;
     Poly p;
     Ptr a,b;
+    std::shared_ptr<const Surd> surd;
     std::shared_ptr<const Oracle> oracle;
     explicit Node(Poly v):op('p'),p(std::move(v)){}
     explicit Node(Oracle f):op('p'),oracle(std::make_shared<Oracle>(std::move(f))){}
@@ -409,44 +633,82 @@ Region below(Shape shape,Floor floor_k,Diff diff) {
 }
 struct Expr {
     using P=detail::Poly;
+    // (p + radical*sqrt(d))/q. One quadratic field per arithmetic expression.
     P p,q;
     std::vector<P> holes;
+    P radical;
+    Z d=0;
     template<class T> requires std::is_integral_v<T>
     Expr(T v):p(Z(v)),q(Z(1)){}
     Expr(Z v):p(v),q(Z(1)){}
-    Expr(P n,P d,std::vector<P> h={}):p(std::move(n)),q(std::move(d)),holes(std::move(h)){}
-    Expr merge(const Expr& b,P n,P d) const {
-        Expr r(std::move(n),std::move(d),holes);
+    Expr(P n,P den,std::vector<P> h={}):p(std::move(n)),q(std::move(den)),holes(std::move(h)){}
+    Expr merge(const Expr& b,P n,P den,P k={},Z field=0) const {
+        Expr r(std::move(n),std::move(den),holes);
         r.holes.insert(r.holes.end(),b.holes.begin(),b.holes.end());
+        if(!k.c.empty()) {r.radical=std::move(k); r.d=field;}
         return r;
     }
-    friend Expr operator-(Expr a) { a.p=-a.p; return a; }
-    friend Expr operator+(const Expr& a,const Expr& b) {return a.merge(b,a.p*b.q+b.p*a.q,a.q*b.q);}
+    static Z align_field(Expr& a,Expr& b) {
+        if(a.d==0 || a.d==b.d) return b.d;
+        if(b.d==0) return a.d;
+        Z g=detail::gcdz(a.d,b.d), u=detail::isqrt(a.d/g), v=detail::isqrt(b.d/g);
+        if(u*u!=a.d/g || v*v!=b.d/g)
+            throw std::invalid_argument("lattice: independent square roots in one expression");
+        a.radical=a.radical*P(u); b.radical=b.radical*P(v);
+        a.d=b.d=g;
+        return g;
+    }
+    friend Expr operator-(Expr a) {a.p=-a.p; a.radical=-a.radical; return a;}
+    friend Expr operator+(const Expr& a,const Expr& b) {
+        if(a.d!=0 && b.d!=0 && a.d!=b.d) {
+            Expr l=a,r=b; align_field(l,r); return l+r;
+        }
+        P n=a.p*b.q+b.p*a.q,den=a.q*b.q;
+        if(a.d==0 && b.d==0) return a.merge(b,std::move(n),std::move(den));
+        return a.merge(b,std::move(n),std::move(den),a.radical*b.q+b.radical*a.q,a.d!=0?a.d:b.d);
+    }
     friend Expr operator-(const Expr& a,const Expr& b) {return a+(-b);}
-    friend Expr operator*(const Expr& a,const Expr& b) {return a.merge(b,a.p*b.p,a.q*b.q);}
+    friend Expr operator*(const Expr& a,const Expr& b) {
+        if(a.d!=0 && b.d!=0 && a.d!=b.d) {
+            Expr l=a,r=b; align_field(l,r); return l*r;
+        }
+        if(a.d==0 && b.d==0) return a.merge(b,a.p*b.p,a.q*b.q);
+        Z field=a.d!=0?a.d:b.d;
+        return a.merge(b,a.p*b.p+a.radical*b.radical*P(field),a.q*b.q,
+                       a.p*b.radical+a.radical*b.p,field);
+    }
     friend Expr operator/(const Expr& a,const Expr& b) {
-        auto r=a.merge(b,a.p*b.q,a.q*b.p);
+        if(b.d!=0) {
+            // In a nonsquare field, the norm is zero exactly when both
+            // integer coordinates vanish. Preserve poles of the original b.
+            Expr inv(b.q*b.p,b.p*b.p-b.radical*b.radical*P(b.d),b.holes);
+            inv.radical=-(b.q*b.radical); inv.d=b.d;
+            if(!b.q.constant() || b.q.c.empty()) inv.holes.push_back(b.q);
+            return a*inv;
+        }
+        auto r=a.merge(b,a.p*b.q,a.q*b.p,a.radical*b.q,a.d);
         if(!b.q.constant() || b.q.c.empty()) r.holes.push_back(b.q);
         return r;
     }
     static Region le(const P& p) {return Region(std::make_shared<detail::Node>(p));}
     static Region nz(const P& p) {return !le(p)||!le(-p);}
     Region compare(char op) const {
-        auto test=[&](const P& n)->Region{
-            if(op=='<') return !le(-n);
-            if(op=='=') return le(n)&&le(-n);
-            if(op=='!') return nz(n);
-            return le(n);
+        auto atom=[&](bool rev) {
+            if(d==0) return le(rev?-p:p);
+            if(!p.linear() || !radical.linear())
+                throw std::invalid_argument("lattice: expected affine surd numerator");
+            auto node=std::make_shared<detail::Node>(rev?-p:p);
+            node->surd=std::make_shared<detail::Surd>(detail::Surd{rev?-radical:radical,d});
+            return Region(node);
         };
-        Region r(false);
-        if(q.constant()) {
-            int s=detail::sg(q.at(0,0));
-            if(!s) return r;
-            r=test(s>0?p:-p);
-        } else {
-            // q>0 and q<0 are separate, so q=0 never satisfies an atom.
-            r=(!le(q)&&test(p))||(!le(-q)&&test(-p));
-        }
+        auto test=[&](bool rev)->Region{
+            if(op=='<') return !atom(!rev);
+            if(op=='=') return atom(rev)&&atom(!rev);
+            if(op=='!') return !atom(rev)||!atom(!rev);
+            return atom(rev);
+        };
+        Region r = q.constant() ? (q.c.empty()?Region(false):test(q.at(0,0)<0))
+                              : ((!le(q)&&test(false))||(!le(-q)&&test(true)));
         for(auto& h:holes) r=r&&nz(h);
         return r;
     }
@@ -460,6 +722,13 @@ struct Expr {
 inline Expr X() {return Expr(detail::Poly(1,1,0),detail::Poly(1));}
 inline Expr Y() {return Expr(detail::Poly(1,0,1),detail::Poly(1));}
 inline Expr rat(Z a,Z b) {return Expr(a)/Expr(b);}
+inline Expr sqrt_expr(Z d) {
+    Z root=detail::isqrt(d);
+    if(root*root==d) return Expr(root);
+    Expr r(0);
+    r.radical=detail::Poly(1); r.d=d;
+    return r;
+}
 inline Expr sq(const Expr& a) {return a*a;}
 inline Expr pow(Expr a,unsigned n) {
     Expr b(1);
@@ -475,7 +744,7 @@ struct Program {
     bool custom=false;
     std::vector<Op> code;
     std::vector<unsigned char> val;
-    explicit Program(const Region& region) {
+    Program(const Region& region,Box box) {
         std::unordered_map<const Node*,int> id;
         std::vector<const Node*> stack{region.root.get()};
         while(!stack.empty()) {
@@ -485,7 +754,7 @@ struct Program {
             if(u->b && !id.contains(u->b.get())) { stack.push_back(u->b.get()); continue; }
             int a=u->a?id.at(u->a.get()):int(p.size()), b=u->b?id.at(u->b.get()):0;
             if(u->op=='p') {
-                p.push_back(u->p); oracle.push_back(u->oracle);
+                p.push_back(u->surd?u->surd->reduce(u->p,box):u->p); oracle.push_back(u->oracle);
                 if(u->oracle) custom=true;
             }
             id[u]=int(code.size()); code.push_back({u->op,a,b}); stack.pop_back();
@@ -503,8 +772,35 @@ struct Program {
     }
 };
 } // detail
+// All sum intervals use [l,r); the Box interface remains inclusive.
+using fast::floor_sum;
+using fast::quadratic_floor_sum;
+inline Z sqrt_floor_sum(ll l,ll r,Z d) {
+    detail::span_ok(l,r);
+    if(d<0) throw std::domain_error("lattice: negative radicand");
+    if(l==r) return 0;
+    Z h=std::max(detail::absz(Z(l)),detail::absz(Z(r)-1));
+    auto [p,q]=detail::sqrt_ratio(d,h);
+    return floor_sum(l,r,p,0,q);
+}
+// floor_sum(l,r, expression in X()) accepts (a*x+b+(c*x+d)*sqrt(D))/m.
+inline Z floor_sum(ll l,ll r,const Expr& f) {
+    detail::span_ok(l,r);
+    if(!f.q.constant() || f.q.c.empty() || !f.p.linear() || !f.radical.linear() ||
+       f.p.at(0,1)!=0 || f.radical.at(0,1)!=0)
+        throw std::invalid_argument("lattice: expected affine function of X");
+    for(auto& h:f.holes) if(!h.constant() || h.c.empty())
+        throw std::invalid_argument("lattice: expression may have poles");
+    if(l==r) return 0;
+    Z m=f.q.at(0,0),a=f.p.at(1,0),b=f.p.at(0,0);
+    if(f.d==0) return floor_sum(l,r,a,b,m);
+    Z c=f.radical.at(1,0),e=f.radical.at(0,0);
+    Z h=std::max(detail::absz(c*l+e),detail::absz(c*(r-1)+e));
+    auto [p,q]=detail::sqrt_ratio(f.d,h);
+    return floor_sum(l,r,a*q+c*p,b*q+e*p,m*q);
+}
 inline bool contains(const Region& f,ll x,ll y) {
-    detail::Program g(f);
+    detail::Program g(f,{x,x,y,y});
     std::vector<unsigned char> v;
     for(size_t i=0;i<g.p.size();++i)
         v.push_back(g.oracle[i]?g.oracle[i]->floor_k(x,1)>=y:g.p[i].column(x).eval(y)<=0);
@@ -729,11 +1025,14 @@ struct Arc {
     Z scaled(ll x,Z k) const {
         Z a=p.eval(x), b=q.eval(x);
         if(!s) return fd(k*a,b);
-        Z g=gcdz(k,b);
-        k=k/g; b=b/g;
+        if(b!=1) {
+            Z g=k%b==0?b:gcdz(k,b);
+            k=k/g; b=b/g;
+        }
         Z t=d.eval(x)*k*k, z=detail::isqrt(t);
         if(s<0) z=-z-(z*z!=t);
-        return fd(k*a+z,b);
+        if(a!=0) z+=k*a;
+        return b==1?z:fd(z,b);
     }
     int cmp(ll x,const Arc& v,ll y,Z shift=0) const {
         Z u=q.eval(x),w=v.q.eval(y);
@@ -912,10 +1211,96 @@ template<bool M> Sums single_oracle(Program& g,Box b) {
     part(b.xl,pivot,!cv); part(pivot,b.xr+1,cv);
     return right?ans:whole-ans;
 }
+// Clip one line directly. This avoids AST compilation, hull construction
+// and repeated intersection searches for a single half-plane.
+template<bool M> Sums plane(Z a,Z h,Z c,Box b) {
+    ll l=b.xl,r=b.xr+1;
+    auto rect=[&](ll i,ll j)->Sums {
+        if(i>=j) return {};
+        if constexpr(!M) return {(Z(j)-i)*(Z(b.yr)-b.yl+1),0,0};
+        return line<M>(i,j,0,b.yr,1)-line<M>(i,j,0,Z(b.yl)-1,1);
+    };
+    auto clamp_x=[&](Z x){return x<=l?l:x>=r?r:static_cast<ll>(x);};
+    if(h==0) {
+        if(a==0) return c<=0?rect(l,r):Sums{};
+        if(a>0) return rect(l,clamp_x(fd(-c,a)+1));
+        return rect(clamp_x(-fd(c,a)),r);
+    }
+    bool invert=h<0;
+    if(invert) {a=-a;h=-h;c=1-c;}
+    // floor((-a*x-c)/h) splits into empty, partial and full columns.
+    auto cut=[&](ll y) {
+        Z t=h*y+c;
+        if(a==0) return t<=0?l:r;
+        // a<0: first non-empty. a>0: first empty.
+        if(a<0) return clamp_x(-fd(t,a));
+        return clamp_x(fd(-t,a)+1);
+    };
+    ll i=cut(b.yl),j=cut(b.yr);
+    Sums z=a<=0?rect(j,r):rect(l,j);
+    if(a>0) std::swap(i,j);
+    if(i<j) {
+        z+=line<M>(i,j,-a,-a*i-c,h);
+        if constexpr(M) z+=-line<M>(i,j,0,Z(b.yl)-1,1);
+        else z.count-=(Z(j)-i)*(Z(b.yl)-1);
+    }
+    return invert?rect(l,r)-z:z;
+}
+template<bool M> Sums plane(const Poly& t,Box b) {
+    return plane<M>(t.at(1,0),t.at(0,1),t.at(0,0),b);
+}
+// If the query box and an axis-aligned ellipse share an integral centre,
+// compute the positive quadrant once. Axis points need separate weights.
+inline Sums symmetric_ellipse(Z a,Z b,Z c,ll xlim,ll ylim,ll cx,ll cy) {
+    if(c<0) return {};
+    auto bound=[](Z r,ll cap) {
+        if(r>=Z(cap)*cap) return cap;
+        return static_cast<ll>(detail::isqrt(r));
+    };
+    ll w=bound(c/a,xlim),h=bound(c/b,ylim);
+    ll full=bound((c-b*h*h)/a,w);
+    Z quadrant=Z(full)*h;
+    auto rad=[&](ll x) {return c-a*x*x;};
+    auto scaled=[&](ll x,Z k) {
+        Z t=rad(x)*k*k;
+        return detail::isqrt(b==1?t:t/b);
+    };
+    auto diff=[&](ll x,ll y,Z dy) {
+        // Compare sqrt(rad(y)) - dy*sqrt(b) with sqrt(rad(x)).
+        if(dy>=0) return -1;
+        Z t=rad(y);
+        return one(t+dy*dy*b-rad(x),-2*dy,t*b);
+    };
+    if(full<w) quadrant+=curve<false>(full+1,w+1,Shape::concave,scaled,diff).count;
+    Z n=4*quadrant+2*Z(w)+2*Z(h)+1;
+    return {n,n*cx,n*cy};
+}
 template<bool M> Sums solve(const Region& f,Box b,Engine mode) {
     if(b.empty()) return {};
     b.check();
-    Program g(f);
+    if(mode==Engine::automatic && f.root->op=='p' && !f.root->oracle) {
+        auto& t=f.root->p;
+        if(f.root->surd) return plane<M>(f.root->surd->reduce(t,b),b);
+        if(t.linear()) return plane<M>(t,b);
+        if(t.c.size()<=5 && (b.xr-b.xl)%2==0 && (b.yr-b.yl)%2==0 &&
+           t.at(2,0)>0 && t.at(0,2)>0 && t.at(1,1)==0 && t.supported()) {
+            ll cx=std::midpoint(b.xl,b.xr),cy=std::midpoint(b.yl,b.yr);
+            Z a=t.at(2,0),h=t.at(0,2);
+            if(t.at(1,0)==-2*a*cx && t.at(0,1)==-2*h*cy) {
+                Z c=a*cx*cx+h*cy*cy-t.at(0,0);
+                return symmetric_ellipse(a,h,c,b.xr-cx,b.yr-cy,M?cx:0,M?cy:0);
+            }
+        }
+        // A homogeneous conic in a single quadrant reduces to a line.
+        if(t.c.size()==2 && t.at(2,0)<0 && t.at(0,2)>0 &&
+           (b.xl>=0 || b.xr<=0) && (b.yl>=0 || b.yr<=0)) {
+            Z u=-t.at(2,0),v=t.at(0,2),g=gcdz(u,v);
+            u=u/g; v=v/g;
+            auto [p,q]=sqrt_ratio(u*v,std::max(absz(Z(b.xl)),absz(Z(b.xr))));
+            return plane<M>(b.xl>=0?-p:p,b.yl>=0?q*v:-q*v,0,b);
+        }
+    }
+    Program g(f,b);
     if(g.custom && g.p.size()==1 && mode!=Engine::columns) return single_oracle<M>(g,b);
     if(mode==Engine::automatic) {
         Linear lin(b);
@@ -958,16 +1343,18 @@ inline Z count_2cnf(const Region& f,Box b) {
     if(b.empty()) return 0;
     b.check();
     detail::Linear lin(b);
-    if(!lin.compile(detail::Program(f))) throw std::invalid_argument("expected linear 2-CNF");
+    if(!lin.compile(detail::Program(f,b))) throw std::invalid_argument("expected linear 2-CNF");
     return lin.solve<false>().count;
 }
 inline Z count_halfplanes(const Region& f,Box b) {
     if(b.empty()) return 0;
     b.check();
     detail::Linear lin(b);
-    if(!lin.compile(detail::Program(f)) || !lin.units || lin.complement)
+    if(!lin.compile(detail::Program(f,b)) || !lin.units || lin.complement)
         throw std::invalid_argument("expected intersection of half-planes");
     return lin.solve<false>().count;
 }
 }
+using fast::count_halfplanes;
+using fast::count_2cnf;
 } // lattice
