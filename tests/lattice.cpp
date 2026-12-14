@@ -76,6 +76,45 @@ int main() {
     catch (const std::invalid_argument&) {}
     const Z scale=1000000000000000000LL;
 
+
+    // Wide, curved input: compare the sweep to an exact independent column count.
+    constexpr ll radius=1000;
+    Z circle_count=0;
+    for (ll i=-radius; i<=radius; ++i) {
+        ll lo=0,hi=radius+1;
+        while (hi-lo>1) {
+            ll mid=(lo+hi)/2;
+            if (i*i+mid*mid<=radius*radius) lo=mid;
+            else hi=mid;
+        }
+        circle_count+=2*lo+1;
+    }
+    assert(count_points(sq(x)+sq(y)<=radius*radius,{-radius,radius,-radius,radius})==circle_count);
+
+    std::mt19937 rng(93);
+    auto coeff=[&]()->ll{return int(rng()%9)-4;};
+    for (int t=0; t<320; ++t) {
+        ll a=coeff(),c=coeff(),d=coeff(),e=coeff(),g=coeff(),h=coeff();
+        ll j=coeff(),k=coeff(),m=coeff(),n=coeff(),p=coeff(),q=coeff();
+        auto r1=a*sq(x)+c*x*y+d*sq(y)+e*x+g*y<=h;
+        auto r2=j*sq(x)+k*x*y+m*sq(y)+n*x+p*y<=q;
+        auto r=(r1 || r2) && !(r1 && r2);
+        auto s=brute(b,[&](ll i,ll z){
+            return (a*i*i+c*i*z+d*z*z+e*i+g*z<=h)!=(j*i*i+k*i*z+m*z*z+n*i+p*z<=q);
+        });
+        verify(r,b,s,Engine::curves);
+        verify(r,b,s,Engine::columns);
+        for (ll mod:{-5LL,3LL}) {
+            Z line=0, quad=0;
+            for (ll i=-30; i<25; ++i) {
+                line+=floor_div(a*i+c,mod);
+                quad+=floor_div(a*i*i+c*i+d,mod);
+            }
+            assert(fast::floor_sum(-30,25,a,c,mod)==line);
+            assert(fast::quadratic_floor_sum(-30,25,a,c,d,mod)==quad);
+        }
+    }
+
     // An irrational coefficient may multiply any affine expression. Include
     // negative axes, zero ties, strict comparisons and two fields in one region.
     auto root=sqrt_expr(2);
@@ -126,6 +165,7 @@ int main() {
         Box box(1,n,1,31623*n);
         Z v=sqrt_floor_sum(1,n+1,d);
         assert(v%998244353==answer);
+        assert(floor_sum(1,n+1,sqrt_expr(d)*x)==v);
         assert(count_points(y<=sqrt_expr(d)*x,box)==v);
         assert(count_points(y*y<=d*x*x,box)==v);
     }
@@ -144,9 +184,9 @@ int main() {
     try { (void)(bigger*bigger); assert(false); } catch(const std::overflow_error&) {}
     Z edge=1;
     for(int k=0;k<254;++k) edge*=2;
-    Z low=-edge-edge, high=edge+(edge-1);
-    assert(low/2==-edge && high/edge==1 && high%edge==edge-1);
-    try { (void)(high+1); assert(false); } catch(const std::overflow_error&) {}
+    Z low=-edge-edge, maximum=edge+(edge-1);
+    assert(low/2==-edge && maximum/edge==1 && maximum%edge==edge-1);
+    try { (void)(maximum+1); assert(false); } catch(const std::overflow_error&) {}
     try { (void)(low-1); assert(false); } catch(const std::overflow_error&) {}
     try { (void)(-low); assert(false); } catch(const std::overflow_error&) {}
     try { (void)(low/-1); assert(false); } catch(const std::overflow_error&) {}
@@ -162,45 +202,6 @@ int main() {
         Z want=0;
         for(ll i=l;i<r;++i) want+=floor_div(u*i*i+v*i+w,m);
         assert(quadratic_floor_sum(l,r,u,v,w,m)==want);
-    }
-
-
-    // Wide, curved input: compare the sweep to an exact independent column count.
-    constexpr ll radius=1000;
-    Z circle_count=0;
-    for (ll i=-radius; i<=radius; ++i) {
-        ll lo=0,hi=radius+1;
-        while (hi-lo>1) {
-            ll mid=(lo+hi)/2;
-            if (i*i+mid*mid<=radius*radius) lo=mid;
-            else hi=mid;
-        }
-        circle_count+=2*lo+1;
-    }
-    assert(count_points(sq(x)+sq(y)<=radius*radius,{-radius,radius,-radius,radius})==circle_count);
-
-    std::mt19937 rng(93);
-    auto coeff=[&]()->ll{return int(rng()%9)-4;};
-    for (int t=0; t<320; ++t) {
-        ll a=coeff(),c=coeff(),d=coeff(),e=coeff(),g=coeff(),h=coeff();
-        ll j=coeff(),k=coeff(),m=coeff(),n=coeff(),p=coeff(),q=coeff();
-        auto r1=a*sq(x)+c*x*y+d*sq(y)+e*x+g*y<=h;
-        auto r2=j*sq(x)+k*x*y+m*sq(y)+n*x+p*y<=q;
-        auto r=(r1 || r2) && !(r1 && r2);
-        auto s=brute(b,[&](ll i,ll z){
-            return (a*i*i+c*i*z+d*z*z+e*i+g*z<=h)!=(j*i*i+k*i*z+m*z*z+n*i+p*z<=q);
-        });
-        verify(r,b,s,Engine::curves);
-        verify(r,b,s,Engine::columns);
-        for (ll mod:{-5LL,3LL}) {
-            Z line=0, quad=0;
-            for (ll i=-30; i<25; ++i) {
-                line+=floor_div(a*i+c,mod);
-                quad+=floor_div(a*i*i+c*i+d,mod);
-            }
-            assert(fast::floor_sum(-30,25,a,c,mod)==line);
-            assert(fast::quadratic_floor_sum(-30,25,a,c,d,mod)==quad);
-        }
     }
 
 #ifndef EEZ_LATTICE_BIGINT
