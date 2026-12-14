@@ -5,7 +5,7 @@ documentation_of: ../../geometry/lattice.hpp
 
 有限の長方形内で、論理式を満たす整数点の個数と座標和を求める。判定は整数演算のみで、浮動小数点による境界の丸め誤差はない。
 
-## 目的から選ぶ API
+## API
 
 すべて `#include "geometry/lattice.hpp"` と `using namespace lattice;` で利用できる。**総和は半開区間 `[l,r)`、Box は両端を含む**。総和の戻り値は `Z`。負の分子・分母でも数学的な床を取る。
 
@@ -21,22 +21,15 @@ documentation_of: ../../geometry/lattice.hpp
 | 一点の判定 | `contains(region,x,y)` | bool |
 | 一次式の専用経路を指定 | `count_halfplanes(region,box)` / `count_2cnf(region,box)` | 対象外の構文は例外 |
 
-従来の `fast::floor_sum`、`fast::quadratic_floor_sum`、`fast::count_halfplanes`、`count_2cnf` は同一の関数を指す。名前空間で速度は変わらない。一次の床関数和は Euclid 型で $O(\log(2+|m|))$ 回の整数演算。
+従来の `fast::floor_sum`、`fast::quadratic_floor_sum`、`fast::count_halfplanes`、`fast::count_2cnf` は、`fast::` を省略してもそれぞれ同じ関数を呼び出す。名前空間で速度は変わらない。一次の床関数和は Euclid 型で $O(\log(2+|m|))$ 回の整数演算。
 
 ## 二次無理数を含む一次式
 
-[ABC488 G](https://atcoder.jp/contests/abc488/tasks/abc488_g) で求める $\sum_{i=1}^N\lfloor i\sqrt A\rfloor$ は以下のどれでも計算できる。点数だけ欲しいときは最初の方法が最短。
+`sqrt_expr(D)` を使うと、平方根を含む係数を比較式や床関数和に指定できる。
 
 ```cpp
 using namespace lattice;
-ll N = 98451415, A = 98024157;
 auto x = X(), y = Y();
-auto u = sqrt_floor_sum(1, N+1, A);
-auto v = floor_sum(1, N+1, sqrt_expr(A)*x);
-auto region = y <= sqrt_expr(A)*x;
-auto w = count_points(region, Box(1, N, 1, 31623LL*N)); // A <= 10^9
-// u == v && v == w, u % 998244353 == 491362497
-
 auto p = (sqrt_expr(2)+1)*x + (2-sqrt_expr(2))*y <= 3*sqrt_expr(2)+4;
 auto q = y > sqrt_expr(3)*x;
 auto n = count_points(p && q, {-1000,1000,-1000,1000});
