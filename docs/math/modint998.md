@@ -1,6 +1,6 @@
 ---
 title: modint998
-documentation_of: ../../math/modint998.hpp
+documentation_of: ../../fast/math/modint998.hpp
 ---
 
 ## 概要
@@ -15,7 +15,7 @@ C++20以降を必要とする。
 
 ```cpp
 #include <iostream>
-#include "math/modint998.hpp"
+#include "fast/math/modint998.hpp"
 
 int main() {
     modint998 a, b;

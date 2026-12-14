@@ -1,6 +1,6 @@
 ---
 title: 格子点の数え上げ
-documentation_of: ../../geometry/lattice.hpp
+documentation_of: ../../fast/geometry/lattice.hpp
 ---
 
 有限の長方形内で、論理式を満たす整数点の個数と座標和を求める。<br>
@@ -9,7 +9,7 @@ documentation_of: ../../geometry/lattice.hpp
 ## API
 
 ```cpp
-#include "geometry/lattice.hpp"
+#include "fast/geometry/lattice.hpp"
 using namespace lattice;
 ```
 
@@ -107,7 +107,7 @@ $Q=0$ の点では $P$ だけで判定できる。
 
 ```cpp
 #include <iostream>
-#include "geometry/lattice.hpp"
+#include "fast/geometry/lattice.hpp"
 
 int main() {
     using namespace lattice;
@@ -271,7 +271,7 @@ GCC / Clang の C++20 で使える。AVX2 は不要。<br>
 
 ```cpp
 #define EEZ_LATTICE_BIGINT
-#include "geometry/lattice.hpp"
+#include "fast/geometry/lattice.hpp"
 ```
 
 複数の翻訳単位で使う場合は定義をそろえる。<br>

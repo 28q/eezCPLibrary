@@ -1,20 +1,25 @@
 # eez CP Library
 
-C++ の競技プログラミングライブラリ。**普段使いの短い実装**と**速度特化の実装**は別ファイルです。必要な方だけを取り込めます。
+C++ の競技プログラミングライブラリ。短くて普段使いしやすい実装は `daily/<category>/`、速度特化・専門機能の実装は `fast/<category>/` にあります。`daily/` は `fast/` に依存しません。
 
-| 用途 | 普段使い（`eez::daily`） | 速度特化（従来のAPI） |
+新しいコードでは下表のパスを使ってください。従来のパスからの `#include` も互換ヘッダで引き続き使えます。
+
+| 用途 | 普段使い（`daily/`） | 速度特化・専門機能（`fast/`） |
 | --- | --- | --- |
-| 998244353 の畳み込み | [`daily/ntt998.hpp`](daily/ntt998.hpp) | [`convolution/ntt998.hpp`](convolution/ntt998.hpp) |
-| FPS 逆元・線形漸化式 | [`daily/fps998.hpp`](daily/fps998.hpp) | [`fps/fps998.hpp`](fps/fps998.hpp)・[`fps/BostanMori.hpp`](fps/BostanMori.hpp) |
-| バッファ付き入出力 | [`daily/fastio.hpp`](daily/fastio.hpp) | [`IO/fastio_unsafe.hpp`](IO/fastio_unsafe.hpp) |
+| 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
+| FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp) |
+| バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
+| データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
+| 数論 | — | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
+| 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い
 
 C++20。AVX2 や特別なコンパイルフラグは不要です。NTT と入出力は各1枚で完結し、FPS は普段使いの NTT だけを読み込みます。速度特化版を内部で呼び出すことはありません。
 
 ```cpp
-#include "daily/ntt998.hpp"
-#include "daily/fastio.hpp"
+#include "daily/convolution/ntt998.hpp"
+#include "daily/io/fastio.hpp"
 
 int main() {
     eez::daily::fastio io;
@@ -35,11 +40,11 @@ int main() {
 - **畳み込み:** 整数 vector なら `convolution_mod(a, b)`、専用の `mint` 列なら `convolution(a, b)` / `square(a)`。結果長は最大 \(2^{23}\)。空入力なら空を返します。
 - **FPS:** `eez::daily::fps998::inv(f, n)` は逆数の先頭 `n` 項（最大 \(2^{22}\)）。`linear_recurrence(a, c, k)` は初期値 `a` と係数 `c` から 0-index の第 `k` 項を返します。`c[0]` が直前の項に掛かる係数です。
 - **入出力:** `read(x, y)` は64ビット以下の整数型（`bool` や `char` を除く）と `std::string` の空白区切り入力に対応します。EOF・不正な値・範囲外では `false`。 `print(x, y)` は空白区切り＋改行。バッチ実行向けです。対話問題には使わないでください。
-- 単純な提出ならこの版から。より広い型の入出力が必要なら [`IO/fastio_safe.hpp`](IO/fastio_safe.hpp) もあります。
+- 単純な提出ならこの版から。より広い型の入出力が必要なら [`fast/io/fastio_safe.hpp`](fast/io/fastio_safe.hpp) もあります。
 
 ## 速度特化
 
-従来のヘッダ・型・API は変更していません。SIMD版は対応する x86 CPU とリポジトリの [verify 用フラグ](.verify-helper/config.toml) を使ってください。巨大な畳み込み、アライン済みバッファの再利用、入出力をまとめた処理には [従来の NTT API](docs/convolution/ntt998.md) を使います。普段使いの `mint` と従来の Montgomery 型は別型です。意図して併用する場合は `val()` を通して値を変換してください。
+ヘッダの配置を変えていますが、名前空間・型・APIは従来どおりです。SIMD版は対応する x86 CPU とリポジトリの [verify 用フラグ](.verify-helper/config.toml) を使ってください。巨大な畳み込み、アライン済みバッファの再利用、入出力をまとめた処理には [従来の NTT API](docs/convolution/ntt998.md) を使います。普段使いの `mint` と従来の Montgomery 型は別型です。意図して併用する場合は `val()` を通して値を変換してください。
 
 ## 幾何
 

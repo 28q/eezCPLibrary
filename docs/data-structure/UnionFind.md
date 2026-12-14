@@ -1,6 +1,6 @@
 ---
 title: UnionFind
-documentation_of: ../../data-structure/UnionFind.hpp
+documentation_of: ../../daily/data-structure/UnionFind.hpp
 ---
 
 ## 概要
@@ -15,7 +15,7 @@ documentation_of: ../../data-structure/UnionFind.hpp
 #include <vector>
 using namespace std;
 
-#include "data-structure/UnionFind.hpp"
+#include "daily/data-structure/UnionFind.hpp"
 
 UnionFind uf(5);
 uf.merge(0, 1);

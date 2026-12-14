@@ -2,8 +2,15 @@
 #include <cstdint>
 #include <limits>
 #include <random>
+// Check that the categorized headers and former include paths coexist.
+#include "../daily/convolution/ntt998.hpp"
+#include "../daily/data-structure/UnionFind.hpp"
+#include "../daily/io/fastio.hpp"
 #include "../daily/fastio.hpp"
 #include "../daily/fps998.hpp"
+#include "../daily/ntt998.hpp"
+#include "../data-structure/UnionFind.hpp"
+#include "../daily/fps/fps998.hpp"
 
 namespace nt = eez::daily::ntt998;
 namespace fps = eez::daily::fps998;
@@ -19,6 +26,8 @@ static fps::poly naive(std::span<const mint> a, std::span<const mint> b) {
 }
 
 int main() {
+    UnionFind dsu(3);
+    assert(dsu.merge(0,1) && dsu.same(0,1) && !dsu.same(0,2));
     assert(mint{-1}.val() == nt::mod - 1);
     assert(mint{std::numeric_limits<std::int64_t>::min()} == mint{532218398});
     assert((nt::convolution_mod(std::vector<int>{-1, 2}, std::vector<unsigned>{3, 5})

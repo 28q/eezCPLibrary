@@ -1,9 +1,9 @@
 name: Lattice counting
 on:
   push:
-    paths: ["geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
+    paths: ["fast/geometry/lattice.hpp", "geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
   pull_request:
-    paths: ["geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
+    paths: ["fast/geometry/lattice.hpp", "geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
 permissions:
   contents: read
 

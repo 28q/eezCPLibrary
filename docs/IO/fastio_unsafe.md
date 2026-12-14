@@ -1,6 +1,6 @@
 ---
 title: fastio_unsafe
-documentation_of: ../../IO/fastio_unsafe.hpp
+documentation_of: ../../fast/io/fastio_unsafe.hpp
 ---
 
 ## 用途
@@ -14,7 +14,7 @@ documentation_of: ../../IO/fastio_unsafe.hpp
 
 ```cpp
 #define FASTIO_UNSAFE_BLOCK_LOG 13
-#include "IO/fastio_unsafe.hpp"
+#include "fast/io/fastio_unsafe.hpp"
 ```
 
 ## 基本的な使い方
