@@ -1,3 +1,5 @@
+#include <chrono>
+#include <iostream>
 #include "../geometry/lattice.hpp"
 #include <cassert>
 #include <random>
@@ -118,4 +120,33 @@ int main() {
             assert(fast::quadratic_floor_sum(-30,25,a,c,d,mod)==quad);
         }
     }
+
+#ifndef EEZ_LATTICE_BIGINT
+    // Deterministic smoke benchmark. Check the result, never gate on runner speed.
+    auto measure=[](const char* name,auto work) {
+        auto start=std::chrono::steady_clock::now();
+        Z z=work();
+        auto us=std::chrono::duration_cast<std::chrono::microseconds>(
+            std::chrono::steady_clock::now()-start).count();
+        std::cout<<name<<" "<<us<<" us, checksum "<<str(z)<<std::endl;
+    };
+    measure("affine",[] {
+        std::mt19937 r(724);
+        Z z=0;
+        for(int i=0;i<200000;++i) {
+            ll a=r()%1000000000+1;
+            z+=fast::floor_sum(1,1000000001,a,-241,1000000007);
+        }
+        return z;
+    });
+    measure("region",[&] {
+        Z z=0;
+        for(ll i=1;i<=30000;++i)
+            z+=count_points(23*y<=i*x+41,{-3000,3000,-10000,10000});
+        return z;
+    });
+    measure("circle",[&] {
+        return count_points(sq(x)+sq(y)<=1000000000000LL,{-1000000,1000000,-1000000,1000000});
+    });
+#endif
 }
