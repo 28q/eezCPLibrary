@@ -1,0 +1,30 @@
+name: Lattice counting
+on:
+  push:
+    paths: ["geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
+  pull_request:
+    paths: ["geometry/lattice.hpp", "tests/lattice.cpp", ".github/workflows/lattice.yml"]
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - cxx: g++
+            flags: ""
+          - cxx: clang++
+            flags: ""
+          - cxx: g++
+            flags: "-DEEZ_LATTICE_BIGINT"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers
+        if: matrix.flags != ''
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Compare with brute force
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror ${{ matrix.flags }} tests/lattice.cpp -o /tmp/eez-lattice
+          /tmp/eez-lattice
