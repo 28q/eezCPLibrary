@@ -710,9 +710,9 @@ data:
   timestamp: '2026-11-24 15:26:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp
-  - verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
   - verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp
+  - verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
+  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp
 documentation_of: IO/fastio_safe.hpp
 layout: document
 title: fastio_safe
