@@ -6,7 +6,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: IO/fastio_safe.hpp
       title: fastio_safe
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: IO/fastio_unsafe.hpp
       title: fastio_unsafe
   - name: convolution
@@ -14,6 +14,17 @@ data:
     - icon: ':heavy_check_mark:'
       path: convolution/ntt998.hpp
       title: ntt998
+  - name: daily
+    pages:
+    - icon: ':warning:'
+      path: daily/fastio.hpp
+      title: daily/fastio.hpp
+    - icon: ':warning:'
+      path: daily/fps998.hpp
+      title: daily/fps998.hpp
+    - icon: ':warning:'
+      path: daily/ntt998.hpp
+      title: daily/ntt998.hpp
   - name: data-structure
     pages:
     - icon: ':warning:'
@@ -40,9 +51,14 @@ data:
       title: fps/detail/fps998_inv_ntt.hpp
   - name: math
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: math/modint998.hpp
       title: modint998
+  - name: tests
+    pages:
+    - icon: ':warning:'
+      path: tests/daily.cpp
+      title: tests/daily.cpp
   verificationCategories:
   - name: .
     pages:
@@ -84,12 +100,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
   - name: verify/verify-yosupo-math
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
 layout: toppage
