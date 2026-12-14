@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: data-structure/UnionFind.hpp
+    path: daily/data-structure/UnionFind.hpp
     title: UnionFind
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
@@ -26,18 +26,20 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ data-structure/UnionFind.hpp: line 2: #pragma once found in a non-first line\n"
+    \ daily/data-structure/UnionFind.hpp: line 2: #pragma once found in a non-first\
+    \ line\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/unionfind\"\n#include<bits/stdc++.h>\n\
-    using namespace std;\n\n#include\"../../data-structure/UnionFind.hpp\"\n\nint\
-    \ main(){\n\tcin.tie(0)->ios::sync_with_stdio(0);\n\tint N,Q;\n\tcin >> N >> Q;\n\
-    \tUnionFind uf(N);\n\tfor(;Q--;){\n\t\tint t,u,v;\n\t\tcin >> t >> u >> v;\n\t\
-    \tif(t==0) uf.merge(u,v);\n\t\telse cout << uf.same(u,v) << '\\n';\n\t}\n}\n"
+    using namespace std;\n\n#include\"../../daily/data-structure/UnionFind.hpp\"\n\
+    \nint main(){\n\tcin.tie(0)->ios::sync_with_stdio(0);\n\tint N,Q;\n\tcin >> N\
+    \ >> Q;\n\tUnionFind uf(N);\n\tfor(;Q--;){\n\t\tint t,u,v;\n\t\tcin >> t >> u\
+    \ >> v;\n\t\tif(t==0) uf.merge(u,v);\n\t\telse cout << uf.same(u,v) << '\\n';\n\
+    \t}\n}\n"
   dependsOn:
-  - data-structure/UnionFind.hpp
+  - daily/data-structure/UnionFind.hpp
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
   requiredBy: []
-  timestamp: '2026-11-24 15:26:04+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp

@@ -3,17 +3,27 @@ data:
   libraryCategories:
   - name: IO
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: IO/fastio_safe.hpp
-      title: fastio_safe
-    - icon: ':heavy_check_mark:'
+      title: IO/fastio_safe.hpp
+    - icon: ':warning:'
       path: IO/fastio_unsafe.hpp
-      title: fastio_unsafe
+      title: IO/fastio_unsafe.hpp
   - name: convolution
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: convolution/ntt998.hpp
-      title: ntt998
+      title: convolution/ntt998.hpp
+  - name: daily/convolution
+    pages:
+    - icon: ':warning:'
+      path: daily/convolution/ntt998.hpp
+      title: daily/convolution/ntt998.hpp
+  - name: daily/data-structure
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/UnionFind.hpp
+      title: UnionFind
   - name: daily
     pages:
     - icon: ':warning:'
@@ -25,40 +35,94 @@ data:
     - icon: ':warning:'
       path: daily/ntt998.hpp
       title: daily/ntt998.hpp
+  - name: daily/fps
+    pages:
+    - icon: ':warning:'
+      path: daily/fps/fps998.hpp
+      title: daily/fps/fps998.hpp
+  - name: daily/io
+    pages:
+    - icon: ':warning:'
+      path: daily/io/fastio.hpp
+      title: daily/io/fastio.hpp
   - name: data-structure
     pages:
     - icon: ':warning:'
       path: data-structure/DynamicWaveletMatrix.hpp
       title: data-structure/DynamicWaveletMatrix.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: data-structure/UnionFind.hpp
-      title: UnionFind
-  - name: fps
+      title: data-structure/UnionFind.hpp
+  - name: fast/convolution
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/convolution/ntt998.hpp
+      title: ntt998
+  - name: fast/data-structure
+    pages:
+    - icon: ':warning:'
+      path: fast/data-structure/DynamicWaveletMatrix.hpp
+      title: fast/data-structure/DynamicWaveletMatrix.hpp
+  - name: fast/fps
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/fps/BostanMori.hpp
+      title: fast/fps/BostanMori.hpp
+    - icon: ':heavy_check_mark:'
+      path: fast/fps/fps998.hpp
+      title: fast/fps/fps998.hpp
+  - name: fast/fps/detail
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/fps/detail/fps998_inv.hpp
+      title: fast/fps/detail/fps998_inv.hpp
+    - icon: ':heavy_check_mark:'
+      path: fast/fps/detail/fps998_inv_ntt.hpp
+      title: fast/fps/detail/fps998_inv_ntt.hpp
+  - name: fast/geometry
+    pages:
+    - icon: ':warning:'
+      path: fast/geometry/lattice.hpp
+      title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
+  - name: fast/io
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/io/fastio_safe.hpp
+      title: fastio_safe
+    - icon: ':question:'
+      path: fast/io/fastio_unsafe.hpp
+      title: fastio_unsafe
+  - name: fast/math
+    pages:
+    - icon: ':x:'
+      path: fast/math/modint998.hpp
+      title: modint998
+  - name: fps
+    pages:
+    - icon: ':warning:'
       path: fps/BostanMori.hpp
       title: fps/BostanMori.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: fps/fps998.hpp
       title: fps/fps998.hpp
   - name: fps/detail
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: fps/detail/fps998_inv.hpp
       title: fps/detail/fps998_inv.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: fps/detail/fps998_inv_ntt.hpp
       title: fps/detail/fps998_inv_ntt.hpp
   - name: geometry
     pages:
     - icon: ':warning:'
       path: geometry/lattice.hpp
-      title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
+      title: geometry/lattice.hpp
   - name: math
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':warning:'
       path: math/modint998.hpp
-      title: modint998
+      title: math/modint998.hpp
   - name: tests
     pages:
     - icon: ':warning:'
@@ -108,12 +172,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
   - name: verify/verify-yosupo-math
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':x:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
 layout: toppage

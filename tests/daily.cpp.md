@@ -2,14 +2,29 @@
 data:
   _extendedDependsOn:
   - icon: ':warning:'
+    path: daily/convolution/ntt998.hpp
+    title: daily/convolution/ntt998.hpp
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/UnionFind.hpp
+    title: UnionFind
+  - icon: ':warning:'
     path: daily/fastio.hpp
     title: daily/fastio.hpp
+  - icon: ':warning:'
+    path: daily/fps/fps998.hpp
+    title: daily/fps/fps998.hpp
   - icon: ':warning:'
     path: daily/fps998.hpp
     title: daily/fps998.hpp
   - icon: ':warning:'
+    path: daily/io/fastio.hpp
+    title: daily/io/fastio.hpp
+  - icon: ':warning:'
     path: daily/ntt998.hpp
     title: daily/ntt998.hpp
+  - icon: ':warning:'
+    path: data-structure/UnionFind.hpp
+    title: data-structure/UnionFind.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
@@ -29,15 +44,20 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/fastio.hpp: line 2: #pragma once found in a non-first line\n"
+    \ daily/convolution/ntt998.hpp: line 2: #pragma once found in a non-first line\n"
   code: "#include <cassert>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
-    #include \"../daily/fastio.hpp\"\n#include \"../daily/fps998.hpp\"\n\nnamespace\
-    \ nt = eez::daily::ntt998;\nnamespace fps = eez::daily::fps998;\nusing nt::mint;\n\
-    using nt::usize;\n\nstatic fps::poly naive(std::span<const mint> a, std::span<const\
-    \ mint> b) {\n    if (a.empty() || b.empty()) return {};\n    fps::poly r(a.size()\
-    \ + b.size() - 1);\n    for (usize i = 0; i < a.size(); ++i)\n        for (usize\
-    \ j = 0; j < b.size(); ++j) r[i+j] += a[i] * b[j];\n    return r;\n}\n\nint main()\
-    \ {\n    assert(mint{-1}.val() == nt::mod - 1);\n    assert(mint{std::numeric_limits<std::int64_t>::min()}\
+    // Check that the categorized headers and former include paths coexist.\n#include\
+    \ \"../daily/convolution/ntt998.hpp\"\n#include \"../daily/data-structure/UnionFind.hpp\"\
+    \n#include \"../daily/io/fastio.hpp\"\n#include \"../daily/fastio.hpp\"\n#include\
+    \ \"../daily/fps998.hpp\"\n#include \"../daily/ntt998.hpp\"\n#include \"../data-structure/UnionFind.hpp\"\
+    \n#include \"../daily/fps/fps998.hpp\"\n\nnamespace nt = eez::daily::ntt998;\n\
+    namespace fps = eez::daily::fps998;\nusing nt::mint;\nusing nt::usize;\n\nstatic\
+    \ fps::poly naive(std::span<const mint> a, std::span<const mint> b) {\n    if\
+    \ (a.empty() || b.empty()) return {};\n    fps::poly r(a.size() + b.size() - 1);\n\
+    \    for (usize i = 0; i < a.size(); ++i)\n        for (usize j = 0; j < b.size();\
+    \ ++j) r[i+j] += a[i] * b[j];\n    return r;\n}\n\nint main() {\n    UnionFind\
+    \ dsu(3);\n    assert(dsu.merge(0,1) && dsu.same(0,1) && !dsu.same(0,2));\n  \
+    \  assert(mint{-1}.val() == nt::mod - 1);\n    assert(mint{std::numeric_limits<std::int64_t>::min()}\
     \ == mint{532218398});\n    assert((nt::convolution_mod(std::vector<int>{-1, 2},\
     \ std::vector<unsigned>{3, 5})\n            == std::vector<int>{int(nt::mod -\
     \ 3), 1, 10}));\n    std::mt19937_64 rng(42);\n    for (usize n : {0, 1, 2, 31,\
@@ -73,13 +93,18 @@ data:
     \ out) == actual.size());\n    assert(actual == expected && std::fgetc(out) ==\
     \ EOF);\n    std::fclose(in);\n    std::fclose(out);\n}\n"
   dependsOn:
+  - daily/convolution/ntt998.hpp
+  - daily/data-structure/UnionFind.hpp
+  - daily/io/fastio.hpp
   - daily/fastio.hpp
   - daily/fps998.hpp
+  - daily/fps/fps998.hpp
   - daily/ntt998.hpp
+  - data-structure/UnionFind.hpp
   isVerificationFile: false
   path: tests/daily.cpp
   requiredBy: []
-  timestamp: '2026-12-14 18:36:47+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily.cpp

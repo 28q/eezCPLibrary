@@ -1,6 +1,9 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/io/fastio.hpp
+    title: daily/io/fastio.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/daily.cpp
@@ -10,8 +13,7 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links:
-    - https://github.com/28q/eezCPLibrary
+    links: []
   bundledCode: "Traceback (most recent call last):\n  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
@@ -19,58 +21,26 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
     , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
     \ \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
+    , line 401, in update\n    self.update(self._resolve(pathlib.Path(included), included_from=path))\n\
+    \    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
+    \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/fastio.hpp: line 2: #pragma once found in a non-first line\n"
-  code: "// eez CP Library: https://github.com/28q/eezCPLibrary\n#pragma once\n#include\
-    \ <charconv>\n#include <concepts>\n#include <cstdio>\n#include <string>\n#include\
-    \ <string_view>\n#include <type_traits>\n\nnamespace eez::daily {\ntemplate<class\
-    \ T>\nconcept io_integer = std::integral<T> && sizeof(T) <= sizeof(unsigned long\
-    \ long)\n    && !std::same_as<T, char> && requires(char* p, T& x) {\n        std::from_chars(p,\
-    \ p, x);\n        std::to_chars(p, p, x);\n    };\n\nclass fastio {\n    static\
-    \ constexpr std::size_t block = 1 << 15;\n    std::FILE *in, *out;\n    unsigned\
-    \ char ibuf[block];\n    char obuf[block];\n    std::size_t pos = 0, end = 0,\
-    \ used = 0;\n    bool good = true;\n    int get() {\n        if (pos == end) {\n\
-    \            end = std::fread(ibuf, 1, block, in);\n            pos = 0;\n   \
-    \         if (!end) return EOF;\n        }\n        return ibuf[pos++];\n    }\n\
-    \    static bool space(int c) { return c == ' ' || (c >= '\\t' && c <= '\\r');\
-    \ }\n    int first() { int c; do c = get(); while (space(c)); return c; }\n  \
-    \  bool drain() {\n        if (good && used && std::fwrite(obuf, 1, used, out)\
-    \ != used) good = false;\n        used = 0;\n        return good;\n    }\npublic:\n\
-    \    explicit fastio(std::FILE* input = stdin, std::FILE* output = stdout) : in(input),\
-    \ out(output) {}\n    fastio(const fastio&) = delete;\n    fastio& operator=(const\
-    \ fastio&) = delete;\n    ~fastio() { drain(); }\n\n    bool read_one(std::string&\
-    \ s) {\n        int c = first();\n        if (c == EOF) return false;\n      \
-    \  s.clear();\n        do { s.push_back(static_cast<char>(c)); c = get(); } while\
-    \ (c != EOF && !space(c));\n        return true;\n    }\n\n    template<io_integer\
-    \ T> bool read_one(T& x) {\n        int c = first();\n        if (c == EOF) return\
-    \ false;\n        char buf[32];\n        char* p = buf;\n        // Ignore the\
-    \ optional '+'; from_chars already checks '-' and integer bounds.\n        if\
-    \ (c == '+') {\n            c = get();\n            if (c < '0' || c > '9') {\n\
-    \                while (c != EOF && !space(c)) c = get();\n                return\
-    \ false;\n            }\n        }\n        bool long_token = false;\n       \
-    \ do {\n            if (p != buf + sizeof(buf)) *p++ = static_cast<char>(c);\n\
-    \            else long_token = true;\n            c = get();\n        } while\
-    \ (c != EOF && !space(c));\n        T value{};\n        const auto r = std::from_chars(buf,\
-    \ p, value);\n        if (long_token || r.ec != std::errc{} || r.ptr != p) return\
-    \ false;\n        x = value;\n        return true;\n    }\n\n    template<class...\
-    \ T> bool read(T&... x) { return (read_one(x) && ...); }\n\n    bool write(char\
-    \ c) {\n        if (used == block && !drain()) return false;\n        if (!good)\
-    \ return false;\n        obuf[used++] = c;\n        return true;\n    }\n    bool\
-    \ write(std::string_view s) { for (char c : s) if (!write(c)) return false; return\
-    \ good; }\n\n    template<io_integer T> bool write(T value) {\n        char buf[32];\n\
-    \        const auto r = std::to_chars(buf, buf + sizeof(buf), value);\n      \
-    \  return r.ec == std::errc{} && write(std::string_view(buf, r.ptr - buf));\n\
-    \    }\n\n    template<class... T> bool print(const T&... x) {\n        bool first_item\
-    \ = true;\n        return (((first_item ? (first_item = false, true) : write('\
-    \ ')) && write(x)) && ...)\n            && write('\\n');\n    }\n    bool flush()\
-    \ { return drain() && (good = std::fflush(out) == 0); }\n};\n}\n"
-  dependsOn: []
+    \ daily/io/fastio.hpp: line 2: #pragma once found in a non-first line\n"
+  code: '#pragma once
+
+    // Compatibility include. New code should include "daily/io/fastio.hpp" directly.
+
+    #include "io/fastio.hpp"
+
+    '
+  dependsOn:
+  - daily/io/fastio.hpp
   isVerificationFile: false
   path: daily/fastio.hpp
   requiredBy:
   - tests/daily.cpp
-  timestamp: '2026-12-14 18:36:47+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fastio.hpp

@@ -2,8 +2,11 @@
 data:
   _extendedDependsOn:
   - icon: ':warning:'
-    path: geometry/lattice.hpp
+    path: fast/geometry/lattice.hpp
     title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: geometry/lattice.hpp
+    title: geometry/lattice.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
@@ -12,7 +15,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"tests/lattice.cpp\"\n#include <chrono>\n#include <iostream>\n\
-    #line 2 \"geometry/lattice.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"fast/geometry/lattice.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
     // C++20, GCC/Clang. All entry points are in namespace lattice.\n// Totals on\
     \ [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D),\
     \ quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.\n// Closed box: count_points(region,box),\
@@ -630,139 +633,10 @@ data:
     \ 0;\n    b.check();\n    detail::Linear lin(b);\n    if(!lin.compile(detail::Program(f,b))\
     \ || !lin.units || lin.complement)\n        throw std::invalid_argument(\"expected\
     \ intersection of half-planes\");\n    return lin.solve<false>().count;\n}\n}\n\
-    using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n#line 4\
-    \ \"tests/lattice.cpp\"\n#include <cassert>\n#include <random>\n#line 7 \"tests/lattice.cpp\"\
-    \n\nusing namespace lattice;\n\ntemplate<class Test>\nSums brute(Box b, const\
-    \ Test& yes) {\n    Sums s;\n    for (ll x=b.xl; x<=b.xr; ++x)\n        for (ll\
-    \ y=b.yl; y<=b.yr; ++y)\n            if (yes(x,y)) s += {1,x,y};\n    return s;\n\
-    }\n\nvoid verify(const Region& f, Box b, const Sums& want, Engine engine=Engine::automatic)\
-    \ {\n    auto got = sum_points(f,b,engine);\n    assert(got.count==want.count\
-    \ && got.sum_x==want.sum_x && got.sum_y==want.sum_y);\n    assert(count_points(f,b,engine)==want.count);\n\
-    }\n\nint main() {\n    const auto x=X(), y=Y();\n    Box b{-13,13,-14,14};\n \
-    \   const auto disk=sq(x)+sq(y)<=81;\n    const auto ellipse=4*sq(x-1)+9*sq(y+2)<=144;\n\
-    \    const auto parabola=y<=sq(x-2)-4;\n    const auto hyperbola=sq(y)-sq(x)>=4;\n\
-    \    const auto f=(disk && !ellipse) || (parabola ^ hyperbola);\n    auto expected=brute(b,[](ll\
-    \ i,ll j) {\n        const bool d=i*i+j*j<=81, e=4*(i-1)*(i-1)+9*(j+2)*(j+2)<=144;\n\
-    \        const bool p=j<=(i-2)*(i-2)-4, h=j*j-i*i>=4;\n        return (d && !e)\
-    \ || (p!=h);\n    });\n    for (auto engine:{Engine::automatic,Engine::curves,Engine::columns})\
-    \ verify(f,b,expected,engine);\n\n    const auto quotient=(x+2)/(x-1);\n    const\
-    \ auto rational=(y<=quotient) && (y>=rat(-3,2));\n    verify(rational,b,brute(b,[](ll\
-    \ i,ll j) {\n        return i!=1 && (i>1 ? j*(i-1)<=i+2 : j*(i-1)>=i+2) && 2*j>=-3;\n\
-    \    }));\n    const auto hole=1/(1/(x-1))==x-1;\n    assert(!contains(hole,1,0)\
-    \ && contains(hole,0,0));\n    assert(!contains(rational,1,0) && contains(!rational,1,0));\n\
-    \n    const auto high=y*y*y+x*y<=0;\n    verify(high,b,brute(b,[](ll i,ll j){return\
-    \ j*j*j+i*j<=0;}),Engine::columns);\n    // Neither axis supports the curve sweep\
-    \ for this predicate.\n    const auto fallback=sq(x)*sq(y)<=16;\n    verify(fallback,b,brute(b,[](ll\
-    \ i,ll j){return i*i*j*j<=16;}));\n    try { (void)count_points(fallback,b,Engine::curves);\
-    \ assert(false); }\n    catch (const std::invalid_argument&) {}\n\n    const auto\
-    \ linear=(y<=2*x+2 || !(y<=-x+1)) && (y>=x-4 || x<=3);\n    const auto want=brute(b,[](ll\
-    \ i,ll j){return (j<=2*i+2 || j>-i+1) && (j>=i-4 || i<=3);});\n    assert(fast::count_2cnf(linear,b)==want.count);\n\
-    \    verify(linear,b,want);\n    assert(fast::count_halfplanes(x>=0 && y>=0 &&\
-    \ x+y<=3,b)==10);\n    assert(fast::count_halfplanes(x>=0 && y>=0 && x+y<=1000000000,\n\
-    \                                  {0,1000000000,0,1000000000})==Z(500000001500000001LL));\n\
-    \n    auto ceil_shape=[](ll i){return Z(i-2)*(i-2)-11;};\n    auto fk=[&](ll i,Z\
-    \ k){return floor_div(k*ceil_shape(i),3);};\n    auto df=[&](ll i,ll j,Z d){return\
-    \ sign(ceil_shape(j)-ceil_shape(i)-d*3);};\n    auto below_parabola=below(Shape::convex,fk,df);\n\
-    \    verify(below_parabola,b,brute(b,[](ll i,ll j){return 3*j<=(i-2)*(i-2)-11;}));\n\
-    \    verify(!below_parabola,b,brute(b,[](ll i,ll j){return 3*j>(i-2)*(i-2)-11;}));\n\
-    \    verify(below_parabola && x<0,b,brute(b,[](ll i,ll j){return i<0 && 3*j<=(i-2)*(i-2)-11;}));\n\
-    \    assert(convex_floor_sum(-20,21,Shape::convex,fk,df)==fast::quadratic_floor_sum(-20,21,1,-4,-7,3));\n\
-    \    assert(count_points(f,{2,1,0,0})==0);\n\n    try { (void)count_points(Region(true),\
-    \ {0,LLONG_MAX,0,0}); assert(false); }\n    catch (const std::invalid_argument&)\
-    \ {}\n    const Z scale=1000000000000000000LL;\n\n\n    // Wide, curved input:\
-    \ compare the sweep to an exact independent column count.\n    constexpr ll radius=1000;\n\
-    \    Z circle_count=0;\n    for (ll i=-radius; i<=radius; ++i) {\n        ll lo=0,hi=radius+1;\n\
-    \        while (hi-lo>1) {\n            ll mid=(lo+hi)/2;\n            if (i*i+mid*mid<=radius*radius)\
-    \ lo=mid;\n            else hi=mid;\n        }\n        circle_count+=2*lo+1;\n\
-    \    }\n    assert(count_points(sq(x)+sq(y)<=radius*radius,{-radius,radius,-radius,radius})==circle_count);\n\
-    \n    std::mt19937 rng(93);\n    auto coeff=[&]()->ll{return int(rng()%9)-4;};\n\
-    \    for (int t=0; t<320; ++t) {\n        ll a=coeff(),c=coeff(),d=coeff(),e=coeff(),g=coeff(),h=coeff();\n\
-    \        ll j=coeff(),k=coeff(),m=coeff(),n=coeff(),p=coeff(),q=coeff();\n   \
-    \     auto r1=a*sq(x)+c*x*y+d*sq(y)+e*x+g*y<=h;\n        auto r2=j*sq(x)+k*x*y+m*sq(y)+n*x+p*y<=q;\n\
-    \        auto r=(r1 || r2) && !(r1 && r2);\n        auto s=brute(b,[&](ll i,ll\
-    \ z){\n            return (a*i*i+c*i*z+d*z*z+e*i+g*z<=h)!=(j*i*i+k*i*z+m*z*z+n*i+p*z<=q);\n\
-    \        });\n        verify(r,b,s,Engine::curves);\n        verify(r,b,s,Engine::columns);\n\
-    \        for (ll mod:{-5LL,3LL}) {\n            Z line=0, quad=0;\n          \
-    \  for (ll i=-30; i<25; ++i) {\n                line+=floor_div(a*i+c,mod);\n\
-    \                quad+=floor_div(a*i*i+c*i+d,mod);\n            }\n          \
-    \  assert(fast::floor_sum(-30,25,a,c,mod)==line);\n            assert(fast::quadratic_floor_sum(-30,25,a,c,d,mod)==quad);\n\
-    \        }\n    }\n\n    // An irrational coefficient may multiply any affine\
-    \ expression. Include\n    // negative axes, zero ties, strict comparisons and\
-    \ two fields in one region.\n    auto root=sqrt_expr(2);\n    auto sign2=[](ll\
-    \ u,ll v,ll d) {\n        if(v<0) return u>=0 || u*u<=d*v*v;\n        return u>=0\
-    \ && u*u>=d*v*v;\n    }; // u >= sqrt(d)*v\n    auto irrational=((root+1)*x+(2-root)*y<=3*root+4)\
-    \ && (y>sqrt_expr(3)*x);\n    auto predicate=[&](ll i,ll j) {\n        return\
-    \ sign2(4-i-2*j,i-j-3,2) && !sign2(-j,-i,3);\n    };\n    auto exact=brute(b,predicate);\n\
-    \    for(auto e:{Engine::automatic,Engine::curves,Engine::columns}) verify(irrational,b,exact,e);\n\
-    \    for(ll i=-12;i<=12;++i) for(ll j=-14;j<=14;++j)\n        assert(contains(irrational,i,j)==predicate(i,j));\n\
-    \    verify(y<=x/(root+1),b,brute(b,[&](ll i,ll j){return sign2(-i-j,-i,2);}));\n\
-    \    assert(count_points(sqrt_expr(8)*x==2*root*x,b)==27*29);\n    assert(count_points(root*x==y,b)==1);\n\
-    \    assert(count_points(sqrt_expr(49)*x==y,b)==5);\n    assert(count_points(root*x>=y,b)==count_halfplanes(root*x>=y,b));\n\
-    \    try { (void)sqrt_expr(-1); assert(false); } catch(const std::domain_error&)\
-    \ {}\n    try { (void)(root+sqrt_expr(3)); assert(false); } catch(const std::invalid_argument&)\
-    \ {}\n    assert(floor_sum(0,10,3,1,2)==fast::floor_sum(0,10,3,1,2));\n    assert(quadratic_floor_sum(0,10,1,2,3,4)==fast::quadratic_floor_sum(0,10,1,2,3,4));\n\
-    \    for(ll d=0;d<=120;++d) {\n        Z want=0,affine=0;\n        for(ll i=-41;i<=58;++i)\
-    \ {\n            auto sf=[&](ll k)->Z{\n                Z t=Z(k)*k*d, r=isqrt(t);\n\
-    \                return k<0?-r-(r*r!=t):r;\n            };\n            want+=sf(i);\n\
-    \            affine+=floor_div(3*i-2+sf(2*i+3),7);\n        }\n        assert(sqrt_floor_sum(-41,59,d)==want);\n\
-    \        assert(floor_sum(-41,59,x*sqrt_expr(d))==want);\n        assert(floor_sum(-41,59,(3*x-2+(2*x+3)*sqrt_expr(d))/7)==affine);\n\
-    \    }\n    // Consecutive Pell approximations near the largest x in the box.\n\
-    \    for(ll i:{1LL,2LL,5LL,12LL,169LL,470832LL,543339720LL,1000000000LL}) {\n\
-    \        Z t=isqrt(Z(i)*i*2);\n        assert(sqrt_floor_sum(i,i+1,2)==t);\n \
-    \       assert(count_points(y<=root*x,{i,i,1,2000000000})==t);\n    }\n    for(auto\
-    \ [n,d,answer]:std::vector<std::array<ll,3>>{\n            {3,2,7},{1,1,1},{27,44,2494},{98451415,98024157,491362497},\n\
-    \            {1000000000,1000000000,471707364}}) {\n        Box box(1,n,1,31623*n);\n\
-    \        Z v=sqrt_floor_sum(1,n+1,d);\n        assert(v%998244353==answer);\n\
-    \        assert(floor_sum(1,n+1,sqrt_expr(d)*x)==v);\n        assert(count_points(y<=sqrt_expr(d)*x,box)==v);\n\
-    \        assert(count_points(y*y<=d*x*x,box)==v);\n    }\n    // Exercise both\
-    \ count and moments with values outside signed 128 bits.\n    const Z bigger=scale*scale*scale;\n\
-    \    assert(floor_sum(0,5,0,bigger,1)==bigger*5);\n    assert(isqrt(bigger)==scale*1000000000);\n\
-    \    assert(bigger/scale==scale*scale && (-bigger)%scale==0);\n    assert(floor_div(-bigger-1,scale)==-scale*scale-1);\n\
-    \    assert(count_points(bigger*x<=bigger*y,b)==count_points(x<=y,b));\n    Z\
-    \ n=1000000000000000LL;\n    auto big=sum_points(Region(true),{1,1000000000000000LL,1,1000000000000000LL});\n\
-    \    assert(big.count==n*n && big.sum_x==n*n*(n+1)/2 && big.sum_y==big.sum_x);\n\
-    #ifndef EEZ_LATTICE_BIGINT\n    assert(!bigger.fits128());\n    try { (void)(bigger*bigger);\
-    \ assert(false); } catch(const std::overflow_error&) {}\n    Z edge=1;\n    for(int\
-    \ k=0;k<254;++k) edge*=2;\n    Z low=-edge-edge, maximum=edge+(edge-1);\n    assert(low/2==-edge\
-    \ && maximum/edge==1 && maximum%edge==edge-1);\n    try { (void)(maximum+1); assert(false);\
-    \ } catch(const std::overflow_error&) {}\n    try { (void)(low-1); assert(false);\
-    \ } catch(const std::overflow_error&) {}\n    try { (void)(-low); assert(false);\
-    \ } catch(const std::overflow_error&) {}\n    try { (void)(low/-1); assert(false);\
-    \ } catch(const std::overflow_error&) {}\n#endif\n    // The optimized half-plane\
-    \ path must agree for all orientations and boxes.\n    for(int k=0;k<800;++k)\
-    \ {\n        ll u=coeff(),v=coeff(),w=coeff();\n        verify(u*x+v*y<=w,b,brute(b,[&](ll\
-    \ i,ll j){return u*i+v*j<=w;}));\n    }\n    for(int k=0;k<1500;++k) {\n     \
-    \   ll u=coeff(),v=coeff(),w=coeff(),m=ll(rng()%100000)+1;\n        ll l=-int(rng()%170),r=int(rng()%180)+1;\n\
-    \        Z want=0;\n        for(ll i=l;i<r;++i) want+=floor_div(u*i*i+v*i+w,m);\n\
-    \        assert(quadratic_floor_sum(l,r,u,v,w,m)==want);\n    }\n\n    for(int\
-    \ k=0;k<120;++k) {\n        ll a=1+rng()%9,c=1+rng()%9,d=rng()%24000;\n      \
-    \  ll h=coeff(),j=coeff(),w=rng()%90,v=rng()%100;\n        Box box(h-w,h+w,j-v,j+v);\n\
-    \        auto e=a*sq(x-h)+c*sq(y-j)<=d;\n        auto ref=brute(box,[&](ll i,ll\
-    \ t){return a*(i-h)*(i-h)+c*(t-j)*(t-j)<=d;});\n        verify(e,box,ref);\n \
-    \       if(k%8==0) verify(e,box,ref,Engine::curves);\n    }\n    // A negative\
-    \ x or y reverses the orientation of the rational line.\n    for(ll a:{1,2,4,13})\
-    \ for(ll d:{1,3,9}) for(ll i:{-1,1}) for(ll j:{-1,1}) {\n        Box box(i<0?-41:0,i<0?0:41,j<0?-71:0,j<0?0:71);\n\
-    \        verify(d*y*y<=a*x*x,box,brute(box,[&](ll u,ll v){return d*v*v<=a*u*u;}));\n\
-    \    }\n    // Both the fast strip search and its fallback must agree with direct\
-    \ sums.\n    for(int k=0;k<30;++k) {\n        ll den=1+ll(rng()%10000000),offset=ll(rng()%300)-150;\n\
-    \        auto f=[=](ll i){return Z(i)*i+offset*i+5;};\n        Z want=0;\n   \
-    \     for(ll i=-400;i<600;++i) want+=floor_div(f(i),den);\n        assert(quadratic_floor_sum(-400,600,1,offset,5,den)==want);\n\
-    \    }\n\n#ifndef EEZ_LATTICE_BIGINT\n    // Deterministic smoke benchmark. Never\
-    \ gate on runner speed.\n    auto measure=[](const char* name,auto work) {\n \
-    \       auto start=std::chrono::steady_clock::now();\n        Z z=work();\n  \
-    \      auto us=std::chrono::duration_cast<std::chrono::microseconds>(\n      \
-    \      std::chrono::steady_clock::now()-start).count();\n        std::cout<<name<<\"\
-    \ \"<<us<<\" us, checksum \"<<str(z)<<std::endl;\n    };\n    measure(\"affine\"\
-    ,[] {\n        std::mt19937 r(724);\n        Z z=0;\n        for(int i=0;i<200000;++i)\
-    \ {\n            ll a=r()%1000000000+1;\n            z+=fast::floor_sum(1,1000000001,a,-241,1000000007);\n\
-    \        }\n        return z;\n    });\n    measure(\"region\",[&] {\n       \
-    \ Z z=0;\n        for(ll i=1;i<=30000;++i)\n            z+=count_points(23*y<=i*x+41,{-3000,3000,-10000,10000});\n\
-    \        return z;\n    });\n    measure(\"sqrt_floor_sum\",[] {\n        std::mt19937\
-    \ r(555);\n        Z z=0;\n        for(int i=0;i<200000;++i) z+=sqrt_floor_sum(1,1000000001,r()%1000000000+1);\n\
-    \        return z;\n    });\n    measure(\"circle\",[&] {\n        return count_points(sq(x)+sq(y)<=1000000000000LL,{-1000000,1000000,-1000000,1000000});\n\
-    \    });\n#endif\n}\n"
-  code: "#include <chrono>\n#include <iostream>\n#include \"../geometry/lattice.hpp\"\
-    \n#include <cassert>\n#include <random>\n#include <vector>\n\nusing namespace\
+    using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n#line 2\
+    \ \"geometry/lattice.hpp\"\n// Compatibility include. New code should include\
+    \ \"fast/geometry/lattice.hpp\" directly.\n#line 5 \"tests/lattice.cpp\"\n#include\
+    \ <cassert>\n#include <random>\n#line 8 \"tests/lattice.cpp\"\n\nusing namespace\
     \ lattice;\n\ntemplate<class Test>\nSums brute(Box b, const Test& yes) {\n   \
     \ Sums s;\n    for (ll x=b.xl; x<=b.xr; ++x)\n        for (ll y=b.yl; y<=b.yr;\
     \ ++y)\n            if (yes(x,y)) s += {1,x,y};\n    return s;\n}\n\nvoid verify(const\
@@ -892,12 +766,144 @@ data:
     \ r(555);\n        Z z=0;\n        for(int i=0;i<200000;++i) z+=sqrt_floor_sum(1,1000000001,r()%1000000000+1);\n\
     \        return z;\n    });\n    measure(\"circle\",[&] {\n        return count_points(sq(x)+sq(y)<=1000000000000LL,{-1000000,1000000,-1000000,1000000});\n\
     \    });\n#endif\n}\n"
+  code: "#include <chrono>\n#include <iostream>\n#include \"../fast/geometry/lattice.hpp\"\
+    \n#include \"../geometry/lattice.hpp\"\n#include <cassert>\n#include <random>\n\
+    #include <vector>\n\nusing namespace lattice;\n\ntemplate<class Test>\nSums brute(Box\
+    \ b, const Test& yes) {\n    Sums s;\n    for (ll x=b.xl; x<=b.xr; ++x)\n    \
+    \    for (ll y=b.yl; y<=b.yr; ++y)\n            if (yes(x,y)) s += {1,x,y};\n\
+    \    return s;\n}\n\nvoid verify(const Region& f, Box b, const Sums& want, Engine\
+    \ engine=Engine::automatic) {\n    auto got = sum_points(f,b,engine);\n    assert(got.count==want.count\
+    \ && got.sum_x==want.sum_x && got.sum_y==want.sum_y);\n    assert(count_points(f,b,engine)==want.count);\n\
+    }\n\nint main() {\n    const auto x=X(), y=Y();\n    Box b{-13,13,-14,14};\n \
+    \   const auto disk=sq(x)+sq(y)<=81;\n    const auto ellipse=4*sq(x-1)+9*sq(y+2)<=144;\n\
+    \    const auto parabola=y<=sq(x-2)-4;\n    const auto hyperbola=sq(y)-sq(x)>=4;\n\
+    \    const auto f=(disk && !ellipse) || (parabola ^ hyperbola);\n    auto expected=brute(b,[](ll\
+    \ i,ll j) {\n        const bool d=i*i+j*j<=81, e=4*(i-1)*(i-1)+9*(j+2)*(j+2)<=144;\n\
+    \        const bool p=j<=(i-2)*(i-2)-4, h=j*j-i*i>=4;\n        return (d && !e)\
+    \ || (p!=h);\n    });\n    for (auto engine:{Engine::automatic,Engine::curves,Engine::columns})\
+    \ verify(f,b,expected,engine);\n\n    const auto quotient=(x+2)/(x-1);\n    const\
+    \ auto rational=(y<=quotient) && (y>=rat(-3,2));\n    verify(rational,b,brute(b,[](ll\
+    \ i,ll j) {\n        return i!=1 && (i>1 ? j*(i-1)<=i+2 : j*(i-1)>=i+2) && 2*j>=-3;\n\
+    \    }));\n    const auto hole=1/(1/(x-1))==x-1;\n    assert(!contains(hole,1,0)\
+    \ && contains(hole,0,0));\n    assert(!contains(rational,1,0) && contains(!rational,1,0));\n\
+    \n    const auto high=y*y*y+x*y<=0;\n    verify(high,b,brute(b,[](ll i,ll j){return\
+    \ j*j*j+i*j<=0;}),Engine::columns);\n    // Neither axis supports the curve sweep\
+    \ for this predicate.\n    const auto fallback=sq(x)*sq(y)<=16;\n    verify(fallback,b,brute(b,[](ll\
+    \ i,ll j){return i*i*j*j<=16;}));\n    try { (void)count_points(fallback,b,Engine::curves);\
+    \ assert(false); }\n    catch (const std::invalid_argument&) {}\n\n    const auto\
+    \ linear=(y<=2*x+2 || !(y<=-x+1)) && (y>=x-4 || x<=3);\n    const auto want=brute(b,[](ll\
+    \ i,ll j){return (j<=2*i+2 || j>-i+1) && (j>=i-4 || i<=3);});\n    assert(fast::count_2cnf(linear,b)==want.count);\n\
+    \    verify(linear,b,want);\n    assert(fast::count_halfplanes(x>=0 && y>=0 &&\
+    \ x+y<=3,b)==10);\n    assert(fast::count_halfplanes(x>=0 && y>=0 && x+y<=1000000000,\n\
+    \                                  {0,1000000000,0,1000000000})==Z(500000001500000001LL));\n\
+    \n    auto ceil_shape=[](ll i){return Z(i-2)*(i-2)-11;};\n    auto fk=[&](ll i,Z\
+    \ k){return floor_div(k*ceil_shape(i),3);};\n    auto df=[&](ll i,ll j,Z d){return\
+    \ sign(ceil_shape(j)-ceil_shape(i)-d*3);};\n    auto below_parabola=below(Shape::convex,fk,df);\n\
+    \    verify(below_parabola,b,brute(b,[](ll i,ll j){return 3*j<=(i-2)*(i-2)-11;}));\n\
+    \    verify(!below_parabola,b,brute(b,[](ll i,ll j){return 3*j>(i-2)*(i-2)-11;}));\n\
+    \    verify(below_parabola && x<0,b,brute(b,[](ll i,ll j){return i<0 && 3*j<=(i-2)*(i-2)-11;}));\n\
+    \    assert(convex_floor_sum(-20,21,Shape::convex,fk,df)==fast::quadratic_floor_sum(-20,21,1,-4,-7,3));\n\
+    \    assert(count_points(f,{2,1,0,0})==0);\n\n    try { (void)count_points(Region(true),\
+    \ {0,LLONG_MAX,0,0}); assert(false); }\n    catch (const std::invalid_argument&)\
+    \ {}\n    const Z scale=1000000000000000000LL;\n\n\n    // Wide, curved input:\
+    \ compare the sweep to an exact independent column count.\n    constexpr ll radius=1000;\n\
+    \    Z circle_count=0;\n    for (ll i=-radius; i<=radius; ++i) {\n        ll lo=0,hi=radius+1;\n\
+    \        while (hi-lo>1) {\n            ll mid=(lo+hi)/2;\n            if (i*i+mid*mid<=radius*radius)\
+    \ lo=mid;\n            else hi=mid;\n        }\n        circle_count+=2*lo+1;\n\
+    \    }\n    assert(count_points(sq(x)+sq(y)<=radius*radius,{-radius,radius,-radius,radius})==circle_count);\n\
+    \n    std::mt19937 rng(93);\n    auto coeff=[&]()->ll{return int(rng()%9)-4;};\n\
+    \    for (int t=0; t<320; ++t) {\n        ll a=coeff(),c=coeff(),d=coeff(),e=coeff(),g=coeff(),h=coeff();\n\
+    \        ll j=coeff(),k=coeff(),m=coeff(),n=coeff(),p=coeff(),q=coeff();\n   \
+    \     auto r1=a*sq(x)+c*x*y+d*sq(y)+e*x+g*y<=h;\n        auto r2=j*sq(x)+k*x*y+m*sq(y)+n*x+p*y<=q;\n\
+    \        auto r=(r1 || r2) && !(r1 && r2);\n        auto s=brute(b,[&](ll i,ll\
+    \ z){\n            return (a*i*i+c*i*z+d*z*z+e*i+g*z<=h)!=(j*i*i+k*i*z+m*z*z+n*i+p*z<=q);\n\
+    \        });\n        verify(r,b,s,Engine::curves);\n        verify(r,b,s,Engine::columns);\n\
+    \        for (ll mod:{-5LL,3LL}) {\n            Z line=0, quad=0;\n          \
+    \  for (ll i=-30; i<25; ++i) {\n                line+=floor_div(a*i+c,mod);\n\
+    \                quad+=floor_div(a*i*i+c*i+d,mod);\n            }\n          \
+    \  assert(fast::floor_sum(-30,25,a,c,mod)==line);\n            assert(fast::quadratic_floor_sum(-30,25,a,c,d,mod)==quad);\n\
+    \        }\n    }\n\n    // An irrational coefficient may multiply any affine\
+    \ expression. Include\n    // negative axes, zero ties, strict comparisons and\
+    \ two fields in one region.\n    auto root=sqrt_expr(2);\n    auto sign2=[](ll\
+    \ u,ll v,ll d) {\n        if(v<0) return u>=0 || u*u<=d*v*v;\n        return u>=0\
+    \ && u*u>=d*v*v;\n    }; // u >= sqrt(d)*v\n    auto irrational=((root+1)*x+(2-root)*y<=3*root+4)\
+    \ && (y>sqrt_expr(3)*x);\n    auto predicate=[&](ll i,ll j) {\n        return\
+    \ sign2(4-i-2*j,i-j-3,2) && !sign2(-j,-i,3);\n    };\n    auto exact=brute(b,predicate);\n\
+    \    for(auto e:{Engine::automatic,Engine::curves,Engine::columns}) verify(irrational,b,exact,e);\n\
+    \    for(ll i=-12;i<=12;++i) for(ll j=-14;j<=14;++j)\n        assert(contains(irrational,i,j)==predicate(i,j));\n\
+    \    verify(y<=x/(root+1),b,brute(b,[&](ll i,ll j){return sign2(-i-j,-i,2);}));\n\
+    \    assert(count_points(sqrt_expr(8)*x==2*root*x,b)==27*29);\n    assert(count_points(root*x==y,b)==1);\n\
+    \    assert(count_points(sqrt_expr(49)*x==y,b)==5);\n    assert(count_points(root*x>=y,b)==count_halfplanes(root*x>=y,b));\n\
+    \    try { (void)sqrt_expr(-1); assert(false); } catch(const std::domain_error&)\
+    \ {}\n    try { (void)(root+sqrt_expr(3)); assert(false); } catch(const std::invalid_argument&)\
+    \ {}\n    assert(floor_sum(0,10,3,1,2)==fast::floor_sum(0,10,3,1,2));\n    assert(quadratic_floor_sum(0,10,1,2,3,4)==fast::quadratic_floor_sum(0,10,1,2,3,4));\n\
+    \    for(ll d=0;d<=120;++d) {\n        Z want=0,affine=0;\n        for(ll i=-41;i<=58;++i)\
+    \ {\n            auto sf=[&](ll k)->Z{\n                Z t=Z(k)*k*d, r=isqrt(t);\n\
+    \                return k<0?-r-(r*r!=t):r;\n            };\n            want+=sf(i);\n\
+    \            affine+=floor_div(3*i-2+sf(2*i+3),7);\n        }\n        assert(sqrt_floor_sum(-41,59,d)==want);\n\
+    \        assert(floor_sum(-41,59,x*sqrt_expr(d))==want);\n        assert(floor_sum(-41,59,(3*x-2+(2*x+3)*sqrt_expr(d))/7)==affine);\n\
+    \    }\n    // Consecutive Pell approximations near the largest x in the box.\n\
+    \    for(ll i:{1LL,2LL,5LL,12LL,169LL,470832LL,543339720LL,1000000000LL}) {\n\
+    \        Z t=isqrt(Z(i)*i*2);\n        assert(sqrt_floor_sum(i,i+1,2)==t);\n \
+    \       assert(count_points(y<=root*x,{i,i,1,2000000000})==t);\n    }\n    for(auto\
+    \ [n,d,answer]:std::vector<std::array<ll,3>>{\n            {3,2,7},{1,1,1},{27,44,2494},{98451415,98024157,491362497},\n\
+    \            {1000000000,1000000000,471707364}}) {\n        Box box(1,n,1,31623*n);\n\
+    \        Z v=sqrt_floor_sum(1,n+1,d);\n        assert(v%998244353==answer);\n\
+    \        assert(floor_sum(1,n+1,sqrt_expr(d)*x)==v);\n        assert(count_points(y<=sqrt_expr(d)*x,box)==v);\n\
+    \        assert(count_points(y*y<=d*x*x,box)==v);\n    }\n    // Exercise both\
+    \ count and moments with values outside signed 128 bits.\n    const Z bigger=scale*scale*scale;\n\
+    \    assert(floor_sum(0,5,0,bigger,1)==bigger*5);\n    assert(isqrt(bigger)==scale*1000000000);\n\
+    \    assert(bigger/scale==scale*scale && (-bigger)%scale==0);\n    assert(floor_div(-bigger-1,scale)==-scale*scale-1);\n\
+    \    assert(count_points(bigger*x<=bigger*y,b)==count_points(x<=y,b));\n    Z\
+    \ n=1000000000000000LL;\n    auto big=sum_points(Region(true),{1,1000000000000000LL,1,1000000000000000LL});\n\
+    \    assert(big.count==n*n && big.sum_x==n*n*(n+1)/2 && big.sum_y==big.sum_x);\n\
+    #ifndef EEZ_LATTICE_BIGINT\n    assert(!bigger.fits128());\n    try { (void)(bigger*bigger);\
+    \ assert(false); } catch(const std::overflow_error&) {}\n    Z edge=1;\n    for(int\
+    \ k=0;k<254;++k) edge*=2;\n    Z low=-edge-edge, maximum=edge+(edge-1);\n    assert(low/2==-edge\
+    \ && maximum/edge==1 && maximum%edge==edge-1);\n    try { (void)(maximum+1); assert(false);\
+    \ } catch(const std::overflow_error&) {}\n    try { (void)(low-1); assert(false);\
+    \ } catch(const std::overflow_error&) {}\n    try { (void)(-low); assert(false);\
+    \ } catch(const std::overflow_error&) {}\n    try { (void)(low/-1); assert(false);\
+    \ } catch(const std::overflow_error&) {}\n#endif\n    // The optimized half-plane\
+    \ path must agree for all orientations and boxes.\n    for(int k=0;k<800;++k)\
+    \ {\n        ll u=coeff(),v=coeff(),w=coeff();\n        verify(u*x+v*y<=w,b,brute(b,[&](ll\
+    \ i,ll j){return u*i+v*j<=w;}));\n    }\n    for(int k=0;k<1500;++k) {\n     \
+    \   ll u=coeff(),v=coeff(),w=coeff(),m=ll(rng()%100000)+1;\n        ll l=-int(rng()%170),r=int(rng()%180)+1;\n\
+    \        Z want=0;\n        for(ll i=l;i<r;++i) want+=floor_div(u*i*i+v*i+w,m);\n\
+    \        assert(quadratic_floor_sum(l,r,u,v,w,m)==want);\n    }\n\n    for(int\
+    \ k=0;k<120;++k) {\n        ll a=1+rng()%9,c=1+rng()%9,d=rng()%24000;\n      \
+    \  ll h=coeff(),j=coeff(),w=rng()%90,v=rng()%100;\n        Box box(h-w,h+w,j-v,j+v);\n\
+    \        auto e=a*sq(x-h)+c*sq(y-j)<=d;\n        auto ref=brute(box,[&](ll i,ll\
+    \ t){return a*(i-h)*(i-h)+c*(t-j)*(t-j)<=d;});\n        verify(e,box,ref);\n \
+    \       if(k%8==0) verify(e,box,ref,Engine::curves);\n    }\n    // A negative\
+    \ x or y reverses the orientation of the rational line.\n    for(ll a:{1,2,4,13})\
+    \ for(ll d:{1,3,9}) for(ll i:{-1,1}) for(ll j:{-1,1}) {\n        Box box(i<0?-41:0,i<0?0:41,j<0?-71:0,j<0?0:71);\n\
+    \        verify(d*y*y<=a*x*x,box,brute(box,[&](ll u,ll v){return d*v*v<=a*u*u;}));\n\
+    \    }\n    // Both the fast strip search and its fallback must agree with direct\
+    \ sums.\n    for(int k=0;k<30;++k) {\n        ll den=1+ll(rng()%10000000),offset=ll(rng()%300)-150;\n\
+    \        auto f=[=](ll i){return Z(i)*i+offset*i+5;};\n        Z want=0;\n   \
+    \     for(ll i=-400;i<600;++i) want+=floor_div(f(i),den);\n        assert(quadratic_floor_sum(-400,600,1,offset,5,den)==want);\n\
+    \    }\n\n#ifndef EEZ_LATTICE_BIGINT\n    // Deterministic smoke benchmark. Never\
+    \ gate on runner speed.\n    auto measure=[](const char* name,auto work) {\n \
+    \       auto start=std::chrono::steady_clock::now();\n        Z z=work();\n  \
+    \      auto us=std::chrono::duration_cast<std::chrono::microseconds>(\n      \
+    \      std::chrono::steady_clock::now()-start).count();\n        std::cout<<name<<\"\
+    \ \"<<us<<\" us, checksum \"<<str(z)<<std::endl;\n    };\n    measure(\"affine\"\
+    ,[] {\n        std::mt19937 r(724);\n        Z z=0;\n        for(int i=0;i<200000;++i)\
+    \ {\n            ll a=r()%1000000000+1;\n            z+=fast::floor_sum(1,1000000001,a,-241,1000000007);\n\
+    \        }\n        return z;\n    });\n    measure(\"region\",[&] {\n       \
+    \ Z z=0;\n        for(ll i=1;i<=30000;++i)\n            z+=count_points(23*y<=i*x+41,{-3000,3000,-10000,10000});\n\
+    \        return z;\n    });\n    measure(\"sqrt_floor_sum\",[] {\n        std::mt19937\
+    \ r(555);\n        Z z=0;\n        for(int i=0;i<200000;++i) z+=sqrt_floor_sum(1,1000000001,r()%1000000000+1);\n\
+    \        return z;\n    });\n    measure(\"circle\",[&] {\n        return count_points(sq(x)+sq(y)<=1000000000000LL,{-1000000,1000000,-1000000,1000000});\n\
+    \    });\n#endif\n}\n"
   dependsOn:
+  - fast/geometry/lattice.hpp
   - geometry/lattice.hpp
   isVerificationFile: false
   path: tests/lattice.cpp
   requiredBy: []
-  timestamp: '2026-12-14 19:03:57+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/lattice.cpp

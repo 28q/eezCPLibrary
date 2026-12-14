@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: IO/fastio_safe.hpp
+    path: fast/io/fastio_safe.hpp
     title: fastio_safe
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
@@ -16,8 +16,8 @@ data:
     - https://judge.yosupo.jp/problem/aplusb
   bundledCode: "#line 1 \"verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n#ifdef __linux__\n\
-    #define FASTIO_SAFE_USE_POSIX 1\n#endif\n#line 1 \"IO/fastio_safe.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#ifndef EEZCP_IO_FASTIO_SAFE_HPP\n\
+    #define FASTIO_SAFE_USE_POSIX 1\n#endif\n#line 1 \"fast/io/fastio_safe.hpp\"\n\
+    // eez CP Library: https://github.com/28q/eezCPLibrary\n#ifndef EEZCP_IO_FASTIO_SAFE_HPP\n\
     #define EEZCP_IO_FASTIO_SAFE_HPP\n\n#include <algorithm>\n#include <array>\n#include\
     \ <charconv>\n#include <cerrno>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <istream>\n#include\
@@ -362,15 +362,15 @@ data:
     \n\nint main() {\n    std::int32_t a, b;\n    if (!fastio_safe::scan(a, b)) return\
     \ 1;\n    return fastio_safe::print(a + b) ? 0 : 1;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n#ifdef __linux__\n\
-    #define FASTIO_SAFE_USE_POSIX 1\n#endif\n#include \"../../IO/fastio_safe.hpp\"\
+    #define FASTIO_SAFE_USE_POSIX 1\n#endif\n#include \"../../fast/io/fastio_safe.hpp\"\
     \n\nint main() {\n    std::int32_t a, b;\n    if (!fastio_safe::scan(a, b)) return\
     \ 1;\n    return fastio_safe::print(a + b) ? 0 : 1;\n}\n"
   dependsOn:
-  - IO/fastio_safe.hpp
+  - fast/io/fastio_safe.hpp
   isVerificationFile: true
   path: verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp
   requiredBy: []
-  timestamp: '2026-11-24 15:26:04+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp

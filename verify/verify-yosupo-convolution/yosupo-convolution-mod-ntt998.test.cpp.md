@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn:
   - icon: ':heavy_check_mark:'
-    path: convolution/ntt998.hpp
+    path: fast/convolution/ntt998.hpp
     title: ntt998
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
@@ -26,21 +26,21 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ convolution/ntt998.hpp: line 2: #pragma once found in a non-first line\n"
+    \ fast/convolution/ntt998.hpp: line 2: #pragma once found in a non-first line\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/convolution_mod\"\n\n#include\
-    \ <iostream>\n#include <vector>\n\n#include \"../../convolution/ntt998.hpp\"\n\
-    \nint main(){\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
+    \ <iostream>\n#include <vector>\n\n#include \"../../fast/convolution/ntt998.hpp\"\
+    \n\nint main(){\n    std::cin.tie(nullptr);\n    std::ios::sync_with_stdio(false);\n\
     \n    std::size_t n, m;\n    std::cin >> n >> m;\n\n    using mint = eez::ntt998::mint;\n\
     \    std::vector<mint> a(n), b(m);\n\n    for(auto& x : a) std::cin >> x;\n  \
     \  for(auto& x : b) std::cin >> x;\n\n    const auto c = eez::ntt998::convolution(a,\
     \ b);\n\n    for(std::size_t i = 0; i < c.size(); ++i){\n        if(i) std::cout\
     \ << ' ';\n        std::cout << c[i];\n    }\n    std::cout << '\\n';\n}\n"
   dependsOn:
-  - convolution/ntt998.hpp
+  - fast/convolution/ntt998.hpp
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
   requiredBy: []
-  timestamp: '2026-11-24 15:26:04+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp

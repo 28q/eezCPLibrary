@@ -1,8 +1,8 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: IO/fastio_unsafe.hpp
+  - icon: ':question:'
+    path: fast/io/fastio_unsafe.hpp
     title: fastio_unsafe
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
@@ -26,7 +26,7 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ IO/fastio_unsafe.hpp: line 2: #pragma once found in a non-first line\n"
+    \ fast/io/fastio_unsafe.hpp: line 2: #pragma once found in a non-first line\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/many_aplusb_128bit\"\n\n\
     #if defined(__GNUC__) && !defined(__clang__) && \\\n    (defined(__x86_64__) ||\
     \ defined(__i386__))\n#pragma GCC optimize(\"O3,unroll-loops\")\n#pragma GCC target(\"\
@@ -34,8 +34,8 @@ data:
     \ || defined(__i386__))\n#pragma clang attribute push( \\\n    __attribute__((target(\"\
     avx2,bmi,bmi2,lzcnt,popcnt,ssse3\"))), \\\n    apply_to = function)\n#endif\n\n\
     #ifndef FASTIO_UNSAFE_BLOCK_LOG\n#define FASTIO_UNSAFE_BLOCK_LOG 12\n#endif\n\n\
-    #include \"../../IO/fastio_unsafe.hpp\"\n\nint main() {\n    fastio_unsafe io;\n\
-    \    char* input_cursor = io.in.cursor();\n    char* output_cursor = io.out.begin();\n\
+    #include \"../../fast/io/fastio_unsafe.hpp\"\n\nint main() {\n    fastio_unsafe\
+    \ io;\n    char* input_cursor = io.in.cursor();\n    char* output_cursor = io.out.begin();\n\
     \    char* const output_end = io.out.end();\n\n    const fastio_unsafe_impl::u64\
     \ test_count =\n        fastio_unsafe_impl::read_u64(input_cursor);\n\n    constexpr\
     \ fastio_unsafe_impl::u64 block_size =\n        1ULL << FASTIO_UNSAFE_BLOCK_LOG;\n\
@@ -51,11 +51,11 @@ data:
     \    io.out.finish(output_cursor);\n}\n\n#if defined(__clang__) && \\\n    (defined(__x86_64__)\
     \ || defined(__i386__))\n#pragma clang attribute pop\n#endif\n"
   dependsOn:
-  - IO/fastio_unsafe.hpp
+  - fast/io/fastio_unsafe.hpp
   isVerificationFile: true
   path: verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
   requiredBy: []
-  timestamp: '2026-11-24 15:26:04+09:00'
+  timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
