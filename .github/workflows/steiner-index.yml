@@ -1,0 +1,29 @@
+name: Steiner Index
+on:
+  push:
+    paths: ["daily/graph/SteinerIndex.hpp", "docs/graph/SteinerIndex.md", "tests/steiner_index.cpp", "verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp", ".github/workflows/steiner-index.yml"]
+  pull_request:
+    paths: ["daily/graph/SteinerIndex.hpp", "docs/graph/SteinerIndex.md", "tests/steiner_index.cpp", "verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp", ".github/workflows/steiner-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/steiner_index.cpp -o /tmp/eez-steiner-test
+          /tmp/eez-steiner-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp -o /tmp/eez-steiner-lc
+          printf '4 3\n0 1 1\n1 2 2\n1 3 2\n3\n0 2 3\n' | /tmp/eez-steiner-lc > /tmp/eez-steiner.actual
+          python3 -c 'a=list(map(int,open("/tmp/eez-steiner.actual").read().split())); assert a[:2]==[5,3] and sorted(a[2:])==[0,1,2]'
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/SteinerIndex.md > /tmp/eez-steiner-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-steiner-example.cpp -o /tmp/eez-steiner-example
+          /tmp/eez-steiner-example
