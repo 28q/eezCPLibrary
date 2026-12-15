@@ -1,0 +1,30 @@
+name: Dynamic Reroot
+on:
+  pull_request:
+    paths:
+      - "fast/tree/DynamicReroot.hpp"
+      - "docs/tree/dynamic_reroot.md"
+      - "tests/dynamic_reroot.cpp"
+      - "verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp"
+      - "verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp"
+      - ".github/workflows/dynamic-reroot.yml"
+permissions:
+  contents: read
+jobs:
+  dynamic-reroot:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/dynamic_reroot.cpp -o /tmp/dynamic-reroot
+          /tmp/dynamic-reroot
+          sed -n '/^```cpp$/,/^```$/p' docs/tree/dynamic_reroot.md | sed '1d;$d' > /tmp/dynamic-reroot-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/dynamic-reroot-example.cpp -o /tmp/dynamic-reroot-example
+          /tmp/dynamic-reroot-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp -o /tmp/point-set-tree-path-composite-sum
+          printf '1 1\n1\n0 0 7 0\n' | /tmp/point-set-tree-path-composite-sum | diff - <(printf '7\n')
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp -o /tmp/point-set-tree-path-composite-sum-fixed-root
+          printf '1 1\n1\n0 0 7\n' | /tmp/point-set-tree-path-composite-sum-fixed-root | diff - <(printf '7\n')
