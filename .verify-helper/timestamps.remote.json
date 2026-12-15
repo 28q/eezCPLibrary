@@ -85,6 +85,7 @@
 "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp": "2026-12-15 23:26:52 +0900",
 "verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp": "2026-12-16 01:48:24 +0900",
 "verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp": "2026-12-16 02:31:35 +0900",
+"verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp": "2026-12-16 02:47:23 +0900",
 "verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp": "2026-12-16 01:37:04 +0900",
 "verify/verify-yosupo-string/yosupo-eertree.test.cpp": "2026-12-15 23:12:05 +0900",
 "verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp": "2026-12-16 02:07:48 +0900",
