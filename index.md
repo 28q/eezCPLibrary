@@ -530,6 +530,10 @@ data:
       path: fast/tree/FactorForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
     - icon: ':heavy_check_mark:'
+      path: fast/tree/PathActionForest.hpp
+      title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\
+        \u7528"
+    - icon: ':heavy_check_mark:'
       path: fast/tree/TourForest.hpp
       title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   - name: fps
@@ -752,6 +756,9 @@ data:
     - icon: ':warning:'
       path: tests/parametric_closure.cpp
       title: tests/parametric_closure.cpp
+    - icon: ':warning:'
+      path: tests/path_action_forest.cpp
+      title: tests/path_action_forest.cpp
     - icon: ':warning:'
       path: tests/periodic_substring_queries.cpp
       title: tests/periodic_substring_queries.cpp
@@ -1182,6 +1189,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
       title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
