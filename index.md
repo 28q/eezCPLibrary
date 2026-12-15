@@ -380,6 +380,10 @@ data:
         \u304D\u96C6\u7D04"
   - name: fast/dp
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/dp/BandTransfer.hpp
+      title: "\u5358\u8ABF\u5E2F\u306E\u683C\u5B50 DP \u3068\u758E\u306A\u70B9\u4F5C\
+        \u7528"
     - icon: ':warning:'
       path: fast/dp/BoundedJumpDAGDP.hpp
       title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
@@ -618,6 +622,9 @@ data:
     - icon: ':warning:'
       path: tests/assignment_sensitivity.cpp
       title: tests/assignment_sensitivity.cpp
+    - icon: ':warning:'
+      path: tests/band_transfer.cpp
+      title: tests/band_transfer.cpp
     - icon: ':warning:'
       path: tests/bipartite_edge_coloring.cpp
       title: tests/bipartite_edge_coloring.cpp
@@ -1245,6 +1252,9 @@ data:
       title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - name: verify/verify-yosupo-other
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
+      title: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
       title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
