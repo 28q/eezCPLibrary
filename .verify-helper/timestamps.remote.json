@@ -32,6 +32,7 @@
 "verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp": "2026-12-15 22:15:55 +0900",
 "verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp": "2026-12-15 23:57:35 +0900",
+"verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp": "2026-12-16 00:31:51 +0900",
 "verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp": "2026-12-15 23:14:51 +0900",
 "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp": "2026-12-15 23:26:52 +0900",
 "verify/verify-yosupo-string/yosupo-eertree.test.cpp": "2026-12-15 23:12:05 +0900",
