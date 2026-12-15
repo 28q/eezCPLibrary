@@ -1,0 +1,57 @@
+name: Rollback Mo
+on:
+  pull_request:
+    paths:
+      - daily/algorithm/RollbackMo.hpp
+      - docs/algorithm/RollbackMo.md
+      - tests/rollback_mo.cpp
+      - verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
+      - .github/workflows/rollback-mo.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/algorithm/RollbackMo.hpp
+      - docs/algorithm/RollbackMo.md
+      - tests/rollback_mo.cpp
+      - verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
+      - .github/workflows/rollback-mo.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/rollback_mo.cpp -o /tmp/eez-rollback-mo
+          /tmp/eez-rollback-mo
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp -o /tmp/eez-static-range-mode
+          python3 - <<'PY'
+          from collections import Counter
+          import random
+          import subprocess
+
+          rng = random.Random(19337)
+          for n in (1, 2, 16, 31, 300):
+              values = [17 * rng.randrange(13) + 2026 for _ in range(n)]
+              queries = [(l, r) for l in range(n) for r in range(l + 1, n + 1)]
+              if len(queries) > 1000:
+                  queries = rng.sample(queries, 1000)
+              rng.shuffle(queries)
+              payload = f"{n} {len(queries)}\n" + " ".join(map(str, values)) + "\n"
+              payload += "".join(f"{l} {r}\n" for l, r in queries)
+              output = subprocess.check_output(["/tmp/eez-static-range-mode"],
+                                               input=payload, text=True).splitlines()
+              assert len(output) == len(queries)
+              for (l, r), line in zip(queries, output):
+                  value, count = map(int, line.split())
+                  freq = Counter(values[l:r])
+                  assert freq[value] == max(freq.values()) == count
+          PY
