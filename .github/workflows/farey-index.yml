@@ -1,0 +1,25 @@
+name: Farey Index
+on:
+  push:
+    paths: ["daily/math/FareyIndex.hpp", "docs/math/FareyIndex.md", "tests/farey_index.py", "verify/custom/farey_index.cpp", ".github/workflows/farey-index.yml"]
+  pull_request:
+    paths: ["daily/math/FareyIndex.hpp", "docs/math/FareyIndex.md", "tests/farey_index.py", "verify/custom/farey_index.cpp", ".github/workflows/farey-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          CXX="${{ matrix.cxx }}" python3 tests/farey_index.py
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/FareyIndex.md > /tmp/eez-farey-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-farey-example.cpp -o /tmp/eez-farey-example
+          /tmp/eez-farey-example
