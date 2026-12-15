@@ -1,0 +1,29 @@
+name: Block Cut Forest
+on:
+  push:
+    paths: ["daily/graph/BlockCutForest.hpp", "docs/graph/BlockCutForest.md", "tests/block_cut_forest.cpp", "verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp", ".github/workflows/block-cut-forest.yml"]
+  pull_request:
+    paths: ["daily/graph/BlockCutForest.hpp", "docs/graph/BlockCutForest.md", "tests/block_cut_forest.cpp", "verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp", ".github/workflows/block-cut-forest.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/block_cut_forest.cpp -o /tmp/eez-bcf-test
+          /tmp/eez-bcf-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp -o /tmp/eez-bcf-lc
+          printf '4\n3\n0 1\n0 1\n1 2\n' | /tmp/eez-bcf-lc > /tmp/eez-bcf.actual
+          python3 -c 'r=[list(map(int,l.split())) for l in open("/tmp/eez-bcf.actual")]; assert r[0]==[3] and sorted(sorted(a[1:]) for a in r[1:] if a[0]==len(a)-1)==[[0,1],[1,2],[3]]'
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/BlockCutForest.md > /tmp/eez-bcf-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-bcf-example.cpp -o /tmp/eez-bcf-example
+          /tmp/eez-bcf-example
