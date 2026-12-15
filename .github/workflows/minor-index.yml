@@ -1,0 +1,29 @@
+name: Minor Index
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/MinorIndex.hpp"
+      - "fast/math/modint998.hpp"
+      - "docs/linear-algebra/minor_index.md"
+      - "tests/minor_index.cpp"
+      - "verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp"
+      - ".github/workflows/minor-index.yml"
+permissions:
+  contents: read
+jobs:
+  minor-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/minor_index.cpp -o /tmp/minor-index
+          /tmp/minor-index
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/minor_index.md | sed '1d;$d' > /tmp/minor-index-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/minor-index-example.cpp -o /tmp/minor-index-example
+          /tmp/minor-index-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp -o /tmp/minor-index-adapter
+          printf '2\n1 2\n3 4\n' | /tmp/minor-index-adapter > /tmp/minor-index-actual
+          printf '4 998244351\n998244350 1\n' | diff - /tmp/minor-index-actual
