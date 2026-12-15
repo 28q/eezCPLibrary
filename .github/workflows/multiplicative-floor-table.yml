@@ -1,0 +1,28 @@
+name: Multiplicative Floor Table
+on:
+  push:
+    paths: ["daily/math/MultiplicativeFloorTable.hpp", "daily/math/PrimeFloorTable.hpp", "docs/math/MultiplicativeFloorTable.md", "tests/multiplicative_floor_table.cpp", "verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp", ".github/workflows/multiplicative-floor-table.yml"]
+  pull_request:
+    paths: ["daily/math/MultiplicativeFloorTable.hpp", "daily/math/PrimeFloorTable.hpp", "docs/math/MultiplicativeFloorTable.md", "tests/multiplicative_floor_table.cpp", "verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp", ".github/workflows/multiplicative-floor-table.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/multiplicative_floor_table.cpp -o /tmp/eez-multfloor-test
+          /tmp/eez-multfloor-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp -o /tmp/eez-multfloor-lc
+          diff -u <(printf "1\n9\n") <(printf "2\n1 2 3\n2 2 3\n" | /tmp/eez-multfloor-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/MultiplicativeFloorTable.md > /tmp/eez-multfloor-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-multfloor-example.cpp -o /tmp/eez-multfloor-example
+          /tmp/eez-multfloor-example
