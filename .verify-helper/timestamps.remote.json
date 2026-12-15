@@ -15,6 +15,7 @@
 "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp": "2026-12-15 23:47:02 +0900",
 "verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp": "2026-12-14 19:41:11 +0900",
+"verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp": "2026-12-16 00:36:49 +0900",
 "verify/verify-yosupo-graph/yosupo-assignment.test.cpp": "2026-12-15 23:49:20 +0900",
 "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp": "2026-12-15 23:37:24 +0900",
 "verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp": "2026-12-15 23:05:30 +0900",
