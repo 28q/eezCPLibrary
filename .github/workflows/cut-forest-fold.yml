@@ -1,0 +1,22 @@
+name: Cut forest fold
+on:
+  pull_request:
+    paths:
+      - "daily/tree/cut_forest_fold.hpp"
+      - "tests/cut_forest_fold.cpp"
+      - ".github/workflows/cut-forest-fold.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cut-forest-fold:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/cut_forest_fold.cpp -o /tmp/forest
+          /tmp/forest
