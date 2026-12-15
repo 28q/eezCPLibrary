@@ -7,6 +7,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 用途 | 普段使い（`daily/`） | 速度特化・専門機能（`fast/`） |
 | --- | --- | --- |
 | 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp)・[逐次畳み込み](docs/convolution/RelaxedConvolution.md) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
+| 約数畳み込み | [GCD・LCM 畳み込み](docs/convolution/DivisorConvolution.md) | — |
 | 部分集合畳み込み | [部分集合畳み込み](docs/convolution/subset_convolution.md) | [集合べき級数と集合分割](docs/convolution/set_partitions.md) |
 | 素数冪の乗法畳み込み | — | [素数冪の乗法畳み込みと転置](docs/convolution/residue_product.md) |
 | 凸カーネル min-plus | [非等間隔座標の最小化・畳み込み](docs/convolution/ConvexKernelMin.md) | — |
