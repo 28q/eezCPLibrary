@@ -1,0 +1,28 @@
+name: Spanning Forest Sensitivity
+on:
+  push:
+    paths: ["daily/graph/SpanningForestSensitivity.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/graph/SpanningForestSensitivity.md", "tests/spanning_forest_sensitivity.cpp", "verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp", ".github/workflows/spanning-forest-sensitivity.yml"]
+  pull_request:
+    paths: ["daily/graph/SpanningForestSensitivity.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/graph/SpanningForestSensitivity.md", "tests/spanning_forest_sensitivity.cpp", "verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp", ".github/workflows/spanning-forest-sensitivity.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/spanning_forest_sensitivity.cpp -o /tmp/eez-sensitivity-test
+          /tmp/eez-sensitivity-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp -o /tmp/eez-sensitivity-lc
+          test "$(printf "3 3\n0 1 1\n1 2 1\n0 2 3\n" | /tmp/eez-sensitivity-lc | head -n1)" = 2
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/SpanningForestSensitivity.md > /tmp/eez-sensitivity-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-sensitivity-example.cpp -o /tmp/eez-sensitivity-example
+          /tmp/eez-sensitivity-example
