@@ -1,0 +1,35 @@
+name: Replacement paths
+on:
+  pull_request:
+    paths:
+      - daily/graph/ReplacementPaths.hpp
+      - docs/graph/ReplacementPaths.md
+      - tests/replacement_paths.cpp
+      - .github/workflows/replacement-paths.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/graph/ReplacementPaths.hpp
+      - docs/graph/ReplacementPaths.md
+      - tests/replacement_paths.cpp
+      - .github/workflows/replacement-paths.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/replacement_paths.cpp -o /tmp/eez-replacement
+          /tmp/eez-replacement
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/ReplacementPaths.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example
