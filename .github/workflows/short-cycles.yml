@@ -1,0 +1,33 @@
+name: Short Cycles
+on:
+  pull_request:
+    paths:
+      - "fast/graph/ShortCycles.hpp"
+      - "docs/graph/short_cycles.md"
+      - "tests/short_cycles.cpp"
+      - "daily/convolution/ntt998.hpp"
+      - "verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp"
+      - ".github/workflows/short-cycles.yml"
+permissions:
+  contents: read
+jobs:
+  short-cycles:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/short_cycles.cpp -o /tmp/short-cycles
+          /tmp/short-cycles
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/short_cycles.md | sed '1d;$d' > /tmp/short-cycles-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/short-cycles-example.cpp -o /tmp/short-cycles-example
+          /tmp/short-cycles-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp -o /tmp/enumerate-triangles
+          printf '3 3\n1 1 1\n0 1\n1 2\n2 0\n' | /tmp/enumerate-triangles > /tmp/enumerate-triangles-actual
+          printf '1\n' | diff - /tmp/enumerate-triangles-actual
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp -o /tmp/counting-c4
+          printf '4 4\n0 1\n1 2\n2 3\n3 0\n' | /tmp/counting-c4 > /tmp/counting-c4-actual
+          printf '1 1 1 1\n' | diff - /tmp/counting-c4-actual
