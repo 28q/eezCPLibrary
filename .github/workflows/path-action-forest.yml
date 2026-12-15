@@ -1,0 +1,32 @@
+name: Path Action Forest
+on:
+  pull_request:
+    paths:
+      - "fast/tree/PathActionForest.hpp"
+      - "docs/tree/path_action_forest.md"
+      - "tests/path_action_forest.cpp"
+      - "verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp"
+      - "verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp"
+      - ".github/workflows/path-action-forest.yml"
+permissions:
+  contents: read
+jobs:
+  path-action-forest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/path_action_forest.cpp -o /tmp/path-action-forest
+          /tmp/path-action-forest
+          sed -n '/^```cpp$/,/^```$/p' docs/tree/path_action_forest.md | sed '1d;$d' > /tmp/path-action-forest-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/path-action-forest-example.cpp -o /tmp/path-action-forest-example
+          /tmp/path-action-forest-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp -o /tmp/vertex-add-path-sum
+          printf '1 2\n4\n2 0 0\n2 0 0\n' | /tmp/vertex-add-path-sum > /tmp/vertex-add-path-sum-actual
+          printf '4\n4\n' | diff - /tmp/vertex-add-path-sum-actual
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp -o /tmp/vertex-set-path-composite
+          printf '1 1\n2 1\n2 0 0 4\n' | /tmp/vertex-set-path-composite > /tmp/vertex-set-path-composite-actual
+          printf '9\n' | diff - /tmp/vertex-set-path-composite-actual
