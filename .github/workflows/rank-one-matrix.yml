@@ -1,0 +1,30 @@
+name: Rank one matrix
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/RankOneMatrix.hpp"
+      - "docs/linear-algebra/rank_one_matrix.md"
+      - "tests/rank_one_matrix.cpp"
+      - "verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp"
+      - ".github/workflows/rank-one-matrix.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rank-one-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/rank_one_matrix.cpp -o /tmp/rank-one-matrix
+          /tmp/rank-one-matrix
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/rank_one_matrix.md | sed '1d;$d' > /tmp/rank-one-matrix-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/rank-one-matrix-example.cpp -o /tmp/rank-one-matrix-example
+          /tmp/rank-one-matrix-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp -o /tmp/rank-one-matrix-adapter
+          printf '2\n1 2\n3 4\n' | /tmp/rank-one-matrix-adapter > /tmp/rank-one-matrix-adapter.out
+          printf '998244351\n' | diff -u - /tmp/rank-one-matrix-adapter.out
