@@ -404,6 +404,9 @@ data:
     - icon: ':warning:'
       path: fast/tree/FactorForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
+    - icon: ':heavy_check_mark:'
+      path: fast/tree/TourForest.hpp
+      title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   - name: fps
     pages:
     - icon: ':warning:'
@@ -634,6 +637,9 @@ data:
       path: tests/summatory_deconvolution.cpp
       title: tests/summatory_deconvolution.cpp
     - icon: ':warning:'
+      path: tests/tour_forest.cpp
+      title: tests/tour_forest.cpp
+    - icon: ':warning:'
       path: tests/tree_contour_index.cpp
       title: tests/tree_contour_index.cpp
     - icon: ':warning:'
@@ -837,6 +843,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
       title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
