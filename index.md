@@ -357,6 +357,10 @@ data:
   - name: fast/graph
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/graph/CertifiedArborescence.hpp
+      title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
+        \u57DF\u6728"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicComponents.hpp
       title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
     - icon: ':heavy_check_mark:'
@@ -498,6 +502,9 @@ data:
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
+    - icon: ':warning:'
+      path: tests/certified_arborescence.cpp
+      title: tests/certified_arborescence.cpp
     - icon: ':warning:'
       path: tests/common_interval_index.cpp
       title: tests/common_interval_index.cpp
@@ -835,6 +842,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
