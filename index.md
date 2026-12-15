@@ -212,6 +212,10 @@ data:
       title: daily/io/fastio.hpp
   - name: daily/linear-algebra
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/linear-algebra/AlternatingForm.hpp
+      title: "\u4EA4\u4EE3\u5F62\u5F0F\u306E\u6A19\u6E96\u5F62\u30FB\u30E9\u30F3\u30AF\
+        \u30FB\u30D1\u30D5\u30A3\u30A2\u30F3"
     - icon: ':warning:'
       path: daily/linear-algebra/XorBasis.hpp
       title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
@@ -550,6 +554,9 @@ data:
     - icon: ':warning:'
       path: tests/additive_semigroup_luogu_p2371.cpp
       title: tests/additive_semigroup_luogu_p2371.cpp
+    - icon: ':warning:'
+      path: tests/alternating_form.cpp
+      title: tests/alternating_form.cpp
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp
@@ -1082,6 +1089,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
       title: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
+      title: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
       title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
