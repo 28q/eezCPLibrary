@@ -6,13 +6,22 @@ data:
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/SumTwoSquares.hpp
+    title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
   - icon: ':warning:'
     path: tests/modular_square_roots.cpp
     title: tests/modular_square_roots.cpp
+  - icon: ':warning:'
+    path: tests/sum_two_squares.cpp
+    title: tests/sum_two_squares.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+    title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -219,10 +228,13 @@ data:
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
   - tests/modular_square_roots.cpp
+  - tests/sum_two_squares.cpp
+  - daily/math/SumTwoSquares.hpp
   timestamp: '2026-12-16 01:14:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
 documentation_of: daily/math/ModularSquareRoots.hpp
 layout: document
 title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"

@@ -264,6 +264,9 @@ data:
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
     - icon: ':heavy_check_mark:'
+      path: daily/math/SumTwoSquares.hpp
+      title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
+    - icon: ':heavy_check_mark:'
       path: daily/math/SummatoryDeconvolution.hpp
       title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
         \u5143 (SummatoryDeconvolution)"
@@ -879,6 +882,9 @@ data:
       path: tests/suffix_index.cpp
       title: tests/suffix_index.cpp
     - icon: ':warning:'
+      path: tests/sum_two_squares.cpp
+      title: tests/sum_two_squares.cpp
+    - icon: ':warning:'
       path: tests/summatory_deconvolution.cpp
       title: tests/summatory_deconvolution.cpp
     - icon: ':warning:'
@@ -1179,6 +1185,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+      title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - name: verify/verify-yosupo-other
     pages:
     - icon: ':heavy_check_mark:'
