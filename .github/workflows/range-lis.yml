@@ -1,0 +1,31 @@
+name: Range LIS
+on:
+  pull_request:
+    paths:
+      - "fast/dp/RangeLIS.hpp"
+      - "fast/dp/SubunitMongeProduct.hpp"
+      - "docs/dp/range_lis.md"
+      - "tests/range_lis.cpp"
+      - "verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp"
+      - ".github/workflows/range-lis.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  range-lis:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/range_lis.cpp -o /tmp/range-lis
+          /tmp/range-lis
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/range_lis.md | sed '1d;$d' > /tmp/range-lis-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/range-lis-example.cpp -o /tmp/range-lis-example
+          /tmp/range-lis-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp -o /tmp/range-lis-adapter
+          printf '5 4\n3 1 4 0 2\n0 5\n1 4\n3 5\n2 3\n' | /tmp/range-lis-adapter > /tmp/range-lis-adapter.out
+          printf '2\n2\n2\n1\n' | diff -u - /tmp/range-lis-adapter.out
