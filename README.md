@@ -18,6 +18,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md) | — |
 | DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | — |
 | 木 | [指定辺を切った木の成分集約](docs/tree/cut_forest_fold.md) | — |
+| 論理 | [仮定付き 2-SAT の一括判定](docs/logic/twosat_assumptions.md) | — |
 | 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い

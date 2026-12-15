@@ -102,6 +102,11 @@ data:
       path: daily/linear-algebra/XorBasis.hpp
       title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
         \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
+  - name: daily/logic
+    pages:
+    - icon: ':warning:'
+      path: daily/logic/twosat_assumptions.hpp
+      title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
   - name: daily/math
     pages:
     - icon: ':warning:'
@@ -264,6 +269,9 @@ data:
     - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
+    - icon: ':warning:'
+      path: tests/twosat_assumptions.cpp
+      title: tests/twosat_assumptions.cpp
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
