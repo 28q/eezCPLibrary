@@ -1,0 +1,29 @@
+name: Nimber64
+on:
+  push:
+    paths: ["daily/math/Nimber64.hpp", "docs/math/Nimber64.md", "tests/nimber64.cpp", "verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp", ".github/workflows/nimber64.yml"]
+  pull_request:
+    paths: ["daily/math/Nimber64.hpp", "docs/math/Nimber64.md", "tests/nimber64.cpp", "verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp", ".github/workflows/nimber64.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/nimber64.cpp -o /tmp/eez-nimber-test
+          /tmp/eez-nimber-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp -o /tmp/eez-nimber-lc
+          printf '4\n2 2\n2 3\n3 3\n1 18446744073709551615\n' | /tmp/eez-nimber-lc > /tmp/eez-nimber.actual
+          printf '3\n1\n2\n18446744073709551615\n' | diff -u - /tmp/eez-nimber.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/Nimber64.md > /tmp/eez-nimber-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-nimber-example.cpp -o /tmp/eez-nimber-example
+          /tmp/eez-nimber-example
