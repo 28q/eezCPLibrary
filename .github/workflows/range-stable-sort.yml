@@ -1,0 +1,28 @@
+name: Range Stable Sort
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/RangeStableSort.hpp"
+      - "docs/data-structure/range_stable_sort.md"
+      - "tests/range_stable_sort.cpp"
+      - "verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp"
+      - ".github/workflows/range-stable-sort.yml"
+permissions:
+  contents: read
+jobs:
+  range-stable-sort:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/range_stable_sort.cpp -o /tmp/range-stable-sort
+          /tmp/range-stable-sort
+          sed -n '/^```cpp$/,/^```$/p' docs/data-structure/range_stable_sort.md | sed '1d;$d' > /tmp/range-stable-sort-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/range-stable-sort-example.cpp -o /tmp/range-stable-sort-example
+          /tmp/range-stable-sort-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp -o /tmp/range-stable-sort-adapter
+          printf '2 3\n2 1 3\n1 2 0\n1 0 2 1\n2 0 2\n1 0 2 1\n' | /tmp/range-stable-sort-adapter > /tmp/range-stable-sort-actual
+          printf '8\n5\n' | diff - /tmp/range-stable-sort-actual
