@@ -1,0 +1,25 @@
+name: Weighted Slope Trick
+on:
+  push:
+    paths: ["daily/optimization/WeightedSlopeTrick.hpp", "docs/optimization/WeightedSlopeTrick.md", "tests/weighted_slope_trick.cpp", ".github/workflows/weighted-slope-trick.yml"]
+  pull_request:
+    paths: ["daily/optimization/WeightedSlopeTrick.hpp", "docs/optimization/WeightedSlopeTrick.md", "tests/weighted_slope_trick.cpp", ".github/workflows/weighted-slope-trick.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/weighted_slope_trick.cpp -o /tmp/eez-weighted-slope-trick
+          /tmp/eez-weighted-slope-trick
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/optimization/WeightedSlopeTrick.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-weighted-slope-example
+          /tmp/eez-weighted-slope-example
