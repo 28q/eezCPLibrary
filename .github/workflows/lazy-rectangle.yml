@@ -1,0 +1,29 @@
+name: Lazy Rectangle
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/LazyRectangle.hpp"
+      - "fast/math/modint998.hpp"
+      - "docs/data-structure/lazy_rectangle.md"
+      - "tests/lazy_rectangle.cpp"
+      - "verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp"
+      - ".github/workflows/lazy-rectangle.yml"
+permissions:
+  contents: read
+jobs:
+  lazy-rectangle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/lazy_rectangle.cpp -o /tmp/lazy-rectangle
+          /tmp/lazy-rectangle
+          sed -n '/^```cpp$/,/^```$/p' docs/data-structure/lazy_rectangle.md | sed '1d;$d' > /tmp/lazy-rectangle-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/lazy-rectangle-example.cpp -o /tmp/lazy-rectangle-example
+          /tmp/lazy-rectangle-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp -o /tmp/lazy-rectangle-adapter
+          printf '1 5\n0 0 1\n3 0 0 1 1 2 3\n0 0 0 4\n2 0 0 1 1\n1 0 6\n2 0 0 1 1\n' | /tmp/lazy-rectangle-adapter > /tmp/lazy-rectangle-actual
+          printf '9\n10\n' | diff - /tmp/lazy-rectangle-actual
