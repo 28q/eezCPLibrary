@@ -1,0 +1,28 @@
+name: Bipartite Matching Analysis
+on:
+  push:
+    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
+  pull_request:
+    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/bipartite_matching_analysis.cpp -o /tmp/eez-bipartite-analysis
+          /tmp/eez-bipartite-analysis
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp -o /tmp/eez-bipartite-matching-lc
+          printf '2 2 3\n0 0\n0 1\n1 0\n' | /tmp/eez-bipartite-matching-lc > /tmp/eez-bipartite-matching.actual
+          printf '2\n0 1\n1 0\n' | diff -u - /tmp/eez-bipartite-matching.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/BipartiteMatchingAnalysis.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-matching-analysis-example
+          /tmp/eez-matching-analysis-example
