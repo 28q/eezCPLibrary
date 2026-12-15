@@ -1,0 +1,28 @@
+name: Weighted Blossom
+on:
+  pull_request:
+    paths:
+      - "fast/graph/WeightedBlossom.hpp"
+      - "docs/graph/weighted_blossom.md"
+      - "tests/weighted_blossom.cpp"
+      - "verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp"
+      - ".github/workflows/weighted-blossom.yml"
+permissions:
+  contents: read
+jobs:
+  weighted-blossom:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/weighted_blossom.cpp -o /tmp/weighted-blossom
+          /tmp/weighted-blossom
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/weighted_blossom.md | sed '1d;$d' > /tmp/weighted-blossom-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/weighted-blossom-example.cpp -o /tmp/weighted-blossom-example
+          /tmp/weighted-blossom-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp -o /tmp/weighted-blossom-adapter
+          printf '2 1\n0 1 5\n' | /tmp/weighted-blossom-adapter > /tmp/weighted-blossom-actual
+          printf '1 5\n0 1\n' | diff - /tmp/weighted-blossom-actual
