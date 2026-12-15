@@ -103,6 +103,10 @@ data:
       path: daily/graph/complement_bipartite_matching.hpp
       title: "\u4E8C\u90E8\u88DC\u30B0\u30E9\u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\
         \u30F3\u30B0"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/incremental_scc_events.hpp
+      title: "\u8FBA\u8FFD\u52A0\u306B\u4F34\u3046\u5F37\u9023\u7D50\u6210\u5206\u306E\
+        \u4F75\u5408\u30A4\u30D9\u30F3\u30C8"
   - name: daily/io
     pages:
     - icon: ':warning:'
@@ -260,6 +264,9 @@ data:
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
+      path: tests/incremental_scc_events.cpp
+      title: tests/incremental_scc_events.cpp
+    - icon: ':warning:'
       path: tests/lattice.cpp
       title: tests/lattice.cpp
     - icon: ':warning:'
@@ -354,6 +361,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
   - name: verify/verify-yosupo-io
     pages:
     - icon: ':heavy_check_mark:'
