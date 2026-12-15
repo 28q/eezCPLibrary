@@ -371,6 +371,9 @@ data:
   - name: fast/linear-algebra
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/linear-algebra/CongruenceSystem.hpp
+      title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/HafnianMinors.hpp
       title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
     - icon: ':heavy_check_mark:'
@@ -481,6 +484,9 @@ data:
     - icon: ':warning:'
       path: tests/complement_bipartite_matching.cpp
       title: tests/complement_bipartite_matching.cpp
+    - icon: ':warning:'
+      path: tests/congruence_system.cpp
+      title: tests/congruence_system.cpp
     - icon: ':warning:'
       path: tests/convex_cost_flow.cpp
       title: tests/convex_cost_flow.cpp
@@ -837,6 +843,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
+      title: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
