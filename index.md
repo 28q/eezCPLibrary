@@ -121,6 +121,10 @@ data:
       title: daily/fps/fps998.hpp
   - name: daily/geometry
     pages:
+    - icon: ':warning:'
+      path: daily/geometry/BoundedLinearProgram2.hpp
+      title: "\u9589\u533A\u9593\u306E\u7BB1\u3068\u534A\u5E73\u9762\u4E0A\u306E2\u5909\
+        \u6570\u7DDA\u5F62\u8A08\u753B"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexFarthest.hpp
       title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
@@ -403,6 +407,10 @@ data:
       title: fast/fps/detail/fps998_inv_ntt.hpp
   - name: fast/geometry
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/geometry/ActiveHull.hpp
+      title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\
+        \u89E3"
     - icon: ':warning:'
       path: fast/geometry/lattice.hpp
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
@@ -552,6 +560,9 @@ data:
       path: tests/absolute_graph_center.cpp
       title: tests/absolute_graph_center.cpp
     - icon: ':warning:'
+      path: tests/active_hull.cpp
+      title: tests/active_hull.cpp
+    - icon: ':warning:'
       path: tests/additive_semigroup.cpp
       title: tests/additive_semigroup.cpp
     - icon: ':warning:'
@@ -581,6 +592,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_jump_dag_dp.cpp
       title: tests/bounded_jump_dag_dp.cpp
+    - icon: ':warning:'
+      path: tests/bounded_linear_program_2.py
+      title: tests/bounded_linear_program_2.py
     - icon: ':warning:'
       path: tests/bounded_rational_neighbors.cpp
       title: tests/bounded_rational_neighbors.cpp
@@ -875,6 +889,9 @@ data:
   - name: verify/custom
     pages:
     - icon: ':warning:'
+      path: verify/custom/bounded_linear_program_2.cpp
+      title: verify/custom/bounded_linear_program_2.cpp
+    - icon: ':warning:'
       path: verify/custom/functional_graph_fold.cpp
       title: verify/custom/functional_graph_fold.cpp
   verificationCategories:
@@ -981,6 +998,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
