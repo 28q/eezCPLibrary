@@ -329,6 +329,10 @@ data:
       path: fast/optimization/ConvexCostFlow.hpp
       title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
     - icon: ':warning:'
+      path: fast/optimization/LatticeIndex2.hpp
+      title: "2 \u5909\u6570\u6574\u6570\u8A08\u753B\u306E\u9806\u4F4D\u3068\u7D2F\
+        \u7A4D\u76EE\u7684\u5024"
+    - icon: ':warning:'
       path: fast/optimization/ParametricClosure.hpp
       title: "\u30D1\u30E9\u30E1\u30C8\u30EA\u30C3\u30AF\u6700\u5927\u9589\u5305\u3068\
         \u9078\u629E\u306E\u95BE\u5024"
@@ -433,6 +437,9 @@ data:
     - icon: ':warning:'
       path: tests/lattice.cpp
       title: tests/lattice.cpp
+    - icon: ':warning:'
+      path: tests/lattice_index2.cpp
+      title: tests/lattice_index2.cpp
     - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
