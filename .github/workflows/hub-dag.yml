@@ -1,0 +1,26 @@
+name: Hub DAG path sums
+on:
+  pull_request:
+    paths:
+      - "fast/dp/HubDAG.hpp"
+      - "docs/dp/hub_dag.md"
+      - "tests/hub_dag.cpp"
+      - ".github/workflows/hub-dag.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hub-dag:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/hub_dag.cpp -o /tmp/hub-dag
+          /tmp/hub-dag
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/hub_dag.md | sed '1d;$d' > /tmp/hub-dag-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/hub-dag-example.cpp -o /tmp/hub-dag-example
+          /tmp/hub-dag-example
