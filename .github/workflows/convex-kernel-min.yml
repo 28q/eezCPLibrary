@@ -1,0 +1,45 @@
+name: Convex Kernel Min
+on:
+  push:
+    paths:
+      - "daily/convolution/ConvexKernelMin.hpp"
+      - "daily/algorithm/Smawk.hpp"
+      - "docs/convolution/ConvexKernelMin.md"
+      - "tests/convex_kernel_min.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp"
+      - ".github/workflows/convex-kernel-min.yml"
+  pull_request:
+    paths:
+      - "daily/convolution/ConvexKernelMin.hpp"
+      - "daily/algorithm/Smawk.hpp"
+      - "docs/convolution/ConvexKernelMin.md"
+      - "tests/convex_kernel_min.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp"
+      - ".github/workflows/convex-kernel-min.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/convex_kernel_min.cpp -o /tmp/eez-kernel-test
+          /tmp/eez-kernel-test
+          for mode in arbitrary convex; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-$mode.test.cpp" -o "/tmp/eez-kernel-$mode"
+            printf '3 2\n2 0 2\n4 1\n' | "/tmp/eez-kernel-$mode" > /tmp/eez-kernel.actual
+            printf '6 3 1 3\n' | diff -u - /tmp/eez-kernel.actual
+          done
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/convolution/ConvexKernelMin.md > /tmp/eez-kernel-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-kernel-example.cpp -o /tmp/eez-kernel-example
+          /tmp/eez-kernel-example
