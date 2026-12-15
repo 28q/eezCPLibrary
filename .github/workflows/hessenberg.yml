@@ -1,0 +1,29 @@
+name: Hessenberg
+on:
+  push:
+    paths: ["daily/linear-algebra/Hessenberg.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/Hessenberg.md", "tests/hessenberg.cpp", "verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp", ".github/workflows/hessenberg.yml"]
+  pull_request:
+    paths: ["daily/linear-algebra/Hessenberg.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/Hessenberg.md", "tests/hessenberg.cpp", "verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp", ".github/workflows/hessenberg.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/hessenberg.cpp -o /tmp/eez-hessenberg-test
+          /tmp/eez-hessenberg-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp -o /tmp/eez-hessenberg-lc
+          printf '2\n1 2\n3 4\n' | /tmp/eez-hessenberg-lc > /tmp/eez-hessenberg.actual
+          printf '998244351 998244348 1\n' | diff -u - /tmp/eez-hessenberg.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/linear-algebra/Hessenberg.md > /tmp/eez-hessenberg-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-hessenberg-example.cpp -o /tmp/eez-hessenberg-example
+          /tmp/eez-hessenberg-example
