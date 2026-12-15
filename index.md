@@ -318,6 +318,9 @@ data:
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
   - name: fast/graph
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/graph/IntervalMSF.hpp
+      title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
     - icon: ':warning:'
       path: fast/graph/NegativeEdgeSSSP.hpp
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
@@ -485,6 +488,9 @@ data:
     - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
+    - icon: ':warning:'
+      path: tests/interval_msf.cpp
+      title: tests/interval_msf.cpp
     - icon: ':warning:'
       path: tests/k_shortest_walk.cpp
       title: tests/k_shortest_walk.cpp
@@ -690,6 +696,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
