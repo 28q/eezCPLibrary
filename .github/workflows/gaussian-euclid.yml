@@ -1,0 +1,29 @@
+name: Gaussian Euclid
+on:
+  push:
+    paths: ["daily/math/GaussianEuclid.hpp", "docs/math/GaussianEuclid.md", "tests/gaussian_euclid.cpp", "verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp", ".github/workflows/gaussian-euclid.yml"]
+  pull_request:
+    paths: ["daily/math/GaussianEuclid.hpp", "docs/math/GaussianEuclid.md", "tests/gaussian_euclid.cpp", "verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp", ".github/workflows/gaussian-euclid.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/gaussian_euclid.cpp -o /tmp/eez-gaussian-test
+          /tmp/eez-gaussian-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp -o /tmp/eez-gaussian-lc
+          printf '3\n4 2 2 0\n0 0 0 0\n-1 0 0 -1\n' | /tmp/eez-gaussian-lc > /tmp/eez-gaussian.actual
+          printf '2 0\n0 0\n1 0\n' | diff -u - /tmp/eez-gaussian.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/GaussianEuclid.md > /tmp/eez-gaussian-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-gaussian-example.cpp -o /tmp/eez-gaussian-example
+          /tmp/eez-gaussian-example
