@@ -1,0 +1,43 @@
+name: Euler Trail Cover
+on:
+  push:
+    paths:
+      - "daily/graph/EulerTrailCover.hpp"
+      - "docs/graph/EulerTrailCover.md"
+      - "tests/euler_trail_cover.cpp"
+      - "verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp"
+      - ".github/workflows/euler-trail-cover.yml"
+  pull_request:
+    paths:
+      - "daily/graph/EulerTrailCover.hpp"
+      - "docs/graph/EulerTrailCover.md"
+      - "tests/euler_trail_cover.cpp"
+      - "verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp"
+      - ".github/workflows/euler-trail-cover.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/euler_trail_cover.cpp -o /tmp/eez-et-test
+          /tmp/eez-et-test
+          for mode in directed undirected; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-graph/yosupo-eulerian-trail-$mode.test.cpp" -o "/tmp/eez-et-$mode"
+            printf '3\n3 2\n0 1\n1 2\n4 2\n0 1\n2 3\n1 0\n' | "/tmp/eez-et-$mode" > /tmp/eez-et.actual
+            grep -E '^(Yes|No)$' /tmp/eez-et.actual | diff -u <(printf 'Yes\nNo\nYes\n') -
+          done
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/EulerTrailCover.md > /tmp/eez-et-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-et-example.cpp -o /tmp/eez-et-example
+          /tmp/eez-et-example
