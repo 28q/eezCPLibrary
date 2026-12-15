@@ -1,0 +1,26 @@
+name: Online rectangle
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/OnlineRectangle.hpp"
+      - "docs/data-structure/online_rectangle.md"
+      - "tests/online_rectangle.cpp"
+      - ".github/workflows/online-rectangle.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  online-rectangle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/online_rectangle.cpp -o /tmp/online-rectangle
+          /tmp/online-rectangle
+          sed -n '/^```cpp$/,/^```$/p' docs/data-structure/online_rectangle.md | sed '1d;$d' > /tmp/online-rectangle-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/online-rectangle-example.cpp -o /tmp/online-rectangle-example
+          /tmp/online-rectangle-example
