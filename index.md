@@ -394,6 +394,9 @@ data:
         \u30C9\u4EA4\u5DEE"
   - name: fast/tree
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/tree/CommonIntervalIndex.hpp
+      title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
     - icon: ':warning:'
       path: fast/tree/FactorForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
@@ -455,6 +458,9 @@ data:
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
+    - icon: ':warning:'
+      path: tests/common_interval_index.cpp
+      title: tests/common_interval_index.cpp
     - icon: ':warning:'
       path: tests/complement_bipartite_matching.cpp
       title: tests/complement_bipartite_matching.cpp
@@ -818,6 +824,9 @@ data:
       title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
       title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
