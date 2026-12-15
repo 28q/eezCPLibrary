@@ -1,0 +1,30 @@
+name: Assignment sensitivity
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/AssignmentSensitivity.hpp"
+      - "docs/optimization/assignment_sensitivity.md"
+      - "tests/assignment_sensitivity.cpp"
+      - "verify/verify-yosupo-graph/yosupo-assignment.test.cpp"
+      - ".github/workflows/assignment-sensitivity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  assignment-sensitivity:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/assignment_sensitivity.cpp -o /tmp/assignment-sensitivity
+          /tmp/assignment-sensitivity
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/assignment_sensitivity.md | sed '1d;$d' > /tmp/assignment-sensitivity-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/assignment-sensitivity-example.cpp -o /tmp/assignment-sensitivity-example
+          /tmp/assignment-sensitivity-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-assignment.test.cpp -o /tmp/assignment-adapter
+          printf '2\n1 5\n2 3\n' | /tmp/assignment-adapter > /tmp/assignment-adapter.out
+          printf '4\n0 1\n' | diff -u - /tmp/assignment-adapter.out
