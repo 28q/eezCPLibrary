@@ -178,6 +178,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/string/Eertree.hpp
       title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
+    - icon: ':heavy_check_mark:'
+      path: daily/string/SuffixIndex.hpp
+      title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
+        \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
     - icon: ':warning:'
       path: daily/string/substring_occurrences.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
@@ -421,6 +425,9 @@ data:
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
     - icon: ':warning:'
+      path: tests/suffix_index.cpp
+      title: tests/suffix_index.cpp
+    - icon: ':warning:'
       path: tests/summatory_deconvolution.cpp
       title: tests/summatory_deconvolution.cpp
     - icon: ':warning:'
@@ -548,6 +555,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+      title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
     - icon: ':heavy_check_mark:'
