@@ -1,0 +1,28 @@
+name: Series Parallel Order
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/SeriesParallelOrder.hpp"
+      - "docs/optimization/series_parallel_order.md"
+      - "tests/series_parallel_order.cpp"
+      - "verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp"
+      - ".github/workflows/series-parallel-order.yml"
+permissions:
+  contents: read
+jobs:
+  series-parallel-order:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/series_parallel_order.cpp -o /tmp/series-parallel-order
+          /tmp/series-parallel-order
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/series_parallel_order.md | sed '1d;$d' > /tmp/series-parallel-order-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/series-parallel-order-example.cpp -o /tmp/series-parallel-order-example
+          /tmp/series-parallel-order-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp -o /tmp/series-parallel-order-adapter
+          printf '1\n1\n1\n' | /tmp/series-parallel-order-adapter > /tmp/series-parallel-order-actual
+          printf '0\n0\n' | diff - /tmp/series-parallel-order-actual
