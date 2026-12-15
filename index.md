@@ -14,6 +14,12 @@ data:
     - icon: ':warning:'
       path: convolution/ntt998.hpp
       title: convolution/ntt998.hpp
+  - name: daily/algorithm
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/algorithm/RollbackMo.hpp
+      title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
+        \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
   - name: daily/convolution
     pages:
     - icon: ':heavy_check_mark:'
@@ -197,6 +203,9 @@ data:
       path: tests/rollback_affine_system.cpp
       title: tests/rollback_affine_system.cpp
     - icon: ':warning:'
+      path: tests/rollback_mo.cpp
+      title: tests/rollback_mo.cpp
+    - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
   verificationCategories:
@@ -215,6 +224,9 @@ data:
       title: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
