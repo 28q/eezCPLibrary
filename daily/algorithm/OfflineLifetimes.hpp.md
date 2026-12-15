@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/offline_lifetimes.cpp
     title: tests/offline_lifetimes.cpp
+  - icon: ':warning:'
+    path: tests/rollback_potential_dsu.cpp
+    title: tests/rollback_potential_dsu.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
@@ -63,6 +66,7 @@ data:
   isVerificationFile: false
   path: daily/algorithm/OfflineLifetimes.hpp
   requiredBy:
+  - tests/rollback_potential_dsu.cpp
   - tests/offline_lifetimes.cpp
   timestamp: '2026-12-15 22:40:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
