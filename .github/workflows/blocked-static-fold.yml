@@ -1,0 +1,28 @@
+name: Blocked Static Fold
+on:
+  push:
+    paths: ["daily/data-structure/BlockedStaticFold.hpp", "docs/data-structure/BlockedStaticFold.md", "tests/blocked_static_fold.cpp", "verify/verify-yosupo-ds/blocked_static_fold.test.cpp", ".github/workflows/blocked-static-fold.yml"]
+  pull_request:
+    paths: ["daily/data-structure/BlockedStaticFold.hpp", "docs/data-structure/BlockedStaticFold.md", "tests/blocked_static_fold.cpp", "verify/verify-yosupo-ds/blocked_static_fold.test.cpp", ".github/workflows/blocked-static-fold.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/blocked_static_fold.cpp -o /tmp/eez-blockfold-test
+          /tmp/eez-blockfold-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-ds/blocked_static_fold.test.cpp -o /tmp/eez-blockfold-lc
+          diff -u <(printf "10\n5\n") <(printf "3 2\n5 1 4\n0 3\n0 1\n" | /tmp/eez-blockfold-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/BlockedStaticFold.md > /tmp/eez-blockfold-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-blockfold-example.cpp -o /tmp/eez-blockfold-example
+          /tmp/eez-blockfold-example
