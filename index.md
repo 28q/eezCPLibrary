@@ -232,6 +232,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: modint998
+  - name: fast/optimization
+    pages:
+    - icon: ':warning:'
+      path: fast/optimization/BoundedILP2.hpp
+      title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
   - name: fps
     pages:
     - icon: ':warning:'
@@ -269,6 +274,9 @@ data:
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp
+    - icon: ':warning:'
+      path: tests/bounded_ilp2.cpp
+      title: tests/bounded_ilp2.cpp
     - icon: ':warning:'
       path: tests/bounded_jump_dag_dp.cpp
       title: tests/bounded_jump_dag_dp.cpp
