@@ -230,6 +230,9 @@ data:
       path: daily/math/ModularSquareRoots.hpp
       title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
     - icon: ':heavy_check_mark:'
+      path: daily/math/Nimber64.hpp
+      title: "64\u30D3\u30C3\u30C8 nimber \u306E\u7A4D\u3068\u4F53\u6F14\u7B97"
+    - icon: ':heavy_check_mark:'
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
     - icon: ':heavy_check_mark:'
@@ -675,6 +678,9 @@ data:
       path: tests/negative_edge_sssp.cpp
       title: tests/negative_edge_sssp.cpp
     - icon: ':warning:'
+      path: tests/nimber64.cpp
+      title: tests/nimber64.cpp
+    - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
     - icon: ':warning:'
@@ -1026,6 +1032,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
+      title: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
       title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
