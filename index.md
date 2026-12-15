@@ -51,6 +51,10 @@ data:
   - name: daily/graph
     pages:
     - icon: ':warning:'
+      path: daily/graph/CardinalityPathMatching.hpp
+      title: "\u30D1\u30B9\u30FB\u30B5\u30A4\u30AF\u30EB\u306E\u500B\u6570\u5225\u6700\
+        \u9069\u30DE\u30C3\u30C1\u30F3\u30B0 (CardinalityPathMatching)"
+    - icon: ':warning:'
       path: daily/graph/ReplacementPaths.hpp
       title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
         \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
@@ -167,6 +171,9 @@ data:
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp
+    - icon: ':warning:'
+      path: tests/cardinality_path_matching.cpp
+      title: tests/cardinality_path_matching.cpp
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
