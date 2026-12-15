@@ -83,6 +83,9 @@ data:
       path: daily/graph/CardinalityPathMatching.hpp
       title: "\u30D1\u30B9\u30FB\u30B5\u30A4\u30AF\u30EB\u306E\u500B\u6570\u5225\u6700\
         \u9069\u30DE\u30C3\u30C1\u30F3\u30B0 (CardinalityPathMatching)"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/DominatorTree.hpp
+      title: "\u652F\u914D\u6728 (DominatorTree)"
     - icon: ':warning:'
       path: daily/graph/NearestSourceLabels.hpp
       title: "\u6700\u8FD1\u508D\u306E\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092 k\
@@ -258,6 +261,9 @@ data:
       path: tests/daily.cpp
       title: tests/daily.cpp
     - icon: ':warning:'
+      path: tests/dominator_tree.cpp
+      title: tests/dominator_tree.cpp
+    - icon: ':warning:'
       path: tests/dynamic_antichain.cpp
       title: tests/dynamic_antichain.cpp
     - icon: ':warning:'
@@ -358,6 +364,9 @@ data:
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
   - name: verify/verify-yosupo-graph
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
