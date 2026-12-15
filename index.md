@@ -190,6 +190,10 @@ data:
       path: fast/dp/BoundedJumpDAGDP.hpp
       title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
         \ DP"
+    - icon: ':warning:'
+      path: fast/dp/LaminarDAG.hpp
+      title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
+        \u30FB\u6700\u9577\u8DEF"
   - name: fast/fps
     pages:
     - icon: ':heavy_check_mark:'
@@ -294,6 +298,9 @@ data:
     - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
+    - icon: ':warning:'
+      path: tests/laminar_dag.cpp
+      title: tests/laminar_dag.cpp
     - icon: ':warning:'
       path: tests/lattice.cpp
       title: tests/lattice.cpp
