@@ -460,6 +460,10 @@ data:
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
         \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/WeightedBlossom.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u4E00\u822C\u30B0\u30E9\u30D5\u30DE\u30C3\u30C1\
+        \u30F3\u30B0\u3068\u6700\u9069\u6027\u8A3C\u660E"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/WidthOrder.hpp
       title: "\u5E45\u5236\u9650\u4ED8\u304D\u6728\u5206\u89E3\u3068\u6D88\u53BB\u9806"
   - name: fast/io
@@ -919,6 +923,9 @@ data:
       path: tests/weighted_aho_corasick.cpp
       title: tests/weighted_aho_corasick.cpp
     - icon: ':warning:'
+      path: tests/weighted_blossom.cpp
+      title: tests/weighted_blossom.cpp
+    - icon: ':warning:'
       path: tests/weighted_matroid_intersection.cpp
       title: tests/weighted_matroid_intersection.cpp
     - icon: ':warning:'
@@ -1098,6 +1105,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
       title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
       title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
