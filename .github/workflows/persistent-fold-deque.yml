@@ -1,0 +1,28 @@
+name: Persistent Fold Deque
+on:
+  push:
+    paths: ["daily/data-structure/PersistentFoldDeque.hpp", "docs/data-structure/PersistentFoldDeque.md", "tests/persistent_fold_deque.cpp", "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp", ".github/workflows/persistent-fold-deque.yml"]
+  pull_request:
+    paths: ["daily/data-structure/PersistentFoldDeque.hpp", "docs/data-structure/PersistentFoldDeque.md", "tests/persistent_fold_deque.cpp", "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp", ".github/workflows/persistent-fold-deque.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/persistent_fold_deque.cpp -o /tmp/eez-persistent-fold-deque
+          /tmp/eez-persistent-fold-deque
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp -o /tmp/eez-persistent-fold-deque-lc
+          printf '7\n0 -1 7\n0 0 9\n1 1\n1 2\n0 0 8\n1 4\n1 5\n' | /tmp/eez-persistent-fold-deque-lc > /tmp/eez-persistent-fold-deque.actual
+          printf '7\n9\n7\n8\n' | diff -u - /tmp/eez-persistent-fold-deque.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/PersistentFoldDeque.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-persistent-deque-example
+          /tmp/eez-persistent-deque-example
