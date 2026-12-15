@@ -2,10 +2,19 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: fast/graph/DynamicComponents.hpp
+    title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
+  - icon: ':warning:'
+    path: tests/dynamic_components.cpp
+    title: tests/dynamic_components.cpp
   - icon: ':warning:'
     path: tests/tour_forest.cpp
     title: tests/tour_forest.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
@@ -173,10 +182,13 @@ data:
   isVerificationFile: false
   path: fast/tree/TourForest.hpp
   requiredBy:
+  - fast/graph/DynamicComponents.hpp
+  - tests/dynamic_components.cpp
   - tests/tour_forest.cpp
   timestamp: '2026-12-16 01:07:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
 documentation_of: fast/tree/TourForest.hpp
 layout: document

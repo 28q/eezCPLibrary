@@ -341,6 +341,9 @@ data:
   - name: fast/graph
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/graph/DynamicComponents.hpp
+      title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicStarCut.hpp
       title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
         \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
@@ -493,6 +496,9 @@ data:
     - icon: ':warning:'
       path: tests/dynamic_antichain.cpp
       title: tests/dynamic_antichain.cpp
+    - icon: ':warning:'
+      path: tests/dynamic_components.cpp
+      title: tests/dynamic_components.cpp
     - icon: ':warning:'
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
@@ -770,6 +776,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
