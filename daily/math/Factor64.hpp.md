@@ -2,9 +2,15 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/ModularSquareRoots.hpp
+    title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   - icon: ':warning:'
     path: tests/factor64.cpp
     title: tests/factor64.cpp
+  - icon: ':warning:'
+    path: tests/modular_square_roots.cpp
+    title: tests/modular_square_roots.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
@@ -12,6 +18,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
     title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+    title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -126,12 +135,15 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
+  - daily/math/ModularSquareRoots.hpp
+  - tests/modular_square_roots.cpp
   - tests/factor64.cpp
   timestamp: '2026-12-16 01:10:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

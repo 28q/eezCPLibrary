@@ -201,6 +201,9 @@ data:
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
     - icon: ':heavy_check_mark:'
+      path: daily/math/ModularSquareRoots.hpp
+      title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
+    - icon: ':heavy_check_mark:'
       path: daily/math/SummatoryDeconvolution.hpp
       title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
         \u5143 (SummatoryDeconvolution)"
@@ -560,6 +563,9 @@ data:
       path: tests/manhattan_mst.cpp
       title: tests/manhattan_mst.cpp
     - icon: ':warning:'
+      path: tests/modular_square_roots.cpp
+      title: tests/modular_square_roots.cpp
+    - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
     - icon: ':warning:'
@@ -843,6 +849,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
       title: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+      title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
