@@ -1,0 +1,27 @@
+name: Congruence System
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/CongruenceSystem.hpp"
+      - "docs/linear-algebra/congruence_system.md"
+      - "tests/congruence_system.cpp"
+      - "verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp"
+      - ".github/workflows/congruence-system.yml"
+permissions:
+  contents: read
+jobs:
+  congruence-system:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/congruence_system.cpp -o /tmp/congruence-system
+          /tmp/congruence-system
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/congruence_system.md | sed '1d;$d' > /tmp/congruence-system-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/congruence-system-example.cpp -o /tmp/congruence-system-example
+          /tmp/congruence-system-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp -o /tmp/congruence-system-adapter
+          printf '2 12\n2 3\n4 5\n' | /tmp/congruence-system-adapter | grep -qx 10
