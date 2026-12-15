@@ -98,6 +98,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/graph/DominatorTree.hpp
       title: "\u652F\u914D\u6728 (DominatorTree)"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/KShortestWalk.hpp
+      title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
+        \u306B\u5217\u6319 (KShortestWalk)"
     - icon: ':warning:'
       path: daily/graph/NearestSourceLabels.hpp
       title: "\u6700\u8FD1\u508D\u306E\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092 k\
@@ -345,6 +349,9 @@ data:
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
     - icon: ':warning:'
+      path: tests/k_shortest_walk.cpp
+      title: tests/k_shortest_walk.cpp
+    - icon: ':warning:'
       path: tests/laminar_dag.cpp
       title: tests/laminar_dag.cpp
     - icon: ':warning:'
@@ -475,6 +482,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
   - name: verify/verify-yosupo-io
     pages:
     - icon: ':heavy_check_mark:'
