@@ -101,6 +101,9 @@ data:
       title: daily/ntt998.hpp
   - name: daily/fps
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/fps/PolynomialPointTree.hpp
+      title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':warning:'
       path: daily/fps/fps998.hpp
       title: daily/fps/fps998.hpp
@@ -323,6 +326,10 @@ data:
   - name: fast/graph
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/graph/DynamicStarCut.hpp
+      title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
+        \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/IntervalMSF.hpp
       title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
     - icon: ':warning:'
@@ -469,6 +476,9 @@ data:
       path: tests/dynamic_sequence_fold.cpp
       title: tests/dynamic_sequence_fold.cpp
     - icon: ':warning:'
+      path: tests/dynamic_star_cut.cpp
+      title: tests/dynamic_star_cut.cpp
+    - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
@@ -537,6 +547,9 @@ data:
     - icon: ':warning:'
       path: tests/persistent_range_fold.cpp
       title: tests/persistent_range_fold.cpp
+    - icon: ':warning:'
+      path: tests/polynomial_point_tree.cpp
+      title: tests/polynomial_point_tree.cpp
     - icon: ':warning:'
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
@@ -687,6 +700,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
     - icon: ':heavy_check_mark:'
@@ -706,6 +725,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp

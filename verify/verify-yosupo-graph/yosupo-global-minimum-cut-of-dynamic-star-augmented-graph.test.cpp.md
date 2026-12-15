@@ -1,0 +1,159 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: fast/graph/DynamicStarCut.hpp
+    title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
+      \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    PROBLEM: https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph
+    links:
+    - https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph
+  bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp\"\
+    \n#define PROBLEM \"https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph\"\
+    \n#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Undirected nonnegative graph with one extra hub. Only spokes may change.\n\
+    // Static candidates via Nagamochi's minimum degree ordering (TR 2007-006, Thm\
+    \ 7).\nclass DynamicStarCut {\npublic:\n    struct Edge { int u, v; long long\
+    \ weight; };\n    using Wide = __int128_t;\n\nprivate:\n    struct Node {\n  \
+    \      int parent = -1, heavy = -1, light = -1;\n        int leaves = 1, head\
+    \ = -1, in = -1;\n    };\n    struct Best { Wide cost; int id; };\n    std::vector<long\
+    \ long> spoke_;\n    std::vector<Node> nodes_;\n    std::vector<int> order_;\n\
+    \    std::vector<Best> best_;\n    std::vector<Wide> lazy_;\n\n    // Indexed\
+    \ heap on residual weighted degree. Only decrease-key and pop.\n    struct Peeling\
+    \ {\n        std::vector<Wide> d;\n        std::vector<int> q, pos, head, next;\n\
+    \        Peeling(int n,int m): d(2*n), pos(2*n), head(2*n), next(2*m) {}\n   \
+    \     void place(int i,int v) { q[i] = v; pos[v] = i; }\n        void down(int\
+    \ i,int v) {\n            for (int j = i*2+1; j < int(q.size()); j = i*2+1) {\n\
+    \                if (j+1 < int(q.size()) && d[q[j+1]] < d[q[j]]) ++j;\n      \
+    \          if (d[v] <= d[q[j]]) break;\n                place(i,q[j]);\n     \
+    \           i = j;\n            }\n            place(i,v);\n        }\n      \
+    \  void decrease(int v,long long w) {\n            d[v] -= w;\n            int\
+    \ i = pos[v];\n            while (i && d[v] < d[q[(i-1)/2]]) {\n             \
+    \   place(i,q[(i-1)/2]);\n                i = (i-1)/2;\n            }\n      \
+    \      place(i,v);\n        }\n        std::pair<int,int> flat_pair(const std::vector<int>&\
+    \ live,\n                                     const std::vector<Edge>& edges,\n\
+    \                                     const std::vector<Wide>& cut) {\n      \
+    \      q = live;\n            for (int i = 0; i < int(q.size()); ++i) {\n    \
+    \            int v = q[i];\n                d[v] = cut[v];\n                pos[v]\
+    \ = i;\n                head[v] = -1;\n            }\n            for (int i =\
+    \ 0; i < int(edges.size()); ++i) {\n                auto [u,v,w] = edges[i];\n\
+    \                next[2*i] = std::exchange(head[u],2*i);\n                next[2*i+1]\
+    \ = std::exchange(head[v],2*i+1);\n            }\n            for (int i = int(q.size())/2;\
+    \ i-- > 0;) down(i,q[i]);\n            while (q.size() > 2) {\n              \
+    \  int x = q[0], last = q.back();\n                q.pop_back();\n           \
+    \     pos[x] = -1;\n                down(0,last);\n                for (int i\
+    \ = head[x]; i >= 0; i = next[i]) {\n                    auto [u,v,w] = edges[i/2];\n\
+    \                    int y = i%2 ? u : v;\n                    if (pos[y] >= 0)\
+    \ decrease(y,w);\n                }\n            }\n            return {q[0],q[1]};\n\
+    \        }\n    };\n\n    // Every smallest optimal shore lies in one positive-edge\
+    \ component.\n    // A flat pair cannot split a nonsingleton extreme shore in\
+    \ the quotient.\n    std::vector<Wide> candidates(const std::vector<Edge>& edges)\
+    \ {\n        const int n = int(spoke_.size());\n        std::vector<int> p(n,-1);\n\
+    \        auto root = [&](int v) {\n            while (p[v] >= 0) {\n         \
+    \       if (p[p[v]] >= 0) p[v] = p[p[v]];\n                v = p[v];\n       \
+    \     }\n            return v;\n        };\n        std::vector<Wide> cut(2*n),\
+    \ value(spoke_.begin(),spoke_.end());\n        for (auto [u,v,w] : edges) {\n\
+    \            check(u); check(v);\n            if (w < 0) throw std::invalid_argument(\"\
+    negative edge\");\n            if (!w || u == v) continue;\n            cut[u]\
+    \ += w;\n            cut[v] += w;\n            u = root(u); v = root(v);\n   \
+    \         if (u == v) continue;\n            if (p[u] > p[v]) std::swap(u,v);\n\
+    \            p[u] += p[v];\n            p[v] = u;\n        }\n        std::vector<std::vector<int>>\
+    \ groups(n);\n        std::vector<std::vector<Edge>> buckets(n);\n        for\
+    \ (int i = 0; i < n; ++i) groups[root(i)].push_back(i);\n        for (auto e :\
+    \ edges) if (e.weight && e.u != e.v)\n            buckets[root(e.u)].push_back(e);\n\
+    \n        nodes_.resize(n);\n        Peeling peel(n,int(edges.size()));\n    \
+    \    for (int i = 0; i < n; ++i) {\n            auto& live = groups[i];\n    \
+    \        auto& es = buckets[i];\n            while (live.size() > 1) {\n     \
+    \           auto [a,b] = peel.flat_pair(live,es,cut);\n                if (nodes_[a].leaves\
+    \ < nodes_[b].leaves) std::swap(a,b);\n                int t = int(nodes_.size());\n\
+    \                nodes_[a].parent = nodes_[b].parent = t;\n                nodes_.push_back({-1,a,b,nodes_[a].leaves+nodes_[b].leaves});\n\
+    \                value.push_back(value[a]+value[b]);\n                // In the\
+    \ last two-vertex graph d[a] is the weight between a,b.\n                cut[t]\
+    \ = cut[a]+cut[b]-2*peel.d[a];\n                std::size_t h = 0;\n         \
+    \       for (int x : live) if (x != a && x != b) live[h++] = x;\n            \
+    \    live.resize(h);\n                live.push_back(t);\n                h =\
+    \ 0;\n                for (auto e : es) {\n                    if (e.u == a ||\
+    \ e.u == b) e.u = t;\n                    if (e.v == a || e.v == b) e.v = t;\n\
+    \                    if (e.u != e.v) es[h++] = e;\n                }\n       \
+    \         es.resize(h);\n            }\n        }\n        for (std::size_t i\
+    \ = 0; i < nodes_.size(); ++i) value[i] += cut[i];\n        return value;\n  \
+    \  }\n\n    void check(int v) const {\n        if (v < 0 || v >= int(spoke_.size()))\
+    \ throw std::out_of_range(\"vertex\");\n    }\n    void pull(int p) {\n      \
+    \  Best x = best_[2*p], y = best_[2*p+1];\n        if (x.cost > y.cost ||\n  \
+    \          (x.cost == y.cost && nodes_[x.id].leaves > nodes_[y.id].leaves)) x\
+    \ = y;\n        x.cost += lazy_[p];\n        best_[p] = x;\n    }\n    void build(int\
+    \ p,int l,int r,const std::vector<Wide>& value) {\n        if (l+1 == r) {\n \
+    \           int id = order_[l];\n            best_[p] = {value[id],id};\n    \
+    \        return;\n        }\n        int m = (l+r)/2;\n        build(2*p,l,m,value);\n\
+    \        build(2*p+1,m,r,value);\n        pull(p);\n    }\n    // An unpushed\
+    \ uniform shift does not change a segment's winner.\n    void add(int p,int l,int\
+    \ r,int a,int b,Wide delta) {\n        if (a <= l && r <= b) {\n            best_[p].cost\
+    \ += delta;\n            lazy_[p] += delta;\n            return;\n        }\n\
+    \        int m = (l+r)/2;\n        if (a < m) add(2*p,l,m,a,b,delta);\n      \
+    \  if (b > m) add(2*p+1,m,r,a,b,delta);\n        pull(p);\n    }\n\npublic:\n\
+    \    DynamicStarCut(const std::vector<long long>& spokes,const std::vector<Edge>&\
+    \ edges) {\n        if (spokes.empty()) throw std::invalid_argument(\"empty graph\"\
+    );\n        constexpr auto lim = std::size_t(std::numeric_limits<int>::max());\n\
+    \        if (spokes.size() > lim/8 || edges.size() > lim/2)\n            throw\
+    \ std::length_error(\"graph too large\");\n        for (long long x : spokes)\
+    \ if (x < 0) throw std::invalid_argument(\"negative spoke\");\n        spoke_\
+    \ = spokes;\n        auto value = candidates(edges);\n        int count = int(nodes_.size());\n\
+    \        std::vector<int> pending;\n        for (int i = 0; i < count; ++i) if\
+    \ (nodes_[i].parent < 0) pending.push_back(i);\n        while (!pending.empty())\
+    \ {\n            int head = pending.back();\n            pending.pop_back();\n\
+    \            for (int v = head; v >= 0; v = nodes_[v].heavy) {\n             \
+    \   nodes_[v].in = int(order_.size());\n                nodes_[v].head = head;\n\
+    \                order_.push_back(v);\n                if (nodes_[v].light >=\
+    \ 0) pending.push_back(nodes_[v].light);\n            }\n        }\n        best_.resize(4*count);\n\
+    \        lazy_.resize(4*count);\n        build(1,0,count,value);\n    }\n\n  \
+    \  void set(int v,long long weight) {\n        check(v);\n        if (weight <\
+    \ 0) throw std::invalid_argument(\"negative spoke\");\n        Wide delta = weight-spoke_[v];\n\
+    \        if (!delta) return;\n        spoke_[v] = weight;\n        while (v >=\
+    \ 0) {\n            int head = nodes_[v].head;\n            add(1,0,int(nodes_.size()),nodes_[head].in,nodes_[v].in+1,delta);\n\
+    \            v = nodes_[head].parent;\n        }\n    }\n    Wide minimum() const\
+    \ { return best_[1].cost; }\n    int shore_size() const { return nodes_[best_[1].id].leaves;\
+    \ }\n    // One minimum-cardinality optimum, opposite the hub. Order unspecified.\n\
+    \    std::vector<int> shore() const {\n        std::vector<int> ans;\n       \
+    \ ans.reserve(shore_size());\n        int l = nodes_[best_[1].id].in;\n      \
+    \  for (int i = l; i < l+2*shore_size()-1; ++i)\n            if (order_[i] < int(spoke_.size()))\
+    \ ans.push_back(order_[i]);\n        return ans;\n    }\n};\n} // namespace eez::fast\n\
+    #line 3 \"verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp\"\
+    \n#include <iostream>\n#line 5 \"verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp\"\
+    \nint main(){\n std::ios::sync_with_stdio(false);std::cin.tie(nullptr);\n int\
+    \ n,m,q;if(!(std::cin>>n>>m>>q))return 0;\n std::vector<long long> a(n);for(auto&\
+    \ v:a)std::cin>>v;\n std::vector<eez::fast::DynamicStarCut::Edge> e(m);\n for(auto&\
+    \ i:e)std::cin>>i.u>>i.v>>i.weight;\n eez::fast::DynamicStarCut f(a,e);\n while(q--){int\
+    \ v;long long w;std::cin>>v>>w;f.set(v,w);std::cout<<static_cast<long long>(f.minimum())<<'\\\
+    n';}\n}\n"
+  code: "#define PROBLEM \"https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph\"\
+    \n#include \"../../fast/graph/DynamicStarCut.hpp\"\n#include <iostream>\n#include\
+    \ <vector>\nint main(){\n std::ios::sync_with_stdio(false);std::cin.tie(nullptr);\n\
+    \ int n,m,q;if(!(std::cin>>n>>m>>q))return 0;\n std::vector<long long> a(n);for(auto&\
+    \ v:a)std::cin>>v;\n std::vector<eez::fast::DynamicStarCut::Edge> e(m);\n for(auto&\
+    \ i:e)std::cin>>i.u>>i.v>>i.weight;\n eez::fast::DynamicStarCut f(a,e);\n while(q--){int\
+    \ v;long long w;std::cin>>v>>w;f.set(v,w);std::cout<<static_cast<long long>(f.minimum())<<'\\\
+    n';}\n}\n"
+  dependsOn:
+  - fast/graph/DynamicStarCut.hpp
+  isVerificationFile: true
+  path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+  requiredBy: []
+  timestamp: '2026-12-16 00:52:22+09:00'
+  verificationStatus: TEST_ACCEPTED
+  verifiedWith: []
+documentation_of: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+layout: document
+redirect_from:
+- /verify/verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+- /verify/verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp.html
+title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+---
