@@ -1,0 +1,49 @@
+---
+title: 辺を全て通るトレイルへの最小分解
+documentation_of: //daily/graph/EulerTrailCover.hpp
+---
+
+有向・無向グラフの辺を重複なく全て使うように、
+辺の連続した列（頂点の再訪は可）へ分けます。列の本数が最小になる分解を返します。
+
+## API
+
+`eez::daily::minimum_euler_trail_cover(n, edges, graph)` を呼び出します。
+`edges` は元の辺の `std::span<const std::pair<int,int>>`、頂点番号は 0-index です。
+`graph` には `EulerGraph::directed` または `EulerGraph::undirected` を指定します。
+
+戻り値は `std::vector<EulerTrail>` です。各要素は元の入力順の辺番号列 `edges` と、
+その向きに沿う頂点列 `vertices` を持ち、後者の長さは前者より1大きくなります。
+自己ループ・並行辺・孤立点も扱います。辺のないグラフでは空の分解を返します。
+頂点数が負なら `std::invalid_argument`、端点が範囲外なら `std::out_of_range` です。
+
+```cpp
+#include "daily/graph/EulerTrailCover.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<std::pair<int, int>> edges{ {0, 1}, {0, 2}, {1, 1} };
+    const auto directed = minimum_euler_trail_cover(3, edges, EulerGraph::directed);
+    const auto undirected = minimum_euler_trail_cover(3, edges, EulerGraph::undirected);
+    assert(directed.size() == 2);
+    assert(undirected.size() == 1 && undirected[0].edges.size() == 3);
+}
+```
+
+## アルゴリズムと計算量
+
+有向グラフでは出次数の超過の合計、無向グラフでは奇数次数の頂点数の半分が、
+辺のある各（弱）連結成分における必要本数の下界です。いずれも下界が0の場合は最低1本必要です。
+
+仮頂点を1つ加え、出入次数の差または次数の奇偶を補います。仮頂点のある成分のオイラー閉路を
+追加辺で分割すると、下界と同じ本数のトレイルが得られます。追加辺が不要な成分は1本の閉路になります。
+自己ループは無向の次数に2、有向の入次数と出次数に各1を数えます。
+Hierholzer 法をスタックで実行するため、構築・出力ともに O(n+m) 時間・O(n+m) メモリです。
+
+参考：[Hierholzer の原論文](https://zenodo.org/records/1447429)。
+検証：[有向オイラー路](https://judge.yosupo.jp/problem/eulerian_trail_directed)、
+[無向オイラー路](https://judge.yosupo.jp/problem/eulerian_trail_undirected)（1本で覆える場合のみ）。
+一般の最小本数と全辺の被覆は独立した部分集合 DP で照合します。
