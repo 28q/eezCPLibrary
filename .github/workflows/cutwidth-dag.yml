@@ -1,0 +1,24 @@
+name: Cutwidth DAG
+on:
+  pull_request:
+    paths:
+      - "fast/dp/CutwidthDAG.hpp"
+      - "docs/dp/cutwidth_dag.md"
+      - "tests/cutwidth_dag.cpp"
+      - ".github/workflows/cutwidth-dag.yml"
+permissions:
+  contents: read
+jobs:
+  cutwidth-dag:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/cutwidth_dag.cpp -o /tmp/cutwidth-dag
+          /tmp/cutwidth-dag
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/cutwidth_dag.md | sed '1d;$d' > /tmp/cutwidth-dag-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/cutwidth-dag-example.cpp -o /tmp/cutwidth-dag-example
+          /tmp/cutwidth-dag-example
