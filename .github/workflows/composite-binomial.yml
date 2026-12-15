@@ -1,0 +1,28 @@
+name: Composite Binomial
+on:
+  push:
+    paths: ["daily/math/CompositeBinomial.hpp", "daily/math/Factor64.hpp", "docs/math/CompositeBinomial.md", "tests/composite_binomial.cpp", "verify/verify-yosupo-math/binomial_coefficient.test.cpp", ".github/workflows/composite-binomial.yml"]
+  pull_request:
+    paths: ["daily/math/CompositeBinomial.hpp", "daily/math/Factor64.hpp", "docs/math/CompositeBinomial.md", "tests/composite_binomial.cpp", "verify/verify-yosupo-math/binomial_coefficient.test.cpp", ".github/workflows/composite-binomial.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/composite_binomial.cpp -o /tmp/eez-composite-test
+          /tmp/eez-composite-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/binomial_coefficient.test.cpp -o /tmp/eez-composite-lc
+          diff -u <(printf "48\n0\n") <(printf "2 72\n10 3\n4 8\n" | /tmp/eez-composite-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/CompositeBinomial.md > /tmp/eez-composite-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-composite-example.cpp -o /tmp/eez-composite-example
+          /tmp/eez-composite-example
