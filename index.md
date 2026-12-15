@@ -136,6 +136,10 @@ data:
       path: daily/math/FloorWordFold.hpp
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
+    - icon: ':heavy_check_mark:'
+      path: daily/math/SummatoryDeconvolution.hpp
+      title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
+        \u5143 (SummatoryDeconvolution)"
     - icon: ':warning:'
       path: daily/math/additive_semigroup.hpp
       title: "\u52A0\u6CD5\u534A\u7FA4\uFF08\u4F5C\u308C\u308B\u548C\u306E\u5224\u5B9A\
@@ -357,6 +361,9 @@ data:
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
     - icon: ':warning:'
+      path: tests/summatory_deconvolution.cpp
+      title: tests/summatory_deconvolution.cpp
+    - icon: ':warning:'
       path: tests/tree_contour_index.cpp
       title: tests/tree_contour_index.cpp
     - icon: ':warning:'
@@ -455,6 +462,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
+      title: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
   - name: verify/verify-yosupo-string
     pages:
     - icon: ':heavy_check_mark:'

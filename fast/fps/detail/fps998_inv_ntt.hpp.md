@@ -149,8 +149,8 @@ data:
   isVerificationFile: false
   path: fast/fps/detail/fps998_inv_ntt.hpp
   requiredBy:
-  - fps/detail/fps998_inv.hpp
   - fps/detail/fps998_inv_ntt.hpp
+  - fps/detail/fps998_inv.hpp
   - fps/fps998.hpp
   - fast/fps/detail/fps998_inv.hpp
   - fast/fps/fps998.hpp
