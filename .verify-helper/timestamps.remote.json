@@ -22,6 +22,7 @@
 "verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp": "2026-12-15 23:02:48 +0900",
 "verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp": "2026-12-15 23:41:17 +0900",
 "verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp": "2026-12-16 00:05:54 +0900",
+"verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp": "2026-12-16 00:26:09 +0900",
 "verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp": "2026-12-14 19:41:11 +0900",
