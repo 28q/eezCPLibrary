@@ -162,6 +162,10 @@ data:
       title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
   - name: daily/tree
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/tree/TreeContourIndex.hpp
+      title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
+        \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
     - icon: ':warning:'
       path: daily/tree/cut_forest_fold.hpp
       title: "\u6307\u5B9A\u8FBA\u3092\u5207\u3063\u305F\u6728\u306E\u6210\u5206\u96C6\
@@ -338,6 +342,9 @@ data:
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
     - icon: ':warning:'
+      path: tests/tree_contour_index.cpp
+      title: tests/tree_contour_index.cpp
+    - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
     - icon: ':warning:'
@@ -435,5 +442,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
+  - name: verify/verify-yosupo-tree
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
 layout: toppage
 ---
