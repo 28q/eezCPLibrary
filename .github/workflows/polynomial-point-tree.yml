@@ -1,0 +1,47 @@
+name: Polynomial Point Tree
+on:
+  push:
+    paths:
+      - "daily/fps/PolynomialPointTree.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/PolynomialPointTree.md"
+      - "tests/polynomial_point_tree.cpp"
+      - "verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp"
+      - ".github/workflows/polynomial-point-tree.yml"
+  pull_request:
+    paths:
+      - "daily/fps/PolynomialPointTree.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/PolynomialPointTree.md"
+      - "tests/polynomial_point_tree.cpp"
+      - "verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp"
+      - ".github/workflows/polynomial-point-tree.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/polynomial_point_tree.cpp -o /tmp/tree
+          /tmp/tree
+          for task in multipoint-evaluation polynomial-interpolation; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-fps/yosupo-$task.test.cpp" -o "/tmp/$task"
+          done
+          printf '3 3\n4 1 5\n0 2 3\n' | /tmp/multipoint-evaluation > /tmp/evaluate.actual
+          printf '4 26 52\n' | diff -u - /tmp/evaluate.actual
+          printf '3\n0 2 3\n4 26 52\n' | /tmp/polynomial-interpolation > /tmp/interpolate.actual
+          printf '4 1 5\n' | diff -u - /tmp/interpolate.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/fps/PolynomialPointTree.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
+          /tmp/example
