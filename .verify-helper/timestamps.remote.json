@@ -2,6 +2,7 @@
 "example.test.cpp": "2026-08-12 00:18:14 +0900",
 "verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp": "2026-12-14 19:41:11 +0900",
+"verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp": "2026-12-15 22:33:04 +0900",
 "verify/verify-yosupo-ds/yosupo-unionfind.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp": "2026-12-14 19:41:11 +0900",
