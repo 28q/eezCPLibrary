@@ -321,6 +321,10 @@ data:
       path: fast/data-structure/OnlineRectangle.hpp
       title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
         \u96C6\u7D04"
+    - icon: ':heavy_check_mark:'
+      path: fast/data-structure/RangeStableSort.hpp
+      title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
+        \u304D\u96C6\u7D04"
   - name: fast/dp
     pages:
     - icon: ':warning:'
@@ -708,6 +712,9 @@ data:
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
     - icon: ':warning:'
+      path: tests/range_stable_sort.cpp
+      title: tests/range_stable_sort.cpp
+    - icon: ':warning:'
       path: tests/rank_one_matrix.cpp
       title: tests/rank_one_matrix.cpp
     - icon: ':warning:'
@@ -833,6 +840,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
