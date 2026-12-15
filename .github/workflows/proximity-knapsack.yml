@@ -1,0 +1,25 @@
+name: Proximity Knapsack
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/ProximityKnapsack.hpp"
+      - "docs/optimization/proximity_knapsack.md"
+      - "tests/proximity_knapsack.cpp"
+      - ".github/workflows/proximity-knapsack.yml"
+permissions:
+  contents: read
+jobs:
+  proximity-knapsack:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/proximity_knapsack.cpp -o /tmp/proximity-knapsack
+          /tmp/proximity-knapsack
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/proximity_knapsack.md | sed '1d;$d' > /tmp/proximity-knapsack-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/proximity-knapsack-example.cpp -o /tmp/proximity-knapsack-example
+          /tmp/proximity-knapsack-example
