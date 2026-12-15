@@ -1,0 +1,30 @@
+name: Euler Completion
+on:
+  pull_request:
+    paths:
+      - "fast/graph/EulerCompletion.hpp"
+      - "fast/linear-algebra/MinorIndex.hpp"
+      - "fast/math/modint998.hpp"
+      - "docs/graph/euler_completion.md"
+      - "tests/euler_completion.cpp"
+      - "verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp"
+      - ".github/workflows/euler-completion.yml"
+permissions:
+  contents: read
+jobs:
+  euler-completion:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/euler_completion.cpp -o /tmp/euler-completion
+          /tmp/euler-completion
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/euler_completion.md | sed '1d;$d' > /tmp/euler-completion-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/euler-completion-example.cpp -o /tmp/euler-completion-example
+          /tmp/euler-completion-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp -o /tmp/euler-completion-adapter
+          printf '2 2\n0 1\n1 0\n' | /tmp/euler-completion-adapter > /tmp/euler-completion-actual
+          printf '1\n' | diff - /tmp/euler-completion-actual
