@@ -28,5 +28,6 @@
 "verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp": "2026-12-15 23:14:51 +0900",
 "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp": "2026-12-15 23:26:52 +0900",
 "verify/verify-yosupo-string/yosupo-eertree.test.cpp": "2026-12-15 23:12:05 +0900",
+"verify/verify-yosupo-string/yosupo-suffix-array.test.cpp": "2026-12-15 23:51:18 +0900",
 "verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp": "2026-12-15 23:19:13 +0900"
 }
