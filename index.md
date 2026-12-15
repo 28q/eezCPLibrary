@@ -449,6 +449,9 @@ data:
       path: fast/linear-algebra/HafnianMinors.hpp
       title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
     - icon: ':heavy_check_mark:'
+      path: fast/linear-algebra/MinorIndex.hpp
+      title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/RankOneMatrix.hpp
       title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\
         \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
@@ -698,6 +701,9 @@ data:
     - icon: ':warning:'
       path: tests/minimum_enclosing_circle.py
       title: tests/minimum_enclosing_circle.py
+    - icon: ':warning:'
+      path: tests/minor_index.cpp
+      title: tests/minor_index.cpp
     - icon: ':warning:'
       path: tests/modular_power_orbit.cpp
       title: tests/modular_power_orbit.cpp
@@ -1065,6 +1071,9 @@ data:
       title: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
   - name: verify/verify-yosupo-math
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
+      title: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
