@@ -1,0 +1,28 @@
+name: Power Tower
+on:
+  push:
+    paths: ["daily/math/PowerTower.hpp", "daily/math/Factor64.hpp", "docs/math/PowerTower.md", "tests/power_tower.py", "verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp", ".github/workflows/power-tower.yml"]
+  pull_request:
+    paths: ["daily/math/PowerTower.hpp", "daily/math/Factor64.hpp", "docs/math/PowerTower.md", "tests/power_tower.py", "verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp", ".github/workflows/power-tower.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          CXX="${{ matrix.cxx }}" python3 tests/power_tower.py
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp -o /tmp/eez-power-tower-lc
+          printf '4\n2 3 32\n0 3 123\n0 4 123\n1 0 1\n' | /tmp/eez-power-tower-lc > /tmp/eez-power-tower.actual
+          printf '16\n0\n1\n0\n' | diff -u - /tmp/eez-power-tower.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/PowerTower.md > /tmp/eez-power-tower-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-power-tower-example.cpp -o /tmp/eez-power-tower-example
+          /tmp/eez-power-tower-example
