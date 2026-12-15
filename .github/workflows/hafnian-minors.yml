@@ -1,0 +1,28 @@
+name: Hafnian Minors
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/HafnianMinors.hpp"
+      - "fast/math/modint998.hpp"
+      - "docs/linear-algebra/hafnian_minors.md"
+      - "tests/hafnian_minors.cpp"
+      - "verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp"
+      - ".github/workflows/hafnian-minors.yml"
+permissions:
+  contents: read
+jobs:
+  hafnian-minors:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/hafnian_minors.cpp -o /tmp/hafnian-minors
+          /tmp/hafnian-minors
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/hafnian_minors.md | sed '1d;$d' > /tmp/hafnian-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/hafnian-example.cpp -o /tmp/hafnian-example
+          /tmp/hafnian-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp -o /tmp/hafnian-adapter
+          printf '4\n0 1 2 3\n1 0 4 5\n2 4 0 6\n3 5 6 0\n' | /tmp/hafnian-adapter | grep -qx 28
