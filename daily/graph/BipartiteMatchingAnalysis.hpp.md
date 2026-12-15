@@ -2,10 +2,20 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/BipartiteEdgeColoring.hpp
+    title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
+      \u8272"
+  - icon: ':warning:'
+    path: tests/bipartite_edge_coloring.cpp
+    title: tests/bipartite_edge_coloring.cpp
   - icon: ':warning:'
     path: tests/bipartite_matching_analysis.cpp
     title: tests/bipartite_matching_analysis.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
     title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
@@ -142,10 +152,13 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatchingAnalysis.hpp
   requiredBy:
+  - daily/graph/BipartiteEdgeColoring.hpp
   - tests/bipartite_matching_analysis.cpp
+  - tests/bipartite_edge_coloring.cpp
   timestamp: '2026-12-15 23:37:24+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
 documentation_of: daily/graph/BipartiteMatchingAnalysis.hpp
 layout: document
