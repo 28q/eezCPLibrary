@@ -121,6 +121,9 @@ data:
       path: daily/geometry/ManhattanMST.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
         \u57DF\u6728"
+    - icon: ':heavy_check_mark:'
+      path: daily/geometry/MinimumEnclosingCircle.hpp
+      title: "\u6574\u6570\u5EA7\u6A19\u306E\u6700\u5C0F\u5305\u542B\u5186"
   - name: daily/graph
     pages:
     - icon: ':heavy_check_mark:'
@@ -575,6 +578,9 @@ data:
       path: tests/manhattan_mst.cpp
       title: tests/manhattan_mst.cpp
     - icon: ':warning:'
+      path: tests/minimum_enclosing_circle.py
+      title: tests/minimum_enclosing_circle.py
+    - icon: ':warning:'
       path: tests/modular_power_orbit.cpp
       title: tests/modular_power_orbit.cpp
     - icon: ':warning:'
@@ -798,6 +804,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
