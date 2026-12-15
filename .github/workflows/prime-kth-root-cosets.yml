@@ -1,0 +1,28 @@
+name: Prime Kth Root Cosets
+on:
+  push:
+    paths: ["daily/math/PrimeKthRootCosets.hpp", "daily/math/Factor64.hpp", "docs/math/PrimeKthRootCosets.md", "tests/prime_kth_root_cosets.cpp", "verify/verify-yosupo-math/kth_root_mod.test.cpp", ".github/workflows/prime-kth-root-cosets.yml"]
+  pull_request:
+    paths: ["daily/math/PrimeKthRootCosets.hpp", "daily/math/Factor64.hpp", "docs/math/PrimeKthRootCosets.md", "tests/prime_kth_root_cosets.cpp", "verify/verify-yosupo-math/kth_root_mod.test.cpp", ".github/workflows/prime-kth-root-cosets.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/prime_kth_root_cosets.cpp -o /tmp/eez-kthroots-test
+          /tmp/eez-kthroots-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/kth_root_mod.test.cpp -o /tmp/eez-kthroots-lc
+          diff -u <(printf "0\n-1\n") <(printf "2\n9 0 13\n2 2 13\n" | /tmp/eez-kthroots-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/PrimeKthRootCosets.md > /tmp/eez-kthroots-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-kthroots-example.cpp -o /tmp/eez-kthroots-example
+          /tmp/eez-kthroots-example
