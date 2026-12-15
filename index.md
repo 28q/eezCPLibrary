@@ -279,6 +279,9 @@ data:
   - name: fast/convolution
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/convolution/SetPartitions.hpp
+      title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
+    - icon: ':heavy_check_mark:'
       path: fast/convolution/ntt998.hpp
       title: ntt998
   - name: fast/data-structure
@@ -650,6 +653,9 @@ data:
       path: tests/separable_rectangle_sum.cpp
       title: tests/separable_rectangle_sum.cpp
     - icon: ':warning:'
+      path: tests/set_partitions.cpp
+      title: tests/set_partitions.cpp
+    - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
@@ -764,17 +770,29 @@ data:
       path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
       title: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
     - icon: ':heavy_check_mark:'
