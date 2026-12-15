@@ -1,0 +1,24 @@
+name: Factor Cavity
+on:
+  pull_request:
+    paths:
+      - "fast/dp/FactorCavity.hpp"
+      - "docs/dp/factor_cavity.md"
+      - "tests/factor_cavity.cpp"
+      - ".github/workflows/factor-cavity.yml"
+permissions:
+  contents: read
+jobs:
+  factor-cavity:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/factor_cavity.cpp -o /tmp/factor-cavity
+          /tmp/factor-cavity
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/factor_cavity.md | sed '1d;$d' > /tmp/factor-cavity-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/factor-cavity-example.cpp -o /tmp/factor-cavity-example
+          /tmp/factor-cavity-example
