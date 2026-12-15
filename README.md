@@ -9,7 +9,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
-| データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp)・[動的区間スケジューリング](docs/data-structure/DynamicIntervalScheduling.md)・[動的最大重み反鎖](docs/data-structure/DynamicAntichain.md) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
+| データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp)・[動的区間スケジューリング](docs/data-structure/DynamicIntervalScheduling.md)・[動的最大重み反鎖](docs/data-structure/DynamicAntichain.md)・[区間対応位置の一括結合](docs/data-structure/range_parallel_union.md) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
 | 線形代数 | [符号付き最大小行列式](docs/math/maximal_minors.md)（[`daily/math/maximal_minors.hpp`](daily/math/maximal_minors.hpp)）・[ロールバック付き連立一次方程式](docs/math/rollback_affine_system.md) | — |
 | グラフ | [全ての根に対する有向全域木の重み和](docs/graph/arborescence_weights.md)（[`daily/graph/arborescence_weights.hpp`](daily/graph/arborescence_weights.hpp)）・[単一辺の削除・重み変更後の最短距離](docs/graph/ReplacementPaths.md)・[パス・サイクルの個数別最適マッチング](docs/graph/CardinalityPathMatching.md) | — |
 | アルゴリズム | [Rollback Mo](docs/algorithm/RollbackMo.md) | — |

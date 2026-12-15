@@ -1,0 +1,28 @@
+name: Range parallel union
+on:
+  pull_request:
+    paths:
+      - "daily/data-structure/range_parallel_union.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "tests/range_parallel_union.cpp"
+      - "verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp"
+      - ".github/workflows/range-parallel-union.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  range-parallel-union:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/range_parallel_union.cpp -o /tmp/rpu
+          /tmp/rpu
+          "${{ matrix.cxx }}" "${flags[@]}" \
+            verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp -o /tmp/rpu-adapter
+          test "$(printf '3 3\n1 2 3\n1 0 1\n1 1 2\n0 3 3\n' | /tmp/rpu-adapter)" = "$(printf '2\n11\n11\n')"
