@@ -1,0 +1,29 @@
+name: Band Transfer
+on:
+  pull_request:
+    paths:
+      - "fast/dp/BandTransfer.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/dp/band_transfer.md"
+      - "tests/band_transfer.cpp"
+      - "verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp"
+      - ".github/workflows/band-transfer.yml"
+permissions:
+  contents: read
+jobs:
+  band-transfer:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/band_transfer.cpp -o /tmp/band-transfer
+          /tmp/band-transfer
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/band_transfer.md | sed '1d;$d' > /tmp/band-transfer-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/band-transfer-example.cpp -o /tmp/band-transfer-example
+          /tmp/band-transfer-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp -o /tmp/band-transfer-adapter
+          printf '2 3\n0 0\n3 3\n' | /tmp/band-transfer-adapter > /tmp/band-transfer-actual
+          printf '6\n' | diff - /tmp/band-transfer-actual
