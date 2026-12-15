@@ -635,7 +635,24 @@ pre {
 .filter-panel {
   position: sticky;
   top: calc(var(--header-height) + 18px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: calc(100vh - var(--header-height) - 36px);
+  max-height: calc(100dvh - var(--header-height) - 36px);
+}
+
+.filter-panel-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
   padding: 16px;
+  border-radius: inherit;
+}
+
+.filter-panel-scroll:focus-visible {
+  outline-offset: -3px;
 }
 
 .filter-panel-header {
@@ -689,6 +706,80 @@ pre {
 .filter-options-categories {
   align-items: stretch;
   flex-direction: column;
+}
+
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.category-list .category-list,
+.category-list details > .category-button {
+  margin: 4px 0 0 10px;
+}
+
+.category-list .category-list {
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+
+.category-list summary {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.category-list summary:hover {
+  background: var(--surface-muted);
+}
+
+.category-button {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.category-list details > .category-button {
+  width: calc(100% - 10px);
+}
+
+.search-modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 12px 2px 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-modes legend {
+  padding: 0 5px 0 0;
+  font-size: 11px;
+}
+
+.search-modes label {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.search-modes input {
+  accent-color: var(--accent);
+}
+
+.search-index-feedback {
+  margin: 4px 2px 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .filter-button {
@@ -942,21 +1033,19 @@ pre {
     align-items: stretch;
   }
 
+}
+
+@media (max-width: 760px) {
   .dashboard-layout {
     grid-template-columns: 1fr;
   }
 
   .filter-panel {
     position: static;
+    max-height: min(45vh, 320px);
+    max-height: min(45svh, 320px);
   }
 
-  .filter-options-categories {
-    align-items: initial;
-    flex-direction: row;
-  }
-}
-
-@media (max-width: 760px) {
   .result-section-header {
     align-items: flex-start;
   }
