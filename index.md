@@ -43,6 +43,10 @@ data:
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \ (DynamicIntervalScheduling)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/RegisteredFenwick2D.hpp
+      title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
+        \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: UnionFind
     - icon: ':warning:'
@@ -263,6 +267,9 @@ data:
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
     - icon: ':warning:'
+      path: tests/registered_fenwick2d.cpp
+      title: tests/registered_fenwick2d.cpp
+    - icon: ':warning:'
       path: tests/replacement_paths.cpp
       title: tests/replacement_paths.cpp
     - icon: ':warning:'
@@ -308,6 +315,9 @@ data:
       title: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
