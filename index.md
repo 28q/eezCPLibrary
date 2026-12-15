@@ -134,6 +134,10 @@ data:
       path: daily/graph/BipartiteMatchingAnalysis.hpp
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
         \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/BlockCutForest.hpp
+      title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
+        \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
     - icon: ':warning:'
       path: daily/graph/CardinalityPathMatching.hpp
       title: "\u30D1\u30B9\u30FB\u30B5\u30A4\u30AF\u30EB\u306E\u500B\u6570\u5225\u6700\
@@ -480,6 +484,9 @@ data:
       path: tests/bipartite_matching_analysis.cpp
       title: tests/bipartite_matching_analysis.cpp
     - icon: ':warning:'
+      path: tests/block_cut_forest.cpp
+      title: tests/block_cut_forest.cpp
+    - icon: ':warning:'
       path: tests/bounded_ilp2.cpp
       title: tests/bounded_ilp2.cpp
     - icon: ':warning:'
@@ -822,6 +829,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
       title: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
