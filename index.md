@@ -163,6 +163,9 @@ data:
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
         \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
     - icon: ':heavy_check_mark:'
+      path: daily/graph/BipolarOrientation.hpp
+      title: "\u53CC\u6975\u5411\u304D\u4ED8\u3051\u30FBst \u756A\u53F7\u4ED8\u3051"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BlockCutForest.hpp
       title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
         \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
@@ -621,6 +624,9 @@ data:
     - icon: ':warning:'
       path: tests/bipartite_matching_analysis.cpp
       title: tests/bipartite_matching_analysis.cpp
+    - icon: ':warning:'
+      path: tests/bipolar_orientation.cpp
+      title: tests/bipolar_orientation.cpp
     - icon: ':warning:'
       path: tests/block_cut_forest.cpp
       title: tests/block_cut_forest.cpp
@@ -1149,6 +1155,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
