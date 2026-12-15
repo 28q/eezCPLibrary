@@ -272,6 +272,9 @@ data:
       title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
         \u3059\u308B Heavy-Light \u5206\u89E3"
     - icon: ':heavy_check_mark:'
+      path: daily/tree/RerootMessages.hpp
+      title: "\u9806\u5E8F\u3092\u4FDD\u3064\u68EE\u306E\u5168\u65B9\u4F4D\u6728 DP"
+    - icon: ':heavy_check_mark:'
       path: daily/tree/TreeContourIndex.hpp
       title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
         \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
@@ -692,6 +695,9 @@ data:
       path: tests/replacement_paths.cpp
       title: tests/replacement_paths.cpp
     - icon: ':warning:'
+      path: tests/reroot_messages.cpp
+      title: tests/reroot_messages.cpp
+    - icon: ':warning:'
       path: tests/rollback_affine_system.cpp
       title: tests/rollback_affine_system.cpp
     - icon: ':warning:'
@@ -1001,6 +1007,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
       title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
