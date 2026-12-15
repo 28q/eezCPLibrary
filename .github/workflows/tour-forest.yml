@@ -1,0 +1,28 @@
+name: Tour Forest
+on:
+  pull_request:
+    paths:
+      - "fast/tree/TourForest.hpp"
+      - "docs/tree/tour_forest.md"
+      - "tests/tour_forest.cpp"
+      - "verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp"
+      - ".github/workflows/tour-forest.yml"
+permissions:
+  contents: read
+jobs:
+  tour-forest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/tour_forest.cpp -o /tmp/tour-forest
+          /tmp/tour-forest
+          sed -n '/^```cpp$/,/^```$/p' docs/tree/tour_forest.md | sed '1d;$d' > /tmp/tour-forest-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/tour-forest-example.cpp -o /tmp/tour-forest-example
+          /tmp/tour-forest-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp -o /tmp/tour-forest-adapter
+          printf '2 4\n1 3\n0 1\n2 0 1\n1 0 1 5\n2 0 1\n2 1 0\n' | /tmp/tour-forest-adapter > /tmp/tour-forest-actual
+          printf '1\n6\n3\n' | diff - /tmp/tour-forest-actual
