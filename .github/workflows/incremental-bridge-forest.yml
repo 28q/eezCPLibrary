@@ -1,0 +1,28 @@
+name: Incremental Bridge Forest
+on:
+  push:
+    paths: ["daily/graph/IncrementalBridgeForest.hpp", "docs/graph/IncrementalBridgeForest.md", "tests/incremental_bridge_forest.cpp", "verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp", ".github/workflows/incremental-bridge-forest.yml"]
+  pull_request:
+    paths: ["daily/graph/IncrementalBridgeForest.hpp", "docs/graph/IncrementalBridgeForest.md", "tests/incremental_bridge_forest.cpp", "verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp", ".github/workflows/incremental-bridge-forest.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/incremental_bridge_forest.cpp -o /tmp/eez-incremental-bridges
+          /tmp/eez-incremental-bridges
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp -o /tmp/eez-two-edge-lc
+          printf '4 4\n0 1\n1 2\n2 0\n2 3\n' | /tmp/eez-two-edge-lc > /tmp/eez-two-edge.actual
+          printf '2\n3 0 1 2\n1 3\n' | diff -u - /tmp/eez-two-edge.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/IncrementalBridgeForest.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-incremental-bridge-example
+          /tmp/eez-incremental-bridge-example
