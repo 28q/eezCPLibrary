@@ -1,0 +1,28 @@
+name: Subset Pareto Index
+on:
+  push:
+    paths: ["daily/optimization/SubsetParetoIndex.hpp", "docs/optimization/SubsetParetoIndex.md", "tests/subset_pareto_index.cpp", "verify/custom/subset_pareto_index.cpp", ".github/workflows/subset-pareto-index.yml"]
+  pull_request:
+    paths: ["daily/optimization/SubsetParetoIndex.hpp", "docs/optimization/SubsetParetoIndex.md", "tests/subset_pareto_index.cpp", "verify/custom/subset_pareto_index.cpp", ".github/workflows/subset-pareto-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/subset_pareto_index.cpp -o /tmp/eez-pareto-test
+          /tmp/eez-pareto-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/subset_pareto_index.cpp -o /tmp/eez-pareto-adapter
+          diff -u <(printf "7\n") <(printf "3 -1\n-1 -5\n8 4\n8 4\n" | /tmp/eez-pareto-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/optimization/SubsetParetoIndex.md > /tmp/eez-pareto-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-pareto-example.cpp -o /tmp/eez-pareto-example
+          /tmp/eez-pareto-example
