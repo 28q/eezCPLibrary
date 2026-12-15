@@ -1,0 +1,30 @@
+name: Width Order
+on:
+  pull_request:
+    paths:
+      - "fast/graph/WidthOrder.hpp"
+      - "docs/graph/width_order.md"
+      - "tests/width_order.cpp"
+      - "verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp"
+      - ".github/workflows/width-order.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  width-order:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/width_order.cpp -o /tmp/width-order
+          /tmp/width-order
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/width_order.md | sed '1d;$d' > /tmp/width-order-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/width-order-example.cpp -o /tmp/width-order-example
+          /tmp/width-order-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp -o /tmp/width-order-adapter
+          printf 'p tw 3 3\n1 2\n2 3\n3 1\n' | /tmp/width-order-adapter | grep -q '^s td 3 2 3$'
+          printf 'p tw 4 6\n1 2\n1 3\n1 4\n2 3\n2 4\n3 4\n' | /tmp/width-order-adapter | grep -qx -- '-1'
