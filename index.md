@@ -196,6 +196,10 @@ data:
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: fast/data-structure/DynamicWaveletMatrix.hpp
+    - icon: ':warning:'
+      path: fast/data-structure/OnlineRectangle.hpp
+      title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
+        \u96C6\u7D04"
   - name: fast/dp
     pages:
     - icon: ':warning:'
@@ -330,6 +334,9 @@ data:
     - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
+    - icon: ':warning:'
+      path: tests/online_rectangle.cpp
+      title: tests/online_rectangle.cpp
     - icon: ':warning:'
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
