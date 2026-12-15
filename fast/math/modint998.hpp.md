@@ -7,6 +7,9 @@ data:
     title: math/modint998.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
     title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
   - icon: ':heavy_check_mark:'
@@ -233,6 +236,7 @@ data:
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
   - verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+  - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
 documentation_of: fast/math/modint998.hpp
 layout: document
 title: modint998

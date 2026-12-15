@@ -268,6 +268,9 @@ data:
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: fast/data-structure/DynamicWaveletMatrix.hpp
+    - icon: ':heavy_check_mark:'
+      path: fast/data-structure/LazyRectangle.hpp
+      title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
     - icon: ':warning:'
       path: fast/data-structure/OnlineRectangle.hpp
       title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
@@ -521,6 +524,9 @@ data:
       path: tests/lattice_index2.cpp
       title: tests/lattice_index2.cpp
     - icon: ':warning:'
+      path: tests/lazy_rectangle.cpp
+      title: tests/lazy_rectangle.cpp
+    - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
     - icon: ':warning:'
@@ -656,6 +662,9 @@ data:
       title: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
