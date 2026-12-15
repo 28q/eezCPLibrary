@@ -367,6 +367,11 @@ data:
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
+  - name: fast/tree
+    pages:
+    - icon: ':warning:'
+      path: fast/tree/FactorForest.hpp
+      title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
   - name: fps
     pages:
     - icon: ':warning:'
@@ -455,6 +460,9 @@ data:
     - icon: ':warning:'
       path: tests/factor_cavity.cpp
       title: tests/factor_cavity.cpp
+    - icon: ':warning:'
+      path: tests/factor_forest.cpp
+      title: tests/factor_forest.cpp
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
