@@ -1,0 +1,23 @@
+name: Weighted Aho-Corasick
+on:
+  pull_request:
+    paths:
+      - "daily/string/weighted_aho_corasick.hpp"
+      - "docs/string/weighted_aho_corasick.md"
+      - "tests/weighted_aho_corasick.cpp"
+      - ".github/workflows/weighted-aho-corasick.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  weighted-aho-corasick:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/weighted_aho_corasick.cpp -o /tmp/weighted-aho-corasick
+          /tmp/weighted-aho-corasick
