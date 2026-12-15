@@ -77,6 +77,10 @@ data:
       path: daily/math/maximal_minors.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
         \u62EC\u8A08\u7B97"
+    - icon: ':warning:'
+      path: daily/math/rollback_affine_system.hpp
+      title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D\u9023\u7ACB\u4E00\u6B21\
+        \u65B9\u7A0B\u5F0F"
   - name: daily/string
     pages:
     - icon: ':warning:'
@@ -189,6 +193,9 @@ data:
     - icon: ':warning:'
       path: tests/replacement_paths.cpp
       title: tests/replacement_paths.cpp
+    - icon: ':warning:'
+      path: tests/rollback_affine_system.cpp
+      title: tests/rollback_affine_system.cpp
     - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
