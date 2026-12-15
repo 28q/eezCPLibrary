@@ -1,0 +1,56 @@
+---
+title: 関数グラフのジャンプ・順序付き集約・到達周期
+documentation_of: //daily/graph/FunctionalGraphFold.hpp
+---
+
+各頂点から辺が1本だけ出るグラフで、指定歩数の移動や、通った辺に沿う順序付き集約を行います。
+二進ダブリング表を64層持たず、グラフの大きさに比例するメモリだけを使います。
+
+## API
+
+- `FunctionalGraphFold(successor, labels, identity, combine)`：0-index の次頂点列 `successor` と、
+  各頂点から出る辺の値 `labels` をコピーします。結合は結合律と単位元を持ち、可換である必要はありません。
+  `combine(a,b)` は a の区間に b の区間を続ける順序です。
+- `jump(v, k)`：v から k 歩進んだ頂点。集約演算は実行しません。
+- `fold(v, k)`：v から k 歩の辺の値を順に結合します。k=0 は単位元です。
+- `occurrences(from, target)`：target への到達情報 `{first, period}`。到達不能は `std::nullopt`。
+  `period=0` は first 歩目に一度だけ到達し、正なら全到達歩数は `first+j*period`（非負整数 j）です。
+
+歩数は `uint64_t` の全範囲を扱います。集約値の算術範囲は係数型と `combine` に依存します。
+値列と次頂点列の長さが異なる場合は `std::invalid_argument`、
+頂点番号が範囲外なら `std::out_of_range` を送出します。
+
+```cpp
+#include "daily/graph/FunctionalGraphFold.hpp"
+#include <cassert>
+#include <cstdint>
+#include <functional>
+#include <span>
+
+int main() {
+    const int next[]{1, 2, 1};
+    const std::uint64_t cost[]{4, 7, 1};
+    const eez::daily::FunctionalGraphFold graph(std::span<const int>(next),
+        std::span<const std::uint64_t>(cost), std::uint64_t(0), std::plus<>());
+    assert(graph.jump(0, 3) == 1);
+    assert(graph.fold(0, 3) == 12);
+    const auto hit = graph.occurrences(0, 1);
+    assert(hit && hit->first == 1 && hit->period == 2);
+}
+```
+
+## アルゴリズム・計算量
+
+構築・メモリは O(n) です。入次数が0の頂点を順番に剥がすと閉路が残ります。
+閉路へ入る前の経路は、長さが等しい隣接ブロックを新しい1辺と合わせて
+長さ `2^h-1` のブロックに圧縮します（skew binary）。
+ジャンプで目標深さを越えるときだけ1辺進み、同じ高さのブロックを展開します。
+各高さで使うステップは定数個なので、尾の移動は O(log(n+1)) です。
+
+閉路上では1周分や端数を、閉路を一列に並べたセグメント木から順序を保って求めます。
+周回分は二乗法で結合するので、到達情報とジャンプは O(log(n+1))、
+集約は O(log(n+1)+log(k+1)) です。
+
+参考：[Okasaki, Purely Functional Data Structures](https://www.cs.tufts.edu/~nr/cs257/archive/chris-okasaki/dissertation.pdf)。
+ローカル例：[ABC367 E](https://atcoder.jp/contests/abc367/tasks/abc367_e)、
+[ABC241 E](https://atcoder.jp/contests/abc241/tasks/abc241_e) の公式サンプル。

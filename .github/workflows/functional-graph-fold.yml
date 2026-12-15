@@ -1,0 +1,31 @@
+name: Functional Graph Fold
+on:
+  push:
+    paths: ["daily/graph/FunctionalGraphFold.hpp", "docs/graph/FunctionalGraphFold.md", "tests/functional_graph_fold.cpp", "verify/custom/functional_graph_fold.cpp", ".github/workflows/functional-graph-fold.yml"]
+  pull_request:
+    paths: ["daily/graph/FunctionalGraphFold.hpp", "docs/graph/FunctionalGraphFold.md", "tests/functional_graph_fold.cpp", "verify/custom/functional_graph_fold.cpp", ".github/workflows/functional-graph-fold.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/functional_graph_fold.cpp -o /tmp/eez-fgf-test
+          /tmp/eez-fgf-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/functional_graph_fold.cpp -o /tmp/eez-fgf
+          printf '7 3\n5 2 6 3 1 4 6\n1 2 3 5 7 9 11\n' | /tmp/eez-fgf jump > /tmp/eez-fgf.actual
+          printf '7 2 3 5 1 9 3\n' | diff -u - /tmp/eez-fgf.actual
+          printf '5 3\n2 1 6 3 1\n' | /tmp/eez-fgf sum > /tmp/eez-fgf.actual
+          printf '11\n' | diff -u - /tmp/eez-fgf.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/FunctionalGraphFold.md > /tmp/eez-fgf-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-fgf-example.cpp -o /tmp/eez-fgf-example
+          /tmp/eez-fgf-example
