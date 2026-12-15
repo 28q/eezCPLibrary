@@ -1,0 +1,30 @@
+name: Quadratic Surd Floor Moments
+on:
+  push:
+    paths: ["daily/math/QuadraticSurdFloorMoments.hpp", "docs/math/QuadraticSurdFloorMoments.md", "tests/quadratic_surd_floor_moments.cpp", "verify/custom/quadratic_surd_floor_moments.cpp", ".github/workflows/quadratic-surd-floor-moments.yml"]
+  pull_request:
+    paths: ["daily/math/QuadraticSurdFloorMoments.hpp", "docs/math/QuadraticSurdFloorMoments.md", "tests/quadratic_surd_floor_moments.cpp", "verify/custom/quadratic_surd_floor_moments.cpp", ".github/workflows/quadratic-surd-floor-moments.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers for tests
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/quadratic_surd_floor_moments.cpp -o /tmp/eez-surd-test
+          /tmp/eez-surd-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/quadratic_surd_floor_moments.cpp -o /tmp/eez-surd-adapter
+          diff -u <(printf "12 37 17 46\n") <(printf "5 2 0 1 1 0 0 1\n" | /tmp/eez-surd-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/QuadraticSurdFloorMoments.md > /tmp/eez-surd-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-surd-example.cpp -o /tmp/eez-surd-example
+          /tmp/eez-surd-example
