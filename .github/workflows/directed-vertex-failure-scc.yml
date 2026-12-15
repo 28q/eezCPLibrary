@@ -1,0 +1,28 @@
+name: Directed Vertex Failure SCC
+on:
+  push:
+    paths: ["daily/graph/DirectedVertexFailureSCC.hpp", "daily/graph/DominatorTree.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/graph/DirectedVertexFailureSCC.md", "tests/directed_vertex_failure_scc.cpp", "verify/custom/directed_vertex_failure_scc.cpp", ".github/workflows/directed-vertex-failure-scc.yml"]
+  pull_request:
+    paths: ["daily/graph/DirectedVertexFailureSCC.hpp", "daily/graph/DominatorTree.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/graph/DirectedVertexFailureSCC.md", "tests/directed_vertex_failure_scc.cpp", "verify/custom/directed_vertex_failure_scc.cpp", ".github/workflows/directed-vertex-failure-scc.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/directed_vertex_failure_scc.cpp -o /tmp/eez-failscc-test
+          /tmp/eez-failscc-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/directed_vertex_failure_scc.cpp -o /tmp/eez-failscc-adapter
+          diff -u <(printf "0\n1\n") <(printf "3 4 2\n0 1\n1 0\n1 2\n2 1\n0 2 1\n0 1 2\n" | /tmp/eez-failscc-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/DirectedVertexFailureSCC.md > /tmp/eez-failscc-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-failscc-example.cpp -o /tmp/eez-failscc-example
+          /tmp/eez-failscc-example
