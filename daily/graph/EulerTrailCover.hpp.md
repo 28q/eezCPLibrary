@@ -1,0 +1,172 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/euler_trail_cover.cpp
+    title: tests/euler_trail_cover.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/EulerTrailCover.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
+    \ EulerGraph { directed, undirected };\n\nstruct EulerTrail {\n    std::vector<int>\
+    \ vertices;\n    std::vector<std::size_t> edges;\n};\n\ninline std::vector<EulerTrail>\
+    \ minimum_euler_trail_cover(\n    int n, std::span<const std::pair<int, int>>\
+    \ edges, EulerGraph graph) {\n    using Size = std::size_t;\n    if (n < 0) throw\
+    \ std::invalid_argument(\"negative Euler trail graph size\");\n    const int super\
+    \ = n;\n    const bool directed = graph == EulerGraph::directed;\n    std::vector<std::vector<Size>>\
+    \ adj(Size(n) + 1);\n    std::vector<Size> indegree(directed ? n : 0);\n    for\
+    \ (Size id = 0; id < edges.size(); ++id) {\n        const auto [u, v] = edges[id];\n\
+    \        if (u < 0 || u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"\
+    Euler trail vertex outside graph\");\n        adj[u].push_back(id);\n        if\
+    \ (directed) ++indegree[v];\n        else adj[v].push_back(id);\n    }\n    if\
+    \ (edges.empty()) return {};\n\n    std::vector<std::pair<int, int>> dummy;\n\
+    \    const auto append = [&](int u, int v) {\n        if (dummy.size() >= std::numeric_limits<Size>::max()\
+    \ - edges.size())\n            throw std::length_error(\"too many Euler trail\
+    \ edges\");\n        const Size id = edges.size() + dummy.size();\n        dummy.emplace_back(u,\
+    \ v);\n        adj[u].push_back(id);\n        if (!directed) adj[v].push_back(id);\n\
+    \    };\n    for (int v = 0; v < n; ++v) {\n        const Size out = adj[v].size();\n\
+    \        if (directed) {\n            if (out > indegree[v])\n               \
+    \ for (Size k = indegree[v]; k < out; ++k) append(super, v);\n            else\n\
+    \                for (Size k = out; k < indegree[v]; ++k) append(v, super);\n\
+    \        } else if (out % 2) append(super, v);\n    }\n    std::vector<Size> cursor(Size(n)\
+    \ + 1);\n    std::vector<bool> used(edges.size() + dummy.size());\n    std::vector<EulerTrail>\
+    \ result;\n    struct Frame { int vertex; Size incoming; };\n    std::vector<Frame>\
+    \ stack, reverse;\n    const auto has_next = [&](int u) {\n        while (cursor[u]\
+    \ < adj[u].size() && used[adj[u][cursor[u]]]) ++cursor[u];\n        return cursor[u]\
+    \ < adj[u].size();\n    };\n    const auto walk = [&](int start) {\n        stack.push_back({start,\
+    \ 0});\n        while (!stack.empty()) {\n            const int u = stack.back().vertex;\n\
+    \            if (!has_next(u)) {\n                reverse.push_back(stack.back());\n\
+    \                stack.pop_back();\n                continue;\n            }\n\
+    \            const Size id = adj[u][cursor[u]++];\n            used[id] = true;\n\
+    \            const auto [a, b] = id < edges.size() ? edges[id] : dummy[id - edges.size()];\n\
+    \            stack.push_back({a == u ? b : a, id});\n        }\n        EulerTrail\
+    \ trail;\n        int prev = start;\n        reverse.pop_back(); // Initial frame\
+    \ has no incoming edge.\n        for (auto it = reverse.rbegin(); it != reverse.rend();\
+    \ ++it) {\n            if (it->incoming < edges.size()) {\n                if\
+    \ (trail.edges.empty()) trail.vertices.push_back(prev);\n                trail.vertices.push_back(it->vertex);\n\
+    \                trail.edges.push_back(it->incoming);\n            } else if (!trail.edges.empty())\
+    \ {\n                result.push_back(std::move(trail));\n                trail\
+    \ = EulerTrail{};\n            }\n            prev = it->vertex;\n        }\n\
+    \        if (!trail.edges.empty()) result.push_back(std::move(trail));\n     \
+    \   reverse.clear();\n    };\n    if (has_next(super)) walk(super);\n    for (int\
+    \ v = 0; v < n; ++v)\n        if (has_next(v)) walk(v);\n    return result;\n\
+    }\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class EulerGraph\
+    \ { directed, undirected };\n\nstruct EulerTrail {\n    std::vector<int> vertices;\n\
+    \    std::vector<std::size_t> edges;\n};\n\ninline std::vector<EulerTrail> minimum_euler_trail_cover(\n\
+    \    int n, std::span<const std::pair<int, int>> edges, EulerGraph graph) {\n\
+    \    using Size = std::size_t;\n    if (n < 0) throw std::invalid_argument(\"\
+    negative Euler trail graph size\");\n    const int super = n;\n    const bool\
+    \ directed = graph == EulerGraph::directed;\n    std::vector<std::vector<Size>>\
+    \ adj(Size(n) + 1);\n    std::vector<Size> indegree(directed ? n : 0);\n    for\
+    \ (Size id = 0; id < edges.size(); ++id) {\n        const auto [u, v] = edges[id];\n\
+    \        if (u < 0 || u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"\
+    Euler trail vertex outside graph\");\n        adj[u].push_back(id);\n        if\
+    \ (directed) ++indegree[v];\n        else adj[v].push_back(id);\n    }\n    if\
+    \ (edges.empty()) return {};\n\n    std::vector<std::pair<int, int>> dummy;\n\
+    \    const auto append = [&](int u, int v) {\n        if (dummy.size() >= std::numeric_limits<Size>::max()\
+    \ - edges.size())\n            throw std::length_error(\"too many Euler trail\
+    \ edges\");\n        const Size id = edges.size() + dummy.size();\n        dummy.emplace_back(u,\
+    \ v);\n        adj[u].push_back(id);\n        if (!directed) adj[v].push_back(id);\n\
+    \    };\n    for (int v = 0; v < n; ++v) {\n        const Size out = adj[v].size();\n\
+    \        if (directed) {\n            if (out > indegree[v])\n               \
+    \ for (Size k = indegree[v]; k < out; ++k) append(super, v);\n            else\n\
+    \                for (Size k = out; k < indegree[v]; ++k) append(v, super);\n\
+    \        } else if (out % 2) append(super, v);\n    }\n    std::vector<Size> cursor(Size(n)\
+    \ + 1);\n    std::vector<bool> used(edges.size() + dummy.size());\n    std::vector<EulerTrail>\
+    \ result;\n    struct Frame { int vertex; Size incoming; };\n    std::vector<Frame>\
+    \ stack, reverse;\n    const auto has_next = [&](int u) {\n        while (cursor[u]\
+    \ < adj[u].size() && used[adj[u][cursor[u]]]) ++cursor[u];\n        return cursor[u]\
+    \ < adj[u].size();\n    };\n    const auto walk = [&](int start) {\n        stack.push_back({start,\
+    \ 0});\n        while (!stack.empty()) {\n            const int u = stack.back().vertex;\n\
+    \            if (!has_next(u)) {\n                reverse.push_back(stack.back());\n\
+    \                stack.pop_back();\n                continue;\n            }\n\
+    \            const Size id = adj[u][cursor[u]++];\n            used[id] = true;\n\
+    \            const auto [a, b] = id < edges.size() ? edges[id] : dummy[id - edges.size()];\n\
+    \            stack.push_back({a == u ? b : a, id});\n        }\n        EulerTrail\
+    \ trail;\n        int prev = start;\n        reverse.pop_back(); // Initial frame\
+    \ has no incoming edge.\n        for (auto it = reverse.rbegin(); it != reverse.rend();\
+    \ ++it) {\n            if (it->incoming < edges.size()) {\n                if\
+    \ (trail.edges.empty()) trail.vertices.push_back(prev);\n                trail.vertices.push_back(it->vertex);\n\
+    \                trail.edges.push_back(it->incoming);\n            } else if (!trail.edges.empty())\
+    \ {\n                result.push_back(std::move(trail));\n                trail\
+    \ = EulerTrail{};\n            }\n            prev = it->vertex;\n        }\n\
+    \        if (!trail.edges.empty()) result.push_back(std::move(trail));\n     \
+    \   reverse.clear();\n    };\n    if (has_next(super)) walk(super);\n    for (int\
+    \ v = 0; v < n; ++v)\n        if (has_next(v)) walk(v);\n    return result;\n\
+    }\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/EulerTrailCover.hpp
+  requiredBy:
+  - tests/euler_trail_cover.cpp
+  timestamp: '2026-12-16 01:33:48+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+documentation_of: daily/graph/EulerTrailCover.hpp
+layout: document
+title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\u6700\
+  \u5C0F\u5206\u89E3"
+---
+
+有向・無向グラフの辺を重複なく全て使うように、
+辺の連続した列（頂点の再訪は可）へ分けます。列の本数が最小になる分解を返します。
+
+## API
+
+`eez::daily::minimum_euler_trail_cover(n, edges, graph)` を呼び出します。
+`edges` は元の辺の `std::span<const std::pair<int,int>>`、頂点番号は 0-index です。
+`graph` には `EulerGraph::directed` または `EulerGraph::undirected` を指定します。
+
+戻り値は `std::vector<EulerTrail>` です。各要素は元の入力順の辺番号列 `edges` と、
+その向きに沿う頂点列 `vertices` を持ち、後者の長さは前者より1大きくなります。
+自己ループ・並行辺・孤立点も扱います。辺のないグラフでは空の分解を返します。
+頂点数が負なら `std::invalid_argument`、端点が範囲外なら `std::out_of_range` です。
+
+```cpp
+#include "daily/graph/EulerTrailCover.hpp"
+#include <cassert>
+#include <utility>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<std::pair<int, int>> edges{ {0, 1}, {0, 2}, {1, 1} };
+    const auto directed = minimum_euler_trail_cover(3, edges, EulerGraph::directed);
+    const auto undirected = minimum_euler_trail_cover(3, edges, EulerGraph::undirected);
+    assert(directed.size() == 2);
+    assert(undirected.size() == 1 && undirected[0].edges.size() == 3);
+}
+```
+
+## アルゴリズムと計算量
+
+有向グラフでは出次数の超過の合計、無向グラフでは奇数次数の頂点数の半分が、
+辺のある各（弱）連結成分における必要本数の下界です。いずれも下界が0の場合は最低1本必要です。
+
+仮頂点を1つ加え、出入次数の差または次数の奇偶を補います。仮頂点のある成分のオイラー閉路を
+追加辺で分割すると、下界と同じ本数のトレイルが得られます。追加辺が不要な成分は1本の閉路になります。
+自己ループは無向の次数に2、有向の入次数と出次数に各1を数えます。
+Hierholzer 法をスタックで実行するため、構築・出力ともに O(n+m) 時間・O(n+m) メモリです。
+
+参考：[Hierholzer の原論文](https://zenodo.org/records/1447429)。
+検証：[有向オイラー路](https://judge.yosupo.jp/problem/eulerian_trail_directed)、
+[無向オイラー路](https://judge.yosupo.jp/problem/eulerian_trail_undirected)（1本で覆える場合のみ）。
+一般の最小本数と全辺の被覆は独立した部分集合 DP で照合します。

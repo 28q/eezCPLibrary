@@ -146,6 +146,10 @@ data:
       path: daily/graph/DominatorTree.hpp
       title: "\u652F\u914D\u6728 (DominatorTree)"
     - icon: ':heavy_check_mark:'
+      path: daily/graph/EulerTrailCover.hpp
+      title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\
+        \u6700\u5C0F\u5206\u89E3"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/IncrementalBridgeForest.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
         \u9023\u7D50\u6210\u5206 (IncrementalBridgeForest)"
@@ -548,6 +552,9 @@ data:
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
+      path: tests/euler_trail_cover.cpp
+      title: tests/euler_trail_cover.cpp
+    - icon: ':warning:'
       path: tests/factor64.cpp
       title: tests/factor64.cpp
     - icon: ':warning:'
@@ -854,6 +861,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
       title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
