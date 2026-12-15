@@ -95,6 +95,10 @@ data:
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
         \u6728\u306E\u91CD\u307F\u548C"
+    - icon: ':warning:'
+      path: daily/graph/complement_bipartite_matching.hpp
+      title: "\u4E8C\u90E8\u88DC\u30B0\u30E9\u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\
+        \u30F3\u30B0"
   - name: daily/io
     pages:
     - icon: ':warning:'
@@ -228,6 +232,9 @@ data:
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
+    - icon: ':warning:'
+      path: tests/complement_bipartite_matching.cpp
+      title: tests/complement_bipartite_matching.cpp
     - icon: ':warning:'
       path: tests/cut_forest_fold.cpp
       title: tests/cut_forest_fold.cpp
