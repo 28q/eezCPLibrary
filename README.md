@@ -15,7 +15,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | グラフ | [全ての根に対する有向全域木の重み和](docs/graph/arborescence_weights.md)（[`daily/graph/arborescence_weights.hpp`](daily/graph/arborescence_weights.hpp)）・[単一辺の削除・重み変更後の最短距離](docs/graph/ReplacementPaths.md)・[パス・サイクルの個数別最適マッチング](docs/graph/CardinalityPathMatching.md)・[最近傍の異なるラベル](docs/graph/NearestSourceLabels.md)・[区間から区間への有向辺](docs/graph/RangeEdgeGraph.md)・[二部補グラフの最大マッチング](docs/graph/complement_bipartite_matching.md)・[逐次辺追加の強連結成分](docs/graph/incremental_scc_events.md)・[支配木](docs/graph/DominatorTree.md) | — |
 | アルゴリズム | [Rollback Mo](docs/algorithm/RollbackMo.md)・[有効期間付きイベントのオフライン実行](docs/algorithm/OfflineLifetimes.md) | — |
 | 最適化 | [重み付き Slope Trick](docs/optimization/WeightedSlopeTrick.md) | — |
-| 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)） | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
+| 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)）・[床関数の格子経路集約](docs/math/FloorWordFold.md) | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
 | 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md)・[動的重み付き Aho–Corasick](docs/string/weighted_aho_corasick.md)・[回文木と回文分割](docs/string/Eertree.md) | — |
 | DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | [最大ジャンプ幅付き動的 DAG DP](docs/dp/bounded_jump_dag_dp.md) |
 | 木 | [指定辺を切った木の成分集約](docs/tree/cut_forest_fold.md) | — |

@@ -1,0 +1,28 @@
+name: Floor Word Fold
+on:
+  push:
+    paths: ["daily/math/FloorWordFold.hpp", "docs/math/FloorWordFold.md", "tests/floor_word_fold.cpp", "verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp", ".github/workflows/floor-word-fold.yml"]
+  pull_request:
+    paths: ["daily/math/FloorWordFold.hpp", "docs/math/FloorWordFold.md", "tests/floor_word_fold.cpp", "verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp", ".github/workflows/floor-word-fold.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/floor_word_fold.cpp -o /tmp/eez-floor-word-fold
+          /tmp/eez-floor-word-fold
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp -o /tmp/eez-floor-word-fold-lc
+          printf '3\n3 3 2 2\n1 4 0 7\n8 1 3 2\n' | /tmp/eez-floor-word-fold-lc > /tmp/eez-floor-word-fold.actual
+          printf '3\n1\n100\n' | diff -u - /tmp/eez-floor-word-fold.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/FloorWordFold.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-floor-word-fold-example
+          /tmp/eez-floor-word-fold-example
