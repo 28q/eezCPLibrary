@@ -1,0 +1,27 @@
+name: Permutation Group
+on:
+  pull_request:
+    paths:
+      - "fast/math/PermutationGroup.hpp"
+      - "docs/math/permutation_group.md"
+      - "tests/permutation_group.cpp"
+      - "verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp"
+      - ".github/workflows/permutation-group.yml"
+permissions:
+  contents: read
+jobs:
+  permutation-group:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/permutation_group.cpp -o /tmp/permutation-group
+          /tmp/permutation-group
+          sed -n '/^```cpp$/,/^```$/p' docs/math/permutation_group.md | sed '1d;$d' > /tmp/permutation-group-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/permutation-group-example.cpp -o /tmp/permutation-group-example
+          /tmp/permutation-group-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp -o /tmp/permutation-group-adapter
+          printf '3 2\n1 2 0\n1 0 2\n' | /tmp/permutation-group-adapter | grep -qx 6
