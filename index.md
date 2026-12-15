@@ -385,6 +385,9 @@ data:
       title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
         \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/HypergraphPotts.hpp
+      title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/IntervalMSF.hpp
       title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
     - icon: ':warning:'
@@ -601,6 +604,9 @@ data:
     - icon: ':warning:'
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
+    - icon: ':warning:'
+      path: tests/hypergraph_potts.cpp
+      title: tests/hypergraph_potts.cpp
     - icon: ':warning:'
       path: tests/incremental_bridge_forest.cpp
       title: tests/incremental_bridge_forest.cpp
@@ -895,6 +901,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
       title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
