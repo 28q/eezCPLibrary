@@ -47,6 +47,10 @@ data:
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \ (DynamicIntervalScheduling)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/DynamicSequenceFold.hpp
+      title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
+        \u30FB\u4F5C\u7528\u30FB\u53CD\u8EE2 (DynamicSequenceFold)"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/PersistentFoldDeque.hpp
       title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04\u304C\u3067\u304D\u308B\u5B8C\u5168\
         \u6C38\u7D9A deque (PersistentFoldDeque)"
@@ -462,6 +466,9 @@ data:
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
+      path: tests/dynamic_sequence_fold.cpp
+      title: tests/dynamic_sequence_fold.cpp
+    - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
@@ -636,6 +643,9 @@ data:
       title: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
       title: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
