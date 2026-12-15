@@ -1,0 +1,28 @@
+name: Prime Polynomial
+on:
+  pull_request:
+    paths:
+      - "fast/fps/PrimePolynomial.hpp"
+      - "docs/fps/prime_polynomial.md"
+      - "tests/prime_polynomial.cpp"
+      - "verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp"
+      - ".github/workflows/prime-polynomial.yml"
+permissions:
+  contents: read
+jobs:
+  prime-polynomial:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/prime_polynomial.cpp -o /tmp/prime-polynomial
+          /tmp/prime-polynomial
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/prime_polynomial.md | sed '1d;$d' > /tmp/prime-polynomial-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/prime-polynomial-example.cpp -o /tmp/prime-polynomial-example
+          /tmp/prime-polynomial-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp -o /tmp/prime-polynomial-adapter
+          printf '2 2\n1 0 1\n' | /tmp/prime-polynomial-adapter > /tmp/prime-polynomial-actual
+          printf '1\n2 1 1 1\n' | diff - /tmp/prime-polynomial-actual
