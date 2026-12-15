@@ -210,6 +210,10 @@ data:
       path: daily/tree/TreeContourIndex.hpp
       title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
         \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
+    - icon: ':heavy_check_mark:'
+      path: daily/tree/TreeDistanceConvolution.hpp
+      title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
+        \u307F (TreeDistanceConvolution)"
     - icon: ':warning:'
       path: daily/tree/cut_forest_fold.hpp
       title: "\u6307\u5B9A\u8FBA\u3092\u5207\u3063\u305F\u6728\u306E\u6210\u5206\u96C6\
@@ -503,6 +507,9 @@ data:
       path: tests/tree_contour_index.cpp
       title: tests/tree_contour_index.cpp
     - icon: ':warning:'
+      path: tests/tree_distance_convolution.cpp
+      title: tests/tree_distance_convolution.cpp
+    - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
     - icon: ':warning:'
@@ -644,6 +651,9 @@ data:
       title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
