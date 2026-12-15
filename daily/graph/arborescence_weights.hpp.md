@@ -19,18 +19,40 @@ data:
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
-  bundledCode: "Traceback (most recent call last):\n  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
-    , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
-    \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
-    \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
-    , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
-    , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
-    \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/graph/arborescence_weights.hpp: line 2: #pragma once found in a non-first\
-    \ line\n"
-  code: "// eez CP Library: https://github.com/28q/eezCPLibrary\n#pragma once\n#include\
+  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// eez CP Library:\
+    \ https://github.com/28q/eezCPLibrary\n#include <stdexcept>\n#include <tuple>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"daily/math/maximal_minors.hpp\"\
+    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
+    #include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\n\nnamespace eez::daily\
+    \ {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A without column j).\n\
+    template<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
+    \ a) {\n    using std::size_t;\n    const size_t m = a.size();\n    for (const\
+    \ auto& row : a)\n        if (row.size() != m + 1) throw std::invalid_argument(\"\
+    expected m x (m+1)\");\n    std::vector<size_t> col(m + 1);\n    std::iota(col.begin(),\
+    \ col.end(), size_t{0});\n    std::vector<F> y(m + 1, F(0));\n    F det(1);\n\
+    \    for (size_t i = 0; i < m; ++i) {\n        size_t p = i;\n        while (p\
+    \ <= m && a[i][p] == F(0)) ++p;\n        if (p > m) return y; // dependent rows:\
+    \ all maximal minors vanish\n        if (p != i) {\n            for (auto& row\
+    \ : a) std::swap(row[i], row[p]);\n            std::swap(col[i], col[p]);\n  \
+    \          det = F(0) - det;\n        }\n        det *= a[i][i];\n        const\
+    \ F inv = a[i][i].inv();\n        for (size_t j = i + 1; j <= m; ++j) a[i][j]\
+    \ *= inv;\n        for (size_t k = i + 1; k < m; ++k)\n            if (!(a[k][i]\
+    \ == F(0)))\n                for (size_t j = i + 1; j <= m; ++j) a[k][j] -= a[k][i]\
+    \ * a[i][j];\n    }\n    // Ay = 0; the minor at the one free column fixes the\
+    \ scale.\n    y[col[m]] = det;\n    for (size_t i = m; i-- > 0;)\n        for\
+    \ (size_t j = i + 1; j <= m; ++j) y[col[i]] -= a[i][j] * y[col[j]];\n    return\
+    \ y;\n}\n} // namespace eez::daily\n#line 8 \"daily/graph/arborescence_weights.hpp\"\
+    \n\nnamespace eez::daily {\n// Sum of products of edge weights over spanning trees\
+    \ directed toward each root.\ntemplate<class F>\nstd::vector<F> arborescence_weights(int\
+    \ n, const std::vector<std::tuple<int, int, F>>& edges) {\n    if (n < 0) throw\
+    \ std::invalid_argument(\"negative vertex count\");\n    // Transposed out-Laplacian\
+    \ without its last row.\n    std::vector<std::vector<F>> a(n ? n - 1 : 0, std::vector<F>(n,\
+    \ F(0)));\n    for (const auto& [u, v, w] : edges) {\n        if (u < 0 || u >=\
+    \ n || v < 0 || v >= n) throw std::invalid_argument(\"invalid endpoint\");\n \
+    \       if (u == v) continue;\n        if (u < n - 1) a[u][u] += w;\n        if\
+    \ (v < n - 1) a[v][u] -= w;\n    }\n    if (!n) return {};\n    return signed_maximal_minors(std::move(a));\n\
+    }\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
     \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n#include\
     \ \"../math/maximal_minors.hpp\"\n\nnamespace eez::daily {\n// Sum of products\
     \ of edge weights over spanning trees directed toward each root.\ntemplate<class\
@@ -48,7 +70,7 @@ data:
   path: daily/graph/arborescence_weights.hpp
   requiredBy:
   - tests/arborescence.cpp
-  timestamp: '2026-12-15 22:12:18+09:00'
+  timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp

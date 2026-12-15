@@ -44,7 +44,8 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/convolution/ntt998.hpp: line 2: #pragma once found in a non-first line\n"
+    \ daily/data-structure/UnionFind.hpp: line 2: #pragma once found in a non-first\
+    \ line\n"
   code: "#include <cassert>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
     // Check that the categorized headers and former include paths coexist.\n#include\
     \ \"../daily/convolution/ntt998.hpp\"\n#include \"../daily/data-structure/UnionFind.hpp\"\
@@ -104,7 +105,7 @@ data:
   isVerificationFile: false
   path: tests/daily.cpp
   requiredBy: []
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily.cpp

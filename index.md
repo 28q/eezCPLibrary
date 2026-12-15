@@ -61,6 +61,10 @@ data:
       title: daily/io/fastio.hpp
   - name: daily/math
     pages:
+    - icon: ':warning:'
+      path: daily/math/additive_semigroup.hpp
+      title: "\u52A0\u6CD5\u534A\u7FA4\uFF08\u4F5C\u308C\u308B\u548C\u306E\u5224\u5B9A\
+        \u3068\u533A\u9593\u5185\u306E\u500B\u6570\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/math/maximal_minors.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
@@ -145,6 +149,12 @@ data:
       title: math/modint998.hpp
   - name: tests
     pages:
+    - icon: ':warning:'
+      path: tests/additive_semigroup.cpp
+      title: tests/additive_semigroup.cpp
+    - icon: ':warning:'
+      path: tests/additive_semigroup_luogu_p2371.cpp
+      title: tests/additive_semigroup_luogu_p2371.cpp
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp

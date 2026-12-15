@@ -12,7 +12,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp)・[動的区間スケジューリング](docs/data-structure/DynamicIntervalScheduling.md)・[動的最大重み反鎖](docs/data-structure/DynamicAntichain.md) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
 | 線形代数 | [符号付き最大小行列式](docs/math/maximal_minors.md)（[`daily/math/maximal_minors.hpp`](daily/math/maximal_minors.hpp)） | — |
 | グラフ | [全ての根に対する有向全域木の重み和](docs/graph/arborescence_weights.md)（[`daily/graph/arborescence_weights.hpp`](daily/graph/arborescence_weights.hpp)） | — |
-| 数論 | — | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
+| 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)） | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
 | 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い
