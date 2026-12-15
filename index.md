@@ -259,6 +259,10 @@ data:
       title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
         \ DP"
     - icon: ':warning:'
+      path: fast/dp/FactorCavity.hpp
+      title: "\u96E2\u6563\u56E0\u5B50\u306E\u6D88\u53BB\u3068\u4E00\u56E0\u5B50\u5DEE\
+        \u3057\u66FF\u3048"
+    - icon: ':warning:'
       path: fast/dp/HubDAG.hpp
       title: "\u30CF\u30D6\u3092\u901A\u308B\u8FBA\u3060\u3051\u66F4\u65B0\u3067\u304D\
         \u308B DAG \u306E\u7D4C\u8DEF\u91CD\u307F\u548C"
@@ -433,6 +437,9 @@ data:
     - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
+    - icon: ':warning:'
+      path: tests/factor_cavity.cpp
+      title: tests/factor_cavity.cpp
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
