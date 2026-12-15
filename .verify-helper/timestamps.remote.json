@@ -81,6 +81,7 @@
 "verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp": "2026-12-16 01:02:38 +0900",
 "verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp": "2026-12-16 01:07:17 +0900",
 "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp": "2026-12-16 00:17:01 +0900",
+"verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp": "2026-12-16 02:13:38 +0900",
 "verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp": "2026-12-16 01:43:46 +0900",
 "verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp": "2026-12-15 23:19:13 +0900",
 "verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp": "2026-12-16 00:45:44 +0900"
