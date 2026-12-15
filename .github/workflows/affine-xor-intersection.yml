@@ -1,0 +1,29 @@
+name: Affine XOR Intersection
+on:
+  push:
+    paths: ["daily/linear-algebra/AffineXorIntersection.hpp", "docs/linear-algebra/AffineXorIntersection.md", "tests/affine_xor_intersection.cpp", "verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp", ".github/workflows/affine-xor-intersection.yml"]
+  pull_request:
+    paths: ["daily/linear-algebra/AffineXorIntersection.hpp", "docs/linear-algebra/AffineXorIntersection.md", "tests/affine_xor_intersection.cpp", "verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp", ".github/workflows/affine-xor-intersection.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/affine_xor_intersection.cpp -o /tmp/eez-xor-intersection-test
+          /tmp/eez-xor-intersection-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp -o /tmp/eez-xor-intersection-lc
+          printf '2\n2 1 2\n2 2 4\n1 1\n1 4\n' | /tmp/eez-xor-intersection-lc > /tmp/eez-xor-intersection.actual
+          printf '1 2\n0\n' | diff -u - /tmp/eez-xor-intersection.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/linear-algebra/AffineXorIntersection.md > /tmp/eez-xor-intersection-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-xor-intersection-example.cpp -o /tmp/eez-xor-intersection-example
+          /tmp/eez-xor-intersection-example
