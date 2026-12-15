@@ -59,6 +59,10 @@ data:
       title: "\u975E\u53EF\u63DB\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u5236\u7D04\u306E\
         \u30ED\u30FC\u30EB\u30D0\u30C3\u30AF Union-Find (RollbackPotentialDSU)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/SeparableRectangleSum.hpp
+      title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
+        \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: UnionFind
     - icon: ':warning:'
@@ -441,6 +445,9 @@ data:
       path: tests/runs.cpp
       title: tests/runs.cpp
     - icon: ':warning:'
+      path: tests/separable_rectangle_sum.cpp
+      title: tests/separable_rectangle_sum.cpp
+    - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
@@ -507,6 +514,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
       title: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
