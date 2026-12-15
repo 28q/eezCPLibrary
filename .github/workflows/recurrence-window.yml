@@ -1,0 +1,29 @@
+name: Recurrence Window
+on:
+  pull_request:
+    paths:
+      - "fast/fps/RecurrenceWindow.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/recurrence_window.md"
+      - "tests/recurrence_window.cpp"
+      - "verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp"
+      - ".github/workflows/recurrence-window.yml"
+permissions:
+  contents: read
+jobs:
+  recurrence-window:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/recurrence_window.cpp -o /tmp/recurrence-window
+          /tmp/recurrence-window
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/recurrence_window.md | sed '1d;$d' > /tmp/recurrence-window-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/recurrence-window-example.cpp -o /tmp/recurrence-window-example
+          /tmp/recurrence-window-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp -o /tmp/recurrence-window-adapter
+          printf '2 4 3\n0 1\n1 1\n' | /tmp/recurrence-window-adapter > /tmp/recurrence-window-actual
+          printf '3 5 8\n' | diff - /tmp/recurrence-window-actual
