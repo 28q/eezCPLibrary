@@ -1,0 +1,35 @@
+name: Cardinality path matching
+on:
+  pull_request:
+    paths:
+      - daily/graph/CardinalityPathMatching.hpp
+      - docs/graph/CardinalityPathMatching.md
+      - tests/cardinality_path_matching.cpp
+      - .github/workflows/cardinality-path-matching.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/graph/CardinalityPathMatching.hpp
+      - docs/graph/CardinalityPathMatching.md
+      - tests/cardinality_path_matching.cpp
+      - .github/workflows/cardinality-path-matching.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/cardinality_path_matching.cpp -o /tmp/eez-cardinality-matching
+          /tmp/eez-cardinality-matching
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/CardinalityPathMatching.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example

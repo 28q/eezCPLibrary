@@ -1,0 +1,64 @@
+---
+title: パス・サイクルの個数別最適マッチング (CardinalityPathMatching)
+documentation_of: ../../daily/graph/CardinalityPathMatching.hpp
+---
+
+パスまたはサイクル上の辺を、頂点を共有しないようにちょうど k 本選びます。
+選んだ辺の重みの合計の最大値または最小値を、すべての実現可能な k について返します。
+同じ API は、配列から隣り合わない位置をちょうど k 個選ぶ問題にも使えます。
+
+たとえば、時間順に並ぶ作業のうち同時に採用できないのが隣同士だけなら、
+採用枠がいくつの場合でも使える最適値の表を 1 回の計算で作れます。
+
+```cpp
+#include "daily/graph/CardinalityPathMatching.hpp"
+
+int main() {
+    using namespace eez::daily;
+    std::vector<long long> weights{6, 10, 6};
+    auto best = cardinality_path_matching(weights); // {0, 10, 12}
+    auto ring = cardinality_path_matching(weights, MatchingTopology::cycle);
+    auto low = cardinality_path_matching(weights, MatchingTopology::path,
+                                         MatchingObjective::minimum);
+    return best != std::vector<long long>{0, 10, 12}
+        || ring != std::vector<long long>{0, 10} || low[1] != 6;
+}
+```
+
+## API
+
+```text
+std::vector<long long> cardinality_path_matching(
+    std::span<const long long> weights,
+    MatchingTopology topology = MatchingTopology::path,
+    MatchingObjective objective = MatchingObjective::maximum);
+```
+
+名前空間は `eez::daily`。上記の関数宣言は説明用です。
+`objective` は `maximum` または `minimum`、`topology` は `path` または `cycle`。
+サイクルでは 2 要素以上のときだけ、先頭と末尾を隣り合うものとみなします。
+1 要素ならどちらでもその要素を選べます。自己ループを選ぶ意味ではありません。
+
+結果の `result[k]` は、ちょうど k 個選んだときの最適値です。
+`result[0]` は常に 0。N 要素のパスでは `ceil(N/2)` 個まで、
+2 要素以上のサイクルでは `floor(N/2)` 個まで結果を返します。
+選べない個数の結果は配列に入らず、選んだ位置の復元には対応しません。
+
+負の重みや同じ重みを含められます。
+全要素の絶対値の合計が `LLONG_MAX` を超える場合は `std::overflow_error` を送出します。
+要素数が `int` の上限を超える場合は `std::length_error` を送出します。
+
+## 仕組みと計算量
+
+最大化では、現在の候補のうち重み最大の位置をヒープから取ります。
+最適解でその左右のうち片方だけを選んでいるなら、
+最大の位置に置き換えても選択数は変わらず、重みは減りません。
+どちらも選んでいない最適解にも、同様に最大の位置を入れられます。
+
+したがって、最大の位置を取る場合と、両隣をまとめて取る場合だけを考えます。
+最大の位置の重みを答えに加え、両隣があるときは 3 位置を仮の 1 位置に縮めます。
+仮の重みを「両隣の重みの和 − 最大の位置の重み」にすれば、
+この仮の位置を選ぶことが、中央の 1 個を両隣の 2 個に置き換える操作に対応します。
+最小化は符号を反転して処理し、サイクルは先頭を選ぶかどうかでパスに分けます。
+
+時間は O(N log(N + 1))、領域は O(N + 1) です。C++20 で動作し、AVX2 は不要です。
