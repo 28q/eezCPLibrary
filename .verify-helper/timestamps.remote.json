@@ -26,6 +26,7 @@
 "verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp": "2026-12-16 00:53:57 +0900",
 "verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp": "2026-12-16 01:23:23 +0900",
 "verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp": "2026-12-16 01:04:29 +0900",
+"verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp": "2026-12-16 01:25:27 +0900",
 "verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp": "2026-12-16 00:36:49 +0900",
 "verify/verify-yosupo-graph/yosupo-assignment.test.cpp": "2026-12-15 23:49:20 +0900",
 "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp": "2026-12-15 23:37:24 +0900",
