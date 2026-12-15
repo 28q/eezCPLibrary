@@ -16,7 +16,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | アルゴリズム | [Rollback Mo](docs/algorithm/RollbackMo.md)・[有効期間付きイベントのオフライン実行](docs/algorithm/OfflineLifetimes.md) | — |
 | 最適化 | [重み付き Slope Trick](docs/optimization/WeightedSlopeTrick.md) | [有界 2 変数整数線形計画](docs/optimization/BoundedILP2.md)・[個数別の重み付きマトロイド交差](docs/optimization/weighted_matroid_intersection.md)・[パラメトリック最大閉包](docs/optimization/parametric_closure.md)・[割当問題の単一辺感度分析](docs/optimization/assignment_sensitivity.md) |
 | 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)）・[床関数の格子経路集約](docs/math/FloorWordFold.md)・[Dirichlet 畳み込みから総和を復元](docs/math/SummatoryDeconvolution.md) | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
-| 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md)・[動的重み付き Aho–Corasick](docs/string/weighted_aho_corasick.md)・[回文木と回文分割](docs/string/Eertree.md) | — |
+| 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md)・[動的重み付き Aho–Corasick](docs/string/weighted_aho_corasick.md)・[回文木と回文分割](docs/string/Eertree.md)・[接尾辞配列と最長共通接頭辞](docs/string/SuffixIndex.md) | — |
 | DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | [最大ジャンプ幅付き動的 DAG DP](docs/dp/bounded_jump_dag_dp.md) / [ラミナー区間の動的 DAG 最短・最長路](docs/dp/laminar_dag.md) / [ハブ更新付き DAG 経路重み和](docs/dp/hub_dag.md) |
 | 木 | [指定辺を切った木の成分集約](docs/tree/cut_forest_fold.md)・[木の距離区間の添字化](docs/tree/TreeContourIndex.md) | — |
 | 論理 | [仮定付き 2-SAT の一括判定](docs/logic/twosat_assumptions.md) | — |
