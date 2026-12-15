@@ -1,0 +1,28 @@
+name: Dynamic Star Cut
+on:
+  pull_request:
+    paths:
+      - "fast/graph/DynamicStarCut.hpp"
+      - "docs/graph/dynamic_star_cut.md"
+      - "tests/dynamic_star_cut.cpp"
+      - "verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp"
+      - ".github/workflows/dynamic-star-cut.yml"
+permissions:
+  contents: read
+jobs:
+  dynamic-star-cut:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/dynamic_star_cut.cpp -o /tmp/dynamic-star-cut
+          /tmp/dynamic-star-cut
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/dynamic_star_cut.md | sed '1d;$d' > /tmp/dynamic-star-cut-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/dynamic-star-cut-example.cpp -o /tmp/dynamic-star-cut-example
+          /tmp/dynamic-star-cut-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp -o /tmp/dynamic-star-cut-adapter
+          printf '1 0 2\n8\n0 7\n0 0\n' | /tmp/dynamic-star-cut-adapter > /tmp/dynamic-star-cut-actual
+          printf '7\n0\n' | diff - /tmp/dynamic-star-cut-actual
