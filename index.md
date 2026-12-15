@@ -436,6 +436,10 @@ data:
       title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
         \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/EdgeCutIndex.hpp
+      title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
+        \u5206"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/HypergraphPotts.hpp
       title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
     - icon: ':heavy_check_mark:'
@@ -661,6 +665,9 @@ data:
     - icon: ':warning:'
       path: tests/dynamic_star_cut.cpp
       title: tests/dynamic_star_cut.cpp
+    - icon: ':warning:'
+      path: tests/edge_cut_index.cpp
+      title: tests/edge_cut_index.cpp
     - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
@@ -1093,6 +1100,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
       title: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
