@@ -1,0 +1,29 @@
+name: Modular Power Orbit
+on:
+  push:
+    paths: ["daily/math/ModularPowerOrbit.hpp", "daily/math/Factor64.hpp", "docs/math/ModularPowerOrbit.md", "tests/modular_power_orbit.cpp", "verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp", ".github/workflows/modular-power-orbit.yml"]
+  pull_request:
+    paths: ["daily/math/ModularPowerOrbit.hpp", "daily/math/Factor64.hpp", "docs/math/ModularPowerOrbit.md", "tests/modular_power_orbit.cpp", "verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp", ".github/workflows/modular-power-orbit.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/modular_power_orbit.cpp -o /tmp/eez-orbit-test
+          /tmp/eez-orbit-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp -o /tmp/eez-orbit-lc
+          printf '4\n2 8 12\n2 6 12\n0 1 97\n5 0 1\n' | /tmp/eez-orbit-lc > /tmp/eez-orbit.actual
+          printf '3\n-1\n0\n0\n' | diff -u - /tmp/eez-orbit.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/ModularPowerOrbit.md > /tmp/eez-orbit-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-orbit-example.cpp -o /tmp/eez-orbit-example
+          /tmp/eez-orbit-example
