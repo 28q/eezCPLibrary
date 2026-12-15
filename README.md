@@ -8,6 +8,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | --- | --- | --- |
 | 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp)・[逐次畳み込み](docs/convolution/RelaxedConvolution.md) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
 | 部分集合畳み込み | [部分集合畳み込み](docs/convolution/subset_convolution.md) | [集合べき級数と集合分割](docs/convolution/set_partitions.md) |
+| 素数冪の乗法畳み込み | — | [素数冪の乗法畳み込みと転置](docs/convolution/residue_product.md) |
 | 凸カーネル min-plus | [非等間隔座標の最小化・畳み込み](docs/convolution/ConvexKernelMin.md) | — |
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp)・[多点評価と補間](docs/fps/PolynomialPointTree.md)・[Hermite 多点評価・補間](docs/fps/HermitePointTree.md)・[等比点列の多項式評価・補間](docs/fps/GeometricPolynomial.md) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp)・[形式的冪級数の合成・転置・逆級数](docs/fps/composition_plan.md)・[箱型打ち切り多変数級数](docs/fps/box_series.md)・[線形漸化式の連続項と転置](docs/fps/recurrence_window.md)・[素体上の多項式分解と既約性](docs/fps/prime_polynomial.md) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
