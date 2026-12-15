@@ -7,6 +7,16 @@ data:
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/PeriodicSubstringQueries.hpp
+    title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
+      \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
+  - icon: ':warning:'
+    path: tests/periodic_substring_queries.cpp
+    title: tests/periodic_substring_queries.cpp
+  - icon: ':warning:'
+    path: tests/periodic_substring_queries_example.cpp
+    title: tests/periodic_substring_queries_example.cpp
+  - icon: ':warning:'
     path: tests/runs.cpp
     title: tests/runs.cpp
   _extendedVerifiedWith:
@@ -173,7 +183,10 @@ data:
   isVerificationFile: false
   path: daily/string/Runs.hpp
   requiredBy:
+  - daily/string/PeriodicSubstringQueries.hpp
+  - tests/periodic_substring_queries_example.cpp
   - tests/runs.cpp
+  - tests/periodic_substring_queries.cpp
   timestamp: '2026-12-15 23:55:34+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

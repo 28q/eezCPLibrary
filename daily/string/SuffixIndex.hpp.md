@@ -2,10 +2,20 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/string/PeriodicSubstringQueries.hpp
+    title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
+      \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
   - icon: ':heavy_check_mark:'
     path: daily/string/Runs.hpp
     title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
       \ Lyndon \u63A5\u982D\u8F9E"
+  - icon: ':warning:'
+    path: tests/periodic_substring_queries.cpp
+    title: tests/periodic_substring_queries.cpp
+  - icon: ':warning:'
+    path: tests/periodic_substring_queries_example.cpp
+    title: tests/periodic_substring_queries_example.cpp
   - icon: ':warning:'
     path: tests/runs.cpp
     title: tests/runs.cpp
@@ -187,8 +197,11 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
+  - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/Runs.hpp
+  - tests/periodic_substring_queries_example.cpp
   - tests/runs.cpp
+  - tests/periodic_substring_queries.cpp
   - tests/suffix_index.cpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC

@@ -186,6 +186,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/string/Eertree.hpp
       title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
+    - icon: ':warning:'
+      path: daily/string/PeriodicSubstringQueries.hpp
+      title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
+        \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
     - icon: ':heavy_check_mark:'
       path: daily/string/Runs.hpp
       title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
@@ -426,6 +430,12 @@ data:
     - icon: ':warning:'
       path: tests/parametric_closure.cpp
       title: tests/parametric_closure.cpp
+    - icon: ':warning:'
+      path: tests/periodic_substring_queries.cpp
+      title: tests/periodic_substring_queries.cpp
+    - icon: ':warning:'
+      path: tests/periodic_substring_queries_example.cpp
+      title: tests/periodic_substring_queries_example.cpp
     - icon: ':warning:'
       path: tests/persistent_fold_deque.cpp
       title: tests/persistent_fold_deque.cpp
