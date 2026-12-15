@@ -1,0 +1,26 @@
+name: Parametric closure
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/ParametricClosure.hpp"
+      - "docs/optimization/parametric_closure.md"
+      - "tests/parametric_closure.cpp"
+      - ".github/workflows/parametric-closure.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  parametric-closure:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/parametric_closure.cpp -o /tmp/parametric-closure
+          /tmp/parametric-closure
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/parametric_closure.md | sed '1d;$d' > /tmp/parametric-closure-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/parametric-closure-example.cpp -o /tmp/parametric-closure-example
+          /tmp/parametric-closure-example
