@@ -16,7 +16,7 @@ data:
       title: convolution/ntt998.hpp
   - name: daily/convolution
     pages:
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: daily/convolution/ntt998.hpp
       title: daily/convolution/ntt998.hpp
   - name: daily/data-structure
@@ -44,11 +44,23 @@ data:
     - icon: ':warning:'
       path: daily/fps/fps998.hpp
       title: daily/fps/fps998.hpp
+  - name: daily/graph
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/arborescence_weights.hpp
+      title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
+        \u6728\u306E\u91CD\u307F\u548C"
   - name: daily/io
     pages:
     - icon: ':warning:'
       path: daily/io/fastio.hpp
       title: daily/io/fastio.hpp
+  - name: daily/math
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/math/maximal_minors.hpp
+      title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
+        \u62EC\u8A08\u7B97"
   - name: data-structure
     pages:
     - icon: ':warning:'
@@ -130,6 +142,9 @@ data:
   - name: tests
     pages:
     - icon: ':warning:'
+      path: tests/arborescence.cpp
+      title: tests/arborescence.cpp
+    - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
     - icon: ':warning:'
@@ -187,5 +202,8 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
+      title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
 layout: toppage
 ---
