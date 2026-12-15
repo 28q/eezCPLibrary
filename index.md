@@ -182,6 +182,10 @@ data:
       title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
         \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
     - icon: ':heavy_check_mark:'
+      path: daily/graph/SteinerIndex.hpp
+      title: "\u6839\u3068\u7AEF\u70B9\u96C6\u5408\u3092\u9078\u3079\u308B\u6709\u5411\
+        \u30B7\u30E5\u30BF\u30A4\u30CA\u30FC\u6728"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
         \u6728\u306E\u91CD\u307F\u548C"
@@ -781,6 +785,9 @@ data:
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
+      path: tests/steiner_index.cpp
+      title: tests/steiner_index.cpp
+    - icon: ':warning:'
       path: tests/subset_convolution.cpp
       title: tests/subset_convolution.cpp
     - icon: ':warning:'
@@ -996,6 +1003,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
       title: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
