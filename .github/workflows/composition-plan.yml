@@ -1,0 +1,33 @@
+name: Composition Plan
+on:
+  pull_request:
+    paths:
+      - "fast/fps/CompositionPlan.hpp"
+      - "docs/fps/composition_plan.md"
+      - "tests/composition_plan.cpp"
+      - "daily/convolution/ntt998.hpp"
+      - "verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp"
+      - ".github/workflows/composition-plan.yml"
+permissions:
+  contents: read
+jobs:
+  composition-plan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/composition_plan.cpp -o /tmp/composition-plan
+          /tmp/composition-plan
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/composition_plan.md | sed '1d;$d' > /tmp/composition-plan-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/composition-plan-example.cpp -o /tmp/composition-plan-example
+          /tmp/composition-plan-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp -o /tmp/composition-of-formal-power-series-large
+          printf '4\n2 3 4 5\n0 1 1 0\n' | /tmp/composition-of-formal-power-series-large > /tmp/composition-of-formal-power-series-large-actual
+          printf '2 3 7 13\n' | diff - /tmp/composition-of-formal-power-series-large-actual
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp -o /tmp/compositional-inverse-of-formal-power-series-large
+          printf '4\n0 1 1 0\n' | /tmp/compositional-inverse-of-formal-power-series-large > /tmp/compositional-inverse-of-formal-power-series-large-actual
+          printf '0 1 998244352 2\n' | diff - /tmp/compositional-inverse-of-formal-power-series-large-actual
