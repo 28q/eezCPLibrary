@@ -1,0 +1,28 @@
+name: Incremental SCC events
+on:
+  pull_request:
+    paths:
+      - "daily/graph/incremental_scc_events.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "tests/incremental_scc_events.cpp"
+      - "verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp"
+      - ".github/workflows/incremental-scc-events.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  incremental-scc-events:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/incremental_scc_events.cpp -o /tmp/inc-scc
+          /tmp/inc-scc
+          "${{ matrix.cxx }}" "${flags[@]}" \
+            verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp -o /tmp/inc-scc-adapter
+          test "$(printf '3 3\n1 2 3\n0 1\n1 2\n2 0\n' | /tmp/inc-scc-adapter)" = "$(printf '0\n0\n11\n')"
