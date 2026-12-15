@@ -133,6 +133,11 @@ data:
       path: daily/math/rollback_affine_system.hpp
       title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D\u9023\u7ACB\u4E00\u6B21\
         \u65B9\u7A0B\u5F0F"
+  - name: daily/optimization
+    pages:
+    - icon: ':warning:'
+      path: daily/optimization/WeightedSlopeTrick.hpp
+      title: "\u91CD\u307F\u4ED8\u304D Slope Trick (WeightedSlopeTrick)"
   - name: daily/string
     pages:
     - icon: ':warning:'
@@ -299,6 +304,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_aho_corasick.cpp
       title: tests/weighted_aho_corasick.cpp
+    - icon: ':warning:'
+      path: tests/weighted_slope_trick.cpp
+      title: tests/weighted_slope_trick.cpp
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
