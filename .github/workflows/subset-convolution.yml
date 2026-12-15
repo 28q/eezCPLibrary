@@ -1,0 +1,29 @@
+name: Subset convolution
+on:
+  pull_request:
+    paths:
+      - "daily/convolution/subset_convolution.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "tests/subset_convolution.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp"
+      - ".github/workflows/subset-convolution.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  subset-convolution:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/subset_convolution.cpp -o /tmp/subsets
+          /tmp/subsets
+          "${{ matrix.cxx }}" "${flags[@]}" \
+            verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp -o /tmp/subset-adapter
+          read -r -a output <<< "$(printf '2\n1 2 3 4\n0 5 6 7\n' | /tmp/subset-adapter)"
+          test "${output[*]}" = "0 5 6 34"
