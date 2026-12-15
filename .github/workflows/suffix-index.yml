@@ -1,0 +1,28 @@
+name: Suffix Index
+on:
+  push:
+    paths: ["daily/string/SuffixIndex.hpp", "docs/string/SuffixIndex.md", "tests/suffix_index.cpp", "verify/verify-yosupo-string/yosupo-suffix-array.test.cpp", ".github/workflows/suffix-index.yml"]
+  pull_request:
+    paths: ["daily/string/SuffixIndex.hpp", "docs/string/SuffixIndex.md", "tests/suffix_index.cpp", "verify/verify-yosupo-string/yosupo-suffix-array.test.cpp", ".github/workflows/suffix-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/suffix_index.cpp -o /tmp/eez-suffix-index
+          /tmp/eez-suffix-index
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-suffix-array.test.cpp -o /tmp/eez-suffix-array-lc
+          printf 'banana\n' | /tmp/eez-suffix-array-lc > /tmp/eez-suffix-array.actual
+          printf '5 3 1 0 4 2\n' | diff -u - /tmp/eez-suffix-array.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/string/SuffixIndex.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-suffix-index-example
+          /tmp/eez-suffix-index-example
