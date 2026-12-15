@@ -1,0 +1,28 @@
+name: Common Interval Index
+on:
+  pull_request:
+    paths:
+      - "fast/tree/CommonIntervalIndex.hpp"
+      - "docs/tree/common_interval_index.md"
+      - "tests/common_interval_index.cpp"
+      - "verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp"
+      - ".github/workflows/common-interval-index.yml"
+permissions:
+  contents: read
+jobs:
+  common-interval-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/common_interval_index.cpp -o /tmp/common-interval-index
+          /tmp/common-interval-index
+          sed -n '/^```cpp$/,/^```$/p' docs/tree/common_interval_index.md | sed '1d;$d' > /tmp/common-interval-index-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/common-interval-index-example.cpp -o /tmp/common-interval-index-example
+          /tmp/common-interval-index-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp -o /tmp/common-interval-index-adapter
+          printf '2\n1 0\n' | /tmp/common-interval-index-adapter > /tmp/common-interval-index-actual
+          printf '3\n-1 0 1 linear\n0 0 0 linear\n0 1 1 linear\n' | diff - /tmp/common-interval-index-actual
