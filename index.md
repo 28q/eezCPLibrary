@@ -228,6 +228,10 @@ data:
   - name: daily/tree
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/tree/HeavyLightDecomposition.hpp
+      title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
+        \u3059\u308B Heavy-Light \u5206\u89E3"
+    - icon: ':heavy_check_mark:'
       path: daily/tree/TreeContourIndex.hpp
       title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
         \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
@@ -469,6 +473,9 @@ data:
     - icon: ':warning:'
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
+    - icon: ':warning:'
+      path: tests/heavy_light_decomposition.cpp
+      title: tests/heavy_light_decomposition.cpp
     - icon: ':warning:'
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
@@ -757,5 +764,8 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
 layout: toppage
 ---
