@@ -1,0 +1,35 @@
+name: Rollback XOR basis
+on:
+  pull_request:
+    paths:
+      - daily/linear-algebra/XorBasis.hpp
+      - docs/linear-algebra/XorBasis.md
+      - tests/xor_basis.cpp
+      - .github/workflows/xor-basis.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/linear-algebra/XorBasis.hpp
+      - docs/linear-algebra/XorBasis.md
+      - tests/xor_basis.cpp
+      - .github/workflows/xor-basis.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/xor_basis.cpp -o /tmp/eez-xor-basis
+          /tmp/eez-xor-basis
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/linear-algebra/XorBasis.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example
