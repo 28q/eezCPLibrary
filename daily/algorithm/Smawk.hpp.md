@@ -1,0 +1,125 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/geometry/ConvexFarthest.hpp
+    title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
+      \u9060\u70B9"
+  - icon: ':warning:'
+    path: tests/smawk_convex_farthest.cpp
+    title: tests/smawk_convex_farthest.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+    title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
+    \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
+    \ must imply better(j,b,a).\ntemplate<class Better>\nstd::vector<std::size_t>\
+    \ smawk(std::size_t rows, std::size_t cols, Better better) {\n    using Size =\
+    \ std::size_t;\n    using List = std::vector<Size>;\n    if (!rows) return {};\n\
+    \    if (!cols) throw std::invalid_argument(\"SMAWK needs a column for every row\"\
+    );\n    List ans(rows), row_ids(rows), col_ids(cols);\n    std::iota(row_ids.begin(),\
+    \ row_ids.end(), Size(0));\n    std::iota(col_ids.begin(), col_ids.end(), Size(0));\n\
+    \    const auto solve = [&](const auto& self, const List& rr, const List& cc)\
+    \ -> void {\n        if (rr.empty()) return;\n        List keep, odd;\n      \
+    \  keep.reserve(std::min(rr.size(), cc.size()));\n        for (Size c : cc) {\n\
+    \            while (!keep.empty() && better(rr[keep.size() - 1], c, keep.back()))\
+    \ keep.pop_back();\n            if (keep.size() < rr.size()) keep.push_back(c);\n\
+    \        }\n        odd.reserve(rr.size() / 2);\n        for (Size i = 1; i <\
+    \ rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self, odd, keep);\n \
+    \       Size l = 0;\n        for (Size i = 0; i < rr.size(); i += 2) {\n     \
+    \       Size r = keep.size() - 1;\n            if (i + 1 < rr.size()) {\n    \
+    \            r = l;\n                while (r < keep.size() && keep[r] != ans[rr[i\
+    \ + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
+    inconsistent SMAWK comparator\");\n            }\n            Size best = l;\n\
+    \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
+    \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
+    \  }\n    };\n    solve(solve, row_ids, col_ids);\n    return ans;\n}\n\n} //\
+    \ namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
+    \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
+    \ must imply better(j,b,a).\ntemplate<class Better>\nstd::vector<std::size_t>\
+    \ smawk(std::size_t rows, std::size_t cols, Better better) {\n    using Size =\
+    \ std::size_t;\n    using List = std::vector<Size>;\n    if (!rows) return {};\n\
+    \    if (!cols) throw std::invalid_argument(\"SMAWK needs a column for every row\"\
+    );\n    List ans(rows), row_ids(rows), col_ids(cols);\n    std::iota(row_ids.begin(),\
+    \ row_ids.end(), Size(0));\n    std::iota(col_ids.begin(), col_ids.end(), Size(0));\n\
+    \    const auto solve = [&](const auto& self, const List& rr, const List& cc)\
+    \ -> void {\n        if (rr.empty()) return;\n        List keep, odd;\n      \
+    \  keep.reserve(std::min(rr.size(), cc.size()));\n        for (Size c : cc) {\n\
+    \            while (!keep.empty() && better(rr[keep.size() - 1], c, keep.back()))\
+    \ keep.pop_back();\n            if (keep.size() < rr.size()) keep.push_back(c);\n\
+    \        }\n        odd.reserve(rr.size() / 2);\n        for (Size i = 1; i <\
+    \ rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self, odd, keep);\n \
+    \       Size l = 0;\n        for (Size i = 0; i < rr.size(); i += 2) {\n     \
+    \       Size r = keep.size() - 1;\n            if (i + 1 < rr.size()) {\n    \
+    \            r = l;\n                while (r < keep.size() && keep[r] != ans[rr[i\
+    \ + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
+    inconsistent SMAWK comparator\");\n            }\n            Size best = l;\n\
+    \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
+    \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
+    \  }\n    };\n    solve(solve, row_ids, col_ids);\n    return ans;\n}\n\n} //\
+    \ namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/Smawk.hpp
+  requiredBy:
+  - daily/geometry/ConvexFarthest.hpp
+  - tests/smawk_convex_farthest.cpp
+  timestamp: '2026-12-16 02:09:18+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+documentation_of: daily/algorithm/Smawk.hpp
+layout: document
+title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\
+  \u5316"
+---
+
+値の比較だけで、全単調な暗黙行列の全行の最左最適列を求めます。行列を実体化する必要はありません。
+
+## API
+
+`eez::daily::smawk(rows, cols, better)` は、各行に対する最適列を 0-index で順に返します。
+`better(row, candidate, incumbent)` は candidate が incumbent より真に良いときだけ true を返します。
+同率なら左の列を返すため、比較関数には同率の方向付けを追加しないでください。
+
+行ごとに一貫した全前順序を定め、全ての `i<j` と `a<b` について
+`better(i,b,a) => better(j,b,a)` が必要です。行全体で最適列が単調に並ぶだけでは足りません。
+最小化なら小さい値が真に良い比較を渡します。性質を満たすかは検査しません。
+
+行数0なら空、行があって列数0なら `std::invalid_argument` です。
+比較回数と作業メモリは O(rows+cols)、再帰は行数に対し対数段です。
+
+```cpp
+#include "daily/algorithm/Smawk.hpp"
+#include <cassert>
+#include <cstddef>
+#include <vector>
+
+int main() {
+    const int a[3][4] = { {6, 5, 5, 1}, {0, 3, 3, 2}, {0, 1, 3, 4} };
+    const auto best = eez::daily::smawk(3, 4, [&](std::size_t i, std::size_t p, std::size_t q) {
+        return a[i][p] > a[i][q];
+    });
+    assert((best == std::vector<std::size_t>{0, 1, 3}));
+}
+```
+
+## アルゴリズム
+
+候補列を左から走査し、上の行で新しい列が真に優れたときは捨てられる列を取り除きます。
+残った列で奇数行を再帰的に処理した後、左右の奇数行の最適列の間だけを偶数行で探索します。
+
+参考：[Aggarwal et al., Geometric Applications of a Matrix-Searching Algorithm](https://hcsoso.github.io/teaching/topology-f21/papers/SMAWK.pdf)。

@@ -24,6 +24,10 @@ data:
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
+    - icon: ':heavy_check_mark:'
+      path: daily/algorithm/Smawk.hpp
+      title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
+        \u9069\u5316"
   - name: daily/convolution
     pages:
     - icon: ':heavy_check_mark:'
@@ -117,6 +121,10 @@ data:
       title: daily/fps/fps998.hpp
   - name: daily/geometry
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/geometry/ConvexFarthest.hpp
+      title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
+        \u9060\u70B9"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexPolygonIndex.hpp
       title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
@@ -788,6 +796,9 @@ data:
       path: tests/set_partitions.cpp
       title: tests/set_partitions.cpp
     - icon: ':warning:'
+      path: tests/smawk_convex_farthest.cpp
+      title: tests/smawk_convex_farthest.cpp
+    - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
@@ -947,6 +958,9 @@ data:
       title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
