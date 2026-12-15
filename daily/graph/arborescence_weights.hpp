@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
 #pragma once
+// eez CP Library: https://github.com/28q/eezCPLibrary
 #include <stdexcept>
 #include <tuple>
 #include <utility>
