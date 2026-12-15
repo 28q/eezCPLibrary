@@ -147,6 +147,9 @@ data:
       title: "\u91CD\u307F\u4ED8\u304D Slope Trick (WeightedSlopeTrick)"
   - name: daily/string
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/string/Eertree.hpp
+      title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
     - icon: ':warning:'
       path: daily/string/substring_occurrences.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
@@ -279,6 +282,9 @@ data:
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
+      path: tests/eertree.cpp
+      title: tests/eertree.cpp
+    - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
     - icon: ':warning:'
@@ -407,5 +413,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
+  - name: verify/verify-yosupo-string
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
+      title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
 layout: toppage
 ---
