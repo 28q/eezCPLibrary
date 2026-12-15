@@ -1,0 +1,28 @@
+name: Polygon Weights
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/PolygonWeights.hpp"
+      - "docs/geometry/polygon_weights.md"
+      - "tests/polygon_weights.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp"
+      - ".github/workflows/polygon-weights.yml"
+permissions:
+  contents: read
+jobs:
+  polygon-weights:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/polygon_weights.cpp -o /tmp/polygon-weights
+          /tmp/polygon-weights
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/polygon_weights.md | sed '1d;$d' > /tmp/polygon-weights-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/polygon-weights-example.cpp -o /tmp/polygon-weights-example
+          /tmp/polygon-weights-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp -o /tmp/polygon-weights-adapter
+          printf '3\n0 0\n4 0\n0 4\n2\n1 1\n2 2\n1\n0 1 2\n' | /tmp/polygon-weights-adapter > /tmp/polygon-weights-actual
+          printf '1\n' | diff - /tmp/polygon-weights-actual
