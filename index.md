@@ -22,6 +22,10 @@ data:
   - name: daily/data-structure
     pages:
     - icon: ':warning:'
+      path: daily/data-structure/DynamicAntichain.hpp
+      title: "\u6839\u4ED8\u304D\u68EE\u306E\u52D5\u7684\u6700\u5927\u91CD\u307F\u53CD\
+        \u9396 (DynamicMaximumWeightAntichain)"
+    - icon: ':warning:'
       path: daily/data-structure/DynamicIntervalScheduling.hpp
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \ (DynamicIntervalScheduling)"
@@ -147,6 +151,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/dynamic_antichain.cpp
+      title: tests/dynamic_antichain.cpp
     - icon: ':warning:'
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
