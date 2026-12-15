@@ -1,0 +1,29 @@
+name: Sum Two Squares
+on:
+  push:
+    paths: ["daily/math/SumTwoSquares.hpp", "daily/math/Factor64.hpp", "daily/math/ModularSquareRoots.hpp", "docs/math/SumTwoSquares.md", "tests/sum_two_squares.cpp", "verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp", ".github/workflows/sum-two-squares.yml"]
+  pull_request:
+    paths: ["daily/math/SumTwoSquares.hpp", "daily/math/Factor64.hpp", "daily/math/ModularSquareRoots.hpp", "docs/math/SumTwoSquares.md", "tests/sum_two_squares.cpp", "verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp", ".github/workflows/sum-two-squares.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/sum_two_squares.cpp -o /tmp/eez-squares-test
+          /tmp/eez-squares-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp -o /tmp/eez-squares-lc
+          printf '3\n0\n25\n3\n' | /tmp/eez-squares-lc > /tmp/eez-squares.actual
+          printf '1\n0 0\n4\n0 5\n3 4\n4 3\n5 0\n0\n' | diff -u - /tmp/eez-squares.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/SumTwoSquares.md > /tmp/eez-squares-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-squares-example.cpp -o /tmp/eez-squares-example
+          /tmp/eez-squares-example
