@@ -59,6 +59,10 @@ data:
       title: "\u533A\u9593\u4F5C\u7528\u30FB\u5C65\u6B74\u9593\u30B3\u30D4\u30FC\u30FB\
         \u9806\u5E8F\u4ED8\u304D\u96C6\u7D04 (PersistentRangeFold)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/PersistentXorTrie.hpp
+      title: "\u5168\u8981\u7D20 XOR \u3068\u9806\u4F4D\u691C\u7D22\u304C\u3067\u304D\
+        \u308B\u5B8C\u5168\u6C38\u7D9A\u30C8\u30E9\u30A4"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/RegisteredFenwick2D.hpp
       title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
         \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
@@ -554,6 +558,9 @@ data:
       path: tests/persistent_range_fold.cpp
       title: tests/persistent_range_fold.cpp
     - icon: ':warning:'
+      path: tests/persistent_xor_trie.cpp
+      title: tests/persistent_xor_trie.cpp
+    - icon: ':warning:'
       path: tests/polynomial_point_tree.cpp
       title: tests/polynomial_point_tree.cpp
     - icon: ':warning:'
@@ -683,6 +690,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
       title: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
