@@ -42,6 +42,7 @@
 "verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp": "2026-12-16 01:52:20 +0900",
 "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp": "2026-12-15 23:37:24 +0900",
 "verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp": "2026-12-16 01:50:41 +0900",
+"verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp": "2026-12-16 02:44:05 +0900",
 "verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp": "2026-12-16 01:32:07 +0900",
 "verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp": "2026-12-15 23:05:30 +0900",
 "verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp": "2026-12-16 01:13:02 +0900",
