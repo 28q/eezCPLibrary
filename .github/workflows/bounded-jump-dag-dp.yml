@@ -1,0 +1,26 @@
+name: Bounded jump DAG DP
+on:
+  pull_request:
+    paths:
+      - "fast/dp/BoundedJumpDAGDP.hpp"
+      - "docs/dp/bounded_jump_dag_dp.md"
+      - "tests/bounded_jump_dag_dp.cpp"
+      - ".github/workflows/bounded-jump-dag-dp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bounded-jump-dag-dp:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/bounded_jump_dag_dp.cpp -o /tmp/bounded-jump-dag-dp
+          /tmp/bounded-jump-dag-dp
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/bounded_jump_dag_dp.md | sed '1d;$d' > /tmp/bounded-jump-dag-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/bounded-jump-dag-example.cpp -o /tmp/bounded-jump-dag-example
+          /tmp/bounded-jump-dag-example
