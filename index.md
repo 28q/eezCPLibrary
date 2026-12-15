@@ -128,6 +128,10 @@ data:
       title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
   - name: daily/math
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/math/FloorWordFold.hpp
+      title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
+        \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
     - icon: ':warning:'
       path: daily/math/additive_semigroup.hpp
       title: "\u52A0\u6CD5\u534A\u7FA4\uFF08\u4F5C\u308C\u308B\u548C\u306E\u5224\u5B9A\
@@ -285,6 +289,9 @@ data:
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
+      path: tests/floor_word_fold.cpp
+      title: tests/floor_word_fold.cpp
+    - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
     - icon: ':warning:'
@@ -413,6 +420,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
+      title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
   - name: verify/verify-yosupo-string
     pages:
     - icon: ':heavy_check_mark:'
