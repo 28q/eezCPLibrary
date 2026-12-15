@@ -1,0 +1,56 @@
+name: Documentation site
+on:
+  pull_request:
+    paths: [".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+  push:
+    branches: [main]
+    paths: [".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the generated documentation inputs
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: preview
+      - name: Install the proposed templates
+        run: cp -a .verify-helper/docs/static/. preview/
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./preview
+          destination: ./_site
+      - name: Check the generated search index
+        run: |
+          node --check _site/assets/js/site.js
+          python3 - <<'PY'
+          import json
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Dashboard(HTMLParser):
+              paths = set()
+              index_url = None
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "data-library-card" in attrs:
+                      self.paths.add(attrs["data-path"])
+                  if attrs.get("id") == "library-search":
+                      self.index_url = attrs.get("data-index-url")
+
+          dashboard = Dashboard()
+          dashboard.feed(Path("_site/index.html").read_text(encoding="utf-8"))
+          assert dashboard.paths
+          assert dashboard.index_url and dashboard.index_url.endswith("/assets/search-index.json")
+          index = json.loads(Path("_site/assets/search-index.json").read_text(encoding="utf-8"))
+          assert dashboard.paths <= index.keys(), dashboard.paths - index.keys()
+          lattice = index["fast/geometry/lattice.hpp"]
+          assert "凸・凹" in lattice["body"]
+          assert "namespace lattice" in lattice["code"]
+          PY

@@ -1,0 +1,16 @@
+---
+layout: null
+---
+{
+  {%- assign separator = "" -%}
+  {%- for entry in site.pages -%}
+    {%- if entry.data.path -%}
+      {{ separator }}
+      {{ entry.data.path | jsonify }}: {
+        "body": {{ entry.content | default: "" | markdownify | strip_html | jsonify }},
+        "code": {{ entry.data.code | default: "" | jsonify }}
+      }
+      {%- assign separator = "," -%}
+    {%- endif -%}
+  {%- endfor -%}
+}
