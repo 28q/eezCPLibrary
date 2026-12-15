@@ -13,6 +13,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 線形代数 | [符号付き最大小行列式](docs/math/maximal_minors.md)（[`daily/math/maximal_minors.hpp`](daily/math/maximal_minors.hpp)） | — |
 | グラフ | [全ての根に対する有向全域木の重み和](docs/graph/arborescence_weights.md)（[`daily/graph/arborescence_weights.hpp`](daily/graph/arborescence_weights.hpp)）・[単一辺の削除・重み変更後の最短距離](docs/graph/ReplacementPaths.md) | — |
 | 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)） | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
+| 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md) | — |
 | 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い
