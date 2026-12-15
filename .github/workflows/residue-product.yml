@@ -1,0 +1,33 @@
+name: Residue Product
+on:
+  pull_request:
+    paths:
+      - "fast/convolution/ResidueProduct.hpp"
+      - "docs/convolution/residue_product.md"
+      - "tests/residue_product.cpp"
+      - "daily/convolution/ntt998.hpp"
+      - "verify/verify-yosupo-convolution/yosupo-mul-modp-convolution.test.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp"
+      - ".github/workflows/residue-product.yml"
+permissions:
+  contents: read
+jobs:
+  residue-product:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/residue_product.cpp -o /tmp/residue-product
+          /tmp/residue-product
+          sed -n '/^```cpp$/,/^```$/p' docs/convolution/residue_product.md | sed '1d;$d' > /tmp/residue-product-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/residue-product-example.cpp -o /tmp/residue-product-example
+          /tmp/residue-product-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-convolution/yosupo-mul-modp-convolution.test.cpp -o /tmp/mul-modp-convolution
+          printf '2\n1 2\n3 4\n' | /tmp/mul-modp-convolution > /tmp/mul-modp-convolution-actual
+          printf '13 8\n' | diff - /tmp/mul-modp-convolution-actual
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp -o /tmp/mul-mod2n-convolution
+          printf '1\n1 2\n3 4\n' | /tmp/mul-mod2n-convolution > /tmp/mul-mod2n-convolution-actual
+          printf '13 8\n' | diff - /tmp/mul-mod2n-convolution-actual
