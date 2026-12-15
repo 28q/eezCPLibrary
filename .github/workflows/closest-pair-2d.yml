@@ -1,0 +1,28 @@
+name: Closest Pair 2D
+on:
+  push:
+    paths: ["daily/geometry/ClosestPair2D.hpp", "docs/geometry/ClosestPair2D.md", "tests/closest_pair_2d.py", "verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp", ".github/workflows/closest-pair-2d.yml"]
+  pull_request:
+    paths: ["daily/geometry/ClosestPair2D.hpp", "docs/geometry/ClosestPair2D.md", "tests/closest_pair_2d.py", "verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp", ".github/workflows/closest-pair-2d.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          CXX="${{ matrix.cxx }}" python3 tests/closest_pair_2d.py
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp -o /tmp/eez-closest-lc
+          printf '2\n3\n0 0\n9 0\n3 0\n3\n-2 3\n-2 3\n4 7\n' | /tmp/eez-closest-lc > /tmp/eez-closest.actual
+          printf '0 2\n0 1\n' | diff -u - /tmp/eez-closest.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/ClosestPair2D.md > /tmp/eez-closest-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-closest-example.cpp -o /tmp/eez-closest-example
+          /tmp/eez-closest-example
