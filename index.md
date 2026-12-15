@@ -115,6 +115,10 @@ data:
       path: daily/graph/DominatorTree.hpp
       title: "\u652F\u914D\u6728 (DominatorTree)"
     - icon: ':heavy_check_mark:'
+      path: daily/graph/IncrementalBridgeForest.hpp
+      title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
+        \u9023\u7D50\u6210\u5206 (IncrementalBridgeForest)"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/KShortestWalk.hpp
       title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
         \u306B\u5217\u6319 (KShortestWalk)"
@@ -426,6 +430,9 @@ data:
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
     - icon: ':warning:'
+      path: tests/incremental_bridge_forest.cpp
+      title: tests/incremental_bridge_forest.cpp
+    - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
     - icon: ':warning:'
@@ -628,6 +635,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
   - name: verify/verify-yosupo-io
     pages:
     - icon: ':heavy_check_mark:'
