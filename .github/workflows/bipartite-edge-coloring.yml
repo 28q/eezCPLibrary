@@ -1,0 +1,29 @@
+name: Bipartite Edge Coloring
+on:
+  push:
+    paths: ["daily/graph/BipartiteEdgeColoring.hpp", "daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteEdgeColoring.md", "tests/bipartite_edge_coloring.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp", ".github/workflows/bipartite-edge-coloring.yml"]
+  pull_request:
+    paths: ["daily/graph/BipartiteEdgeColoring.hpp", "daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteEdgeColoring.md", "tests/bipartite_edge_coloring.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp", ".github/workflows/bipartite-edge-coloring.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/bipartite_edge_coloring.cpp -o /tmp/eez-bec-test
+          /tmp/eez-bec-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp -o /tmp/eez-bec-lc
+          printf '2 2 3\n0 0\n0 0\n1 1\n' | /tmp/eez-bec-lc > /tmp/eez-bec.actual
+          python3 -c 'a=list(map(int,open("/tmp/eez-bec.actual").read().split())); assert len(a)==4 and a[0]==2 and all(c in (0,1) for c in a[1:]) and a[1]!=a[2]'
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/BipartiteEdgeColoring.md > /tmp/eez-bec-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-bec-example.cpp -o /tmp/eez-bec-example
+          /tmp/eez-bec-example
