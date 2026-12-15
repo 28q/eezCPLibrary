@@ -1,0 +1,33 @@
+name: Bounded two-variable integer programming
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/BoundedILP2.hpp"
+      - "docs/optimization/BoundedILP2.md"
+      - "tests/bounded_ilp2.cpp"
+      - ".github/workflows/bounded-ilp2.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers if missing
+        run: |
+          if [ ! -f /usr/include/boost/multiprecision/cpp_int.hpp ]; then
+            sudo apt-get update
+            sudo apt-get install -y libboost-dev
+          fi
+      - name: Test bounded ILP and compile the Japanese usage example
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/bounded_ilp2.cpp -o /tmp/bounded-ilp2
+          /tmp/bounded-ilp2
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/BoundedILP2.md | sed '1d;$d' > /tmp/bounded-ilp2-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/bounded-ilp2-example.cpp -o /tmp/bounded-ilp2-example
+          /tmp/bounded-ilp2-example
