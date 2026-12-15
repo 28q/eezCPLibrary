@@ -255,6 +255,12 @@ data:
     - icon: ':warning:'
       path: fast/geometry/lattice.hpp
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
+  - name: fast/graph
+    pages:
+    - icon: ':warning:'
+      path: fast/graph/NegativeEdgeSSSP.hpp
+      title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
+        \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
   - name: fast/io
     pages:
     - icon: ':heavy_check_mark:'
@@ -379,6 +385,9 @@ data:
     - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
+    - icon: ':warning:'
+      path: tests/negative_edge_sssp.cpp
+      title: tests/negative_edge_sssp.cpp
     - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
