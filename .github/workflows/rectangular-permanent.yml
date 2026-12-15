@@ -1,0 +1,28 @@
+name: Rectangular Permanent
+on:
+  push:
+    paths: ["daily/linear-algebra/RectangularPermanent.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/RectangularPermanent.md", "tests/rectangular_permanent.cpp", "verify/custom/rectangular_permanent.cpp", ".github/workflows/rectangular-permanent.yml"]
+  pull_request:
+    paths: ["daily/linear-algebra/RectangularPermanent.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/RectangularPermanent.md", "tests/rectangular_permanent.cpp", "verify/custom/rectangular_permanent.cpp", ".github/workflows/rectangular-permanent.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/rectangular_permanent.cpp -o /tmp/eez-rectperm-test
+          /tmp/eez-rectperm-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/rectangular_permanent.cpp -o /tmp/eez-rectperm-adapter
+          diff -u <(printf "58 11 10 9 5 4 3\n") <(printf "2 3 1\n1 2 3\n4 5 6\n" | /tmp/eez-rectperm-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/linear-algebra/RectangularPermanent.md > /tmp/eez-rectperm-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-rectperm-example.cpp -o /tmp/eez-rectperm-example
+          /tmp/eez-rectperm-example
