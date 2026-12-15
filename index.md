@@ -261,6 +261,10 @@ data:
     - icon: ':warning:'
       path: fast/optimization/BoundedILP2.hpp
       title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
+    - icon: ':warning:'
+      path: fast/optimization/WeightedMatroidIntersection.hpp
+      title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
+        \u30C9\u4EA4\u5DEE"
   - name: fps
     pages:
     - icon: ':warning:'
@@ -403,6 +407,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_aho_corasick.cpp
       title: tests/weighted_aho_corasick.cpp
+    - icon: ':warning:'
+      path: tests/weighted_matroid_intersection.cpp
+      title: tests/weighted_matroid_intersection.cpp
     - icon: ':warning:'
       path: tests/weighted_slope_trick.cpp
       title: tests/weighted_slope_trick.cpp
