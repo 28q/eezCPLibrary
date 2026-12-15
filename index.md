@@ -454,9 +454,13 @@ data:
     - icon: ':warning:'
       path: fast/optimization/BoundedILP2.hpp
       title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: fast/optimization/ConvexCostFlow.hpp
       title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
+    - icon: ':heavy_check_mark:'
+      path: fast/optimization/DifferenceProgram.hpp
+      title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
+        \u5206\u5236\u7D04\u6700\u9069\u5316"
     - icon: ':warning:'
       path: fast/optimization/LatticeIndex2.hpp
       title: "2 \u5909\u6570\u6574\u6570\u8A08\u753B\u306E\u9806\u4F4D\u3068\u7D2F\
@@ -578,6 +582,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/difference_program.cpp
+      title: tests/difference_program.cpp
     - icon: ':warning:'
       path: tests/dominator_tree.cpp
       title: tests/dominator_tree.cpp
@@ -983,6 +990,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
       title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp

@@ -2,13 +2,23 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: fast/optimization/DifferenceProgram.hpp
+    title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
+      \u5206\u5236\u7D04\u6700\u9069\u5316"
   - icon: ':warning:'
     path: tests/convex_cost_flow.cpp
     title: tests/convex_cost_flow.cpp
-  _extendedVerifiedWith: []
+  - icon: ':warning:'
+    path: tests/difference_program.cpp
+    title: tests/difference_program.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -182,10 +192,13 @@ data:
   isVerificationFile: false
   path: fast/optimization/ConvexCostFlow.hpp
   requiredBy:
+  - fast/optimization/DifferenceProgram.hpp
   - tests/convex_cost_flow.cpp
+  - tests/difference_program.cpp
   timestamp: '2026-12-16 00:11:59+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 documentation_of: fast/optimization/ConvexCostFlow.hpp
 layout: document
 title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
