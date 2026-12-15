@@ -1,0 +1,28 @@
+name: Registered Fenwick 2D
+on:
+  push:
+    paths: ["daily/data-structure/RegisteredFenwick2D.hpp", "docs/data-structure/RegisteredFenwick2D.md", "tests/registered_fenwick2d.cpp", "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp", ".github/workflows/registered-fenwick2d.yml"]
+  pull_request:
+    paths: ["daily/data-structure/RegisteredFenwick2D.hpp", "docs/data-structure/RegisteredFenwick2D.md", "tests/registered_fenwick2d.cpp", "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp", ".github/workflows/registered-fenwick2d.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/registered_fenwick2d.cpp -o /tmp/eez-fenwick2d
+          /tmp/eez-fenwick2d
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp -o /tmp/eez-fenwick2d-lc
+          printf '1 4\n0 0 2\n1 0 0 2 2\n0 1 1 3\n1 0 0 2 2\n1 0 0 1 1\n' | /tmp/eez-fenwick2d-lc > /tmp/eez-fenwick2d.actual
+          printf '2\n5\n2\n' | diff -u - /tmp/eez-fenwick2d.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/RegisteredFenwick2D.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-fenwick2d-example
+          /tmp/eez-fenwick2d-example
