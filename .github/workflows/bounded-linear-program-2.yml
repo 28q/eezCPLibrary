@@ -1,0 +1,25 @@
+name: Bounded Linear Program 2
+on:
+  push:
+    paths: ["daily/geometry/BoundedLinearProgram2.hpp", "docs/geometry/BoundedLinearProgram2.md", "tests/bounded_linear_program_2.py", "verify/custom/bounded_linear_program_2.cpp", ".github/workflows/bounded-linear-program-2.yml"]
+  pull_request:
+    paths: ["daily/geometry/BoundedLinearProgram2.hpp", "docs/geometry/BoundedLinearProgram2.md", "tests/bounded_linear_program_2.py", "verify/custom/bounded_linear_program_2.cpp", ".github/workflows/bounded-linear-program-2.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          CXX="${{ matrix.cxx }}" python3 tests/bounded_linear_program_2.py
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/BoundedLinearProgram2.md > /tmp/eez-lp2-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-lp2-example.cpp -o /tmp/eez-lp2-example
+          /tmp/eez-lp2-example
