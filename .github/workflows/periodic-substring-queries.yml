@@ -1,0 +1,25 @@
+name: Periodic Substring Queries
+on:
+  push:
+    paths: ["daily/string/PeriodicSubstringQueries.hpp", "daily/string/Runs.hpp", "daily/string/SuffixIndex.hpp", "docs/string/PeriodicSubstringQueries.md", "tests/periodic_substring_queries*.cpp", ".github/workflows/periodic-substring-queries.yml"]
+  pull_request:
+    paths: ["daily/string/PeriodicSubstringQueries.hpp", "daily/string/Runs.hpp", "daily/string/SuffixIndex.hpp", "docs/string/PeriodicSubstringQueries.md", "tests/periodic_substring_queries*.cpp", ".github/workflows/periodic-substring-queries.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/periodic_substring_queries.cpp -o /tmp/eez-periodic-substrings
+          /tmp/eez-periodic-substrings
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/periodic_substring_queries_example.cpp -o /tmp/eez-periodic-substrings-example
+          printf 'abababa 4\n1 6\n0 3\n3 7\n0 0\n' | /tmp/eez-periodic-substrings-example > /tmp/eez-periodic-substrings.actual
+          printf '%s\n' '2 0 7' '-1' '2 0 7' '-1' | diff -u - /tmp/eez-periodic-substrings.actual
