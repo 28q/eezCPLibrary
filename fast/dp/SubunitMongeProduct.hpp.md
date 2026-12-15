@@ -2,13 +2,23 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: fast/dp/RangeLIS.hpp
+    title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
+      \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
+  - icon: ':warning:'
+    path: tests/range_lis.cpp
+    title: tests/range_lis.cpp
   - icon: ':warning:'
     path: tests/subunit_monge_product.cpp
     title: tests/subunit_monge_product.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -140,10 +150,13 @@ data:
   isVerificationFile: false
   path: fast/dp/SubunitMongeProduct.hpp
   requiredBy:
+  - fast/dp/RangeLIS.hpp
+  - tests/range_lis.cpp
   - tests/subunit_monge_product.cpp
   timestamp: '2026-12-16 00:03:57+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
 documentation_of: fast/dp/SubunitMongeProduct.hpp
 layout: document
 title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\

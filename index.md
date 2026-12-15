@@ -246,7 +246,11 @@ data:
       path: fast/dp/LaminarDAG.hpp
       title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
         \u30FB\u6700\u9577\u8DEF"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
+      path: fast/dp/RangeLIS.hpp
+      title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
+        \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
+    - icon: ':heavy_check_mark:'
       path: fast/dp/SubunitMongeProduct.hpp
       title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
         \ min-plus \u7A4D"
@@ -429,6 +433,9 @@ data:
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
     - icon: ':warning:'
+      path: tests/range_lis.cpp
+      title: tests/range_lis.cpp
+    - icon: ':warning:'
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
     - icon: ':warning:'
@@ -525,6 +532,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
