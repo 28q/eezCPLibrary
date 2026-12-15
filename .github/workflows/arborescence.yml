@@ -1,0 +1,30 @@
+name: All-root arborescences
+on:
+  pull_request:
+    paths:
+      - "daily/graph/arborescence_weights.hpp"
+      - "daily/math/maximal_minors.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "tests/arborescence.cpp"
+      - "verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp"
+      - ".github/workflows/arborescence.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  arborescence:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare all minors and roots with brute force
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/arborescence.cpp -o /tmp/arb
+          /tmp/arb
+          "${{ matrix.cxx }}" "${flags[@]}" \
+            verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp -o /tmp/det
+          test "$(printf '2\n1 2\n3 4\n' | /tmp/det)" = 998244351
