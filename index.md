@@ -38,6 +38,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: UnionFind
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/range_parallel_union.hpp
+      title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
   - name: daily
     pages:
     - icon: ':warning:'
@@ -197,6 +200,9 @@ data:
       path: tests/lattice.cpp
       title: tests/lattice.cpp
     - icon: ':warning:'
+      path: tests/range_parallel_union.cpp
+      title: tests/range_parallel_union.cpp
+    - icon: ':warning:'
       path: tests/replacement_paths.cpp
       title: tests/replacement_paths.cpp
     - icon: ':warning:'
@@ -224,6 +230,9 @@ data:
       title: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
