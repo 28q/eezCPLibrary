@@ -1,0 +1,28 @@
+name: Cyclic Blocks
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/CyclicBlocks.hpp"
+      - "docs/linear-algebra/cyclic_blocks.md"
+      - "tests/cyclic_blocks.cpp"
+      - "verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp"
+      - ".github/workflows/cyclic-blocks.yml"
+permissions:
+  contents: read
+jobs:
+  cyclic-blocks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/cyclic_blocks.cpp -o /tmp/cyclic-blocks
+          /tmp/cyclic-blocks
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/cyclic_blocks.md | sed '1d;$d' > /tmp/cyclic-blocks-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/cyclic-blocks-example.cpp -o /tmp/cyclic-blocks-example
+          /tmp/cyclic-blocks-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp -o /tmp/cyclic-blocks-adapter
+          printf '2 4\n1 1\n0 1\n' | /tmp/cyclic-blocks-adapter > /tmp/cyclic-blocks-actual
+          printf '1 4\n0 1\n' | diff - /tmp/cyclic-blocks-actual
