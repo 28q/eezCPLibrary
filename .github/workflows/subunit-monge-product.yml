@@ -1,0 +1,26 @@
+name: Subunit Monge product
+on:
+  pull_request:
+    paths:
+      - "fast/dp/SubunitMongeProduct.hpp"
+      - "docs/dp/subunit_monge_product.md"
+      - "tests/subunit_monge_product.cpp"
+      - ".github/workflows/subunit-monge-product.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  subunit-monge-product:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/subunit_monge_product.cpp -o /tmp/subunit-monge-product
+          /tmp/subunit-monge-product
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/subunit_monge_product.md | sed '1d;$d' > /tmp/subunit-monge-product-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/subunit-monge-product-example.cpp -o /tmp/subunit-monge-product-example
+          /tmp/subunit-monge-product-example
