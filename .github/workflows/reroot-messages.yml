@@ -1,0 +1,29 @@
+name: Reroot Messages
+on:
+  push:
+    paths: ["daily/tree/RerootMessages.hpp", "daily/convolution/ntt998.hpp", "docs/tree/RerootMessages.md", "tests/reroot_messages.cpp", "verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp", ".github/workflows/reroot-messages.yml"]
+  pull_request:
+    paths: ["daily/tree/RerootMessages.hpp", "daily/convolution/ntt998.hpp", "docs/tree/RerootMessages.md", "tests/reroot_messages.cpp", "verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp", ".github/workflows/reroot-messages.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/reroot_messages.cpp -o /tmp/eez-reroot-test
+          /tmp/eez-reroot-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp -o /tmp/eez-reroot-lc
+          printf '2\n1 4\n0 1 2 3\n' | /tmp/eez-reroot-lc > /tmp/eez-reroot.actual
+          printf '12 9\n' | diff -u - /tmp/eez-reroot.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/tree/RerootMessages.md > /tmp/eez-reroot-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-reroot-example.cpp -o /tmp/eez-reroot-example
+          /tmp/eez-reroot-example
