@@ -1,0 +1,26 @@
+name: Weighted matroid intersection
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/WeightedMatroidIntersection.hpp"
+      - "docs/optimization/weighted_matroid_intersection.md"
+      - "tests/weighted_matroid_intersection.cpp"
+      - ".github/workflows/weighted-matroid-intersection.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  weighted-matroid-intersection:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/weighted_matroid_intersection.cpp -o /tmp/weighted-matroid-intersection
+          /tmp/weighted-matroid-intersection
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/weighted_matroid_intersection.md | sed '1d;$d' > /tmp/weighted-matroid-intersection-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/weighted-matroid-intersection-example.cpp -o /tmp/weighted-matroid-intersection-example
+          /tmp/weighted-matroid-intersection-example
