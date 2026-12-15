@@ -3,15 +3,24 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: daily/math/ModularPowerOrbit.hpp
+    title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   - icon: ':warning:'
     path: tests/factor64.cpp
     title: tests/factor64.cpp
   - icon: ':warning:'
+    path: tests/modular_power_orbit.cpp
+    title: tests/modular_power_orbit.cpp
+  - icon: ':warning:'
     path: tests/modular_square_roots.cpp
     title: tests/modular_square_roots.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
+    title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
     title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
@@ -136,11 +145,14 @@ data:
   path: daily/math/Factor64.hpp
   requiredBy:
   - daily/math/ModularSquareRoots.hpp
+  - daily/math/ModularPowerOrbit.hpp
+  - tests/modular_power_orbit.cpp
   - tests/modular_square_roots.cpp
   - tests/factor64.cpp
   timestamp: '2026-12-16 01:10:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp

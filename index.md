@@ -201,6 +201,9 @@ data:
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
     - icon: ':heavy_check_mark:'
+      path: daily/math/ModularPowerOrbit.hpp
+      title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModularSquareRoots.hpp
       title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
     - icon: ':heavy_check_mark:'
@@ -569,6 +572,9 @@ data:
       path: tests/manhattan_mst.cpp
       title: tests/manhattan_mst.cpp
     - icon: ':warning:'
+      path: tests/modular_power_orbit.cpp
+      title: tests/modular_power_orbit.cpp
+    - icon: ':warning:'
       path: tests/modular_square_roots.cpp
       title: tests/modular_square_roots.cpp
     - icon: ':warning:'
@@ -837,6 +843,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
+      title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
       title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
