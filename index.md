@@ -224,6 +224,10 @@ data:
       path: daily/linear-algebra/AlternatingForm.hpp
       title: "\u4EA4\u4EE3\u5F62\u5F0F\u306E\u6A19\u6E96\u5F62\u30FB\u30E9\u30F3\u30AF\
         \u30FB\u30D1\u30D5\u30A3\u30A2\u30F3"
+    - icon: ':heavy_check_mark:'
+      path: daily/linear-algebra/Hessenberg.hpp
+      title: "\u4E0A\u30D8\u30C3\u30BB\u30F3\u30D9\u30EB\u30B0\u76F8\u4F3C\u5909\u63DB\
+        \u3068\u7279\u6027\u591A\u9805\u5F0F"
     - icon: ':warning:'
       path: daily/linear-algebra/XorBasis.hpp
       title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
@@ -708,6 +712,9 @@ data:
       path: tests/heavy_light_decomposition.cpp
       title: tests/heavy_light_decomposition.cpp
     - icon: ':warning:'
+      path: tests/hessenberg.cpp
+      title: tests/hessenberg.cpp
+    - icon: ':warning:'
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
     - icon: ':warning:'
@@ -1146,6 +1153,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
+      title: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
