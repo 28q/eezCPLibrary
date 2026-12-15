@@ -1,0 +1,27 @@
+name: Interval MSF
+on:
+  pull_request:
+    paths:
+      - "fast/graph/IntervalMSF.hpp"
+      - "docs/graph/interval_msf.md"
+      - "tests/interval_msf.cpp"
+      - "verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp"
+      - ".github/workflows/interval-msf.yml"
+permissions:
+  contents: read
+jobs:
+  interval-msf:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/interval_msf.cpp -o /tmp/interval-msf
+          /tmp/interval-msf
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/interval_msf.md | sed '1d;$d' > /tmp/interval-msf-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/interval-msf-example.cpp -o /tmp/interval-msf-example
+          /tmp/interval-msf-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp -o /tmp/interval-msf-adapter
+          printf '3 4\n0 1 5\n1 2 3\n0 2 1\n0 2 1\n' | /tmp/interval-msf-adapter | grep -qx -- '-1 -1 0 3'
