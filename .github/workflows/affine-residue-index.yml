@@ -1,0 +1,28 @@
+name: Affine Residue Index
+on:
+  push:
+    paths: ["daily/math/AffineResidueIndex.hpp", "docs/math/AffineResidueIndex.md", "tests/affine_residue_index.cpp", "verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp", ".github/workflows/affine-residue-index.yml"]
+  pull_request:
+    paths: ["daily/math/AffineResidueIndex.hpp", "docs/math/AffineResidueIndex.md", "tests/affine_residue_index.cpp", "verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp", ".github/workflows/affine-residue-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/affine_residue_index.cpp -o /tmp/eez-affine-test
+          /tmp/eez-affine-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp -o /tmp/eez-affine-lc
+          diff -u <(printf '0\n4\n') <(printf '2\n5 7 3 2\n3 5 0 4\n' | /tmp/eez-affine-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/AffineResidueIndex.md > /tmp/eez-affine-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-affine-example.cpp -o /tmp/eez-affine-example
+          /tmp/eez-affine-example
