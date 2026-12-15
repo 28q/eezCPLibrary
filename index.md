@@ -45,6 +45,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: UnionFind
+    - icon: ':warning:'
+      path: daily/data-structure/UnionHistory.hpp
+      title: "\u8FBA\u3092\u8FFD\u52A0\u3057\u305F\u5C65\u6B74\u306E\u9023\u7D50\u6210\
+        \u5206\u3092\u8ABF\u3079\u308B (UnionHistory)"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/range_parallel_union.hpp
       title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
@@ -272,6 +276,9 @@ data:
     - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
+    - icon: ':warning:'
+      path: tests/union_history.cpp
+      title: tests/union_history.cpp
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
