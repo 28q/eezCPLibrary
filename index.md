@@ -138,6 +138,9 @@ data:
     - icon: ':warning:'
       path: daily/string/substring_occurrences.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
+    - icon: ':warning:'
+      path: daily/string/weighted_aho_corasick.hpp
+      title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
   - name: daily/tree
     pages:
     - icon: ':warning:'
@@ -293,6 +296,9 @@ data:
     - icon: ':warning:'
       path: tests/union_history.cpp
       title: tests/union_history.cpp
+    - icon: ':warning:'
+      path: tests/weighted_aho_corasick.cpp
+      title: tests/weighted_aho_corasick.cpp
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
