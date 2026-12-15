@@ -1,0 +1,28 @@
+name: Run Enumeration
+on:
+  push:
+    paths: ["daily/string/Runs.hpp", "daily/string/SuffixIndex.hpp", "docs/string/Runs.md", "tests/runs.cpp", "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp", ".github/workflows/run-enumeration.yml"]
+  pull_request:
+    paths: ["daily/string/Runs.hpp", "daily/string/SuffixIndex.hpp", "docs/string/Runs.md", "tests/runs.cpp", "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp", ".github/workflows/run-enumeration.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/runs.cpp -o /tmp/eez-runs
+          /tmp/eez-runs
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp -o /tmp/eez-runs-lc
+          printf 'ababab\n' | /tmp/eez-runs-lc > /tmp/eez-run-enumeration.actual
+          printf '1\n2 0 6\n' | diff -u - /tmp/eez-run-enumeration.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/string/Runs.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-run-example
+          /tmp/eez-run-example
