@@ -12,7 +12,7 @@ documentation_of: ../../daily/graph/ReplacementPaths.hpp
 #include "daily/graph/ReplacementPaths.hpp"
 
 int main() {
-    eez::daily::ReplacementPaths d(3, {{0, 1, 2}, {1, 2, 3}, {0, 2, 8}}, 0, 2);
+    eez::daily::ReplacementPaths d(3, { {0, 1, 2}, {1, 2, 3}, {0, 2, 8}}, 0, 2);
     if (d.distance() != 5 || d.without(0) != 8) return 1;
     if (d.reweighted(0, 1) != 4 || d.reweighted(0, 9) != 8) return 1;
     return d.distance() != 5;  // 元のグラフは変わらない

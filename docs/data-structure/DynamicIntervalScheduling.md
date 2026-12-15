@@ -11,7 +11,7 @@ documentation_of: ../../daily/data-structure/DynamicIntervalScheduling.hpp
 #include "daily/data-structure/DynamicIntervalScheduling.hpp"
 
 int main() {
-    eez::daily::DynamicIntervalScheduling d({{0, 3}, {0, 1}, {1, 3}, {3, 5}});
+    eez::daily::DynamicIntervalScheduling d({ {0, 3}, {0, 1}, {1, 3}, {3, 5}});
     int n = d.count(0, 5);       // 3
     d.set(1, false);
     auto ids = d.select(0, 5);   // {2, 3}
