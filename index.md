@@ -89,6 +89,12 @@ data:
     - icon: ':warning:'
       path: daily/io/fastio.hpp
       title: daily/io/fastio.hpp
+  - name: daily/linear-algebra
+    pages:
+    - icon: ':warning:'
+      path: daily/linear-algebra/XorBasis.hpp
+      title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
+        \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
   - name: daily/math
     pages:
     - icon: ':warning:'
@@ -245,6 +251,9 @@ data:
     - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
+    - icon: ':warning:'
+      path: tests/xor_basis.cpp
+      title: tests/xor_basis.cpp
   verificationCategories:
   - name: .
     pages:
