@@ -1,0 +1,28 @@
+name: Palindrome Deque
+on:
+  pull_request:
+    paths:
+      - "fast/string/PalindromeDeque.hpp"
+      - "docs/string/palindrome_deque.md"
+      - "tests/palindrome_deque.cpp"
+      - "verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp"
+      - ".github/workflows/palindrome-deque.yml"
+permissions:
+  contents: read
+jobs:
+  palindrome-deque:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/palindrome_deque.cpp -o /tmp/palindrome-deque
+          /tmp/palindrome-deque
+          sed -n '/^```cpp$/,/^```$/p' docs/string/palindrome_deque.md | sed '1d;$d' > /tmp/palindrome-deque-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/palindrome-deque-example.cpp -o /tmp/palindrome-deque-example
+          /tmp/palindrome-deque-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp -o /tmp/palindrome-deque-adapter
+          printf '4\n1 a\n1 b\n0 b\n3\n' | /tmp/palindrome-deque-adapter > /tmp/palindrome-deque-actual
+          printf '1 1 1\n2 1 1\n3 3 3\n2 1 1\n' | diff - /tmp/palindrome-deque-actual
