@@ -3,8 +3,26 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/CactusConvexFlow.hpp
+    title: daily/graph/CactusConvexFlow.hpp
+  - icon: ':warning:'
+    path: daily/graph/CactusPathFold.hpp
+    title: daily/graph/CactusPathFold.hpp
+  - icon: ':warning:'
     path: tests/block_cut_forest.cpp
     title: tests/block_cut_forest.cpp
+  - icon: ':warning:'
+    path: tests/cactus_convex_flow.cpp
+    title: tests/cactus_convex_flow.cpp
+  - icon: ':warning:'
+    path: tests/cactus_path_fold.cpp
+    title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: verify/custom/cactus_convex_flow.cpp
+    title: verify/custom/cactus_convex_flow.cpp
+  - icon: ':warning:'
+    path: verify/custom/cactus_path_fold.cpp
+    title: verify/custom/cactus_path_fold.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
@@ -160,6 +178,12 @@ data:
   path: daily/graph/BlockCutForest.hpp
   requiredBy:
   - tests/block_cut_forest.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/cactus_convex_flow.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/cactus_convex_flow.cpp
+  - daily/graph/CactusPathFold.hpp
+  - daily/graph/CactusConvexFlow.hpp
   timestamp: '2026-12-16 01:29:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

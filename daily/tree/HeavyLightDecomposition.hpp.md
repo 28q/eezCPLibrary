@@ -3,15 +3,42 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/CactusPathFold.hpp
+    title: daily/graph/CactusPathFold.hpp
+  - icon: ':warning:'
+    path: daily/graph/DirectedVertexFailureSCC.hpp
+    title: daily/graph/DirectedVertexFailureSCC.hpp
+  - icon: ':x:'
+    path: daily/graph/SpanningForestSensitivity.hpp
+    title: daily/graph/SpanningForestSensitivity.hpp
+  - icon: ':warning:'
+    path: tests/cactus_path_fold.cpp
+    title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/directed_vertex_failure_scc.cpp
+    title: tests/directed_vertex_failure_scc.cpp
+  - icon: ':warning:'
     path: tests/heavy_light_decomposition.cpp
     title: tests/heavy_light_decomposition.cpp
+  - icon: ':warning:'
+    path: tests/spanning_forest_sensitivity.cpp
+    title: tests/spanning_forest_sensitivity.cpp
+  - icon: ':warning:'
+    path: verify/custom/cactus_path_fold.cpp
+    title: verify/custom/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: verify/custom/directed_vertex_failure_scc.cpp
+    title: verify/custom/directed_vertex_failure_scc.cpp
   _extendedVerifiedWith:
+  - icon: ':x:'
+    path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
+    title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
     title: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -153,9 +180,18 @@ data:
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
   - tests/heavy_light_decomposition.cpp
+  - tests/spanning_forest_sensitivity.cpp
+  - tests/directed_vertex_failure_scc.cpp
+  - tests/cactus_path_fold.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - daily/graph/SpanningForestSensitivity.hpp
+  - daily/graph/CactusPathFold.hpp
+  - daily/graph/DirectedVertexFailureSCC.hpp
   timestamp: '2026-12-16 00:45:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
 documentation_of: daily/tree/HeavyLightDecomposition.hpp
 layout: document

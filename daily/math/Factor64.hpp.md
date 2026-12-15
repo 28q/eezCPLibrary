@@ -3,6 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: daily/convolution/DivisorConvolution.hpp
+    title: daily/convolution/DivisorConvolution.hpp
+  - icon: ':x:'
+    path: daily/math/CompositeBinomial.hpp
+    title: daily/math/CompositeBinomial.hpp
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModularPowerOrbit.hpp
     title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
   - icon: ':heavy_check_mark:'
@@ -11,9 +17,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/PowerTower.hpp
     title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
+  - icon: ':x:'
+    path: daily/math/PrimeKthRootCosets.hpp
+    title: daily/math/PrimeKthRootCosets.hpp
   - icon: ':heavy_check_mark:'
     path: daily/math/SumTwoSquares.hpp
     title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
+  - icon: ':warning:'
+    path: tests/composite_binomial.cpp
+    title: tests/composite_binomial.cpp
+  - icon: ':warning:'
+    path: tests/divisor_convolution.cpp
+    title: tests/divisor_convolution.cpp
   - icon: ':warning:'
     path: tests/factor64.cpp
     title: tests/factor64.cpp
@@ -24,9 +39,24 @@ data:
     path: tests/modular_square_roots.cpp
     title: tests/modular_square_roots.cpp
   - icon: ':warning:'
+    path: tests/prime_kth_root_cosets.cpp
+    title: tests/prime_kth_root_cosets.cpp
+  - icon: ':warning:'
     path: tests/sum_two_squares.cpp
     title: tests/sum_two_squares.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
+    title: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
+    title: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
+    title: verify/verify-yosupo-math/binomial_coefficient.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-math/kth_root_mod.test.cpp
+    title: verify/verify-yosupo-math/kth_root_mod.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
@@ -45,9 +75,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -159,23 +189,33 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
-  - daily/math/PowerTower.hpp
-  - daily/math/SumTwoSquares.hpp
-  - daily/math/ModularSquareRoots.hpp
-  - daily/math/ModularPowerOrbit.hpp
+  - tests/modular_square_roots.cpp
+  - tests/composite_binomial.cpp
+  - tests/divisor_convolution.cpp
+  - tests/prime_kth_root_cosets.cpp
   - tests/modular_power_orbit.cpp
   - tests/sum_two_squares.cpp
-  - tests/modular_square_roots.cpp
   - tests/factor64.cpp
+  - daily/convolution/DivisorConvolution.hpp
+  - daily/math/PowerTower.hpp
+  - daily/math/ModularSquareRoots.hpp
+  - daily/math/CompositeBinomial.hpp
+  - daily/math/PrimeKthRootCosets.hpp
+  - daily/math/SumTwoSquares.hpp
+  - daily/math/ModularPowerOrbit.hpp
   timestamp: '2026-12-16 01:10:17+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
-  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
+  - verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+  - verify/verify-yosupo-math/binomial_coefficient.test.cpp
+  - verify/verify-yosupo-math/kth_root_mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

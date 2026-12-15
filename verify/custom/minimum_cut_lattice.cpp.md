@@ -1,0 +1,134 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/graph/MinimumCutLattice.hpp
+    title: daily/graph/MinimumCutLattice.hpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 1 \"verify/custom/minimum_cut_lattice.cpp\"\n#include <algorithm>\n\
+    #include <iostream>\n#include <string>\n#line 2 \"daily/graph/MinimumCutLattice.hpp\"\
+    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nclass MinimumCutLattice {\npublic:\n    using Wide=__int128_t;\n\
+    \    struct Edge { int u,v; std::uint64_t capacity,flow; };\n    enum class Side\
+    \ { always_source, always_sink, free };\n    enum class Crossing { never, always,\
+    \ maybe };\n    struct Extremes { std::vector<std::uint8_t> minimum,maximum; };\n\
+    private:\n    int s_,t_;\n    Wide value_=0;\n    std::vector<int> component_;\n\
+    \    std::vector<std::vector<int>> dag_, reverse_;\n    std::vector<std::uint8_t>\
+    \ source_,sink_;\n    std::vector<std::optional<Crossing>> crossing_;\n\n    void\
+    \ check(int v) const {\n        if(v<0 || std::size_t(v)>=component_.size()) throw\
+    \ std::out_of_range(\"cut vertex\");\n    }\n    static void close(const std::vector<std::vector<int>>&\
+    \ g,std::vector<std::uint8_t>& seen,\n                      std::vector<int> todo)\
+    \ {\n        while(!todo.empty()) {\n            const int u=todo.back();todo.pop_back();\n\
+    \            for(int v:g[u]) if(!seen[v]) {seen[v]=true;todo.push_back(v);}\n\
+    \        }\n    }\npublic:\n    MinimumCutLattice(int n,int s,int t,std::span<const\
+    \ Edge> edges):s_(s),t_(t) {\n        if(n<2 || s<0 || s>=n || t<0 || t>=n ||\
+    \ s==t)\n            throw std::invalid_argument(\"invalid cut terminals\");\n\
+    \        if(edges.size()>std::size_t(std::numeric_limits<int>::max()))\n     \
+    \       throw std::length_error(\"too many cut edges\");\n        component_.assign(n,-1);\n\
+    \        std::vector<std::vector<int>> g(n),rg(n);\n        std::vector<Wide>\
+    \ balance(n);\n        const auto arc=[&](int u,int v){g[u].push_back(v);rg[v].push_back(u);};\n\
+    \        for(auto e:edges) {\n            check(e.u);check(e.v);\n           \
+    \ if(e.flow>e.capacity) throw std::invalid_argument(\"flow exceeds capacity\"\
+    );\n            balance[e.u]+=Wide(e.flow);balance[e.v]-=Wide(e.flow);\n     \
+    \       if(e.flow<e.capacity) arc(e.u,e.v);\n            if(e.flow) arc(e.v,e.u);\n\
+    \        }\n        value_=balance[s];\n        if(value_<0 || balance[t]!=-value_)\
+    \ throw std::invalid_argument(\"invalid flow value\");\n        for(int v=0;v<n;++v)\n\
+    \            if(v!=s && v!=t && balance[v]!=0) throw std::invalid_argument(\"\
+    flow not conserved\");\n\n        std::vector<std::uint8_t> seen(n);\n       \
+    \ std::vector<int> finish, stack;\n        std::vector<std::pair<int,std::size_t>>\
+    \ dfs;\n        finish.reserve(n);\n        for(int v=0;v<n;++v) if(!seen[v])\
+    \ {\n            seen[v]=true;dfs.emplace_back(v,0);\n            while(!dfs.empty())\
+    \ {\n                auto& [u,k]=dfs.back();\n                if(k==g[u].size())\
+    \ {finish.push_back(u);dfs.pop_back();continue;}\n                const int w=g[u][k++];\n\
+    \                if(!seen[w]) {seen[w]=true;dfs.emplace_back(w,0);}\n        \
+    \    }\n        }\n        int count=0;\n        for(auto i=finish.rbegin();i!=finish.rend();++i)\
+    \ if(component_[*i]<0) {\n            component_[*i]=count;stack.push_back(*i);\n\
+    \            while(!stack.empty()) {\n                const int u=stack.back();stack.pop_back();\n\
+    \                for(int v:rg[u]) if(component_[v]<0) {\n                    component_[v]=count;stack.push_back(v);\n\
+    \                }\n            }\n            ++count;\n        }\n        dag_.resize(count);reverse_.resize(count);\n\
+    \        for(int u=0;u<n;++u) for(int v:g[u]) if(component_[u]!=component_[v])\
+    \ {\n            dag_[component_[u]].push_back(component_[v]);\n            reverse_[component_[v]].push_back(component_[u]);\n\
+    \        }\n        source_.resize(count);sink_.resize(count);\n        source_[component_[s]]=true;sink_[component_[t]]=true;\n\
+    \        close(dag_,source_,{component_[s]});\n        close(reverse_,sink_,{component_[t]});\n\
+    \        if(source_[component_[t]]) throw std::invalid_argument(\"flow is not\
+    \ maximum\");\n        crossing_.reserve(edges.size());\n        for(auto e:edges)\
+    \ {\n            const int u=component_[e.u],v=component_[e.v];\n            if(!e.capacity)\
+    \ crossing_.push_back(std::nullopt);\n            else if(e.flow<e.capacity ||\
+    \ u==v || sink_[u] || source_[v])\n                crossing_.push_back(Crossing::never);\n\
+    \            else if(source_[u] && sink_[v]) crossing_.push_back(Crossing::always);\n\
+    \            else crossing_.push_back(Crossing::maybe);\n        }\n    }\n  \
+    \  Wide value() const {return value_;}\n    int component(int v) const {check(v);return\
+    \ component_[v];}\n    Side side(int v) const {\n        const int c=component(v);\n\
+    \        return source_[c]?Side::always_source:sink_[c]?Side::always_sink:Side::free;\n\
+    \    }\n    std::optional<Crossing> crossing(std::size_t edge) const {return crossing_.at(edge);}\n\
+    \    std::optional<Extremes> pinned_extremes(std::span<const int> in={},std::span<const\
+    \ int> out={}) const {\n        auto lo=source_, forced_out=sink_;\n        const\
+    \ auto expand=[&](auto pins,const auto& g,auto& mark) {\n            std::vector<int>\
+    \ todo;\n            for(int v:pins) {\n                const int c=component(v);\n\
+    \                if(!mark[c]){mark[c]=true;todo.push_back(c);}\n            }\n\
+    \            close(g,mark,std::move(todo));\n        };\n        expand(in,dag_,lo);expand(out,reverse_,forced_out);\n\
+    \        for(std::size_t i=0;i<lo.size();++i) if(lo[i] && forced_out[i]) return\
+    \ std::nullopt;\n        Extremes ans;\n        ans.minimum.reserve(component_.size());ans.maximum.reserve(component_.size());\n\
+    \        for(int c:component_) {ans.minimum.push_back(lo[c]);ans.maximum.push_back(!forced_out[c]);}\n\
+    \        return ans;\n    }\n    bool is_minimum_cut(std::span<const std::uint8_t>\
+    \ mask) const {\n        if(mask.size()!=component_.size()) throw std::invalid_argument(\"\
+    wrong cut mask size\");\n        if(!mask[s_] || mask[t_]) return false;\n   \
+    \     std::vector<int> state(dag_.size(),-1);\n        for(std::size_t v=0;v<mask.size();++v)\
+    \ {\n            int& x=state[component_[v]];\n            const int y=bool(mask[v]);\n\
+    \            if(x>=0 && x!=y) return false;\n            x=y;\n        }\n   \
+    \     for(std::size_t u=0;u<dag_.size();++u) if(state[u])\n            for(int\
+    \ v:dag_[u]) if(!state[v]) return false;\n        return true;\n    }\n};\n} //\
+    \ namespace eez::daily\n#line 5 \"verify/custom/minimum_cut_lattice.cpp\"\n\n\
+    int main(){\n    std::ios::sync_with_stdio(false);\n    std::cin.tie(nullptr);\n\
+    \    using L=eez::daily::MinimumCutLattice;\n    int n,m,s,t,q;\n    if(!(std::cin>>n>>m>>s>>t>>q)\
+    \ || m<0 || q<0) return 1;\n    std::vector<L::Edge> es(m);\n    for(auto& e:es)\
+    \ if(!(std::cin>>e.u>>e.v>>e.capacity>>e.flow)) return 1;\n    const L lattice(n,s,t,es);\n\
+    \    std::string value;\n    auto v=lattice.value();\n    do {value+=char('0'+v%10);v/=10;}while(v);\n\
+    \    std::reverse(value.begin(),value.end());\n    std::cout<<value<<'\\n';\n\
+    \    for(int e=0;e<m;++e) {\n        const auto c=lattice.crossing(e);\n     \
+    \   std::cout<<(!c?'?':*c==L::Crossing::never?'N':*c==L::Crossing::always?'Y':'M');\n\
+    \    }\n    std::cout<<'\\n';\n    for(int k=0;k<q;++k){\n        int a,b;\n \
+    \       if(!(std::cin>>a>>b) || a<0 || b<0) return 1;\n        std::vector<int>\
+    \ in(a),out(b);\n        for(int& x:in)std::cin>>x;\n        for(int& x:out)std::cin>>x;\n\
+    \        const auto answer=lattice.pinned_extremes(in,out);\n        if(!answer){std::cout<<\"\
+    NONE\\n\";continue;}\n        for(auto x:answer->minimum)std::cout<<int(x);\n\
+    \        std::cout<<' ';\n        for(auto x:answer->maximum)std::cout<<int(x);\n\
+    \        std::cout<<'\\n';\n    }\n}\n"
+  code: "#include <algorithm>\n#include <iostream>\n#include <string>\n#include \"\
+    ../../daily/graph/MinimumCutLattice.hpp\"\n\nint main(){\n    std::ios::sync_with_stdio(false);\n\
+    \    std::cin.tie(nullptr);\n    using L=eez::daily::MinimumCutLattice;\n    int\
+    \ n,m,s,t,q;\n    if(!(std::cin>>n>>m>>s>>t>>q) || m<0 || q<0) return 1;\n   \
+    \ std::vector<L::Edge> es(m);\n    for(auto& e:es) if(!(std::cin>>e.u>>e.v>>e.capacity>>e.flow))\
+    \ return 1;\n    const L lattice(n,s,t,es);\n    std::string value;\n    auto\
+    \ v=lattice.value();\n    do {value+=char('0'+v%10);v/=10;}while(v);\n    std::reverse(value.begin(),value.end());\n\
+    \    std::cout<<value<<'\\n';\n    for(int e=0;e<m;++e) {\n        const auto\
+    \ c=lattice.crossing(e);\n        std::cout<<(!c?'?':*c==L::Crossing::never?'N':*c==L::Crossing::always?'Y':'M');\n\
+    \    }\n    std::cout<<'\\n';\n    for(int k=0;k<q;++k){\n        int a,b;\n \
+    \       if(!(std::cin>>a>>b) || a<0 || b<0) return 1;\n        std::vector<int>\
+    \ in(a),out(b);\n        for(int& x:in)std::cin>>x;\n        for(int& x:out)std::cin>>x;\n\
+    \        const auto answer=lattice.pinned_extremes(in,out);\n        if(!answer){std::cout<<\"\
+    NONE\\n\";continue;}\n        for(auto x:answer->minimum)std::cout<<int(x);\n\
+    \        std::cout<<' ';\n        for(auto x:answer->maximum)std::cout<<int(x);\n\
+    \        std::cout<<'\\n';\n    }\n}\n"
+  dependsOn:
+  - daily/graph/MinimumCutLattice.hpp
+  isVerificationFile: false
+  path: verify/custom/minimum_cut_lattice.cpp
+  requiredBy: []
+  timestamp: '2026-12-16 04:26:14+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: verify/custom/minimum_cut_lattice.cpp
+layout: document
+redirect_from:
+- /library/verify/custom/minimum_cut_lattice.cpp
+- /library/verify/custom/minimum_cut_lattice.cpp.html
+title: verify/custom/minimum_cut_lattice.cpp
+---
