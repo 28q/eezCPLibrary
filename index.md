@@ -96,6 +96,10 @@ data:
   - name: daily/graph
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/graph/AbsoluteGraphCenter.hpp
+      title: "\u8FBA\u306E\u5185\u90E8\u3092\u542B\u3080\u7121\u5411\u30B0\u30E9\u30D5\
+        \u306E\u7D76\u5BFE\u4E2D\u5FC3\u3068\u6700\u5C0F\u76F4\u5F84\u5168\u57DF\u6728"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteMatchingAnalysis.hpp
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
         \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
@@ -338,6 +342,9 @@ data:
   - name: tests
     pages:
     - icon: ':warning:'
+      path: tests/absolute_graph_center.cpp
+      title: tests/absolute_graph_center.cpp
+    - icon: ':warning:'
       path: tests/additive_semigroup.cpp
       title: tests/additive_semigroup.cpp
     - icon: ':warning:'
@@ -561,6 +568,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
       title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
   - name: verify/verify-yosupo-io
     pages:
     - icon: ':heavy_check_mark:'
