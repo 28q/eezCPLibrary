@@ -2,10 +2,20 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/string/Runs.hpp
+    title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
+      \ Lyndon \u63A5\u982D\u8F9E"
+  - icon: ':warning:'
+    path: tests/runs.cpp
+    title: tests/runs.cpp
   - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
+    title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
     title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
@@ -177,10 +187,13 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
+  - tests/runs.cpp
   - tests/suffix_index.cpp
+  - daily/string/Runs.hpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
