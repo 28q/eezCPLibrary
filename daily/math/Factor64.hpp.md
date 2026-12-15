@@ -1,0 +1,184 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/factor64.cpp
+    title: tests/factor64.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
+    title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+    title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
+    \ constexpr std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\n\
+    inline constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a,\
+    \ U b, U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U\
+    \ a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n   \
+    \     if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s)\
+    \ {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
+    }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
+    \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
+    \    for (;;) {\n        const U c = 1 + random(state) % (n - 1);\n        U y\
+    \ = 1 + random(state) % (n - 1);\n        const auto step = [&](U x) {\n     \
+    \       const U z = mul(x, x, n);\n            return z < n - c ? z + c : z -\
+    \ (n - c);\n        };\n        U g = 1, x = 0, last = 0, len = 0;\n        for\
+    \ (U r = 1; r <= limit && g == 1; r *= 2) {\n            x = y;\n            for\
+    \ (U i = 0; i < r; ++i) y = step(y);\n            for (U i = 0; i < r && g ==\
+    \ 1; i += len) {\n                last = y;\n                len = std::min(batch,\
+    \ r - i);\n                U product = 1;\n                for (U j = 0; j < len;\
+    \ ++j) {\n                    y = step(y);\n                    product = mul(product,\
+    \ difference(x, y), n);\n                }\n                g = std::gcd(product,\
+    \ n);\n            }\n        }\n        if (g == n) {\n            for (U j =\
+    \ 0; j < len; ++j) {\n                last = step(last);\n                g =\
+    \ std::gcd(difference(x, last), n);\n                if (g > 1 && g < n) return\
+    \ g;\n            }\n        } else if (g > 1) return g;\n    }\n}\n\n} // namespace\
+    \ factor64_detail\n\ninline bool is_prime_64(std::uint64_t n) {\n    using namespace\
+    \ factor64_detail;\n    if (n < 2) return false;\n    for (U p : bases) if (n\
+    \ % p == 0) return n == p;\n    const int s = std::countr_zero(n - 1);\n    const\
+    \ U d = (n - 1) >> s;\n    for (U a : bases) {\n        U x = pow(a, d, n);\n\
+    \        if (x == 1 || x == n - 1) continue;\n        for (int k = 1; k < s &&\
+    \ x != n - 1; ++k) x = mul(x, x, n);\n        if (x != n - 1) return false;\n\
+    \    }\n    return true;\n}\n\ninline std::vector<std::uint64_t> factorize_64(\n\
+    \    std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n\
+    \    using namespace factor64_detail;\n    if (!n) throw std::invalid_argument(\"\
+    zero has no finite prime factorization\");\n    U state = seed ^ n;\n    std::vector<U>\
+    \ factors;\n    for (U p : bases)\n        for (; n % p == 0; n /= p) factors.push_back(p);\n\
+    \    const auto visit = [&](const auto& self, U x) -> void {\n        if (x ==\
+    \ 1) return;\n        if (is_prime_64(x)) { factors.push_back(x); return; }\n\
+    \        const U d = split(x, state);\n        self(self, d);\n        self(self,\
+    \ x / d);\n    };\n    visit(visit, n);\n    std::sort(factors.begin(), factors.end());\n\
+    \    return factors;\n}\n\ninline std::vector<std::uint64_t> divisors_64(\n  \
+    \  std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n  \
+    \  const auto p = factorize_64(n, seed);\n    std::vector<std::uint64_t> result{1};\n\
+    \    for (std::size_t l = 0, r; l < p.size(); l = r) {\n        r = l;\n     \
+    \   const std::size_t old = result.size();\n        std::uint64_t power = 1;\n\
+    \        for (; r < p.size() && p[r] == p[l]; ++r) {\n            power *= p[l];\n\
+    \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
+    \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
+    \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
+    \    return result;\n}\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
+    \ constexpr std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\n\
+    inline constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a,\
+    \ U b, U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U\
+    \ a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n   \
+    \     if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s)\
+    \ {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
+    }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
+    \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
+    \    for (;;) {\n        const U c = 1 + random(state) % (n - 1);\n        U y\
+    \ = 1 + random(state) % (n - 1);\n        const auto step = [&](U x) {\n     \
+    \       const U z = mul(x, x, n);\n            return z < n - c ? z + c : z -\
+    \ (n - c);\n        };\n        U g = 1, x = 0, last = 0, len = 0;\n        for\
+    \ (U r = 1; r <= limit && g == 1; r *= 2) {\n            x = y;\n            for\
+    \ (U i = 0; i < r; ++i) y = step(y);\n            for (U i = 0; i < r && g ==\
+    \ 1; i += len) {\n                last = y;\n                len = std::min(batch,\
+    \ r - i);\n                U product = 1;\n                for (U j = 0; j < len;\
+    \ ++j) {\n                    y = step(y);\n                    product = mul(product,\
+    \ difference(x, y), n);\n                }\n                g = std::gcd(product,\
+    \ n);\n            }\n        }\n        if (g == n) {\n            for (U j =\
+    \ 0; j < len; ++j) {\n                last = step(last);\n                g =\
+    \ std::gcd(difference(x, last), n);\n                if (g > 1 && g < n) return\
+    \ g;\n            }\n        } else if (g > 1) return g;\n    }\n}\n\n} // namespace\
+    \ factor64_detail\n\ninline bool is_prime_64(std::uint64_t n) {\n    using namespace\
+    \ factor64_detail;\n    if (n < 2) return false;\n    for (U p : bases) if (n\
+    \ % p == 0) return n == p;\n    const int s = std::countr_zero(n - 1);\n    const\
+    \ U d = (n - 1) >> s;\n    for (U a : bases) {\n        U x = pow(a, d, n);\n\
+    \        if (x == 1 || x == n - 1) continue;\n        for (int k = 1; k < s &&\
+    \ x != n - 1; ++k) x = mul(x, x, n);\n        if (x != n - 1) return false;\n\
+    \    }\n    return true;\n}\n\ninline std::vector<std::uint64_t> factorize_64(\n\
+    \    std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n\
+    \    using namespace factor64_detail;\n    if (!n) throw std::invalid_argument(\"\
+    zero has no finite prime factorization\");\n    U state = seed ^ n;\n    std::vector<U>\
+    \ factors;\n    for (U p : bases)\n        for (; n % p == 0; n /= p) factors.push_back(p);\n\
+    \    const auto visit = [&](const auto& self, U x) -> void {\n        if (x ==\
+    \ 1) return;\n        if (is_prime_64(x)) { factors.push_back(x); return; }\n\
+    \        const U d = split(x, state);\n        self(self, d);\n        self(self,\
+    \ x / d);\n    };\n    visit(visit, n);\n    std::sort(factors.begin(), factors.end());\n\
+    \    return factors;\n}\n\ninline std::vector<std::uint64_t> divisors_64(\n  \
+    \  std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n  \
+    \  const auto p = factorize_64(n, seed);\n    std::vector<std::uint64_t> result{1};\n\
+    \    for (std::size_t l = 0, r; l < p.size(); l = r) {\n        r = l;\n     \
+    \   const std::size_t old = result.size();\n        std::uint64_t power = 1;\n\
+    \        for (; r < p.size() && p[r] == p[l]; ++r) {\n            power *= p[l];\n\
+    \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
+    \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
+    \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
+    \    return result;\n}\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/math/Factor64.hpp
+  requiredBy:
+  - tests/factor64.cpp
+  timestamp: '2026-12-16 01:10:17+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+documentation_of: daily/math/Factor64.hpp
+layout: document
+title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
+  \u89E3\u30FB\u7D04\u6570\u5217\u6319"
+---
+
+符号なし64ビット整数を対象に、素数判定・素因数分解・約数列挙を行います。
+C++20 と GCC / Clang の符号なし128ビット整数拡張を使います。SIMD は不要です。
+
+## API
+
+`eez::daily` 名前空間にあります。
+
+- `is_prime_64(n)`：素数なら true。0 と 1 は false。判定は決定的で、乱数は使いません。
+- `factorize_64(n, seed)`：素因数を重複込みで昇順に返します。1 の結果は空です。
+- `divisors_64(n, seed)`：正の約数を昇順に返します。1 の結果は `{1}` です。
+
+`n` / `seed` は `uint64_t` です。分解・列挙は `n=0` で `std::invalid_argument` を送出します。
+`seed` は省略でき、分解の探索経路だけを変えます。結果はどの seed でも同じです。
+
+```cpp
+#include "daily/math/Factor64.hpp"
+#include <cassert>
+#include <cstdint>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    assert(is_prime_64(18446744073709551557ULL));
+    const std::vector<std::uint64_t> factors{2, 2, 3, 5};
+    assert(factorize_64(60) == factors);
+    assert(divisors_64(60).size() == 12);
+}
+```
+
+## アルゴリズム
+
+小さい素数で試し割りした後、Miller–Rabin 法を最初の12素数を底として実行します。
+この12底すべてに対する最小の強擬素数は2の64乗を超えます。
+判定の剰余演算回数は O(log n) です。
+
+合成数は Brent 法による Pollard の ρ 法で分割します。
+複数歩分の差を掛けてから GCD を取り、GCD が合成数自体になったときは直前の区間を1歩ずつ調べます。
+失敗した探索はパラメータを変えてやり直すため、分解の最悪実行時間は保証しません。
+約数列挙は分解に加え、約数の個数を d として O(d log d) 時間・O(d) メモリです。
+
+参考：[Sorenson・Webster](https://arxiv.org/abs/1509.00864)、
+[Brent](https://maths-people.anu.edu.au/brent/pub/pub051.html)。
+検証：[Factorize](https://judge.yosupo.jp/problem/factorize)、
+[Primality Test](https://judge.yosupo.jp/problem/primality_test)。

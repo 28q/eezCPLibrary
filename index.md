@@ -193,6 +193,10 @@ data:
       title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
         \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
     - icon: ':heavy_check_mark:'
+      path: daily/math/Factor64.hpp
+      title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\
+        \u5206\u89E3\u30FB\u7D04\u6570\u5217\u6319"
+    - icon: ':heavy_check_mark:'
       path: daily/math/FloorWordFold.hpp
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
@@ -502,6 +506,9 @@ data:
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
+      path: tests/factor64.cpp
+      title: tests/factor64.cpp
+    - icon: ':warning:'
       path: tests/factor_cavity.cpp
       title: tests/factor_cavity.cpp
     - icon: ':warning:'
@@ -810,6 +817,9 @@ data:
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
+      title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
     - icon: ':heavy_check_mark:'
@@ -818,6 +828,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+      title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
       title: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
