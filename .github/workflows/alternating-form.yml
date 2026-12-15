@@ -1,0 +1,29 @@
+name: Alternating Form
+on:
+  push:
+    paths: ["daily/linear-algebra/AlternatingForm.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/AlternatingForm.md", "tests/alternating_form.cpp", "verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp", ".github/workflows/alternating-form.yml"]
+  pull_request:
+    paths: ["daily/linear-algebra/AlternatingForm.hpp", "daily/convolution/ntt998.hpp", "docs/linear-algebra/AlternatingForm.md", "tests/alternating_form.cpp", "verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp", ".github/workflows/alternating-form.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/alternating_form.cpp -o /tmp/eez-form-test
+          /tmp/eez-form-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp -o /tmp/eez-form-lc
+          printf '1\n0 5\n998244348 0\n' | /tmp/eez-form-lc > /tmp/eez-form.actual
+          printf '5\n' | diff -u - /tmp/eez-form.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/linear-algebra/AlternatingForm.md > /tmp/eez-form-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-form-example.cpp -o /tmp/eez-form-example
+          /tmp/eez-form-example
