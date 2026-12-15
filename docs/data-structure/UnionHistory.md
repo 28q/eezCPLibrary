@@ -1,0 +1,55 @@
+---
+title: 辺を追加した履歴の連結成分を調べる (UnionHistory)
+documentation_of: ../../daily/data-structure/UnionHistory.hpp
+---
+
+無向辺を追加する順序が分かっているときに、
+各時点の連結成分や成分サイズ、2 頂点が初めてつながった時点を調べます。
+問い合わせは任意の順序で出せます。例えば、時系列の辺の一覧から
+指定日に頂点が属していた成分の大きさを求められます。
+
+```cpp
+#include "daily/data-structure/UnionHistory.hpp"
+
+int main() {
+    std::vector<std::pair<int, int>> edges;
+    edges.emplace_back(0, 1);
+    edges.emplace_back(0, 1); // 重複でも時点を 1 つ進める
+    edges.emplace_back(1, 2);
+    eez::daily::UnionHistory d(4, edges);
+    if (d.component_size(0, 2) != 2 || d.first_connected(0, 2) != 3) return 1;
+    return d.first_connected(0, 3).has_value();
+}
+```
+
+## API
+
+型名は `eez::daily::UnionHistory` です。頂点 ID は 0 始まりです。
+
+- `UnionHistory(int n, std::span<const std::pair<int, int>> attempts)`:
+  n 頂点と、入力順に辺を追加した履歴を渡します。自己ループや多重辺を許します。
+- `int component(int v, int prefix) const`:
+  先頭 prefix 本の辺を追加した時点で v を含む連結成分の ID。
+  ID は同じ時点での成分比較に使い、元の頂点番号や代表頂点とはみなしません。
+- `int component_size(int v, int prefix) const`:
+  同じ時点での成分の頂点数。
+- `std::optional<int> first_connected(int u, int v) const`:
+  u, v が初めて同じ成分になった prefix。最後までつながらなければ `std::nullopt`。
+
+prefix = 0 は辺がない状態です。重複や既に頂点同士がつながっている場合も、
+辺を 1 本入力するたびに prefix が 1 増えます。
+同じ頂点同士の `first_connected` は 0 です。
+不正な頂点 ID と prefix は `std::out_of_range` を送出します。
+構築後の辺の追加・削除や履歴の分岐には対応していません。
+
+## 仕組みと計算量
+
+Union-Find で異なる成分を併合するたびに、両成分を子とする親を作り、
+併合した時点と成分サイズを記録します。
+頂点から見て希望時点までに作られた最も高い祖先が、その時点の成分です。
+2 頂点の最小共通祖先が作られた時点は、2 頂点が初めてつながった時点です。
+どちらも祖先をダブリングして探します。
+
+頂点数 N、辺の追加回数 M として、構築は
+O(M α(N) + N log(N + 1))、領域は O(N log(N + 1)) です。
+問い合わせは O(log(N + 1))。C++20 で動作し、AVX2 は不要です。

@@ -1,0 +1,35 @@
+name: Union history
+on:
+  pull_request:
+    paths:
+      - daily/data-structure/UnionHistory.hpp
+      - docs/data-structure/UnionHistory.md
+      - tests/union_history.cpp
+      - .github/workflows/union-history.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/data-structure/UnionHistory.hpp
+      - docs/data-structure/UnionHistory.md
+      - tests/union_history.cpp
+      - .github/workflows/union-history.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/union_history.cpp -o /tmp/eez-union-history
+          /tmp/eez-union-history
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/UnionHistory.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example
