@@ -1,0 +1,28 @@
+name: Active Hull
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/ActiveHull.hpp"
+      - "docs/geometry/active_hull.md"
+      - "tests/active_hull.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp"
+      - ".github/workflows/active-hull.yml"
+permissions:
+  contents: read
+jobs:
+  active-hull:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/active_hull.cpp -o /tmp/active-hull
+          /tmp/active-hull
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/active_hull.md | sed '1d;$d' > /tmp/active-hull-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/active-hull-example.cpp -o /tmp/active-hull-example
+          /tmp/active-hull-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp -o /tmp/active-hull-adapter
+          printf '4\n0 0\n4 0\n0 4\n1 1\n' | /tmp/active-hull-adapter > /tmp/active-hull-actual
+          printf '1\n1\n1\n2\n' | diff - /tmp/active-hull-actual
