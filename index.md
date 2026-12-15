@@ -59,6 +59,9 @@ data:
       title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
         \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/RollbackLiChao.hpp
+      title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D Li Chao \u6728 (RollbackLiChao)"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/RollbackPotentialDSU.hpp
       title: "\u975E\u53EF\u63DB\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u5236\u7D04\u306E\
         \u30ED\u30FC\u30EB\u30D0\u30C3\u30AF Union-Find (RollbackPotentialDSU)"
@@ -531,6 +534,9 @@ data:
       path: tests/rollback_affine_system.cpp
       title: tests/rollback_affine_system.cpp
     - icon: ':warning:'
+      path: tests/rollback_li_chao.cpp
+      title: tests/rollback_li_chao.cpp
+    - icon: ':warning:'
       path: tests/rollback_mo.cpp
       title: tests/rollback_mo.cpp
     - icon: ':warning:'
@@ -621,6 +627,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
