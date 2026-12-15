@@ -1,0 +1,33 @@
+name: Factor64
+on:
+  push:
+    paths: ["daily/math/Factor64.hpp", "docs/math/Factor64.md", "tests/factor64.cpp", "verify/verify-yosupo-math/yosupo-factorize.test.cpp", "verify/verify-yosupo-math/yosupo-primality-test.test.cpp", ".github/workflows/factor64.yml"]
+  pull_request:
+    paths: ["daily/math/Factor64.hpp", "docs/math/Factor64.md", "tests/factor64.cpp", "verify/verify-yosupo-math/yosupo-factorize.test.cpp", "verify/verify-yosupo-math/yosupo-primality-test.test.cpp", ".github/workflows/factor64.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/factor64.cpp -o /tmp/eez-factor64
+          /tmp/eez-factor64
+          for task in factorize primality-test; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-math/yosupo-$task.test.cpp" -o "/tmp/$task"
+          done
+          printf '3\n1\n60\n18446744073709551557\n' | /tmp/factorize > /tmp/factorize.actual
+          printf '0\n4 2 2 3 5\n1 18446744073709551557\n' | diff -u - /tmp/factorize.actual
+          printf '4\n1\n2\n60\n18446744073709551557\n' | /tmp/primality-test > /tmp/primality.actual
+          printf 'No\nYes\nNo\nYes\n' | diff -u - /tmp/primality.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/Factor64.md > /tmp/eez-factor-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-factor-example.cpp -o /tmp/eez-factor-example
+          /tmp/eez-factor-example
