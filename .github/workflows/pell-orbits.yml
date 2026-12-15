@@ -1,0 +1,30 @@
+name: Pell Orbits
+on:
+  push:
+    paths: ["daily/math/PellOrbits.hpp", "docs/math/PellOrbits.md", "tests/pell_orbits.cpp", "verify/custom/pell_orbits.cpp", ".github/workflows/pell-orbits.yml"]
+  pull_request:
+    paths: ["daily/math/PellOrbits.hpp", "docs/math/PellOrbits.md", "tests/pell_orbits.cpp", "verify/custom/pell_orbits.cpp", ".github/workflows/pell-orbits.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers for tests
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/pell_orbits.cpp -o /tmp/eez-pell-test
+          /tmp/eez-pell-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/pell_orbits.cpp -o /tmp/eez-pell-adapter
+          diff -u <(printf "3 2\n1 1\n1\n1 0\n") <(printf "2 1 10\n" | /tmp/eez-pell-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/PellOrbits.md > /tmp/eez-pell-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-pell-example.cpp -o /tmp/eez-pell-example
+          /tmp/eez-pell-example
