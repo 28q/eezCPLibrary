@@ -1,0 +1,28 @@
+name: Minimum Cut Lattice
+on:
+  push:
+    paths: ["daily/graph/MinimumCutLattice.hpp", "docs/graph/MinimumCutLattice.md", "tests/minimum_cut_lattice.cpp", "verify/custom/minimum_cut_lattice.cpp", ".github/workflows/minimum-cut-lattice.yml"]
+  pull_request:
+    paths: ["daily/graph/MinimumCutLattice.hpp", "docs/graph/MinimumCutLattice.md", "tests/minimum_cut_lattice.cpp", "verify/custom/minimum_cut_lattice.cpp", ".github/workflows/minimum-cut-lattice.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/minimum_cut_lattice.cpp -o /tmp/eez-cutlattice-test
+          /tmp/eez-cutlattice-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/minimum_cut_lattice.cpp -o /tmp/eez-cutlattice-adapter
+          diff -u <(printf "1\nMM\n100 110\n") <(printf "3 2 0 2 1\n0 1 1 1\n1 2 1 1\n0 0\n" | /tmp/eez-cutlattice-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/graph/MinimumCutLattice.md > /tmp/eez-cutlattice-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-cutlattice-example.cpp -o /tmp/eez-cutlattice-example
+          /tmp/eez-cutlattice-example
