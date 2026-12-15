@@ -326,6 +326,10 @@ data:
       title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
         \u96C6\u7D04"
     - icon: ':heavy_check_mark:'
+      path: fast/data-structure/RangeLinearMin.hpp
+      title: "\u4E00\u6B21\u5F0F\u306E\u533A\u9593\u52A0\u7B97\u3068\u50BE\u304D\u4ED8\
+        \u304D\u6700\u5C0F\u5024"
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/RangeStableSort.hpp
       title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
         \u304D\u96C6\u7D04"
@@ -713,6 +717,9 @@ data:
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
     - icon: ':warning:'
+      path: tests/range_linear_min.cpp
+      title: tests/range_linear_min.cpp
+    - icon: ':warning:'
       path: tests/range_lis.cpp
       title: tests/range_lis.cpp
     - icon: ':warning:'
@@ -850,6 +857,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
