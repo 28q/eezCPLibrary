@@ -2,10 +2,20 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: fast/graph/EulerCompletion.hpp
+    title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
+      \u88DC\u5B8C\u6570"
+  - icon: ':warning:'
+    path: tests/euler_completion.cpp
+    title: tests/euler_completion.cpp
   - icon: ':warning:'
     path: tests/minor_index.cpp
     title: tests/minor_index.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
@@ -169,10 +179,13 @@ data:
   isVerificationFile: false
   path: fast/linear-algebra/MinorIndex.hpp
   requiredBy:
+  - fast/graph/EulerCompletion.hpp
+  - tests/euler_completion.cpp
   - tests/minor_index.cpp
   timestamp: '2026-12-16 02:17:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
 documentation_of: fast/linear-algebra/MinorIndex.hpp
 layout: document

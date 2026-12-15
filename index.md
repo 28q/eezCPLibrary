@@ -454,6 +454,10 @@ data:
       title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
         \u5206"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/EulerCompletion.hpp
+      title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
+        \u88DC\u5B8C\u6570"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/HypergraphPotts.hpp
       title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
     - icon: ':heavy_check_mark:'
@@ -692,6 +696,9 @@ data:
     - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
+    - icon: ':warning:'
+      path: tests/euler_completion.cpp
+      title: tests/euler_completion.cpp
     - icon: ':warning:'
       path: tests/euler_trail_cover.cpp
       title: tests/euler_trail_cover.cpp
@@ -1097,6 +1104,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
       title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
       title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
