@@ -181,7 +181,7 @@ title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C
 #include "daily/graph/ReplacementPaths.hpp"
 
 int main() {
-    eez::daily::ReplacementPaths d(3, {{0, 1, 2}, {1, 2, 3}, {0, 2, 8}}, 0, 2);
+    eez::daily::ReplacementPaths d(3, { {0, 1, 2}, {1, 2, 3}, {0, 2, 8}}, 0, 2);
     if (d.distance() != 5 || d.without(0) != 8) return 1;
     if (d.reweighted(0, 1) != 4 || d.reweighted(0, 9) != 8) return 1;
     return d.distance() != 5;  // 元のグラフは変わらない

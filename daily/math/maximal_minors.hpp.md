@@ -103,7 +103,7 @@ using eez::daily::signed_maximal_minors;
 
 int main() {
     using F = eez::daily::ntt998::mint;
-    std::vector<std::vector<F>> a{{1, 2, 3}, {0, 1, 4}};
+    std::vector<std::vector<F>> a{ {1, 2, 3}, {0, 1, 4}};
     auto y = eez::daily::signed_maximal_minors(a); // (5, -4, 1)
     // 最後に (2, 1, 3) を追加した行列の行列式
     F det = 2 * y[0] + y[1] + 3 * y[2];

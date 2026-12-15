@@ -132,7 +132,7 @@ title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0
 #include "daily/data-structure/DynamicIntervalScheduling.hpp"
 
 int main() {
-    eez::daily::DynamicIntervalScheduling d({{0, 3}, {0, 1}, {1, 3}, {3, 5}});
+    eez::daily::DynamicIntervalScheduling d({ {0, 3}, {0, 1}, {1, 3}, {3, 5}});
     int n = d.count(0, 5);       // 3
     d.set(1, false);
     auto ids = d.select(0, 5);   // {2, 3}
