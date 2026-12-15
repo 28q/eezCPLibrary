@@ -262,6 +262,10 @@ data:
       path: fast/dp/SubunitMongeProduct.hpp
       title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
         \ min-plus \u7A4D"
+    - icon: ':warning:'
+      path: fast/dp/WidthDAG.hpp
+      title: "\u6D88\u53BB\u5E45\u4ED8\u304D\u52D5\u7684 DAG \u306E\u7D4C\u8DEF\u96C6\
+        \u7D04"
   - name: fast/fps
     pages:
     - icon: ':heavy_check_mark:'
@@ -524,6 +528,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_slope_trick.cpp
       title: tests/weighted_slope_trick.cpp
+    - icon: ':warning:'
+      path: tests/width_dag.cpp
+      title: tests/width_dag.cpp
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
