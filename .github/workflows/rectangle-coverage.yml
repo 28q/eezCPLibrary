@@ -1,0 +1,28 @@
+name: Rectangle Coverage
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/RectangleCoverage.hpp"
+      - "docs/geometry/rectangle_coverage.md"
+      - "tests/rectangle_coverage.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp"
+      - ".github/workflows/rectangle-coverage.yml"
+permissions:
+  contents: read
+jobs:
+  rectangle-coverage:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/rectangle_coverage.cpp -o /tmp/rectangle-coverage
+          /tmp/rectangle-coverage
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/rectangle_coverage.md | sed '1d;$d' > /tmp/rectangle-coverage-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/rectangle-coverage-example.cpp -o /tmp/rectangle-coverage-example
+          /tmp/rectangle-coverage-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp -o /tmp/rectangle-coverage-adapter
+          printf '2\n0 0 2 2\n1 0 3 2\n' | /tmp/rectangle-coverage-adapter > /tmp/rectangle-coverage-actual
+          printf '6\n' | diff - /tmp/rectangle-coverage-actual
