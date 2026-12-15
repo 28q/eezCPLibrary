@@ -117,6 +117,10 @@ data:
       path: daily/geometry/ConvexPolygonIndex.hpp
       title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
         \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"
+    - icon: ':heavy_check_mark:'
+      path: daily/geometry/ManhattanMST.hpp
+      title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
+        \u57DF\u6728"
   - name: daily/graph
     pages:
     - icon: ':heavy_check_mark:'
@@ -537,6 +541,9 @@ data:
       path: tests/lazy_rectangle.cpp
       title: tests/lazy_rectangle.cpp
     - icon: ':warning:'
+      path: tests/manhattan_mst.cpp
+      title: tests/manhattan_mst.cpp
+    - icon: ':warning:'
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
     - icon: ':warning:'
@@ -733,6 +740,9 @@ data:
       title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
