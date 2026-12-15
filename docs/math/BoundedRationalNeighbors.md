@@ -1,0 +1,42 @@
+---
+title: 分子・分母の独立上限のもとで有理数を挟む (BoundedRationalNeighbors)
+documentation_of: ../../daily/math/BoundedRationalNeighbors.hpp
+---
+
+正の有理数を対象に、分子と分母にそれぞれ上限を設けたとき、
+対象以下で最大、対象以上で最小の既約分数を求めます。
+二つの上限を同じにする必要はありません。
+
+```cpp
+#include "daily/math/BoundedRationalNeighbors.hpp"
+
+int main() {
+    using namespace eez::daily;
+    auto [lo, hi] = bounded_rational_neighbors(5, 7, 3, 5);
+    return lo != RationalFraction{2, 3} || hi != RationalFraction{3, 4};
+}
+```
+
+## API
+
+`eez::daily::bounded_rational_neighbors(x, y, max_p, max_q)`。
+すべての引数は正の `std::uint64_t` で、0 を渡すと
+`std::invalid_argument` を送出します。対象は `x/y` です。
+
+戻り値の `lower, upper` はそれぞれ `RationalFraction`
+（フィールドは `numerator, denominator`）です。
+正の既約分数 `p/q` のうち、 `p <= max_p` かつ `q <= max_q` のものを
+探します。下側がなければ `0/1`、上側がなければ `1/0` を返します。
+対象の既約分数が条件を満たす場合は、両方がその分数になります。
+
+Stern–Brocot 木で隣り合う二分数を保ち、
+同じ側へ進める回数をまとめて処理します。
+隣り合う二分数の間のどの分数も、両端の分子・分母を
+正の整数倍して足すことで表せます。分子同士と分母同士を足した
+次候補が上限を超えれば、その間に条件を満たす候補はありません。
+
+二つの端点の誤差を最初は x と y とし、毎回商と差で更新するため、
+二つの分数の交差積を計算せず、全 `uint64_t` 範囲を扱えます。
+端点座標の積と加算も更新前に上限で制限します。
+時間は O(log(max(x,y)+1))、補助領域は O(1) です。
+実装は C++20 の 64 bit 整数のみを使い、拡張整数・浮動小数点・SIMD は不要です。
