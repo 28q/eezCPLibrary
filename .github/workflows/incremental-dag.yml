@@ -1,0 +1,25 @@
+name: Incremental DAG
+on:
+  pull_request:
+    paths:
+      - "fast/dp/IncrementalDAG.hpp"
+      - "docs/dp/incremental_dag.md"
+      - "tests/incremental_dag.cpp"
+      - ".github/workflows/incremental-dag.yml"
+permissions:
+  contents: read
+jobs:
+  incremental-dag:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/incremental_dag.cpp -o /tmp/incremental-dag
+          /tmp/incremental-dag
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/incremental_dag.md | sed '1d;$d' > /tmp/incremental-dag-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/incremental-dag-example.cpp -o /tmp/incremental-dag-example
+          /tmp/incremental-dag-example
