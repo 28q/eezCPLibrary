@@ -6,6 +6,7 @@
 "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp": "2026-12-15 22:53:57 +0900",
 "verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp": "2026-12-15 22:34:39 +0900",
 "verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp": "2026-12-15 22:33:04 +0900",
+"verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp": "2026-12-15 23:24:02 +0900",
 "verify/verify-yosupo-ds/yosupo-unionfind.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp": "2026-12-14 19:41:11 +0900",
