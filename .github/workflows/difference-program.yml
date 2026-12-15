@@ -1,0 +1,30 @@
+name: Difference Program
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/DifferenceProgram.hpp"
+      - "fast/optimization/ConvexCostFlow.hpp"
+      - "docs/optimization/difference_program.md"
+      - "tests/difference_program.cpp"
+      - "verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp"
+      - ".github/workflows/difference-program.yml"
+permissions:
+  contents: read
+jobs:
+  difference-program:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/difference_program.cpp -o /tmp/difference-program
+          /tmp/difference-program
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/difference_program.md | sed '1d;$d' > /tmp/difference-program-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/difference-program-example.cpp -o /tmp/difference-program-example
+          /tmp/difference-program-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp -o /tmp/difference-program-adapter
+          printf '2 1\n1 -1\n0 1 0 4 3\n' | /tmp/difference-program-adapter > /tmp/difference-program-actual
+          test "$(head -n 1 /tmp/difference-program-actual)" = 3
+          test "$(tail -n 1 /tmp/difference-program-actual)" = 1
