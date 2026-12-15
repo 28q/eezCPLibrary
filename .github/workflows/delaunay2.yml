@@ -1,0 +1,28 @@
+name: Delaunay2
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/Delaunay2.hpp"
+      - "docs/geometry/delaunay2.md"
+      - "tests/delaunay2.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp"
+      - ".github/workflows/delaunay2.yml"
+permissions:
+  contents: read
+jobs:
+  delaunay2:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/delaunay2.cpp -o /tmp/delaunay2
+          /tmp/delaunay2
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/delaunay2.md | sed '1d;$d' > /tmp/delaunay2-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/delaunay2-example.cpp -o /tmp/delaunay2-example
+          /tmp/delaunay2-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp -o /tmp/delaunay2-adapter
+          printf '3\n0 0\n1 0\n2 0\n' | /tmp/delaunay2-adapter > /tmp/delaunay2-actual
+          printf '0 1\n1 2\n' | diff - /tmp/delaunay2-actual
