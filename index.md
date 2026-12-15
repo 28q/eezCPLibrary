@@ -89,12 +89,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/io/fastio_safe.hpp
       title: fastio_safe
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/io/fastio_unsafe.hpp
       title: fastio_unsafe
   - name: fast/math
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: modint998
   - name: fps
@@ -172,12 +172,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
       title: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
   - name: verify/verify-yosupo-math
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
 layout: toppage

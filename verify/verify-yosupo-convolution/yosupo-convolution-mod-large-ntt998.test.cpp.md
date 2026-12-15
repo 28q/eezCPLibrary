@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
     title: ntt998
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/io/fastio_unsafe.hpp
     title: fastio_unsafe
   _extendedRequiredBy: []

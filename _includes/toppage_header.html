@@ -17,11 +17,23 @@
         id="library-search"
         type="search"
         autocomplete="off"
-        placeholder="名前、パス、カテゴリで検索…"
+        placeholder="タイトルやファイル名で検索…"
+        data-index-url="{{ '/assets/search-index.json' | relative_url }}"
         aria-label="ライブラリと検証ファイルを検索"
       >
       <kbd aria-hidden="true">/</kbd>
     </label>
+
+    <fieldset class="search-modes">
+      <legend>検索範囲</legend>
+      <label><input type="radio" name="search-mode" value="title" checked> タイトル</label>
+      <label><input type="radio" name="search-mode" value="full"> 全文</label>
+    </fieldset>
+
+    <div class="search-index-feedback" hidden>
+      <span id="search-index-status" role="status"></span>
+      <button type="button" id="search-index-retry" hidden>再試行</button>
+    </div>
 
     <p class="dashboard-result-summary" aria-live="polite">
       <strong id="result-count">0</strong>

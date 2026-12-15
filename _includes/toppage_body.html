@@ -1,42 +1,36 @@
 <div class="dashboard-layout">
   <aside class="filter-panel panel" aria-label="一覧の絞り込み">
-    <div class="filter-panel-header">
-      <p class="dashboard-eyebrow">Filters</p>
-      <button class="filter-reset" id="filter-reset" type="button">Reset</button>
-    </div>
-
-    <div class="filter-group">
-      <h2 class="filter-title">Type</h2>
-      <div class="filter-options">
-        <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="all" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="library" aria-pressed="false">Libraries</button>
-        <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="verification" aria-pressed="false">Tests</button>
+    <div class="filter-panel-scroll" tabindex="0" role="region" aria-label="カテゴリと絞り込み">
+      <div class="filter-panel-header">
+        <p class="dashboard-eyebrow">Filters</p>
+        <button class="filter-reset" id="filter-reset" type="button">Reset</button>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <h2 class="filter-title">Status</h2>
-      <div class="filter-options">
-        <button class="filter-button" type="button" data-filter-group="status" data-filter-value="all" aria-pressed="true">All</button>
-        <button class="filter-button" type="button" data-filter-group="status" data-filter-value="verified" aria-pressed="false">Verified</button>
-        <button class="filter-button" type="button" data-filter-group="status" data-filter-value="untested" aria-pressed="false">No tests</button>
-        <button class="filter-button" type="button" data-filter-group="status" data-filter-value="failed" aria-pressed="false">Failed</button>
+      <div class="filter-group">
+        <h2 class="filter-title">Type</h2>
+        <div class="filter-options">
+          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="library" aria-pressed="false">Libraries</button>
+          <button class="filter-button" type="button" data-filter-group="kind" data-filter-value="verification" aria-pressed="false">Tests</button>
+        </div>
       </div>
-    </div>
 
-    <div class="filter-group">
-      <h2 class="filter-title">Category</h2>
-      <div class="filter-options filter-options-categories">
-        <button class="filter-button" type="button" data-filter-group="category" data-filter-value="all" aria-pressed="true">All categories</button>
-        {% for category in page.data.libraryCategories %}
-        <button
-          class="filter-button"
-          type="button"
-          data-filter-group="category"
-          data-filter-value="{{ category.name | downcase | escape }}"
-          aria-pressed="false"
-        >{{ category.name }}</button>
-        {% endfor %}
+      <div class="filter-group">
+        <h2 class="filter-title">Status</h2>
+        <div class="filter-options">
+          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="verified" aria-pressed="false">Verified</button>
+          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="untested" aria-pressed="false">No tests</button>
+          <button class="filter-button" type="button" data-filter-group="status" data-filter-value="failed" aria-pressed="false">Failed</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-title">Category</h2>
+        <div class="filter-options filter-options-categories">
+          <button class="filter-button" type="button" data-filter-group="category" data-filter-value="all" aria-pressed="true">All categories</button>
+          <div id="category-tree"></div>
+        </div>
       </div>
     </div>
   </aside>
@@ -78,7 +72,8 @@
               data-kind="library"
               data-status="{{ item_status }}"
               data-category="{{ category.name | downcase | escape }}"
-              data-search="{{ item.title | append: ' ' | append: item.path | append: ' ' | append: category.name | downcase | escape }}"
+              data-path="{{ item.path | escape }}"
+              data-title="{{ item.title | escape }}"
             >
               <span class="library-card-icon library-card-icon-{{ item_status }}" aria-hidden="true">{{ item_status_mark }}</span>
 
@@ -134,7 +129,8 @@
               data-kind="verification"
               data-status="{{ item_status }}"
               data-category="verification"
-              data-search="{{ item.title | append: ' ' | append: item.path | append: ' verification test' | downcase | escape }}"
+              data-path="{{ item.path | escape }}"
+              data-title="{{ item.title | escape }}"
             >
               <span class="library-card-icon library-card-icon-{{ item_status }}" aria-hidden="true">{{ item_status_mark }}</span>
 
