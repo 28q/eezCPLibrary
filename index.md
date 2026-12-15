@@ -266,6 +266,10 @@ data:
       path: fast/optimization/BoundedILP2.hpp
       title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
     - icon: ':warning:'
+      path: fast/optimization/ParametricClosure.hpp
+      title: "\u30D1\u30E9\u30E1\u30C8\u30EA\u30C3\u30AF\u6700\u5927\u9589\u5305\u3068\
+        \u9078\u629E\u306E\u95BE\u5024"
+    - icon: ':warning:'
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
@@ -366,6 +370,9 @@ data:
     - icon: ':warning:'
       path: tests/online_rectangle.cpp
       title: tests/online_rectangle.cpp
+    - icon: ':warning:'
+      path: tests/parametric_closure.cpp
+      title: tests/parametric_closure.cpp
     - icon: ':warning:'
       path: tests/persistent_fold_deque.cpp
       title: tests/persistent_fold_deque.cpp
