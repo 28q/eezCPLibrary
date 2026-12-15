@@ -242,6 +242,10 @@ data:
       path: fast/dp/LaminarDAG.hpp
       title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
         \u30FB\u6700\u9577\u8DEF"
+    - icon: ':warning:'
+      path: fast/dp/SubunitMongeProduct.hpp
+      title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
+        \ min-plus \u7A4D"
   - name: fast/fps
     pages:
     - icon: ':heavy_check_mark:'
@@ -456,6 +460,9 @@ data:
     - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
+    - icon: ':warning:'
+      path: tests/subunit_monge_product.cpp
+      title: tests/subunit_monge_product.cpp
     - icon: ':warning:'
       path: tests/suffix_index.cpp
       title: tests/suffix_index.cpp
