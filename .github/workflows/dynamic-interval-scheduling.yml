@@ -1,0 +1,35 @@
+name: Dynamic interval scheduling
+on:
+  pull_request:
+    paths:
+      - daily/data-structure/DynamicIntervalScheduling.hpp
+      - docs/data-structure/DynamicIntervalScheduling.md
+      - tests/dynamic_interval_scheduling.cpp
+      - .github/workflows/dynamic-interval-scheduling.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/data-structure/DynamicIntervalScheduling.hpp
+      - docs/data-structure/DynamicIntervalScheduling.md
+      - tests/dynamic_interval_scheduling.cpp
+      - .github/workflows/dynamic-interval-scheduling.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/dynamic_interval_scheduling.cpp -o /tmp/eez-scheduling
+          /tmp/eez-scheduling
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/DynamicIntervalScheduling.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example
