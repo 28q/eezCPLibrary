@@ -1,0 +1,28 @@
+name: Range Extremum Index
+on:
+  push:
+    paths: ["daily/data-structure/RangeExtremumIndex.hpp", "docs/data-structure/RangeExtremumIndex.md", "tests/range_extremum_index.cpp", "verify/verify-yosupo-ds/static_rmq.test.cpp", ".github/workflows/range-extremum-index.yml"]
+  pull_request:
+    paths: ["daily/data-structure/RangeExtremumIndex.hpp", "docs/data-structure/RangeExtremumIndex.md", "tests/range_extremum_index.cpp", "verify/verify-yosupo-ds/static_rmq.test.cpp", ".github/workflows/range-extremum-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/range_extremum_index.cpp -o /tmp/eez-extremum-test
+          /tmp/eez-extremum-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-ds/static_rmq.test.cpp -o /tmp/eez-extremum-lc
+          diff -u <(printf "1\n5\n") <(printf "3 2\n5 1 4\n0 3\n0 1\n" | /tmp/eez-extremum-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/RangeExtremumIndex.md > /tmp/eez-extremum-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-extremum-example.cpp -o /tmp/eez-extremum-example
+          /tmp/eez-extremum-example
