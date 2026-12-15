@@ -80,6 +80,10 @@ data:
       title: "\u6700\u8FD1\u508D\u306E\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092 k\
         \ \u500B\u6C42\u3081\u308B (NearestSourceLabels)"
     - icon: ':warning:'
+      path: daily/graph/RangeEdgeGraph.hpp
+      title: "\u533A\u9593\u304B\u3089\u533A\u9593\u3078\u306E\u6709\u5411\u8FBA\u3092\
+        \u5727\u7E2E\u3059\u308B (RangeEdgeGraph)"
+    - icon: ':warning:'
       path: daily/graph/ReplacementPaths.hpp
       title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
         \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
@@ -236,6 +240,9 @@ data:
     - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
+    - icon: ':warning:'
+      path: tests/range_edge_graph.cpp
+      title: tests/range_edge_graph.cpp
     - icon: ':warning:'
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
