@@ -415,6 +415,10 @@ data:
       title: "\u30D1\u30E9\u30E1\u30C8\u30EA\u30C3\u30AF\u6700\u5927\u9589\u5305\u3068\
         \u9078\u629E\u306E\u95BE\u5024"
     - icon: ':warning:'
+      path: fast/optimization/ProximityKnapsack.hpp
+      title: "\u91CD\u3055\u4E0A\u9650\u4ED8\u304D\u6709\u754C\u30CA\u30C3\u30D7\u30B5\
+        \u30C3\u30AF"
+    - icon: ':warning:'
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
@@ -619,6 +623,9 @@ data:
     - icon: ':warning:'
       path: tests/polynomial_point_tree.cpp
       title: tests/polynomial_point_tree.cpp
+    - icon: ':warning:'
+      path: tests/proximity_knapsack.cpp
+      title: tests/proximity_knapsack.cpp
     - icon: ':warning:'
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
