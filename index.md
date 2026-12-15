@@ -248,6 +248,10 @@ data:
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
     - icon: ':heavy_check_mark:'
+      path: daily/math/GaussianEuclid.hpp
+      title: "\u30AC\u30A6\u30B9\u6574\u6570\u306E\u9664\u7B97\u30FB\u6700\u5927\u516C\
+        \u7D04\u6570\u30FBB\xE9zout \u4FC2\u6570"
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModularPowerOrbit.hpp
       title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
     - icon: ':heavy_check_mark:'
@@ -678,6 +682,9 @@ data:
     - icon: ':warning:'
       path: tests/functional_graph_fold.cpp
       title: tests/functional_graph_fold.cpp
+    - icon: ':warning:'
+      path: tests/gaussian_euclid.cpp
+      title: tests/gaussian_euclid.cpp
     - icon: ':warning:'
       path: tests/geometric_polynomial.cpp
       title: tests/geometric_polynomial.cpp
@@ -1123,6 +1130,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
       title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
+      title: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
