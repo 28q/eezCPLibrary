@@ -177,6 +177,12 @@ data:
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: fast/data-structure/DynamicWaveletMatrix.hpp
+  - name: fast/dp
+    pages:
+    - icon: ':warning:'
+      path: fast/dp/BoundedJumpDAGDP.hpp
+      title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
+        \ DP"
   - name: fast/fps
     pages:
     - icon: ':heavy_check_mark:'
@@ -248,6 +254,9 @@ data:
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp
+    - icon: ':warning:'
+      path: tests/bounded_jump_dag_dp.cpp
+      title: tests/bounded_jump_dag_dp.cpp
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
