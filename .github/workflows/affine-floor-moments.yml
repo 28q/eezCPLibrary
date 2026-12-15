@@ -1,0 +1,28 @@
+name: Affine Floor Moments
+on:
+  push:
+    paths: ["daily/math/AffineFloorMoments.hpp", "docs/math/AffineFloorMoments.md", "tests/affine_floor_moments.cpp", "verify/verify-yosupo-math/affine_floor_moments.test.cpp", ".github/workflows/affine-floor-moments.yml"]
+  pull_request:
+    paths: ["daily/math/AffineFloorMoments.hpp", "docs/math/AffineFloorMoments.md", "tests/affine_floor_moments.cpp", "verify/verify-yosupo-math/affine_floor_moments.test.cpp", ".github/workflows/affine-floor-moments.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/affine_floor_moments.cpp -o /tmp/eez-moments-test
+          /tmp/eez-moments-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/affine_floor_moments.test.cpp -o /tmp/eez-moments-lc
+          diff -u <(printf "3\n0\n") <(printf "2\n3 2 2 0\n0 3 2 1\n" | /tmp/eez-moments-lc)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/AffineFloorMoments.md > /tmp/eez-moments-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-moments-example.cpp -o /tmp/eez-moments-example
+          /tmp/eez-moments-example
