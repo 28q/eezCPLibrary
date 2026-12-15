@@ -273,6 +273,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/io/fastio_unsafe.hpp
       title: fastio_unsafe
+  - name: fast/linear-algebra
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/linear-algebra/RankOneMatrix.hpp
+      title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\
+        \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
   - name: fast/math
     pages:
     - icon: ':heavy_check_mark:'
@@ -410,6 +416,9 @@ data:
     - icon: ':warning:'
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
+    - icon: ':warning:'
+      path: tests/rank_one_matrix.cpp
+      title: tests/rank_one_matrix.cpp
     - icon: ':warning:'
       path: tests/registered_fenwick2d.cpp
       title: tests/registered_fenwick2d.cpp
@@ -560,6 +569,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
+      title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp

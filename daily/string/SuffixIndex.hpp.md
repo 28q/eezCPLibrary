@@ -187,9 +187,9 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
+  - daily/string/Runs.hpp
   - tests/runs.cpp
   - tests/suffix_index.cpp
-  - daily/string/Runs.hpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
