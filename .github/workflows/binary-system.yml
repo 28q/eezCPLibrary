@@ -1,0 +1,32 @@
+name: Binary System
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/BinarySystem.hpp"
+      - "docs/linear-algebra/binary_system.md"
+      - "tests/binary_system.cpp"
+      - "verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp"
+      - "verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp"
+      - ".github/workflows/binary-system.yml"
+permissions:
+  contents: read
+jobs:
+  binary-system:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/binary_system.cpp -o /tmp/binary-system
+          /tmp/binary-system
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/binary_system.md | sed '1d;$d' > /tmp/binary-system-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/binary-system-example.cpp -o /tmp/binary-system-example
+          /tmp/binary-system-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp -o /tmp/system-of-linear-equations-mod-2
+          printf '1 1\n1\n1\n' | /tmp/system-of-linear-equations-mod-2 > /tmp/system-of-linear-equations-mod-2-actual
+          printf '0\n1\n' | diff - /tmp/system-of-linear-equations-mod-2-actual
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp -o /tmp/inverse-matrix-mod-2
+          printf '1\n1\n' | /tmp/inverse-matrix-mod-2 > /tmp/inverse-matrix-mod-2-actual
+          printf '1\n' | diff - /tmp/inverse-matrix-mod-2-actual
