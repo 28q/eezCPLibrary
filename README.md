@@ -10,6 +10,8 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
 | データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp)・[動的区間スケジューリング](docs/data-structure/DynamicIntervalScheduling.md) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
+| 線形代数 | [符号付き最大小行列式](docs/math/maximal_minors.md)（[`daily/math/maximal_minors.hpp`](daily/math/maximal_minors.hpp)） | — |
+| グラフ | [全ての根に対する有向全域木の重み和](docs/graph/arborescence_weights.md)（[`daily/graph/arborescence_weights.hpp`](daily/graph/arborescence_weights.hpp)） | — |
 | 数論 | — | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
 | 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
