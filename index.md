@@ -41,6 +41,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/range_parallel_union.hpp
       title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
+  - name: daily/dp
+    pages:
+    - icon: ':warning:'
+      path: daily/dp/staircase_monge_envelope.hpp
+      title: "\u968E\u6BB5\u578B Monge \u4E0B\u5074\u5305\u7D61"
   - name: daily
     pages:
     - icon: ':warning:'
@@ -218,6 +223,9 @@ data:
     - icon: ':warning:'
       path: tests/rollback_mo.cpp
       title: tests/rollback_mo.cpp
+    - icon: ':warning:'
+      path: tests/staircase_monge_envelope.cpp
+      title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
