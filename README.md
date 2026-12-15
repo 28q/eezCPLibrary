@@ -15,6 +15,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | アルゴリズム | [Rollback Mo](docs/algorithm/RollbackMo.md) | — |
 | 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)） | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
 | 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md) | — |
+| DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | — |
 | 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い
