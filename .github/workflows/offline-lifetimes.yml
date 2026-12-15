@@ -1,0 +1,79 @@
+name: Offline lifetimes
+on:
+  pull_request:
+    paths:
+      - daily/algorithm/OfflineLifetimes.hpp
+      - docs/algorithm/OfflineLifetimes.md
+      - tests/offline_lifetimes.cpp
+      - verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+      - .github/workflows/offline-lifetimes.yml
+  push:
+    branches: [main]
+    paths:
+      - daily/algorithm/OfflineLifetimes.hpp
+      - docs/algorithm/OfflineLifetimes.md
+      - tests/offline_lifetimes.cpp
+      - verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+      - .github/workflows/offline-lifetimes.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run differential tests and documentation example without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/offline_lifetimes.cpp -o /tmp/eez-lifetimes
+          /tmp/eez-lifetimes
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/algorithm/OfflineLifetimes.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/example.cpp -o /tmp/eez-example
+          /tmp/eez-example
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp -o /tmp/eez-lifetime-verify
+          python3 - <<'PY'
+          import random
+          import subprocess
+
+          rng = random.Random(1247)
+          for n in (1, 3, 20, 57):
+              weights = [rng.randrange(8) for _ in range(n)]
+              values = weights[:]
+              adj = [set() for _ in range(n)]
+              queries, expected = [], []
+              for _ in range(1000):
+                  typ = rng.randrange(3)
+                  a, b = rng.randrange(n), rng.randrange(n)
+                  if typ == 0 and a != b:
+                      if b in adj[a]:
+                          adj[a].remove(b)
+                          adj[b].remove(a)
+                          queries.append(f"1 {a} {b}")
+                      else:
+                          adj[a].add(b)
+                          adj[b].add(a)
+                          queries.append(f"0 {a} {b}")
+                  elif typ == 1:
+                      x = rng.randrange(100)
+                      values[a] += x
+                      queries.append(f"2 {a} {x}")
+                  else:
+                      seen = {a}
+                      pending = [a]
+                      while pending:
+                          x = pending.pop()
+                          for y in adj[x] - seen:
+                              seen.add(y)
+                              pending.append(y)
+                      expected.append(sum(values[x] for x in seen))
+                      queries.append(f"3 {a}")
+              data = (f"{n} {len(queries)}\n" + " ".join(map(str, weights)) + "\n"
+                      + "\n".join(queries) + "\n")
+              got = subprocess.check_output(["/tmp/eez-lifetime-verify"], input=data, text=True)
+              assert list(map(int, got.split())) == expected
+          PY
