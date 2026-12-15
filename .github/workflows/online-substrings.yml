@@ -1,0 +1,33 @@
+name: Online Substrings
+on:
+  pull_request:
+    paths:
+      - "fast/string/OnlineSubstrings.hpp"
+      - "docs/string/online_substrings.md"
+      - "tests/online_substrings.cpp"
+      - "verify/verify-yosupo-string/yosupo-online-*.test.cpp"
+      - ".github/workflows/online-substrings.yml"
+permissions:
+  contents: read
+jobs:
+  online-substrings:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/online_substrings.cpp -o /tmp/online-substrings
+          /tmp/online-substrings
+          /tmp/online-substrings unary
+          sed -n '/^```cpp$/,/^```$/p' docs/string/online_substrings.md | sed '1d;$d' > /tmp/online-substrings-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/online-substrings-doc.cpp -o /tmp/online-substrings-doc
+          /tmp/online-substrings-doc
+          for name in number-of-substrings longest-common-substring; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-online-$name.test.cpp -o /tmp/online-$name
+          done
+          printf 'ababa\n' | /tmp/online-number-of-substrings > /tmp/online-count.out
+          printf '9\n' | diff - /tmp/online-count.out
+          printf 'ababa zzabab\n' | /tmp/online-longest-common-substring > /tmp/online-lcs.out
+          printf '0 4 2 6\n' | diff - /tmp/online-lcs.out
