@@ -1,0 +1,28 @@
+name: Tree Distance Convolution
+on:
+  push:
+    paths: ["daily/tree/TreeDistanceConvolution.hpp", "daily/convolution/ntt998.hpp", "docs/tree/TreeDistanceConvolution.md", "tests/tree_distance_convolution.cpp", "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp", ".github/workflows/tree-distance-convolution.yml"]
+  pull_request:
+    paths: ["daily/tree/TreeDistanceConvolution.hpp", "daily/convolution/ntt998.hpp", "docs/tree/TreeDistanceConvolution.md", "tests/tree_distance_convolution.cpp", "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp", ".github/workflows/tree-distance-convolution.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/tree_distance_convolution.cpp -o /tmp/eez-tree-distance
+          /tmp/eez-tree-distance
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp -o /tmp/eez-tree-distance-lc
+          printf '5\n0 1\n1 2\n2 3\n3 4\n' | /tmp/eez-tree-distance-lc > /tmp/eez-tree-distance.actual
+          printf '4 3 2 1\n' | diff -u - /tmp/eez-tree-distance.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/tree/TreeDistanceConvolution.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-tree-distance-example
+          /tmp/eez-tree-distance-example
