@@ -1,0 +1,29 @@
+name: Prime Floor Table
+on:
+  push:
+    paths: ["daily/math/PrimeFloorTable.hpp", "docs/math/PrimeFloorTable.md", "tests/prime_floor_table.cpp", "verify/verify-yosupo-math/yosupo-counting-primes.test.cpp", ".github/workflows/prime-floor-table.yml"]
+  pull_request:
+    paths: ["daily/math/PrimeFloorTable.hpp", "docs/math/PrimeFloorTable.md", "tests/prime_floor_table.cpp", "verify/verify-yosupo-math/yosupo-counting-primes.test.cpp", ".github/workflows/prime-floor-table.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/prime_floor_table.cpp -o /tmp/eez-prime-floor-test
+          /tmp/eez-prime-floor-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-math/yosupo-counting-primes.test.cpp -o /tmp/eez-prime-floor-lc
+          printf '100\n' | /tmp/eez-prime-floor-lc > /tmp/eez-prime-floor.actual
+          printf '25\n' | diff -u - /tmp/eez-prime-floor.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/PrimeFloorTable.md > /tmp/eez-prime-floor-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-prime-floor-example.cpp -o /tmp/eez-prime-floor-example
+          /tmp/eez-prime-floor-example
