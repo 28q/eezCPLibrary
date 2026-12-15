@@ -329,6 +329,9 @@ data:
       title: "\u30CF\u30D6\u3092\u901A\u308B\u8FBA\u3060\u3051\u66F4\u65B0\u3067\u304D\
         \u308B DAG \u306E\u7D4C\u8DEF\u91CD\u307F\u548C"
     - icon: ':warning:'
+      path: fast/dp/IncrementalDAG.hpp
+      title: "\u5909\u66F4\u4F1D\u64AD\u578B\u306E\u52D5\u7684 DAG DP"
+    - icon: ':warning:'
       path: fast/dp/LaminarDAG.hpp
       title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
         \u30FB\u6700\u9577\u8DEF"
@@ -598,6 +601,9 @@ data:
     - icon: ':warning:'
       path: tests/incremental_bridge_forest.cpp
       title: tests/incremental_bridge_forest.cpp
+    - icon: ':warning:'
+      path: tests/incremental_dag.cpp
+      title: tests/incremental_dag.cpp
     - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
