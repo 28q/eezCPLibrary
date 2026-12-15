@@ -8,6 +8,7 @@
 "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp": "2026-12-15 23:30:52 +0900",
 "verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp": "2026-12-16 00:20:46 +0900",
 "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp": "2026-12-15 22:53:57 +0900",
+"verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp": "2026-12-16 01:54:48 +0900",
 "verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp": "2026-12-15 22:34:39 +0900",
 "verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp": "2026-12-16 00:42:09 +0900",
 "verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp": "2026-12-16 01:00:02 +0900",
