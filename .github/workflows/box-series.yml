@@ -1,0 +1,29 @@
+name: Box Series
+on:
+  pull_request:
+    paths:
+      - "fast/fps/BoxSeries.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/box_series.md"
+      - "tests/box_series.cpp"
+      - "verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp"
+      - ".github/workflows/box-series.yml"
+permissions:
+  contents: read
+jobs:
+  box-series:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/box_series.cpp -o /tmp/box-series
+          /tmp/box-series
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/box_series.md | sed '1d;$d' > /tmp/box-series-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/box-series-example.cpp -o /tmp/box-series-example
+          /tmp/box-series-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp -o /tmp/box-series-adapter
+          printf '1\n2\n1 2\n3 4\n' | /tmp/box-series-adapter > /tmp/box-series-actual
+          printf '3 10\n' | diff - /tmp/box-series-actual
