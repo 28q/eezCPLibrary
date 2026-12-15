@@ -73,6 +73,7 @@
 "verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp": "2026-12-16 01:48:24 +0900",
 "verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp": "2026-12-16 01:37:04 +0900",
 "verify/verify-yosupo-string/yosupo-eertree.test.cpp": "2026-12-15 23:12:05 +0900",
+"verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp": "2026-12-16 02:07:48 +0900",
 "verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp": "2026-12-16 01:42:09 +0900",
 "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp": "2026-12-15 23:55:34 +0900",
 "verify/verify-yosupo-string/yosupo-suffix-array.test.cpp": "2026-12-15 23:51:18 +0900",
