@@ -130,6 +130,10 @@ data:
       title: "\u9589\u533A\u9593\u306E\u7BB1\u3068\u534A\u5E73\u9762\u4E0A\u306E2\u5909\
         \u6570\u7DDA\u5F62\u8A08\u753B"
     - icon: ':heavy_check_mark:'
+      path: daily/geometry/ClosestPair2D.hpp
+      title: "\u5E73\u9762\u30FB\u5186\u7B52\u30FB\u30C8\u30FC\u30E9\u30B9\u306E\u6700\
+        \u8FD1\u70B9\u5BFE"
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexFarthest.hpp
       title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
         \u9060\u70B9"
@@ -635,6 +639,9 @@ data:
       path: tests/certified_arborescence.cpp
       title: tests/certified_arborescence.cpp
     - icon: ':warning:'
+      path: tests/closest_pair_2d.py
+      title: tests/closest_pair_2d.py
+    - icon: ':warning:'
       path: tests/common_interval_index.cpp
       title: tests/common_interval_index.cpp
     - icon: ':warning:'
@@ -1058,6 +1065,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp

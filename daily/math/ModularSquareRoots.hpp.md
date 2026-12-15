@@ -227,9 +227,9 @@ data:
   isVerificationFile: false
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
-  - tests/modular_square_roots.cpp
-  - tests/sum_two_squares.cpp
   - daily/math/SumTwoSquares.hpp
+  - tests/sum_two_squares.cpp
+  - tests/modular_square_roots.cpp
   timestamp: '2026-12-16 01:14:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
