@@ -1,0 +1,28 @@
+name: Prefix LCS
+on:
+  pull_request:
+    paths:
+      - "fast/string/PrefixLCS.hpp"
+      - "docs/string/prefix_lcs.md"
+      - "tests/prefix_lcs.cpp"
+      - "verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp"
+      - ".github/workflows/prefix-lcs.yml"
+permissions:
+  contents: read
+jobs:
+  prefix-lcs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/prefix_lcs.cpp -o /tmp/prefix-lcs
+          /tmp/prefix-lcs
+          sed -n '/^```cpp$/,/^```$/p' docs/string/prefix_lcs.md | sed '1d;$d' > /tmp/prefix-lcs-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/prefix-lcs-example.cpp -o /tmp/prefix-lcs-example
+          /tmp/prefix-lcs-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp -o /tmp/prefix-lcs-adapter
+          printf '3 ab cab\n2 0 3\n1 1 2\n0 0 3\n' | /tmp/prefix-lcs-adapter > /tmp/prefix-lcs-actual
+          printf '2\n1\n0\n' | diff - /tmp/prefix-lcs-actual
