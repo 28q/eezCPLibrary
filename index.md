@@ -404,6 +404,10 @@ data:
   - name: fast/math
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/math/PermutationGroup.hpp
+      title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
+        \u7D22\u5F15"
+    - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: modint998
   - name: fast/optimization
@@ -632,6 +636,9 @@ data:
     - icon: ':warning:'
       path: tests/periodic_substring_queries_example.cpp
       title: tests/periodic_substring_queries_example.cpp
+    - icon: ':warning:'
+      path: tests/permutation_group.cpp
+      title: tests/permutation_group.cpp
     - icon: ':warning:'
       path: tests/persistent_fold_deque.cpp
       title: tests/persistent_fold_deque.cpp
@@ -943,6 +950,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
+  - name: verify/verify-yosupo-other
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
+      title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
   - name: verify/verify-yosupo-string
     pages:
     - icon: ':heavy_check_mark:'
