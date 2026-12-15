@@ -97,6 +97,12 @@ data:
     - icon: ':warning:'
       path: daily/fps/fps998.hpp
       title: daily/fps/fps998.hpp
+  - name: daily/geometry
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/geometry/ConvexPolygonIndex.hpp
+      title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
+        \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"
   - name: daily/graph
     pages:
     - icon: ':heavy_check_mark:'
@@ -420,6 +426,9 @@ data:
       path: tests/convex_cost_flow.cpp
       title: tests/convex_cost_flow.cpp
     - icon: ':warning:'
+      path: tests/convex_polygon_index.cpp
+      title: tests/convex_polygon_index.cpp
+    - icon: ':warning:'
       path: tests/cut_forest_fold.cpp
       title: tests/cut_forest_fold.cpp
     - icon: ':warning:'
@@ -632,6 +641,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
+  - name: verify/verify-yosupo-geometry
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
+      title: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
   - name: verify/verify-yosupo-graph
     pages:
     - icon: ':heavy_check_mark:'

@@ -20,7 +20,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | [最大ジャンプ幅付き動的 DAG DP](docs/dp/bounded_jump_dag_dp.md) / [ラミナー区間の動的 DAG 最短・最長路](docs/dp/laminar_dag.md) / [ハブ更新付き DAG 経路重み和](docs/dp/hub_dag.md) / [部分置換の Monge 積](docs/dp/subunit_monge_product.md) / [静的な区間 LIS / LNDS](docs/dp/range_lis.md) / [消去幅付き動的 DAG](docs/dp/width_dag.md) / [離散因子の消去と一因子差し替え](docs/dp/factor_cavity.md) |
 | 木 | [指定辺を切った木の成分集約](docs/tree/cut_forest_fold.md)・[木の距離区間の添字化](docs/tree/TreeContourIndex.md)・[木上の重み付き距離畳み込み](docs/tree/TreeDistanceConvolution.md) | — |
 | 論理 | [仮定付き 2-SAT の一括判定](docs/logic/twosat_assumptions.md) | — |
-| 幾何 | — | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
+| 幾何 | [凸包・点包含・支持面](docs/geometry/ConvexPolygonIndex.md) | [`fast/geometry/lattice.hpp`](fast/geometry/lattice.hpp) |
 
 ## 普段使い
 
