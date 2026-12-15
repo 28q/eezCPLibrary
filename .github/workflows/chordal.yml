@@ -1,0 +1,28 @@
+name: Chordal Graph
+on:
+  pull_request:
+    paths:
+      - "fast/graph/Chordal.hpp"
+      - "docs/graph/chordal.md"
+      - "tests/chordal.cpp"
+      - "verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp"
+      - ".github/workflows/chordal.yml"
+permissions:
+  contents: read
+jobs:
+  chordal:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/chordal.cpp -o /tmp/chordal
+          /tmp/chordal
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/chordal.md | sed '1d;$d' > /tmp/chordal-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/chordal-example.cpp -o /tmp/chordal-example
+          /tmp/chordal-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp -o /tmp/chordal-adapter
+          printf '2 1\n0 1\n' | /tmp/chordal-adapter > /tmp/chordal-actual
+          printf 'YES\n0 1\n' | diff - /tmp/chordal-actual
