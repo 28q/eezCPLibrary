@@ -73,6 +73,11 @@ data:
       path: daily/math/maximal_minors.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
         \u62EC\u8A08\u7B97"
+  - name: daily/string
+    pages:
+    - icon: ':warning:'
+      path: daily/string/substring_occurrences.hpp
+      title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
   - name: data-structure
     pages:
     - icon: ':warning:'
@@ -177,6 +182,9 @@ data:
     - icon: ':warning:'
       path: tests/replacement_paths.cpp
       title: tests/replacement_paths.cpp
+    - icon: ':warning:'
+      path: tests/substring_occurrences.cpp
+      title: tests/substring_occurrences.cpp
   verificationCategories:
   - name: .
     pages:
