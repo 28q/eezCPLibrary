@@ -222,6 +222,9 @@ data:
       path: daily/math/ModularSquareRoots.hpp
       title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
     - icon: ':heavy_check_mark:'
+      path: daily/math/PowerTower.hpp
+      title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
+    - icon: ':heavy_check_mark:'
       path: daily/math/SummatoryDeconvolution.hpp
       title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
         \u5143 (SummatoryDeconvolution)"
@@ -674,6 +677,9 @@ data:
       path: tests/polynomial_point_tree.cpp
       title: tests/polynomial_point_tree.cpp
     - icon: ':warning:'
+      path: tests/power_tower.py
+      title: tests/power_tower.py
+    - icon: ':warning:'
       path: tests/prefix_lcs.cpp
       title: tests/prefix_lcs.cpp
     - icon: ':warning:'
@@ -983,6 +989,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
+      title: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
   - name: verify/verify-yosupo-other
     pages:
     - icon: ':heavy_check_mark:'
