@@ -1,0 +1,28 @@
+name: Rollback Li Chao
+on:
+  push:
+    paths: ["daily/data-structure/RollbackLiChao.hpp", "docs/data-structure/RollbackLiChao.md", "tests/rollback_li_chao.cpp", "verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp", ".github/workflows/rollback-li-chao.yml"]
+  pull_request:
+    paths: ["daily/data-structure/RollbackLiChao.hpp", "docs/data-structure/RollbackLiChao.md", "tests/rollback_li_chao.cpp", "verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp", ".github/workflows/rollback-li-chao.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/rollback_li_chao.cpp -o /tmp/eez-rollback-li-chao
+          /tmp/eez-rollback-li-chao
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp -o /tmp/eez-segment-add-min-lc
+          printf '1 4\n0 3 1 0\n1 2\n1 3\n0 2 4 0 -1\n1 2\n' | /tmp/eez-segment-add-min-lc > /tmp/eez-segment-add-min.actual
+          printf '%s\n' '2' 'INFINITY' '-1' | diff -u - /tmp/eez-segment-add-min.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/RollbackLiChao.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-li-chao-example
+          /tmp/eez-li-chao-example
