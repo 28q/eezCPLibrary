@@ -1,0 +1,28 @@
+name: Bounded Rational Neighbors
+on:
+  push:
+    paths: ["daily/math/BoundedRationalNeighbors.hpp", "docs/math/BoundedRationalNeighbors.md", "tests/bounded_rational_neighbors.cpp", "verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp", ".github/workflows/bounded-rational-neighbors.yml"]
+  pull_request:
+    paths: ["daily/math/BoundedRationalNeighbors.hpp", "docs/math/BoundedRationalNeighbors.md", "tests/bounded_rational_neighbors.cpp", "verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp", ".github/workflows/bounded-rational-neighbors.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/bounded_rational_neighbors.cpp -o /tmp/eez-rational-neighbors
+          /tmp/eez-rational-neighbors
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp -o /tmp/eez-rational-neighbors-lc
+          printf '3\n2 3 2\n5 3 2\n1 4 1\n' | /tmp/eez-rational-neighbors-lc > /tmp/eez-rational-neighbors.actual
+          printf '1 1 2 1\n3 2 3 2\n1 1 1 0\n' | diff -u - /tmp/eez-rational-neighbors.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/BoundedRationalNeighbors.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-rational-example
+          /tmp/eez-rational-example
