@@ -1,0 +1,28 @@
+name: Minimum Enclosing Circle
+on:
+  push:
+    paths: ["daily/geometry/MinimumEnclosingCircle.hpp", "docs/geometry/MinimumEnclosingCircle.md", "tests/minimum_enclosing_circle.py", "verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp", ".github/workflows/minimum-enclosing-circle.yml"]
+  pull_request:
+    paths: ["daily/geometry/MinimumEnclosingCircle.hpp", "docs/geometry/MinimumEnclosingCircle.md", "tests/minimum_enclosing_circle.py", "verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp", ".github/workflows/minimum-enclosing-circle.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          CXX="${{ matrix.cxx }}" python3 tests/minimum_enclosing_circle.py
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp -o /tmp/eez-mec-lc
+          printf '4\n0 0\n4 0\n0 3\n1 1\n' | /tmp/eez-mec-lc > /tmp/eez-mec.actual
+          printf '1110\n' | diff -u - /tmp/eez-mec.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/MinimumEnclosingCircle.md > /tmp/eez-mec-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-mec-example.cpp -o /tmp/eez-mec-example
+          /tmp/eez-mec-example
