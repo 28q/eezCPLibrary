@@ -50,6 +50,7 @@
 "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp": "2026-12-15 23:55:34 +0900",
 "verify/verify-yosupo-string/yosupo-suffix-array.test.cpp": "2026-12-15 23:51:18 +0900",
 "verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp": "2026-12-16 01:02:38 +0900",
+"verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp": "2026-12-16 01:07:17 +0900",
 "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp": "2026-12-16 00:17:01 +0900",
 "verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp": "2026-12-15 23:19:13 +0900",
 "verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp": "2026-12-16 00:45:44 +0900"
