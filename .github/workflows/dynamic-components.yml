@@ -1,0 +1,29 @@
+name: Dynamic Components
+on:
+  pull_request:
+    paths:
+      - "fast/graph/DynamicComponents.hpp"
+      - "fast/tree/TourForest.hpp"
+      - "docs/graph/dynamic_components.md"
+      - "tests/dynamic_components.cpp"
+      - "verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp"
+      - ".github/workflows/dynamic-components.yml"
+permissions:
+  contents: read
+jobs:
+  dynamic-components:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/dynamic_components.cpp -o /tmp/dynamic-components
+          /tmp/dynamic-components
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/dynamic_components.md | sed '1d;$d' > /tmp/dynamic-components-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/dynamic-components-example.cpp -o /tmp/dynamic-components-example
+          /tmp/dynamic-components-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp -o /tmp/dynamic-components-adapter
+          printf '2 6\n1 2\n3 0\n0 0 1\n3 0\n2 1 4\n1 0 1\n3 1\n' | /tmp/dynamic-components-adapter > /tmp/dynamic-components-actual
+          printf '1\n3\n6\n' | diff - /tmp/dynamic-components-actual
