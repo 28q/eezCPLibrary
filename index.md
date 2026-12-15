@@ -29,6 +29,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/convolution/ntt998.hpp
       title: daily/convolution/ntt998.hpp
+    - icon: ':heavy_check_mark:'
+      path: daily/convolution/subset_convolution.hpp
+      title: "\u90E8\u5206\u96C6\u5408\u7573\u307F\u8FBC\u307F"
   - name: daily/data-structure
     pages:
     - icon: ':warning:'
@@ -249,6 +252,9 @@ data:
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
+      path: tests/subset_convolution.cpp
+      title: tests/subset_convolution.cpp
+    - icon: ':warning:'
       path: tests/substring_occurrences.cpp
       title: tests/substring_occurrences.cpp
     - icon: ':warning:'
@@ -268,6 +274,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
       title: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
+      title: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
   - name: verify/verify-yosupo-ds
     pages:
     - icon: ':heavy_check_mark:'

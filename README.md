@@ -7,6 +7,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 用途 | 普段使い（`daily/`） | 速度特化・専門機能（`fast/`） |
 | --- | --- | --- |
 | 998244353 の畳み込み | [`daily/convolution/ntt998.hpp`](daily/convolution/ntt998.hpp) | [`fast/convolution/ntt998.hpp`](fast/convolution/ntt998.hpp) |
+| 部分集合畳み込み | [部分集合畳み込み](docs/convolution/subset_convolution.md) | — |
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
 | データ構造 | [`daily/data-structure/UnionFind.hpp`](daily/data-structure/UnionFind.hpp)・[動的区間スケジューリング](docs/data-structure/DynamicIntervalScheduling.md)・[動的最大重み反鎖](docs/data-structure/DynamicAntichain.md)・[区間対応位置の一括結合](docs/data-structure/range_parallel_union.md) | [`fast/data-structure/DynamicWaveletMatrix.hpp`](fast/data-structure/DynamicWaveletMatrix.hpp) |
