@@ -1,0 +1,28 @@
+name: Hypergraph Potts
+on:
+  pull_request:
+    paths:
+      - "fast/graph/HypergraphPotts.hpp"
+      - "fast/convolution/SetPartitions.hpp"
+      - "docs/graph/hypergraph_potts.md"
+      - "tests/hypergraph_potts.cpp"
+      - "verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp"
+      - ".github/workflows/hypergraph-potts.yml"
+permissions:
+  contents: read
+jobs:
+  hypergraph-potts:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/hypergraph_potts.cpp -o /tmp/hypergraph-potts
+          /tmp/hypergraph-potts
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/hypergraph_potts.md | sed '1d;$d' > /tmp/hypergraph-potts-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/hypergraph-potts-example.cpp -o /tmp/hypergraph-potts-example
+          /tmp/hypergraph-potts-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp -o /tmp/hypergraph-potts-adapter
+          printf '3 2\n0 1\n1 2\n' | /tmp/hypergraph-potts-adapter | grep -qx '0 1 998244351 1'
