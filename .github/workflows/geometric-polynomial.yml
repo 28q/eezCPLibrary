@@ -1,0 +1,47 @@
+name: Geometric Polynomial
+on:
+  push:
+    paths:
+      - "daily/fps/GeometricPolynomial.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/GeometricPolynomial.md"
+      - "tests/geometric_polynomial.cpp"
+      - "verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp"
+      - ".github/workflows/geometric-polynomial.yml"
+  pull_request:
+    paths:
+      - "daily/fps/GeometricPolynomial.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/GeometricPolynomial.md"
+      - "tests/geometric_polynomial.cpp"
+      - "verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp"
+      - ".github/workflows/geometric-polynomial.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/geometric_polynomial.cpp -o /tmp/eez-geo-test
+          /tmp/eez-geo-test
+          for mode in multipoint-evaluation polynomial-interpolation; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-fps/yosupo-$mode-on-geometric-sequence.test.cpp" -o "/tmp/eez-geo-$mode"
+          done
+          printf '3 3 1 2\n1 2 3\n' | /tmp/eez-geo-multipoint-evaluation > /tmp/eez-geo.actual
+          printf '6 17 57\n' | diff -u - /tmp/eez-geo.actual
+          printf '3 1 2\n6 17 57\n' | /tmp/eez-geo-polynomial-interpolation > /tmp/eez-geo.actual
+          printf '1 2 3\n' | diff -u - /tmp/eez-geo.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/fps/GeometricPolynomial.md > /tmp/eez-geo-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-geo-example.cpp -o /tmp/eez-geo-example
+          /tmp/eez-geo-example
