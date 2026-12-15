@@ -17,6 +17,10 @@ data:
   - name: daily/algorithm
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/algorithm/OfflineLifetimes.hpp
+      title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
+        \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
@@ -212,6 +216,9 @@ data:
       path: tests/nearest_source_labels.cpp
       title: tests/nearest_source_labels.cpp
     - icon: ':warning:'
+      path: tests/offline_lifetimes.cpp
+      title: tests/offline_lifetimes.cpp
+    - icon: ':warning:'
       path: tests/range_parallel_union.cpp
       title: tests/range_parallel_union.cpp
     - icon: ':warning:'
@@ -262,6 +269,11 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
+  - name: verify/verify-yosupo-graph
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
   - name: verify/verify-yosupo-io
     pages:
     - icon: ':heavy_check_mark:'
