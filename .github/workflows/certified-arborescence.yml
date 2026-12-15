@@ -1,0 +1,28 @@
+name: Certified Arborescence
+on:
+  pull_request:
+    paths:
+      - "fast/graph/CertifiedArborescence.hpp"
+      - "docs/graph/certified_arborescence.md"
+      - "tests/certified_arborescence.cpp"
+      - "verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp"
+      - ".github/workflows/certified-arborescence.yml"
+permissions:
+  contents: read
+jobs:
+  certified-arborescence:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/certified_arborescence.cpp -o /tmp/certified-arborescence
+          /tmp/certified-arborescence
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/certified_arborescence.md | sed '1d;$d' > /tmp/certified-arborescence-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/certified-arborescence-example.cpp -o /tmp/certified-arborescence-example
+          /tmp/certified-arborescence-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp -o /tmp/certified-arborescence-adapter
+          printf '3 4 0\n0 1 5\n0 2 7\n1 2 1\n2 1 2\n' | /tmp/certified-arborescence-adapter > /tmp/certified-arborescence-actual
+          printf '6\n0 0 1\n' | diff - /tmp/certified-arborescence-actual
