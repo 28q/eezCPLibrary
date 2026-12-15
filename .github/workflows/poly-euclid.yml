@@ -1,0 +1,34 @@
+name: Polynomial Euclid
+on:
+  pull_request:
+    paths:
+      - "fast/fps/PolyEuclid.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/poly_euclid.md"
+      - "tests/poly_euclid.cpp"
+      - "verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp"
+      - ".github/workflows/poly-euclid.yml"
+permissions:
+  contents: read
+jobs:
+  polynomial-euclid:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/poly_euclid.cpp -o /tmp/poly-euclid
+          /tmp/poly-euclid
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/poly_euclid.md | sed '1d;$d' > /tmp/poly-euclid-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/poly-euclid-doc.cpp -o /tmp/poly-euclid-doc
+          /tmp/poly-euclid-doc
+          for name in division-of-polynomials inv-of-polynomials; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-$name.test.cpp -o /tmp/$name-production
+          done
+          printf '3 2\n3 0 1\n1 1\n' | /tmp/division-of-polynomials-production > /tmp/poly-euclid-div.out
+          printf '2 1\n998244352 1\n4\n' | diff - /tmp/poly-euclid-div.out
+          printf '2 3\n1 1\n0 0 1\n' | /tmp/inv-of-polynomials-production > /tmp/poly-euclid-inv.out
+          printf '2\n1 998244352\n' | diff - /tmp/poly-euclid-inv.out
