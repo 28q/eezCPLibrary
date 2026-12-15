@@ -1,0 +1,28 @@
+name: Torus
+on:
+  pull_request:
+    paths:
+      - "fast/convolution/Torus.hpp"
+      - "docs/convolution/torus.md"
+      - "tests/torus.cpp"
+      - "verify/verify-yosupo-convolution/yosupo-multivariate-convolution-cyclic.test.cpp"
+      - ".github/workflows/torus.yml"
+permissions:
+  contents: read
+jobs:
+  torus:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/torus.cpp -o /tmp/torus
+          /tmp/torus
+          sed -n '/^```cpp$/,/^```$/p' docs/convolution/torus.md | sed '1d;$d' > /tmp/torus-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/torus-example.cpp -o /tmp/torus-example
+          /tmp/torus-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-convolution/yosupo-multivariate-convolution-cyclic.test.cpp -o /tmp/torus-adapter
+          printf '5 1\n2\n1 2\n3 4\n' | /tmp/torus-adapter > /tmp/torus-actual
+          printf '1 0\n' | diff - /tmp/torus-actual
