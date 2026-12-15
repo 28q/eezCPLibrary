@@ -65,6 +65,7 @@
 "verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp": "2026-12-14 19:41:11 +0900",
 "verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp": "2026-12-16 01:20:32 +0900",
 "verify/verify-yosupo-math/yosupo-factorize.test.cpp": "2026-12-16 01:10:17 +0900",
+"verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp": "2026-12-16 02:27:44 +0900",
 "verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp": "2026-12-16 00:40:36 +0900",
 "verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp": "2026-12-16 01:18:49 +0900",
 "verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp": "2026-12-15 22:15:55 +0900",
