@@ -149,6 +149,10 @@ data:
       path: daily/graph/EulerTrailCover.hpp
       title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\
         \u6700\u5C0F\u5206\u89E3"
+    - icon: ':warning:'
+      path: daily/graph/FunctionalGraphFold.hpp
+      title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u30B8\u30E3\u30F3\u30D7\u30FB\u9806\
+        \u5E8F\u4ED8\u304D\u96C6\u7D04\u30FB\u5230\u9054\u5468\u671F"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IncrementalBridgeForest.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
@@ -571,6 +575,9 @@ data:
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
     - icon: ':warning:'
+      path: tests/functional_graph_fold.cpp
+      title: tests/functional_graph_fold.cpp
+    - icon: ':warning:'
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
     - icon: ':warning:'
@@ -747,6 +754,11 @@ data:
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
+  - name: verify/custom
+    pages:
+    - icon: ':warning:'
+      path: verify/custom/functional_graph_fold.cpp
+      title: verify/custom/functional_graph_fold.cpp
   verificationCategories:
   - name: .
     pages:
