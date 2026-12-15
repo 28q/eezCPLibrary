@@ -1,0 +1,28 @@
+name: Convex Polygon Index
+on:
+  push:
+    paths: ["daily/geometry/ConvexPolygonIndex.hpp", "docs/geometry/ConvexPolygonIndex.md", "tests/convex_polygon_index.cpp", "verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp", ".github/workflows/convex-polygon-index.yml"]
+  pull_request:
+    paths: ["daily/geometry/ConvexPolygonIndex.hpp", "docs/geometry/ConvexPolygonIndex.md", "tests/convex_polygon_index.cpp", "verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp", ".github/workflows/convex-polygon-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/convex_polygon_index.cpp -o /tmp/eez-convex-index
+          /tmp/eez-convex-index
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp -o /tmp/eez-convex-hull-lc
+          printf '1\n6\n0 0\n0 1\n1 1\n1 0\n0 0\n1 0\n' | /tmp/eez-convex-hull-lc > /tmp/eez-convex-hull.actual
+          printf '4\n0 0\n1 0\n1 1\n0 1\n' | diff -u - /tmp/eez-convex-hull.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/ConvexPolygonIndex.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-convex-index-example
+          /tmp/eez-convex-index-example
