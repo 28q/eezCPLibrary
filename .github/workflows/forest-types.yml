@@ -1,0 +1,28 @@
+name: Forest Types
+on:
+  pull_request:
+    paths:
+      - "fast/tree/ForestTypes.hpp"
+      - "docs/tree/forest_types.md"
+      - "tests/forest_types.cpp"
+      - "verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp"
+      - ".github/workflows/forest-types.yml"
+permissions:
+  contents: read
+jobs:
+  forest-types:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/forest_types.cpp -o /tmp/forest-types
+          /tmp/forest-types
+          sed -n '/^```cpp$/,/^```$/p' docs/tree/forest_types.md | sed '1d;$d' > /tmp/forest-types-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/forest-types-example.cpp -o /tmp/forest-types-example
+          /tmp/forest-types-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp -o /tmp/forest-types-adapter
+          printf '3\n0 0\n' | /tmp/forest-types-adapter > /tmp/forest-types-actual
+          printf '2\n0 1 1\n' | diff - /tmp/forest-types-actual
