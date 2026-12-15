@@ -485,6 +485,10 @@ data:
       path: fast/optimization/ProximityKnapsack.hpp
       title: "\u91CD\u3055\u4E0A\u9650\u4ED8\u304D\u6709\u754C\u30CA\u30C3\u30D7\u30B5\
         \u30C3\u30AF"
+    - icon: ':heavy_check_mark:'
+      path: fast/optimization/SeriesParallelOrder.hpp
+      title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
+        \u6700\u9069\u5316"
     - icon: ':warning:'
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
@@ -792,6 +796,9 @@ data:
     - icon: ':warning:'
       path: tests/separable_rectangle_sum.cpp
       title: tests/separable_rectangle_sum.cpp
+    - icon: ':warning:'
+      path: tests/series_parallel_order.cpp
+      title: tests/series_parallel_order.cpp
     - icon: ':warning:'
       path: tests/set_partitions.cpp
       title: tests/set_partitions.cpp
@@ -1126,6 +1133,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
       title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp

@@ -160,8 +160,8 @@ data:
   timestamp: '2026-12-16 01:56:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
+  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
 documentation_of: daily/fps/GeometricPolynomial.hpp
 layout: document
 title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\u9805\

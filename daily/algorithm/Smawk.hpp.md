@@ -75,8 +75,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
-  - daily/geometry/ConvexFarthest.hpp
   - tests/smawk_convex_farthest.cpp
+  - daily/geometry/ConvexFarthest.hpp
   timestamp: '2026-12-16 02:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
