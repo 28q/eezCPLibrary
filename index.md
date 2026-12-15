@@ -266,6 +266,10 @@ data:
       title: modint998
   - name: fast/optimization
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/optimization/AssignmentSensitivity.hpp
+      title: "\u5272\u5F53\u554F\u984C\u306E\u5358\u4E00\u8FBA\u5909\u66F4\u306B\u5BFE\
+        \u3059\u308B\u611F\u5EA6\u5206\u6790"
     - icon: ':warning:'
       path: fast/optimization/BoundedILP2.hpp
       title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
@@ -314,6 +318,9 @@ data:
     - icon: ':warning:'
       path: tests/arborescence.cpp
       title: tests/arborescence.cpp
+    - icon: ':warning:'
+      path: tests/assignment_sensitivity.cpp
+      title: tests/assignment_sensitivity.cpp
     - icon: ':warning:'
       path: tests/bipartite_matching_analysis.cpp
       title: tests/bipartite_matching_analysis.cpp
@@ -487,6 +494,9 @@ data:
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
   - name: verify/verify-yosupo-graph
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
