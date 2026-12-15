@@ -1,0 +1,26 @@
+name: Convex cost flow
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/ConvexCostFlow.hpp"
+      - "docs/optimization/convex_cost_flow.md"
+      - "tests/convex_cost_flow.cpp"
+      - ".github/workflows/convex-cost-flow.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  convex-cost-flow:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/convex_cost_flow.cpp -o /tmp/convex-cost-flow
+          /tmp/convex-cost-flow
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/convex_cost_flow.md | sed '1d;$d' > /tmp/convex-cost-flow-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/convex-cost-flow-example.cpp -o /tmp/convex-cost-flow-example
+          /tmp/convex-cost-flow-example
