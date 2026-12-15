@@ -329,6 +329,9 @@ data:
   - name: fast/linear-algebra
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/linear-algebra/HafnianMinors.hpp
+      title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/RankOneMatrix.hpp
       title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\
         \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
@@ -452,6 +455,9 @@ data:
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
+    - icon: ':warning:'
+      path: tests/hafnian_minors.cpp
+      title: tests/hafnian_minors.cpp
     - icon: ':warning:'
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
@@ -697,6 +703,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
+      title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
