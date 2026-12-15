@@ -1,0 +1,24 @@
+name: Interval Bundle DAG
+on:
+  pull_request:
+    paths:
+      - "fast/dp/IntervalBundleDAG.hpp"
+      - "docs/dp/interval_bundle_dag.md"
+      - "tests/interval_bundle_dag.cpp"
+      - ".github/workflows/interval-bundle-dag.yml"
+permissions:
+  contents: read
+jobs:
+  interval-bundle-dag:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/interval_bundle_dag.cpp -o /tmp/interval-bundle-dag
+          /tmp/interval-bundle-dag
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/interval_bundle_dag.md | sed '1d;$d' > /tmp/interval-bundle-dag-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/interval-bundle-dag-example.cpp -o /tmp/interval-bundle-dag-example
+          /tmp/interval-bundle-dag-example
