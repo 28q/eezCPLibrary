@@ -301,6 +301,9 @@ data:
       path: fast/graph/NegativeEdgeSSSP.hpp
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
         \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
+    - icon: ':heavy_check_mark:'
+      path: fast/graph/WidthOrder.hpp
+      title: "\u5E45\u5236\u9650\u4ED8\u304D\u6728\u5206\u89E3\u3068\u6D88\u53BB\u9806"
   - name: fast/io
     pages:
     - icon: ':heavy_check_mark:'
@@ -553,6 +556,9 @@ data:
       path: tests/width_dag.cpp
       title: tests/width_dag.cpp
     - icon: ':warning:'
+      path: tests/width_order.cpp
+      title: tests/width_order.cpp
+    - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
   verificationCategories:
@@ -635,6 +641,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
