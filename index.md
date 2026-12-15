@@ -21,6 +21,10 @@ data:
       title: daily/convolution/ntt998.hpp
   - name: daily/data-structure
     pages:
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicIntervalScheduling.hpp
+      title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
+        \ (DynamicIntervalScheduling)"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: UnionFind
@@ -128,6 +132,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/dynamic_interval_scheduling.cpp
+      title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
       path: tests/lattice.cpp
       title: tests/lattice.cpp
