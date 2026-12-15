@@ -1,0 +1,30 @@
+name: Manhattan MST
+on:
+  push:
+    paths: ["daily/geometry/ManhattanMST.hpp", "docs/geometry/ManhattanMST.md", "tests/manhattan_mst.cpp", "verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp", ".github/workflows/manhattan-mst.yml"]
+  pull_request:
+    paths: ["daily/geometry/ManhattanMST.hpp", "docs/geometry/ManhattanMST.md", "tests/manhattan_mst.cpp", "verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp", ".github/workflows/manhattan-mst.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/manhattan_mst.cpp -o /tmp/eez-manhattan-test
+          /tmp/eez-manhattan-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp -o /tmp/eez-manhattan-lc
+          printf '6\n3 8\n4 9\n2 1\n10 5\n4 9\n2 0\n' | /tmp/eez-manhattan-lc > /tmp/eez-manhattan.actual
+          head -1 /tmp/eez-manhattan.actual | diff -u <(printf '21\n') -
+          test "$(wc -l < /tmp/eez-manhattan.actual)" -eq 6
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/ManhattanMST.md > /tmp/eez-manhattan-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-manhattan-example.cpp -o /tmp/eez-manhattan-example
+          /tmp/eez-manhattan-example
