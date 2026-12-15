@@ -1,0 +1,28 @@
+name: Summatory Deconvolution
+on:
+  push:
+    paths: ["daily/math/SummatoryDeconvolution.hpp", "docs/math/SummatoryDeconvolution.md", "tests/summatory_deconvolution.cpp", "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp", ".github/workflows/summatory-deconvolution.yml"]
+  pull_request:
+    paths: ["daily/math/SummatoryDeconvolution.hpp", "docs/math/SummatoryDeconvolution.md", "tests/summatory_deconvolution.cpp", "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp", ".github/workflows/summatory-deconvolution.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/summatory_deconvolution.cpp -o /tmp/eez-summatory-deconvolution
+          /tmp/eez-summatory-deconvolution
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp -o /tmp/eez-summatory-totient
+          printf '10\n' | /tmp/eez-summatory-totient > /tmp/eez-summatory-totient.actual
+          printf '32\n' | diff -u - /tmp/eez-summatory-totient.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/SummatoryDeconvolution.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-deconvolution-example
+          /tmp/eez-deconvolution-example
