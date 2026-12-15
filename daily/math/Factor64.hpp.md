@@ -144,18 +144,18 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
+  - tests/modular_square_roots.cpp
+  - tests/modular_power_orbit.cpp
+  - tests/factor64.cpp
   - daily/math/ModularSquareRoots.hpp
   - daily/math/ModularPowerOrbit.hpp
-  - tests/modular_power_orbit.cpp
-  - tests/modular_square_roots.cpp
-  - tests/factor64.cpp
   timestamp: '2026-12-16 01:10:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
-  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

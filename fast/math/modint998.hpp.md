@@ -234,9 +234,9 @@ data:
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
   - verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
-  - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
 documentation_of: fast/math/modint998.hpp
 layout: document
 title: modint998

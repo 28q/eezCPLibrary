@@ -442,6 +442,12 @@ data:
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
+  - name: fast/string
+    pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/string/PrefixLCS.hpp
+      title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
+        \u30FC\u30EB\u30D0\u30C3\u30AF"
   - name: fast/tree
     pages:
     - icon: ':heavy_check_mark:'
@@ -658,6 +664,9 @@ data:
     - icon: ':warning:'
       path: tests/polynomial_point_tree.cpp
       title: tests/polynomial_point_tree.cpp
+    - icon: ':warning:'
+      path: tests/prefix_lcs.cpp
+      title: tests/prefix_lcs.cpp
     - icon: ':warning:'
       path: tests/proximity_knapsack.cpp
       title: tests/proximity_knapsack.cpp
@@ -972,6 +981,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
+      title: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
       title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp

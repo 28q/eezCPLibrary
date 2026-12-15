@@ -221,10 +221,10 @@ data:
   timestamp: '2026-12-16 01:23:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
   - verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
-  - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
+  - verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
   - verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
+  - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
 documentation_of: fast/convolution/SetPartitions.hpp
 layout: document
 title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
