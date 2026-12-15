@@ -1,0 +1,28 @@
+name: Relaxed Convolution
+on:
+  push:
+    paths: ["daily/convolution/RelaxedConvolution.hpp", "daily/convolution/ntt998.hpp", "docs/convolution/RelaxedConvolution.md", "tests/relaxed_convolution.cpp", "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp", ".github/workflows/relaxed-convolution.yml"]
+  pull_request:
+    paths: ["daily/convolution/RelaxedConvolution.hpp", "daily/convolution/ntt998.hpp", "docs/convolution/RelaxedConvolution.md", "tests/relaxed_convolution.cpp", "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp", ".github/workflows/relaxed-convolution.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/relaxed_convolution.cpp -o /tmp/eez-relaxed-convolution
+          /tmp/eez-relaxed-convolution
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp -o /tmp/eez-relaxed-exp-lc
+          printf '4\n0 1 0 0\n' | /tmp/eez-relaxed-exp-lc > /tmp/eez-relaxed-exp.actual
+          printf '1 1 499122177 166374059\n' | diff -u - /tmp/eez-relaxed-exp.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/convolution/RelaxedConvolution.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-relaxed-convolution-example
+          /tmp/eez-relaxed-convolution-example
