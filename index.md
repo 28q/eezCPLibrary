@@ -50,6 +50,10 @@ data:
       title: daily/fps/fps998.hpp
   - name: daily/graph
     pages:
+    - icon: ':warning:'
+      path: daily/graph/ReplacementPaths.hpp
+      title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
+        \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
@@ -170,6 +174,9 @@ data:
     - icon: ':warning:'
       path: tests/lattice.cpp
       title: tests/lattice.cpp
+    - icon: ':warning:'
+      path: tests/replacement_paths.cpp
+      title: tests/replacement_paths.cpp
   verificationCategories:
   - name: .
     pages:
