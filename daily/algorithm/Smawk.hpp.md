@@ -3,13 +3,26 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: daily/convolution/ConvexKernelMin.hpp
+    title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
+      \u30EB\u6700\u5C0F\u5316\u3068 min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
   - icon: ':warning:'
+    path: tests/convex_kernel_min.cpp
+    title: tests/convex_kernel_min.cpp
+  - icon: ':warning:'
     path: tests/smawk_convex_farthest.cpp
     title: tests/smawk_convex_farthest.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+    title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
+    title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
@@ -75,12 +88,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
+  - daily/convolution/ConvexKernelMin.hpp
   - daily/geometry/ConvexFarthest.hpp
   - tests/smawk_convex_farthest.cpp
+  - tests/convex_kernel_min.cpp
   timestamp: '2026-12-16 02:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
 documentation_of: daily/algorithm/Smawk.hpp
 layout: document
 title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\

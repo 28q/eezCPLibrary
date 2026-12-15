@@ -31,6 +31,10 @@ data:
   - name: daily/convolution
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/convolution/ConvexKernelMin.hpp
+      title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
+        \u30EB\u6700\u5C0F\u5316\u3068 min-plus \u7573\u307F\u8FBC\u307F"
+    - icon: ':heavy_check_mark:'
       path: daily/convolution/RelaxedConvolution.hpp
       title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
         \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
@@ -617,6 +621,9 @@ data:
       path: tests/convex_cost_flow.cpp
       title: tests/convex_cost_flow.cpp
     - icon: ':warning:'
+      path: tests/convex_kernel_min.cpp
+      title: tests/convex_kernel_min.cpp
+    - icon: ':warning:'
       path: tests/convex_polygon_index.cpp
       title: tests/convex_polygon_index.cpp
     - icon: ':warning:'
@@ -908,6 +915,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
       title: verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+      title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
+      title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
       title: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
