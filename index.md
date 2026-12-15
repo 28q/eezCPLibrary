@@ -211,6 +211,10 @@ data:
       title: "\u6700\u5927\u30B8\u30E3\u30F3\u30D7\u5E45\u4ED8\u304D\u52D5\u7684 DAG\
         \ DP"
     - icon: ':warning:'
+      path: fast/dp/HubDAG.hpp
+      title: "\u30CF\u30D6\u3092\u901A\u308B\u8FBA\u3060\u3051\u66F4\u65B0\u3067\u304D\
+        \u308B DAG \u306E\u7D4C\u8DEF\u91CD\u307F\u548C"
+    - icon: ':warning:'
       path: fast/dp/LaminarDAG.hpp
       title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
         \u30FB\u6700\u9577\u8DEF"
@@ -323,6 +327,9 @@ data:
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
+    - icon: ':warning:'
+      path: tests/hub_dag.cpp
+      title: tests/hub_dag.cpp
     - icon: ':warning:'
       path: tests/incremental_scc_events.cpp
       title: tests/incremental_scc_events.cpp
