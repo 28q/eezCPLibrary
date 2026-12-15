@@ -108,6 +108,12 @@ data:
     - icon: ':warning:'
       path: daily/string/substring_occurrences.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
+  - name: daily/tree
+    pages:
+    - icon: ':warning:'
+      path: daily/tree/cut_forest_fold.hpp
+      title: "\u6307\u5B9A\u8FBA\u3092\u5207\u3063\u305F\u6728\u306E\u6210\u5206\u96C6\
+        \u7D04"
   - name: data-structure
     pages:
     - icon: ':warning:'
@@ -200,6 +206,9 @@ data:
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
+    - icon: ':warning:'
+      path: tests/cut_forest_fold.cpp
+      title: tests/cut_forest_fold.cpp
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
