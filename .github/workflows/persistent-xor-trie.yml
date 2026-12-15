@@ -1,0 +1,29 @@
+name: Persistent Xor Trie
+on:
+  push:
+    paths: ["daily/data-structure/PersistentXorTrie.hpp", "docs/data-structure/PersistentXorTrie.md", "tests/persistent_xor_trie.cpp", "verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp", ".github/workflows/persistent-xor-trie.yml"]
+  pull_request:
+    paths: ["daily/data-structure/PersistentXorTrie.hpp", "docs/data-structure/PersistentXorTrie.md", "tests/persistent_xor_trie.cpp", "verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp", ".github/workflows/persistent-xor-trie.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/persistent_xor_trie.cpp -o /tmp/eez-xor-test
+          /tmp/eez-xor-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp -o /tmp/eez-xor-lc
+          printf '6\n0 3\n0 8\n2 12\n1 8\n2 12\n2 3\n' | /tmp/eez-xor-lc > /tmp/eez-xor.actual
+          printf '4\n15\n0\n' | diff -u - /tmp/eez-xor.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/PersistentXorTrie.md > /tmp/eez-xor-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-xor-example.cpp -o /tmp/eez-xor-example
+          /tmp/eez-xor-example
