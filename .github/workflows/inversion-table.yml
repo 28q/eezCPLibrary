@@ -1,0 +1,28 @@
+name: Inversion Table
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/InversionTable.hpp"
+      - "docs/data-structure/inversion_table.md"
+      - "tests/inversion_table.cpp"
+      - "verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp"
+      - ".github/workflows/inversion-table.yml"
+permissions:
+  contents: read
+jobs:
+  inversion-table:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/inversion_table.cpp -o /tmp/inversion-table
+          /tmp/inversion-table
+          sed -n '/^```cpp$/,/^```$/p' docs/data-structure/inversion_table.md | sed '1d;$d' > /tmp/inversion-table-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/inversion-table-example.cpp -o /tmp/inversion-table-example
+          /tmp/inversion-table-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp -o /tmp/inversion-table-adapter
+          printf '4 2\n3 3 1 2\n0 4\n1 3\n' | /tmp/inversion-table-adapter > /tmp/inversion-table-actual
+          printf '4\n1\n' | diff - /tmp/inversion-table-actual
