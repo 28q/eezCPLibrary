@@ -484,6 +484,9 @@ data:
   - name: fast/string
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/string/PalindromeDeque.hpp
+      title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
+    - icon: ':heavy_check_mark:'
       path: fast/string/PrefixLCS.hpp
       title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
         \u30FC\u30EB\u30D0\u30C3\u30AF"
@@ -697,6 +700,9 @@ data:
     - icon: ':warning:'
       path: tests/online_rectangle.cpp
       title: tests/online_rectangle.cpp
+    - icon: ':warning:'
+      path: tests/palindrome_deque.cpp
+      title: tests/palindrome_deque.cpp
     - icon: ':warning:'
       path: tests/parametric_closure.cpp
       title: tests/parametric_closure.cpp
@@ -1083,6 +1089,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
+      title: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
       title: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
