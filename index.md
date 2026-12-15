@@ -106,6 +106,10 @@ data:
   - name: daily/fps
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/fps/GeometricPolynomial.hpp
+      title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
+        \u9805\u5F0F\u88DC\u9593"
+    - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':warning:'
@@ -607,6 +611,9 @@ data:
       path: tests/functional_graph_fold.cpp
       title: tests/functional_graph_fold.cpp
     - icon: ':warning:'
+      path: tests/geometric_polynomial.cpp
+      title: tests/geometric_polynomial.cpp
+    - icon: ':warning:'
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
     - icon: ':warning:'
@@ -885,11 +892,17 @@ data:
       path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
