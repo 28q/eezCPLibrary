@@ -1,0 +1,22 @@
+name: Two-SAT assumptions
+on:
+  pull_request:
+    paths:
+      - "daily/logic/twosat_assumptions.hpp"
+      - "tests/twosat_assumptions.cpp"
+      - ".github/workflows/twosat-assumptions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  twosat-assumptions:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/twosat_assumptions.cpp -o /tmp/twosat
+          /tmp/twosat
