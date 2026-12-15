@@ -1,0 +1,33 @@
+name: Power Rope
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/PowerRope.hpp"
+      - "docs/data-structure/power_rope.md"
+      - "tests/power_rope.cpp"
+      - "verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp"
+      - "verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp"
+      - ".github/workflows/power-rope.yml"
+permissions:
+  contents: read
+jobs:
+  power-rope:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/power_rope.cpp -o /tmp/power-rope
+          /tmp/power-rope
+          sed -n '/^```cpp$/,/^```$/p' docs/data-structure/power_rope.md | sed '1d;$d' > /tmp/power-rope-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/power-rope-doc.cpp -o /tmp/power-rope-doc
+          /tmp/power-rope-doc
+          for name in range-set-range-composite point-set-range-composite-large-array; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-$name.test.cpp -o /tmp/rope-$name
+          done
+          printf '2 2\n2 1\n3 2\n1 0 2 1\n1 0 1 1\n' | /tmp/rope-range-set-range-composite > /tmp/rope-small.out
+          printf '11\n3\n' | diff - /tmp/rope-small.out
+          printf '8 2\n0 7 3 4\n1 0 8 2\n' | /tmp/rope-point-set-range-composite-large-array > /tmp/rope-large.out
+          printf '10\n' | diff - /tmp/rope-large.out
