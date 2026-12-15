@@ -1,0 +1,51 @@
+---
+title: 同じ終点への短い歩道を順に列挙 (KShortestWalk)
+documentation_of: ../../daily/graph/KShortestWalk.hpp
+---
+
+終点を固定して有向グラフを前処理すると、
+任意の始点からの歩道を、短いものから必要な件数だけ取り出せます。
+頂点や辺を繰り返す歩道を許し、辺 ID の列が違えば別々に数えます。
+平行辺、自己ループ、重み 0 も使えます。
+
+```cpp
+#include "daily/graph/KShortestWalk.hpp"
+
+int main() {
+    using eez::daily::KShortestWalk;
+    std::vector<KShortestWalk::Edge> edges;
+    edges.push_back({0, 2, 3});
+    edges.push_back({1, 2, 1});
+    edges.push_back({0, 1, 1});
+    KShortestWalk index(3, std::move(edges), 2);
+    auto from0 = index.enumerate(0);
+    auto from1 = index.enumerate(1);
+    auto a = from0.next(), b = from1.next();
+    if (!a || !b || a->cost != 2 || b->cost != 1) return 1;
+    return from0.edge_ids(a->handle) != std::vector<int>{2, 1};
+}
+```
+
+## API
+
+型名は `eez::daily::KShortestWalk` です。頂点番号・辺 ID は 0 始まりです。
+`Edge` は `from, to, weight` を持ち、重みは符号なし 64 bit 整数です。
+
+- `KShortestWalk(n, edges, t)`: 静的な有向グラフと終点 t を渡します。
+- `enumerate(s) const`: 始点 s 用の独立した列挙器を返します。
+  列挙器を使っている間は元のインデックスを変更・移動・破棄しないでください。
+- 列挙器の `next()`: 次の歩道の `cost` と `handle` を返します。
+  残っていなければ `std::nullopt` です。同じコストの順番は指定しません。
+- 列挙器の `edge_ids(handle) const`: 取り出した歩道を辺 ID の列として復元します。
+  ハンドルは取得した列挙器に属し、その後に `next()` を呼んでも使えます。
+
+始点と終点が同じなら空の歩道も数えます。一度終点を通ったあと、別の辺を経由して
+再び終点に戻る歩道も対象です。コストが `UINT64_MAX` を超える歩道だけは列挙せず、
+ちょうど `UINT64_MAX` のコストは有効です。
+
+[Eppstein の方法](https://www.ics.uci.edu/~eppstein/pubs/Epp-SJC-98.pdf)に従い、
+最短路木の辺と、それ以外の辺への寄り道に分けます。
+寄り道の候補を永続左偏木で共有し、列挙器ではコストの優先度付きキューで扱います。
+前処理は O((N+M) log(N+M+1))、領域は O(N+M+N log(M+1))。
+先頭 K 件の列挙に O(K log(K+1)) 時間・O(K) 追加領域を使います。
+辺列の復元は実際の辺数に比例し、呼び出すまで辺列を保存しません。
