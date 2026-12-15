@@ -1,0 +1,29 @@
+name: Black Box Determinant
+on:
+  pull_request:
+    paths:
+      - "fast/linear-algebra/BlackBoxDeterminant.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/linear-algebra/black_box_determinant.md"
+      - "tests/black_box_determinant.cpp"
+      - "verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp"
+      - ".github/workflows/black-box-determinant.yml"
+permissions:
+  contents: read
+jobs:
+  black-box-determinant:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/black_box_determinant.cpp -o /tmp/black-box-determinant
+          /tmp/black-box-determinant
+          sed -n '/^```cpp$/,/^```$/p' docs/linear-algebra/black_box_determinant.md | sed '1d;$d' > /tmp/black-box-determinant-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/black-box-determinant-example.cpp -o /tmp/black-box-determinant-example
+          /tmp/black-box-determinant-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp -o /tmp/black-box-determinant-adapter
+          printf '2 2\n0 0 2\n1 1 3\n' | /tmp/black-box-determinant-adapter > /tmp/black-box-determinant-actual
+          printf '6\n' | diff - /tmp/black-box-determinant-actual
