@@ -1,0 +1,28 @@
+name: Eertree
+on:
+  push:
+    paths: ["daily/string/Eertree.hpp", "docs/string/Eertree.md", "tests/eertree.cpp", "verify/verify-yosupo-string/yosupo-eertree.test.cpp", ".github/workflows/eertree.yml"]
+  pull_request:
+    paths: ["daily/string/Eertree.hpp", "docs/string/Eertree.md", "tests/eertree.cpp", "verify/verify-yosupo-string/yosupo-eertree.test.cpp", ".github/workflows/eertree.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/eertree.cpp -o /tmp/eez-eertree
+          /tmp/eez-eertree
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-string/yosupo-eertree.test.cpp -o /tmp/eez-eertree-lc
+          printf 'aba\n' | /tmp/eez-eertree-lc > /tmp/eez-eertree.actual
+          printf '3\n-1 0\n-1 0\n2 1\n1 2 3\n' | diff -u - /tmp/eez-eertree.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/string/Eertree.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-eertree-example
+          /tmp/eez-eertree-example

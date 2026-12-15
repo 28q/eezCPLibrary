@@ -16,7 +16,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | アルゴリズム | [Rollback Mo](docs/algorithm/RollbackMo.md)・[有効期間付きイベントのオフライン実行](docs/algorithm/OfflineLifetimes.md) | — |
 | 最適化 | [重み付き Slope Trick](docs/optimization/WeightedSlopeTrick.md) | — |
 | 数論 | [加法半群](docs/math/additive_semigroup.md)（[`daily/math/additive_semigroup.hpp`](daily/math/additive_semigroup.hpp)） | [`fast/math/modint998.hpp`](fast/math/modint998.hpp) |
-| 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md)・[動的重み付き Aho–Corasick](docs/string/weighted_aho_corasick.md) | — |
+| 文字列 | [部分文字列の窓内出現検索](docs/string/substring_occurrences.md)・[動的重み付き Aho–Corasick](docs/string/weighted_aho_corasick.md)・[回文木と回文分割](docs/string/Eertree.md) | — |
 | DP 最適化 | [階段型 Monge 下側包絡](docs/dp/staircase_monge_envelope.md) | [最大ジャンプ幅付き動的 DAG DP](docs/dp/bounded_jump_dag_dp.md) |
 | 木 | [指定辺を切った木の成分集約](docs/tree/cut_forest_fold.md) | — |
 | 論理 | [仮定付き 2-SAT の一括判定](docs/logic/twosat_assumptions.md) | — |
