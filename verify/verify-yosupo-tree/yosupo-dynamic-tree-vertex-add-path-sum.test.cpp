@@ -1,7 +1,6 @@
 #define PROBLEM "https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum"
 #include "../../fast/tree/PathActionForest.hpp"
 #include <iostream>
-constexpr long long mod=998244353;
 struct Ops{
  using value_type=long long; using tag_type=long long;
  long long identity()const{return 0;}long long combine(long long a,long long b)const{return a+b;}
