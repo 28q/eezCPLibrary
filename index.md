@@ -165,6 +165,10 @@ data:
   - name: daily/math
     pages:
     - icon: ':heavy_check_mark:'
+      path: daily/math/BoundedRationalNeighbors.hpp
+      title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
+        \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
+    - icon: ':heavy_check_mark:'
       path: daily/math/FloorWordFold.hpp
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
@@ -399,6 +403,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_jump_dag_dp.cpp
       title: tests/bounded_jump_dag_dp.cpp
+    - icon: ':warning:'
+      path: tests/bounded_rational_neighbors.cpp
+      title: tests/bounded_rational_neighbors.cpp
     - icon: ':warning:'
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
@@ -675,6 +682,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
+      title: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
