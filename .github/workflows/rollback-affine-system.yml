@@ -1,0 +1,22 @@
+name: Rollback affine system
+on:
+  pull_request:
+    paths:
+      - "daily/math/rollback_affine_system.hpp"
+      - "tests/rollback_affine_system.cpp"
+      - ".github/workflows/rollback-affine-system.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  rollback-affine-system:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/rollback_affine_system.cpp -o /tmp/affine
+          /tmp/affine
