@@ -1,0 +1,28 @@
+name: Separable Rectangle Sum
+on:
+  push:
+    paths: ["daily/data-structure/SeparableRectangleSum.hpp", "daily/convolution/ntt998.hpp", "docs/data-structure/SeparableRectangleSum.md", "tests/separable_rectangle_sum.cpp", "verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp", ".github/workflows/separable-rectangle-sum.yml"]
+  pull_request:
+    paths: ["daily/data-structure/SeparableRectangleSum.hpp", "daily/convolution/ntt998.hpp", "docs/data-structure/SeparableRectangleSum.md", "tests/separable_rectangle_sum.cpp", "verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp", ".github/workflows/separable-rectangle-sum.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/separable_rectangle_sum.cpp -o /tmp/eez-separable-rectangle-sum
+          /tmp/eez-separable-rectangle-sum
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp -o /tmp/eez-static-rectangle-lc
+          printf '1 3\n1 1 5 4 7\n0 0 6 5\n2 2 4 3\n5 0 8 10\n' | /tmp/eez-static-rectangle-lc > /tmp/eez-static-rectangle.actual
+          printf '84\n14\n0\n' | diff -u - /tmp/eez-static-rectangle.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/SeparableRectangleSum.md > /tmp/example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/example.cpp -o /tmp/eez-separable-rectangle-example
+          /tmp/eez-separable-rectangle-example
