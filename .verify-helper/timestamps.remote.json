@@ -57,6 +57,7 @@
 "verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp": "2026-12-16 02:03:40 +0900",
 "verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp": "2026-12-16 00:05:54 +0900",
 "verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp": "2026-12-16 02:05:10 +0900",
+"verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp": "2026-12-16 02:45:47 +0900",
 "verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp": "2026-12-16 02:29:49 +0900",
 "verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp": "2026-12-16 00:29:42 +0900",
 "verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp": "2026-12-16 00:26:09 +0900",
