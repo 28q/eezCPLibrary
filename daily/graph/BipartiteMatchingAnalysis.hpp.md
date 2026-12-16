@@ -152,14 +152,14 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatchingAnalysis.hpp
   requiredBy:
-  - tests/bipartite_edge_coloring.cpp
-  - tests/bipartite_matching_analysis.cpp
   - daily/graph/BipartiteEdgeColoring.hpp
+  - tests/bipartite_matching_analysis.cpp
+  - tests/bipartite_edge_coloring.cpp
   timestamp: '2026-12-15 23:37:24+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+  - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
 documentation_of: daily/graph/BipartiteMatchingAnalysis.hpp
 layout: document
 title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\u8FBA\

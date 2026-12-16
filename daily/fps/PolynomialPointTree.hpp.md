@@ -169,8 +169,8 @@ data:
   timestamp: '2026-12-16 00:53:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
+  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
 documentation_of: daily/fps/PolynomialPointTree.hpp
 layout: document
 title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"

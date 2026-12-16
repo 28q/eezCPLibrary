@@ -253,8 +253,8 @@ data:
   timestamp: '2026-12-16 22:58:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
+  - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
 documentation_of: fast/graph/ForestPartition.hpp
 layout: document
 title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\u304D\

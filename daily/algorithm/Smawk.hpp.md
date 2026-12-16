@@ -6,16 +6,25 @@ data:
     path: daily/convolution/ConvexKernelMin.hpp
     title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
       \u30EB\u6700\u5C0F\u5316\u3068 min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: daily/dp/CausalMongeDP.hpp
+    title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
   - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
+  - icon: ':warning:'
+    path: tests/causal_monge_dp.cpp
+    title: tests/causal_monge_dp.cpp
   - icon: ':warning:'
     path: tests/convex_kernel_min.cpp
     title: tests/convex_kernel_min.cpp
   - icon: ':warning:'
     path: tests/smawk_convex_farthest.cpp
     title: tests/smawk_convex_farthest.cpp
+  - icon: ':warning:'
+    path: verify/custom/causal_monge_dp.cpp
+    title: verify/custom/causal_monge_dp.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
@@ -88,16 +97,19 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
-  - tests/convex_kernel_min.cpp
-  - tests/smawk_convex_farthest.cpp
-  - daily/geometry/ConvexFarthest.hpp
+  - daily/dp/CausalMongeDP.hpp
   - daily/convolution/ConvexKernelMin.hpp
+  - daily/geometry/ConvexFarthest.hpp
+  - tests/causal_monge_dp.cpp
+  - tests/smawk_convex_farthest.cpp
+  - tests/convex_kernel_min.cpp
+  - verify/custom/causal_monge_dp.cpp
   timestamp: '2026-12-16 02:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
-  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
 documentation_of: daily/algorithm/Smawk.hpp
 layout: document
 title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\

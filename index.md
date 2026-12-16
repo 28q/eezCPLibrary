@@ -108,6 +108,9 @@ data:
   - name: daily/dp
     pages:
     - icon: ':warning:'
+      path: daily/dp/CausalMongeDP.hpp
+      title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
+    - icon: ':warning:'
       path: daily/dp/staircase_monge_envelope.hpp
       title: "\u968E\u6BB5\u578B Monge \u4E0B\u5074\u5305\u7D61"
   - name: daily
@@ -911,6 +914,9 @@ data:
       path: tests/cardinality_path_matching.cpp
       title: tests/cardinality_path_matching.cpp
     - icon: ':warning:'
+      path: tests/causal_monge_dp.cpp
+      title: tests/causal_monge_dp.cpp
+    - icon: ':warning:'
       path: tests/certified_arborescence.cpp
       title: tests/certified_arborescence.cpp
     - icon: ':warning:'
@@ -1395,6 +1401,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/cactus_path_fold.cpp
       title: verify/custom/cactus_path_fold.cpp
+    - icon: ':warning:'
+      path: verify/custom/causal_monge_dp.cpp
+      title: verify/custom/causal_monge_dp.cpp
     - icon: ':warning:'
       path: verify/custom/directed_vertex_failure_scc.cpp
       title: verify/custom/directed_vertex_failure_scc.cpp
