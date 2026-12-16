@@ -131,6 +131,10 @@ data:
       path: daily/fps/HermitePointTree.hpp
       title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':heavy_check_mark:'
+      path: daily/fps/NewtonBasisPlan.hpp
+      title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\
+        \u4E92\u5909\u63DB"
+    - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':warning:'
@@ -1091,6 +1095,9 @@ data:
       path: tests/negative_edge_sssp.cpp
       title: tests/negative_edge_sssp.cpp
     - icon: ':warning:'
+      path: tests/newton_basis_plan.cpp
+      title: tests/newton_basis_plan.cpp
+    - icon: ':warning:'
       path: tests/nimber64.cpp
       title: tests/nimber64.cpp
     - icon: ':warning:'
@@ -1500,6 +1507,15 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
       title: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
+      title: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
+      title: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
+      title: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
       title: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
