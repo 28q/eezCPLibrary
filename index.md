@@ -523,6 +523,10 @@ data:
       title: "\u96E2\u6563\u56E0\u5B50\u306E\u6D88\u53BB\u3068\u4E00\u56E0\u5B50\u5DEE\
         \u3057\u66FF\u3048"
     - icon: ':warning:'
+      path: fast/dp/HierarchicalDAG.hpp
+      title: "\u5206\u5272\u6728\u3067\u5B9A\u307E\u308B\u4F4E\u30E9\u30F3\u30AF\u52D5\
+        \u7684 DAG"
+    - icon: ':warning:'
       path: fast/dp/HubDAG.hpp
       title: "\u30CF\u30D6\u3092\u901A\u308B\u8FBA\u3060\u3051\u66F4\u65B0\u3067\u304D\
         \u308B DAG \u306E\u7D4C\u8DEF\u91CD\u307F\u548C"
@@ -1053,6 +1057,9 @@ data:
     - icon: ':warning:'
       path: tests/hessenberg.cpp
       title: tests/hessenberg.cpp
+    - icon: ':warning:'
+      path: tests/hierarchical_dag.cpp
+      title: tests/hierarchical_dag.cpp
     - icon: ':warning:'
       path: tests/hub_dag.cpp
       title: tests/hub_dag.cpp
