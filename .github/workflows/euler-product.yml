@@ -1,0 +1,34 @@
+name: Euler Product
+on:
+  pull_request:
+    paths:
+      - "fast/fps/EulerProduct.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/euler_product.md"
+      - "tests/euler_product.cpp"
+      - "verify/verify-yosupo-other/yosupo-partition-function.test.cpp"
+      - "verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp"
+      - ".github/workflows/euler-product.yml"
+permissions:
+  contents: read
+jobs:
+  euler-product:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/euler_product.cpp -o /tmp/euler-product
+          /tmp/euler-product
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/euler_product.md | sed '1d;$d' > /tmp/euler-product-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/euler-product-doc.cpp -o /tmp/euler-product-doc
+          /tmp/euler-product-doc
+          for name in partition-function sharp-p-subset-sum; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-$name.test.cpp -o /tmp/$name-production
+          done
+          printf '3\n' | /tmp/partition-function-production > /tmp/euler-product-part.out
+          printf '1 1 2 3\n' | diff - /tmp/euler-product-part.out
+          printf '2 3\n1 2\n' | /tmp/sharp-p-subset-sum-production > /tmp/euler-product-subset.out
+          printf '1 1 1\n' | diff - /tmp/euler-product-subset.out
