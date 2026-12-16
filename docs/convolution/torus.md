@@ -35,7 +35,7 @@ int main() {
 
 2 冪の軸はビット反転と radix-2 DIT、残る長さ 64 以下の軸は直接 DFT、それより長い軸は Bluestein 法。整数の二項式で $ij=\binom i2+\binom{j+1}2-\binom{j-i+1}2$ と分離するので、偶数長でも原始根の平方根や「半分の指数」への除算は不要。前後の chirp を掛け、畳み込みは長さの 2 倍程度に詰めて 3 素数の NTT で求める。各出力係数の整数和は高々 $2^{20}(p-1)^2<PQR$（$P=998244353,Q=1004535809,R=469762049$）。従って 3 剰余から一意に復元して法 $p$ に還元できる。
 
-1 回の変換時間は $O(N(1+\sum_i c_i))$。長さ 1 を除き、2 冪または Bluestein の軸は $c_i=\log d_i$、直接 DFT の軸は $c_i=d_i$。軸の表作成は直接の場合 $O(d_i^2)$、Bluestein では $O(d_i\log d_i)$、2 冪なら $O(d_i+\log d_i\log p)$（他に軸根の計算）。表・作業領域は合わせて $O(N)$（直接用の表は $d_i\le64$）。 `multiply` は変換 3 回、`power` は変換 2 回＋ $O(N\log(k+1))$、`solve` は最大 3 回＋ $O(N\log p)$。
+1 回の変換時間は $O(N(1+\sum_i c_i))$。長さ 1 を除き、2 冪または Bluestein の軸は $c_i=\log d_i$、直接 DFT の軸は $c_i=d_i$。軸の表作成は直接の場合 $O(d_i^2)$、Bluestein では $O(d_i\log d_i)$、2 冪なら $O(d_i+\log d_i\log p)$（他に軸根の計算）。表・作業領域は合わせて $O(N)$（直接用の表は $d_i\le64$）。 `multiply` は変換 3 回、`power` は変換 2 回＋ $O(N\log k)$、`solve` は最大 3 回＋ $O(N\log p)$。
 
 ## 検証・計測
 

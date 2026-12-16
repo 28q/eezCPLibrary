@@ -42,7 +42,7 @@ n>0 の順序付き個数は C+A、標準形の個数は (C+A+D)/2 です。
 
 前処理時間には `Factor64.hpp` による素因数分解が含まれます。構築後の個数計算は固定64ビット整数平方根
 （最大32反復）のみです。列挙は `ModularSquareRoots.hpp` と Cornacchia 法で各素数を処理する時間、
-および O(C log(C+1)) 時間・O(C) 作業メモリを使います。
+および O(C log C) 時間・O(C) 作業メモリを使います。
 乗算の中間値には GCC / Clang の符号付き128ビット整数拡張を使います。
 
 検証：[Represent A Number As Two Square Sum](https://judge.yosupo.jp/problem/two_square_sum)。

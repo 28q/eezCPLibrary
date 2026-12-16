@@ -1,4 +1,7 @@
-# 長方形行列のパーマネント
+---
+title: 長方形行列のパーマネント
+documentation_of: ../../daily/linear-algebra/RectangularPermanent.hpp
+---
 
 `daily/linear-algebra/RectangularPermanent.hpp` は、各行から相異なる列を
 1本ずつ選ぶ全方法について、選んだ成分の積を足し合わせます。

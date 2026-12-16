@@ -1,4 +1,7 @@
-# 一次剰余列の順位・最小値
+---
+title: 一次剰余列の順位・最小値
+documentation_of: ../../daily/math/AffineResidueIndex.hpp
+---
 
 `daily/math/AffineResidueIndex.hpp` は、列を生成せずに
 `r_i = (a*i+b) mod m`（`0 <= i < n`）の値と順位を調べます。
@@ -16,8 +19,8 @@
   `{first, period, count}` で返します。添字は `first+j*period`（`0<=j<count`）。
   一致がなければ `nullopt`。引数を法で再正規化しません。
 
-前処理と追加領域は O(1)。最小値・順位・出現は O(log(m+1))、
-第 k 要素は O(log²(m+1)) です。
+前処理と追加領域は O(1)。最小値・順位・出現は O(log m)、
+第 k 要素は O(log² m) です。
 
 順位は、切片に `m-t` を足した前後で床の値が1増える添字を
 床関数の和の差で数えます。出現添字は一次合同式の解です。

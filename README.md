@@ -2,6 +2,23 @@
 
 C++ の競技プログラミングライブラリ。短くて普段使いしやすい実装は `daily/<category>/`、速度特化・専門機能の実装は `fast/<category>/` にあります。`daily/` は `fast/` に依存しません。
 
+## [問題から探す](https://28q.github.io/eezCPLibrary/)
+
+やりたい操作や略称を入力すると、例題・解き方・主な計算量を一覧で比較できます。
+空白区切りは AND 検索です。関数の全引数や実装まで探すときは「全文」に切り替えてください。
+
+| 問題 | 選び方 |
+| --- | --- |
+| [予約の追加・取消し](https://28q.github.io/eezCPLibrary/?q=区間スケジューリング) | 最大件数なら DynamicIntervalScheduling。報酬があるなら、長さが短い場合は BoundedJumpDAGDP、区間が交差しない場合は LaminarDAG。 |
+| [辺を消してもつながるか](https://28q.github.io/eezCPLibrary/?q=辺削除+連結) | 独立な 2 辺故障は EdgeCutIndex。変更が残る場合、時刻が既知なら OfflineLifetimes、オンラインなら DynamicComponents。 |
+| [区間の k 番目](https://28q.github.io/eezCPLibrary/?q=区間+k番目) | 挿入・削除がある列は DynamicWaveletMatrix。区間の値を数えるだけなら range_freq も使えます。 |
+| [線形漸化式](https://28q.github.io/eezCPLibrary/?q=線形漸化式) | 1 項なら daily の linear_recurrence、同じ区間の連続項を初期値だけ変えて求めるなら RecurrenceWindow。 |
+
+計算量は漸近表記です。空入力の定数コストを省き、対数は少なくとも 1 と読みます。
+グラフでは特記がなければ N は頂点数、M は辺数です。期待・償却・合計の区別や前処理の条件は各解説に記載しています。
+
+## カテゴリから探す
+
 新しいコードでは下表のパスを使ってください。従来のパスからの `#include` も互換ヘッダで引き続き使えます。
 
 | 用途 | 普段使い（`daily/`） | 速度特化・専門機能（`fast/`） |

@@ -1,4 +1,7 @@
-# 乗法的関数の商列累積和
+---
+title: 乗法的関数の商列累積和
+documentation_of: ../../daily/math/MultiplicativeFloorTable.hpp
+---
 
 `daily/math/MultiplicativeFloorTable.hpp` は、
 固定した N に対する全ての異なる `floor(N/i)` で乗法的関数の累積和を求めます。

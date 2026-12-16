@@ -55,6 +55,6 @@ int main() {
 [Hassin・Tamir](https://www.tau.ac.il/~hassin/diameter_95.pdf)。
 
 指定頂点の重複除去を除き、N 頂点、M 辺、K 個の異なる指定頂点に対し、
-時間 O(K(N+M) log(N+M+1) + NK log(K+1) + MK)、
+時間 O(K(N+M) log(N+M) + NK log K + MK)、
 領域 O(NK+N+M) です。GCC / Clang の非標準 128 bit 整数を使いますが、
 SIMD は不要です。

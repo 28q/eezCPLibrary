@@ -61,10 +61,10 @@ int main() {
 点のない行は、どの問い合わせにも数えられない列 n として扱います。
 各問い合わせでは行 `>= l`、列 `< r` の密度点を数えて `r-l` から引きます。
 
-比較器の 1 呼び出しを定数時間とすると、前処理は `O(n log²(n+1))`、
-問い合わせは `O(log(n+1))` です。
+比較器の 1 呼び出しを定数時間とすると、前処理は `O(n log² n)`、
+問い合わせは `O(log n)` です。
 構築の作業領域は線形です。保持する索引は
-`O((n/64+1) log(n+1))` 個の 64 bit ブロックまたは prefix カウンターで、
+`O((n/64+1) log n)` 個の 64 bit ブロックまたは prefix カウンターで、
 元の列や密な行列は保持しません。
 
 [Library Checker: Static Range LIS Query](https://judge.yosupo.jp/problem/static_range_lis_query)

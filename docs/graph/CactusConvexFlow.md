@@ -1,4 +1,7 @@
-# カクタス上の凸費用フロー
+---
+title: カクタス上の凸費用フロー
+documentation_of: ../../daily/graph/CactusConvexFlow.hpp
+---
 
 `daily/graph/CactusConvexFlow.hpp` は、
 各辺の流量に上下限と凸区分線形費用がある整数フローを解きます。

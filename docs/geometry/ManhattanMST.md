@@ -17,7 +17,7 @@ documentation_of: ../../daily/geometry/ManhattanMST.hpp
 - `manhattan_mst(points)`：最小全域木の辺列 `edges` と、その重みの合計 `weight` を返します。
   空入力と1点では辺なし、重み0です。合計も `__uint128_t` を使います。
 
-両方とも `std::span<const ManhattanPoint>` を受け取り、時間 O(n log(n+1))、メモリ O(n) です。
+両方とも `std::span<const ManhattanPoint>` を受け取り、時間 O(n log n)、メモリ O(n) です。
 符号付き128ビットに拡張してから座標を回転・変形するため、64ビット座標の端点も扱えます。
 GCC / Clang の128ビット整数拡張を使いますが、SIMDは不要です。
 

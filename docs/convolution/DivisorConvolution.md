@@ -1,4 +1,7 @@
-# 約数変換・GCD / LCM 畳み込み
+---
+title: 約数変換・GCD / LCM 畳み込み
+documentation_of: ../../daily/convolution/DivisorConvolution.hpp
+---
 
 ## API
 

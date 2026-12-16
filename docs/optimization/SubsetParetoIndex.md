@@ -1,4 +1,7 @@
-# 符号付き 0/1 ナップサック
+---
+title: 符号付き 0/1 ナップサック
+documentation_of: ../../daily/optimization/SubsetParetoIndex.hpp
+---
 
 `daily/optimization/SubsetParetoIndex.hpp` は、同じ品物集合に対し
 容量だけを変える 0/1 ナップサックを解きます。
