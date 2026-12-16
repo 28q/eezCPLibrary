@@ -1581,5 +1581,11 @@
     "how": "各頂点の入出力ベクトルと境界行列で辺族を表す。set_gate でまとめて変更し、paths は固定始点、dp は各頂点の seed を使う。単辺の任意編集は不可。",
     "cost": "ランク K、根から葉までの最大段数 H で構築 O(NK³)、編集 O(HK³)、照会 O(HK²)。偏ると H=N",
     "tags": "低ランク DAG 動的DP 区間分割 経路 半環 非可換"
+  },
+  "daily/dp/CausalMongeDP.hpp": {
+    "problem": "過去の DP 値に依存する Monge 遷移を順番に解きたい",
+    "how": "固定遷移費用 cost と確定済みの DP 値から作る row_weight を渡す。最適値と最左の遷移元を返す。",
+    "cost": "状態 N 個に対し費用評価 O(N)、補助領域 O(N)",
+    "tags": "Monge モンジュ 三角 DP 最適化 Galil Park SMAWK Frog3"
   }
 }
