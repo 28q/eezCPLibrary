@@ -1,0 +1,28 @@
+name: Convex surd lattice index
+on:
+  push:
+    paths: ["daily/geometry/ConvexSurdLatticeIndex.hpp", "daily/math/QuadraticSurdFloorMoments.hpp", "docs/geometry/ConvexSurdLatticeIndex.md", "tests/convex_surd_lattice_index.cpp", "verify/custom/convex_surd_lattice_index.cpp", ".github/workflows/convex-surd-lattice-index.yml"]
+  pull_request:
+    paths: ["daily/geometry/ConvexSurdLatticeIndex.hpp", "daily/math/QuadraticSurdFloorMoments.hpp", "docs/geometry/ConvexSurdLatticeIndex.md", "tests/convex_surd_lattice_index.cpp", "verify/custom/convex_surd_lattice_index.cpp", ".github/workflows/convex-surd-lattice-index.yml"]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact integer backend
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/convex_surd_lattice_index.cpp -o /tmp/lattice-index-test
+          /tmp/lattice-index-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/convex_surd_lattice_index.cpp -o /tmp/lattice-index-adapter
+          diff -u <(printf "4 2 2\n2\n1 0\n") <(printf "2 4 0 2 2\n0 0 1 0 0 1\n0 1 1 0 0 1\n0 1 1 0 1 1\n0 0 1 0 1 1\n0 1 0\n1 2\n" | /tmp/lattice-index-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/geometry/ConvexSurdLatticeIndex.md > /tmp/lattice-index-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/lattice-index-example.cpp -o /tmp/lattice-index-example
+          /tmp/lattice-index-example
