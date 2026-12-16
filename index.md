@@ -572,6 +572,9 @@ data:
       path: fast/fps/EulerEquation.hpp
       title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
     - icon: ':heavy_check_mark:'
+      path: fast/fps/EulerProduct.hpp
+      title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
+    - icon: ':heavy_check_mark:'
       path: fast/fps/GeometricSum.hpp
       title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
         \u7B97"
@@ -1012,6 +1015,9 @@ data:
     - icon: ':warning:'
       path: tests/euler_equation.cpp
       title: tests/euler_equation.cpp
+    - icon: ':warning:'
+      path: tests/euler_product.cpp
+      title: tests/euler_product.cpp
     - icon: ':warning:'
       path: tests/euler_trail_cover.cpp
       title: tests/euler_trail_cover.cpp
@@ -1886,8 +1892,14 @@ data:
       path: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
       title: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
+      title: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
       title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
+      title: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
       title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
