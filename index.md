@@ -534,6 +534,9 @@ data:
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\
         \u30FB\u9006\u7D1A\u6570"
     - icon: ':heavy_check_mark:'
+      path: fast/fps/EulerEquation.hpp
+      title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
+    - icon: ':heavy_check_mark:'
       path: fast/fps/PolyEuclid.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
         \u6709\u7406\u5FA9\u5143"
@@ -933,6 +936,9 @@ data:
     - icon: ':warning:'
       path: tests/euler_completion.cpp
       title: tests/euler_completion.cpp
+    - icon: ':warning:'
+      path: tests/euler_equation.cpp
+      title: tests/euler_equation.cpp
     - icon: ':warning:'
       path: tests/euler_trail_cover.cpp
       title: tests/euler_trail_cover.cpp
@@ -1440,6 +1446,9 @@ data:
       path: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1457,6 +1466,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
