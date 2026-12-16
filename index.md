@@ -452,6 +452,10 @@ data:
   - name: fast/convolution
     pages:
     - icon: ':heavy_check_mark:'
+      path: fast/convolution/Convolution64.hpp
+      title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\
+        \u307F"
+    - icon: ':heavy_check_mark:'
       path: fast/convolution/ResidueProduct.hpp
       title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\
         \u7F6E"
@@ -927,6 +931,9 @@ data:
     - icon: ':warning:'
       path: tests/convex_polygon_index.cpp
       title: tests/convex_polygon_index.cpp
+    - icon: ':warning:'
+      path: tests/convolution64.cpp
+      title: tests/convolution64.cpp
     - icon: ':warning:'
       path: tests/cut_forest_fold.cpp
       title: tests/cut_forest_fold.cpp
@@ -1411,6 +1418,12 @@ data:
       title: example.test.cpp
   - name: verify/verify-yosupo-convolution
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
+      title: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp
+      title: verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
       title: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
