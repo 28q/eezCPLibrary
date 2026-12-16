@@ -63,8 +63,8 @@ data:
   isVerificationFile: false
   path: daily/math/maximal_minors.hpp
   requiredBy:
-  - tests/arborescence.cpp
   - daily/graph/arborescence_weights.hpp
+  - tests/arborescence.cpp
   timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

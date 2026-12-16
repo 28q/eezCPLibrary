@@ -682,6 +682,9 @@ data:
       title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
         \u7D22\u5F15"
     - icon: ':heavy_check_mark:'
+      path: fast/math/QuotientAlgebra.hpp
+      title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"
+    - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: modint998
   - name: fast/optimization
@@ -1149,6 +1152,9 @@ data:
     - icon: ':warning:'
       path: tests/quadratic_surd_floor_moments.cpp
       title: tests/quadratic_surd_floor_moments.cpp
+    - icon: ':warning:'
+      path: tests/quotient_algebra.cpp
+      title: tests/quotient_algebra.cpp
     - icon: ':warning:'
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
@@ -1690,6 +1696,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
       title: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
+      title: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
+      title: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
