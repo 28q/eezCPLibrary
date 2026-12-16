@@ -423,6 +423,10 @@ data:
       title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
         \u307F (TreeDistanceConvolution)"
     - icon: ':warning:'
+      path: daily/tree/TreeMatchingProfile.hpp
+      title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F\
+        \u30DE\u30C3\u30C1\u30F3\u30B0"
+    - icon: ':warning:'
       path: daily/tree/TreePathCoverageIndex.hpp
       title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
         \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
@@ -1287,6 +1291,9 @@ data:
       path: tests/tree_distance_convolution.cpp
       title: tests/tree_distance_convolution.cpp
     - icon: ':warning:'
+      path: tests/tree_matching_profile.cpp
+      title: tests/tree_matching_profile.cpp
+    - icon: ':warning:'
       path: tests/tree_path_coverage_index.cpp
       title: tests/tree_path_coverage_index.cpp
     - icon: ':warning:'
@@ -1366,6 +1373,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/subset_pareto_index.cpp
       title: verify/custom/subset_pareto_index.cpp
+    - icon: ':warning:'
+      path: verify/custom/tree_matching_profile.cpp
+      title: verify/custom/tree_matching_profile.cpp
     - icon: ':warning:'
       path: verify/custom/tree_path_coverage_index.cpp
       title: verify/custom/tree_path_coverage_index.cpp

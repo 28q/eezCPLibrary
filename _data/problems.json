@@ -1515,5 +1515,11 @@
     "examples": {
       "number_of_subsequences": "verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp"
     }
+  },
+  "daily/tree/TreeMatchingProfile.hpp": {
+    "problem": "森の辺から端点の重複なしにちょうど k 本選び、費用を最小化したい",
+    "how": "辺リストと最小化または最大化を指定し、全ての可能な選択本数の最適値を受け取る。",
+    "cost": "O(N log(N+1))",
+    "tags": "木 森 マッチング 個数制約 凹畳み込み 重み付き"
   }
 }
