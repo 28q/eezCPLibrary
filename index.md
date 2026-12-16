@@ -296,6 +296,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/AffineResidueIndex.hpp
       title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
+    - icon: ':warning:'
+      path: daily/math/BoundedAffineCongruences.hpp
+      title: "\u6709\u754C\u6574\u6570\u533A\u9593\u306E\u4E00\u6B21\u5408\u540C\u5F0F\
+        \u3092\u8FFD\u52A0\u30FB\u64A4\u56DE"
     - icon: ':heavy_check_mark:'
       path: daily/math/BoundedRationalNeighbors.hpp
       title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
@@ -876,6 +880,9 @@ data:
       path: tests/blocked_static_fold.cpp
       title: tests/blocked_static_fold.cpp
     - icon: ':warning:'
+      path: tests/bounded_affine_congruences.py
+      title: tests/bounded_affine_congruences.py
+    - icon: ':warning:'
       path: tests/bounded_ilp2.cpp
       title: tests/bounded_ilp2.cpp
     - icon: ':warning:'
@@ -1369,6 +1376,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/binary_quadratic_cut.cpp
       title: verify/custom/binary_quadratic_cut.cpp
+    - icon: ':warning:'
+      path: verify/custom/bounded_affine_congruences.cpp
+      title: verify/custom/bounded_affine_congruences.cpp
     - icon: ':warning:'
       path: verify/custom/bounded_linear_program_2.cpp
       title: verify/custom/bounded_linear_program_2.cpp

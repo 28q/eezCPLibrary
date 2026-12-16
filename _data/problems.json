@@ -1569,5 +1569,11 @@
       "sum_of_exponential_times_polynomial_limit": "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp",
       "sum_of_exponential_times_polynomial": "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp"
     }
+  },
+  "daily/math/BoundedAffineCongruences.hpp": {
+    "problem": "複数の周期条件と範囲を満たす整数を数え、分岐探索で条件を撤回したい",
+    "how": "閉区間で初期化し、一次合同式を追加する。節目で snapshot を取り、探索から戻るとき rollback する。",
+    "cost": "法 m の条件追加 O(log(m+1))、所属・順位 O(1)",
+    "tags": "一次合同式 CRT ロールバック 周期条件 許容範囲"
   }
 }
