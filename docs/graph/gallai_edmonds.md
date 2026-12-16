@@ -18,7 +18,7 @@ documentation_of: ../../fast/graph/GallaiEdmonds.hpp
 | `without(v)`, `matching_without(v)` | 頂点 $v$ を削除したときの最大サイズと、そのマッチングの元の辺 ID 列 |
 | `with_new_vertex(neighbors)` | 指定した元頂点にだけ隣接する新頂点を 1 個加えたときの最大サイズ。重複可。近傍の各頂点 ID を検査する |
 
-構築時間は保守的に $O((n+1)(n^2+m+1))$、構築領域 $O(n+m)$、構築後の領域 $O(n)$。サイズ・型・成分 ID の取得は $O(1)$、辺 ID 列と障壁の取得は $O(n)$、追加頂点の近傍サイズを $k$ とすると $O(k+1)$。辺の採り方の辞書順最小性は保証しない。
+構築時間は保守的に $O(n(n^2+m))$、構築領域 $O(n+m)$、構築後の領域 $O(n)$。サイズ・型・成分 ID の取得は $O(1)$、辺 ID 列と障壁の取得は $O(n)$、追加頂点の近傍サイズを $k$ とすると $O(k)$。辺の採り方の辞書順最小性は保証しない。
 
 ```cpp
 #include "fast/graph/GallaiEdmonds.hpp"

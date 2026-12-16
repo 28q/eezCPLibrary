@@ -91,3 +91,8 @@ fastio_unsafe::u128 / i128
 ```bash
 g++ -std=gnu++23 -O3 -mavx2 -mbmi -mbmi2 -mlzcnt -mpopcnt main.cpp
 ```
+
+## 計算量
+
+固定幅整数の入出力は、読み書きしたバイト数を L とすると合計 O(L) 時間です。
+バッファの容量は入力全体の長さに依存しません。

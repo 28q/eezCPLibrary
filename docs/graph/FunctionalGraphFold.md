@@ -45,11 +45,11 @@ int main() {
 閉路へ入る前の経路は、長さが等しい隣接ブロックを新しい1辺と合わせて
 長さ `2^h-1` のブロックに圧縮します（skew binary）。
 ジャンプで目標深さを越えるときだけ1辺進み、同じ高さのブロックを展開します。
-各高さで使うステップは定数個なので、尾の移動は O(log(n+1)) です。
+各高さで使うステップは定数個なので、尾の移動は O(log n) です。
 
 閉路上では1周分や端数を、閉路を一列に並べたセグメント木から順序を保って求めます。
-周回分は二乗法で結合するので、到達情報とジャンプは O(log(n+1))、
-集約は O(log(n+1)+log(k+1)) です。
+周回分は二乗法で結合するので、到達情報とジャンプは O(log n)、
+集約は O(log n+log k) です。
 
 参考：[Okasaki, Purely Functional Data Structures](https://www.cs.tufts.edu/~nr/cs257/archive/chris-okasaki/dissertation.pdf)。
 ローカル例：[ABC367 E](https://atcoder.jp/contests/abc367/tasks/abc367_e)、

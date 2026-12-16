@@ -1,4 +1,7 @@
-# 最小カットの束
+---
+title: 最小カットの束
+documentation_of: ../../daily/graph/MinimumCutLattice.hpp
+---
 
 固定した始点 s・終点 t と最大流から、全ての最小カットの共通部分・和集合や、
 頂点をどちら側に置くか固定した場合の実現可能性を求めます。

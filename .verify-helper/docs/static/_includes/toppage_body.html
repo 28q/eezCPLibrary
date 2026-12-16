@@ -48,6 +48,7 @@
       <div class="library-grid">
         {% for category in page.data.libraryCategories %}
           {% for item in category.pages %}
+            {% assign guide = site.data.problems[item.path] %}
             {% assign item_status = "unknown" %}
             {% assign item_status_label = "Unknown" %}
             {% assign item_status_mark = "?" %}
@@ -70,6 +71,9 @@
               href="{{ item.path | absolute_url }}"
               data-library-card
               data-kind="library"
+              {% if guide %}
+              data-tags="{{ guide.tags | escape }}{% for example in guide.examples %} {{ example[0] | escape }}{% endfor %}"
+              {% endif %}
               data-status="{{ item_status }}"
               data-category="{{ category.name | downcase | escape }}"
               data-path="{{ item.path | escape }}"
@@ -79,6 +83,11 @@
 
               <span class="library-card-copy">
                 <span class="library-card-title">{{ item.title }}</span>
+                {% if guide %}
+                  <span class="guide-problem">{{ guide.problem | escape }}</span>
+                  <span class="guide-how">{{ guide.how | escape }}</span>
+                  <span class="guide-cost">{{ guide.cost | escape }}</span>
+                {% endif %}
                 <span class="library-card-path">{{ item.path }}</span>
                 <span class="library-card-meta">
                   <span class="library-category">{{ category.name }}</span>

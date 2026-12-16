@@ -47,7 +47,7 @@ int main() {
 非負重みなので辺を重複して数えたり閉路を残したりする必要はありません。
 
 頂点 n、弧 m、端点候補 k に対し、前処理は
-`O(n*3^k + 2^k*(n+m) log(n+m+1))` 時間、`O(n*2^k+m)` メモリです。
+`O(n*3^k + 2^k*(n+m) log(n+m))` 時間、`O(n*2^k+m)` メモリです。
 重みの照会は O(1)、復元は最悪 O(n·2^k+m) 時間・作業メモリです。
 
 検証：[Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree)（無向辺を両方向に登録）。

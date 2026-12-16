@@ -84,10 +84,10 @@ int main() {
 
 ## 計算量と実測
 
-行数 `k`、長さ `n` として前処理 `O(kn log(n+1))`、
+行数 `k`、長さ `n` として前処理 `O(kn log n)`、
 構築中の作業領域は `O(kn+n)`、後に保持する索引は `O(n)`。
 各行の単調スタックと森の結合は線形回数、区間加算と境界探索が対数時間。
-`is_common`、`closure`、`count_inside` は `O(log(n+1))`、
+`is_common`、`closure`、`count_inside` は `O(log n)`、
 `total` と `nodes()` の参照取得は `O(1)`。
 
 Linux・GCC 14.2・C++20・`-O3 -mno-avx -mno-avx2`、各3シードの中央値。

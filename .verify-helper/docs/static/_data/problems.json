@@ -1,0 +1,1457 @@
+{
+  "daily/algorithm/OfflineLifetimes.hpp": {
+    "problem": "辺の追加・削除を繰り返すグラフで各時刻の連結性を知りたい",
+    "how": "各辺の生存期間を [追加時刻, 削除時刻) にして run_lifetimes に渡す。状態に巻き戻せる Union-Find を使う。",
+    "cost": "T 時刻・I 区間で O(T + I log T) 回の状態操作",
+    "tags": "動的連結性 オフライン 削除テク 時間セグ木 offline dynamic connectivity 辺追加 辺削除",
+    "examples": {
+      "dynamic_graph_vertex_add_component_sum": "verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp"
+    }
+  },
+  "daily/algorithm/RollbackMo.hpp": {
+    "problem": "各区間で同じ値の出現位置の差を最大化したい",
+    "how": "値ごとの両端と全体の最大値を記録する。rollback_mo で端に追加し、変更前の値を履歴から戻す。",
+    "cost": "状態操作が定数時間なら Q 問合せの合計 O(Q log Q + N√Q)",
+    "tags": "削除なし Mo 平方分割 区間クエリ",
+    "examples": {
+      "static_range_mode_query": "verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp"
+    }
+  },
+  "daily/algorithm/Smawk.hpp": {
+    "problem": "全単調な遷移コスト表から各行の最小値を求めたい",
+    "how": "行を遷移先、列を候補とし、同じ行の 2 候補を比べる関数を smawk に渡す。戻り値は最左の最適列。",
+    "cost": "R 行 C 列で O(R + C) 回の比較",
+    "tags": "Monge モンジュ 行最小値 DP高速化"
+  },
+  "daily/convolution/ConvexKernelMin.hpp": {
+    "problem": "各地点で最小の「仕入れ値＋距離の二乗」を求めたい",
+    "how": "仕入れ先と照会点をそれぞれ昇順にし、座標差 d に対して d² を並べた凸な表を convex_kernel_min に渡す。",
+    "cost": "O(仕入れ先数 + 照会数 + 表の長さ)",
+    "tags": "min plus 畳み込み 距離変換 二乗距離 Monge minplus",
+    "examples": {
+      "min_plus_convolution_convex_arbitrary": "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp",
+      "min_plus_convolution_convex_convex": "verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp"
+    }
+  },
+  "daily/convolution/DivisorConvolution.hpp": {
+    "problem": "2 列から 1 個ずつ選ぶとき、最大公約数ごとの組数を知りたい",
+    "how": "正整数の頻度を添字 x−1 に置き、divisor_convolution に DivisorFold::gcd を指定する。",
+    "cost": "最大値 N の密な表で O(N log log N)",
+    "tags": "gcd lcm 最大公約数 最小公倍数 約数ゼータ変換 メビウス変換",
+    "examples": {
+      "gcd_convolution": "verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp",
+      "lcm_convolution": "verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp"
+    }
+  },
+  "daily/convolution/RelaxedConvolution.hpp": {
+    "problem": "直前までの畳み込みの結果から次の DP 項を作りたい",
+    "how": "a[i], b[i] を push すると添字の和が i の積和が返る。これを使って次の入力を決める。",
+    "cost": "長さ W の積が O(W log W) なら N 項合計 O(N log² N)",
+    "tags": "オンライン畳み込み 逐次 convolution",
+    "examples": {
+      "exp_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp"
+    }
+  },
+  "daily/convolution/ntt998.hpp": {
+    "problem": "整数列 2 本の和が s になる組数をすべての s で求めたい",
+    "how": "値ごとの頻度配列を convolution_mod に渡す。結果の添字 s が法 998244353 での組数になる。",
+    "cost": "結果長 L で O(L log L)、L ≤ 2²³",
+    "tags": "NTT FFT 畳み込み 多項式積 和の分布"
+  },
+  "daily/convolution/subset_convolution.hpp": {
+    "problem": "メンバーを区別のある 2 班に分けたときのスコアの積和が欲しい",
+    "how": "班ごとの得点表を subset_convolution に渡す。S の答えには T と S∖T の組が 1 回ずつ入る。",
+    "cost": "n 人で O(n² 2ⁿ) 回の環演算",
+    "tags": "部分集合畳み込み bitDP 高速ゼータ変換",
+    "examples": {
+      "subset_convolution": "verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp"
+    }
+  },
+  "daily/data-structure/BlockedStaticFold.hpp": {
+    "problem": "固定列の区間内の行列を左から順に掛けたい",
+    "how": "結合則を満たす積を定義し fold(l,r) で [l,r) を取る。積の順序が変わると困る場合にも使える。",
+    "cost": "ブロック幅 B で同一ブロックは O(B)、またぐと演算 3 回以下",
+    "tags": "静的区間積 DST 非可換 disjoint sparse table",
+    "examples": {
+      "static_range_sum": "verify/verify-yosupo-ds/blocked_static_fold.test.cpp"
+    }
+  },
+  "daily/data-structure/DynamicAntichain.hpp": {
+    "problem": "上司と部下を同時に選ばず、評価点の合計を最大化したい",
+    "how": "組織を根付き森にし、点数の変更を set_weight で反映する。部署ごとは best_subtree、全社は best_all を使う。",
+    "cost": "構築 O(N)、変更 O(log² N)、部分木 O(log N)、全体 O(1)",
+    "tags": "動的木DP 祖先 子孫 反鎖 木DP 動的DP"
+  },
+  "daily/data-structure/DynamicIntervalScheduling.hpp": {
+    "problem": "予約を追加・取消ししながら時間内に入る最大件数を求めたい",
+    "how": "候補を先に登録し set で有効・無効を切り替える。count(l,r) は件数、select(l,r) は選んだ ID を返す。全予約を 1 件と数える。",
+    "cost": "候補 N 件で構築 O(N log N)、変更 O(√N)、件数 O(√N log N)",
+    "tags": "区間スケジューリング 削除 貪欲 復元 区間選択"
+  },
+  "daily/data-structure/DynamicSequenceFold.hpp": {
+    "problem": "列に挿入・削除・区間反転を行いながら区間和を求めたい",
+    "how": "集約に和を指定し、reverse で順番を反転、fold で区間の値を読む。区間加算なら集約値に長さも持たせる。",
+    "cost": "構築 O(N)、各操作は期待 O(log N)、確保は償却",
+    "tags": "暗黙 treap 平衡二分木 遅延セグ木 可変長列",
+    "examples": {
+      "dynamic_sequence_range_affine_range_sum": "verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp"
+    }
+  },
+  "daily/data-structure/PersistentFoldDeque.hpp": {
+    "problem": "過去の任意の状態から両端キューの操作をやり直したい",
+    "how": "分岐元の版を指定して push_front や pop_back を行う。各版の列の順序を保った積も fold で取れる。",
+    "cost": "push・反転は償却 O(1)、累計 push 数 P で fold は O(log P)",
+    "tags": "永続化 deque 履歴 両端キュー",
+    "examples": {
+      "persistent_queue": "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp"
+    }
+  },
+  "daily/data-structure/PersistentRangeFold.hpp": {
+    "problem": "配列の一部分だけ昨日の値に戻して区間和を取りたい",
+    "how": "splice で過去版から同じ位置の区間をコピーし、返された新しい版を fold で照会する。元の版も残る。",
+    "cost": "構築 O(N)、操作 O(log N)、確保は償却",
+    "tags": "永続遅延セグ木 区間コピー 区間更新 履歴",
+    "examples": {
+      "persistent_range_affine_range_sum": "verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp"
+    }
+  },
+  "daily/data-structure/PersistentXorTrie.hpp": {
+    "problem": "集合全体に XOR をかけた後の k 番目に小さい値を知りたい",
+    "how": "xor_all で一括変換した版に kth を使う。過去版に戻って insert や erase を行ってもよい。",
+    "cost": "ビット幅 W で一括 XOR は O(1)、順位照会は O(W)",
+    "tags": "binary trie 多重集合 永続化 k番目 順位 k番目に小さい",
+    "examples": {
+      "set_xor_min": "verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp"
+    }
+  },
+  "daily/data-structure/RangeExtremumIndex.hpp": {
+    "problem": "固定配列の区間最小値を取る一番左の位置が欲しい",
+    "how": "既定の比較と同点規則で arg_extremum(l,r) を使う。値そのものを参照するには extremum を使う。",
+    "cost": "ブロック数 B で構築 O(N + B log B)、照会 O(1)",
+    "tags": "RMQ 静的 区間最大値 argmin argmax sparse table",
+    "examples": {
+      "staticrmq": "verify/verify-yosupo-ds/static_rmq.test.cpp"
+    }
+  },
+  "daily/data-structure/RegisteredFenwick2D.hpp": {
+    "problem": "点に加算しながら長方形内の総和を求めたい",
+    "how": "更新候補の座標だけ先に登録し、add で点加算、rectangle で矩形和を取る。照会の境界は登録不要。",
+    "cost": "異なる登録点 K 個で更新・照会 O(log² K)",
+    "tags": "2D BIT 二次元 Fenwick 矩形和 点加算 長方形和 座標圧縮",
+    "examples": {
+      "point_add_rectangle_sum": "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp"
+    }
+  },
+  "daily/data-structure/RollbackLiChao.hpp": {
+    "problem": "直線の追加・削除を繰り返して指定した x で最小値を求めたい",
+    "how": "照会座標を先に登録する。削除時刻が分かるなら OfflineLifetimes と組み、add_line した状態を rollback で戻す。",
+    "cost": "異なる座標 N 個で直線追加・照会 O(log N)、線分追加 O(log² N)",
+    "tags": "Li Chao Tree CHT convex hull trick 線分追加 直線最小値 線分最小値 直線追加 削除可能 LiChao",
+    "examples": {
+      "segment_add_get_min": "verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp"
+    }
+  },
+  "daily/data-structure/RollbackPotentialDSU.hpp": {
+    "problem": "位置の差に関する制約を仮に追加して矛盾を調べたい",
+    "how": "加法群で A[u]−A[v]=x を impose する。snapshot の後に制約を試し、consistent で判定して rollback する。",
+    "cost": "制約追加 O(log N) 回の群演算、全体の矛盾判定 O(1)",
+    "tags": "重み付き UnionFind DSU ポテンシャル 差分制約",
+    "examples": {
+      "unionfind_with_potential_non_commutative_group": "verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp"
+    }
+  },
+  "daily/data-structure/SeparableRectangleSum.hpp": {
+    "problem": "長方形に一括加算した後、指定長方形ごとの合計が欲しい",
+    "how": "加算と照会を分けて separable_rectangle_sum に渡す。両軸の累積関数を恒等関数にすれば重なった面積に加算値を掛けて足せる。",
+    "cost": "加算と照会が計 N 件で O(N log N)",
+    "tags": "矩形加算 矩形和 長方形和 オフライン 平面走査",
+    "examples": {
+      "static_rectangle_add_rectangle_sum": "verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp"
+    }
+  },
+  "daily/data-structure/UnionFind.hpp": {
+    "problem": "道路を足すたびに 2 都市が行き来できるか判定したい",
+    "how": "都市を頂点とし、無向道路の追加で merge(u,v)、連結判定で same(u,v) を呼ぶ。",
+    "cost": "構築 O(N)、各操作は償却 O(α(N))",
+    "tags": "DSU Union Find 素集合データ構造 連結成分 連結判定 辺追加"
+  },
+  "daily/data-structure/UnionHistory.hpp": {
+    "problem": "2 都市が初めてつながったのは何本目の道路か",
+    "how": "無向辺を追加順に渡して first_connected を呼ぶ。指定時点の都市数は component_size で調べる。",
+    "cost": "N 頂点 M 辺で構築 O(M α(N) + N log N)、照会 O(log N)",
+    "tags": "部分永続 UnionFind 連結時刻 履歴 いつ連結"
+  },
+  "daily/data-structure/range_parallel_union.hpp": {
+    "problem": "長さの等しい 2 つの部分文字列を一致させる制約を追加したい",
+    "how": "各文字位置を頂点にして merge で対応位置を一括結合する。成功した結合のたびに独立に選べる位置の組の数が 1 減る。",
+    "cost": "N 位置、Q 回の結合で合計 O((Q + N log N) α(N))",
+    "tags": "区間 UnionFind DSU range parallel union 文字列等価",
+    "examples": {
+      "range_parallel_unionfind": "verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp"
+    }
+  },
+  "daily/dp/staircase_monge_envelope.hpp": {
+    "problem": "dp[j] = min_{i < j} (dp[i] + (j−i)²) を順に計算したい",
+    "how": "行 i のコストを dp[i] + (j−i)² とし、dp[i] の確定時に add(i+1) で未来の列だけ有効にする。次の値を query で読む。",
+    "cost": "N 列 M 行で追加は償却 O(log N)、照会 O(log M)",
+    "tags": "Monge モンジュ DP高速化 下側包絡線"
+  },
+  "daily/fps/GeometricPolynomial.hpp": {
+    "problem": "多項式を等比数列の各点で評価したい",
+    "how": "初項と公比を指定して geometric_evaluate を呼ぶ。相異なる点での値からの復元には geometric_interpolate を使う。",
+    "cost": "n 係数 m 点で評価 O(M(n + m))、M は多項式乗算時間",
+    "tags": "chirp z transform 多点評価 補間",
+    "examples": {
+      "multipoint_evaluation_on_geometric_sequence": "verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp",
+      "polynomial_interpolation_on_geometric_sequence": "verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp"
+    }
+  },
+  "daily/fps/HermitePointTree.hpp": {
+    "problem": "値と微分値から多項式を復元したい",
+    "how": "各点の重複度を 2 にして f(x+Z) の定数項と一次係数を interpolate に渡す。高階ではテイラー係数を使う。",
+    "cost": "重複度の総和 D、乗算時間 M で補間 O(M(D) log D) と逆元 1 回",
+    "tags": "エルミート Hermite 補間 Hasse微分",
+    "examples": {
+      "multipoint_evaluation": "verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp",
+      "polynomial_interpolation": "verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp"
+    }
+  },
+  "daily/fps/PolynomialPointTree.hpp": {
+    "problem": "同じ多数の点でいくつもの多項式を評価したい",
+    "how": "点列から PolynomialPointTree を一度作り、係数列ごとに evaluate を呼ぶ。相異なる点なら interpolate で逆向きにも使える。",
+    "cost": "n 点、乗算時間 M で構築と次数 n 未満の評価は各 O(M(n) log n)",
+    "tags": "多点評価 多項式補間 ラグランジュ product tree",
+    "examples": {
+      "multipoint_evaluation": "verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp",
+      "polynomial_interpolation": "verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp"
+    }
+  },
+  "daily/fps/fps998.hpp": {
+    "problem": "線形漸化式の第 10¹⁸ 項だけが欲しい",
+    "how": "初期値と直前の項から順に並べた係数を linear_recurrence に渡す。フィボナッチ数列なら初期値 [0,1]、係数 [1,1]。",
+    "cost": "次数 d の第 K 項は O(d log d log K)",
+    "tags": "FPS Bostan Mori 線形漸化式 第k項 母関数 逆元 ボスタン森"
+  },
+  "daily/geometry/BoundedLinearProgram2.hpp": {
+    "problem": "材料の上限の下で 2 製品の利益を最大化したい",
+    "how": "生産量に上下限を付け、資源制約を半平面、単位利益を目的関数にして bounded_linear_program_2 に渡す。生産量は実数。",
+    "cost": "制約 N 本でランダム順なら期待 O(N)、最悪 O(N²)",
+    "tags": "2次元 線形計画 LP 半平面共通部分"
+  },
+  "daily/geometry/ClosestPair2D.hpp": {
+    "problem": "端がつながった地図で最も近い 2 点を求めたい",
+    "how": "周期のある軸に地図の長さを指定して closest_pair_2d を呼ぶ。片軸だけなら円筒、両軸ならトーラスになる。",
+    "cost": "N 点で O(N log N)",
+    "tags": "最近点対 最短距離 平面 周期境界",
+    "examples": {
+      "closest_pair": "verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp"
+    }
+  },
+  "daily/geometry/ConvexFarthest.hpp": {
+    "problem": "凸多角形の各頂点から最も遠い頂点を求めたい",
+    "how": "狭義凸な頂点列を convex_farthest_vertices に渡す。全頂点の結果の最大距離を取れば直径も分かる。",
+    "cost": "N 頂点で O(N)",
+    "tags": "SMAWK 回転キャリパー 直径 最遠点対",
+    "examples": {
+      "all_furthest_neighbors": "verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp"
+    }
+  },
+  "daily/geometry/ConvexPolygonIndex.hpp": {
+    "problem": "点集合の凸包に新しい点が含まれるか繰り返し調べたい",
+    "how": "点群から索引を作り locate を呼ぶ。境界を含めるかどうかは返された位置分類で決める。",
+    "cost": "N 点で構築 O(N log N)、凸包 H 頂点で照会 O(log H)",
+    "tags": "凸多角形 内外判定 点包含 支持関数",
+    "examples": {
+      "static_convex_hull": "verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp"
+    }
+  },
+  "daily/geometry/ManhattanMST.hpp": {
+    "problem": "縦横の移動距離の総和を最小にして全地点をつなぎたい",
+    "how": "座標を manhattan_mst に渡す。別の辺も加えて Kruskal 法を使う場合は manhattan_mst_candidates で候補辺を得る。",
+    "cost": "N 点で O(N log N)",
+    "tags": "L1 マンハッタン距離 最小全域木",
+    "examples": {
+      "manhattanmst": "verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp"
+    }
+  },
+  "daily/geometry/MinimumEnclosingCircle.hpp": {
+    "problem": "全地点をカバーする円形アンテナの最小半径を求めたい",
+    "how": "整数座標の全点で MinimumEnclosingCircle を作り approximate_radius を読む。円を決めた点は support で取れる。",
+    "cost": "ランダム順で構築は期待 O(N)、構築後の照会 O(1)",
+    "tags": "最小包含円 最小被覆円 外接円 MEC",
+    "examples": {
+      "minimum_enclosing_circle": "verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp"
+    }
+  },
+  "daily/graph/AbsoluteGraphCenter.hpp": {
+    "problem": "道路の途中にも施設を置けるとき最遠の利用者までの距離を最小化したい",
+    "how": "利用者のいる頂点を center に渡す。twice_radius を 2 で割ると半整数も含めた最適距離になる。",
+    "cost": "K 利用地点で O(K(N + M) log(N + M) + NK log K + MK)",
+    "tags": "グラフ中心 連続 1 center 最小直径全域木",
+    "examples": {
+      "minimum_diameter_spanning_tree": "verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp"
+    }
+  },
+  "daily/graph/BipartiteEdgeColoring.hpp": {
+    "problem": "講師と生徒の面談を重複なく最少の時間枠に割り当てたい",
+    "how": "左右を講師と生徒にして面談ごとに辺を張る。color_bipartite_edges の各辺の色が時間枠になる。",
+    "cost": "V 頂点 M 辺、圧縮後片側 K、最大次数 Δ で O(V + M√K log Δ)",
+    "tags": "二部グラフ 辺彩色 スケジューリング",
+    "examples": {
+      "bipartite_edge_coloring": "verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp"
+    }
+  },
+  "daily/graph/BipartiteMatchingAnalysis.hpp": {
+    "problem": "どの最大割当てにも必ず現れるペアを知りたい",
+    "how": "可能なペアを二部グラフの辺として analyze_bipartite_matching に渡す。各辺が必須・選択可能・使用不可のどれか分かる。",
+    "cost": "O((N + M)√N)",
+    "tags": "二部マッチング 必須辺 DM分解",
+    "examples": {
+      "bipartitematching": "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp"
+    }
+  },
+  "daily/graph/BipolarOrientation.hpp": {
+    "problem": "全地点が始点から終点への経路に載るように道路を一方通行にしたい",
+    "how": "bipolar_orientation で st 順序を求め、その順に辺を向けると閉路も生じない。",
+    "cost": "O(N + M)",
+    "tags": "st番号付け 双極向き付け DAG",
+    "examples": {
+      "st_numbering": "verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp"
+    }
+  },
+  "daily/graph/BlockCutForest.hpp": {
+    "problem": "ある駅を閉鎖しても 2 駅が行き来できるか知りたい",
+    "how": "無向グラフを BlockCutForest にし connected_without を使う。閉鎖後の成分数だけなら components_without を使う。",
+    "cost": "構築 O(N + M)、頂点 x 削除時の連結判定 O(log deg(x))",
+    "tags": "関節点 関節点除去 頂点削除 二重連結成分 lowlink",
+    "examples": {
+      "biconnected_components": "verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp"
+    }
+  },
+  "daily/graph/CactusConvexFlow.hpp": {
+    "problem": "各辺が高々 1 個の単純閉路に属する網で輸送費を最小化したい",
+    "how": "各辺の容量と限界費用が非減少の料金表を用意し、各頂点の需給とともに cactus_convex_flow に渡す。",
+    "cost": "費用の区間数合計 K で O(N + M + K log K)",
+    "tags": "カクタス サボテン 最小費用流"
+  },
+  "daily/graph/CactusPathFold.hpp": {
+    "problem": "カクタスの 2 点間に単純路が何本あるか繰り返し聞かれる",
+    "how": "各向きの辺に 1 を置き、積で道をつなぎ和で候補をまとめる半環で fold を呼ぶ。",
+    "cost": "構築 O(N + M)、照会 O(log²(N + M)) 回の演算",
+    "tags": "サボテン 単純パス 経路数"
+  },
+  "daily/graph/CardinalityPathMatching.hpp": {
+    "problem": "円卓で隣り合わない k 席の得点和をすべての k で最大化したい",
+    "how": "得点を円順に並べ、cardinality_path_matching で cycle と maximum を指定する。result[k] がちょうど k 席の答え。",
+    "cost": "全 k 合計 O(N log N)",
+    "tags": "隣接禁止 独立集合 マッチング パス 閉路"
+  },
+  "daily/graph/DirectedVertexFailureSCC.hpp": {
+    "problem": "有向グラフで 1 頂点を消した後も 2 点が相互に到達できるか",
+    "how": "DirectedVertexFailureSCC を構築し same_without で判定する。削除は問い合わせごとに元に戻る。",
+    "cost": "前処理 O((N + M) log N)、照会 O(log N)",
+    "tags": "SCC 強連結成分 頂点削除 強関節点"
+  },
+  "daily/graph/DominatorTree.hpp": {
+    "problem": "入口から目的地まで必ず通る頂点を求めたい",
+    "how": "入口を根に dominator_tree を作る。到達可能な目的地から直接支配点を根までたどれば必ず通る頂点が並ぶ。",
+    "cost": "構築 O(N + M log N)、列挙は出力数に比例",
+    "tags": "ドミネータ 支配木 必須頂点 ボトルネック",
+    "examples": {
+      "dominatortree": "verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp"
+    }
+  },
+  "daily/graph/EulerTrailCover.hpp": {
+    "problem": "全ての道を 1 回ずつ通るには最少何本の一筆書きが必要か",
+    "how": "minimum_euler_trail_cover で辺をトレイルに分解する。得た列の本数が答えで、実際の通り方も分かる。",
+    "cost": "O(N + M)",
+    "tags": "オイラー路 Euler trail 有向 無向",
+    "examples": {
+      "eulerian_trail_directed": "verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp",
+      "eulerian_trail_undirected": "verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp"
+    }
+  },
+  "daily/graph/FunctionalGraphFold.hpp": {
+    "problem": "各地点の行き先が 1 個のとき K 歩後の場所と累計得点が欲しい",
+    "how": "出発点ごとの辺に得点を置き jump で到着点、fold で K 歩分の和を得る。初到達と周期は occurrences で取る。",
+    "cost": "構築 O(N)、移動 O(log N)、集約 O(log N + log K)",
+    "tags": "functional graph 関数グラフ ダブリング サイクル"
+  },
+  "daily/graph/IncrementalBridgeForest.hpp": {
+    "problem": "道路を追加するたび、壊れると分断される道路の本数を知りたい",
+    "how": "add_edge の後に bridge_count を読む。新たに橋でなくなった辺は last_retired で追跡する。",
+    "cost": "M 辺の追加合計 O(N log² N + M log N)、橋の本数 O(1)",
+    "tags": "オンライン 橋 二辺連結成分 bridge",
+    "examples": {
+      "two_edge_connected_components": "verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp"
+    }
+  },
+  "daily/graph/IndependentSetIndex.hpp": {
+    "problem": "一部の人を必ず招き、相性の悪いペアを避けて満足度を最大化したい",
+    "how": "不仲な組を無向辺にし best で必須・禁止頂点を指定する。グラフが同じなら条件だけ替えて照会できる。",
+    "cost": "右側 R 頂点で構築 O(N + M + 2ᴿ)、左側に f 候補なら照会 O(N + 2ᶠ)",
+    "tags": "最大重み独立集合 半分全列挙 meet in the middle",
+    "examples": {
+      "maximum_independent_set": "verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp"
+    }
+  },
+  "daily/graph/KShortestWalk.hpp": {
+    "problem": "同じ終点への経路を短い順に K 個欲しい",
+    "how": "非負辺で終点を固定し、enumerate(s) の next を繰り返す。頂点・辺の再訪を許す歩道を列挙する。",
+    "cost": "構築 O((N + M) log(N + M))、K 件 O(K log K)、復元別",
+    "tags": "k shortest walk k番目 最短路 Eppstein",
+    "examples": {
+      "k_shortest_walk": "verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp"
+    }
+  },
+  "daily/graph/MinimumCutLattice.hpp": {
+    "problem": "最小カットの値を保ったまま指定頂点を始点側に置けるか",
+    "how": "最大流を先に求めて MinimumCutLattice に渡す。片側に固定したい頂点を pinned_extremes に指定する。",
+    "cost": "最大流の後の構築 O(N + M)、K 個の固定で O(N + M + K)",
+    "tags": "最小カット 最大流 残余グラフ 必須辺"
+  },
+  "daily/graph/NearestSourceLabels.hpp": {
+    "problem": "自分と違う色の頂点への最短距離を全頂点で求めたい",
+    "how": "有向なら辺を逆向きにする。各頂点を色付き始点として nearest_source_labels で異なる 2 色を求め、自分の色を除く。",
+    "cost": "始点 S 個、H = S + kM で O(N + H log H)",
+    "tags": "多始点Dijkstra 最近傍 ラベル 色別"
+  },
+  "daily/graph/RangeEdgeGraph.hpp": {
+    "problem": "ある駅の区間から別の区間の全駅へ同額の切符で移動できる",
+    "how": "RangeEdgeGraph の add で区間対と運賃を登録し、非負運賃なら展開後のグラフに Dijkstra 法を使う。",
+    "cost": "Q 件で O(N + Q) 頂点、O(N + Q log N) 辺。探索は別",
+    "tags": "区間辺 区間から区間 セグ木グラフ 最短路"
+  },
+  "daily/graph/ReplacementPaths.hpp": {
+    "problem": "各道路を 1 本ずつ通行止めにしたときの迂回距離が欲しい",
+    "how": "非負重みの無向グラフと始終点を固定し、辺 ID ごとに without を呼ぶ。重みだけの変更は reweighted を使う。",
+    "cost": "構築 O(N + M log M)、独立な照会 O(1)",
+    "tags": "辺削除 代替路 迂回路 最短路 故障 一辺削除"
+  },
+  "daily/graph/SpanningForestSensitivity.hpp": {
+    "problem": "各辺を必ず使う場合と禁止する場合の最小全域木の費用が欲しい",
+    "how": "forced と forbidden を各辺で呼ぶ。重み 1 個の変更は reweighted、厳密な次点は strict_second で調べる。",
+    "cost": "構築 O(N + M log M + M log² N)、各辺 O(1)",
+    "tags": "MST MSF 辺削除 感度分析 second best",
+    "examples": {
+      "minimum_spanning_tree": "verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp"
+    }
+  },
+  "daily/graph/SteinerIndex.hpp": {
+    "problem": "少数の配達先に根から到達できる有向辺集合を最安で選びたい",
+    "how": "候補を K 個登録し、根と今回必要な端点のビット集合を cost に渡す。選んだ辺は tree で復元する。",
+    "cost": "前処理 O(N·3ᴷ + 2ᴷ(N + M) log(N + M))、費用 O(1)",
+    "tags": "Steiner tree シュタイナー木 部分集合DP",
+    "examples": {
+      "minimum_steiner_tree": "verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp"
+    }
+  },
+  "daily/graph/arborescence_weights.hpp": {
+    "problem": "全員がリーダーへ到達する有向木をリーダーごとに数えたい",
+    "how": "辺の重みをすべて 1 にして arborescence_weights を呼ぶ。根から外向きの木なら辺を逆向きにする。",
+    "cost": "全根合計 O(N³ + M) 回の体演算",
+    "tags": "行列木定理 有向全域木 数え上げ matrix tree",
+    "examples": {
+      "matrix_det": "verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp"
+    }
+  },
+  "daily/graph/complement_bipartite_matching.hpp": {
+    "problem": "禁止されたペアだけが少ないときに最大人数を割り当てたい",
+    "how": "左右の人数と禁止ペアだけを complement_bipartite_matching に渡す。許可辺の全列挙を省ける。",
+    "cost": "全 V 頂点、禁止 F 件で O((V + F)√V + F log F)",
+    "tags": "補グラフ 二部マッチング 禁止辺"
+  },
+  "daily/graph/incremental_scc_events.hpp": {
+    "problem": "有向辺を順に追加して強連結成分がいつ合体するか知りたい",
+    "how": "追加順の全辺を incremental_scc_events に渡す。返された併合を時刻順に Union-Find に反映する。",
+    "cost": "イベント生成は合計 O(N + M log M)",
+    "tags": "SCC 強連結成分 オフライン 分割統治",
+    "examples": {
+      "incremental_scc": "verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp"
+    }
+  },
+  "daily/io/fastio.hpp": {
+    "problem": "整数と文字列をまとめて読み込んで出力したい",
+    "how": "fastio の read で成功を確認し print で空白区切りの 1 行を出力する。バッチ入力用。",
+    "cost": "合計 O(入出力バイト数)",
+    "tags": "高速入出力 Fast IO"
+  },
+  "daily/linear-algebra/AffineXorIntersection.hpp": {
+    "problem": "2 種類の XOR 操作でそれぞれ到達できる値に共通項はあるか",
+    "how": "操作マスクの集合を 2 組登録し、開始値を query に渡す。解があれば共通空間の方向も調べられる。",
+    "cost": "ビット幅 W、マスク計 K 個で構築 O(W(K + 1))、照会 O(W)",
+    "tags": "アフィン空間 XOR基底 GF2 線形基底",
+    "examples": {
+      "intersection_of_f2_vector_spaces": "verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp"
+    }
+  },
+  "daily/linear-algebra/AlternatingForm.hpp": {
+    "problem": "交代行列の Pfaffian を符号込みで求めたい",
+    "how": "対角が 0 の交代行列を reduce_alternating_form に渡す。同時に階数も得られる。",
+    "cost": "n 次で O(n³) 回の体演算",
+    "tags": "パフィアン 歪対称行列 標準形",
+    "examples": {
+      "pfaffian_of_matrix": "verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp"
+    }
+  },
+  "daily/linear-algebra/Hessenberg.hpp": {
+    "problem": "行列 A から det(xI−A) の係数を求めたい",
+    "how": "characteristic_polynomial を呼ぶ。相似変換後の行列も必要なら upper_hessenberg を使う。",
+    "cost": "n 次で O(n³) 回の体演算",
+    "tags": "特性多項式 固有多項式 Hessenberg",
+    "examples": {
+      "characteristic_polynomial": "verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp"
+    }
+  },
+  "daily/linear-algebra/RectangularPermanent.hpp": {
+    "problem": "各人に異なる仕事を 1 個ずつ割り当てる方法を数えたい",
+    "how": "人を行、仕事を列、担当可否を 0/1 として rectangular_permanent に渡す。",
+    "cost": "R 人 C 件で O(R·2ᶜ + C²) 回の環演算",
+    "tags": "パーマネント 完全マッチング 数え上げ"
+  },
+  "daily/linear-algebra/XorBasis.hpp": {
+    "problem": "いくつかの数を選んだ XOR の最大値を知りたい",
+    "how": "数を insert して maximum を取る。途中で分岐するときは snapshot と rollback で基底を戻す。",
+    "cost": "ビット幅 B で挿入・最大値 O(B)",
+    "tags": "線形基底 GF2 部分集合xor k番目"
+  },
+  "daily/logic/twosat_assumptions.hpp": {
+    "problem": "同じ 2-SAT で仮に一部の変数を固定した場合をまとめて試したい",
+    "how": "基本の節を共通にして、各回に真と仮定するリテラル列を作る。各仮定が独立に充足可能か一括判定する。",
+    "cost": "n 変数 m 節、q 件の仮定が計 A 個で O(A + q + (n + m)⌈q/64⌉)",
+    "tags": "2sat 論理式 充足可能性 強連結成分 two sat"
+  },
+  "daily/math/AffineFloorMoments.hpp": {
+    "problem": "直線の下の各列の高さを二乗して合計したい",
+    "how": "高さ ⌊(ai+b)/m⌋ の係数と法を affine_floor_moments に渡し squares を読む。合成数法も使える。",
+    "cost": "O(log m) 時間・領域",
+    "tags": "floor sum 床関数和 格子点 モーメント",
+    "examples": {
+      "sum_of_floor_of_linear": "verify/verify-yosupo-math/affine_floor_moments.test.cpp"
+    }
+  },
+  "daily/math/AffineResidueIndex.hpp": {
+    "problem": "等差数列を m で割った余りのうち k 番目に小さい値は何か",
+    "how": "列を生成せず AffineResidueIndex の kth を呼ぶ。しきい値未満の個数だけなら count_below が使える。",
+    "cost": "最小値・個数 O(log m)、選択 O(log² m)",
+    "tags": "mod 剰余 最小値 順位 等差数列",
+    "examples": {
+      "min_of_mod_of_linear": "verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp"
+    }
+  },
+  "daily/math/BoundedRationalNeighbors.hpp": {
+    "problem": "分子と分母に別々の上限を付けて比率を近似したい",
+    "how": "目標 x/y と二つの上限を bounded_rational_neighbors に渡し、下側と上側の最良の既約分数を比べる。",
+    "cost": "O(log max(x,y))",
+    "tags": "有理数近似 Stern Brocot 連分数",
+    "examples": {
+      "rational_approximation": "verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp"
+    }
+  },
+  "daily/math/CompositeBinomial.hpp": {
+    "problem": "法が素数でないとき n 個から k 個を選ぶ方法は何通りか",
+    "how": "同じ法で CompositeBinomial を 1 回だけ作り、choose(n,k) を繰り返す。表の予算に収まらない素数冪では計算量が変わる。",
+    "cost": "表を使える素数冪 pᵉ ごとに O(1 + logₚ n) 回の演算",
+    "tags": "nCr mod 組合せ 組み合わせ 二項係数 合成数",
+    "examples": {
+      "binomial_coefficient": "verify/verify-yosupo-math/binomial_coefficient.test.cpp"
+    }
+  },
+  "daily/math/Factor64.hpp": {
+    "problem": "64 bit の整数が素数か、合成数ならどの素数で割れるか知りたい",
+    "how": "判定だけなら is_prime_64、素因数と指数には factorize_64、約数の一覧には divisors_64 を使う。",
+    "cost": "判定 O(log n) 回の剰余演算、分解は最悪時間の保証なし",
+    "tags": "素因数分解 Miller Rabin Pollard Rho 素数判定",
+    "examples": {
+      "factorize": "verify/verify-yosupo-math/yosupo-factorize.test.cpp",
+      "primality_test": "verify/verify-yosupo-math/yosupo-primality-test.test.cpp"
+    }
+  },
+  "daily/math/FareyIndex.hpp": {
+    "problem": "分母 N 以下の既約分数を小さい順に並べたときの順位を知りたい",
+    "how": "FareyIndex を作り count_leq で p/q 以下の個数を取る。順位から分数を逆引きするには kth を使う。",
+    "cost": "構築 O(N)、個数 O(√N log q)、選択 O(√N log² N)",
+    "tags": "ファレイ数列 Farey 互いに素 原始格子点"
+  },
+  "daily/math/FloorWordFold.hpp": {
+    "problem": "直線に沿う階段で右と上の操作を順に合成したい",
+    "how": "右移動と上移動に異なる行列を割り当て floor_word_fold で積を取る。順序を保ち、移動列を展開しない。",
+    "cost": "最大整数引数 U で O(log U) 回の結合",
+    "tags": "非可換 floor sum 格子経路 ユークリッド互除法",
+    "examples": {
+      "sum_of_floor_of_linear": "verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp"
+    }
+  },
+  "daily/math/GaussianEuclid.hpp": {
+    "problem": "複素整数 a,b について ax + by = gcd(a,b) を解きたい",
+    "how": "実部と虚部の組でガウス整数を表し gaussian_extended_gcd から最大公約数と係数を得る。",
+    "cost": "座標の絶対値上限 A で O(log A) 回の除算",
+    "tags": "Gaussian integer 拡張ユークリッド互除法",
+    "examples": {
+      "gcd_of_gaussian_integers": "verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp"
+    }
+  },
+  "daily/math/ModularPowerOrbit.hpp": {
+    "problem": "aˣ ≡ b (mod m) を満たす指数を繰り返し調べたい",
+    "how": "a と m を固定し occurrences で b の初出と繰り返しを調べる。a と m が互いに素でない場合も扱う。",
+    "cost": "前周期 T、周期 L、表幅 B で照会 O(T + ⌈L/B⌉ log B)",
+    "tags": "離散対数 BSGS baby step giant step 周期 合成数",
+    "examples": {
+      "discrete_logarithm_mod": "verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp"
+    }
+  },
+  "daily/math/ModularSquareRoots.hpp": {
+    "problem": "x² ≡ a (mod m) の解の個数と k 番目の解が欲しい",
+    "how": "modular_square_roots の圧縮結果に count と kth を使う。合成数法で根が大量にあっても全列挙を避けられる。",
+    "cost": "構築後の個数・選択は各 O(1)",
+    "tags": "mod sqrt 平方根 二次合同式 CRT",
+    "examples": {
+      "sqrt_mod": "verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp"
+    }
+  },
+  "daily/math/MultiplicativeFloorTable.hpp": {
+    "problem": "積性関数の総和を ⌊N/i⌋ それぞれまで求めたい",
+    "how": "素数冪での値と素数上の累積和を渡し、MultiplicativeFloorTable を作る。商列の値を at で引く。",
+    "cost": "コールバックを除き前処理 O(N^(3/4))、参照 O(1)",
+    "tags": "乗法的関数 Min25 篩 数論 商列",
+    "examples": {
+      "sum_of_multiplicative_function": "verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp"
+    }
+  },
+  "daily/math/Nimber64.hpp": {
+    "problem": "ニム積を使うゲームで 2 個の Grundy 数を掛けたい",
+    "how": "64 bit 値を nim_product_64 に渡す。逆元や累乗も必要なら Nimber64 を使う。",
+    "cost": "固定 64 bit の積 O(1)、k 乗 O(log k)",
+    "tags": "Nim積 ニムバー ゲーム理論 GF",
+    "examples": {
+      "nim_product_64": "verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp"
+    }
+  },
+  "daily/math/PellOrbits.hpp": {
+    "problem": "x²−Dy² = N の整数解を系列ごとに求めたい",
+    "how": "非平方の D で representatives を求め、各代表に基本単数の整数乗を掛けて符号も反転する。探索上限超過と解なしを区別する。",
+    "cost": "周期 P で構築 O(P) 段。候補 y が T 個なら整数平方根 O(T) 回",
+    "tags": "ペル方程式 Pell 連分数 二次不定方程式"
+  },
+  "daily/math/PowerTower.hpp": {
+    "problem": "a₀^(a₁^(…)) を合成数で割った余りが欲しい",
+    "how": "底の列を PowerTowerIndex に登録して mod を使う。同じ底の反復だけなら tetration_mod も使える。",
+    "cost": "法の準備後、列構築 O(N)、法 m の照会 O(log² m)",
+    "tags": "テトレーション 冪塔 オイラー関数 mod",
+    "examples": {
+      "tetration_mod": "verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp"
+    }
+  },
+  "daily/math/PrimeFloorTable.hpp": {
+    "problem": "大きな N 以下の素数の数を求めたい",
+    "how": "個数だけなら prime_count を呼ぶ。⌊N/i⌋ ごとの素数の重み和が必要なら PrimeFloorTable を使う。",
+    "cost": "定数時間の重み計算で構築 O(N^(3/4))、領域 O(√N)",
+    "tags": "素数計数 π 素数和 Min25 商列",
+    "examples": {
+      "sum_of_multiplicative_function": "verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp",
+      "counting_primes": "verify/verify-yosupo-math/yosupo-counting-primes.test.cpp"
+    }
+  },
+  "daily/math/PrimeKthRootCosets.hpp": {
+    "problem": "素数法で xᵏ ≡ a の解を全列挙せずに取り出したい",
+    "how": "roots で代表元と生成ステップを取り、必要な解だけ at(i) で取得する。",
+    "cost": "解集合の構築後 at(i) は O(log i) 回の演算",
+    "tags": "離散k乗根 原始根 剰余 k乗根",
+    "examples": {
+      "kth_root_mod": "verify/verify-yosupo-math/kth_root_mod.test.cpp"
+    }
+  },
+  "daily/math/QuadraticSurdFloorMoments.hpp": {
+    "problem": "⌊i√D⌋ の和や二乗和を丸め誤差なしで求めたい",
+    "how": "√D の係数を傾きに指定して moments を使う。二乗和は squares から多倍長整数で得る。",
+    "cost": "n 項で再帰 O(log n) 段。各段の費用は整数の桁数に依存",
+    "tags": "二次無理数 floor sum 床関数 格子点"
+  },
+  "daily/math/RealRootIsolation.hpp": {
+    "problem": "区間内の多項式の実根を重解も含めて調べたい",
+    "how": "係数を低次順に渡す。count(a,b) は (a,b] の異なる根の数、isolate は各根を含む区間と重複度を返す。",
+    "cost": "前処理後、次数 d の count は O(d²) 回の多倍長算術と端点の正規化",
+    "tags": "実根分離 Sturm列 方程式 有理数"
+  },
+  "daily/math/SumTwoSquares.hpp": {
+    "problem": "n を 2 個の平方数の和で表す方法を求めたい",
+    "how": "SumTwoSquares で非負の組を対象に、順序を区別するか決めて count や enumerate を呼ぶ。",
+    "cost": "素因数分解を含む前処理後、固定 64 bit の個数計算 O(1)",
+    "tags": "二平方和 ガウス整数 x²+y²",
+    "examples": {
+      "two_square_sum": "verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp"
+    }
+  },
+  "daily/math/SummatoryDeconvolution.hpp": {
+    "problem": "オイラー関数 φ の総和を大きい n まで求めたい",
+    "how": "1 と φ の Dirichlet 畳み込みが恒等関数になることを使う。1 の累積和と三角数、B までの φ の累積和で総和を復元する。",
+    "cost": "B < n で表の準備を除き O(n/√(B + 1)) 回の演算・呼出し",
+    "tags": "杜教篩 メビウス関数 数論 Dirichlet逆変換",
+    "examples": {
+      "sum_of_totient_function": "verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp"
+    }
+  },
+  "daily/math/additive_semigroup.hpp": {
+    "problem": "硬貨を何枚でも使えるとき、払える金額が区間内に何個あるか",
+    "how": "額面を生成元として登録し count_range を呼ぶ。特定の金額だけなら contains を使う。",
+    "cost": "正の額面を gcd で割った最小値 m で判定 O(1)、区間集計 O(m)",
+    "tags": "フロベニウス 硬貨問題 数値半群 無制限ナップサック"
+  },
+  "daily/math/maximal_minors.hpp": {
+    "problem": "最終行だけが変わる行列の行列式を毎回求めたい",
+    "how": "固定した m 行から signed_maximal_minors で係数を作り、新しい最終行と内積を取る。",
+    "cost": "準備 O(m³)、各行 O(m)",
+    "tags": "余因子展開 行列式 小行列式 余因子"
+  },
+  "daily/math/rollback_affine_system.hpp": {
+    "problem": "探索中に方程式を 1 本仮定し、矛盾したら取り消したい",
+    "how": "分岐前に snapshot を取り、add 後に consistent を読む。枝を抜けるときに rollback する。",
+    "cost": "d 変数で追加 O(d²)、判定 O(1)、巻き戻しは取消件数に比例",
+    "tags": "掃き出し法 ガウス消去 連立一次方程式 巻き戻し"
+  },
+  "daily/optimization/SubsetParetoIndex.hpp": {
+    "problem": "負の重さもある品物で容量を変えながら価値を最大化したい",
+    "how": "同じ品物集合で SubsetParetoIndex を構築し、各容量を best に渡す。品物は各 1 個まで。",
+    "cost": "構築は最悪 O(2^⌈n/2⌉)、左右の候補数 L,R で照会 O(L + R)",
+    "tags": "半分全列挙 01ナップサック Pareto"
+  },
+  "daily/optimization/WeightedSlopeTrick.hpp": {
+    "problem": "重み付きの移動距離の総和が最小になる集合場所を求めたい",
+    "how": "地点 a と人数 w に対して w·|x−a|を add_abs で足し、minimizers で最適な区間を得る。",
+    "cost": "折れ点 B 個で項の追加は期待 O(log B)、最小値 O(1)",
+    "tags": "Slope Trick スロープトリック 凸関数 重み付き中央値"
+  },
+  "daily/string/Eertree.hpp": {
+    "problem": "文字列をちょうど k 個の回文に分割できるか",
+    "how": "append で文字を入れ、factorable に接頭辞長と k を渡す。偶奇別の最小分割数には min_parts を使う。",
+    "cost": "長さ N の構築合計 O(N log N)、照会 O(1)",
+    "tags": "回文木 palindrome tree 回文分割DP 最小回文分割",
+    "examples": {
+      "eertree": "verify/verify-yosupo-string/yosupo-eertree.test.cpp"
+    }
+  },
+  "daily/string/PeriodicSubstringQueries.hpp": {
+    "problem": "各部分文字列に長さの半分以下の周期があるか調べたい",
+    "how": "periodic_substring_queries に区間をまとめて渡す。最小周期が区間長を割り切らない場合も対象になる。",
+    "cost": "run 列挙後、R 個の run と Q 件で O((R + Q) log(R + Q))",
+    "tags": "文字列 周期判定 runs 反復"
+  },
+  "daily/string/Runs.hpp": {
+    "problem": "文字列に含まれる繰り返しを極大な区間にまとめたい",
+    "how": "enumerate_runs で周期と、それを保ったまま左右に延ばせない区間を得る。",
+    "cost": "長さ N で O(N log N)",
+    "tags": "最大反復部分文字列 連続繰り返し Lyndon runs",
+    "examples": {
+      "runenumerate": "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp"
+    }
+  },
+  "daily/string/SuffixIndex.hpp": {
+    "problem": "固定文字列の任意の 2 か所が何文字一致するか知りたい",
+    "how": "SuffixIndex を作り lce(i,j) で位置 i と j からの一致長を読む。部分文字列の辞書順比較には compare を使う。",
+    "cost": "構築 O(N log N)、照会 O(1)",
+    "tags": "SA suffix array LCP 接尾辞配列 最長共通接頭辞",
+    "examples": {
+      "suffixarray": "verify/verify-yosupo-string/yosupo-suffix-array.test.cpp"
+    }
+  },
+  "daily/string/substring_occurrences.hpp": {
+    "problem": "部分文字列が別の区間内に何回現れるか数えたい",
+    "how": "count(a,b,l,r) で [a,b) の文字列が [l,r) に完全に収まる出現を数える。重なりも数え、kth で開始位置を選べる。",
+    "cost": "前処理 O(N log N)、照会 O(log N)",
+    "tags": "パターンマッチング 出現回数 suffix array 文字列検索"
+  },
+  "daily/string/weighted_aho_corasick.hpp": {
+    "problem": "禁止語の有効・無効を切り替えて文章中の出現数を数えたい",
+    "how": "候補語を先に登録し、add_weight で有効なら重み 1、無効なら 0 になるよう差分を入れる。score で総得点を取る。",
+    "cost": "状態数 V で重み変更 O(log V)、長さ L の得点 O(L log V)",
+    "tags": "AC法 Aho Corasick 複数パターンマッチング Trie"
+  },
+  "daily/tree/HeavyLightDecomposition.hpp": {
+    "problem": "木のパス上の値を始点から順番に掛けたい",
+    "how": "頂点を position 順に並べ、区間積を両方向に保持する。for_each_path が返す方向に合わせて積をつなぐ。",
+    "cost": "構築 O(N)、パス分解 O(log N) 区間。区間積は別",
+    "tags": "HLD HL分解 重軽分解 LCA 最近共通祖先 パス積 パスクエリ",
+    "examples": {
+      "vertex_set_path_composite": "verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp"
+    }
+  },
+  "daily/tree/RerootMessages.hpp": {
+    "problem": "各頂点から他の頂点への距離の総和を全頂点分求めたい",
+    "how": "部分木の頂点数と距離和を組にする。辺を渡るたびに距離和へ頂点数を足す規則で reroot_messages を使う。",
+    "cost": "定数時間の結合で全根合計 O(N + M)",
+    "tags": "全方位木DP rerooting 根変更",
+    "examples": {
+      "tree_path_composite_sum": "verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp"
+    }
+  },
+  "daily/tree/TreeContourIndex.hpp": {
+    "problem": "指定頂点からの距離が [L,R) の頂点の重みを足したい",
+    "how": "for_each_position で各頂点の重みを登録し、for_each_range の区間を Fenwick 木などで集計する。",
+    "cost": "構築 O(N log² N)、区間列挙 O(log² N)、集約費用は別",
+    "tags": "頂点加算 距離区間和 輪郭木 重心分解 contour",
+    "examples": {
+      "vertex_add_range_contour_sum_on_tree": "verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp"
+    }
+  },
+  "daily/tree/TreeDistanceConvolution.hpp": {
+    "problem": "木で距離が d の頂点対の個数を全 d で求めたい",
+    "how": "両方の重み列をすべて 1 として tree_distance_convolution を呼ぶ。距離が正の順序なし対は結果の半分。",
+    "cost": "単位辺、NTT 利用時 O(N log² N)、順序付き",
+    "tags": "木の距離分布 重心分解 頂点対数 畳み込み",
+    "examples": {
+      "frequency_table_of_tree_distance": "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp"
+    }
+  },
+  "daily/tree/cut_forest_fold.hpp": {
+    "problem": "木の辺を何本か仮に消したとき各成分の総和が欲しい",
+    "how": "各頂点に値を持たせ、切る辺のリストを fold_components に渡す。別の切り方も同じ木で試せる。",
+    "cost": "構築 O(N)、k 本の切断照会 O(k log k + (k + 1) log N)",
+    "tags": "部分木 木DP 辺削除 仮想木"
+  },
+  "fast/convolution/ResidueProduct.hpp": {
+    "problem": "2 数の積を素数冪で割った余りごとに組数を求めたい",
+    "how": "剰余別に 2 つの頻度表を作り multiply に渡す。0 や素数の倍数も含めてよい。",
+    "cost": "法 N、準線形畳み込み使用時は前処理後 1 回 O(N log N)",
+    "tags": "乗法畳み込み mod 素数べき",
+    "examples": {
+      "mul_mod2n_convolution": "verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp",
+      "mul_modp_convolution": "verify/verify-yosupo-convolution/yosupo-mul-modp-convolution.test.cpp"
+    }
+  },
+  "fast/convolution/SetPartitions.hpp": {
+    "problem": "許される班だけで全員を班分けする方法は何通りか",
+    "how": "各非空部分集合に班として使えるなら 1、使えなければ 0 を置く。空集合を 0 として exp の全集合の係数を読む。",
+    "cost": "n 人で O(n² 2ⁿ) 回の環演算",
+    "tags": "集合分割 集合冪級数 bitDP ベル数",
+    "examples": {
+      "exp_of_set_power_series": "verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp",
+      "log_of_set_power_series": "verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp",
+      "polynomial_composite_set_power_series": "verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp",
+      "power_projection_of_set_power_series": "verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp"
+    }
+  },
+  "fast/convolution/Torus.hpp": {
+    "problem": "上下左右がつながる盤面で同じ移動を K 回繰り返したい",
+    "how": "移動先のずれに重みを置き、power で K 回分の分布を求め、初期分布と multiply する。各軸長は法 p の p−1 の約数とする。",
+    "cost": "N マスで power は変換 2 回と O(N log K) 回の演算",
+    "tags": "トーラス 巡回畳み込み 多次元 DFT ランダムウォーク",
+    "examples": {
+      "multivariate_convolution_cyclic": "verify/verify-yosupo-convolution/yosupo-multivariate-convolution-cyclic.test.cpp"
+    }
+  },
+  "fast/convolution/ntt998.hpp": {
+    "problem": "同じ多項式を何度も別の多項式と掛けたい",
+    "how": "法 998244353 で共通の変換長を決め、固定側の forward の結果を保存する。各回はもう一方を変換し、点ごとに掛けて逆変換する。",
+    "cost": "変換長 L で 1 回 O(L log L)",
+    "tags": "NTT FFT 畳み込み SIMD AVX2 多項式積",
+    "examples": {
+      "convolution_mod_large": "verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp",
+      "convolution_mod": "verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp"
+    }
+  },
+  "fast/data-structure/DynamicWaveletMatrix.hpp": {
+    "problem": "列への挿入・削除をしながら区間の k 番目に小さい値を知りたい",
+    "how": "値は非負で指定ビット幅に収める。insert・erase・set で列を編集し kth_smallest(l,r,k) を呼ぶ。k は 0 始まり。値域内の個数は range_freq で数える。",
+    "cost": "ビット幅 W で動的な順位照会 O(W log N)",
+    "tags": "動的ウェーブレット行列 Wavelet Matrix WM 区間k番目 中央値 順位 区間頻度"
+  },
+  "fast/data-structure/InversionTable.hpp": {
+    "problem": "固定配列の区間ごとの転倒数を任意の順に聞かれる",
+    "how": "左右の重みをすべて 1 にして query を呼ぶ。等しい値の組は数えない。",
+    "cost": "ブロック幅 B で 1 回 O(B)",
+    "tags": "反転数 inversion number 区間転倒数",
+    "examples": {
+      "static_range_inversions_query": "verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp"
+    }
+  },
+  "fast/data-structure/LazyRectangle.hpp": {
+    "problem": "長方形内の全点に値を加え、別の長方形の和を調べたい",
+    "how": "集約値に点数と総和を持ち、apply で総和に点数×加算値を足す。fold で対象点をまとめて読む。",
+    "cost": "初期点と累計追加が N 点で矩形操作 O(√N)",
+    "tags": "矩形加算 矩形和 KD木 動的点集合",
+    "examples": {
+      "dynamic_point_set_rectangle_affine_rectangle_sum": "verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp"
+    }
+  },
+  "fast/data-structure/OnlineRectangle.hpp": {
+    "problem": "次の点の座標が直前の答えに依存する矩形和を処理したい",
+    "how": "和を集約演算にして assign で座標に値を代入し、fold で長方形を調べる。将来の更新点は登録不要。",
+    "cost": "64 bit 座標、優先度と独立な入力で P 点の代入・照会は期待 O(log P)",
+    "tags": "オンライン 長方形和 二次元 動的点集合"
+  },
+  "fast/data-structure/PowerRope.hpp": {
+    "problem": "同じ文字列を巨大な回数つないだ列の一部だけ調べたい",
+    "how": "文字をハッシュと長さの組にし、repeat で反復して fold で部分列のハッシュを取る。展開せずに反転もできる。",
+    "cost": "展開長 N で区間積 O(log N)、反転 O(1)",
+    "tags": "rope ランレングス 圧縮文字列 永続列 繰り返し",
+    "examples": {
+      "point_set_range_composite_large_array": "verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp",
+      "range_set_range_composite": "verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp"
+    }
+  },
+  "fast/data-structure/RangeLinearMin.hpp": {
+    "problem": "区間に等差数列を加えて最小値の位置を求めたい",
+    "how": "左端 l、初項 b、公差 d なら d·i + (b−d·l) を add する。minimum の傾きを 0 にして値と最左位置を読む。",
+    "cost": "構築 O(N)、更新・照会 O(log² N)",
+    "tags": "一次関数加算 区間最小値 argmin 凸包 等差数列加算",
+    "examples": {
+      "range_linear_add_range_min": "verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp"
+    }
+  },
+  "fast/data-structure/RangeStableSort.hpp": {
+    "problem": "部分列をキーで安定ソートしながら区間積を取りたい",
+    "how": "sort で指定区間だけを並べ替え、fold で現在の順序の積を取る。同じキーの要素は降順でも順序を保つ。",
+    "cost": "キー幅 B で Q 操作合計 O((N + Q)(B + log N))",
+    "tags": "区間ソート stable sort 非可換",
+    "examples": {
+      "point_set_range_sort_range_composite": "verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp"
+    }
+  },
+  "fast/data-structure/TravelBeats.hpp": {
+    "problem": "区間加算や上限・下限制限で各値が動いた距離の合計を求めたい",
+    "how": "add・chmin・chmax で値を更新し stats を読む。例えば 2→5→2 の移動量は 6 になる。",
+    "cost": "Q 更新合計 O(N log N + Q log² N)、照会 O(log N)",
+    "tags": "segment tree beats セグ木ビーツ 区間和 累積絶対差",
+    "examples": {
+      "range_chmin_chmax_add_range_sum": "verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp"
+    }
+  },
+  "fast/dp/BandTransfer.hpp": {
+    "problem": "2 本の単調な階段の間を右・上だけで進む経路を数えたい",
+    "how": "出発する境界の値を 1、他を 0 にし、transfer の右辺・上辺の出力から行き先の値を読む。",
+    "cost": "幅と高さの和 N、点作用なし、NTT 使用時 O(N log² N)",
+    "tags": "格子経路 帯 DP 畳み込み",
+    "examples": {
+      "number_of_increasing_sequences_between_two_sequences": "verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp"
+    }
+  },
+  "fast/dp/BoundedJumpDAGDP.hpp": {
+    "problem": "長さ W 以下の仕事の報酬が変わるたび、期間内の最大利益を知りたい",
+    "how": "待機を重み 0、仕事を報酬付きの前向き辺にし、max-plus で path(l,r) を取る。同じ両端の候補は最大値にまとめる。",
+    "cost": "ブロック幅 B、個数 K で 1 辺更新 O(BW² + W³ log K)、照会 O(BW + W² log K)",
+    "tags": "動的DAG DP 重み付き区間スケジューリング 最長路 区間DP"
+  },
+  "fast/dp/CutwidthDAG.hpp": {
+    "problem": "長い辺もあるが、各境界をまたぐ辺が少ない DAG で経路数を保ちたい",
+    "how": "頂点を位相順に置く。頂点・辺の重みを 1 にして辺 ID ごとに insert・erase し、paths(s,t) で数える。",
+    "cost": "q = カット幅上限 + 1 で 1 辺編集 O(q³ log N + log M)、照会 O(q² log N)、確保は償却",
+    "tags": "動的DAG DP カット幅 平行辺"
+  },
+  "fast/dp/FactorCavity.hpp": {
+    "problem": "各制約を 1 個ずつ外した場合の解の数が欲しい",
+    "how": "条件を満たす割当てを 1 とする因子表で evaluate を実行する。外す因子の係数表を全要素 1 の表と内積する。",
+    "cost": "時間 O(n + m + Σ A_b(1 + D_b))。A_b は消去時の状態数、D_b は各表の軸数に 1 を足した総和",
+    "tags": "因子グラフ 変数消去 周辺化 CSP 数え上げ DP"
+  },
+  "fast/dp/HubDAG.hpp": {
+    "problem": "変更が特定の駅に接続する辺だけの DAG で経路数を知りたい",
+    "how": "対象駅をハブに指定し、set_edge と path を使う。剰余で経路数を数えられる。差分に減算が必要。",
+    "cost": "N 頂点、ハブ K ≥ 1 個で 1 辺更新 O(N)、照会 O(K²)、保持 O(N²)",
+    "tags": "動的DAG DP ハブ 経路和"
+  },
+  "fast/dp/IncrementalDAG.hpp": {
+    "problem": "一部の辺が変わったときだけ依存先の DP を再計算したい",
+    "how": "入辺を集約する規則を定義して set_edge で変更し、dp(v) を呼ぶ。値が変わらない頂点で伝播が止まる。",
+    "cost": "定数時間の集約で D 頂点を再評価し E 辺をたどると O((D + E) log N)。全体に波及し得る",
+    "tags": "動的DAG DP 差分更新 変更伝播"
+  },
+  "fast/dp/IntervalBundleDAG.hpp": {
+    "problem": "巨大な列で区間から先の区間へ全点対の遷移を張りたい",
+    "how": "隣接遷移を設定し、同じ重みの前向き区間対を set で登録し path を呼ぶ。評価のたびに端点を圧縮する。",
+    "cost": "N 頂点、束・始点・照会先の合計 H で評価 O(H(log H + log N))",
+    "tags": "区間辺 動的DAG DP 区間から区間"
+  },
+  "fast/dp/LaminarDAG.hpp": {
+    "problem": "入れ子か互いに素な仕事を切り替えて最大利益を求めたい",
+    "how": "待機を 0、登録した仕事をショートカットとして最長路を取る。set_shortcut で更新し path(l,r) で照会する。",
+    "cost": "同じ区間の多重度 d で更新 O(log² N + log d)、照会 O(log² N)",
+    "tags": "ラミナー 動的DAG DP 重み付き区間スケジューリング 区間DP"
+  },
+  "fast/dp/RangeLIS.hpp": {
+    "problem": "部分配列ごとに最長増加部分列の長さが欲しい",
+    "how": "固定列から索引を作って query(l,r) を呼ぶ。同じ値を続けてよい最長非減少部分列には nondecreasing を有効にする。",
+    "cost": "構築 O(N log² N)、照会 O(log N)",
+    "tags": "区間LIS LNDS range LIS 区間最長増加部分列",
+    "examples": {
+      "static_range_lis_query": "verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp"
+    }
+  },
+  "fast/dp/SubunitMongeProduct.hpp": {
+    "problem": "部分置換で表せる 2 区間の遷移コストを合成したい",
+    "how": "左右の密度ベクトルを subunit_monge_product に渡す。中継点について最小化した行列も部分置換で返る。",
+    "cost": "行・中間・列の数が n, m, c で O(n + c + m log m)",
+    "tags": "unit Monge min plus 積 海藻 seaweed"
+  },
+  "fast/dp/WidthDAG.hpp": {
+    "problem": "固定 DAG で頂点を閉鎖しながら任意の 2 点の最短路を知りたい",
+    "how": "小さい幅の消去順を用意し min-plus を指定する。set_enabled で通行を切り替えて path(s,t) を読む。",
+    "cost": "k = 消去幅 + 1 で更新 O(k³ log N)、照会 O(k² log N)",
+    "tags": "木幅 動的DAG DP 消去順 頂点削除"
+  },
+  "fast/fps/BostanMori.hpp": {
+    "problem": "大きな次数の線形漸化式から第 K 項を高速に抜き出したい",
+    "how": "初期 d 項を A、分母を Q = [1,−c₁,…,−c_d] とし BostanMori(A,Q,K) を呼ぶ。c₁ が直前の係数。",
+    "cost": "O(d log d log K)",
+    "tags": "ボスタン森 BM FPS NTT 線形漸化式 第k項 第K項",
+    "examples": {
+      "kth_term_of_linearly_recurrent_sequence": "verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp"
+    }
+  },
+  "fast/fps/BoxSeries.hpp": {
+    "problem": "赤を a 個、青を b 個選ぶ方法を母関数の積で数えたい",
+    "how": "軸長を a+1 と b+1 にし、各グループの選び方を係数表にする。multiply 後に (a,b) の係数を読む。",
+    "cost": "有効軸数 k、変換長 L、変換時間 T で積 O(kT(L) + k²L)",
+    "tags": "多変数FPS 多次元畳み込み 打ち切り",
+    "examples": {
+      "multivariate_convolution": "verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp"
+    }
+  },
+  "fast/fps/CompositionPlan.hpp": {
+    "problem": "同じ g(x) を多数の f(x) に代入し低次 N 項が欲しい",
+    "how": "定数項が 0 の g から CompositionPlan を作る。f ごとに compose を使い、内側の級数の前処理を共有する。",
+    "cost": "NTT 利用時 O(N log² N)",
+    "tags": "FPS 合成 compositional inverse 逆関数 冪射影",
+    "examples": {
+      "composition_of_formal_power_series_large": "verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp",
+      "compositional_inverse_of_formal_power_series_large": "verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp"
+    }
+  },
+  "fast/fps/PolyEuclid.hpp": {
+    "problem": "多項式を法にして別の多項式の逆元を取りたい",
+    "how": "拡張 Euclid 法で Bézout 係数を求める。法と互いに素なら inverse で逆元を取得できる。",
+    "cost": "次数上限 n、乗算時間 M で拡張 gcd は O(M(n) log n)",
+    "tags": "多項式除算 拡張gcd half gcd 有理復元",
+    "examples": {
+      "division_of_polynomials": "verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp",
+      "inv_of_polynomials": "verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp"
+    }
+  },
+  "fast/fps/PrimePolynomial.hpp": {
+    "problem": "素数法で多項式が既約か判定したい",
+    "how": "法 p を指定し irreducible を使う。因子も必要なら factor で分解し verify で検算する。",
+    "cost": "法の確認 O(√p)、次数 n の既約性検査 O(n³ log p)",
+    "tags": "有限体 因数分解 既約多項式",
+    "examples": {
+      "factorization_of_polynomials": "verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp"
+    }
+  },
+  "fast/fps/RecurrenceWindow.hpp": {
+    "problem": "漸化式の第 10¹⁸ 項から連続する m 項を何組もの初期値で求めたい",
+    "how": "係数と開始位置と長さを固定して前計算し、初期値を替えて apply を繰り返す。",
+    "cost": "次数と出力長の和 L、開始 S、NTT 使用時は前処理 O(L log L log S)、適用 O(L log L)",
+    "tags": "線形漸化式 Bostan Mori 連続項",
+    "examples": {
+      "consecutive_terms_of_linear_recurrent_sequence": "verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp"
+    }
+  },
+  "fast/fps/fps998.hpp": {
+    "problem": "多項式 f に掛けると低次 N 項が 1,0,… になる級数を求めたい",
+    "how": "定数項が非零の f を inv に渡す。繰り返し計算する場合は workspace を再利用する。",
+    "cost": "法 998244353 で O(N log N)",
+    "tags": "FPS 形式的冪級数 逆元 逆数 ニュートン法",
+    "examples": {
+      "inv_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp"
+    }
+  },
+  "fast/geometry/ActiveHull.hpp": {
+    "problem": "凸包の境界の点を消し続けたとき各点は何回目に消えるか",
+    "how": "convex_layers で全層をまとめて求める。途中で点を戻す場合は set_active と peel_boundary を使う。",
+    "cost": "N 点の全層 O(N log² N)、1 点の切替 O(log² N)",
+    "tags": "動的凸包 凸層 onion peeling",
+    "examples": {
+      "convex_layers": "verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp"
+    }
+  },
+  "fast/geometry/Delaunay2.hpp": {
+    "problem": "平面上の全地点を直線距離の合計が最小になるようにつなぎたい",
+    "how": "build の結果の mst を使う。長さの和は各辺の squared の平方根を取ってから足す。",
+    "cost": "N 点で O(N log N)",
+    "tags": "Euclidean MST ユークリッド最小全域木 Delaunay 三角形分割",
+    "examples": {
+      "euclidean_mst": "verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp"
+    }
+  },
+  "fast/geometry/PolygonWeights.hpp": {
+    "problem": "候補地点から作る多角形の内部に人口が何人いるか知りたい",
+    "how": "候補頂点と人口付き標本点を登録し、polygon で内部の重み和を読む。境界を含めるときだけ境界の和も加える。",
+    "cost": "前処理後は三角形 O(1)、k 角形 O(k)",
+    "tags": "多角形 内外判定 三角形 点数",
+    "examples": {
+      "count_points_in_triangle": "verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp"
+    }
+  },
+  "fast/geometry/RectangleCoverage.hpp": {
+    "problem": "何枚もの長方形を重ねたときの和集合の面積と周長が欲しい",
+    "how": "analyze の at_least[0] を読む。2 枚以上の部分も必要なら levels を 2 にして at_least[1] も読む。",
+    "cost": "しきい値 1 なら N 枚で O(N log N)",
+    "tags": "矩形 union area 被覆数 平面走査",
+    "examples": {
+      "area_of_union_of_rectangles": "verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp"
+    }
+  },
+  "fast/geometry/lattice.hpp": {
+    "problem": "1 ≤ x ≤ N かつ 1 ≤ y ≤ ⌊√A·x⌋ の整数点を数えたい",
+    "how": "A が非負なら sqrt_floor_sum(1,N+1,A) で各列の高さを足す。さらに条件が付く場合は count_points に論理式と有限の箱を渡す。",
+    "cost": "この例は整数平方根 1 回と O(log N) 回の整数演算。一般の曲線は列走査に依存",
+    "tags": "格子点 円内 半平面 床関数 floor sum 二次無理数 不等式 円 格子点数え上げ"
+  },
+  "fast/graph/CertifiedArborescence.hpp": {
+    "problem": "本部から全拠点に情報を送れる有向木の費用を最小化したい",
+    "how": "本部を根として solve を呼ぶ。選んだ辺と最適性の証明、または根から入れない頂点集合を得る。",
+    "cost": "O((N + M) log M)",
+    "tags": "有向最小全域木 Chu Liu Edmonds arborescence",
+    "examples": {
+      "directedmst": "verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp"
+    }
+  },
+  "fast/graph/Chordal.hpp": {
+    "problem": "弦グラフなら最少色で塗り、違えば反例の閉路を得たい",
+    "how": "chordal で判定し、成功時は color と clique、失敗時は hole を読む。",
+    "cost": "O((N + M) log N) 以内",
+    "tags": "完全消去順 最大クリーク 彩色 誘導閉路",
+    "examples": {
+      "chordal_graph_recognition": "verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp"
+    }
+  },
+  "fast/graph/DynamicComponents.hpp": {
+    "problem": "辺をオンラインで追加・削除しながら連結成分の合計を求めたい",
+    "how": "各頂点に重みを持たせ insert・erase で辺を管理する。fold で成分全体を集約し connected で連結性を判定する。",
+    "cost": "辺更新は償却 O(log² N)、成分照会は償却 O(log N)",
+    "tags": "動的連結性 dynamic connectivity HDT 成分和 辺追加 辺削除 動的グラフ",
+    "examples": {
+      "dynamic_graph_vertex_add_component_sum": "verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp"
+    }
+  },
+  "fast/graph/DynamicStarCut.hpp": {
+    "problem": "特定の拠点から出る追加辺の容量だけ変えて全域最小カットを求めたい",
+    "how": "固定グラフを前処理し、星の各辺を set で更新する。minimum で値、shore で片側の頂点を取る。",
+    "cost": "前処理 O(N(N + M) log N)、更新 O(log² N)、値 O(1)",
+    "tags": "無向グラフ global min cut 星形",
+    "examples": {
+      "global_minimum_cut_of_dynamic_star_augmented_graph": "verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp"
+    }
+  },
+  "fast/graph/EdgeCutIndex.hpp": {
+    "problem": "道路が同時に 2 本壊れても目的地に着けるか",
+    "how": "元の無向グラフを一度だけ前処理する。故障辺を指定して connected_after で到達可否、parts_after で成分数を読む。",
+    "cost": "前処理 O((N + M) α(N))、各照会 O(1)",
+    "tags": "二辺削除 2辺故障 三辺連結成分 橋",
+    "examples": {
+      "three_edge_connected_components": "verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp"
+    }
+  },
+  "fast/graph/EulerCompletion.hpp": {
+    "problem": "有向辺を 1 回ずつ通る順序で、先頭を指定すると残りは何通りか",
+    "how": "始点と終点を決めて prefix に確定した辺 ID 列を渡す。空の接頭辞での総数は total で得る。",
+    "cost": "行列サイズ r で構築 O(N + M + r³)、total と last は O(1)",
+    "tags": "オイラー路 数え上げ BEST定理 行列木定理",
+    "examples": {
+      "counting_eulerian_circuits": "verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp"
+    }
+  },
+  "fast/graph/GallaiEdmonds.hpp": {
+    "problem": "誰か 1 人が欠席したとき最大何組のペアが作れるか",
+    "how": "組めるペアを無向辺として GallaiEdmonds を作り、欠席者ごとに without を呼ぶ。実際の組は matching_without で取る。",
+    "cost": "構築 O(N(N² + M))、欠席時の組数 O(1)",
+    "tags": "一般マッチング 頂点削除 Blossom",
+    "examples": {
+      "general_matching": "verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp"
+    }
+  },
+  "fast/graph/HypergraphPotts.hpp": {
+    "problem": "色数を変えながら隣接頂点が違う色になる塗り方を数えたい",
+    "how": "各辺を 2 頂点のマスクとして重み −1 を与える。polynomial で彩色多項式を得て、色数を代入する。",
+    "cost": "構築 O(M + N·2ᴺ)、多項式 O(N²·2ᴺ) 回の環演算",
+    "tags": "彩色多項式 Potts model ハイパーグラフ",
+    "examples": {
+      "chromatic_polynomial": "verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp"
+    }
+  },
+  "fast/graph/IntervalMSF.hpp": {
+    "problem": "有効期間付きの道路から時刻ごとの最小全域森を求めたい",
+    "how": "各辺に使える時間区間を付けて solve に渡す。毎時刻 Kruskal 法をやり直さず、各辺が選ばれる期間も求められる。",
+    "cost": "T 時刻 M 区間で O(N + T + M log M α(N))",
+    "tags": "動的MST MSF オフライン 辺削除",
+    "examples": {
+      "incremental_minimum_spanning_forest": "verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp"
+    }
+  },
+  "fast/graph/NegativeEdgeSSSP.hpp": {
+    "problem": "負辺が少数の頂点に集中する有向グラフで最短路を求めたい",
+    "how": "負辺を覆う端点数の上限を決めて solve を呼ぶ。有限距離を持つ頂点には path で経路を復元する。",
+    "cost": "被覆サイズ k で O((k + 1)(M + N) log(M + N) + k³)",
+    "tags": "負辺Dijkstra 負閉路 SSSP Bellman Ford"
+  },
+  "fast/graph/ShortCycles.hpp": {
+    "problem": "三角形と長さ 4 の閉路を数えたい",
+    "how": "辺の重みを 1 にして triangles と quadrangles を使う。各辺を通る寄与も調べられる。",
+    "cost": "単純グラフで構築後 1 回 O(N + M√M)",
+    "tags": "三角形列挙 四角形 サイクル数 C4",
+    "examples": {
+      "counting_c4": "verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp",
+      "enumerate_triangles": "verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp"
+    }
+  },
+  "fast/graph/WeightedBlossom.hpp": {
+    "problem": "一般グラフで相性の合計が最大になるペアを作りたい",
+    "how": "相性を重みとして solve を呼ぶ。ちょうど k 組なら cap に k を指定し、実際に k 組できたか確認する。",
+    "cost": "O(N³ + M)",
+    "tags": "一般重み付きマッチング blossom 非二部グラフ",
+    "examples": {
+      "general_weighted_matching": "verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp"
+    }
+  },
+  "fast/graph/WidthOrder.hpp": {
+    "problem": "木幅 k 以下の消去順を探して幅の小さい DP に使いたい",
+    "how": "無向化した単純グラフで find を使う。探索打ち切りと解なしを区別し、成功したら消去順を WidthDAG などに渡す。",
+    "cost": "k ≤ 2 なら O((N + M) log N)、一般は探索状態数に依存",
+    "tags": "木分解 treewidth 消去幅",
+    "examples": {
+      "tree_decomposition_width_2": "verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp"
+    }
+  },
+  "fast/io/fastio_safe.hpp": {
+    "problem": "大量の整数を読み、範囲外の入力を検出したい",
+    "how": "scan の成否を調べ、失敗時は last_scan_error で EOF と不正な値を区別する。",
+    "cost": "整数の読み書きは合計 O(入出力バイト数)",
+    "tags": "高速入出力 fast io 128bit",
+    "examples": {
+      "aplusb": "verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp",
+      "many_aplusb_128bit": "verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp",
+      "many_aplusb": "verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp"
+    }
+  },
+  "fast/io/fastio_unsafe.hpp": {
+    "problem": "形式が保証された大量の整数を高速に読み書きしたい",
+    "how": "入力の型に合わせて read_i64 などを使い、出力後に finish を呼ぶ。入力検査は行わない。",
+    "cost": "整数の読み書きは合計 O(入出力バイト数)",
+    "tags": "高速入出力 fast io 128bit",
+    "examples": {
+      "many_aplusb_128bit": "verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp",
+      "many_aplusb": "verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp"
+    }
+  },
+  "fast/linear-algebra/BinarySystem.hpp": {
+    "problem": "スイッチを押して指定した点灯状態にできるか繰り返し判定したい",
+    "how": "電球を行、スイッチを列とし、反転する箇所を 1 にする。初期状態と目標の XOR を右辺として solve に渡す。",
+    "cost": "m 行 n 列の前処理後、右辺ごとに O(m⌈m/64⌉ + n)",
+    "tags": "GF2 掃き出し法 ガウス消去 連立一次方程式 bitset",
+    "examples": {
+      "inverse_matrix_mod_2": "verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp",
+      "system_of_linear_equations_mod_2": "verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp"
+    }
+  },
+  "fast/linear-algebra/BlackBoxDeterminant.hpp": {
+    "problem": "巨大な疎行列の行列式を密行列にせず求めたい",
+    "how": "ベクトルに行列を掛ける apply を実装する。analyze の結果を verify で検算し、乱択の失敗を区別する。",
+    "cost": "行列ベクトル積 O(T) で 1 試行 O(nT + n²)",
+    "tags": "疎行列 black box determinant Wiedemann",
+    "examples": {
+      "sparse_matrix_det": "verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp"
+    }
+  },
+  "fast/linear-algebra/CongruenceSystem.hpp": {
+    "problem": "合成数を法とする連立一次合同式の解と個数が欲しい",
+    "how": "solve で解の存在を調べ、解があれば kernel_size_mod で同次解の個数を指定した法で取る。",
+    "cost": "n 行 m 列で保持 O(n² + m²)、ピボット p 個なら 1 右辺 O(n² + pm + m)",
+    "tags": "mod 合成数 掃き出し法 連立方程式",
+    "examples": {
+      "matrix_det_arbitrary_mod": "verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp"
+    }
+  },
+  "fast/linear-algebra/CyclicBlocks.hpp": {
+    "problem": "同じ行列で指数と初期ベクトルを変えながら Aᵏv を求めたい",
+    "how": "CyclicBlocks で一度だけ分解し、照会ごとに apply を使う。行列そのものが必要なら power を使う。",
+    "cost": "前処理は最悪 O(n⁴)、適用 O(n² log k)",
+    "tags": "行列累乗 Frobenius標準形 最小多項式",
+    "examples": {
+      "pow_of_matrix": "verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp"
+    }
+  },
+  "fast/linear-algebra/HafnianMinors.hpp": {
+    "problem": "一般グラフで 2 人欠席したときの完全ペア分けの数が欲しい",
+    "how": "無向隣接行列を hafnian_minors に渡し、欠席した 2 頂点に対応する結果を取る。",
+    "cost": "偶数 n 頂点の全ペア合計 O(n²·2^(n/2))",
+    "tags": "完全マッチング 数え上げ ハフニアン",
+    "examples": {
+      "hafnian_of_matrix": "verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp"
+    }
+  },
+  "fast/linear-algebra/MinorIndex.hpp": {
+    "problem": "毎回少数の行と列を除いた行列式を求めたい",
+    "how": "元の行列で索引を作り、削除する行・列を昇順で minor に渡す。変更は次の照会に残らない。",
+    "cost": "前処理後、削除・編集計 k 件で O(k³)、随伴行列の 1 成分 O(1)",
+    "tags": "小行列式 余因子 行列式 更新",
+    "examples": {
+      "adjugate_matrix": "verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp"
+    }
+  },
+  "fast/linear-algebra/RankOneMatrix.hpp": {
+    "problem": "行列の 1 成分を更新するたびに行列式が欲しい",
+    "how": "add に新旧の差を渡し、determinant を読む。外積の一括加算には add_outer を使う。変更は蓄積する。",
+    "cost": "一般行列の構築 O(n³)、更新 O(n²)、階数・行列式 O(1)",
+    "tags": "動的行列 行列式 ランク1更新 逆行列",
+    "examples": {
+      "matrix_det": "verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp"
+    }
+  },
+  "fast/math/PermutationGroup.hpp": {
+    "problem": "許可された並べ替えを繰り返して目標の順列に到達できるか",
+    "how": "各操作を生成元として insert し、初期配置から目標配置への置換を contains で判定する。",
+    "cost": "構築後、長さ n の所属判定 O(n²)",
+    "tags": "置換群 Schreier Sims 到達可能性",
+    "examples": {
+      "permutation_group_order": "verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp"
+    }
+  },
+  "fast/math/modint998.hpp": {
+    "problem": "998244353 を法とする DP で積や商を計算したい",
+    "how": "modint998 で値を保持し、非零の値で割るときは inv を使う。出力時には val で通常の整数に戻す。",
+    "cost": "固定法で加減乗算 O(1)、k 乗 O(log k)",
+    "tags": "modint Montgomery 逆元 剰余"
+  },
+  "fast/optimization/AssignmentSensitivity.hpp": {
+    "problem": "担当者と仕事のペアを 1 組だけ固定したら最適費用はいくら増えるか",
+    "how": "元の optimum と force の値を比較する。禁止なら forbid、費用の変更なら replace を元の割当てに対して独立に試す。",
+    "cost": "n×n で構築 O(n³)、費用照会 O(1)、復元 O(n)",
+    "tags": "割当問題 ハンガリアン法 二部重み付きマッチング",
+    "examples": {
+      "assignment": "verify/verify-yosupo-graph/yosupo-assignment.test.cpp"
+    }
+  },
+  "fast/optimization/BoundedILP2.hpp": {
+    "problem": "材料制約を満たす 2 種類の製品の整数個数で利益を最大化したい",
+    "how": "個数の上下限と一次不等式を渡し、利益の符号を反転して minimize を呼ぶ。",
+    "cost": "m 制約、入力上限 U で O(m log m + m log U + log² U) 回の多倍長演算",
+    "tags": "整数計画 ILP 格子点 線形計画"
+  },
+  "fast/optimization/ConvexCostFlow.hpp": {
+    "problem": "混雑で費用が流量の二乗になる輸送計画を解きたい",
+    "how": "各辺の上下限を設定し、流量 f に対する費用 f² を渡す。solve で需給を満たす整数流を求める。",
+    "cost": "容量幅上限 U、定数時間の費用評価で O((N + M)² log(N + M) log U)",
+    "tags": "凸費用流 最小費用流 min cost flow"
+  },
+  "fast/optimization/DifferenceProgram.hpp": {
+    "problem": "必須の納期と遅れても罰金で済む納期を同時に扱いたい",
+    "how": "時刻差の上限に対して必須なら罰金なしの硬制約、任意なら超過 1 単位あたりの罰金を指定して solve する。",
+    "cost": "流量上限 H で O(NM + (N + M)² log(N + M) log H)",
+    "tags": "差分制約 線形計画 ソフト制約",
+    "examples": {
+      "min_cost_b_flow": "verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp"
+    }
+  },
+  "fast/optimization/LatticeIndex2.hpp": {
+    "problem": "一次制約内の格子点を費用順に並べ、安い方から k 個の合計が欲しい",
+    "how": "線形目的を指定して索引を作る。k 番目の点は select、先頭 k 個の目的値の和は prefix_sum を使う。",
+    "cost": "m 制約、整数 B bit で選択・累積和 O(log m + B²) 回の多倍長演算",
+    "tags": "整数計画 ILP 格子点 順位 k番目"
+  },
+  "fast/optimization/ParametricClosure.hpp": {
+    "problem": "費用単価が上がると各プロジェクトがいつ不採用になるか知りたい",
+    "how": "利益と単価に掛かる係数を与え、依存関係を有向制約にする。solve で閾値を求め selected で採否を調べる。",
+    "cost": "N 項目 M 辺で O(N³(N + M))",
+    "tags": "最大閉包 燃やす埋める問題 parametric flow"
+  },
+  "fast/optimization/ProximityKnapsack.hpp": {
+    "problem": "容量が巨大だが各品物が軽い個数制限付きナップサックを解きたい",
+    "how": "重さ・価値・在庫数を種類ごとに渡す。容量以下とちょうどのどちらかを選び solve で使用個数も復元する。",
+    "cost": "最大重さ W、重さ G 種、C = min(容量,W²) で O(N log N + GC log C)",
+    "tags": "有界ナップサック 近接性定理 bounded knapsack"
+  },
+  "fast/optimization/SeriesParallelOrder.hpp": {
+    "problem": "親の仕事を先に終える制約で重み付き待ち時間を最小化したい",
+    "how": "重みを c、所要時間を d にして InversionRule と親配列を schedule_forest に渡す。",
+    "cost": "N 件で O(N log N)",
+    "tags": "木DP 先行制約 スケジューリング 直並列 順序最適化",
+    "examples": {
+      "rooted_tree_topological_order_with_minimum_inversions": "verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp"
+    }
+  },
+  "fast/optimization/WeightedMatroidIntersection.hpp": {
+    "problem": "各色 1 本以下で閉路を作らずに辺を選びたい",
+    "how": "森を保つ条件と色の重複禁止を 2 つのマトロイドにして weighted_intersection に渡す。選ぶ個数ごとの最適値を得る。",
+    "cost": "要素 N 個、到達個数 R でオラクルを除き O(N(R + 1)³)",
+    "tags": "虹色全域木 マトロイド交差 グラフィック 分割"
+  },
+  "fast/string/OnlineSubstrings.hpp": {
+    "problem": "文字を足すたびに異なる部分文字列が何種類あるか知りたい",
+    "how": "append の直後に distinct を読む。特定のパターンの出現も find で調べられる。",
+    "cost": "文字種 σ で追加は償却 O(σ + log N)、種類数 O(1)",
+    "tags": "SAM suffix automaton 接尾辞オートマトン オンライン",
+    "examples": {
+      "longest_common_substring": "verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp",
+      "number_of_substrings": "verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp"
+    }
+  },
+  "fast/string/PalindromeDeque.hpp": {
+    "problem": "文字列の両端を編集しながら最長回文を知りたい",
+    "how": "窓を動かすたび push_back と pop_front を使い、longest で窓内の最長回文を取る。",
+    "cost": "文字種 Σ で追加 O(Σ)、削除・照会 O(1)",
+    "tags": "deque 回文木 最長回文部分文字列 スライド",
+    "examples": {
+      "palindromes_in_deque": "verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp"
+    }
+  },
+  "fast/string/PrefixLCS.hpp": {
+    "problem": "A の接頭辞と B の部分文字列の最長共通部分列の長さが欲しい",
+    "how": "B を列側に固定し A の各文字を行として追加する。query(i,l,r) で A[0,i) と B[l,r) を比較する。",
+    "cost": "B の長さ N で行追加 O(N log N) と比較費用、長さ照会 O(log N)",
+    "tags": "LCS semi local 動的文字列",
+    "examples": {
+      "prefix_substring_lcs": "verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp"
+    }
+  },
+  "fast/tree/CommonIntervalIndex.hpp": {
+    "problem": "複数の順列で同じ位置区間の値がすべて連続整数になるか",
+    "how": "順列をまとめて登録し is_common で判定する。指定範囲内にそのような区間が何個あるかは count_inside を使う。",
+    "cost": "長さ N の K 列で構築 O(KN log N)、判定・個数 O(log N)",
+    "tags": "共通区間 順列木 permutation tree",
+    "examples": {
+      "common_interval_decomposition_tree": "verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp"
+    }
+  },
+  "fast/tree/DynamicReroot.hpp": {
+    "problem": "木の各地点の人口が変わるたび指定駅までの総移動距離が欲しい",
+    "how": "人口と距離和の組を集約し、辺通過を合成できる写像にする。set_vertex で人口を直し root で駅を指定する。",
+    "cost": "定数時間の写像演算で構築 O(N)、更新・照会 O(log² N)",
+    "tags": "動的全方位木DP rerooting 点更新",
+    "examples": {
+      "point_set_tree_path_composite_sum_fixed_root": "verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp",
+      "point_set_tree_path_composite_sum": "verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp"
+    }
+  },
+  "fast/tree/FactorForest.hpp": {
+    "problem": "辺をつないだり切ったりしながら森の彩色数を求めたい",
+    "how": "頂点に使える色、辺に異色なら 1 の行列を持たせる。link・cut で森を保ち total で成分の総数を読む。",
+    "cost": "D 色で保持 O(ND²)、各操作は償却 O(D³ log² N)",
+    "tags": "動的木DP 因子グラフ 独立集合 link cut"
+  },
+  "fast/tree/ForestTypes.hpp": {
+    "problem": "同じ形・同じ色の部分木をまとめたい",
+    "how": "同じ森として構築し、subtree で得た型 ID を比較する。成分全体の頂点の対応は mapping で確認する。",
+    "cost": "構築 O(N log N)、分類取得 O(1)、対応復元 O(N)",
+    "tags": "木同型 AHU 木ハッシュ 自己同型",
+    "examples": {
+      "rooted_tree_isomorphism_classification": "verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp"
+    }
+  },
+  "fast/tree/PathActionForest.hpp": {
+    "problem": "木の辺を付け替えながらパスに等差数列を加算したい",
+    "how": "link・cut で森を保つ。apply のタグに初項と公差を持たせ、パスの向きと位置に合わせてずらす。fold でパス和を取る。",
+    "cost": "定数時間のタグ・集約で各操作は償却 O(log N)",
+    "tags": "動的木 link cut tree LCT パス更新 パス和",
+    "examples": {
+      "dynamic_tree_vertex_add_path_sum": "verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp",
+      "dynamic_tree_vertex_set_path_composite": "verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp"
+    }
+  },
+  "fast/tree/TourForest.hpp": {
+    "problem": "動的な森で辺の片側の全頂点に加算し、部分木和を取りたい",
+    "how": "親側と子側を辺の向きで指定し apply_side で一括更新、fold_side で集約する。木の変更には link と cut を使う。",
+    "cost": "定数時間の作用・集約で各操作は償却 O(log N)",
+    "tags": "Euler tour tree ETT 動的木 部分木加算 部分木和",
+    "examples": {
+      "dynamic_tree_subtree_add_subtree_sum": "verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp"
+    }
+  }
+}

@@ -112,6 +112,12 @@
     return String(value ?? "").normalize("NFKC").toLowerCase().replace(/\s+/gu, " ").trim();
   }
 
+  // Match e.g. Li Chao, li_chao and LiChao; leave code punctuation intact in full search.
+  function compact(value) {
+    return normalize(value).replace(/[\s_‐‑–—-]+/gu, "")
+      .replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  }
+
   function buildCategoryTree(root, cards) {
     if (!root) return;
     const tree = new Map();
@@ -194,11 +200,19 @@
     const indexStatus = document.getElementById("search-index-status");
     const indexRetry = document.getElementById("search-index-retry");
 
-    const state = {kind: "all", status: "all", category: "all", mode: "title"};
+    const state = {kind: "all", status: "all", category: "all",
+      mode: modes.find(mode => mode.checked)?.value ?? "guide"};
+    const guidePlaceholder = searchInput.placeholder;
     const records = cards.map(card => {
       const path = card.dataset.path;
-      return {card, path, title: normalize(card.dataset.title + " " + path.split("/").pop()),
-        fullPath: normalize(path)};
+      const title = normalize(card.dataset.title + " " + path.split("/").pop());
+      const fields = [title, path, card.dataset.tags,
+        card.querySelector(".guide-problem")?.textContent,
+        card.querySelector(".guide-how")?.textContent,
+        card.querySelector(".guide-cost")?.textContent];
+      // Keep separate fields apart to avoid matches across field boundaries.
+      const guide = fields.filter(Boolean).map(compact).join(" ");
+      return {card, path, title, guide};
     });
     let indexState = "idle";
     let searchIndex = new Map();
@@ -213,7 +227,7 @@
 
     function applyFilters() {
       const query = normalize(searchInput.value);
-      const terms = query ? query.split(" ") : [];
+      const terms = query ? query.split(" ").map(raw => ({raw, key: compact(raw)})) : [];
       const needsIndex = state.mode === "full" && terms.length > 0;
       if (needsIndex && indexState === "idle") loadIndex();
       const waiting = needsIndex && indexState === "loading";
@@ -221,16 +235,17 @@
       if (indexStatus && indexRetry) {
         indexStatus.parentElement.hidden = !(waiting || failed);
         indexStatus.textContent = waiting ? "全文検索を準備中…" : failed
-          ? "全文検索を読み込めませんでした。タイトルの一致のみ表示しています。" : "";
+          ? "全文検索を読み込めませんでした。問題・API の一致を表示しています。" : "";
         indexRetry.hidden = !failed;
       }
 
       let visibleTotal = 0;
-      for (const {card, path, title, fullPath} of records) {
-        const searchable = needsIndex && indexState === "ready"
-          ? title + " " + fullPath + " " + (searchIndex.get(path) ?? "") : title;
+      for (const {card, path, title, guide} of records) {
+        const full = needsIndex && indexState === "ready" ? searchIndex.get(path) : null;
         const {kind, status, category} = card.dataset;
-        const visible = terms.every(term => searchable.includes(term))
+        const visible = terms.every(({raw, key}) =>
+          title.includes(raw) || (state.mode !== "title" && key && guide.includes(key))
+            || full?.includes(raw))
           && (state.kind === "all" || state.kind === kind)
           && (state.status === "all" || state.status === status)
           && (state.category === "all" || state.category === category
@@ -271,11 +286,19 @@
       applyFilters();
     }
 
-    function resetFilters() {
+    function updatePlaceholder() {
+      searchInput.placeholder = state.mode === "full" ? "説明、ソースコード、ファイル名などで検索…"
+        : state.mode === "title" ? "タイトルやファイル名で検索…" : guidePlaceholder;
+    }
+
+    function resetFilters(query = "") {
       state.kind = "all";
       state.status = "all";
       state.category = "all";
-      searchInput.value = "";
+      state.mode = "guide";
+      modes.forEach(mode => { mode.checked = mode.value === state.mode; });
+      updatePlaceholder();
+      searchInput.value = query;
       syncFilterButtons();
       applyFilters();
     }
@@ -290,11 +313,16 @@
         applyFilters();
       });
     });
-    resetButtons.forEach(button => button.addEventListener("click", resetFilters));
+    resetButtons.forEach(button => button.addEventListener("click", () => resetFilters()));
+    document.querySelectorAll("[data-search-example]").forEach(button => {
+      button.addEventListener("click", () => {
+        resetFilters(button.dataset.searchExample);
+        searchInput.focus();
+      });
+    });
     modes.forEach(mode => mode.addEventListener("change", () => {
       state.mode = mode.value;
-      searchInput.placeholder = mode.value === "full"
-        ? "説明、ソースコード、ファイル名などで検索…" : "タイトルやファイル名で検索…";
+      updatePlaceholder();
       applyFilters();
     }));
     if (indexRetry) indexRetry.addEventListener("click", () => {
@@ -317,6 +345,9 @@
         applyFilters();
       }
     });
+    const initialQuery = new URLSearchParams(location.search).get("q");
+    if (initialQuery && !searchInput.value) searchInput.value = initialQuery;
+    updatePlaceholder();
     syncFilterButtons();
     applyFilters();
   }

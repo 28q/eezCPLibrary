@@ -1,4 +1,7 @@
-# 整数係数多項式の実根分離
+---
+title: 整数係数多項式の実根分離
+documentation_of: ../../daily/math/RealRootIsolation.hpp
+---
 
 整数演算だけで、実根の個数・重複度と、互いに重ならない有理区間を求めます。
 
@@ -15,6 +18,11 @@
   実根を昇順に返します。各 `Root{left,right,multiplicity,exact}` は
   幅 2^−precision 以下の (left,right]、または `exact=true` のときは
   left=right で表す厳密根です。制限を超えると `length_error` を投げます。
+
+## 計算量
+
+次数を d とすると、前処理後の `sign_at` は O(d)、`count` は O(d²) 回の多倍長算術です（有理数の正規化は別）。
+Sturm 列には高々 d+1 本の多項式があり、各多項式を O(d) 回の演算で評価できるためです。
 
 平方因子を分解して重複度を区別し、符号を保つ擬除算で Sturm 列を作ります。
 二分ごとに Sturm 列を有理点で評価します。ビット計算量は係数の大きさ、

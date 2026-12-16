@@ -1,4 +1,7 @@
-# 静的な区間の最小・最大位置
+---
+title: 静的な区間の最小・最大位置
+documentation_of: ../../daily/data-structure/RangeExtremumIndex.hpp
+---
 
 `daily/data-structure/RangeExtremumIndex.hpp` は配列を所有し、
 半開区間内の最適要素の**位置**を返します。同値のときに最左・最右のどちらを選ぶか指定できます。
@@ -17,7 +20,7 @@
 各64要素ブロックの単調スタックをビット列で表し、
 ブロックをまたぐ問い合わせは中間のブロックの疎テーブルと組み合わせます。
 問い合わせは O(1)。ブロック数を B とすると、
-前処理・領域は O(n+B log(B+1)) で、32ビット添字の範囲では O(n) です。
+前処理・領域は O(n+B log B) で、32ビット添字の範囲では O(n) です。
 
 ```cpp
 #include <cassert>
