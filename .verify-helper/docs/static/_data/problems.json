@@ -1500,5 +1500,11 @@
       "dirichlet_convolution_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp",
       "dirichlet_inverse_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp"
     }
+  },
+  "daily/tree/TreePathCoverageIndex.hpp": {
+    "problem": "複数経路を通る回数が一定以上の頂点・辺の重みの第 k 小を知りたい",
+    "how": "重み付きパスを prepare に渡し、得られた頻度集約から kth や count_range を呼ぶ。",
+    "cost": "k 本で準備 O(k log(k+1)+k log N)、順位・範囲件数 O(k log σ)",
+    "tags": "木 パス 被覆 仮想木 永続セグ木 順位 範囲件数"
   }
 }
