@@ -1453,5 +1453,11 @@
     "examples": {
       "dynamic_tree_subtree_add_subtree_sum": "verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp"
     }
+  },
+  "daily/tree/VirtualForest.hpp": {
+    "problem": "木の上で指定した駅をすべて結ぶ最小の部分木の大きさを知りたい",
+    "how": "指定頂点を make_virtual_forest に渡し、圧縮された辺ごとに深さの差を足す。1成分なら、その和に1を足すと頂点数。",
+    "cost": "HLD 構築済みなら K 指定頂点で O(K log K + K log N) 時間、出力 O(K)",
+    "tags": "仮想木 補助木 圧縮木 LCA virtual tree Steiner tree"
   }
 }

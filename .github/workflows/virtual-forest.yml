@@ -1,0 +1,28 @@
+name: Virtual Forest
+on:
+  push:
+    paths: ["daily/tree/VirtualForest.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/tree/VirtualForest.md", "tests/virtual_forest.cpp", "verify/custom/virtual_forest.cpp", ".github/workflows/virtual-forest.yml"]
+  pull_request:
+    paths: ["daily/tree/VirtualForest.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/tree/VirtualForest.md", "tests/virtual_forest.cpp", "verify/custom/virtual_forest.cpp", ".github/workflows/virtual-forest.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/virtual_forest.cpp -o /tmp/eez-vforest-test
+          /tmp/eez-vforest-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/virtual_forest.cpp -o /tmp/eez-vforest-adapter
+          diff -u <(printf "3\n") <(printf "3 2\n1 2\n2 3\n1 3\n" | /tmp/eez-vforest-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/tree/VirtualForest.md > /tmp/eez-vforest-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-vforest-example.cpp -o /tmp/eez-vforest-example
+          /tmp/eez-vforest-example

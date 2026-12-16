@@ -1,0 +1,43 @@
+---
+title: 仮想森と向き付き経路
+documentation_of: ../../daily/tree/VirtualForest.hpp
+---
+
+# 指定頂点から作る仮想森
+
+元の森で、指定頂点を結ぶ経路を少数の頂点と圧縮辺で表します。
+仮想辺は元の森のパスに対応し、元の辺は異なる仮想辺に重複して現れません。
+
+## API
+
+- `make_virtual_forest(hld,terminals,anchors={})`：重軽分解済みの木から構築。
+- `make_virtual_forest(n,terminals,anchors,component,preorder,subtree_end,lca)`：
+  一般の森用。成分IDと、各成分内で一貫した DFS 前順・半開部分木区間を返す
+  コールバックを渡します。LCA は同じ成分にだけ問い合わせます。
+- `anchors` は追加で含める頂点です。成分ごとに高々1種類の頂点を指定でき、
+  その頂点を仮想木の根にします。端点がない成分でも、指定すれば1頂点が残ります。
+- `vertices` は圧縮ID順の元頂点、`parent` は圧縮親ID（根は −1）。
+  `terminal_index` は入力位置から圧縮IDへの写像で、重複入力も保存します。
+  `order` は親が子より先に現れる走査順です。
+- `for_each_edge(emit)` は `emit(parent_id,child_id,original_from,original_to)` を
+  根から子に向かう順で呼びます。経路上の非可換な集約には元の端点をこの順で使います。
+
+前順で隣接する頂点の LCA を追加して、スタックで最も近い祖先を結びます。
+入力件数を k とすると O(k log(k+1)) と最大 max(0,k−1) 回の LCA、領域 O(k)。
+問い合わせごとに元の頂点数 n に比例する領域は初期化しません。
+
+```cpp
+#include <cassert>
+#include "daily/tree/VirtualForest.hpp"
+int main(){
+    const std::pair<int,int> edges[] = { {0,1}, {1,2} };
+    const int terminals[] = {0,2,2}, anchor[] = {2};
+    const eez::daily::HeavyLightDecomposition hld(3,edges);
+    const auto v=eez::daily::make_virtual_forest(hld,terminals,anchor);
+    assert(v.vertices.size()==2 && v.vertices[v.order[0]]==2);
+    assert(v.terminal_index[1]==v.terminal_index[2]);
+}
+```
+
+木上の最小 Steiner 部分木の頂点数を数える
+[ABC368 D](https://atcoder.jp/contests/abc368/tasks/abc368_d) は特殊例です。
