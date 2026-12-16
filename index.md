@@ -594,6 +594,10 @@ data:
       title: "\u5F26\u30B0\u30E9\u30D5\u306E\u8A8D\u8B58\u30FB\u5F69\u8272\u30FB\u91CD\
         \u307F\u4ED8\u304D\u72EC\u7ACB\u96C6\u5408"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/CliqueCircuit.hpp
+      title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\
+        \u9806\u4F4D\u30A2\u30AF\u30BB\u30B9"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicComponents.hpp
       title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
     - icon: ':heavy_check_mark:'
@@ -862,6 +866,9 @@ data:
     - icon: ':warning:'
       path: tests/chordal.cpp
       title: tests/chordal.cpp
+    - icon: ':warning:'
+      path: tests/clique_circuit.cpp
+      title: tests/clique_circuit.cpp
     - icon: ':warning:'
       path: tests/closest_pair_2d.py
       title: tests/closest_pair_2d.py
@@ -1573,6 +1580,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
       title: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
