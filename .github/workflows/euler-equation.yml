@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 jobs:
-  polynomial-euclid:
+  euler-equation:
     runs-on: ubuntu-latest
     strategy:
       matrix:
