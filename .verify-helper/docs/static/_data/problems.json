@@ -1558,5 +1558,16 @@
       "convolution_mod_1000000007": "verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp",
       "convolution_mod_2_64": "verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp"
     }
+  },
+  "fast/fps/GeometricSum.hpp": {
+    "problem": "巨大な N に対し 0 ≤ i < N で i^d r^i を合計したい",
+    "how": "power(r,d) で計画を作り、prefix(N) を呼ぶ。一般の多項式でも連続する d+1 点の値を渡して使える。limit は解析的な極限ではなく有理関数の評価。",
+    "cost": "m サンプルから構築 O(m)、prefix O(m + log N)。係数の差分逆演算は畳み込み時間 O(Mul(m))",
+    "tags": "指数多項式 幾何級数 有限差分 Lagrange 母関数 累積和",
+    "examples": {
+      "prefix_sum_of_polynomial": "verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp",
+      "sum_of_exponential_times_polynomial_limit": "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp",
+      "sum_of_exponential_times_polynomial": "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp"
+    }
   }
 }
