@@ -1538,5 +1538,15 @@
       "stirling_number_of_the_first_kind": "verify/verify-yosupo-fps/newton_stirling_first.test.cpp",
       "stirling_number_of_the_second_kind": "verify/verify-yosupo-fps/newton_stirling_second.test.cpp"
     }
+  },
+  "fast/graph/ForestPartition.hpp": {
+    "problem": "特定の辺を必ず使う、または使わない根付き森の重み付き総数を何度も知りたい。",
+    "how": "各根候補を外部シンクへ重み付きで結ぶ。constrained で必須・禁止辺、mixed で必須辺の因子を抜いた積和と置換重みを指定する。",
+    "cost": "S＝頂点数＋予約数。構築 O(S³ + M)。指定リスト全長 K の照会 O(K³)、1 辺の感度 O(1)",
+    "tags": "全域木 根付き森 Kirchhoff 行列木定理 行列式 辺感度",
+    "examples": {
+      "counting_spanning_tree_directed": "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp",
+      "counting_spanning_tree_undirected": "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp"
+    }
   }
 }
