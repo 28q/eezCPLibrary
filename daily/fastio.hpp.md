@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/io/fastio.hpp
-    title: daily/io/fastio.hpp
+    title: "\u30D0\u30C3\u30D5\u30A1\u4ED8\u304D\u5165\u51FA\u529B\uFF08daily\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/daily.cpp

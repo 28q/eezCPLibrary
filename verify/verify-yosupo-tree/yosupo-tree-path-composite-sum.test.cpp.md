@@ -1,9 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/tree/RerootMessages.hpp
     title: "\u9806\u5E8F\u3092\u4FDD\u3064\u68EE\u306E\u5168\u65B9\u4F4D\u6728 DP"

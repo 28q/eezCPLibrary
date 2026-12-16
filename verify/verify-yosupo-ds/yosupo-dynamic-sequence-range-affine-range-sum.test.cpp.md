@@ -1,9 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/DynamicSequenceFold.hpp
     title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\

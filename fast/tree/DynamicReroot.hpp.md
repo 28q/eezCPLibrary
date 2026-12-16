@@ -6,15 +6,15 @@ data:
     path: tests/dynamic_reroot.cpp
     title: tests/dynamic_reroot.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -242,10 +242,10 @@ data:
   requiredBy:
   - tests/dynamic_reroot.cpp
   timestamp: '2026-12-16 03:00:19+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
   - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
+  - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
 documentation_of: fast/tree/DynamicReroot.hpp
 layout: document
 title: "\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\u4F4D\u6728 DP"
@@ -294,7 +294,7 @@ int main(){
 
 ## 仕組みと計算量
 
-初期の根を固定して Heavy–Light 分解する。各頂点には軽い子の寄与の順序付き区間木を持ち、親・重い子のポートをその元の位置へ挿入する。重い道には上向き・下向きの写像の合成を別々に保持する。更新点の道を直してから軽辺の上端へ寄与を伝え、問い合わせでは逆向きに必要な部分だけを合成する。除く辺も同じ順序の中の一要素として飛ばす。軽辺を渡る回数は \(O(\log(n+1))\)。構築とメモリは \(O(n)\)、各値更新・照会は \(O(\log^2(n+1))\)（ポリシー演算を定数時間とする）。
+初期の根を固定して Heavy–Light 分解する。各頂点には軽い子の寄与の順序付き区間木を持ち、親・重い子のポートをその元の位置へ挿入する。重い道には上向き・下向きの写像の合成を別々に保持する。更新点の道を直してから軽辺の上端へ寄与を伝え、問い合わせでは逆向きに必要な部分だけを合成する。除く辺も同じ順序の中の一要素として飛ばす。軽辺を渡る回数は \(O(\log n)\)。構築とメモリは \(O(n)\)、各値更新・照会は \(O(\log^2 n)\)（ポリシー演算を定数時間とする）。
 
 ## 実測・verify
 

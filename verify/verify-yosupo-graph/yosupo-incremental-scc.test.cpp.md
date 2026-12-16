@@ -1,9 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/graph/incremental_scc_events.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u4F34\u3046\u5F37\u9023\u7D50\u6210\u5206\u306E\

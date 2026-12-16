@@ -1,9 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/Hessenberg.hpp
     title: "\u4E0A\u30D8\u30C3\u30BB\u30F3\u30D9\u30EB\u30B0\u76F8\u4F3C\u5909\u63DB\

@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -291,8 +291,41 @@ data:
   verifiedWith: []
 documentation_of: daily/graph/DirectedVertexFailureSCC.hpp
 layout: document
-redirect_from:
-- /library/daily/graph/DirectedVertexFailureSCC.hpp
-- /library/daily/graph/DirectedVertexFailureSCC.hpp.html
-title: daily/graph/DirectedVertexFailureSCC.hpp
+title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\u6027"
 ---
+
+固定された有向グラフで、ある頂点1つを除いたときの強連結性を問い合わせます。
+問い合わせ同士は独立で、削除は蓄積しません。平行辺と自己ループを許します。
+
+## API
+
+- `DirectedVertexFailureSCC(n,edges)`：頂点は `[0,n)`。
+  範囲外の辺端点や問い合わせは例外です。
+- `label_without(v,failed)`：削除後の強連結成分を表すラベル。
+  同じ failed に対してのみ比較できます。v=failed なら −1 です。
+- `same_without(u,v,failed)`：削除後も同じ強連結成分にあるか。
+  u または v が削除される場合は false。
+- `component_root(v)`：元の強連結成分で選ばれた根。
+  `loop_parent(v,reversed=false)`：元の成分内でのループ入れ子木の親。
+  reversed=true は全辺を反転した向きです。根の親は自身です。
+
+強連結成分ごとに、正向き・逆向きの支配木とループ入れ子木を作ります。
+ループ入れ子木は DFS の部分木を下から処理し、最小共通祖先で有効にした辺で
+連結成分を後ろ向きに併合して構成します。
+前処理は O((n+m)log n)、領域は O(m+n log n)、
+削除付きの各問い合わせは O(log n) です。
+
+```cpp
+#include <cassert>
+#include "daily/graph/DirectedVertexFailureSCC.hpp"
+int main(){
+    const std::pair<int,int> edges[] = { {0,1}, {1,0}, {1,2}, {2,1} };
+    const eez::daily::DirectedVertexFailureSCC scc(3,edges);
+    assert(!scc.same_without(0,2,1));
+    assert(scc.same_without(0,1,2));
+}
+```
+
+削除後の成分の特徴づけは
+[Georgiadis, Italiano, Parotsidis, Strong Connectivity in Directed Graphs under Failures, Theorem 6.7](https://arxiv.org/abs/1511.02913)
+を参照してください。

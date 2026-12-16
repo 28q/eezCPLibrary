@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/DynamicReroot.hpp
     title: "\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\u4F4D\u6728 DP"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root
@@ -165,7 +165,7 @@ data:
   path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
   requiredBy: []
   timestamp: '2026-12-16 03:00:19+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
 layout: document

@@ -182,9 +182,9 @@ data:
   isVerificationFile: false
   path: fast/tree/TourForest.hpp
   requiredBy:
+  - fast/graph/DynamicComponents.hpp
   - tests/dynamic_components.cpp
   - tests/tour_forest.cpp
-  - fast/graph/DynamicComponents.hpp
   timestamp: '2026-12-16 01:07:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -276,7 +276,7 @@ splay の前に経路上の遅延を押し下げてから回転や付け替え�
 頂点IDは変わらず、切断された辺の区切りトークンは再利用する。
 
 初期化 `O(n)`、領域 `O(n)`。各操作は定数回の splay と列の分割・連結、
-必要に応じた `std::map` の辺検索・更新で `O(log(n+1))` 償却時間。
+必要に応じた `std::map` の辺検索・更新で `O(log n)` 償却時間。
 splay の償却評価に、各分割・連結のポテンシャル変化を加えても同じ上界。
 単一操作では最悪で `O(n)` ノードを訪問することがある。
 再帰走査や全体の再構築は行わず、splay の経路は予約済みの `O(n)` 補助領域で

@@ -1,9 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/RecurrenceWindow.hpp
     title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"

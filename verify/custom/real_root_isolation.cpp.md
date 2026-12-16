@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/math/RealRootIsolation.hpp
-    title: daily/math/RealRootIsolation.hpp
+    title: "\u6574\u6570\u4FC2\u6570\u591A\u9805\u5F0F\u306E\u5B9F\u6839\u5206\u96E2"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

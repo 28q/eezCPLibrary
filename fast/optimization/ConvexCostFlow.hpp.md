@@ -192,9 +192,9 @@ data:
   isVerificationFile: false
   path: fast/optimization/ConvexCostFlow.hpp
   requiredBy:
-  - tests/difference_program.cpp
-  - tests/convex_cost_flow.cpp
   - fast/optimization/DifferenceProgram.hpp
+  - tests/convex_cost_flow.cpp
+  - tests/difference_program.cpp
   timestamp: '2026-12-16 00:11:59+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -297,7 +297,7 @@ int main() {
 128 bit の距離・総費用はこの範囲で正確に扱えます。
 
 補助辺を含む最大容量幅を U とし、コールバック評価を O(1) とすると、
-時間は `O((n+m)^2 log(n+m+2) log(2+U))`、
+時間は `O((n+m)^2 log(n+m) log U)`、
 領域は `O(n+m)` です。これは一般の上界で、各コールバックの実装時間は別途かかります。
 
 ## ローカル計測

@@ -6,12 +6,12 @@ data:
     path: tests/affine_residue_index.cpp
     title: tests/affine_residue_index.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
     title: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/math/AffineResidueIndex.hpp\"\n// Exact order statistics\
@@ -117,13 +117,48 @@ data:
   requiredBy:
   - tests/affine_residue_index.cpp
   timestamp: '2026-12-16 03:05:19+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
 documentation_of: daily/math/AffineResidueIndex.hpp
 layout: document
-redirect_from:
-- /library/daily/math/AffineResidueIndex.hpp
-- /library/daily/math/AffineResidueIndex.hpp.html
-title: daily/math/AffineResidueIndex.hpp
+title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
 ---
+
+`daily/math/AffineResidueIndex.hpp` は、列を生成せずに
+`r_i = (a*i+b) mod m`（`0 <= i < n`）の値と順位を調べます。
+添字・係数・法はすべて符号なし64ビットです。内部積には符号なし128ビット整数を使います。
+
+## API
+
+- `AffineResidueIndex(n,m,a,b)`：`m==0` は例外。空列も許容します。
+- `size()`：列長。
+- `minimum()`：最小の剰余。空列では `nullopt`。
+- `count_below(t)`：剰余が `t` 未満の添字の個数。`t>=m` なら列長。
+- `kth(k)`：`(剰余, 添字)` の辞書順で0始まりの第 `k` 要素。
+  結果は `{value, index}`、範囲外では `nullopt`。
+- `occurrences(value)`：剰余が `value` となる添字を
+  `{first, period, count}` で返します。添字は `first+j*period`（`0<=j<count`）。
+  一致がなければ `nullopt`。引数を法で再正規化しません。
+
+前処理と追加領域は O(1)。最小値・順位・出現は O(log m)、
+第 k 要素は O(log² m) です。
+
+順位は、切片に `m-t` を足した前後で床の値が1増える添字を
+床関数の和の差で数えます。出現添字は一次合同式の解です。
+最小値はまず列を必要に応じて逆順にして傾きを法の半分以下にします。
+増加区間の先頭だけを見ると、同じ問題が元の傾きを新しい法とする列に移るため、
+1段ごとに法が半分以下になります。
+
+```cpp
+#include <cassert>
+#include "daily/math/AffineResidueIndex.hpp"
+
+int main() {
+    const eez::daily::AffineResidueIndex seq(5, 7, 3, 2); // 2, 5, 1, 4, 0
+    assert(seq.minimum() == 0);
+    assert(seq.count_below(3) == 3);
+    assert(seq.kth(1)->index == 2);
+    assert(seq.occurrences(5)->first == 1);
+}
+```

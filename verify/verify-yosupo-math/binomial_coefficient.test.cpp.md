@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/CompositeBinomial.hpp
-    title: daily/math/CompositeBinomial.hpp
-  - icon: ':question:'
+    title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/binomial_coefficient
@@ -151,7 +151,7 @@ data:
   path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
   requiredBy: []
   timestamp: '2026-12-16 03:17:48+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/binomial_coefficient.test.cpp
 layout: document

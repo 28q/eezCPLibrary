@@ -6,15 +6,15 @@ data:
     path: tests/prime_floor_table.cpp
     title: tests/prime_floor_table.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
     title: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
     title: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -104,7 +104,7 @@ data:
   requiredBy:
   - tests/prime_floor_table.cpp
   timestamp: '2026-12-16 02:56:32+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
   - verify/verify-yosupo-math/yosupo-counting-primes.test.cpp

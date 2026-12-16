@@ -181,9 +181,9 @@ int main() {
 
 | 操作 | 時間計算量 |
 | --- | --- |
-| 構築 | O(N log(N + 1) + 1) |
+| 構築 | O(N log N) |
 | set | O(B) |
-| count | O(M log(B + 1) + B) |
-| select | O(M log(B + 1) + K + 1) |
+| count | O(M log B + B) |
+| select | O(M log B + K) |
 
-保持するデータは O(N + 1) 領域です。C++20 で動作し、AVX2 は不要です。
+保持するデータは O(N) 領域です。C++20 で動作し、AVX2 は不要です。

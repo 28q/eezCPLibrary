@@ -183,10 +183,10 @@ data:
   isVerificationFile: false
   path: daily/string/Runs.hpp
   requiredBy:
+  - daily/string/PeriodicSubstringQueries.hpp
   - tests/periodic_substring_queries_example.cpp
   - tests/runs.cpp
   - tests/periodic_substring_queries.cpp
-  - daily/string/PeriodicSubstringQueries.hpp
   timestamp: '2026-12-15 23:55:34+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -237,5 +237,5 @@ int main() {
 左右へ伸ばせる限り伸ばしたため、得られた区間は極大です。
 
 `lyndon_prefix_lengths` は単調スタックで O(N) 時間・領域です。
-`enumerate_runs` は `SuffixIndex` を用いて O(N log(N+1)) 時間、
+`enumerate_runs` は `SuffixIndex` を用いて O(N log N) 時間、
 O(N + (N/64) log(N/64+1)) 領域です。C++20・SIMD 不要です。

@@ -5,6 +5,25 @@ layout: page
 <div class="document-page">
   {% include document_header.html %}
 
+  {% assign guide = site.data.problems[page.data.path] %}
+  {% if guide %}
+  <section class="problem-guide panel" aria-label="例題と解き方">
+    <p class="dashboard-eyebrow">例題</p>
+    <h2>{{ guide.problem | escape }}</h2>
+    <p class="guide-how">{{ guide.how | escape }}</p>
+    <p class="guide-cost">{{ guide.cost | escape }}</p>
+    {% if guide.examples %}
+      <ul class="guide-links">
+        {% for example in guide.examples %}
+          <li><a href="https://judge.yosupo.jp/problem/{{ example[0] | escape }}">{{ example[0] | replace: "_", " " | escape }}</a>
+            · <a href="{{ site.github.repository_url }}/blob/main/{{ example[1] | escape }}">実装例</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <small>計算量は主要操作の目安です。log は最小 1 とし、入力が空のときの定数コストは省略します。</small>
+  </section>
+  {% endif %}
+
   {% assign document_content = content | strip %}
   {% unless document_content == empty %}
   <section class="document-notes panel">

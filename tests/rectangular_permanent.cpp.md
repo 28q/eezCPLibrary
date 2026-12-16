@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/linear-algebra/RectangularPermanent.hpp
-    title: daily/linear-algebra/RectangularPermanent.hpp
+    title: "\u9577\u65B9\u5F62\u884C\u5217\u306E\u30D1\u30FC\u30DE\u30CD\u30F3\u30C8"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

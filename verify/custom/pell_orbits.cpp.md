@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/math/PellOrbits.hpp
-    title: daily/math/PellOrbits.hpp
+    title: "Pell \u65B9\u7A0B\u5F0F\u306E\u5358\u6570\u3068\u8ECC\u9053"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -197,12 +197,12 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
-  - tests/periodic_substring_queries_example.cpp
-  - tests/runs.cpp
-  - tests/suffix_index.cpp
-  - tests/periodic_substring_queries.cpp
   - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/Runs.hpp
+  - tests/periodic_substring_queries_example.cpp
+  - tests/runs.cpp
+  - tests/periodic_substring_queries.cpp
+  - tests/suffix_index.cpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -253,7 +253,7 @@ int main() {
 返された span は索引が保持する配列を参照します。索引の破棄・変更後は使用できません。
 範囲外の位置や逆向きの区間は `std::out_of_range` を送出します。
 
-構築は基数ソートを使うダブリングで O(N log(N+1))、
+構築は基数ソートを使うダブリングで O(N log N)、
 LCP の構築は O(N) 時間です。LCP の区間最小値を求めるために
 64 要素のブロック内では単調スタックのビットマスクを、
 ブロックをまたぐ場合はブロック最小値の疎テーブルを使います。

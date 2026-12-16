@@ -4,13 +4,14 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/graph/CactusPathFold.hpp
-    title: daily/graph/CactusPathFold.hpp
+    title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
   - icon: ':warning:'
     path: daily/graph/DirectedVertexFailureSCC.hpp
-    title: daily/graph/DirectedVertexFailureSCC.hpp
-  - icon: ':x:'
+    title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
+      \u6027"
+  - icon: ':heavy_check_mark:'
     path: daily/graph/SpanningForestSensitivity.hpp
-    title: daily/graph/SpanningForestSensitivity.hpp
+    title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
@@ -30,15 +31,15 @@ data:
     path: verify/custom/directed_vertex_failure_scc.cpp
     title: verify/custom/directed_vertex_failure_scc.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
     title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
     title: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -179,17 +180,17 @@ data:
   isVerificationFile: false
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
-  - tests/heavy_light_decomposition.cpp
-  - tests/spanning_forest_sensitivity.cpp
-  - tests/directed_vertex_failure_scc.cpp
-  - tests/cactus_path_fold.cpp
-  - verify/custom/directed_vertex_failure_scc.cpp
-  - verify/custom/cactus_path_fold.cpp
-  - daily/graph/SpanningForestSensitivity.hpp
-  - daily/graph/CactusPathFold.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
+  - daily/graph/CactusPathFold.hpp
+  - daily/graph/SpanningForestSensitivity.hpp
+  - tests/cactus_path_fold.cpp
+  - tests/spanning_forest_sensitivity.cpp
+  - tests/heavy_light_decomposition.cpp
+  - tests/directed_vertex_failure_scc.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
@@ -248,5 +249,5 @@ n=0 の場合は辺なし・root=0 の構築だけを許し、頂点問い合わ
 
 構築は O(N) 時間・領域で、深い木でも再帰を使いません。
 位置変換・親・深さ・通常の部分木は O(1)。
-それ以外の問い合わせは O(log(N+1)) 時間で、
-パス部分の数も O(log(N+1)) です。呼び出し先のデータ構造の処理は別です。
+それ以外の問い合わせは O(log N) 時間で、
+パス部分の数も O(log N) です。呼び出し先のデータ構造の処理は別です。

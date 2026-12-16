@@ -6,12 +6,12 @@ data:
     path: tests/cyclic_blocks.cpp
     title: tests/cyclic_blocks.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/linear-algebra/CyclicBlocks.hpp\"\n#include <algorithm>\n\
@@ -284,7 +284,7 @@ data:
   requiredBy:
   - tests/cyclic_blocks.cpp
   timestamp: '2026-12-16 04:11:32+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/CyclicBlocks.hpp
@@ -305,7 +305,7 @@ title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068
 
 `F` は正確な体の型で、0・1 の構築、加減乗算・等値比較、0 でない元の `.inv()` が必要。浮動小数点の近似判定や零因子のある剰余環には使えない。演算の中間値も呼び出し側の型で正確に表すこと。
 
-体演算で、前処理は最悪 $O(n^4)$（種の取り直しなしなら $O(n^3)$）、領域 $O(n^2)$。分解後は `apply` が $O(n^2(1+\log(k+1)))$、`power` が $O(n^3+n^2\log(k+1))$。各ブロックで $x^k$ を多項式で割った余りを二乗法で求め、元の基底へ戻す。
+体演算で、前処理は最悪 $O(n^4)$（種の取り直しなしなら $O(n^3)$）、領域 $O(n^2)$。分解後は `apply` が $O(n^2\log k)$、`power` が $O(n^3+n^2\log k)$。各ブロックで $x^k$ を多項式で割った余りを二乗法で求め、元の基底へ戻す。
 
 ```cpp
 #include "fast/linear-algebra/CyclicBlocks.hpp"

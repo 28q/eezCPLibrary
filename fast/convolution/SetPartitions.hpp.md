@@ -226,17 +226,17 @@ data:
   isVerificationFile: false
   path: fast/convolution/SetPartitions.hpp
   requiredBy:
+  - fast/graph/HypergraphPotts.hpp
   - tests/set_partitions.cpp
   - tests/hypergraph_potts.cpp
-  - fast/graph/HypergraphPotts.hpp
   timestamp: '2026-12-16 01:23:23+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
-  - verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
   - verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
-  - verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
+  - verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
   - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
+  - verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
 documentation_of: fast/convolution/SetPartitions.hpp
 layout: document
 title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
@@ -326,11 +326,11 @@ Horner 法（`c[k] ← f[0]*c[k]+k*c[k-1]`）でまとめて作る。
 
 ## 計算量と実測
 
-`exp,log,transform,project` は `O((n+1)² 2^n)` 環演算、
-作業領域 `O((n+1)2^n)`。深さ `i` の畳み込みを最大 `n-i` 回実行するが、
+`exp,log,transform,project` は `O(n² 2^n)` 環演算、
+作業領域 `O(n 2^n)`。深さ `i` の畳み込みを最大 `n-i` 回実行するが、
 `2^i` による等比級数で上界が成り立つ。
 `compose` と `power_projection` は、多項式の係数数または出力数を
-`K` としてさらに `O((n+1)K)` 時間、出力の確保を含めて `O(K)` 領域。
+`K` としてさらに `O(nK)` 時間、出力の確保を含めて `O(K)` 領域。
 
 Linux・GCC 14.2・C++20・`-O3 -mno-avx -mno-avx2`、3シード中央値。
 

@@ -6,12 +6,12 @@ data:
     path: tests/chordal.cpp
     title: tests/chordal.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -229,7 +229,7 @@ data:
   requiredBy:
   - tests/chordal.cpp
   timestamp: '2026-12-16 02:54:38+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
 documentation_of: fast/graph/Chordal.hpp
@@ -274,7 +274,7 @@ int main(){
 
 重み付き独立集合には、各消去クリークを単位にした被覆価格を使う。消去順に見て、価格合計が重みに足りない頂点 \(v\) に出会ったら、その不足分を \(v\) のクリークの価格にする。その後のクリークは \(v\) を含まないので、正価格を置いた頂点自身の被覆量はそこで重みに一致する。逆順で正価格のクリークを見て、まだ選択頂点が含まれなければそのクリークの代表を選ぶ。後ろの隣接頂点は全てこのクリークに入るから独立性を保ち、各正価格クリークはちょうど一つ選択点を含む。したがって選択重み和とクリーク全価格が一致する。単一価格は正重みの不足量以下、差分や総和の絶対値は \(O(n\cdot 2^{63})\) であり 128 bit に収まる。
 
-入力辺数を \(m\) として、弦グラフの場合の構築と 1 回の独立集合照会は \(O(n+m)\)。非弦グラフの場合は誘導閉路の構成込みで \(O((n+m)\log(n+1))\)。いずれもメモリ \(O(n+m)\)。
+入力辺数を \(m\) として、弦グラフの場合の構築と 1 回の独立集合照会は \(O(n+m)\)。非弦グラフの場合は誘導閉路の構成込みで \(O((n+m)\log n)\)。いずれもメモリ \(O(n+m)\)。
 
 ## 実測と verify
 

@@ -4,7 +4,8 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/graph/DirectedVertexFailureSCC.hpp
-    title: daily/graph/DirectedVertexFailureSCC.hpp
+    title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
+      \u6027"
   - icon: ':warning:'
     path: tests/directed_vertex_failure_scc.cpp
     title: tests/directed_vertex_failure_scc.cpp
@@ -94,10 +95,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DominatorTree.hpp
   requiredBy:
+  - daily/graph/DirectedVertexFailureSCC.hpp
   - tests/dominator_tree.cpp
   - tests/directed_vertex_failure_scc.cpp
   - verify/custom/directed_vertex_failure_scc.cpp
-  - daily/graph/DirectedVertexFailureSCC.hpp
   timestamp: '2026-12-15 23:05:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -123,6 +124,6 @@ u が支配木上で v の祖先であることは同値です（自身も含み
 例えば、始点からの到達に必須となる頂点を調べるのに使えます。
 
 単純版 Lengauer–Tarjan 法を使い、頂点数 N、辺数 M について
-O(N + M log(N+1)) 時間・O(N+M) 領域です。
+O(N + M log N) 時間・O(N+M) 領域です。
 DFS と補助木のパス圧縮は反復処理で、深い入力でも再帰を使いません。
 C++20 で動作し、AVX2 は不要です。

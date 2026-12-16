@@ -258,5 +258,5 @@ title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00
 参考: [Bannai et al., The Runs Theorem §5](https://arxiv.org/abs/1406.0263)。
 
 run 数 R、問い合わせ数 Q に対し、事前列挙版は
-O((R+Q) log(R+Q+1)) 時間・O(R+Q) 領域です。
+O((R+Q) log(R+Q)) 時間・O(R+Q) 領域です。
 文字列を直接渡す版には run の列挙時間と領域が別にかかります。

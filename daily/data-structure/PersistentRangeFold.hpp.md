@@ -207,7 +207,7 @@ int main() {
 各ノードの集約にはそのノードの遅延作用がすでに含まれ、
 未適用の祖先側の作用だけを再帰に引き継ぎます。
 コピーでは移植元と移植先の遅延作用を別々に管理します。
-初期化 O(N)、各操作は O(log(N+1)+1) 時間です（配列確保は償却）。
-更新・コピーは経路上で O(log(N+1)+1) ノードだけを新設します。
+初期化 O(N)、各操作は O(log N) 時間です（配列確保は償却）。
+更新・コピーは経路上で O(log N) ノードだけを新設します。
 C++20・SIMD 不要です。
 参考: [Driscoll et al., Making Data Structures Persistent](https://www.cs.cmu.edu/~sleator/papers/making-data-structures-persistent.pdf)。

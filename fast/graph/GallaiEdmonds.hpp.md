@@ -6,12 +6,12 @@ data:
     path: tests/gallai_edmonds.cpp
     title: tests/gallai_edmonds.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp
     title: verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/graph/GallaiEdmonds.hpp\"\n#include <algorithm>\n#include\
@@ -182,7 +182,7 @@ data:
   requiredBy:
   - tests/gallai_edmonds.cpp
   timestamp: '2026-12-16 04:28:32+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp
 documentation_of: fast/graph/GallaiEdmonds.hpp
@@ -206,7 +206,7 @@ title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\u6
 | `without(v)`, `matching_without(v)` | 頂点 $v$ を削除したときの最大サイズと、そのマッチングの元の辺 ID 列 |
 | `with_new_vertex(neighbors)` | 指定した元頂点にだけ隣接する新頂点を 1 個加えたときの最大サイズ。重複可。近傍の各頂点 ID を検査する |
 
-構築時間は保守的に $O((n+1)(n^2+m+1))$、構築領域 $O(n+m)$、構築後の領域 $O(n)$。サイズ・型・成分 ID の取得は $O(1)$、辺 ID 列と障壁の取得は $O(n)$、追加頂点の近傍サイズを $k$ とすると $O(k+1)$。辺の採り方の辞書順最小性は保証しない。
+構築時間は保守的に $O(n(n^2+m))$、構築領域 $O(n+m)$、構築後の領域 $O(n)$。サイズ・型・成分 ID の取得は $O(1)$、辺 ID 列と障壁の取得は $O(n)$、追加頂点の近傍サイズを $k$ とすると $O(k)$。辺の採り方の辞書順最小性は保証しない。
 
 ```cpp
 #include "fast/graph/GallaiEdmonds.hpp"

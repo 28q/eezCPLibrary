@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/optimization/SubsetParetoIndex.hpp
-    title: daily/optimization/SubsetParetoIndex.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

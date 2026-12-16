@@ -714,9 +714,9 @@ data:
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp
-  - verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
   - verify/verify-yosupo-io/yosupo-aplusb-fastio-safe.test.cpp
+  - verify/verify-yosupo-io/yosupo-many-aplusb-fastio-safe.test.cpp
+  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit-fastio-safe.test.cpp
 documentation_of: fast/io/fastio_safe.hpp
 layout: document
 title: fastio_safe
@@ -833,3 +833,8 @@ x86環境では空白スキップにAVX2を利用できる。AVX2部分は関数
 - 同じストリームで`std::cin` / `std::cout`などとの混在は不可
 - 内部状態を共有するため、複数スレッドからの同時呼び出しは不可
 - `scan(a, b)`の途中で失敗した場合、失敗前に読み取った引数の値は更新済み
+
+## 計算量
+
+固定幅整数の入出力は、読み書きしたバイト数を L とすると合計 O(L) 時間です。
+バッファの容量は入力全体の長さに依存しません。

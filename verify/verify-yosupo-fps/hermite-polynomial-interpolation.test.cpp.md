@@ -1,12 +1,12 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
-    title: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/fps/HermitePointTree.hpp
-    title: daily/fps/HermitePointTree.hpp
+    title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

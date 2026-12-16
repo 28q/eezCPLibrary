@@ -414,9 +414,9 @@ t を固定したときの s の上限と負の下限を、それぞれ一次式
 
 | 操作 | 任意精度演算回数 |
 | --- | --- |
-| 構築 | `O((m+1)(log(m+2)+B))` |
-| `rank` / `count_less` | `O(log(m+2)+B)` |
-| `select` / `prefix_sum` | `O(log(m+2)+B²)` |
+| 構築 | `O(m(log m+B))` |
+| `rank` / `count_less` | `O(log m+B)` |
+| `select` / `prefix_sum` | `O(log m+B²)` |
 
 保持する区間と一時的な再帰を合わせて `O(m+B)` 個の整数を使います。
 実時間・バイト数は各整数のビット長にも依存します。

@@ -152,14 +152,14 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatchingAnalysis.hpp
   requiredBy:
-  - tests/bipartite_edge_coloring.cpp
-  - tests/bipartite_matching_analysis.cpp
   - daily/graph/BipartiteEdgeColoring.hpp
+  - tests/bipartite_matching_analysis.cpp
+  - tests/bipartite_edge_coloring.cpp
   timestamp: '2026-12-15 23:37:24+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+  - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
 documentation_of: daily/graph/BipartiteMatchingAnalysis.hpp
 layout: document
 title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\u8FBA\
@@ -203,5 +203,5 @@ Hopcroft–Karp 法のあと、始点・終点も含めた単位容量ネット�
 始点と終点を残すことで、どの頂点が未マッチになるかの交換も扱えます。
 
 N を左右の頂点数の合計、M を辺数とすると、
-時間 O((N+M)√(N+1))、領域 O(N+M) です。
+時間 O((N+M)√N)、領域 O(N+M) です。
 マッチング・強連結成分とも反復処理です。C++20・SIMD 不要です。

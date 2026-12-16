@@ -6,15 +6,15 @@ data:
     path: tests/binary_system.cpp
     title: tests/binary_system.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
     title: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/linear-algebra/BinarySystem.hpp\"\n#include <algorithm>\n\
@@ -185,7 +185,7 @@ data:
   requiredBy:
   - tests/binary_system.cpp
   timestamp: '2026-12-16 03:16:12+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp

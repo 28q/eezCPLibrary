@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/graph/MinimumCutLattice.hpp
-    title: daily/graph/MinimumCutLattice.hpp
+    title: "\u6700\u5C0F\u30AB\u30C3\u30C8\u306E\u675F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

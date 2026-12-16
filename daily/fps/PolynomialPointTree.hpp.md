@@ -169,8 +169,8 @@ data:
   timestamp: '2026-12-16 00:53:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
+  - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
 documentation_of: daily/fps/PolynomialPointTree.hpp
 layout: document
 title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
@@ -215,8 +215,8 @@ int main() {
 ## 計算量
 
 点数を n、入力係数数を L、サイズ k の畳み込み時間を M(k) とします。
-M(k)/k が非減少なら、構築・補間は `O(M(n) log(n+1))`、
-評価は `O(M(n) log(n+1) + M(max(n,L)))` です。保存メモリは `O(n log(n+1))` です。
+M(k)/k が非減少なら、構築・補間は `O(M(n) log n)`、
+評価は `O(M(n) log n + M(max(n,L)))` です。保存メモリは `O(n log n)` です。
 評価時にはこれに加えて、畳み込み作業領域を除き O(n+L) の一時メモリを使います。
 
 各節の多項式は、その節の点に対する `(X-x_i)` の積です。

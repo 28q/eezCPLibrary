@@ -150,9 +150,9 @@ data:
   isVerificationFile: false
   path: fast/dp/SubunitMongeProduct.hpp
   requiredBy:
+  - fast/dp/RangeLIS.hpp
   - tests/range_lis.cpp
   - tests/subunit_monge_product.cpp
-  - fast/dp/RangeLIS.hpp
   timestamp: '2026-12-16 00:03:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -235,7 +235,7 @@ z0 は行が進むにつれて左にしか動かないため、各併合を線�
 そこに 1 を加える範囲は `inverse_p[t] < i <= inverse_p[t+1]` なので、
 その範囲が空でない場合だけ p の対応するラベルを交換します。
 
-全体で時間 `O(n + columns + m log(m+1))`、
+全体で時間 `O(n + columns + m log m)`、
 領域 `O(n + m + columns)` です。
 背景となる unit-Monge 行列の手法:
 Alexander Tiskin, [*Fast Distance Multiplication of Unit-Monge Matrices*](https://doi.org/10.1007/s00453-013-9830-z),

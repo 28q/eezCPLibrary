@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -221,7 +221,7 @@ T より前は元の法での冪をそのまま記録します。周期部では
 残る r 側の位数 L の範囲で baby-step giant-step を行います。
 
 `B = min(ceil(sqrt(L)), max_babies)` とすると、構築は素因数分解・位数計算に加え
-O(T + B log(B+1)) 時間、O(T+B) メモリです。1照会は O(T + ceil(L/B) log(B+1)) 回の探索・剰余演算で、
+O(T + B log B) 時間、O(T+B) メモリです。1照会は O(T + ceil(L/B) log B) 回の探索・剰余演算で、
 64ビットの GCD が1回加わります。予算を小さくするとメモリは減りますが、
 巨大な周期での照会時間を抑える保証はありません。構築には `daily/math/Factor64.hpp` を使います。
 

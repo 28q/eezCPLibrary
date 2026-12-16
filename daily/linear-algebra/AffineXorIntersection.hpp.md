@@ -6,12 +6,12 @@ data:
     path: tests/affine_xor_intersection.cpp
     title: tests/affine_xor_intersection.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
     title: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -90,7 +90,7 @@ data:
   requiredBy:
   - tests/affine_xor_intersection.cpp
   timestamp: '2026-12-16 02:52:34+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
 documentation_of: daily/linear-algebra/AffineXorIntersection.hpp

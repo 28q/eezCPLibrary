@@ -300,8 +300,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp
-  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
   - verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
+  - verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
 documentation_of: fast/io/fastio_unsafe.hpp
 layout: document
 title: fastio_unsafe
@@ -395,3 +395,8 @@ fastio_unsafe::u128 / i128
 ```bash
 g++ -std=gnu++23 -O3 -mavx2 -mbmi -mbmi2 -mlzcnt -mpopcnt main.cpp
 ```
+
+## 計算量
+
+固定幅整数の入出力は、読み書きしたバイト数を L とすると合計 O(L) 時間です。
+バッファの容量は入力全体の長さに依存しません。

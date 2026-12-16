@@ -6,7 +6,8 @@ data:
     title: ntt998
   - icon: ':heavy_check_mark:'
     path: fast/fps/BostanMori.hpp
-    title: fast/fps/BostanMori.hpp
+    title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u7B2C K \u9805\uFF08Bostan\u2013\
+      Mori\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

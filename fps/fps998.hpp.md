@@ -12,7 +12,7 @@ data:
     title: fast/fps/detail/fps998_inv_ntt.hpp
   - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
-    title: fast/fps/fps998.hpp
+    title: "FPS \u9006\u5143\uFF08fast\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

@@ -209,8 +209,8 @@ data:
   timestamp: '2026-12-16 04:39:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp
   - verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp
 documentation_of: fast/fps/PolyEuclid.hpp
 layout: document
 title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
@@ -271,7 +271,7 @@ int main() {
 
 復元では $a\bmod m$ から出発し、分子次数の上限で止まる余りと $a$ の Bézout 係数を候補にする。最後の除数の次数は $u+1$ 以上。そのため、停止した余りに対応する $a$ の係数の次数は $\deg m-(u+1)$ 以下（最後の余りが零でも、連続する商の次数和で同じ上界が成り立つ）。正しい候補があれば、これと $u+v<\deg m$ から交差差の次数は $\deg m$ 未満で、合同式から零なので同じ比を表す。任意の 2 解の交差差 $P_1Q_2-P_2Q_1$ は $m$ の倍数で次数が $\deg m$ 未満、従って零なので、既約かつモニックなら一意。候補の共通因子を取り除いた後にも合同式を再検査する。この時点で分母と法に共通因子があれば分子も割られ、既約性に反する。
 
-長さ $n$ の畳み込み時間 $M(n)$ に対し、（$M(n)/n$ が非減少なら）除算は $O(M(n))$、拡張 gcd・逆元・復元は $O(M(n)\log(n+1))$。作業領域は $O(n)$＋コールバックの作業領域。NTT 利用時の代表例はそれぞれ $O(n\log n)$ と $O(n\log^2n)$。
+長さ $n$ の畳み込み時間 $M(n)$ に対し、（$M(n)/n$ が非減少なら）除算は $O(M(n))$、拡張 gcd・逆元・復元は $O(M(n)\log n)$。作業領域は $O(n)$＋コールバックの作業領域。NTT 利用時の代表例はそれぞれ $O(n\log n)$ と $O(n\log^2n)$。
 
 ## 検証・計測
 

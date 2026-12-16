@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/MultiplicativeFloorTable.hpp
-    title: daily/math/MultiplicativeFloorTable.hpp
-  - icon: ':x:'
+    title: "\u4E57\u6CD5\u7684\u95A2\u6570\u306E\u5546\u5217\u7D2F\u7A4D\u548C"
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFloorTable.hpp
     title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
       \u304D\u7D2F\u7A4D\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_multiplicative_function
@@ -145,7 +145,7 @@ data:
   path: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
   requiredBy: []
   timestamp: '2026-12-16 03:41:52+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
 layout: document

@@ -6,15 +6,15 @@ data:
     path: tests/online_substrings.cpp
     title: tests/online_substrings.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
     title: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
     title: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/string/OnlineSubstrings.hpp\"\n#include <climits>\n\
@@ -186,10 +186,10 @@ data:
   requiredBy:
   - tests/online_substrings.cpp
   timestamp: '2026-12-16 04:06:18+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
   - verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
+  - verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
 documentation_of: fast/string/OnlineSubstrings.hpp
 layout: document
 title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\u7D22\
@@ -213,7 +213,7 @@ title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217
 
 `find` は内部の補助木を更新するため非 const。追加後の長さが `INT_MAX/4` を超える場合と、LCS の相手の長さが `INT_MAX` を超える場合は `std::length_error`。これは表現上の上限で、実用上はメモリが先に制約になる。
 
-実際に現れるバイト種類数を σ（最大 256）とすると、追加は償却 $O(σ+\log(n+1))$、成功する検索は償却 $O(σ|pattern|+\log(n+1))$、LCS は $O(σ|other|)$、3 つの統計の取得は $O(1)$。空など探索不要な場合はさらに短い。補助木は splay なので単発操作の対数時間を保証しない。SAM の状態・遷移、補助木、反復処理の作業領域は合計 $O(n)$。
+実際に現れるバイト種類数を σ（最大 256）とすると、追加は償却 $O(σ+\log n)$、成功する検索は償却 $O(σ|pattern|+\log n)$、LCS は $O(σ|other|)$、3 つの統計の取得は $O(1)$。空など探索不要な場合はさらに短い。補助木は splay なので単発操作の対数時間を保証しない。SAM の状態・遷移、補助木、反復処理の作業領域は合計 $O(n)$。
 
 ```cpp
 #include "fast/string/OnlineSubstrings.hpp"

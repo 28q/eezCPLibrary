@@ -273,8 +273,19 @@ data:
   - verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
 documentation_of: fast/fps/BostanMori.hpp
 layout: document
-redirect_from:
-- /library/fast/fps/BostanMori.hpp
-- /library/fast/fps/BostanMori.hpp.html
-title: fast/fps/BostanMori.hpp
+title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u7B2C K \u9805\uFF08Bostan\u2013Mori\uFF09"
 ---
+
+## API
+
+名前空間は `eez::fps998` です。
+
+`BostanMori(A,Q,K)` は初期 d 項 A と長さ d+1 の分母 Q から、0 始まりの第 K 項を返します。
+`Q[0] = 1` で、`Q[i]` は i 項前に掛ける係数の符号を反転した値です。
+例えばフィボナッチ数列なら `A = {0,1}`、`Q = {1,-1,-1}` です。
+A は空にできません。法は 998244353 です。
+
+## 計算量
+
+K < d なら O(1)。それ以外は NTT で O(d log d log K) 時間、O(d) 領域です。
+小さい固定次数では二次時間の積を使います。

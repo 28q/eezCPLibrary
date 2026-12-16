@@ -7,7 +7,7 @@ data:
       \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
   - icon: ':warning:'
     path: daily/graph/CactusConvexFlow.hpp
-    title: daily/graph/CactusConvexFlow.hpp
+    title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

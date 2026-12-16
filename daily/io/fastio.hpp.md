@@ -72,15 +72,23 @@ data:
   isVerificationFile: false
   path: daily/io/fastio.hpp
   requiredBy:
-  - tests/daily.cpp
   - daily/fastio.hpp
+  - tests/daily.cpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/io/fastio.hpp
 layout: document
-redirect_from:
-- /library/daily/io/fastio.hpp
-- /library/daily/io/fastio.hpp.html
-title: daily/io/fastio.hpp
+title: "\u30D0\u30C3\u30D5\u30A1\u4ED8\u304D\u5165\u51FA\u529B\uFF08daily\uFF09"
 ---
+
+## API
+
+名前空間は `eez::daily` です。
+
+`fastio io;` で用意し、`io.read(n, s)` の成否を確認してから処理します。
+`io.print(n, s)` は空白区切りで 1 行出力します。整数と文字列のバッチ入出力向けです。
+
+## 計算量
+
+L バイトの読み書きで合計 O(L) 時間。入出力バッファは固定長で、文字列の格納領域は別です。

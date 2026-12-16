@@ -10,7 +10,7 @@ data:
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
-    title: fast/fps/fps998.hpp
+    title: "FPS \u9006\u5143\uFF08fast\uFF09"
   - icon: ':warning:'
     path: fps/detail/fps998_inv.hpp
     title: fps/detail/fps998_inv.hpp

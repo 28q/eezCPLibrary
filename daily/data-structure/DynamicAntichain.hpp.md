@@ -202,9 +202,9 @@ Heavy-Light 分解を使い、重い子の答えを受け取る関数
 
 | 操作 | 時間計算量 |
 | --- | --- |
-| 構築 | O(N + 1) |
-| set_weight | O(log²(N + 1)) |
-| best_subtree | O(log(N + 1)) |
+| 構築 | O(N) |
+| set_weight | O(log² N) |
+| best_subtree | O(log N) |
 | best_all | O(1) |
 
-保持するデータは O(N + 1) 領域です。
+保持するデータは O(N) 領域です。
