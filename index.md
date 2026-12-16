@@ -740,6 +740,10 @@ data:
       path: fast/string/PrefixLCS.hpp
       title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
         \u30FC\u30EB\u30D0\u30C3\u30AF"
+    - icon: ':heavy_check_mark:'
+      path: fast/string/WordSubsequences.hpp
+      title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\
+        \u8F9E\u66F8\u9806\u7D22\u5F15"
   - name: fast/tree
     pages:
     - icon: ':heavy_check_mark:'
@@ -1313,6 +1317,9 @@ data:
       path: tests/width_order.cpp
       title: tests/width_order.cpp
     - icon: ':warning:'
+      path: tests/word_subsequences.cpp
+      title: tests/word_subsequences.cpp
+    - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
   - name: verify/custom
@@ -1780,6 +1787,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
       title: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
+      title: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
       title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp

@@ -152,8 +152,8 @@ data:
   timestamp: '2026-12-16 02:22:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
 documentation_of: daily/convolution/ConvexKernelMin.hpp
 layout: document
 title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\u30EB\
