@@ -1490,5 +1490,15 @@
     "how": "各パラメータで費用最小の候補を選び、その一次式をオラクルから返す。切替点と区間ごとの式が得られる。",
     "cost": "K 区間で O(K) オラクル呼び出し、構築後 O(log K) 比較",
     "tags": "パラメトリック 最適値 下側包絡線 一次関数 全域木"
+  },
+  "fast/math/QuotientAlgebra.hpp": {
+    "problem": "積 abc が N 以下の正整数の順序付き三つ組を、N 個の表を作らずに数えたい",
+    "how": "point(i) が返す商 x ごとに 1 の累積和 F[i]=x を用意する。product(product(F,F),F) の末尾が答え。solve_left と solve_right で片側を復元することもできる。",
+    "cost": "1 ≤ N < 2^42。商表の構築・領域 O(√N)、積・除算 O(N^(3/4))",
+    "tags": "数論 Dirichlet畳み込み 商集合 約数和 累積和 双曲線法",
+    "examples": {
+      "dirichlet_convolution_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp",
+      "dirichlet_inverse_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp"
+    }
   }
 }

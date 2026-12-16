@@ -1,0 +1,34 @@
+name: Quotient Algebra
+on:
+  pull_request:
+    paths:
+      - "fast/math/QuotientAlgebra.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/math/quotient_algebra.md"
+      - "tests/quotient_algebra.cpp"
+      - "verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp"
+      - "verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp"
+      - ".github/workflows/quotient-algebra.yml"
+permissions:
+  contents: read
+jobs:
+  quotient-algebra:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/quotient_algebra.cpp -o /tmp/quotient-algebra
+          /tmp/quotient-algebra
+          sed -n '/^```cpp$/,/^```$/p' docs/math/quotient_algebra.md | sed '1d;$d' > /tmp/quotient-algebra-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/quotient-algebra-doc.cpp -o /tmp/quotient-algebra-doc
+          /tmp/quotient-algebra-doc
+          for name in dirichlet-convolution-and-prefix-sums dirichlet-inverse-and-prefix-sums; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-math/yosupo-$name.test.cpp -o /tmp/$name-production
+          done
+          printf '1\n1\n2\n3\n' | /tmp/dirichlet-convolution-and-prefix-sums-production > /tmp/quotient-conv.out
+          printf '6\n' | diff - /tmp/quotient-conv.out
+          printf '1\n1\n1\n' | /tmp/dirichlet-inverse-and-prefix-sums-production > /tmp/quotient-inv.out
+          printf '1\n' | diff - /tmp/quotient-inv.out
