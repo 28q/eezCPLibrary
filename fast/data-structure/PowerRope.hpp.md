@@ -202,8 +202,8 @@ data:
   timestamp: '2026-12-16 04:33:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
   - verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
+  - verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
 documentation_of: fast/data-structure/PowerRope.hpp
 layout: document
 title: "\u5727\u7E2E\u30FB\u7E70\u308A\u8FD4\u3057\u53EF\u80FD\u306A\u6C38\u7D9A\u5217"

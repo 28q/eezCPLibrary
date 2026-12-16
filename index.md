@@ -561,6 +561,10 @@ data:
       path: fast/fps/EulerEquation.hpp
       title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
     - icon: ':heavy_check_mark:'
+      path: fast/fps/GeometricSum.hpp
+      title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
+        \u7B97"
+    - icon: ':heavy_check_mark:'
       path: fast/fps/PolyEuclid.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
         \u6709\u7406\u5FA9\u5143"
@@ -1027,6 +1031,9 @@ data:
     - icon: ':warning:'
       path: tests/geometric_polynomial.cpp
       title: tests/geometric_polynomial.cpp
+    - icon: ':warning:'
+      path: tests/geometric_sum.cpp
+      title: tests/geometric_sum.cpp
     - icon: ':warning:'
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
@@ -1596,6 +1603,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
     - icon: ':heavy_check_mark:'
@@ -1852,6 +1862,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
       title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
+      title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
+      title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
   - name: verify/verify-yosupo-string
     pages:
     - icon: ':heavy_check_mark:'
