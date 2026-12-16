@@ -1548,5 +1548,15 @@
       "counting_spanning_tree_directed": "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp",
       "counting_spanning_tree_undirected": "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp"
     }
+  },
+  "fast/convolution/Convolution64.hpp": {
+    "problem": "64ビットの法や符号なし桁あふれで多項式を掛けたい",
+    "how": "一般の法は convolution_mod_u64、2^64 は convolution_wrap_u64 に配列を渡す。3素数の変換を係数の大きさに応じて使う。",
+    "cost": "長い入力は出力長以上の最小の2冪 L で O(L log L)、領域 O(L)",
+    "tags": "任意mod 64ビット 畳み込み CRT NTT 桁あふれ",
+    "examples": {
+      "convolution_mod_1000000007": "verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp",
+      "convolution_mod_2_64": "verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp"
+    }
   }
 }
