@@ -7,8 +7,18 @@ data:
       \u3059\u308B Heavy-Light \u5206\u89E3"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/tree/TreePathCoverageIndex.hpp
+    title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
+      \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
+  - icon: ':warning:'
+    path: tests/tree_path_coverage_index.cpp
+    title: tests/tree_path_coverage_index.cpp
+  - icon: ':warning:'
     path: tests/virtual_forest.cpp
     title: tests/virtual_forest.cpp
+  - icon: ':warning:'
+    path: verify/custom/tree_path_coverage_index.cpp
+    title: verify/custom/tree_path_coverage_index.cpp
   - icon: ':warning:'
     path: verify/custom/virtual_forest.cpp
     title: verify/custom/virtual_forest.cpp
@@ -197,7 +207,10 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
+  - daily/tree/TreePathCoverageIndex.hpp
+  - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
+  - verify/custom/tree_path_coverage_index.cpp
   - verify/custom/virtual_forest.cpp
   timestamp: '2026-12-16 22:04:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS

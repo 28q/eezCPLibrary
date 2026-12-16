@@ -423,6 +423,10 @@ data:
       title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
         \u307F (TreeDistanceConvolution)"
     - icon: ':warning:'
+      path: daily/tree/TreePathCoverageIndex.hpp
+      title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
+        \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
+    - icon: ':warning:'
       path: daily/tree/VirtualForest.hpp
       title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
     - icon: ':warning:'
@@ -1279,6 +1283,9 @@ data:
       path: tests/tree_distance_convolution.cpp
       title: tests/tree_distance_convolution.cpp
     - icon: ':warning:'
+      path: tests/tree_path_coverage_index.cpp
+      title: tests/tree_path_coverage_index.cpp
+    - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
     - icon: ':warning:'
@@ -1352,6 +1359,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/subset_pareto_index.cpp
       title: verify/custom/subset_pareto_index.cpp
+    - icon: ':warning:'
+      path: verify/custom/tree_path_coverage_index.cpp
+      title: verify/custom/tree_path_coverage_index.cpp
     - icon: ':warning:'
       path: verify/custom/virtual_forest.cpp
       title: verify/custom/virtual_forest.cpp

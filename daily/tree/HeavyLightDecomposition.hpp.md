@@ -13,6 +13,10 @@ data:
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
+    path: daily/tree/TreePathCoverageIndex.hpp
+    title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
+      \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
+  - icon: ':warning:'
     path: daily/tree/VirtualForest.hpp
     title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
   - icon: ':warning:'
@@ -28,6 +32,9 @@ data:
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
   - icon: ':warning:'
+    path: tests/tree_path_coverage_index.cpp
+    title: tests/tree_path_coverage_index.cpp
+  - icon: ':warning:'
     path: tests/virtual_forest.cpp
     title: tests/virtual_forest.cpp
   - icon: ':warning:'
@@ -36,6 +43,9 @@ data:
   - icon: ':warning:'
     path: verify/custom/directed_vertex_failure_scc.cpp
     title: verify/custom/directed_vertex_failure_scc.cpp
+  - icon: ':warning:'
+    path: verify/custom/tree_path_coverage_index.cpp
+    title: verify/custom/tree_path_coverage_index.cpp
   - icon: ':warning:'
     path: verify/custom/virtual_forest.cpp
     title: verify/custom/virtual_forest.cpp
@@ -193,12 +203,15 @@ data:
   - daily/graph/CactusPathFold.hpp
   - daily/graph/SpanningForestSensitivity.hpp
   - daily/tree/VirtualForest.hpp
+  - daily/tree/TreePathCoverageIndex.hpp
   - tests/cactus_path_fold.cpp
+  - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
   - tests/spanning_forest_sensitivity.cpp
   - tests/heavy_light_decomposition.cpp
   - tests/directed_vertex_failure_scc.cpp
   - verify/custom/cactus_path_fold.cpp
+  - verify/custom/tree_path_coverage_index.cpp
   - verify/custom/virtual_forest.cpp
   - verify/custom/directed_vertex_failure_scc.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
