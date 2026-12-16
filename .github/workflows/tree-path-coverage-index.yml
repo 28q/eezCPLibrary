@@ -1,0 +1,28 @@
+name: Tree Path Coverage Index
+on:
+  push:
+    paths: ["daily/tree/TreePathCoverageIndex.hpp", "daily/tree/VirtualForest.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/tree/TreePathCoverageIndex.md", "tests/tree_path_coverage_index.cpp", "verify/custom/tree_path_coverage_index.cpp", ".github/workflows/tree-path-coverage-index.yml"]
+  pull_request:
+    paths: ["daily/tree/TreePathCoverageIndex.hpp", "daily/tree/VirtualForest.hpp", "daily/tree/HeavyLightDecomposition.hpp", "docs/tree/TreePathCoverageIndex.md", "tests/tree_path_coverage_index.cpp", "verify/custom/tree_path_coverage_index.cpp", ".github/workflows/tree-path-coverage-index.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/tree_path_coverage_index.cpp -o /tmp/eez-coverage-test
+          /tmp/eez-coverage-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/tree_path_coverage_index.cpp -o /tmp/eez-coverage-adapter
+          diff -u <(printf "3\n") <(printf "3 1 0\n-1 0 1\n9 3 5\n2 2 0\n0 2 1\n1 2 1\n" | /tmp/eez-coverage-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/tree/TreePathCoverageIndex.md > /tmp/eez-coverage-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-coverage-example.cpp -o /tmp/eez-coverage-example
+          /tmp/eez-coverage-example
