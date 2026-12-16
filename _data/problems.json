@@ -1484,5 +1484,11 @@
     "examples": {
       "enumerate_cliques": "verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp"
     }
+  },
+  "daily/optimization/ParametricOptimumEnvelope.hpp": {
+    "problem": "料金パラメータを動かすと最適な選択がどこで切り替わるか知りたい",
+    "how": "各パラメータで費用最小の候補を選び、その一次式をオラクルから返す。切替点と区間ごとの式が得られる。",
+    "cost": "K 区間で O(K) オラクル呼び出し、構築後 O(log K) 比較",
+    "tags": "パラメトリック 最適値 下側包絡線 一次関数 全域木"
   }
 }

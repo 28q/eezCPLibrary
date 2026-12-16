@@ -373,6 +373,10 @@ data:
       title: "0/1 \u4E8C\u6B21\u76EE\u7684\u95A2\u6570\u306E\u6700\u5C0F\u30AB\u30C3\
         \u30C8\u3068\u4E0B\u754C"
     - icon: ':warning:'
+      path: daily/optimization/ParametricOptimumEnvelope.hpp
+      title: "\u30D1\u30E9\u30E1\u30FC\u30BF\u306B\u3088\u3063\u3066\u5207\u308A\u66FF\
+        \u308F\u308B\u6700\u9069\u89E3"
+    - icon: ':warning:'
       path: daily/optimization/SubsetParetoIndex.hpp
       title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
     - icon: ':warning:'
@@ -1086,6 +1090,9 @@ data:
       path: tests/parametric_closure.cpp
       title: tests/parametric_closure.cpp
     - icon: ':warning:'
+      path: tests/parametric_optimum_envelope.cpp
+      title: tests/parametric_optimum_envelope.cpp
+    - icon: ':warning:'
       path: tests/path_action_forest.cpp
       title: tests/path_action_forest.cpp
     - icon: ':warning:'
@@ -1321,6 +1328,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/minimum_cut_lattice.cpp
       title: verify/custom/minimum_cut_lattice.cpp
+    - icon: ':warning:'
+      path: verify/custom/parametric_optimum_envelope.cpp
+      title: verify/custom/parametric_optimum_envelope.cpp
     - icon: ':warning:'
       path: verify/custom/pell_orbits.cpp
       title: verify/custom/pell_orbits.cpp
