@@ -1,0 +1,35 @@
+name: Radical Classifier
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/BoundedILP2.hpp"
+      - "fast/geometry/RadicalGrid.hpp"
+      - "fast/geometry/RadicalClassifier.hpp"
+      - "docs/geometry/radical_classifier.md"
+      - "tests/radical_classifier.cpp"
+      - ".github/workflows/radical-classifier.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers if missing
+        run: |
+          if [ ! -f /usr/include/boost/multiprecision/cpp_int.hpp ]; then
+            sudo apt-get update
+            sudo apt-get install -y libboost-dev
+          fi
+      - name: Test radical classifier and compile the Japanese usage example
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/radical_classifier.cpp -o /tmp/radical-classifier
+          /tmp/radical-classifier
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/radical_classifier.md | sed '1d;$d' > /tmp/radical-classifier-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/radical-classifier-example.cpp -o /tmp/radical-classifier-example
+          /tmp/radical-classifier-example
