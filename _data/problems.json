@@ -1597,5 +1597,16 @@
       "partition_function": "verify/verify-yosupo-other/yosupo-partition-function.test.cpp",
       "sharp_p_subset_sum": "verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp"
     }
+  },
+  "daily/graph/CertifiedMinimumMeanCycle.hpp": {
+    "problem": "有向グラフで平均コストが最小の閉路を見つけ、最適性を検算したい。",
+    "how": "強連結成分ごとに Karp の式を二回の DP で計算し、ポテンシャルの等号を満たす辺から閉路を復元。",
+    "cost": "時間 O(n+m+Σ n_C m_C)、追加メモリ O(n+m)",
+    "tags": [
+      "グラフ",
+      "閉路",
+      "強連結成分",
+      "最適化"
+    ]
   }
 }

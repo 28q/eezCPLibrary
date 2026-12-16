@@ -200,6 +200,10 @@ data:
       title: "\u30D1\u30B9\u30FB\u30B5\u30A4\u30AF\u30EB\u306E\u500B\u6570\u5225\u6700\
         \u9069\u30DE\u30C3\u30C1\u30F3\u30B0 (CardinalityPathMatching)"
     - icon: ':warning:'
+      path: daily/graph/CertifiedMinimumMeanCycle.hpp
+      title: "\u6700\u5C0F\u5E73\u5747\u6709\u5411\u30B5\u30A4\u30AF\u30EB\u3068\u6700\
+        \u9069\u6027\u8A3C\u660E"
+    - icon: ':warning:'
       path: daily/graph/DirectedVertexFailureSCC.hpp
       title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
         \u6027"
@@ -923,6 +927,9 @@ data:
       path: tests/certified_arborescence.cpp
       title: tests/certified_arborescence.cpp
     - icon: ':warning:'
+      path: tests/certified_minimum_mean_cycle.cpp
+      title: tests/certified_minimum_mean_cycle.cpp
+    - icon: ':warning:'
       path: tests/chordal.cpp
       title: tests/chordal.cpp
     - icon: ':warning:'
@@ -1410,6 +1417,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/causal_monge_dp.cpp
       title: verify/custom/causal_monge_dp.cpp
+    - icon: ':warning:'
+      path: verify/custom/certified_minimum_mean_cycle.cpp
+      title: verify/custom/certified_minimum_mean_cycle.cpp
     - icon: ':warning:'
       path: verify/custom/directed_vertex_failure_scc.cpp
       title: verify/custom/directed_vertex_failure_scc.cpp
