@@ -1,0 +1,35 @@
+name: Forest Partition
+on:
+  pull_request:
+    paths:
+      - "fast/graph/ForestPartition.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "fast/linear-algebra/MinorIndex.hpp"
+      - "docs/graph/forest_partition.md"
+      - "tests/forest_partition.cpp"
+      - "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp"
+      - ".github/workflows/forest-partition.yml"
+permissions:
+  contents: read
+jobs:
+  forest-partition:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/forest_partition.cpp -o /tmp/forest-partition
+          /tmp/forest-partition
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/forest_partition.md | sed '1d;$d' > /tmp/forest-partition-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/forest-partition-doc.cpp -o /tmp/forest-partition-doc
+          /tmp/forest-partition-doc
+          for name in counting-spanning-tree-directed counting-spanning-tree-undirected; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-$name.test.cpp -o /tmp/$name-production
+          done
+          printf '3 2 0\n0 1\n1 2\n' | /tmp/counting-spanning-tree-directed-production > /tmp/forest-directed.out
+          printf '1\n' | diff - /tmp/forest-directed.out
+          printf '3 3\n0 1\n1 2\n2 0\n' | /tmp/counting-spanning-tree-undirected-production > /tmp/forest-undirected.out
+          printf '3\n' | diff - /tmp/forest-undirected.out
