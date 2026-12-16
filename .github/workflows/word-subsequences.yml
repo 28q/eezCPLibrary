@@ -1,0 +1,28 @@
+name: Word Subsequences
+on:
+  pull_request:
+    paths:
+      - "fast/string/WordSubsequences.hpp"
+      - "docs/string/word_subsequences.md"
+      - "tests/word_subsequences.cpp"
+      - "verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp"
+      - ".github/workflows/word-subsequences.yml"
+permissions:
+  contents: read
+jobs:
+  word-subsequences:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/word_subsequences.cpp -o /tmp/word-subsequences
+          /tmp/word-subsequences
+          sed -n '/^```cpp$/,/^```$/p' docs/string/word_subsequences.md | sed '1d;$d' > /tmp/word-subsequences-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/word-subsequences-example.cpp -o /tmp/word-subsequences-example
+          /tmp/word-subsequences-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp -o /tmp/word-subsequences-adapter
+          printf '3\n1 2 1\n' | /tmp/word-subsequences-adapter > /tmp/word-subsequences-actual
+          printf '6\n' | diff - /tmp/word-subsequences-actual
