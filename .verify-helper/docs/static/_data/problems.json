@@ -1587,5 +1587,15 @@
     "how": "固定遷移費用 cost と確定済みの DP 値から作る row_weight を渡す。最適値と最左の遷移元を返す。",
     "cost": "状態 N 個に対し費用評価 O(N)、補助領域 O(N)",
     "tags": "Monge モンジュ 三角 DP 最適化 Galil Park SMAWK Frog3"
+  },
+  "fast/fps/EulerProduct.hpp": {
+    "problem": "個数制限のある買い物で合計ちょうど N 円になる選び方と、全ての選び方で各商品が何個使われるかを知りたい",
+    "how": "各商品の価格と上限を多重度 1 の因子として渡す。coefficients()[N] が選び方の数。N 円にだけ 1 を置いた報酬列で pullback すると各商品の合計使用数が usage に出る。",
+    "cost": "最大次数 N、因子 M で構築と感度 O(Mul(N)+N log N+M)",
+    "tags": "Euler積 母関数 個数制限 ナップサック 分割数 部分集合和 感度",
+    "examples": {
+      "partition_function": "verify/verify-yosupo-other/yosupo-partition-function.test.cpp",
+      "sharp_p_subset_sum": "verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp"
+    }
   }
 }
