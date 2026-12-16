@@ -186,6 +186,14 @@
     if (!searchInput || cards.length === 0) return;
 
     buildCategoryTree(document.getElementById("category-tree"), cards);
+    const filterToggle = document.getElementById("filter-toggle");
+    if (filterToggle) {
+      filterToggle.parentElement.classList.add("can-collapse");
+      filterToggle.addEventListener("click", () => {
+        const expanded = filterToggle.getAttribute("aria-expanded") === "true";
+        filterToggle.setAttribute("aria-expanded", String(!expanded));
+      });
+    }
     const filterButtons = Array.from(
       document.querySelectorAll("[data-filter-group][data-filter-value]")
     );
@@ -214,6 +222,12 @@
       const guide = fields.filter(Boolean).map(compact).join(" ");
       return {card, path, title, guide};
     });
+    // Show public APIs before forwarding headers and internal helpers, including in tab order.
+    for (const card of cards) {
+      if (card.dataset.kind === "library" && !card.hasAttribute("data-tags")) {
+        card.parentElement.append(card);
+      }
+    }
     let indexState = "idle";
     let searchIndex = new Map();
 
