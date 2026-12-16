@@ -1,0 +1,27 @@
+name: Convolution64
+on:
+  push:
+    paths: ['fast/convolution/Convolution64.hpp', 'docs/convolution/Convolution64.md', 'tests/convolution64.cpp', 'verify/verify-yosupo-convolution/convolution64_*.test.cpp', '.github/workflows/convolution64.yml']
+  pull_request:
+    paths: ['fast/convolution/Convolution64.hpp', 'docs/convolution/Convolution64.md', 'tests/convolution64.cpp', 'verify/verify-yosupo-convolution/convolution64_*.test.cpp', '.github/workflows/convolution64.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/convolution64.cpp -o /tmp/c64-test
+          /tmp/c64-test
+          for op in convolution_mod_1000000007 convolution_mod_2_64; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-convolution/convolution64_$op.test.cpp" -o /tmp/c64-adapter
+            diff -u <(printf '10 29 21\n') <(printf '2 2\n2 3\n5 7\n' | /tmp/c64-adapter)
+          done
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/convolution/Convolution64.md >/tmp/c64-doc.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/c64-doc.cpp -o /tmp/c64-doc
+          /tmp/c64-doc
