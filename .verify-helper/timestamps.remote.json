@@ -75,6 +75,7 @@
 "verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp": "2026-12-15 23:05:30 +0900",
 "verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp": "2026-12-16 01:13:02 +0900",
 "verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp": "2026-12-15 22:40:49 +0900",
+"verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp": "2026-12-16 22:17:37 +0900",
 "verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp": "2026-12-16 03:43:45 +0900",
 "verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp": "2026-12-16 01:33:48 +0900",
 "verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp": "2026-12-16 01:33:48 +0900",
