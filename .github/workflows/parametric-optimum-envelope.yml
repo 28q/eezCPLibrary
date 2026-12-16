@@ -1,0 +1,30 @@
+name: Parametric Optimum Envelope
+on:
+  push:
+    paths: ["daily/optimization/ParametricOptimumEnvelope.hpp", "docs/optimization/ParametricOptimumEnvelope.md", "tests/parametric_optimum_envelope.cpp", "verify/custom/parametric_optimum_envelope.cpp", ".github/workflows/parametric-optimum-envelope.yml"]
+  pull_request:
+    paths: ["daily/optimization/ParametricOptimumEnvelope.hpp", "docs/optimization/ParametricOptimumEnvelope.md", "tests/parametric_optimum_envelope.cpp", "verify/custom/parametric_optimum_envelope.cpp", ".github/workflows/parametric-optimum-envelope.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Boost headers for tests
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/parametric_optimum_envelope.cpp -o /tmp/eez-envelope-test
+          /tmp/eez-envelope-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/parametric_optimum_envelope.cpp -o /tmp/eez-envelope-adapter
+          diff -u <(printf "2\n0 1 0 1\n1 1 1 0\n") <(printf "2 0 1 2 1\n0 1\n1 0\n" | /tmp/eez-envelope-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/optimization/ParametricOptimumEnvelope.md > /tmp/eez-envelope-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-envelope-example.cpp -o /tmp/eez-envelope-example
+          /tmp/eez-envelope-example
