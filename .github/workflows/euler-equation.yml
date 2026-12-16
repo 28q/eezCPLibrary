@@ -1,0 +1,34 @@
+name: Euler Equation
+on:
+  pull_request:
+    paths:
+      - "fast/fps/EulerEquation.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/euler_equation.md"
+      - "tests/euler_equation.cpp"
+      - "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp"
+      - ".github/workflows/euler-equation.yml"
+permissions:
+  contents: read
+jobs:
+  euler-equation:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/euler_equation.cpp -o /tmp/euler-equation
+          /tmp/euler-equation
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/euler_equation.md | sed '1d;$d' > /tmp/euler-equation-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/euler-equation-doc.cpp -o /tmp/euler-equation-doc
+          /tmp/euler-equation-doc
+          for name in exp-of-formal-power-series-sparse log-of-formal-power-series-sparse; do
+            "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-$name.test.cpp -o /tmp/$name-production
+          done
+          printf '3 1\n1 1\n' | /tmp/exp-of-formal-power-series-sparse-production > /tmp/euler-exp.out
+          printf '1 1 499122177\n' | diff - /tmp/euler-exp.out
+          printf '3 2\n0 1\n1 1\n' | /tmp/log-of-formal-power-series-sparse-production > /tmp/euler-log.out
+          printf '0 1 499122176\n' | diff - /tmp/euler-log.out
