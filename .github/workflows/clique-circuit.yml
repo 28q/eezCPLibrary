@@ -1,0 +1,28 @@
+name: Clique Circuit
+on:
+  pull_request:
+    paths:
+      - "fast/graph/CliqueCircuit.hpp"
+      - "docs/graph/clique_circuit.md"
+      - "tests/clique_circuit.cpp"
+      - "verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp"
+      - ".github/workflows/clique-circuit.yml"
+permissions:
+  contents: read
+jobs:
+  clique-circuit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/clique_circuit.cpp -o /tmp/clique-circuit
+          /tmp/clique-circuit
+          sed -n '/^```cpp$/,/^```$/p' docs/graph/clique_circuit.md | sed '1d;$d' > /tmp/clique-circuit-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/clique-circuit-example.cpp -o /tmp/clique-circuit-example
+          /tmp/clique-circuit-example
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp -o /tmp/clique-circuit-adapter
+          printf '3 2\n2 0 3\n0 1\n1 2\n' | /tmp/clique-circuit-adapter > /tmp/clique-circuit-actual
+          printf '5\n' | diff - /tmp/clique-circuit-actual
