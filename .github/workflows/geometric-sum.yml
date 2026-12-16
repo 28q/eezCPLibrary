@@ -1,0 +1,37 @@
+name: Geometric Sum
+on:
+  pull_request:
+    paths:
+      - "fast/fps/GeometricSum.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "docs/fps/geometric_sum.md"
+      - "tests/geometric_sum.cpp"
+      - "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp"
+      - "verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp"
+      - "verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp"
+      - ".github/workflows/geometric-sum.yml"
+permissions:
+  contents: read
+jobs:
+  geometric-sum:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/geometric_sum.cpp -o /tmp/geometric-sum
+          /tmp/geometric-sum
+          sed -n '/^```cpp$/,/^```$/p' docs/fps/geometric_sum.md | sed '1d;$d' > /tmp/geometric-sum-doc.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -I. -mno-avx -mno-avx2 /tmp/geometric-sum-doc.cpp -o /tmp/geometric-sum-doc
+          /tmp/geometric-sum-doc
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp -o /tmp/geometric-smoke-0
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp -o /tmp/geometric-smoke-1
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp -o /tmp/geometric-smoke-2
+          printf '2 0 3\n' | /tmp/geometric-smoke-0 > /tmp/geometric-smoke-0.out
+          printf '7\n' | diff - /tmp/geometric-smoke-0.out
+          printf '2 0\n' | /tmp/geometric-smoke-1 > /tmp/geometric-smoke-1.out
+          printf '998244352\n' | diff - /tmp/geometric-smoke-1.out
+          printf '1\n1\n' | /tmp/geometric-smoke-2 > /tmp/geometric-smoke-2.out
+          printf '0 1\n' | diff - /tmp/geometric-smoke-2.out
