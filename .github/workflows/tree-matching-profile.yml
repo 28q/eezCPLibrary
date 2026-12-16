@@ -1,0 +1,28 @@
+name: Tree Matching Profile
+on:
+  push:
+    paths: ["daily/tree/TreeMatchingProfile.hpp", "docs/tree/TreeMatchingProfile.md", "tests/tree_matching_profile.cpp", "verify/custom/tree_matching_profile.cpp", ".github/workflows/tree-matching-profile.yml"]
+  pull_request:
+    paths: ["daily/tree/TreeMatchingProfile.hpp", "docs/tree/TreeMatchingProfile.md", "tests/tree_matching_profile.cpp", "verify/custom/tree_matching_profile.cpp", ".github/workflows/tree-matching-profile.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/tree_matching_profile.cpp -o /tmp/eez-tmatch-test
+          /tmp/eez-tmatch-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/tree_matching_profile.cpp -o /tmp/eez-tmatch-adapter
+          diff -u <(printf "0 9 5\n") <(printf "4 3 0\n0 1 2\n1 2 9\n2 3 3\n" | /tmp/eez-tmatch-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/tree/TreeMatchingProfile.md > /tmp/eez-tmatch-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-tmatch-example.cpp -o /tmp/eez-tmatch-example
+          /tmp/eez-tmatch-example
