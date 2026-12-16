@@ -1,0 +1,30 @@
+name: Newton Basis Plan
+on:
+  push:
+    paths: ['daily/fps/NewtonBasisPlan.hpp', 'daily/convolution/ntt998.hpp', 'docs/fps/NewtonBasisPlan.md', 'tests/newton_basis_plan.cpp', 'verify/verify-yosupo-fps/newton_stirling_*.test.cpp', 'verify/verify-yosupo-fps/newton_basis_plan.test.cpp', '.github/workflows/newton-basis-plan.yml']
+  pull_request:
+    paths: ['daily/fps/NewtonBasisPlan.hpp', 'daily/convolution/ntt998.hpp', 'docs/fps/NewtonBasisPlan.md', 'tests/newton_basis_plan.cpp', 'verify/verify-yosupo-fps/newton_stirling_*.test.cpp', 'verify/verify-yosupo-fps/newton_basis_plan.test.cpp', '.github/workflows/newton-basis-plan.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/newton_basis_plan.cpp -o /tmp/newton-test
+          /tmp/newton-test
+          for op in first second; do
+            "${{ matrix.cxx }}" "${flags[@]}" "verify/verify-yosupo-fps/newton_stirling_$op.test.cpp" -o "/tmp/newton-$op"
+          done
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-fps/newton_basis_plan.test.cpp -o /tmp/newton-direct
+          diff -u <(printf "0 0 1\n") <(printf "3\n1 998244351 1\n1 1 2\n" | /tmp/newton-direct)
+          diff -u <(printf '0 998244352 1\n') <(printf '2\n' | /tmp/newton-first)
+          diff -u <(printf '0 1 1\n') <(printf '2\n' | /tmp/newton-second)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/fps/NewtonBasisPlan.md >/tmp/newton-doc.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/newton-doc.cpp -o /tmp/newton-doc
+          /tmp/newton-doc
