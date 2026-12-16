@@ -633,6 +633,10 @@ data:
       title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
         \u88DC\u5B8C\u6570"
     - icon: ':heavy_check_mark:'
+      path: fast/graph/ForestPartition.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
+        \u304D\u7DCF\u548C"
+    - icon: ':heavy_check_mark:'
       path: fast/graph/GallaiEdmonds.hpp
       title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\
         \u66F4\u3068 Gallai\u2013Edmonds \u5206\u89E3"
@@ -998,6 +1002,9 @@ data:
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
+    - icon: ':warning:'
+      path: tests/forest_partition.cpp
+      title: tests/forest_partition.cpp
     - icon: ':warning:'
       path: tests/forest_types.cpp
       title: tests/forest_types.cpp
@@ -1634,6 +1641,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
       title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
