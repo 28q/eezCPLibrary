@@ -1527,5 +1527,16 @@
     "how": "RadicalGrid に箱と各比較を渡し、stats で集計する。根号ごとの精度を保証して各格子点で元の判定と等価な整数式に直すため、全列を走査しなくてよい。",
     "cost": "R 行の包絡構築 O(R log R) 回の多倍長演算と O(R) 区間の床和。精度決定・整数平方根は別",
     "tags": "格子点 数え上げ 多平方根 厳密演算 一次不等式 座標和"
+  },
+  "daily/fps/NewtonBasisPlan.hpp": {
+    "problem": "多項式を連続する因子の積を基底とする係数に変換したい",
+    "how": "節点の順を固定し to_newton で前方積基底へ変換する。to_monomial で戻せ、節点が重複してもよい。",
+    "cost": "準線形多項式積 M(N) で O(M(N) log(N+1))",
+    "tags": "Newton 基底 単項式 多項式 下降階乗 Stirling 形式冪級数",
+    "examples": {
+      "conversion_from_monomial_basis_to_newton_basis": "verify/verify-yosupo-fps/newton_basis_plan.test.cpp",
+      "stirling_number_of_the_first_kind": "verify/verify-yosupo-fps/newton_stirling_first.test.cpp",
+      "stirling_number_of_the_second_kind": "verify/verify-yosupo-fps/newton_stirling_second.test.cpp"
+    }
   }
 }
