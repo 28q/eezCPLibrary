@@ -179,9 +179,9 @@ data:
   isVerificationFile: false
   path: fast/linear-algebra/MinorIndex.hpp
   requiredBy:
+  - fast/graph/EulerCompletion.hpp
   - tests/euler_completion.cpp
   - tests/minor_index.cpp
-  - fast/graph/EulerCompletion.hpp
   timestamp: '2026-12-16 02:17:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

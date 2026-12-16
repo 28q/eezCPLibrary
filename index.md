@@ -588,6 +588,10 @@ data:
       path: fast/geometry/PolygonWeights.hpp
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
         \u5916\u5074\u306E\u91CD\u307F\u548C"
+    - icon: ':warning:'
+      path: fast/geometry/RadicalGrid.hpp
+      title: "\u591A\u5E73\u65B9\u6839\u306E\u4E00\u6B21\u5236\u7D04\u306B\u3088\u308B\
+        \u683C\u5B50\u70B9\u96C6\u7D04"
     - icon: ':heavy_check_mark:'
       path: fast/geometry/RectangleCoverage.hpp
       title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\
@@ -1167,6 +1171,9 @@ data:
     - icon: ':warning:'
       path: tests/quotient_algebra.cpp
       title: tests/quotient_algebra.cpp
+    - icon: ':warning:'
+      path: tests/radical_grid.cpp
+      title: tests/radical_grid.cpp
     - icon: ':warning:'
       path: tests/range_edge_graph.cpp
       title: tests/range_edge_graph.cpp
