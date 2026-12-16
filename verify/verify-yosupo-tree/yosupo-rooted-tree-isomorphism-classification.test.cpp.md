@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/ForestTypes.hpp
     title: "\u8272\u4ED8\u304D\u68EE\u306E\u540C\u578B\u5206\u985E\u30FB\u81EA\u5DF1\
       \u540C\u578B\u6570\u3068\u5BFE\u5FDC\u5199\u50CF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification
@@ -140,7 +140,7 @@ data:
   path: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
   requiredBy: []
   timestamp: '2026-12-16 04:19:10+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
 layout: document

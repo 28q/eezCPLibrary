@@ -6,12 +6,12 @@ data:
     path: tests/forest_types.cpp
     title: tests/forest_types.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
     title: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/tree/ForestTypes.hpp\"\n#include <algorithm>\n#include\
@@ -227,7 +227,7 @@ data:
   requiredBy:
   - tests/forest_types.cpp
   timestamp: '2026-12-16 04:19:10+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
 documentation_of: fast/tree/ForestTypes.hpp

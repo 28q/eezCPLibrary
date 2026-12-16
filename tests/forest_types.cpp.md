@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/ForestTypes.hpp
     title: "\u8272\u4ED8\u304D\u68EE\u306E\u540C\u578B\u5206\u985E\u30FB\u81EA\u5DF1\
       \u540C\u578B\u6570\u3068\u5BFE\u5FDC\u5199\u50CF"

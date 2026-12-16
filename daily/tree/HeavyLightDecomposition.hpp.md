@@ -13,6 +13,9 @@ data:
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
+    path: daily/tree/VirtualForest.hpp
+    title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
+  - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
   - icon: ':warning:'
@@ -25,11 +28,17 @@ data:
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
   - icon: ':warning:'
+    path: tests/virtual_forest.cpp
+    title: tests/virtual_forest.cpp
+  - icon: ':warning:'
     path: verify/custom/cactus_path_fold.cpp
     title: verify/custom/cactus_path_fold.cpp
   - icon: ':warning:'
     path: verify/custom/directed_vertex_failure_scc.cpp
     title: verify/custom/directed_vertex_failure_scc.cpp
+  - icon: ':warning:'
+    path: verify/custom/virtual_forest.cpp
+    title: verify/custom/virtual_forest.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
@@ -183,11 +192,14 @@ data:
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/CactusPathFold.hpp
   - daily/graph/SpanningForestSensitivity.hpp
+  - daily/tree/VirtualForest.hpp
   - tests/cactus_path_fold.cpp
+  - tests/virtual_forest.cpp
   - tests/spanning_forest_sensitivity.cpp
   - tests/heavy_light_decomposition.cpp
   - tests/directed_vertex_failure_scc.cpp
   - verify/custom/cactus_path_fold.cpp
+  - verify/custom/virtual_forest.cpp
   - verify/custom/directed_vertex_failure_scc.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
   verificationStatus: LIBRARY_ALL_AC

@@ -415,6 +415,9 @@ data:
       title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
         \u307F (TreeDistanceConvolution)"
     - icon: ':warning:'
+      path: daily/tree/VirtualForest.hpp
+      title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
+    - icon: ':warning:'
       path: daily/tree/cut_forest_fold.hpp
       title: "\u6307\u5B9A\u8FBA\u3092\u5207\u3063\u305F\u6728\u306E\u6210\u5206\u96C6\
         \u7D04"
@@ -726,7 +729,7 @@ data:
     - icon: ':warning:'
       path: fast/tree/FactorForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/tree/ForestTypes.hpp
       title: "\u8272\u4ED8\u304D\u68EE\u306E\u540C\u578B\u5206\u985E\u30FB\u81EA\u5DF1\
         \u540C\u578B\u6570\u3068\u5BFE\u5FDC\u5199\u50CF"
@@ -1249,6 +1252,9 @@ data:
       path: tests/union_history.cpp
       title: tests/union_history.cpp
     - icon: ':warning:'
+      path: tests/virtual_forest.cpp
+      title: tests/virtual_forest.cpp
+    - icon: ':warning:'
       path: tests/weighted_aho_corasick.cpp
       title: tests/weighted_aho_corasick.cpp
     - icon: ':warning:'
@@ -1307,6 +1313,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/subset_pareto_index.cpp
       title: verify/custom/subset_pareto_index.cpp
+    - icon: ':warning:'
+      path: verify/custom/virtual_forest.cpp
+      title: verify/custom/virtual_forest.cpp
   verificationCategories:
   - name: .
     pages:
@@ -1756,7 +1765,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
       title: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
     - icon: ':heavy_check_mark:'
