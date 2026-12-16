@@ -1,0 +1,28 @@
+name: Binary Quadratic Cut
+on:
+  push:
+    paths: ["daily/optimization/BinaryQuadraticCut.hpp", "docs/optimization/BinaryQuadraticCut.md", "tests/binary_quadratic_cut.cpp", "verify/custom/binary_quadratic_cut.cpp", ".github/workflows/binary-quadratic-cut.yml"]
+  pull_request:
+    paths: ["daily/optimization/BinaryQuadraticCut.hpp", "docs/optimization/BinaryQuadraticCut.md", "tests/binary_quadratic_cut.cpp", "verify/custom/binary_quadratic_cut.cpp", ".github/workflows/binary-quadratic-cut.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test without AVX
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/binary_quadratic_cut.cpp -o /tmp/eez-bqcut-test
+          /tmp/eez-bqcut-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/binary_quadratic_cut.cpp -o /tmp/eez-bqcut-adapter
+          diff -u <(printf "0 0 0 0\n") <(printf "2 0 0\n1 2\n" | /tmp/eez-bqcut-adapter)
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/optimization/BinaryQuadraticCut.md > /tmp/eez-bqcut-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/eez-bqcut-example.cpp -o /tmp/eez-bqcut-example
+          /tmp/eez-bqcut-example
