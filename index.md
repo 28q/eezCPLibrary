@@ -369,6 +369,10 @@ data:
   - name: daily/optimization
     pages:
     - icon: ':warning:'
+      path: daily/optimization/BinaryQuadraticCut.hpp
+      title: "0/1 \u4E8C\u6B21\u76EE\u7684\u95A2\u6570\u306E\u6700\u5C0F\u30AB\u30C3\
+        \u30C8\u3068\u4E0B\u754C"
+    - icon: ':warning:'
       path: daily/optimization/SubsetParetoIndex.hpp
       title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
     - icon: ':warning:'
@@ -804,6 +808,9 @@ data:
     - icon: ':warning:'
       path: tests/band_transfer.cpp
       title: tests/band_transfer.cpp
+    - icon: ':warning:'
+      path: tests/binary_quadratic_cut.cpp
+      title: tests/binary_quadratic_cut.cpp
     - icon: ':warning:'
       path: tests/binary_system.cpp
       title: tests/binary_system.cpp
@@ -1283,6 +1290,9 @@ data:
       title: tests/xor_basis.cpp
   - name: verify/custom
     pages:
+    - icon: ':warning:'
+      path: verify/custom/binary_quadratic_cut.cpp
+      title: verify/custom/binary_quadratic_cut.cpp
     - icon: ':warning:'
       path: verify/custom/bounded_linear_program_2.cpp
       title: verify/custom/bounded_linear_program_2.cpp
