@@ -1506,5 +1506,14 @@
     "how": "重み付きパスを prepare に渡し、得られた頻度集約から kth や count_range を呼ぶ。",
     "cost": "k 本で準備 O(k log(k+1)+k log N)、順位・範囲件数 O(k log σ)",
     "tags": "木 パス 被覆 仮想木 永続セグ木 順位 範囲件数"
+  },
+  "fast/string/WordSubsequences.hpp": {
+    "problem": "禁止パターンを含まない部分列を、同じ値列は一度だけ数えて辞書順でも取り出したい。",
+    "how": "禁止を判定する状態遷移と終端重みを渡す。all で総数、prefix で接頭辞を指定、kth で辞書順と最早の位置を取得する。",
+    "cost": "長さ N、Q 状態、σ 記号、G 木ノードで構築 O(N log N + NQ + G)。all O(1)、順位は 1 記号 O(log σ)",
+    "tags": "部分列 DFA オートマトン 辞書順 最早埋め込み 永続木",
+    "examples": {
+      "number_of_subsequences": "verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp"
+    }
   }
 }
