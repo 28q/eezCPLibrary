@@ -1,0 +1,24 @@
+name: Hierarchical DAG
+on:
+  pull_request:
+    paths:
+      - "fast/dp/HierarchicalDAG.hpp"
+      - "docs/dp/hierarchical_dag.md"
+      - "tests/hierarchical_dag.cpp"
+      - ".github/workflows/hierarchical-dag.yml"
+permissions:
+  contents: read
+jobs:
+  hierarchical-dag:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/hierarchical_dag.cpp -o /tmp/hierarchical-dag
+          /tmp/hierarchical-dag
+          sed -n '/^```cpp$/,/^```$/p' docs/dp/hierarchical_dag.md | sed '1d;$d' > /tmp/hierarchical-dag-example.cpp
+          "${{ matrix.cxx }}" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I. /tmp/hierarchical-dag-example.cpp -o /tmp/hierarchical-dag-example
+          /tmp/hierarchical-dag-example
