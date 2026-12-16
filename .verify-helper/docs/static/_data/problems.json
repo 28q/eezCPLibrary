@@ -1459,5 +1459,15 @@
     "how": "指定頂点を make_virtual_forest に渡し、圧縮された辺ごとに深さの差を足す。1成分なら、その和に1を足すと頂点数。",
     "cost": "HLD 構築済みなら K 指定頂点で O(K log K + K log N) 時間、出力 O(K)",
     "tags": "仮想木 補助木 圧縮木 LCA virtual tree Steiner tree"
+  },
+  "fast/fps/EulerEquation.hpp": {
+    "problem": "疎な多項式 f に対し y′=f y の初項と途中の係数を指定して、条件を満たす級数があるか調べたい",
+    "how": "両辺に x を掛け、x y′ と −x f y の各項を Term に、指定値を Pin にして右辺を 0 として solve する。特解と核基底、または矛盾する式の組合せを得る。",
+    "cost": "n 項、標数 0 または n 以上、初項固定、f の非零項 k 個、指定 p 個なら O(nk + n + p)",
+    "tags": "微分方程式 形式的冪級数 係数指定 核基底 Euler 作用素 共鳴 疎 FPS exp log",
+    "examples": {
+      "exp_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp",
+      "log_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp"
+    }
   }
 }
