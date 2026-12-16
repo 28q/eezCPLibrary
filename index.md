@@ -161,6 +161,10 @@ data:
       path: daily/geometry/ConvexPolygonIndex.hpp
       title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
         \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"
+    - icon: ':warning:'
+      path: daily/geometry/ConvexSurdLatticeIndex.hpp
+      title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u51F8\u591A\u89D2\u5F62\u3092\u683C\
+        \u5B50\u70B9\u3067\u6570\u3048\u4E0A\u3052\u30FB\u9806\u4F4D\u4ED8\u3051"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/ManhattanMST.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
@@ -967,6 +971,9 @@ data:
       path: tests/convex_polygon_index.cpp
       title: tests/convex_polygon_index.cpp
     - icon: ':warning:'
+      path: tests/convex_surd_lattice_index.cpp
+      title: tests/convex_surd_lattice_index.cpp
+    - icon: ':warning:'
       path: tests/convolution64.cpp
       title: tests/convolution64.cpp
     - icon: ':warning:'
@@ -1427,6 +1434,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/certified_minimum_mean_cycle.cpp
       title: verify/custom/certified_minimum_mean_cycle.cpp
+    - icon: ':warning:'
+      path: verify/custom/convex_surd_lattice_index.cpp
+      title: verify/custom/convex_surd_lattice_index.cpp
     - icon: ':warning:'
       path: verify/custom/directed_vertex_failure_scc.cpp
       title: verify/custom/directed_vertex_failure_scc.cpp

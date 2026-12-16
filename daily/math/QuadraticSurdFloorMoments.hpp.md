@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/ConvexSurdLatticeIndex.hpp
+    title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u51F8\u591A\u89D2\u5F62\u3092\u683C\
+      \u5B50\u70B9\u3067\u6570\u3048\u4E0A\u3052\u30FB\u9806\u4F4D\u4ED8\u3051"
+  - icon: ':warning:'
+    path: tests/convex_surd_lattice_index.cpp
+    title: tests/convex_surd_lattice_index.cpp
+  - icon: ':warning:'
     path: tests/quadratic_surd_floor_moments.cpp
     title: tests/quadratic_surd_floor_moments.cpp
+  - icon: ':warning:'
+    path: verify/custom/convex_surd_lattice_index.cpp
+    title: verify/custom/convex_surd_lattice_index.cpp
   - icon: ':warning:'
     path: verify/custom/quadratic_surd_floor_moments.cpp
     title: verify/custom/quadratic_surd_floor_moments.cpp
@@ -122,8 +132,11 @@ data:
   isVerificationFile: false
   path: daily/math/QuadraticSurdFloorMoments.hpp
   requiredBy:
+  - daily/geometry/ConvexSurdLatticeIndex.hpp
   - tests/quadratic_surd_floor_moments.cpp
+  - tests/convex_surd_lattice_index.cpp
   - verify/custom/quadratic_surd_floor_moments.cpp
+  - verify/custom/convex_surd_lattice_index.cpp
   timestamp: '2026-12-16 04:03:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
