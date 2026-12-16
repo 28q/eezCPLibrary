@@ -1475,5 +1475,14 @@
     "how": "二次項をカットに変換して最大流を解き、decode に流量とカットを渡す。割引だけなら厳密解、加算項もあるなら下界と固定可能な変数を得る。",
     "cost": "構築 O(n+m log(m+1))、証明検査 O(n+m)、最大流別",
     "tags": "最小カット roof duality 二値二次最適化 QPBO 劣モジュラ"
+  },
+  "fast/graph/CliqueCircuit.hpp": {
+    "problem": "各人が独立に参加するとき、全員が互いに知り合いである参加者グループは平均何組できるか",
+    "how": "知り合いを辺にして CliqueCircuit を構築し、各人の参加確率を profile に渡す。total は空集合を除いた期待組数、gradient[v] は v の参加確率を 0 から 1 に上げたときの増分。",
+    "cost": "回路 G ノードで重み評価と全感度 O(G)。前処理は縮退度に対し最悪指数時間、縮退度 64 まで",
+    "tags": "クリーク 完全部分グラフ 重み付き列挙 自動微分 感度 clique 縮退順 半環 形式微分 回路 kth",
+    "examples": {
+      "enumerate_cliques": "verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp"
+    }
   }
 }
