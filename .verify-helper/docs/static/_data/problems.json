@@ -1469,5 +1469,11 @@
       "exp_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp",
       "log_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp"
     }
+  },
+  "daily/optimization/BinaryQuadraticCut.hpp": {
+    "problem": "選ぶ費用と2項目を同時に選ぶ費用を最小化したい",
+    "how": "二次項をカットに変換して最大流を解き、decode に流量とカットを渡す。割引だけなら厳密解、加算項もあるなら下界と固定可能な変数を得る。",
+    "cost": "構築 O(n+m log(m+1))、証明検査 O(n+m)、最大流別",
+    "tags": "最小カット roof duality 二値二次最適化 QPBO 劣モジュラ"
   }
 }
