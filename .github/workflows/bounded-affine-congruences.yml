@@ -1,0 +1,23 @@
+name: Bounded Affine Congruences
+on:
+  push:
+    paths: ['daily/math/BoundedAffineCongruences.hpp', 'docs/math/BoundedAffineCongruences.md', 'tests/bounded_affine_congruences.py', 'verify/custom/bounded_affine_congruences.cpp', '.github/workflows/bounded-affine-congruences.yml']
+  pull_request:
+    paths: ['daily/math/BoundedAffineCongruences.hpp', 'docs/math/BoundedAffineCongruences.md', 'tests/bounded_affine_congruences.py', 'verify/custom/bounded_affine_congruences.cpp', '.github/workflows/bounded-affine-congruences.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" verify/custom/bounded_affine_congruences.cpp -o /tmp/affine-congruence
+          python3 tests/bounded_affine_congruences.py /tmp/affine-congruence
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/math/BoundedAffineCongruences.md >/tmp/affine-congruence-doc.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/affine-congruence-doc.cpp -o /tmp/affine-congruence-doc
+          /tmp/affine-congruence-doc
