@@ -619,6 +619,10 @@ data:
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
         \u5916\u5074\u306E\u91CD\u307F\u548C"
     - icon: ':warning:'
+      path: fast/geometry/RadicalClassifier.hpp
+      title: "\u5E73\u65B9\u6839\u4ED8\u304D\u5236\u7D04\u306E\u4EFB\u610F\u5206\u985E\
+        \u3068\u683C\u5B50\u70B9\u96C6\u7D04"
+    - icon: ':warning:'
       path: fast/geometry/RadicalGrid.hpp
       title: "\u591A\u5E73\u65B9\u6839\u306E\u4E00\u6B21\u5236\u7D04\u306B\u3088\u308B\
         \u683C\u5B50\u70B9\u96C6\u7D04"
@@ -1232,6 +1236,9 @@ data:
     - icon: ':warning:'
       path: tests/quotient_algebra.cpp
       title: tests/quotient_algebra.cpp
+    - icon: ':warning:'
+      path: tests/radical_classifier.cpp
+      title: tests/radical_classifier.cpp
     - icon: ':warning:'
       path: tests/radical_grid.cpp
       title: tests/radical_grid.cpp

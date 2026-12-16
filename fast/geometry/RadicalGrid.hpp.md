@@ -6,6 +6,13 @@ data:
     title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: fast/geometry/RadicalClassifier.hpp
+    title: "\u5E73\u65B9\u6839\u4ED8\u304D\u5236\u7D04\u306E\u4EFB\u610F\u5206\u985E\
+      \u3068\u683C\u5B50\u70B9\u96C6\u7D04"
+  - icon: ':warning:'
+    path: tests/radical_classifier.cpp
+    title: tests/radical_classifier.cpp
+  - icon: ':warning:'
     path: tests/radical_grid.cpp
     title: tests/radical_grid.cpp
   _extendedVerifiedWith: []
@@ -302,6 +309,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/RadicalGrid.hpp
   requiredBy:
+  - fast/geometry/RadicalClassifier.hpp
+  - tests/radical_classifier.cpp
   - tests/radical_grid.cpp
   timestamp: '2026-12-16 22:46:47+09:00'
   verificationStatus: LIBRARY_NO_TESTS
