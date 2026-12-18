@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "daily/string/weighted_aho_corasick.hpp"
+      - "daily/string/AhoCorasick.hpp"
       - "docs/string/weighted_aho_corasick.md"
       - "tests/weighted_aho_corasick.cpp"
       - ".github/workflows/weighted-aho-corasick.yml"

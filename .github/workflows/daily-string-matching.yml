@@ -1,0 +1,51 @@
+name: Daily string matching
+on:
+  pull_request:
+    paths:
+      - "daily/string/AhoCorasick.hpp"
+      - "daily/string/WildcardMatching.hpp"
+      - "daily/string/StringSetLCP.hpp"
+      - "daily/string/LexicographicSubsequence.hpp"
+      - "daily/string/HammingMatching.hpp"
+      - "daily/string/SuffixIndex.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "daily/data-structure/RangeExtremumIndex.hpp"
+      - "docs/string/AhoCorasick.md"
+      - "docs/string/WildcardMatching.md"
+      - "docs/string/StringSetLCP.md"
+      - "docs/string/LexicographicSubsequence.md"
+      - "docs/string/HammingMatching.md"
+      - "tests/daily_string_matching.cpp"
+      - "verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp"
+      - "verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp"
+      - ".github/workflows/daily-string-matching.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  string-matching:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, docs examples and judge adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_string_matching.cpp -o /tmp/daily-string-matching
+          /tmp/daily-string-matching
+          for h in AhoCorasick WildcardMatching StringSetLCP LexicographicSubsequence HammingMatching; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/string/$h.md" | sed '1d;$d' > /tmp/string-matching-example.cpp
+            "$CXX" $flags -I. /tmp/string-matching-example.cpp -o /tmp/string-matching-example
+            /tmp/string-matching-example
+          done
+          for p in aho-corasick wildcard-pattern-matching; do
+            "$CXX" $flags "verify/verify-yosupo-string/yosupo-$p.test.cpp" -o "/tmp/$p"
+          done
+          test "$(printf '2\na\nba\n' | /tmp/aho-corasick | xargs)" = "4 0 0 0 0 2 1 1 3"
+          test "$(printf 'abc*b*a***a\n*b*a\n' | /tmp/wildcard-pattern-matching)" = "10111011"

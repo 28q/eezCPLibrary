@@ -1,0 +1,47 @@
+name: Daily math complements
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-math-complements.yml'
+      - 'daily/math/BatchInverse.hpp'
+      - 'daily/math/LagrangeInterpolation.hpp'
+      - 'daily/math/SegmentedPrimeSieve.hpp'
+      - 'daily/dp/LinearRecurrence.hpp'
+      - 'daily/convolution/WalshHadamard.hpp'
+      - 'docs/math/BatchInverse.md'
+      - 'docs/math/LagrangeInterpolation.md'
+      - 'docs/math/SegmentedPrimeSieve.md'
+      - 'docs/dp/LinearRecurrence.md'
+      - 'docs/convolution/WalshHadamard.md'
+      - 'tests/daily_math_complements.cpp'
+      - 'verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp'
+      - 'verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent tests, docs, Library Checker drivers
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_math_complements.cpp -o /tmp/eez-math-complements
+          /tmp/eez-math-complements
+          for h in math/BatchInverse math/LagrangeInterpolation math/SegmentedPrimeSieve dp/LinearRecurrence convolution/WalshHadamard; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-math-complement-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-math-complement-example.cpp -o /tmp/eez-math-complement-example
+            /tmp/eez-math-complement-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp -o /tmp/eez-enumerate
+          "$CXX" "${flags[@]}" verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp -o /tmp/eez-xor
+          diff -u <(printf '4 2\n3 7\n') <(printf '10 2 1\n' | /tmp/eez-enumerate)
+          diff -u <(printf '11 10\n') <(printf '1\n1 2\n3 4\n' | /tmp/eez-xor)
