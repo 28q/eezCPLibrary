@@ -11,8 +11,8 @@ documentation_of: ../../daily/string/LongestPalindromicSubsequence.hpp
 ## API
 
 - `eez::daily::longest_palindromic_subsequence(s,traceback=true)`：結果の `length` は最大長、`positions` は採用した0始まり添字を昇順に並べたもの。
-- `traceback=false` なら長さだけを計算し、`positions` は空。添字アクセスと要素の等値比較が可能な列を渡す。
-- 最大長の解が複数あるときの復元順は保証しない。
+- `traceback=false` なら長さだけを計算し、`positions` は空。`size()`、添字アクセス、要素の等値比較が可能な列を渡す。空列では `length=0` かつ `positions` は空。
+- 最大長の解が複数あるとき、辞書順最小などの選択は保証しない。連続する最長回文が必要なら `Manacher` を使う。
 
 ~~~cpp
 #include "daily/string/LongestPalindromicSubsequence.hpp"
@@ -26,4 +26,4 @@ int main() {
 
 ## 計算量
 
-長さ $N$ に対して時間 $O(N^2)$。追加空間は復元ありで $O(N^2)$、復元なしで $O(N)$。
+長さ $N$ に対して時間 $O(N^2)$。追加空間は復元ありで $O(N^2)$、復元なしで $O(N)$。復元用の $N^2$ 要素がベクトルの最大要素数を超えると `std::length_error`。
