@@ -8,17 +8,18 @@ documentation_of: ../../daily/data-structure/PersistentRadixMap.hpp
 
 ## API
 
-- `PersistentRadixMap<Key,T>()`：空の版を作る。キーは 64 ビット以下の符号なし整数で、事前登録は不要。
+- `PersistentRadixMap<Key,T>()`：空の版を作る。キーは bool を除く 64 ビット以下の符号なし整数型で、事前登録は不要。
 - `set(key,value)`、`erase(key)`：変更した新しい版を返す。元の版は変更されない。未登録キーの削除は変更なし。
 - `get(key)`、`contains(key)`：値（なければ `nullopt`）、または登録の有無。
-- `size()`、`empty()`、`order_of_key(key)`、`kth(k)`：キー数、空判定、指定キー未満のキー数、小さい方から $0$ 始まりの `{key,value}`。
-- `differences(other,emit,equal)`：値が異なるキーをキー昇順で `emit(key,before,after)` に渡す。登録のない側は `nullopt`。`equal` の既定値は `std::equal_to<T>`。
+- `size()`、`empty()`、`order_of_key(key)`、`kth(k)`：キー数、空判定、指定キー未満のキー数、小さい方から $0$ 始まりの `{key,value}` の optional。順位がキー数以上なら nullopt。値を変えるハンドルではなく、値のコピーを返す。
+- `differences(other,emit,equal)`：値が異なるキーをキー昇順で `emit(key,before,after)` に渡す。before はこの版、after は other。登録のない側は `nullopt`。両方に登録されている値だけを equal で比較する。`equal` の既定値は `std::equal_to<T>`。
 - `allocated_nodes()`、`allocated_values()`：その版と同じアリーナに累積されたノード・値の数。
 
 値はコピー可能とする。差分比較を使う場合のみ値の等値判定が必要。
 別アリーナの版も比較できる。同じアリーナへの並行した変更には非対応。
 一つのアリーナでノード・値ともに $2^{32}-1$ 件が上限。
-共有アリーナは最後の版がなくなるまで、使わなくなった版の記録も保持する。
+共有アリーナは最後の版がなくなるまで、使わなくなった版の記録も保持する。版を捨てたりキーを削除しても allocated_nodes・allocated_values は減らない。
+同値への set も新しい値を格納する。元の版の検索結果は変わらないが、共有アリーナの割当数は増える。
 
 ## 計算量
 

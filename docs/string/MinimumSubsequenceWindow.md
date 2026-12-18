@@ -10,9 +10,9 @@ documentation_of: ../../daily/string/MinimumSubsequenceWindow.hpp
 
 ## API
 
-- `eez::daily::MinimumSubsequenceWindow(p)`：バイト列パターンを前処理する。
-- `query(s)`：最適な0始まり半開区間。存在しなければ `nullopt`。空パターンでは $[0,0)$。
-- パターン中の相異なる位置でも、同じバイトならそれぞれ別の一致候補として処理する。テキスト内でパターンを構成する位置は連続でなくてよい。
+- `eez::daily::MinimumSubsequenceWindow(p)`：`std::string_view` のバイト列パターンを前処理する。元のパターンは保持しない。
+- `query(s)`：`std::string_view` のテキストに対して、0始まり半開区間を `std::optional<Interval>` で返す。`Interval` は `std::pair<std::size_t,std::size_t>`。存在しなければ `std::nullopt`。空パターンでは $[0,0)$。
+- パターン中の相異なる位置でも、同じバイトならそれぞれ別の一致候補として処理する。テキスト内でパターンを構成する位置は連続でなくてよい。一致した各位置は返さず、答えの区間だけを返す。NUL を含む入力は正しい長さを持つビューで渡す。
 
 ~~~cpp
 #include "daily/string/MinimumSubsequenceWindow.hpp"
@@ -27,4 +27,4 @@ int main() {
 ## 計算量
 
 パターン長 $M$ に対し構築と格納空間 $O(M+256)$。
-テキスト長 $N$、$S_i=P_j$ となる位置対の総数 $C$ に対して照会時間 $O(N+M+C)$、空間 $O(M)$。
+テキスト長 $N$、$S_i=P_j$ となる位置対の総数 $C$ に対して照会時間 $O(N+M+C)$、作業領域 $O(M)$。空パターンまたは $N<M$ の場合は定数時間で返る。
