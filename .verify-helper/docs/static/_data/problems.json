@@ -5305,5 +5305,184 @@
         "tex": "\\mathrm{O}\\left(\\log N\\right)"
       }
     ]
+  },
+  "daily/graph/StronglyConnectedComponents.hpp": {
+    "problem": "有向グラフに対し、互いに行き来できる頂点を同じ成分にまとめ、成分間の辺を求める。",
+    "statement": "有向グラフに対し、互いに行き来できる頂点を同じ成分にまとめ、成分間の辺を求める。",
+    "how": "scc_ids は成分数と番号だけを返す。strongly_connected_components は成分と縮約グラフも返す。",
+    "given": [
+      "頂点を 0 から番号付けした隣接リスト。"
+    ],
+    "find": [
+      "各頂点の成分番号、成分ごとの頂点列、重複辺を除いた縮約 DAG。"
+    ],
+    "constraints": [
+      "自己ループ・平行辺・空グラフを許す。成分間の辺は小さい番号から大きい番号へ向かう。"
+    ],
+    "cost": "時間・領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "\\mathrm{O}(N+M)"
+      }
+    ],
+    "tags": "SCC 強連結成分 縮約 有向グラフ Kosaraju",
+    "examples": {
+      "scc": "verify/verify-yosupo-graph/yosupo-scc.test.cpp"
+    }
+  },
+  "daily/graph/TopologicalSort.hpp": {
+    "problem": "有向グラフに対し、すべての辺が前から後ろを向く頂点順序を求める。そのような順序がなければ閉路を一つ求める。",
+    "statement": "有向グラフに対し、すべての辺が前から後ろを向く頂点順序を求める。そのような順序がなければ閉路を一つ求める。",
+    "how": "topological_sort(g, true) は可能な順序のうち辞書順最小を求める。既定では任意の順序を返す。",
+    "given": [
+      "有向グラフの隣接リスト。"
+    ],
+    "find": [
+      "トポロジカル順序、その一意性、または順序の存在を妨げる閉路。"
+    ],
+    "constraints": [
+      "自己ループ・平行辺を許す。閉路のある場合、order は処理できた部分だけを含む。"
+    ],
+    "cost": "通常 O(N+M)、辞書順最小 O(M+N log N)、補助領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "通常 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "\\mathrm{O}(N+M)"
+      },
+      {
+        "text": "、辞書順最小 "
+      },
+      {
+        "text": "O(M+N log N)",
+        "tex": "\\mathrm{O}(M+N\\log N)"
+      },
+      {
+        "text": "、補助領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ],
+    "tags": "トポロジカルソート DAG 有向閉路 閉路検出 辞書順最小 topological sort",
+    "examples": {
+      "cycle_detection": "verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp"
+    }
+  },
+  "daily/graph/FunctionalGraph.hpp": {
+    "problem": "各頂点の移動先が一つずつ定まったグラフに対し、指定回数進んだ頂点と、指定頂点に初めて着くまでの歩数を求める。",
+    "statement": "各頂点の移動先が一つずつ定まったグラフに対し、指定回数進んだ頂点と、指定頂点に初めて着くまでの歩数を求める。",
+    "how": "FunctionalGraph に移動先の列だけを渡す。jump と distance はラベルやモノイドを必要としない。",
+    "given": [
+      "各頂点の移動先を並べた整数列と、始点・歩数または到達先。"
+    ],
+    "find": [
+      "ジャンプ先、初到達歩数、閉路の頂点列とそこまでの距離。"
+    ],
+    "constraints": [
+      "歩数は符号なし 64 ビット。閉路の外にある別の枝など、到達できない頂点への距離は −1。"
+    ],
+    "cost": "構築・領域 O(N)、ジャンプ・距離 O(log N)、閉路情報 O(1)",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、ジャンプ・距離 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}(\\log N)"
+      },
+      {
+        "text": "、閉路情報 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ],
+    "tags": "functional graph successor graph サイクル検出 ダブリング ジャンプ 関数グラフ 初到達 距離"
+  },
+  "daily/logic/TwoSat.hpp": {
+    "problem": "二つ以下のリテラルからなる節の集合に対し、すべての節を満たす真偽値の割り当てを一つ求める。",
+    "statement": "二つ以下のリテラルからなる節の集合に対し、すべての節を満たす真偽値の割り当てを一つ求める。",
+    "how": "TwoSat::literal でリテラルを作り、either や implies で節を追加して solve を呼ぶ。",
+    "given": [
+      "真偽値変数の個数と、OR・含意・固定・排他的 OR で表した制約。"
+    ],
+    "find": [
+      "充足する各変数の値、または充足不能という判定。"
+    ],
+    "constraints": [
+      "変数は 0 始まり。返す割り当ては一意・辞書順最小とは限らない。"
+    ],
+    "cost": "各制約追加は償却 O(1)、解く時間・領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "各制約追加は償却 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      },
+      {
+        "text": "、解く時間・領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "\\mathrm{O}(N+M)"
+      }
+    ],
+    "tags": "2-SAT 2SAT 充足可能性 命題論理 implication graph 2-CNF 割り当て",
+    "examples": {
+      "two_sat": "verify/verify-yosupo-other/yosupo-two-sat.test.cpp"
+    }
+  },
+  "daily/graph/ShortestPath.hpp": {
+    "problem": "非負重みの有向グラフと始点集合に対し、いずれかの始点から各頂点までの最短距離と経路を求める。",
+    "statement": "非負重みの有向グラフと始点集合に対し、いずれかの始点から各頂点までの最短距離と経路を求める。",
+    "how": "辺数を数える場合は bfs、辺長が 0 または 1 の場合は zero_one_bfs、一般の非負辺には dijkstra を使う。",
+    "given": [
+      "頂点ごとに行き先と辺長を並べた隣接リスト、始点または始点集合。"
+    ],
+    "find": [
+      "最短距離と頂点列。到達不能または距離が表現範囲を超える場合は値なし。"
+    ],
+    "constraints": [
+      "辺長・距離の型は int64_t。負の辺は扱わない。距離がちょうど INT64_MAX の頂点は取得できる。"
+    ],
+    "cost": "Dijkstra O(S+(N+M) log(N+M))、BFS・0–1 BFS O(S+N+M)",
+    "cost_parts": [
+      {
+        "text": "Dijkstra "
+      },
+      {
+        "text": "O(S+(N+M) log(N+M))",
+        "tex": "\\mathrm{O}(S+(N+M)\\log(N+M))"
+      },
+      {
+        "text": "、BFS・0–1 BFS "
+      },
+      {
+        "text": "O(S+N+M)",
+        "tex": "\\mathrm{O}(S+N+M)"
+      }
+    ],
+    "tags": "Dijkstra ダイクストラ 0-1 BFS 01BFS 多始点 最短距離 経路復元 shortest path",
+    "examples": {
+      "shortest_path": "verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp"
+    }
   }
 }

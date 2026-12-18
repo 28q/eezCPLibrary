@@ -1,5 +1,6 @@
 #pragma once
 // eez CP Library: https://github.com/28q/eezCPLibrary
+#include "../graph/StronglyConnectedComponents.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
@@ -34,56 +35,14 @@ public:
             throw std::invalid_argument("invalid variable count");
         const int n = 2 * variables;
         component_.assign(n, -1);
-        std::vector<std::vector<int>> g(n), reverse(n);
-        auto edge = [&](int x, int y) {
-            g[x].push_back(y);
-            reverse[y].push_back(x);
-        };
+        std::vector<std::vector<int>> g(n);
         for (auto [a, b] : clauses) {
-            check(a);
-            check(b);
-            edge(a ^ 1, b);
-            edge(b ^ 1, a);
+            check(a); check(b);
+            g[a ^ 1].push_back(b);
+            g[b ^ 1].push_back(a);
         }
-
-        // Iterative Kosaraju; SCC IDs increase along edges of the condensation.
-        std::vector<int> order;
-        order.reserve(n);
-        std::vector<unsigned char> seen(n);
-        std::vector<std::pair<int, std::size_t>> dfs;
-        for (int i = 0; i < n; ++i) if (!seen[i]) {
-            seen[i] = 1;
-            dfs.emplace_back(i, 0);
-            while (!dfs.empty()) {
-                auto& [v, next] = dfs.back();
-                if (next == g[v].size()) {
-                    order.push_back(v);
-                    dfs.pop_back();
-                } else {
-                    const int u = g[v][next++];
-                    if (!seen[u]) {
-                        seen[u] = 1;
-                        dfs.emplace_back(u, 0);
-                    }
-                }
-            }
-        }
-
-        int c = 0;
-        std::vector<int> stack;
-        for (auto it = order.rbegin(); it != order.rend(); ++it) if (component_[*it] < 0) {
-            component_[*it] = c;
-            stack.push_back(*it);
-            while (!stack.empty()) {
-                const int v = stack.back();
-                stack.pop_back();
-                for (int u : reverse[v]) if (component_[u] < 0) {
-                    component_[u] = c;
-                    stack.push_back(u);
-                }
-            }
-            ++c;
-        }
+        auto [c, ids] = scc_ids(g);
+        component_ = std::move(ids);
 
         for (int i = 0; i < n; i += 2) if (component_[i] == component_[i+1]) {
             consistent_ = false;
