@@ -13,8 +13,8 @@ documentation_of: ../../daily/data-structure/FenwickTree2D.hpp
 - `add(y,x,delta)` / `set(y,x,v)`：点加算・代入。`get(y,x)`：点取得。
 - `prefix_sum(y,x)`：$[0,y)\times[0,x)$、`sum(y0,x0,y1,x1)`：$[y_0,y_1)\times[x_0,x_1)$ の和。
 
-行・列とも $0$ 始まり。$T{}$ は加法単位元で、加減算の中間値も表現可能とする。
-長方形が空なら和は単位元。不正な添字・不揃いの入力行は例外。
+行・列とも $0$ 始まり。$T{}$ は加法単位元で、加算は可換・結合的であること。差を取れる可換群の演算を使い、加減算の中間値も表現可能とする。順序に依存する積には使えない。
+長方形が空なら和は単位元。添字は引数順に「行、列」。範囲外の添字や逆順区間は std::out_of_range、幅の異なる入力行は std::invalid_argument。
 疎な点だけを扱う場合は登録式の `RegisteredFenwick2D` を参照。
 
 ## 計算量

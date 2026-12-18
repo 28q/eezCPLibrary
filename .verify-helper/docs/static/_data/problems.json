@@ -780,9 +780,9 @@
   },
   "daily/geometry/ConvexFarthest.hpp": {
     "problem": "凸多角形の各頂点から最も遠い頂点を求めたい",
-    "how": "狭義凸な頂点列を convex_farthest_vertices に渡す。全頂点の結果の最大距離を取れば直径も分かる。",
+    "how": "狭義凸多角形の各頂点の最遠点を、巡回方向のタイブレークと129ビット相当の厳密距離比較を使って求める。",
     "cost": "N 頂点で O(N)",
-    "tags": "SMAWK 回転キャリパー 直径 最遠点対",
+    "tags": "SMAWK 回転キャリパー 直径 最遠点対 129-bit distance circular tie SMAWK",
     "examples": {
       "all_furthest_neighbors": "verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp"
     },
@@ -3082,9 +3082,9 @@
   },
   "fast/fps/BostanMori.hpp": {
     "problem": "大きな次数の線形漸化式から第 K 項を高速に抜き出したい",
-    "how": "初期 d 項を A、分母を Q = [1,−c₁,…,−c_d] とし BostanMori(A,Q,K) を呼ぶ。c₁ が直前の係数。",
+    "how": "法998244353の正規化済み分母と初期項を受け取り、係数添字を半減する。小次数は直接積、大きい次数はAVX2のNTTを使う。",
     "cost": "O(d log d log K)",
-    "tags": "ボスタン森 BM FPS NTT 線形漸化式 第k項 第K項",
+    "tags": "ボスタン森 BM FPS NTT 線形漸化式 第k項 第K項 AVX2 BMI2 recurrence d24",
     "examples": {
       "kth_term_of_linearly_recurrent_sequence": "verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp"
     },
@@ -6028,7 +6028,7 @@
   },
   "daily/graph/BellmanFord.hpp": {
     "statement": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
-    "how": "state で到達不能・有限・負の無限大を区別し、有限なら distance と edge_path で距離・経路を取得する。distance 自体は生の整数値。",
+    "how": "始点からの距離を有限、未到達、到達可能な負閉路による負の無限大に分ける。候補距離の整数範囲超過は分類でなく例外。",
     "cost": "時間 O(NM)（辺なし O(N)）、領域 O(N+M)、経路復元 O(L)（空なら定数）",
     "tags": "Bellman Ford negative cycle 負辺 負閉路 ベルマンフォード 最短路",
     "problem": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
@@ -6257,7 +6257,7 @@
   },
   "daily/data-structure/WaveletMatrix.hpp": {
     "problem": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
-    "how": "kth は区間順位、count/count_less は度数、predecessor/successor は区間内の前後の値。",
+    "how": "固定列の半開区間を対象に順位、度数、前後の値を得る。順位は範囲内が前提で、不正な順位を nullopt で返す API ではない。",
     "cost": "構築 O(N log N)、照会 O(log σ)（異なる値が 1 個以下なら照会 O(1)）",
     "tags": "wavelet matrix static range kth smallest static range frequency ウェーブレット行列 区間順位 度数",
     "statement": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
@@ -7311,7 +7311,7 @@
   "daily/geometry/ArgumentSort.hpp": {
     "problem": "整数座標の点列に対して、負の x 軸の直後から反時計回りの順序を求める。",
     "statement": "整数座標の点列に対して、負の x 軸の直後から反時計回りの順序を求める。",
-    "how": "象限のより粗い区分で先に比較し、区分内では外積の符号を使う。",
+    "how": "軸と上下半平面に分け、同じ半平面内では整数の外積で比較する。同方向を安定に整列する。",
     "cost": "比較 O(1)、標準の安定ソートは通常 O(N log N)。",
     "cost_parts": [
       {
@@ -7332,7 +7332,7 @@
         "text": "。"
       }
     ],
-    "tags": "偏角 ソート angle argument polar atan2",
+    "tags": "偏角 ソート angle argument polar atan2 polar stable angle origin 軸 ソート",
     "examples": {
       "sort_points_by_argument": "verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp"
     }
@@ -7916,7 +7916,7 @@
   },
   "daily/data-structure/RangeMajorityIndex.hpp": {
     "problem": "静的な列で各区間の半数を厳密に超えて出現する値を求める。",
-    "how": "majority は対消去の候補を位置リストで検証し、count は指定値の出現数を返す。",
+    "how": "対消去の候補を位置リストで検算し、過半数の値だけを返す。空区間や過半数なしは nullopt。区間の範囲外は前提違反で例外を返さない。",
     "cost": "構築 O(Nlog(N+1))、照会 O(log(N+1))",
     "tags": "range majority static Boyer Moore 過半数要素 区間多数決 区間出現数",
     "statement": "静的な列で各区間の半数を厳密に超えて出現する値を求める。",
@@ -8135,7 +8135,7 @@
   "daily/geometry/ConvexEnclosingStrip.hpp": {
     "problem": "凸多角形に対して、全頂点を挟む2本の平行な直線の最小間隔と、その支持点を求める。",
     "statement": "凸多角形に対して、全頂点を挟む2本の平行な直線の最小間隔と、その支持点を求める。",
-    "how": "回転キャリパーで各辺の対向支持頂点を探し、辺と平行な帯の幅を比べる。",
+    "how": "各辺の対向支持点を回転キャリパーで更新する。支持点は外積、幅は浮動小数点で比較する。",
     "cost": "O(N) 時間、O(1) 追加空間。",
     "cost_parts": [
       {
@@ -8153,7 +8153,7 @@
         "text": " 追加空間。"
       }
     ],
-    "tags": "最小幅 幅 凸多角形 支持線 rotating calipers minimum width strip"
+    "tags": "最小幅 幅 凸多角形 支持線 rotating calipers minimum width strip width supporting line rotating calipers 最小幅 支持直線"
   },
   "daily/geometry/SegmentBoxClip.hpp": {
     "problem": "整数座標で与えられた直線・半直線・線分と閉長方形に対して、長方形内に入るパラメータ区間を厳密に求める。",
@@ -9267,7 +9267,7 @@
   "daily/data-structure/FenwickTree2D.hpp": {
     "problem": "点更新のある密な格子に対して、半開長方形の総和を求める。",
     "statement": "点更新のある密な格子に対して、半開長方形の総和を求める。",
-    "how": "格子の全座標を使える。点の事前登録は不要で、初期格子から線形に構築する。",
+    "how": "密な格子の点更新。行・列の順で半開長方形を指定し、四つの接頭和の差を計算する。加減算は可換群であること。",
     "cost": "構築・領域 O(HW)、更新・照会 O(log(H+1) log(W+1))。幅 0 の行列からの構築は O(H)。",
     "cost_parts": [
       {
@@ -10608,7 +10608,7 @@
   "daily/geometry/ConvexMaxTriangle.hpp": {
     "problem": "凸多角形に対して、頂点を3つ選んでできる最大面積の三角形を求める。",
     "statement": "凸多角形に対して、頂点を3つ選んでできる最大面積の三角形を求める。",
-    "how": "1頂点を固定し、外積を最大化する頂点を回転キャリパーで単調に動かす。",
+    "how": "反時計回りの狭義凸多角形から2頂点を指定し、最大外積を与える第3頂点を単調に進める。",
     "cost": "O(N^2)。",
     "cost_parts": [
       {
@@ -10619,7 +10619,7 @@
         "text": "。"
       }
     ],
-    "tags": "最大三角形 凸多角形 キャリパー convex largest triangle"
+    "tags": "最大三角形 凸多角形 キャリパー convex largest triangle doubled area CCW witness 三角形 外積"
   },
   "daily/geometry/PolygonClosestPair.hpp": {
     "problem": "2つの多角形に対して、重なりの有無・最短距離・最近点対を求める。",
@@ -10734,9 +10734,9 @@
   "daily/optimization/RectangularAssignment.hpp": {
     "problem": "長方形の費用行列に対して、各行に異なる列を割り当てる最小合計費用を求める。",
     "statement": "長方形の費用行列に対して、各行に異なる列を割り当てる最小合計費用を求める。",
-    "how": "ハンガリー法の増加路と双対ポテンシャルを用いる。",
+    "how": "密な長方形行列の最小費用割当をハンガリー法で求め、割当と双対変数を返す。",
     "cost": "時間 O(N²M)、空間 O(N+M)。",
-    "tags": "割当 ハンガリー 二部マッチング assignment Hungarian",
+    "tags": "割当 ハンガリー 二部マッチング assignment Hungarian Hungarian dual certificate 完全二部",
     "cost_parts": [
       {
         "text": "時間 "
@@ -10759,9 +10759,9 @@
   },
   "daily/fps/RationalFunctionCoefficient.hpp": {
     "problem": "2つの多項式と添字に対して、有理母関数のその位置の係数を求める。",
-    "how": "符号反転した分母を掛け、目的位置と同じ偶奇の係数だけを残す。",
+    "how": "分母の反転変数 Q(−x) を掛けて、偶奇に応じた係数だけを残す。分子の次数が分母以上でもよい。",
     "cost": "時間 O(D+M(D)log(k+1))、畳み込みを除く領域 O(D)。",
-    "tags": "Bostan Mori rational generating function linear recurrence 有理母関数 形式的冪級数 係数",
+    "tags": "Bostan Mori rational generating function linear recurrence 有理母関数 形式的冪級数 係数 Bostan Mori numerator denominator unit 有理母関数",
     "statement": "2つの多項式と添字に対して、有理母関数のその位置の係数を求める。",
     "cost_parts": [
       {
@@ -11056,9 +11056,9 @@
   "daily/optimization/MinimumCapitalSchedule.hpp": {
     "problem": "先払い額と直後の還元額がある取引列に対して、必要な初期資金が最小となる実施順を求める。",
     "statement": "先払い額と直後の還元額がある取引列に対して、必要な初期資金が最小となる実施順を求める。",
-    "how": "残高が減らない取引は先払い額昇順、残高が減る取引は還元額降順に並べる。",
+    "how": "残高が減らない取引を先に支払い昇順、残りを還元降順に並べる。末尾から必要残高を求める。",
     "cost": "時間 O(N log(N+1))、空間 O(N)。",
-    "tags": "最小資金 残高 取引 初期 スケジュール minimum initial capital cashback",
+    "tags": "最小資金 残高 取引 初期 スケジュール minimum initial capital cashback cashback backward greedy 初期残高",
     "cost_parts": [
       {
         "text": "時間 "
@@ -11591,9 +11591,9 @@
   "daily/optimization/BottleneckAssignment.hpp": {
     "problem": "割当可能な辺と費用に対し、相異なる列を全行へ割り当てるときの最大辺費用を最小化する。",
     "statement": "割当可能な辺と費用に対し、相異なる列を全行へ割り当てるときの最大辺費用を最小化する。",
-    "how": "費用閾値を二分探索し、許された辺で二部マッチングを構成する。",
+    "how": "費用の閾値以下の辺だけで全行を割り当てられるかを二部マッチングで検査し、最小閾値を求める。",
     "cost": "時間 O((V+E)√(V+1) log(E+2))、空間 O(V+E)。",
-    "tags": "ボトルネック割当 最大費用最小 最小最大 二部マッチング bottleneck assignment minmax matching",
+    "tags": "ボトルネック割当 最大費用最小 最小最大 二部マッチング bottleneck assignment minmax matching minmax sparse parallel 最大辺 閾値",
     "cost_parts": [
       {
         "text": "時間 "
@@ -13667,9 +13667,9 @@
   "daily/optimization/KBestAssignments.hpp": {
     "problem": "費用行列に対して、相異なる列を各行に割り当てる方法を合計費用の小さい順に最大K通り求める。",
     "statement": "費用行列に対して、相異なる列を各行に割り当てる方法を合計費用の小さい順に最大K通り求める。",
-    "how": "Murty 法で固定接頭辞と禁止列に分割し、各候補の最適割当をハンガリー法で解く。",
+    "how": "Murty 法で接頭辞固定と次の辺禁止に分割し、各部分問題の最小解を優先度付きキューで管理する。",
     "cost": "時間 O(KN³M+KN log(KN+2))、空間 O(NM+KN(N+M))。",
-    "tags": "上位K 割当 次善 禁止辺 マッチング Murty k-best rectangular assignment forbidden edges",
+    "tags": "上位K 割当 次善 禁止辺 マッチング Murty k-best rectangular assignment forbidden edges Murty forbidden distinct 複数候補 禁止辺",
     "cost_parts": [
       {
         "text": "時間 "
@@ -13900,7 +13900,7 @@
   },
   "daily/linear-algebra/LeastSquaresQR.hpp": {
     "problem": "実行列 A と実ベクトル b が与えられる。残差のノルム ||Ax-b||₂ が小さい解と、数値ランクを求める。",
-    "how": "列ピボット付き Householder QR。",
+    "how": "列ピボット付き Householder QR を用い、相対許容値で数値ランクを決める。自由なピボット座標は0。",
     "cost": "時間 O(m+n+mn min(m,n))、メモリ O(mn+m+n)。",
     "cost_parts": [
       {
@@ -13921,7 +13921,7 @@
         "text": "。"
       }
     ],
-    "tags": "least squares orthogonal regression QR Householder rank-deficient 線形回帰 数値ランク 残差 近似 連立方程式",
+    "tags": "least squares orthogonal regression QR Householder rank-deficient 線形回帰 数値ランク 残差 近似 連立方程式 rank deficient scale least squares ランク落ち",
     "examples": {},
     "statement": "実行列 A と実ベクトル b が与えられる。残差のノルム ||Ax-b||₂ が小さい解と、数値ランクを求める。",
     "search_how": "測定時刻と観測値に対し、残差平方和が小さくなる直線の切片と傾きを求める。"
@@ -15513,7 +15513,7 @@
   },
   "daily/algorithm/SubarrayFoldRuns.hpp": {
     "problem": "列の各末尾について、その末尾に至る部分配列の集約結果が同じ連続左端をまとめて求める。",
-    "how": "append で末尾を伸ばし、runs で左端区間とその集約値のビューを得る。",
+    "how": "新しい要素を右へ足すたび、最新の末尾で終わる非空部分配列を、集約が同値な連続左端のランへ圧縮する。同値でも離れたランは別。",
     "cost": "追加直前に C ランなら追加 O(C+1)。GCD や AND・OR の C はビット幅程度",
     "tags": "部分配列 gcd の列挙 各区間のGCD 部分配列 OR AND 同じ値の圧縮 GCDの個数 部分配列の集約 suffix fold runs subarray gcd bitwise OR AND distinct aggregates",
     "summary": "列の各末尾について、その末尾に至る部分配列の集約結果が同じ連続左端をまとめて求める。",
@@ -15568,7 +15568,7 @@
   },
   "daily/algorithm/LongestMonotoneSubsequenceCount.hpp": {
     "problem": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
-    "how": "count_longest_monotone_subsequences は全体 best と各末尾 ending の長さ・個数を返す。",
+    "how": "全体に加え、各位置を必ず末尾に取る部分列の最長長と添字選択数を返す。狭義と広義を選べ、剰余型で個数が0でも長さは有効。",
     "cost": "時間 O(N log(N+1))、領域 O(N)",
     "tags": "LISの数 LIS数え上げ 最長増加部分列の個数 広義増加 最長減少部分列 添字の選び方 最長単調部分列 LIS counting number of longest increasing subsequences",
     "summary": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
@@ -16033,9 +16033,9 @@
   "daily/fps/FormalPowerSeries.hpp": {
     "problem": "係数列と長さ N が与えられる。形式的冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
     "statement": "係数列と長さ N が与えられる。形式的冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
-    "how": "多項式積を差し替え可能にし、Newton 反復で精度を倍増する。",
+    "how": "畳み込みを用いる Newton 更新で精度を倍増する。演算ごとに定数項と必要な単元の条件が異なる。",
     "search_how": "数え上げの母関数の対数・指数を取り、その先頭係数を、希望する法の畳み込みで計算する。",
-    "tags": "formal power series FPS formal log exp pow sqrt inverse Newton 形式的冪級数 母関数 対数 指数 逆元 平方根",
+    "tags": "formal power series FPS formal log exp pow sqrt inverse Newton 形式的冪級数 母関数 対数 指数 逆元 平方根 Newton unit precision 定数項",
     "cost": "時間 O(M(N))、補助領域 O(N) と畳み込み領域。",
     "cost_parts": [
       {
@@ -16665,9 +16665,9 @@
   "daily/fps/SparseFormalPowerSeries.hpp": {
     "problem": "次数と係数の疎な列が与えられる。元の冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
     "statement": "次数と係数の疎な列が与えられる。元の冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
-    "how": "形式微分の恒等式を用いて、入力の非零項だけを走査する係数漸化式を立てる。",
+    "how": "零係数を保持せず、少数の係数から漸化式で密な先頭項を順に計算する。",
     "search_how": "数項だけからなる母関数を展開し、逆元や平方根の遠い次数の係数まで求める。",
-    "tags": "sparse FPS formal power series inverse logarithm exponential power sqrt 疎形式的冪級数 指数 対数 冪 漸化式",
+    "tags": "sparse FPS formal power series inverse logarithm exponential power sqrt 疎形式的冪級数 指数 対数 冪 漸化式 sparse terms monotonic precision 疎 既約単元",
     "cost": "時間 O((N+1)(S+1))、領域 O(N+S)",
     "cost_parts": [
       {
@@ -16760,9 +16760,9 @@
   "daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp": {
     "problem": "実対称三重対角行列が与えられる。値以下の固有値の個数、または昇順で k 番目の固有値を求める。",
     "statement": "実対称三重対角行列が与えられる。値以下の固有値の個数、または昇順で k 番目の固有値を求める。",
-    "how": "Sturm 列に相当するピボットの符号で個数を見積もり、しきい値を二分する。",
+    "how": "正規化した三重対角行列の Sturm 型の個数判定を使い、二分法で指定順位の固有値を近似する。",
     "search_how": "近傍相互作用だけを持つ対称なモデルで、密行列を作らずに最大・最小固有値を得る。",
-    "tags": "symmetric tridiagonal eigenvalue Sturm spectrum bisection 対称三重対角 固有値 スペクトル 二分探索",
+    "tags": "symmetric tridiagonal eigenvalue Sturm spectrum bisection 対称三重対角 固有値 スペクトル 二分探索 Sturm tolerance eigenvalue multiplicity 重複",
     "cost": "構築・領域・個数判定 O(N)、固有値照会 O(N log(1/ε+2))。",
     "cost_parts": [
       {
@@ -17080,9 +17080,9 @@
   "daily/linear-algebra/PreconditionedConjugateGradient.hpp": {
     "problem": "実対称正定値行列のベクトル積と右辺 b が与えられる。連立一次方程式 Ax=b の近似解を求める。",
     "statement": "実対称正定値行列のベクトル積と右辺 b が与えられる。連立一次方程式 Ax=b の近似解を求める。",
-    "how": "前処理した残差から共役方向を作り、行列を陽に構築せず反復する。",
+    "how": "対称正定値行列と逆前処理の作用を使い、再計算した残差ノルムで収束を判定する。",
     "search_how": "隣接頂点だけと相互作用する大規模な対称系を、疎行列積や関数呼び出しだけで解く。",
-    "tags": "preconditioned conjugate gradient matrix free SPD iterative solve residual 疎連立方程式 共役勾配 前処理",
+    "tags": "preconditioned conjugate gradient matrix free SPD iterative solve residual 疎連立方程式 共役勾配 前処理 SPD breakdown residual norm CG",
     "cost": "時間 O((I+1)(N+C+P))、追加領域 O(N)。",
     "cost_parts": [
       {
@@ -17220,7 +17220,7 @@
   },
   "daily/data-structure/DynamicArithmeticSubarrays.hpp": {
     "problem": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
-    "how": "set で点代入、query は等差部分配列の個数と最長の半開区間を返す。隣接差が等しいランを管理する。",
+    "how": "点代入後の区間内で、等しい隣接差のランから等差部分配列を数える。最長区間の両端は元配列上の0始まり。差の比較は signed64 の差分に制限されない。",
     "cost": "更新・区間照会 O(1+log(N+1))、領域 O(N)",
     "tags": "等差部分配列 等差数列の個数 最長の等差区間 点更新 連続部分列 隣接差 ABC369 C count arithmetic subarrays dynamic arithmetic progression contiguous longest difference runs",
     "summary": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
@@ -17632,9 +17632,9 @@
   "daily/linear-algebra/SymmetricInertia.hpp": {
     "problem": "順序体上の対称行列 A が与えられる。合同対角化したときの正・負・零の項数と、それぞれの方向を求める。",
     "statement": "順序体上の対称行列 A が与えられる。合同対角化したときの正・負・零の項数と、それぞれの方向を求める。",
-    "how": "非零対角ピボットによる合同変形で対角化し、すべての対角が零なら非零な非対角項からピボットを作る。",
+    "how": "順序体上で合同変換をし、正・負・零の項数と、元の座標系における各種類の証人を求める。",
     "search_how": "二次形式の正定値性や不定性を厳密に調べ、符号を示す具体的なベクトルを得る。",
-    "tags": "symmetric inertia Sylvester law congruence quadratic form indefinite positive semidefinite 慣性 合同変形 二次形式",
+    "tags": "symmetric inertia Sylvester law congruence quadratic form indefinite positive semidefinite 慣性 合同変形 二次形式 congruence signature kernel ordered field 合同変換",
     "cost": "時間 O(n³)、領域 O(n²)。",
     "cost_parts": [
       {
@@ -17685,7 +17685,7 @@
   },
   "daily/data-structure/SmallAlphabetRangeLIS.hpp": {
     "problem": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
-    "how": "set で点更新し、query で半開区間の最長長を求める。小アルファベットの max-plus 遷移をブロック単位で保持する。",
+    "how": "小さい値域の点代入と区間LIS。previous は既に選んだ直前のランクで、出力長には含めない。広義増加では同ランクを続けて選べる。",
     "cost": "区間照会 O(B S+S² log(M+1))、点代入 O(B S²+S³ log(M+1))",
     "tags": "点更新あり区間LIS 動的LIS 最長増加部分列 最長非減少部分列 値域が小さい 小アルファベット max-plus matrix point set range LIS dynamic longest increasing subsequence",
     "summary": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
@@ -18415,7 +18415,7 @@
   },
   "daily/data-structure/OnlineIntervalThresholdIndex.hpp": {
     "problem": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
-    "how": "insert と erase で同じ両端の区間を数える。query と first_at_least・first_below で重なり、kth_covered で被覆位置を取得。",
+    "how": "同じ両端の登録区間だけを多重度付きで取り消す。kth_covered は重なり回数ではなく、覆われた異なる座標の順位。空区間は登録しない。",
     "cost": "挿入・削除 O(1+W+log(M+1))、範囲照会・探索 O(1+W)",
     "tags": "オンライン区間被覆 端点登録なし 区間を1件撤回 重なり閾値 最小重複 最大重複 被覆しているk番目 最左予約枠 interval multiset coverage overlap threshold dynamic unregistered rank",
     "summary": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
@@ -18449,7 +18449,7 @@
   "daily/graph/SmallTerminalSteinerForest.hpp": {
     "problem": "非負重み付き無向グラフと、互いに連結にする必要のある頂点対の列が与えられる。すべての対を連結にする最小重みの辺部分集合を求める。",
     "statement": "非負重み付き無向グラフと、互いに連結にする必要のある頂点対の列が与えられる。すべての対を連結にする最小重みの辺部分集合を求める。",
-    "how": "連結を要求する頂点対をグループ化する。端点部分集合ごとの最小シュタイナー木を前処理し、どのグループを同じ木にまとめるかを部分集合 DP で決める。",
+    "how": "異なる端点間の連結要求を推移的にグループ化し、必要なら別グループ同士も併合して回線を共有する。端点制限は実質的な異なる頂点数に適用。",
     "search_how": "複数の通信ペアを回線で結ぶ。ペアごとに別の木にするか、一部のペアで回線を共用するかも選び、全体の設置費用を最小にする。",
     "tags": "シュタイナー森 ペア連結 端点グループ ネットワーク設計 minimum Steiner forest pair demands terminal groups small terminals",
     "cost": "時間 O(N3^K+2^K(N+M)log(N+M+2)+3^G+Palpha(N))、領域 O(N2^K+M+2^G)。",
@@ -18622,7 +18622,7 @@
   "daily/tree/TreeEdgeCutMetrics.hpp": {
     "problem": "非負長さ付きの無向森が与えられる。各辺を一つだけ切ったとき、その両側の連結成分のサイズ・直径と、元の辺の端点からの最遠距離を求める。",
     "statement": "非負長さ付きの無向森が与えられる。各辺を一つだけ切ったとき、その両側の連結成分のサイズ・直径と、元の辺の端点からの最遠距離を求める。",
-    "how": "各頂点の隣接方向ごとの部分木の最長の枝と直径を集約する。前後の累積値で切る辺だけを除くため、全辺の両側を線形時間で調べられる。",
+    "how": "一つずつ辺を取り除いた両側の指標を、入力の第1・第2端点順に返す。元から別の成分は含めず、全辺長の総和でなく元成分の直径に整数範囲の制限がある。",
     "search_how": "木状の道路網で各道路が通れない場合について、両側の地区数と、各地区側で最も遠い二地点を列挙する。",
     "tags": "辺切断 木の両側 部分木直径 遠心距離 二つの頂点素パス edge cut forest diameters tree side metrics diameter after edge deletion",
     "cost": "時間 O(N+M)、領域 O(N+M)。",
@@ -18648,7 +18648,7 @@
   },
   "daily/algorithm/OfflineRangeMatchingPairs.hpp": {
     "problem": "二つの列の区間から同じ値を一つずつ選ぶ位置組について、組数または重みの積和を求める。",
-    "how": "offline_range_matching_pairs に二つの配列と区間の組を渡す。二つの接頭辞の頻度の内積を Mo の順序で更新する。",
+    "how": "比較で同値な位置対の直積を数える。同じ配列を両方に渡しても同一位置との組を除外しない。重み付きではA側を左因子として積をとる。",
     "cost": "端の増減 O(N+QB+M(1+N/B)) 回と並べ替え、領域 O(N+M+Q)",
     "tags": "二つの区間で同じ値のペア 区間の組 区間ヒストグラム内積 クロス頻度 2変数Mo weighted equality range matching pairs frequency dot product prefix rectangle",
     "summary": "二つの列の区間から同じ値を一つずつ選ぶ位置組について、組数または重みの積和を求める。",
@@ -18716,7 +18716,7 @@
   "daily/graph/BoundedOutdegreeOrientation.hpp": {
     "problem": "無向多重グラフと各頂点の出次数上限が与えられる。一部の方向が固定された辺を保ちつつ、すべての上限を満たす向き付けを求める。または最大出次数を最小にする。",
     "statement": "無向多重グラフと各頂点の出次数上限が与えられる。一部の方向が固定された辺を保ちつつ、すべての上限を満たす向き付けを求める。または最大出次数を最小にする。",
-    "how": "初期の向きから出次数超過を流量として移動する。ある自由辺に 1 流したら向きを反転する。不可能な場合は最小カットから上限に収まらない頂点集合を得る。",
+    "how": "各頂点の上限を満たす向きを返す。不能なら、内部辺と外向き固定辺がその上限総和を超える頂点集合を返す。最小最大化では最適値より1小さい上限も検証できる。",
     "search_how": "各仕事に二人の担当候補がいるとき、固定担当を守って各人の最大担当件数を最小にする。上限が達成できない場合は仕事が集中する担当者集合も求める。",
     "tags": "出次数制約 最大出次数最小 向き付け 最大流 負荷分散 bounded outdegree orientation minimax degree orientation pseudoarboricity",
     "cost": "構築 O(N+M)、上限判定 O((N+2)^2(N+M+1))、最小最大化 O((N+2)^2(N+M+1)log(M+2))、領域 O(N+M+1)。",
@@ -18783,7 +18783,7 @@
   },
   "daily/data-structure/IndexedLinkedList.hpp": {
     "problem": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
-    "how": "insert_before、insert_after、erase で安定整数ハンドルを付け外し、rotate_to や reverse で順を変える。",
+    "how": "操作の引数は位置順位でなく固定ハンドル。移動や回転の不変操作は false。列端の next/previous は循環せず nullopt。",
     "cost": "各編集・隣接照会 O(1)、領域 O(N)",
     "tags": "双方向連結リスト 添字連結リスト 要素の直後に挿入 配列で連結リスト 削除再挿入 並べ替え O(1)反転 ABC344 E indexed doubly linked list stable handles insert or erase rotate",
     "summary": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
@@ -18965,7 +18965,7 @@
   "daily/graph/ExactLengthWalk.hpp": {
     "problem": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
     "statement": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
-    "how": "2 の冪本の辺を使う最小費用の表を min-plus 積で倍化し、問い合わせ本数の 2 進展開に従って連結する。復元では、各表の中継頂点をたどって入力辺 ID を得る。",
+    "how": "頂点・辺を再訪できる歩道を辺数ちょうど k で最小化する。歩道が存在しないなら nullopt。復元は入力辺 ID を通過順に返し、出力件数の上限を超える解は例外。",
     "search_how": "道路の通過回数が指定されたとき、同じ道路を繰り返し通ることも許して、最安の移動列を求める。",
     "tags": "固定長 最短路 辺数制約 min-plus 行列累乗 exact-length walk fixed-edge-count shortest walk min-plus doubling",
     "cost": "構築 O(M+N^3log(L+1))、構築領域 O(N^2log(L+1))、費用クエリ O(N+N^2log(K+1))、復元追加 O(K)。",
@@ -19005,7 +19005,7 @@
   },
   "daily/data-structure/OnlineRangeDistinctProfile.hpp": {
     "problem": "点代入を順に受け取り、各区間に現れる異なるラベル、一度だけ現れるラベル、二度以上現れるラベルの種類数を求める。",
-    "how": "set で点代入し、query または distinct で区間を答える。同値ラベルの直前と二つ前の位置をブロックで管理する。",
+    "how": "比較同値なラベルは集計で一種類とするが、get はその位置に保存した表現を返す。repeated は二回以上現れる種類数で出現数ではない。",
     "cost": "点代入 O(B+1+log(N+1))、区間照会 O(B+(1+N/B)log(B+1))",
     "tags": "点更新ありオンライン区間種類数 復号付き区間クエリ 一度だけ現れる値 区間シングルトン 重複色 更新あり distinct singleton repeated range online point set previous occurrence",
     "summary": "点代入を順に受け取り、各区間に現れる異なるラベル、一度だけ現れるラベル、二度以上現れるラベルの種類数を求める。",
@@ -19066,7 +19066,7 @@
   "daily/tree/DegreeBoundedTreeSubgraph.hpp": {
     "problem": "重み付き無向森と各頂点の選択次数の上下限が与えられる。すべての上下限を満たす辺部分集合の重みの総和を最大化または最小化する。",
     "statement": "重み付き無向森と各頂点の選択次数の上下限が与えられる。すべての上下限を満たす辺部分集合の重みの総和を最大化または最小化する。",
-    "how": "親への辺を選ぶかどうかを状態にする。子への辺を追加する場合と省く場合の最適値の差を並べ、必ず必要な辺を先に取り、残りを次数範囲内で最適に選ぶ。",
+    "how": "各頂点の選択次数の閉区間を守り、辺集合の費用を最適化する。元の森の次数より下限が大きいなどの実現不能は nullopt。連結性は不要。",
     "search_how": "各拠点に最低・最高何本の回線を残すかが決まっている木状の回線候補から、費用の最も小さい構成を求める。",
     "tags": "次数制約 辺選択 木のbマッチング 下限 上限 degree constrained forest subgraph tree b matching select edges bounded degree",
     "cost": "時間 O(N+M+sum_v d_vlog(d_v+2))、領域 O(N+M)。",
@@ -19241,7 +19241,7 @@
   },
   "daily/algorithm/PairXorOrder.hpp": {
     "problem": "整数列の異なる二位置を選ぶ全ての組について、XOR の閾値別の組数や指定順位の値・位置を求める。",
-    "how": "PairXorOrder に配列を渡す。count_at_most で組数、kth と kth_pair で順位の値と二位置を求める。",
+    "how": "異なる位置の順不同のペアを一度ずつ数える。同じXORはオペランド値、次に対応する元添字の辞書順。返る添字の大小は揃わない。",
     "cost": "閾値・順位照会 O(W(D+1))、領域 O(N+D+1)",
     "tags": "k番目に小さいXOR 二位置のXORの順位 全ペアxor XORがK以下 組数 端点復元 xorの順序統計 kth pair xor threshold unordered distinct indices",
     "summary": "整数列の異なる二位置を選ぶ全ての組について、XOR の閾値別の組数や指定順位の値・位置を求める。",

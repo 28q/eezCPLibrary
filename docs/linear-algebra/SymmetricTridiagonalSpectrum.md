@@ -11,9 +11,9 @@ documentation_of: ../../daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
 
 `SymmetricTridiagonalSpectrum(diagonal,off_diagonal), count_at_most(x), eigenvalue(k[,tolerance])`
 
-対角列と、対角に隣接する片側の列を渡す。固有値の番号は 0 始まりで重複を含む。
-\(\varepsilon\) は、最大の入力絶対値で正規化したときの二分法の幅。有限な `long double` を利用する。
-丸めの影響で固有値の直近では個数の判定がずれることがある。厳密な区間保証や固有ベクトルは返さない。
+対角列と、上側か下側のどちらか一方の隣接列を `std::vector<long double>` で渡す。隣接列の長さは \(\max(N-1,0)\)。固有値は重複も数え、番号は0始まり。`size()` は行列の次数。
+行列要素は有限で、形状不一致・非有限の要素は `std::invalid_argument`。照会の閾値では NaN のみ拒否し、正負の無限大はそれぞれ全数・0。空行列では個数0、どの固有値添字も範囲外。
+固有値照会の \(\varepsilon\) は最大入力絶対値で正規化した座標での二分停止幅。\(0<\varepsilon<1\) で、既定は機械イプシロンの64倍。添字の範囲外は `std::out_of_range`、許容値違反は `std::invalid_argument`、再スケールが非有限なら `std::overflow_error`。丸めで固有値の直近では個数がずれ得る。厳密な誤差保証や固有ベクトルは返さない。
 
 ## 計算量
 
