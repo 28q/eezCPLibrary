@@ -3,32 +3,22 @@ title: 有効期間付きの追加・削除をオフライン処理する (Offli
 documentation_of: ../../daily/algorithm/OfflineLifetimes.hpp
 ---
 
-イベントごとの有効期間が分かっているときに、各時刻で有効なイベントを
-状態にまとめて反映する枠組みです。状態の更新と巻き戻しを定義すれば、
-任意のイベントを直接削除する処理は不要です。
-例えば、辺の追加・削除と頂点値の加算を含む連結成分クエリを処理できます。
+<!-- eez:problem-statement -->
 
-```cpp
-#include "daily/algorithm/OfflineLifetimes.hpp"
+## 問題
 
-struct State {
-    int count = 5;
-    std::vector<int> out;
-    int snapshot() const { return count; }
-    void apply(int) { ++count; }
-    void rollback(int mark) { count = mark; }
-    void answer(int) { out.push_back(count); }
-};
+### 与えられるもの
 
-int main() {
-    std::vector<eez::daily::Lifetime> events;
-    events.push_back({0, 2, 11});
-    events.push_back({1, 3, 11}); // 同じ ID でも別の発生として数える
-    State s;
-    eez::daily::run_lifetimes(3, events, s);
-    return s.count != 5 || s.out != std::vector<int>{6, 7, 6};
-}
-```
+- グラフの辺の追加・削除と照会が先にすべて与えられます。辺が有効な時刻を半開区間で表します。
+
+### 求めるもの
+
+- 質問時点で生きている辺を使って状態を復元します。たとえば、Union-Find を組み合わせて 2 頂点の連結性を答えます。
+
+## 制約（適用条件）
+
+- オフライン処理です。状態は辺の追加と巻き戻しに対応している必要があります。
+- ライブラリは時間分割を担当し、連結性・成分和などの状態は利用側で定義します。
 
 ## API
 
@@ -63,3 +53,34 @@ int main() {
 時刻の数 T、期間の数 I に対し、状態操作を除いた時間と追加領域は
 O(T + I log T) です。再帰の深さは O(log T) です。
 C++20 で動作し、AVX2 は不要です。
+
+## 使用例
+
+重なる有効期間の個数を時刻ごとに数えます。同じ ID でも、別々に登録した有効期間はそれぞれ数えます。
+
+```cpp
+#include "daily/algorithm/OfflineLifetimes.hpp"
+
+struct State {
+    int count = 5;
+    std::vector<int> out;
+    int snapshot() const { return count; }
+    void apply(int) { ++count; }
+    void rollback(int mark) { count = mark; }
+    void answer(int) { out.push_back(count); }
+};
+
+int main() {
+    std::vector<eez::daily::Lifetime> events;
+    events.push_back({0, 2, 11});
+    events.push_back({1, 3, 11}); // 同じ ID でも別の発生として数える
+    State s;
+    eez::daily::run_lifetimes(3, events, s);
+    return s.count != 5 || s.out != std::vector<int>{6, 7, 6};
+}
+```
+
+## 適用例：成分和
+
+Library Checker の成分和問題では、Union-Find に成分ごとの値を持たせます。
+`run_lifetimes` 自体が成分和や連結性を計算するわけではありません。

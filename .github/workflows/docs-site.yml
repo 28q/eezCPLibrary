@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: [".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
   push:
     branches: [main]
-    paths: [".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
 
 permissions:
   contents: read
@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Get the generated documentation inputs
         uses: actions/checkout@v4
         with:
@@ -21,6 +23,59 @@ jobs:
           path: preview
       - name: Install the proposed templates
         run: cp -a .verify-helper/docs/static/. preview/
+      - name: Add the proposed Markdown to the generated preview
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import posixpath
+          import re
+          import subprocess
+          from pathlib import Path
+
+          def split_markdown(text):
+              if not text.startswith("---\n"):
+                  return None
+              header, sep, body = text[4:].partition("\n---\n")
+              return (header, body) if sep else None
+
+          base = os.environ.get("BASE_SHA", "")
+          if not re.fullmatch(r"[0-9a-f]{40}", base) or not any(c != "0" for c in base):
+              raise SystemExit("missing preview base SHA")
+          names = subprocess.check_output([
+              "git", "diff", "--name-only", "--diff-filter=AM", "-z", base, "HEAD", "--", "docs"
+          ]).decode().split("\0")
+          overlay = []
+          for name in names:
+              source = Path(name)
+              if source.suffix != ".md":
+                  continue
+              parsed = split_markdown(source.read_text(encoding="utf-8"))
+              if not parsed:
+                  continue
+              header, body = parsed
+              match = re.search(r"^documentation_of:\s*(\S+)\s*$", header, re.M)
+              if not match:
+                  continue
+              target = posixpath.normpath(posixpath.join(source.parent.as_posix(), match[1].strip("'\"")))
+              if not target.startswith(("daily/", "fast/")) or not target.endswith(".hpp"):
+                  continue
+              generated = Path("preview", target + ".md")
+              if not generated.is_file():
+                  if "<!-- eez:problem-statement -->" in body:
+                      raise FileNotFoundError(f"Missing generated page for authored statement: {target}")
+                  print(f"Skipped page not yet generated: {target}")
+                  continue
+              parsed = split_markdown(generated.read_text(encoding="utf-8"))
+              if not parsed:
+                  raise ValueError(f"Missing generated front matter for {target}")
+              generated.write_text(f"---\n{parsed[0]}\n---\n{body}", encoding="utf-8")
+              overlay.append([target, "<!-- eez:problem-statement -->" in body])
+          import json
+          Path("docs-preview-overlay.json").write_text(json.dumps(overlay), encoding="utf-8")
+          print(f"Preview overlaid {len(overlay)} authored Markdown pages")
+          PY
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./preview
@@ -36,11 +91,16 @@ jobs:
           class Dashboard(HTMLParser):
               paths = set()
               index_url = None
+              card_attrs = {}
+              modes = set()
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if "data-library-card" in attrs:
                       self.paths.add(attrs["data-path"])
+                      self.card_attrs[attrs["data-path"]] = attrs
+                  if attrs.get("name") == "search-mode":
+                      self.modes.add(attrs.get("value"))
                   if attrs.get("id") == "library-search":
                       self.index_url = attrs.get("data-index-url")
 
@@ -53,4 +113,60 @@ jobs:
           lattice = index["fast/geometry/lattice.hpp"]
           assert "凸・凹" in lattice["body"]
           assert "namespace lattice" in lattice["code"]
+
+          assert dashboard.modes == {"guide", "title", "full"}, dashboard.modes
+          source = Path(".verify-helper/docs/static/_data/problems.json")
+          guides = json.loads(source.read_text(encoding="utf-8"))
+          for path in dashboard.paths & guides.keys():
+              attrs, guide = dashboard.card_attrs[path], guides[path]
+              assert attrs["data-guide-how"] == guide["how"], path
+              assert attrs["data-guide-cost"] == guide["cost"], path
+              constraints = attrs["data-guide-constraints"]
+              assert constraints == " ".join(guide.get("constraints", [])), path
+
+          class StatementPage(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.h2 = []
+                  self.in_h2 = False
+                  self.fragment = ""
+                  self.has_fallback = False
+
+              def handle_starttag(self, tag, attrs):
+                  self.has_fallback |= dict(attrs).get("id") == "library-problem"
+                  if tag == "h2":
+                      self.in_h2 = True
+                      self.fragment = ""
+
+              def handle_data(self, data):
+                  if self.in_h2:
+                      self.fragment += data
+
+              def handle_endtag(self, tag):
+                  if tag == "h2":
+                      self.h2.append(self.fragment.strip())
+                      self.in_h2 = False
+
+          def load_page(path):
+              for suffix in (".html", "", "/index.html"):
+                  built = Path("_site", path + suffix)
+                  if built.is_file():
+                      page = StatementPage()
+                      raw = built.read_text(encoding="utf-8")
+                      page.feed(raw)
+                      return page, raw
+              raise FileNotFoundError(f"Rendered library page {path}")
+
+          for path, authored_statement in json.loads(Path("docs-preview-overlay.json").read_text()):
+              if not authored_statement:
+                  continue
+              page, _ = load_page(path)
+              assert page.h2.count("問題") == 1, (path, page.h2)
+              assert {"制約（適用条件）", "API"} <= set(page.h2), (path, page.h2)
+              assert not page.has_fallback, path
+          # Unmigrated entries keep a problem guide, plus honest links to their verifiers.
+          legacy, rendered = load_page("daily/convolution/DivisorConvolution.hpp")
+          assert legacy.has_fallback and legacy.h2.count("問題") == 1
+          assert "関連問題・検証" in legacy.h2
+          assert "/problem/gcd_convolution" in rendered and "検証コード" in rendered
           PY
