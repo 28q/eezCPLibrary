@@ -10,11 +10,13 @@ documentation_of: ../../daily/graph/GraphDegreeRealization.hpp
 ## API
 
 `realize_graph_degrees(degrees)`: 頂点 $v$ の次数を `degrees[v]` で指定する。
-条件を満たす `(u,v)` の辺列を返し、実現不可能なら空の `std::optional` を返す。空の次数列には空グラフが対応する。
+条件を満たす無向辺 `(u,v)` の列を返す。負の次数や $N$ 以上の次数、奇数の次数和、その他の実現不能な列では `std::nullopt`。空列や全要素 0 の列は成功し、空の辺列を返す。
+頂点数が `int` に収まらない入力は `std::length_error`。
 
 ## 計算量
 
-頂点数 $N$、次数の和 $S$ として、時間 $O((N+S)\log(2+N))$、領域 $O(N+S)$。
+頂点数 $N$、非負な入力の次数和 $S$ とする。時間上界は $O(1+(N+S)\log(2+N))$。
+入力と構成途中の辺列を除く作業領域は $O(N)$、辺列を含めると $O(N+S)$。
 残り次数の最大の頂点を、残り次数が大きい他の頂点から順に結ぶ Havel–Hakimi 法を使う。
 
 ```cpp

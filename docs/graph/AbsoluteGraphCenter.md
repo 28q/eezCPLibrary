@@ -26,12 +26,13 @@ int main() {
 `eez::daily::AbsoluteGraphCenter(int n, std::vector<Edge> edges)`。
 頂点番号・辺 ID は 0 始まり、`Edge` のフィールドは
 `u, v, weight` です。重みは非負の `std::uint64_t` で、
-重み 0・平行辺・自己ループを許します。
+重み 0・平行辺・自己ループを許す。頂点数は正であること（空グラフには `std::invalid_argument`）。
 
 - `center(std::span<const int> terminals) const`:
   非空の頂点集合に対する絶対中心。`std::optional<Center>` を返し、
   指定頂点が異なる連結成分に分かれていれば `std::nullopt` です。
-  同じ頂点を複数回指定しても結果は変わりません。
+  同じ頂点を複数回指定しても結果は変わらない。空の指定は `std::invalid_argument`、範囲外の指定は `std::out_of_range`。
+  指定頂点が同じ成分にあれば、指定されていない成分が別にあっても中心を返す。
 - `minimum_diameter_spanning_tree() const`:
   連結グラフの最小直径全域木。`Tree` には `center` と辺 ID の列
   `edges` が入り、木の直径は `center.twice_radius` です。
@@ -54,7 +55,7 @@ int main() {
 参考: [Hakimi](https://doi.org/10.1287/opre.12.3.450),
 [Hassin・Tamir](https://www.tau.ac.il/~hassin/diameter_95.pdf)。
 
-指定頂点の重複除去を除き、N 頂点、M 辺、K 個の異なる指定頂点に対し、
-時間 O(K(N+M) log(N+M) + NK log K + MK)、
-領域 O(NK+N+M) です。GCC / Clang の非標準 128 bit 整数を使いますが、
+$N$ 頂点、$M$ 辺、重複込みの指定数 $P$、異なる指定頂点数 $K$ とする。
+時間 $O(P\log(P+1)+K(N+M)\log(N+M+1)+NK\log(K+1)+MK)$、
+ピーク領域 $O(P+NK+N+M)$。全頂点の最小直径全域木では $P=K=N$ で、復元の最短路探索もこの上界に含む。GCC / Clang の非標準 128 bit 整数を使いますが、
 SIMD は不要です。

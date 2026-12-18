@@ -193,7 +193,7 @@
   },
   "daily/data-structure/BlockedStaticFold.hpp": {
     "problem": "固定列の区間内の行列を左から順に掛けたい",
-    "how": "結合則を満たす積を定義し fold(l,r) で [l,r) を取る。積の順序が変わると困る場合にも使える。",
+    "how": "fold(l,r) は [l,r) の値を左から結合する。空なら単位元を要求せず nullopt。ブロックをまたげば演算は最大3回。",
     "cost": "ブロック幅 B で同一ブロックは O(B)、またぐと演算 3 回以下",
     "tags": "静的区間積 DST 非可換 disjoint sparse table",
     "examples": {
@@ -215,7 +215,7 @@
   },
   "daily/data-structure/DynamicAntichain.hpp": {
     "problem": "上司と部下を同時に選ばず、評価点の合計を最大化したい",
-    "how": "組織を根付き森にし、点数の変更を set_weight で反映する。部署ごとは best_subtree、全社は best_all を使う。",
+    "how": "親配列で固定森を指定する。set_weight は点更新、best_subtree は部分木内だけ、best_all は森全体。空の反鎖も可で、最適値だけを返す。",
     "cost": "構築 O(N)、変更 O(log² N)、部分木 O(log N)、全体 O(1)",
     "tags": "動的木DP 祖先 子孫 反鎖 木DP 動的DP",
     "statement": "根付き森と更新される頂点の得点に対し、祖先・子孫を同時に選ばない頂点集合の最大得点を求める。",
@@ -252,31 +252,30 @@
   },
   "daily/data-structure/DynamicIntervalScheduling.hpp": {
     "problem": "予約を追加・取消ししながら時間内に入る最大件数を求めたい",
-    "how": "候補を先に登録し set で有効・無効を切り替える。count(l,r) は件数、select(l,r) は選んだ ID を返す。全予約を 1 件と数える。",
-    "cost": "候補 N 件で構築 O(N log N)、変更 O(√N)、件数 O(√N log N)",
+    "how": "候補の時刻と ID は固定。set で有効性を切り替える。count は最大件数、select は終了時刻・開始の逆順・入力IDで同着を解いた最適な ID 列。",
+    "cost": "候補 N、ブロック幅 B、ブロック数 M、出力 K。変更 O(B)、件数 O(1+M log(B+1)+B)、復元 O(1+M log(B+1)+K)",
     "tags": "区間スケジューリング 削除 貪欲 復元 区間選択",
     "statement": "事前登録した予約候補の有効化・取消しと時間帯の照会に対し、時間帯内に入る重複しない予約の最大件数を求める。",
     "cost_parts": [
       {
-        "text": "候補 N 件で構築 "
+        "text": "候補 N、ブロック幅 B、ブロック数 M、出力 K。変更 "
       },
       {
-        "text": "O(N log N)",
-        "tex": "\\mathrm{O}\\left(N \\log  N\\right)"
-      },
-      {
-        "text": "、変更 "
-      },
-      {
-        "text": "O(√N)",
-        "tex": "\\mathrm{O}\\left(\\sqrt{N}\\right)"
+        "text": "O(B)"
       },
       {
         "text": "、件数 "
       },
       {
-        "text": "O(√N log N)",
-        "tex": "\\mathrm{O}\\left(\\sqrt{N} \\log  N\\right)"
+        "text": "O(1+M log(B+1)+B)",
+        "tex": "O(1+M\\log(B+1)+B)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(1+M log(B+1)+K)",
+        "tex": "O(1+M\\log(B+1)+K)"
       }
     ]
   },
@@ -496,8 +495,8 @@
   },
   "daily/data-structure/SeparableRectangleSum.hpp": {
     "problem": "長方形に一括加算した後、指定長方形ごとの合計が欲しい",
-    "how": "加算と照会を分けて separable_rectangle_sum に渡す。両軸の累積関数を恒等関数にすれば重なった面積に加算値を掛けて足せる。",
-    "cost": "加算と照会が計 N 件で O(N log N)",
+    "how": "更新と照会の交差ごとに、重み×横累積の差×縦累積の差を求めて合計。F,G は単調不要だが、同じ座標には同じ値を返す。",
+    "cost": "加算・照会が計 N 件。時間 O(1+N log(N+1))、領域 O(1+N)。累積重み関数の計算費用は別。",
     "tags": "矩形加算 矩形和 長方形和 オフライン 平面走査",
     "examples": {
       "static_rectangle_add_rectangle_sum": "verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp"
@@ -505,11 +504,20 @@
     "statement": "平面上の長方形への一括加算に対し、指定した各長方形で重なり面積に加算値を掛けた総和を求める。",
     "cost_parts": [
       {
-        "text": "加算と照会が計 N 件で "
+        "text": "加算・照会が計 N 件。時間 "
       },
       {
-        "text": "O(N log N)",
-        "tex": "\\mathrm{O}\\left(N \\log  N\\right)"
+        "text": "O(1+N log(N+1))",
+        "tex": "O(1+N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1+N)"
+      },
+      {
+        "text": "。累積重み関数の計算費用は別。"
       }
     ]
   },
@@ -875,8 +883,8 @@
   },
   "daily/graph/AbsoluteGraphCenter.hpp": {
     "problem": "道路の途中にも施設を置けるとき最遠の利用者までの距離を最小化したい",
-    "how": "利用者のいる頂点を center に渡す。twice_radius を 2 で割ると半整数も含めた最適距離になる。",
-    "cost": "K 利用地点で O(K(N + M) log(N + M) + NK log K + MK)",
+    "how": "非負辺の距離で、指定頂点への最大距離を最小化する点を頂点または辺上で返す。指定集合が同一成分なら、別成分があっても中心は求まる。全域木は連結の場合だけ。",
+    "cost": "指定入力数 P、異なる指定頂点 K。時間 O(P log(P+1)+K(N+M) log(N+M+1)+NK log(K+1)+MK)、ピーク領域 O(P+NK+N+M)",
     "tags": "グラフ中心 連続 1 center 最小直径全域木",
     "examples": {
       "minimum_diameter_spanning_tree": "verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp"
@@ -884,11 +892,17 @@
     "statement": "道路網と利用者のいる頂点に対し、道路の途中も含めて最遠の利用者までの距離を最小化する施設位置を求める。",
     "cost_parts": [
       {
-        "text": "K 利用地点で "
+        "text": "指定入力数 P、異なる指定頂点 K。時間 "
       },
       {
-        "text": "O(K(N + M) log(N + M) + NK log K + MK)",
-        "tex": "\\mathrm{O}\\left(K(N + M) \\log (N + M) + NK \\log  K + MK\\right)"
+        "text": "O(P log(P+1)+K(N+M) log(N+M+1)+NK log(K+1)+MK)",
+        "tex": "O(P\\log(P+1)+K(N+M)\\log(N+M+1)+NK\\log(K+1)+MK)"
+      },
+      {
+        "text": "、ピーク領域 "
+      },
+      {
+        "text": "O(P+NK+N+M)"
       }
     ]
   },
@@ -945,7 +959,7 @@
   },
   "daily/graph/BipolarOrientation.hpp": {
     "problem": "全地点が始点から終点への経路に載るように道路を一方通行にしたい",
-    "how": "bipolar_orientation で st 順序を求め、その順に辺を向けると閉路も生じない。",
+    "how": "頂点番号順に入力辺を向ける。lower_edge/higher_edge で各頂点を通る s→t 路を復元でき、失敗時は非連結または仮辺追加後の関節点の証明を返す。",
     "cost": "O(N + M)",
     "tags": "st番号付け 双極向き付け DAG",
     "examples": {
@@ -1036,7 +1050,7 @@
   },
   "daily/graph/CardinalityPathMatching.hpp": {
     "problem": "円卓で隣り合わない k 席の得点和をすべての k で最大化したい",
-    "how": "得点を円順に並べ、cardinality_path_matching で cycle と maximum を指定する。result[k] がちょうど k 席の答え。",
+    "how": "隣り合わない位置を「ちょうど k 個」選ぶ最大・最小値を、実現可能な全 k について返す。高々 k 個とは異なる。選んだ位置は返さない。",
     "cost": "全 k 合計 O(N log N)",
     "tags": "隣接禁止 独立集合 マッチング パス 閉路",
     "statement": "円卓上の各席の得点に対し、隣り合わずにちょうど k 席を選ぶ最大得点を、実現可能なすべての k について求める。",
@@ -1189,7 +1203,7 @@
   },
   "daily/graph/IndependentSetIndex.hpp": {
     "problem": "一部の人を必ず招き、相性の悪いペアを避けて満足度を最大化したい",
-    "how": "不仲な組を無向辺にし best で必須・禁止頂点を指定する。グラフが同じなら条件だけ替えて照会できる。",
+    "how": "許可・必須をビットマスクで指定する。必須は負の重みでも含め、制約不成立なら nullopt。同点は数値として最小のマスク。",
     "cost": "右側 R 頂点で構築 O(N + M + 2ᴿ)、左側に f 候補なら照会 O(N + 2ᶠ)",
     "tags": "最大重み独立集合 半分全列挙 meet in the middle",
     "examples": {
@@ -1215,8 +1229,8 @@
   },
   "daily/graph/KShortestWalk.hpp": {
     "problem": "同じ終点への経路を短い順に K 個欲しい",
-    "how": "非負辺で終点を固定し、enumerate(s) の next を繰り返す。頂点・辺の再訪を許す歩道を列挙する。",
-    "cost": "構築 O((N + M) log(N + M))、K 件 O(K log K)、復元別",
+    "how": "終点固定の前処理を始点ごとの列挙器で共有する。歩道なので頂点・辺の再訪を許し、重み0閉路で同一費用が無限に続くこともある。辺列の復元は別。",
+    "cost": "構築 O((N+M) log(N+M+1))、1列挙器で K 件 O(1+K log(K+1))、復元別",
     "tags": "k shortest walk k番目 最短路 Eppstein",
     "examples": {
       "k_shortest_walk": "verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp"
@@ -1227,15 +1241,15 @@
         "text": "構築 "
       },
       {
-        "text": "O((N + M) log(N + M))",
-        "tex": "\\mathrm{O}\\left((N + M) \\log (N + M)\\right)"
+        "text": "O((N+M) log(N+M+1))",
+        "tex": "O((N+M)\\log(N+M+1))"
       },
       {
-        "text": "、K 件 "
+        "text": "、1列挙器で K 件 "
       },
       {
-        "text": "O(K log K)",
-        "tex": "\\mathrm{O}\\left(K \\log  K\\right)"
+        "text": "O(1+K log(K+1))",
+        "tex": "O(1+K\\log(K+1))"
       },
       {
         "text": "、復元別"
@@ -1268,24 +1282,23 @@
   },
   "daily/graph/NearestSourceLabels.hpp": {
     "problem": "自分と違う色の頂点への最短距離を全頂点で求めたい",
-    "how": "非負辺を使い、有向なら辺を逆向きにする。各頂点を色付き始点として nearest_source_labels で異なる 2 色を求め、自分の色を除く。",
-    "cost": "始点 S 個、H = S + kM で O(N + H log H)",
+    "how": "各始点の初期距離を足した始点→頂点の距離で各ラベルを比較。同じラベルは最小距離のみ、同距離は小さいラベルが先。経路は返さない。",
+    "cost": "初期候補 S、H=S+kM。時間 O(1+N+H log(H+1))、追加領域 O(1+N+H)",
     "tags": "多始点Dijkstra 最近傍 ラベル 色別",
     "statement": "頂点に色が付いた非負重みグラフに対し、各頂点から異なる色の頂点への最短距離を求める。",
     "cost_parts": [
       {
-        "text": "始点 S 個、"
+        "text": "初期候補 S、H=S+kM。時間 "
       },
       {
-        "text": "H = S + kM",
-        "tex": "H = S + kM"
+        "text": "O(1+N+H log(H+1))",
+        "tex": "O(1+N+H\\log(H+1))"
       },
       {
-        "text": " で "
+        "text": "、追加領域 "
       },
       {
-        "text": "O(N + H log H)",
-        "tex": "\\mathrm{O}\\left(N + H \\log  H\\right)"
+        "text": "O(1+N+H)"
       }
     ]
   },
@@ -1316,8 +1329,8 @@
   },
   "daily/graph/ReplacementPaths.hpp": {
     "problem": "各道路を 1 本ずつ通行止めにしたときの迂回距離が欲しい",
-    "how": "元の辺がすべて正の無向グラフで始終点を固定し、各辺 ID に without を使う。reweighted で指定する変更後の重みは 0 でもよい。",
-    "cost": "構築 O(N + M log M)、独立な照会 O(1)",
+    "how": "固定した始点・終点について、元グラフから入力辺 ID を一つだけ削除するか重みを置換したときの距離。照会は独立で、経路は出力しない。",
+    "cost": "構築 O(N+M log(M+1))、照会 O(1)、領域 O(N+M)",
     "tags": "辺削除 代替路 迂回路 最短路 故障 一辺削除 通行止め",
     "statement": "正の重みを持つ無向グラフと始点・終点に対し、各辺を単独で取り除いた後の最短距離を求める。",
     "cost_parts": [
@@ -1325,15 +1338,20 @@
         "text": "構築 "
       },
       {
-        "text": "O(N + M log M)",
-        "tex": "\\mathrm{O}\\left(N + M \\log  M\\right)"
+        "text": "O(N+M log(M+1))",
+        "tex": "O(N+M\\log(M+1))"
       },
       {
-        "text": "、独立な照会 "
+        "text": "、照会 "
       },
       {
-        "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
+        "text": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)"
       }
     ]
   },
@@ -1365,7 +1383,7 @@
   },
   "daily/graph/SteinerIndex.hpp": {
     "problem": "少数の配達先に根から到達できる有向辺集合を最安で選びたい",
-    "how": "非負重みのグラフに候補を K 個登録し、根と今回必要な端点のビット集合を cost に渡す。選んだ辺は tree で復元する。",
+    "how": "登録した端点候補からマスクで選び、任意の根から全選択端点へ届く有向木の総費用を最小化する。辺の共有を数え、単独の最短路の和とは限らない。",
     "cost": "前処理 O(N·3ᴷ + 2ᴷ(N + M) log(N + M))、費用 O(1)",
     "tags": "Steiner tree シュタイナー木 部分集合DP",
     "examples": {
@@ -2428,7 +2446,7 @@
   },
   "daily/tree/TreeContourIndex.hpp": {
     "problem": "指定頂点からの距離が [L,R) の頂点の重みを足したい",
-    "how": "for_each_position で各頂点の重みを登録し、for_each_range の区間を Fenwick 木などで集計する。",
+    "how": "各頂点は slots に複数回現れるため、for_each_position が返す全てを更新する。for_each_range の各区間に対象頂点は通算で一度だけ現れる。",
     "cost": "構築 O(N log² N)、区間列挙 O(log² N)、集約費用は別",
     "tags": "頂点加算 距離区間和 輪郭木 重心分解 contour",
     "examples": {
@@ -2457,7 +2475,7 @@
   },
   "daily/tree/TreeDistanceConvolution.hpp": {
     "problem": "木で距離が d の頂点対の個数を全 d で求めたい",
-    "how": "両方の重み列をすべて 1 として tree_distance_convolution を呼ぶ。距離が正の順序なし対は結果の半分。",
+    "how": "a[u] を左因子、b[v] を右因子として距離別に加算する。両列を 1 にした個数集計に限り、正距離の順序なし対数は結果の半分。",
     "cost": "単位辺、NTT 利用時 O(N log² N)、順序付き",
     "tags": "木の距離分布 重心分解 頂点対数 畳み込み",
     "examples": {
@@ -4920,7 +4938,7 @@
   },
   "daily/graph/CertifiedMinimumMeanCycle.hpp": {
     "problem": "有向グラフで平均コストが最小の閉路を見つけ、最適性を検算したい。",
-    "how": "強連結成分ごとに Karp の式を二回の DP で計算し、ポテンシャルの等号を満たす辺から閉路を復元。",
+    "how": "厳密な既約比と巡回順の辺ID、全頂点のポテンシャルを返す。全辺の縮約費用不等式を足して下界を検証でき、返された閉路では等号。",
     "cost": "時間 O(n+m+Σ n_C m_C)、追加メモリ O(n+m)",
     "tags": [
       "グラフ",
@@ -6857,9 +6875,9 @@
   },
   "daily/linear-algebra/DenseMatrix.hpp": {
     "problem": "密行列に対し、行列積と非負整数乗を求める。",
-    "how": "半環の演算・単位元を差し替えて、二分累乗や min-plus 行列積を行う。",
+    "how": "半環の演算・単位元を差し替える。矩形行列は通常の積、正方行列の非負整数乗は二分累乗。",
     "cost": "正方 N 次の累乗 O(N³ log k) 演算（k ≥ 2）。",
-    "tags": "密行列 行列積 行列累乗 半環 dense matrix product power semiring min plus",
+    "tags": "密行列 行列積 行列累乗 半環 dense matrix product power semiring min plus rectangular identity matrix 単位行列",
     "statement": "密行列に対し、行列積と非負整数乗を求める。",
     "statement_parts": [
       {
@@ -7476,7 +7494,7 @@
   "daily/graph/KCoreDecomposition.hpp": {
     "problem": "無向グラフに対し、各頂点のコア番号と、後ろに残る隣接頂点への辺数を退化度以下に抑えた順序を求める。",
     "statement": "無向グラフに対し、各頂点のコア番号と、後ろに残る隣接頂点への辺数を退化度以下に抑えた順序を求める。",
-    "how": "k_core_decomposition が返す core[v] が k 以上の頂点を残すと k-core が得られる。order は退化順序。",
+    "how": "次数バケットでコア番号と退化順序を得る。平行辺は個別に数える。k-core の頂点は core[v] >= k を選び、その誘導辺を元入力から取る。",
     "cost": "時間・領域 O(N + M)",
     "cost_parts": [
       {
@@ -7705,9 +7723,9 @@
   },
   "daily/convolution/WalshHadamard.hpp": {
     "problem": "2つの配列に対し、添字の XOR による畳み込みを求める。",
-    "how": "Walsh–Hadamard 変換を使い、点ごとの積を逆変換する。",
-    "cost": "O(N log N) 回の演算。",
-    "tags": "XOR 畳み込み アダマール変換 WHT Walsh Hadamard FWT bitwise xor convolution",
+    "how": "Walsh–Hadamard 変換を使い、点ごとの積を逆変換する。配列長は同じ2のべき乗または0。",
+    "cost": "演算 O(N log N)（N≥2、逆元計算は別）、変換の作業領域 O(1)、畳み込みの領域 O(N)。",
+    "tags": "XOR 畳み込み アダマール変換 WHT Walsh Hadamard FWT bitwise xor convolution 奇数法 正規化 inverse transform",
     "statement": "2つの配列に対し、添字の XOR による畳み込みを求める。",
     "statement_parts": [
       {
@@ -7716,11 +7734,28 @@
     ],
     "cost_parts": [
       {
+        "text": "演算 "
+      },
+      {
         "text": "O(N log N)",
         "tex": "O(N\\log N)"
       },
       {
-        "text": " 回の演算。"
+        "text": "（N≥2、逆元計算は別）、変換の作業領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、畳み込みの領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
       }
     ],
     "examples": {
@@ -8265,22 +8300,21 @@
   "daily/graph/GraphDegreeRealization.hpp": {
     "problem": "各頂点の次数を指定した整数列に対し、指定通りの次数を持つ単純無向グラフが存在するか判定し、一つ構成する。",
     "statement": "各頂点の次数を指定した整数列に対し、指定通りの次数を持つ単純無向グラフが存在するか判定し、一つ構成する。",
-    "how": "realize_graph_degrees は Havel–Hakimi 法で単純グラフの辺を一組返す。不可能なら nullopt。",
-    "cost": "時間 O((N + S) log(2 + N))、領域 O(N + S)",
+    "how": "単純無向グラフを Havel–Hakimi 法で一つ構成。不可能は nullopt、空列や全次数0は成功した空辺列。",
+    "cost": "時間上界 O(1+(N+S) log(2+N))、出力を除く作業領域 O(N)",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "時間上界 "
       },
       {
-        "text": "O((N + S) log(2 + N))",
-        "tex": "\\mathrm{O}((N + S) \\log(2 + N))"
+        "text": "O(1+(N+S) log(2+N))",
+        "tex": "O(1+(N+S)\\log(2+N))"
       },
       {
-        "text": "、領域 "
+        "text": "、出力を除く作業領域 "
       },
       {
-        "text": "O(N + S)",
-        "tex": "\\mathrm{O}(N + S)"
+        "text": "O(N)"
       }
     ],
     "tags": "degree sequence graphical Havel Hakimi simple graph realization 次数列 グラフ構成 単純無向"
@@ -8923,9 +8957,9 @@
     "tags": "マンハッタン 最近点 オフライン manhattan nearest rectilinear distance"
   },
   "daily/geometry/GridDistanceTransform.hpp": {
-    "problem": "印付きグリッドに対して、各マスの最近接印と平方ユークリッド距離を求める。",
-    "statement": "印付きグリッドに対して、各マスの最近接印と平方ユークリッド距離を求める。",
-    "how": "水平距離を計算した後、列ごとに二次関数の下包絡線を構築する。",
+    "problem": "真のマスを印とする長方形グリッドに対して、各マスの最近接の印と平方ユークリッド距離を求める。",
+    "statement": "真のマスを印とする長方形グリッドに対して、各マスの最近接の印と平方ユークリッド距離を求める。",
+    "how": "水平距離を計算した後に二次関数の下包絡線を使い、平方距離と0始まりの印の座標を返す。",
     "cost": "O(H+HW)。",
     "cost_parts": [
       {
@@ -8939,9 +8973,9 @@
     "tags": "グリッド 距離変換 最近点 下包絡線 distance transform euclidean nearest grid"
   },
   "daily/geometry/BinaryGridRectangles.hpp": {
-    "problem": "真偽グリッドに対して、真だけを含む長方形の個数と最大面積を求める。",
-    "statement": "真偽グリッドに対して、真だけを含む長方形の個数と最大面積を求める。",
-    "how": "行ごとの高さ配列を単調スタックで処理し、個数と最大長方形を求める。",
+    "problem": "真偽値の長方形グリッドに対して、全マスが真の非空長方形の総数と、最大面積を持つそのような長方形を求める。",
+    "statement": "真偽値の長方形グリッドに対して、全マスが真の非空長方形の総数と、最大面積を持つそのような長方形を求める。",
+    "how": "行ごとの高さ配列を単調スタックで処理して、総数と最大面積の半開区間を得る。",
     "cost": "O(H+HW)。",
     "cost_parts": [
       {
@@ -9681,9 +9715,9 @@
   },
   "daily/linear-algebra/SparseMatrix.hpp": {
     "problem": "座標と値で表した疎行列に対して、行へのアクセス、転置、ベクトルとの積を求める。",
-    "how": "CSRに圧縮し、明示成分だけをたどる。同座標は入力順にまとめる。",
+    "how": "CSR に圧縮して明示成分だけをたどり、格納された零も残す。同じ座標の値は入力順に左から畳み込む。",
     "cost": "右積 O(N+K)、転置と左積 O(N+M+K)。",
-    "tags": "sparse matrix CSR semiring matvec 疎行列 行列ベクトル積",
+    "tags": "sparse matrix CSR semiring matvec 疎行列 行列ベクトル積 explicit zero duplicate CSR offset 明示零",
     "statement": "座標と値で表した疎行列に対して、行へのアクセス、転置、ベクトルとの積を求める。",
     "cost_parts": [
       {
@@ -10025,25 +10059,27 @@
   "daily/data-structure/RectangleSparseTable.hpp": {
     "problem": "固定格子と半開長方形に対して、長方形内の最小値などの冪等集約を求める。",
     "statement": "固定格子と半開長方形に対して、長方形内の最小値などの冪等集約を求める。",
-    "how": "縦横ともに2冪長の長方形を前計算し、照会を覆う四つの長方形を合成する。",
-    "cost": "前計算・領域 O(HW log H log W)、照会 O(1)。",
+    "how": "冪等・可換な演算で長方形を集約する。境界は行・列・行・列。範囲内の空長方形は nullopt、逆順や範囲外は例外。",
+    "cost": "H,W>0 の前計算・領域 O(HW log(H+1) log(W+1))、W=0 の前計算 O(1+H)、照会 O(1)",
     "cost_parts": [
       {
-        "text": "前計算・領域 "
+        "text": "H,W>0 の前計算・領域 "
       },
       {
-        "text": "O(HW log H log W)",
-        "tex": "O(HW\\log H\\log W)"
+        "text": "O(HW log(H+1) log(W+1))",
+        "tex": "O(HW\\log(H+1)\\log(W+1))"
+      },
+      {
+        "text": "、W=0 の前計算 "
+      },
+      {
+        "text": "O(1+H)"
       },
       {
         "text": "、照会 "
       },
       {
-        "text": "O(1)",
-        "tex": "O(1)"
-      },
-      {
-        "text": "。"
+        "text": "O(1)"
       }
     ],
     "tags": "rectangle sparse table 2d range minimum static grid rectangle idempotent 長方形 最小値 スパーステーブル 二次元"
@@ -10490,7 +10526,7 @@
   "daily/data-structure/DynamicPermutationCycles.hpp": {
     "problem": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
     "statement": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
-    "how": "各巡回を暗黙の平衡二分木で持つ。同じ巡回の出辺交換で分割、異なる巡回なら結合する。",
+    "how": "置換の出辺の交換で同一巡回を分割、または異なる巡回を併合する。successor(v,0) は自分、k は64bitの範囲で巡回長により剰余化。",
     "cost": "構築 期待 O(N log N)、更新・照会 期待 O(log N)、領域 O(N)。",
     "cost_parts": [
       {
@@ -10753,27 +10789,27 @@
   },
   "daily/convolution/DirichletSeries.hpp": {
     "problem": "数論的関数の有限列に対して、ディリクレ畳み込みまたは畳み込み逆元を求める。",
-    "how": "約数とその商を掛けて合成する。逆元は小さい添字から確定して倍数へ伝える。",
-    "cost": "積・逆元とも O(N log(N+1)) 時間、O(N) 領域。",
-    "tags": "Dirichlet convolution arithmetic function inverse ディリクレ 畳み込み 逆元 約数",
+    "how": "約数とその商を順序どおり掛けて合成する。逆元は定数項に相当する a(1) の両側逆元を用い、倍数へ伝える。",
+    "cost": "環演算 O(N log N)、結果の領域 O(N)（N≥2、逆元計算は別）。",
+    "tags": "Dirichlet convolution arithmetic function inverse ディリクレ 畳み込み 逆元 約数 非可換 noncommutative",
     "statement": "数論的関数の有限列に対して、ディリクレ畳み込みまたは畳み込み逆元を求める。",
     "cost_parts": [
       {
-        "text": "積・逆元とも "
+        "text": "環演算 "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "O(N\\log(N+1))"
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
       },
       {
-        "text": " 時間、"
+        "text": "、結果の領域 "
       },
       {
         "text": "O(N)",
         "tex": "O(N)"
       },
       {
-        "text": " 領域。"
+        "text": "（N≥2、逆元計算は別）。"
       }
     ]
   },
@@ -10805,9 +10841,9 @@
   },
   "daily/convolution/BinomialTransform.hpp": {
     "problem": "係数列に対して、二項係数で重み付けした二項変換、またはその逆変換を求める。",
-    "how": "階乗で重み付けし、全項を1回の畳み込みで計算する。",
+    "how": "階乗で重み付けし、全項を1回の畳み込みで計算する。長さ2以上では最大の階乗が可逆であること。",
     "cost": "時間 O(M(N)+N) と逆元1回、畳み込みを除く領域 O(N)。",
-    "tags": "binomial transform inverse convolution 二項変換 逆変換",
+    "tags": "binomial transform inverse convolution 二項変換 逆変換 単元 factorial normalization",
     "statement": "係数列に対して、二項係数で重み付けした二項変換、またはその逆変換を求める。",
     "cost_parts": [
       {
@@ -11173,7 +11209,7 @@
   "daily/data-structure/DynamicInversionCount.hpp": {
     "problem": "点代入がある数列に対して、全転倒数と指定位置を含む転倒の個数を求める。",
     "statement": "点代入がある数列に対して、全転倒数と指定位置を含む転倒の個数を求める。",
-    "how": "位置と値の順位を管理し、更新する位置を含む転倒だけを数え直す。",
+    "how": "各添字に初期値と追加候補を比較同値で登録。未登録の代入は無変更。incident(i) で i を片端に持つ転倒数、count() で全数。",
     "cost": "構築 O(P log² P)、点代入・寄与 O(log² P)、全体 O(1)、領域 O(P log P)。",
     "cost_parts": [
       {
@@ -11239,22 +11275,34 @@
   "daily/graph/ExactGraphColoring.hpp": {
     "problem": "無向グラフに対し、隣り合う頂点に異なる色を割り当てる最少色数と、それを達成する彩色を求める。",
     "statement": "無向グラフに対し、隣り合う頂点に異なる色を割り当てる最少色数と、それを達成する彩色を求める。",
-    "how": "彩色済み隣接頂点の相異なる色数を優先して探索する。貪欲解とクリークの上下界で枝を刈る。",
-    "cost": "時間 O(N^(N+1))、領域 O(N)",
+    "how": "DSATUR と色数の上下界で分枝限定し、最少色数を達成する色列を一つ返す。自己ループは例外。頂点がなければ色数0。",
+    "cost": "入力 O(M)、初期上下界 O(N^3)、探索の最悪上界 O(N^(N+1))、追加領域 O(N)",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "入力 "
+      },
+      {
+        "text": "O(M)"
+      },
+      {
+        "text": "、初期上下界 "
+      },
+      {
+        "text": "O(N^3)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": "、探索の最悪上界 "
       },
       {
         "text": "O(N^(N+1))",
         "tex": "O(N^{N+1})"
       },
       {
-        "text": "、領域 "
+        "text": "、追加領域 "
       },
       {
-        "text": "O(N)",
-        "tex": "O(N)"
+        "text": "O(N)"
       }
     ],
     "tags": "最小 彩色 数 exact chromatic number graph coloring DSATUR"
@@ -11435,9 +11483,9 @@
     "tags": "長方形 衝突 重なり 組数 次数 rectangle overlap intersection pairs sweep"
   },
   "daily/geometry/RookGridShortestPaths.hpp": {
-    "problem": "障害物つきグリッドに対して、飛車移動の最小回数と経路を求める。",
-    "statement": "障害物つきグリッドに対して、飛車移動の最小回数と経路を求める。",
-    "how": "行・列で未発見のマスを次要素索引で飛ばして幅優先探索を行う。",
+    "problem": "通行可否を持つグリッドと始点に対して、障害物を越えない飛車移動の最小回数と、各移動の端点列を求める。",
+    "statement": "通行可否を持つグリッドと始点に対して、障害物を越えない飛車移動の最小回数と、各移動の端点列を求める。",
+    "how": "始点から幅優先探索する。飛車移動の途中のマスではなく端点だけを復元する。",
     "cost": "O(S log(S+1))。",
     "cost_parts": [
       {
@@ -11693,7 +11741,7 @@
   "daily/graph/MinimumFeedbackArcSet.hpp": {
     "problem": "非負の削除費用が付いた有向グラフに対し、残りを有向非巡回にする削除辺集合の最小費用と、そのときのトポロジカル順序を求める。",
     "statement": "非負の削除費用が付いた有向グラフに対し、残りを有向非巡回にする削除辺集合の最小費用と、そのときのトポロジカル順序を求める。",
-    "how": "頂点を置く順序を集合 DP で選び、順序と逆向きになる辺を削除する。",
+    "how": "頂点順序を集合DPで決め、自己ループとその順序で後ろ向きの入力辺を削除する。目的は費用で、同費用なら削除本数最小とは限らない。",
     "search_how": "再構成費用が付いた依存関係から、循環参照がなくなるように最小費用で依存辺を取り除き、残りの実行順を出力する。",
     "cost": "時間 O(N·2^N+N^2+M)、領域 O(2^N+N^2)",
     "cost_parts": [
@@ -11717,25 +11765,15 @@
   "daily/data-structure/SparseBitPaint.hpp": {
     "problem": "長いビット列への区間塗り替え・反転に対し、個数と指定順位の位置を求める。",
     "statement": "長いビット列への区間塗り替え・反転に対し、個数と指定順位の位置を求める。",
-    "how": "一様な区間を定数として扱う暗黙セグメント木。更新境界の事前登録は不要。",
-    "cost": "更新 償却 O(log N)、個数・選択 O(log N)。",
+    "how": "64bitの長さに対し、区間を塗り替え・反転できる。count は区間の個数、select は全列での位置。ノードを再利用するが、塗りつぶしでは確保済み領域を返さない。",
+    "cost": "更新は償却、個数・選択は最悪 O(1+log(N+1))",
     "cost_parts": [
       {
-        "text": "更新 償却 "
+        "text": "更新は償却、個数・選択は最悪 "
       },
       {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
-      },
-      {
-        "text": "、個数・選択 "
-      },
-      {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
-      },
-      {
-        "text": "。"
+        "text": "O(1+log(N+1))",
+        "tex": "O(1+\\log(N+1))"
       }
     ],
     "tags": "implicit segment tree sparse bit paint flip range assign rank select 広い座標 塗る 白黒 黒マス 反転 区間の1の個数 k番目の1 k番目の0 ACL 範囲塗り替え"
@@ -11867,9 +11905,9 @@
   },
   "daily/linear-algebra/TridiagonalSystem.hpp": {
     "problem": "三重対角行列と右辺に対して、行列式および線形方程式の一意解を求める。",
-    "how": "隣接行の交換を含む帯構造の分解を再利用し、右辺ごとに代入する。",
+    "how": "零ピボット時の隣接行交換も含めて分解する。求めておいた逆元を右辺ごとに再利用する。",
     "cost": "構築・解法それぞれ O(N) 時間、格納 O(N)。",
-    "tags": "tridiagonal system linear solve pivot determinant 三重対角 線形方程式 行列式",
+    "tags": "tridiagonal system linear solve pivot determinant 三重対角 線形方程式 行列式 subdiagonal superdiagonal singular 再利用",
     "statement": "三重対角行列と右辺に対して、行列式および線形方程式の一意解を求める。",
     "cost_parts": [
       {
@@ -12119,9 +12157,9 @@
     "tags": "線分交差 走査線 存在判定 接触 垂直 segment intersection sweep any crossing Shamos Hoey"
   },
   "daily/geometry/GridRegionBoundary.hpp": {
-    "problem": "真偽グリッドに対して、真のマスが作る領域の境界輪郭を求める。",
-    "statement": "真偽グリッドに対して、真のマスが作る領域の境界輪郭を求める。",
-    "how": "単位境界辺を向き付きで結び、斜め接触では4近傍として輪郭をたどる。",
+    "problem": "真偽値の長方形グリッドに対して、真のマスの和集合の境界を、格子の角を結ぶ単位辺の閉路として列挙する。",
+    "statement": "真偽値の長方形グリッドに対して、真のマスの和集合の境界を、格子の角を結ぶ単位辺の閉路として列挙する。",
+    "how": "真の領域を左に見て境界辺をたどる。斜めの接触点では4近傍に従い、セルではなく格子の角を返す。",
     "cost": "O(H+HW)。",
     "cost_parts": [
       {
@@ -12678,7 +12716,7 @@
   "daily/graph/GraphGameRetrograde.hpp": {
     "problem": "有向グラフ上で交互に現在頂点を行き先へ移すゲームに対し、各開始頂点から手番側が勝ち・負け・引き分けのいずれかを求める。",
     "statement": "有向グラフ上で交互に現在頂点を行き先へ移すゲームに対し、各開始頂点から手番側が勝ち・負け・引き分けのいずれかを求める。",
-    "how": "終局の負けを起点に、勝ちと負けを逆辺で伝播する。未確定の頂点は引き分け。",
+    "how": "有向ゲームを逆辺で後退解析し、勝ちなら最短、負けなら最長の終局手数と次頂点を一つ返す。終局頂点は手数0、引き分けは手数-1。",
     "search_how": "手を往復できるボードゲームで、開始マスごとに先手が勝てるか、最短で何手か、引き分けなら維持する手を求める。",
     "cost": "時間 O(N+M)、領域 O(N+M)",
     "cost_parts": [
@@ -13339,7 +13377,7 @@
   "daily/graph/MaximumDensitySubgraph.hpp": {
     "problem": "非負重み付き無向多重グラフに対し、含まれる辺の重みの和を頂点数で割った値が最大の誘導部分グラフを求める。",
     "statement": "非負重み付き無向多重グラフに対し、含まれる辺の重みの和を頂点数で割った値が最大の誘導部分グラフを求める。",
-    "how": "分数を厳密に更新しながら、各段階の線形目的関数を整数容量の最小カットに帰着する。",
+    "how": "非空の誘導頂点集合で、内部の重み和÷頂点数を最大にする。比は既約分数で、頂点も返す。同密度の集合の中で頂点数を最大化する保証はない。",
     "search_how": "交流の強さが付いたネットワークで、人数あたりの内部の交流量を最大にするグループとその値を求める。",
     "cost": "時間 O((N+1)(N+2)^2(N+M+1))、領域 O(N+M)",
     "cost_parts": [
@@ -14485,31 +14523,27 @@
   "daily/linear-algebra/BandedLinearSystem.hpp": {
     "problem": "上下の帯幅が小さい正方行列 A と、右辺 b が与えられる。行列式および一意な解 Ax=b を求める。",
     "statement": "上下の帯幅が小さい正方行列 A と、右辺 b が与えられる。行列式および一意な解 Ax=b を求める。",
-    "how": "列の非零ピボットを帯内から選び、行交換付き消去で分解する。",
+    "how": "列の非零ピボットを帯内から選び、行交換付き消去で分解する。特異なら一意解なし。",
     "search_how": "境界近傍だけが相互作用する格子を一次元に並べ、右辺だけを変えながら厳密な解を求める。",
-    "tags": "banded matrix pivoted LU multiple RHS 帯行列 行列式 行交換 疎連立方程式",
-    "cost": "前処理 O(1+n(L+1)W log(W+1))、領域 O(1+nW)、右辺ごと O(1+nW)",
+    "tags": "banded matrix pivoted LU multiple RHS 帯行列 行列式 行交換 疎連立方程式 clipped band singular exact 端の帯幅",
+    "cost": "前処理 O(n(L+1)W log(W+1))、領域・右辺ごと O(nW)（n>0）。",
     "cost_parts": [
       {
         "text": "前処理 "
       },
       {
-        "text": "O(1+n(L+1)W log(W+1))",
-        "tex": "O(1+n(L+1)W\\log(W+1))"
+        "text": "O(n(L+1)W log(W+1))",
+        "tex": "O(n(L+1)W\\log(W+1))"
       },
       {
-        "text": "、領域 "
+        "text": "、領域・右辺ごと "
       },
       {
-        "text": "O(1+nW)",
-        "tex": "O(1+nW)"
+        "text": "O(nW)",
+        "tex": "O(nW)"
       },
       {
-        "text": "、右辺ごと "
-      },
-      {
-        "text": "O(1+nW)",
-        "tex": "O(1+nW)"
+        "text": "（n>0）。"
       }
     ],
     "examples": {}
@@ -15153,9 +15187,9 @@
   "daily/convolution/RingKaratsuba.hpp": {
     "problem": "係数列 a,b が与えられる。積の順序を a_i b_j に固定した多項式積の係数を求める。",
     "statement": "係数列 a,b が与えられる。積の順序を a_i b_j に固定した多項式積の係数を求める。",
-    "how": "半分サイズの積を 4 回から 3 回へ減らす。長い側は短い側と同程度のブロックに分割する。",
+    "how": "半分サイズの積を4回から3回へ減らす。長い側だけを分割しても係数の積の順序を入れ替えない。",
     "search_how": "NTT を使えない係数型、例えば複数の遷移をまとめた小行列の列同士を畳み込む。",
-    "tags": "Karatsuba generic ring convolution noncommutative 畳み込み 多項式 分割統治 非可換",
+    "tags": "Karatsuba generic ring convolution noncommutative 畳み込み 多項式 分割統治 非可換 不均等長 rectangular coefficient arrays",
     "cost": "環演算 O(M S^(log2(3)-1))、出力を除く領域 O(S)",
     "cost_parts": [
       {

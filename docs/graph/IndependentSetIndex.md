@@ -1,6 +1,6 @@
 ---
 title: 重み付き最大独立集合と頂点制約
-documentation_of: //daily/graph/IndependentSetIndex.hpp
+documentation_of: ../../daily/graph/IndependentSetIndex.hpp
 ---
 
 小さい無向グラフで、使用を許す頂点と必ず使用する頂点を指定して、
@@ -15,9 +15,10 @@ documentation_of: //daily/graph/IndependentSetIndex.hpp
 - `full_mask()`：全頂点の `uint64_t` マスク。第 i ビットが頂点 i です。
 - `best(allowed, required=0)`：最大重み `score`（`__int128_t`）と選択頂点マスク `vertices`。
   同じ最大重みなら、数値として最小のマスクを返します。
-  必須頂点が許可マスク外・自己ループ付き・互いに隣接のいずれかなら `std::nullopt` です。
+  必須頂点が許可マスク外・自己ループ付き・互いに隣接のいずれかなら `std::nullopt`。
+  両マスクとも頂点集合の範囲外に 1 がある場合は、制約の両立を調べる前に例外。
 - 構築時の `max_table_entries` は右半分の前処理表の上限で、既定は 2の23乗です。
-  上限や頂点数制限を超える場合は `std::length_error`、範囲外の端点やビットは `std::out_of_range` です。
+  空グラフでも表を 1 項目作る。上限や頂点数制限を超える場合は `std::length_error`、範囲外の端点やビットは `std::out_of_range` です。
 
 ```cpp
 #include "daily/graph/IndependentSetIndex.hpp"
@@ -43,6 +44,7 @@ int main() {
 頂点を左 L 個と右 R 個（R は n の半分を切り捨て）に分けます。
 右側の全ての許可部分集合について、1頂点を含める場合と含めない場合を比較して表を作ります。
 照会では必須頂点とその隣接頂点を処理し、左側の残りを選ぶごとに右側の表を使います。
+必須頂点は重みが負でも採用する。必須がなければ空集合も候補で、全ての重みが非正なら空集合になる。
 重みが非正の非必須頂点は、削除しても重みが減らずマスクが小さくなるので探索から除けます。
 
 前処理時間は O(n+m+2^R)、保存メモリは O(n+2^R) です。

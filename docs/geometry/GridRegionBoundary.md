@@ -3,16 +3,30 @@ title: グリッドの境界輪郭・穴・斜め接触
 documentation_of: ../../daily/geometry/GridRegionBoundary.hpp
 ---
 
-真偽グリッドに対して、真のマスの和集合の境界を単位辺からなる閉路として列挙する。
+真偽値の長方形グリッドに対して、真のマスの和集合の境界を、格子の角を結ぶ単位辺の閉路として列挙する。
 
 ## API
 
-- `grid_region_boundary(occupied)`：各輪郭の格子の角を `(row,column)` の列で返す。始点は末尾に繰り返さない。
-- 横軸を列、上向きの縦軸を行番号とすると、辺を進む左側が真のマス。外周は反時計回り、穴の境界は時計回り。
-- 斜めだけで接触する箇所は4近傍に従って進路を分ける。輪郭は辺を重複しないが、角を同じ輪郭が再訪する場合はある。出力順は未規定。
+- `eez::daily::grid_region_boundary(occupied)`：格子の角の座標を `(row,column)` の列で返す。マスの添字ではなく、行は0～$H$、列は0～$W$ の角。始点を末尾に繰り返さないので、最後の角から先頭へも辺を張る。
+- 横軸を列、縦軸を上向きに増える行番号とすると、辺をたどる左側が真のマス。外周は反時計回り、穴は時計回り。行が画面下向きに増える表示では見かけの回転方向が逆になる。
+- 斜めの角だけで接触する箇所では、真を辺共有でつなぐ4近傍として進路を選ぶ。輪郭は辺を重複しないが、角を同じ輪郭が再訪する場合はある。出力順は未規定。
 
-`occupied` は長方形の `vector<vector<bool>>`。時間と領域は $O(H+HW)$。真のマスがなければ空。
+`occupied` は長方形の `vector<vector<bool>>`。行長が異なれば `invalid_argument`、格子の角の個数が `size_t` に収まらなければ `length_error`。真のマスがなければ空。
+時間と領域は $O(H+HW)$。境界辺を1単位ずつ返すため、長く真っすぐな辺も途中の格子の角を含む。
 
 ## 適用例
 
 「ビットマップの塗りつぶしから外周と穴の格子辺を復元する」。
+
+## 使用例
+
+~~~cpp
+#include "daily/geometry/GridRegionBoundary.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    const std::vector<std::vector<bool>> a{ {true, false}, {false, true}};
+    const auto borders = grid_region_boundary(a);
+    assert(borders.size() == 2 && borders[0].size() == 4 && borders[1].size() == 4);
+}
+~~~

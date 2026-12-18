@@ -8,9 +8,11 @@ documentation_of: ../../daily/data-structure/DynamicInversionCount.hpp
 ## API
 
 - `DynamicInversionCount(initial,candidates,less)`：初期配列と `{index,key}` の追加候補列を渡す。初期値は各位置に自動登録する。
-- `set(i,x)`：位置 $i$ に $x$ を代入する。未登録なら変更なしで `false`。
+- `set(i,x)`：位置 $i$ に $x$ を代入する。その位置に比較同値な値が登録されていなければ、変更なしで `false`。同じ値の再代入は `true`。
 - `count()`：全転倒数。`incident(i)`：端点が $i$ の転倒数。
-- `get(i)`：比較上同じキーをまとめた代表。添字は $0$ 始まり。
+- `get(i)`：現在キーの比較同値類の代表。初期配列を候補列より先に並べ、各同値類で最初の値を使う。
+  返るのは内部の値への読み取り専用の参照（`vector<bool>` は値）。代入したオブジェクトそのものではない。
+- `size()`：配列長。添字は 0 始まり。不正な候補や操作の添字は `std::out_of_range`。
 
 比較順で厳密に大きい値が前に来る組だけを転倒とする。同値は数えない。
 更新・照会を到着順で処理する。入力の初期値数と候補数の合計が `INT_MAX` 以下で使う。

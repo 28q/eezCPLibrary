@@ -7,13 +7,14 @@ documentation_of: ../../daily/convolution/BinomialTransform.hpp
 
 ## API
 
-- `binomial_transform<T>(a,zero,one,conv,inv,inverse=false)`：入力と同じ長さで結果を返す。
+- `binomial_transform<T>(a,zero,one,conv,inv,inverse=false)`：入力は `std::span<const T>`。結果は長さ $N=a.size()$ の `std::vector<T>`。
 - `inverse=true` なら項に $(-1)^{n-i}$ を掛けた逆変換。
-- 可換環で $(N-1)!$ が可逆であること。`inv` は単元の逆元。`conv` は通常の積で、末尾の零は省略してよい。空列・1項はそのまま。
+- `zero`, `one` は可換環の零元・単位元。$N\ge2$ では $(N-1)!$ が可逆であること。`inv` はこの階乗の逆元を返す。階乗が零なら実装は例外を投げるが、零でない非単元は検出しない。
+- `conv` は低次から並べた係数列の通常の多項式積。末尾の零は省略できる。空列・1項では両コールバックを呼ばず、入力をコピーして返す。
 
 ## 計算量
 
-階乗で重み付けして1回畳み込む。$O(M(N)+N)$ 時間と逆元計算1回、畳み込みを除き $O(N)$ 領域。
+$M(N)$ を長さ $N$ 同士の積の時間とする。$N\ge2$ で $O(M(N)+N)$ 時間（逆元計算1回は別）、畳み込みを除く領域 $O(N)$。$N\le1$ では定数時間。
 
 ~~~cpp
 #include "daily/convolution/BinomialTransform.hpp"

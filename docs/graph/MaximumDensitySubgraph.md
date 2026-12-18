@@ -5,7 +5,8 @@ documentation_of: ../../daily/graph/MaximumDensitySubgraph.hpp
 
 非負重み付き無向多重グラフに対し、含まれる辺の重みの和を頂点数で割った値が最大の誘導部分グラフを求める。
 
-辺は両端を選んだ時に一度だけ数える。並行辺・自己ループを許す。0 頂点の結果は空集合と比 0。分母で拡大した全辺の重みの総和は符号付き64ビットに収まること。
+辺は両端を選んだ時に一度だけ数える。平行辺を個別に足し、自己ループは頂点を選んだ時に一度だけ足す。
+$N>0$ なら非空集合から選ぶ。0 頂点だけは空集合と比 $0/1$ を返す。
 
 ## 問題例
 
@@ -13,7 +14,8 @@ documentation_of: ../../daily/graph/MaximumDensitySubgraph.hpp
 
 ## API
 
-`maximum_density_subgraph(n, edges)` に `DensityEdge{a,b,weight}` の列を渡す。結果の `numerator,denominator` は既約の比、`vertices` は最適な頂点集合。
+`maximum_density_subgraph(n, edges)` に `DensityEdge{a,b,weight}` の列を渡す。結果の `numerator,denominator` は既約比、`vertices` は頂点番号の昇順の最適集合。最適密度が同じとき、最大の頂点数を選ぶ保証はない。全辺の重みが 0 で $N>0$ なら頂点 0 だけを返す。
+全入力辺の重みの総和と、途中で用いる各既約分母を掛けた総和は `long long` に収まること。超過は `std::overflow_error`。重みが負なら `std::invalid_argument`。
 
 ## 計算量
 

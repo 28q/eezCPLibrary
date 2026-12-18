@@ -5,7 +5,8 @@ documentation_of: ../../daily/graph/MinimumFeedbackArcSet.hpp
 
 非負の削除費用が付いた有向グラフに対し、残りを有向非巡回にする削除辺集合の最小費用と、そのときのトポロジカル順序を求める。
 
-頂点数は 22 以下、全辺の削除費用の和は符号なし64ビットに収まること。自己ループは必ず削除する。並行辺は個別に扱う。
+頂点数は 22 以下、全辺の削除費用の和は符号なし64ビットに収まること。自己ループは費用 0 でも必ず削除し、平行辺は入力 ID ごとに扱う。
+範囲外の頂点は `std::out_of_range`、費用の総和が表現範囲を超えれば `std::overflow_error`。
 
 ## 問題例
 
@@ -13,7 +14,8 @@ documentation_of: ../../daily/graph/MinimumFeedbackArcSet.hpp
 
 ## API
 
-`minimum_feedback_arc_set(n, edges)` に `FeedbackArcEdge{from,to,cost}` の列を渡す。結果の `cost` は最少費用、`removed` は削除する入力辺番号、`order` は残るグラフのトポロジカル順序。
+`minimum_feedback_arc_set(n, edges)` に `FeedbackArcEdge{from,to,cost}` の列を渡す。結果の `cost` は最小費用、`order` は残るグラフのトポロジカル順序。`removed` はその順序で後ろ向きの辺とループの入力 ID（入力順）。
+最小化するのは費用であり、同じ費用の解の中で削除本数を最小化するとは限らない。頂点 0 個なら費用 0・両列空。
 
 ## 計算量
 
