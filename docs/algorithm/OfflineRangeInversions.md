@@ -7,11 +7,22 @@ documentation_of: ../../daily/algorithm/OfflineRangeInversions.hpp
 
 ## API
 
-- `offline_range_inversions<T>(a, queries[, less])`：区間は `{L,R}`。クエリの入力順に、符号付き64ビットの反転数を返す。同順位の要素同士は数えない。
-- 比較順は `less` で変更できる。静的な列への一括問い合わせ専用。
+- `offline_range_inversions<T>(a, queries[, less])`：
+  `span<const T>` で列、`span<const pair<int,int>>` で半開区間を渡します。
+  反転数は `vector<long long>` で、照会の入力順に返ります。
+  `a` を `vector<T>` のまま渡す場合はテンプレート引数 `T` を明示します。
+- `less` は狭義弱順序です。反転の条件は `less(a[j],a[i])`。比較で同値な要素同士は数えません。
+  更新のない列への一括照会に限ります。
 
 ## 制約（適用条件）
 
-- $N,Q\leq\mathrm{INT\_MAX}$、$0\leq L\leq R\leq N$。空区間の反転数は $0$。
-- $N,Q$ を列長、クエリ数として、時間 $O(N\log(N+1)+Q\log(Q+1)+(N\sqrt Q+Q)\log(N+1))$、空間 $O(N+Q)$。
-- 二次元前計算を持つ高速版 `InversionTable` と異なり、Mo 法と Fenwick 木で線形空間を使う。
+列長を $N$、照会数を $Q$ とすると、$N,Q\leq\mathrm{INT\_MAX}$、$0\leq L\leq R\leq N$。空区間の反転数は $0$。
+
+## 計算量
+
+列の座標圧縮と照会の整列の後、Mo 法で窓を動かし、Fenwick 木で反転数の増減を求めます。
+$N,Q>1$ なら時間 $O(N\sqrt Q\log N+Q\log Q)$、空間 $O(N+Q)$。
+$Q=0$ は定数時間、$Q=1$ は $O(N\log N)$（$N\le1$ なら定数時間）、
+$N\le1$ かつ $Q>1$ は $O(Q\log Q)$ です。比較・コピーは定数時間とします。
+
+二次元前計算を持つ高速版 `InversionTable` と異なり、線形空間で処理します。

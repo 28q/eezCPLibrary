@@ -3,12 +3,12 @@ title: 小さい k 個の和（動的多重集合）
 documentation_of: ../../daily/data-structure/KSmallestSum.hpp
 ---
 
-数値の挿入・削除と整数 $k$ の変更が与えられる。
-現在の多重集合の最小側 $\min(k,N)$ 個の和を求める。$N$ は重複を含む要素数です。
+数値の挿入・削除と、非負整数 $k$ の変更に対して、現在の多重集合の小さい方から $\min(k,N)$ 個の和を求める。
+$N$ は重複を含む要素数です。$k=0$ なら和は $0$、$k\ge N$ なら全要素の和です。
 
 ## API
 
-- `KSmallestSum<T, Sum=T> s(k)`：空から開始。必要に応じてより広い累積型 `Sum` を指定。
+- `KSmallestSum<T, Sum=T> s(k)`：空から開始。省略時は $k=0$。必要に応じてより広い累積型 `Sum` を指定。
 - `insert(x)` / `erase_one(x)`：要素一つを挿入・削除。削除対象がなければ `false`。
 - `set_k(k)`：和に含める個数の上限を変更。
 - `sum()`：現在の和。`size()`：要素数。`k()`：設定値。
@@ -19,4 +19,4 @@ documentation_of: ../../daily/data-structure/KSmallestSum.hpp
 ## 計算量
 
 挿入・削除 $O(\log(N+1))$、和の取得 $O(1)$、領域 $O(N)$。
-$k$ の変更では、和に入る個数の差を $D$ として $O(1+D\log(N+1))$。
+$k$ を $k'$ に変えるときは、$D=|\min(k',N)-\min(k,N)|$ として $O(1+D\log(N+1))$。
