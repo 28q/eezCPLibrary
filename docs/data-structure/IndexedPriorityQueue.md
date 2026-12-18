@@ -10,11 +10,16 @@ documentation_of: ../../daily/data-structure/IndexedPriorityQueue.hpp
 
 - `IndexedPriorityQueue<T, Compare>(n, comp)`：有効な添字は $[0,N)$。比較省略時は最小値優先。
 - `set(id,key)`：未登録なら追加、登録済みなら更新。優先度の増減の両方に対応します。
-- `get(id)`、`contains(id)`：添字の登録値と登録有無。`erase(id)` は削除し、未登録なら `false`。
-- `top_id()`、`pop()`：空でないときの先頭添字と、先頭を除去した結果の `{id,key}`。同順位なら小さい添字を優先します。
+- `get(id)`：`const std::optional<T>&` を返し、未登録なら値なし。`contains(id)` は登録有無。
+  `erase(id)` は削除し、未登録なら `false`。
+- `top_id()`：空でないときの先頭添字。値を参照するには `get(top_id())`。
+  `pop()` は先頭を取り除いて `{id,key}` を返します。同順位なら小さい添字を優先します。
 - `size()`、`empty()`：登録件数と空判定。
+
+比較関数は狭義弱順序。範囲外の添字は `std::out_of_range`。空のキューで `top_id()` や `pop()` は呼べません。
 
 ## 計算量
 
-構築・領域 $O(N)$、追加・変更・削除・取り出し $O(\log(N+1))$、その他 $O(1)$。
+構築・領域は添字の上限 $N$ に対して $O(N)$。
+登録数を $M$ として、追加・変更・削除・取り出しは $O(\log M)$（更新前後で大きい方の $M$ を取り、$M\le1$ では定数時間）。その他は $O(1)$。
 既存キーの古いコピーはヒープに残りません。
