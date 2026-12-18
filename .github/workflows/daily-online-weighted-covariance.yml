@@ -1,0 +1,33 @@
+name: Daily online weighted covariance
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-online-weighted-covariance.yml'
+      - 'daily/math/OnlineWeightedCovariance.hpp'
+      - 'docs/math/OnlineWeightedCovariance.md'
+      - 'tests/daily_online_weighted_covariance.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Centered two-pass oracle, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_weighted_covariance.cpp -o /tmp/covariance-oracle
+          /tmp/covariance-oracle
+          printf '#include "daily/math/OnlineWeightedCovariance.hpp"\nint main(){}\n' >/tmp/covariance-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/covariance-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/OnlineWeightedCovariance.md | sed '1d;$d' > /tmp/covariance-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/covariance-example.cpp -o /tmp/covariance-example
+          /tmp/covariance-example
