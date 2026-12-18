@@ -1,0 +1,25 @@
+name: Daily online range inversion counts
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineRangeInversions.hpp'
+      - 'daily/data-structure/RegisteredFenwick2D.hpp'
+      - 'tests/daily_online_range_inversions.cpp'
+      - '.github/workflows/daily-online-range-inversions.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check online strict inversion queries against direct counts
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_range_inversions.cpp -o /tmp/daily-online-range-inversions
+          /tmp/daily-online-range-inversions
