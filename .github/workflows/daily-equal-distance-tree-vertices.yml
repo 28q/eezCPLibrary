@@ -1,0 +1,34 @@
+name: Daily equal distance tree vertices
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/EqualDistanceTreeVertices.hpp'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/tree/TreeDiameter.hpp'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/tree/EqualDistanceTreeVertices.md'
+      - 'tests/daily_equal_distance_tree_vertices.cpp'
+      - '.github/workflows/daily-equal-distance-tree-vertices.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_equal_distance_tree_vertices.cpp -o /tmp/equal-distance-tree-vertices
+          /tmp/equal-distance-tree-vertices
+          printf '#include "daily/tree/EqualDistanceTreeVertices.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/EqualDistanceTreeVertices.md >/tmp/equal-distance-tree-vertices-example.cpp
+          $CXX $FLAGS -I. /tmp/equal-distance-tree-vertices-example.cpp -o /tmp/equal-distance-tree-vertices-example
+          /tmp/equal-distance-tree-vertices-example
