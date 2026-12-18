@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".github/workflows/docs-site.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".github/workflows/docs-site.yml"]
 
 permissions:
   contents: read
@@ -139,6 +139,11 @@ jobs:
           assert "namespace lattice" in lattice["code"]
 
           assert dashboard.modes == {"guide", "title", "full"}, dashboard.modes
+          assert 'id="search-topic-groups"' in index_html
+          assert 'id="search-topic-children"' in index_html
+          assert "data-search-example" not in index_html
+          records = [[attrs, dashboard.card_statements.get(path)] for path, attrs in dashboard.card_attrs.items()]
+          Path("docs-preview-search.json").write_text(json.dumps(records), encoding="utf-8")
           source = Path(".verify-helper/docs/static/_data/problems.json")
           guides = json.loads(source.read_text(encoding="utf-8"))
           wish = re.compile(r"したい|求めたい|知りたい|欲しい|ほしい|得たい|選びたい|使いたい|見つけたい|調べたい|数えたい|作りたい|判定したい|比べたい")
@@ -247,3 +252,4 @@ jobs:
           assert "B &lt; n" in rendered
           check_formulas("fast/data-structure/OnlineRectangle.hpp", "authored")
           PY
+          node .verify-helper/docs/check-search.cjs _site/assets/js/site.js docs-preview-search.json

@@ -1,55 +1,57 @@
 (function () {
   "use strict";
 
-  const root = document.documentElement;
-  const themeButton = document.getElementById("theme-toggle");
-  const themeColor = document.querySelector('meta[name="theme-color"]');
+  function setupTheme() {
+    const root = document.documentElement;
+    const themeButton = document.getElementById("theme-toggle");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
 
-    if (themeColor) {
-      themeColor.content = theme === "dark" ? "#10120f" : "#f2f1eb";
+      if (themeColor) {
+        themeColor.content = theme === "dark" ? "#10120f" : "#f2f1eb";
+      }
+
+      if (themeButton) {
+        themeButton.textContent = theme === "dark" ? "☀" : "◐";
+        themeButton.setAttribute(
+          "aria-label",
+          theme === "dark"
+            ? "ライトテーマに切り替える"
+            : "ダークテーマに切り替える"
+        );
+        themeButton.title =
+          theme === "dark"
+            ? "ライトテーマに切り替える"
+            : "ダークテーマに切り替える";
+      }
     }
+
+    function currentTheme() {
+      if (root.dataset.theme === "dark" || root.dataset.theme === "light") {
+        return root.dataset.theme;
+      }
+
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    }
+
+    applyTheme(currentTheme());
 
     if (themeButton) {
-      themeButton.textContent = theme === "dark" ? "☀" : "◐";
-      themeButton.setAttribute(
-        "aria-label",
-        theme === "dark"
-          ? "ライトテーマに切り替える"
-          : "ダークテーマに切り替える"
-      );
-      themeButton.title =
-        theme === "dark"
-          ? "ライトテーマに切り替える"
-          : "ダークテーマに切り替える";
+      themeButton.addEventListener("click", function () {
+        const nextTheme = currentTheme() === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+
+        try {
+          localStorage.setItem("eezcp-library-theme", nextTheme);
+        } catch (_) {
+          // localStorageが使えなくてもテーマ切替自体は続行する
+        }
+      });
     }
-  }
-
-  function currentTheme() {
-    if (root.dataset.theme === "dark" || root.dataset.theme === "light") {
-      return root.dataset.theme;
-    }
-
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
-  }
-
-  applyTheme(currentTheme());
-
-  if (themeButton) {
-    themeButton.addEventListener("click", function () {
-      const nextTheme = currentTheme() === "dark" ? "light" : "dark";
-      applyTheme(nextTheme);
-
-      try {
-        localStorage.setItem("eezcp-library-theme", nextTheme);
-      } catch (_) {
-        // localStorageが使えなくてもテーマ切替自体は続行する
-      }
-    });
   }
 
   function setupVerifyStatus() {
@@ -116,6 +118,156 @@
   function compact(value) {
     return normalize(value).replace(/[\s_‐‑–—-]+/gu, "")
       .replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+  }
+
+  // Topic chips describe the problem domain, independent of daily/fast and of the
+  // implementation directory. Children are scoped to their parent, never queries.
+  const topics = [
+    ["sequence", "列", "data-structure algorithm dp", [
+      ["range", "区間クエリ", /segmenttree|fenwick|sparsetable|range|prefixsum|swag|区間集約/],
+      ["rank", "順位・k 番目", /rangekth|kth|quantile|wavelet|orderstatistic|順位|順序統計|番目/],
+      ["subsequence", "部分列・転倒数", /subsequence|inversion|lcs|lis\.|部分列|転倒数/],
+      ["update", "区間更新", /lazy|dual|imos|beats|区間更新|区間加算/]
+    ]],
+    ["graph", "グラフ", "graph logic", [
+      ["shortest", "最短路", /shortest|dijkstra|breadthfirst|bellmanford|floyd|最短路|最短経路/],
+      ["connectivity", "連結・辺削除", /connectivity|dynamiccomponents|unionfind|offlinelifetimes|stronglyconnected|連結性|辺削除/],
+      ["flow", "フロー・カット", /flow|cut|流量|最大流|最小カット/],
+      ["matching", "マッチング", /matching|assignment|マッチング/],
+      ["dag", "DAG・強連結成分", /dag|stronglyconnected|topological|強連結成分|とぽろじかる/]
+    ], /\/offlinelifetimes\.hpp$|\/[^/]*unionfind\.hpp$/],
+    ["tree", "木", "tree", [
+      ["path", "パス・LCA", /lca|heavylight|jump|path|共通祖先|ぱす/],
+      ["subtree", "部分木・全方位", /subtree|reroot|eulertour|部分木|全方位/],
+      ["distance", "距離・直径", /distance|diameter|centroid|距離|直径|重心/],
+      ["dynamic-tree", "動的木", /linkcut|dynamic|tourforest|pathaction|動的木/]
+    ]],
+    ["string", "文字列", "string", [
+      ["match", "パターン照合", /match|kmp|corasick|zalgorithm|照合|ぱたーん/],
+      ["palindrome", "回文", /palindrome|manacher|eertree|回文/],
+      ["substring", "部分文字列・接尾辞", /substring|suffix|部分文字列|接尾辞/],
+      ["edit", "編集距離・LCS", /edit|lcs|編集距離|最長共通部分列/]
+    ]],
+    ["math", "数・多項式", "math fps convolution linear-algebra", [
+      ["integer", "整数・合同式", /prime|gcd|congruence|factor|modular|素数|整数|合同式/],
+      ["polynomial", "多項式・畳み込み", /polynomial|fps|convolution|ntt|多項式|畳み込み/],
+      ["recurrence", "線形漸化式", /recurrence|bostan|berlekamp|kitamasa|線形漸化式/],
+      ["matrix", "行列・連立方程式", /matrix|determinant|linear-algebra|linearalgebra|行列|連立/]
+    ], /recurrence|bostan|berlekamp|kitamasa/],
+    ["geometry", "幾何", "geometry", [
+      ["lattice", "格子点", /lattice|radicalgrid|floor(sum|moments)|格子点/],
+      ["convex", "凸包・多角形", /convex|polygon|hull|凸包|多角形/],
+      ["rectangle", "長方形・領域", /rectangle|region|box|長方形|矩形/],
+      ["distance2d", "距離・最近点", /closest|distance|nearest|距離|最近点/]
+    ], /\/latticeindex2\.hpp$/],
+    ["optimization", "DP・最適化", "dp optimization", [
+      ["scheduling", "区間スケジューリング", /interval[^/ ]*schedul|区間すけじゅーりんぐ/],
+      ["knapsack", "ナップサック・分割", /knapsack|partition|なっぷさっく|分割/],
+      ["monge", "Monge・凸最適化", /monge|smawk|convex|lichao|凸|単調最適化/],
+      ["assignment", "割当・整数計画", /assignment|ilp|linearprogram|割当|整数計画/]
+    ], /interval[^/ ]*schedul/]
+  ].map(([id, label, dirs, children, extra]) => ({id, label, dirs: dirs.split(" "), children, extra}));
+
+  // Exact aliases expand only whole query terms. The patterns identify API
+  // families; they don't turn incidental occurrences into title matches.
+  const aliasFamilies = [
+    ["segment tree|seg tree|segtree|セグ木|せぐき|セグメント木|セグメントツリー", /segmenttree/, "segmenttree"],
+    ["lazy segment tree|lazy segtree|遅延セグ木|遅延セグメント木|らじーせぐき", /lazysegmenttree/, "lazysegmenttree"],
+    ["fenwick tree|fenwick|bit|フェニック木|二分索引木", /fenwick|binaryindexedtree/, "fenwicktree"],
+    ["union find|dsu|素集合データ構造|素集合|ユニオンファインド", /unionfind|disjointsetunion|dsu$/, "unionfind"],
+    ["scc|強連結成分|強連結成分分解", /stronglyconnectedcomponents|scc/, "stronglyconnectedcomponents"],
+    ["lca|最小共通祖先|最近共通祖先|最低共通祖先", /lca|lowestcommonancestor/, "offlinelca"],
+    ["回文|palindrome", /manacher|eertree|palindrome/, "manacher"],
+    ["線形漸化式|linear recurrence", /linearrecurrence|bostanmori|berlekampmassey|recurrencewindow/, "linearrecurrence"],
+    ["格子点|lattice points", /latticepolygon|latticeindex|surdlattice|^lattice$/, "latticepolygon"],
+    ["k番目|第k位|kth|k-th", /rangekth|wavelet|quantile|orderstatistic/, "waveletmatrix"]
+  ].map(([words, pattern, preferred]) => ({keys: words.split("|").map(compact), pattern, preferred}));
+
+  const problemQueries = [
+    [/^(?:木の)?(?:パス|経路)上(?:の)?(?:第)?k番目(?:の頂点)?(?:を求める)?$/u,
+      /heavylightdecomposition|offlinetreepathpositions/, "heavylightdecomposition"],
+    [/^(?:辺(?:を)?削除(?:した後の|後の|後|の|と)?連結(?:性|判定)?|動的連結性)$/u,
+      /edgefailureconnectivity|dynamiccomponents|offlinelifetimes/],
+    [/^(?:区間(?:への)?加算|区間更新)(?:と|および)?(?:区間)?最小(?:値)?$/u,
+      /lazysegmenttree|segmenttreebeats/, "lazysegmenttree"],
+    [/^点(?:への)?(?:代入|更新)(?:と|および)?(?:区間)?最小(?:値)?$/u,
+      /^(?:segmenttree|int32mintree|bitsegmenttree)$/, "segmenttree"]
+  ];
+
+  function parseQuery(value) {
+    const normalized = normalize(value);
+    const key = compact(normalized).replace(/[、,+＋]/gu, "");
+    const words = normalized.split(/[\s、,]+/u).filter(word => word && word !== "+");
+    const terms = [];
+    // Prefer multi-word aliases such as "lazy segment tree" over individual tokens.
+    for (let i = 0; i < words.length;) {
+      let end = Math.min(words.length, i + 3);
+      let family;
+      for (; end > i; end--) {
+        const candidate = compact(words.slice(i, end).join(" "));
+        family = aliasFamilies.find(alias => alias.keys.includes(candidate));
+        if (family || end === i + 1) break;
+      }
+      const raw = words.slice(i, end).join(" ");
+      terms.push({raw, key: compact(raw), family});
+      i = end;
+    }
+    const problem = problemQueries.find(([pattern]) =>
+      pattern.test(normalized.replace(/[\s、,+＋]/gu, "")));
+    return {key, terms, problem};
+  }
+
+  function searchScore(record, query, mode, full) {
+    const {terms, problem, key} = query;
+    if (!terms.length) return 0;
+    const problemScore = mode !== "title" && problem?.[1].test(record.file)
+      && record.card.dataset.kind === "library" ? (record.file === problem[2] ? 500 : 190) : 0;
+    let score = 0;
+    for (const term of terms) {
+      let strength = 0;
+      if (mode === "full" && full?.includes(term.raw)) strength = 3;
+      if (term.key && (record.name === term.key || record.file === term.key)) strength = 90;
+      else if (term.family?.preferred === record.file) strength = 105;
+      else if (term.key && (term.family && /^[a-z]{1,3}$/u.test(term.key)
+        ? record.titleWords.includes(term.key) : record.titleKey.includes(term.key))) strength = 46;
+      else if (term.family?.pattern.test(record.file)) strength = 34;
+      else if (mode !== "title" && term.key && record.tags.includes(term.key)) strength = 18;
+      else if (mode !== "title" && term.key && record.guide.includes(term.key)) strength = 9;
+      if (!strength) {
+        // Problem recipes are limited to complete, recognized task phrasings.
+        return problemScore || -1;
+      }
+      score += strength;
+    }
+    if (key && record.name === key) score += 100;
+    return score + problemScore;
+  }
+
+  function makeSearchRecord(card, index) {
+    const path = card.dataset.path;
+    const file = compact(path.split("/").pop().replace(/\.(?:hpp|test\.cpp)$/iu, ""));
+    const name = compact(card.dataset.title);
+    const titleKey = name + " " + file;
+    const titleWords = normalize((card.dataset.title + " " + path.split("/").pop())
+      .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
+      .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2")).split(/[^a-z0-9]+/u);
+    const tags = compact(card.dataset.tags);
+    const statement = compact(card.querySelector(".guide-problem")?.textContent);
+    const fields = [path, card.dataset.tags, statement, card.dataset.guideProblem,
+      card.dataset.guideSummary, card.dataset.guideHow, card.dataset.guideCost,
+      card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints];
+    // Keep separate fields apart to avoid matches across field boundaries.
+    const guide = fields.filter(Boolean).map(compact).join(" ");
+    return {card, path, file, name, titleKey, titleWords, tags, statement, guide, index,
+      helper: card.dataset.kind === "library" && !card.hasAttribute("data-tags")};
+  }
+
+  function topicMatches(topic, record, child) {
+    if (record.card.dataset.kind !== "library") return false;
+    const identity = record.path.toLowerCase();
+    const directory = record.path.split("/").slice(-2, -1)[0];
+    if (!topic.dirs.includes(directory) && !topic.extra?.test(identity)) return false;
+    return !child || child[2].test(identity + " " + record.tags + " " + record.statement);
   }
 
   function buildCategoryTree(root, cards) {
@@ -208,28 +360,86 @@
     const indexStatus = document.getElementById("search-index-status");
     const indexRetry = document.getElementById("search-index-retry");
 
-    const state = {kind: "all", status: "all", category: "all",
+    const topicPanel = document.getElementById("search-topics");
+    const topicGroups = document.getElementById("search-topic-groups");
+    const topicDetails = document.getElementById("search-topic-details");
+    const topicChildren = document.getElementById("search-topic-children");
+    const subtopicLabel = document.getElementById("search-subtopic-label");
+    const clearTopic = document.getElementById("clear-search-topic");
+    const state = {kind: "all", status: "all", category: "all", topic: null, child: null,
       mode: modes.find(mode => mode.checked)?.value ?? "guide"};
     const guidePlaceholder = searchInput.placeholder;
-    const records = cards.map(card => {
-      const path = card.dataset.path;
-      const title = normalize(card.dataset.title + " " + path.split("/").pop());
-      const fields = [title, path, card.dataset.tags,
-        card.querySelector(".guide-problem")?.textContent,
-        card.dataset.guideProblem, card.dataset.guideSummary, card.dataset.guideHow, card.dataset.guideCost,
-        card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints];
-      // Keep separate fields apart to avoid matches across field boundaries.
-      const guide = fields.filter(Boolean).map(compact).join(" ");
-      return {card, path, title, guide};
-    });
-    // Show public APIs before forwarding headers and internal helpers, including in tab order.
-    for (const card of cards) {
-      if (card.dataset.kind === "library" && !card.hasAttribute("data-tags")) {
-        card.parentElement.append(card);
-      }
+    const records = cards.map(makeSearchRecord);
+    const grids = new Map();
+    for (const record of records) {
+      const grid = record.card.parentElement;
+      if (!grids.has(grid)) grids.set(grid, []);
+      grids.get(grid).push(record);
     }
     let indexState = "idle";
     let searchIndex = new Map();
+
+    function makeTopicButton(label, value, handler) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.dataset.topicValue = value;
+      button.addEventListener("click", handler);
+      return button;
+    }
+
+    const availableTopics = topics
+      .filter(topic => records.some(record => topicMatches(topic, record)))
+      .map(topic => ({...topic, children: topic.children.filter(child =>
+        records.some(record => topicMatches(topic, record, child))) }));
+    let renderedTopic;
+    function syncTopics() {
+      if (!topicGroups || !topicChildren) return;
+      [...topicGroups.children].forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.topicValue === (state.topic?.id ?? ""))));
+      if (renderedTopic !== state.topic) {
+        renderedTopic = state.topic;
+        topicDetails.hidden = !state.topic || !state.topic.children.length;
+        topicChildren.replaceChildren();
+        if (state.topic) {
+          subtopicLabel.textContent = state.topic.label + "の絞り込み";
+          const options = [[null, "指定なし"], ...state.topic.children.map(child => [child, child[1]])];
+          for (const [child, label] of options) {
+            topicChildren.append(makeTopicButton(label, child?.[0] ?? "", () => {
+              state.child = child;
+              syncTopics();
+              applyFilters();
+            }));
+          }
+        }
+      }
+      [...topicChildren.children].forEach(button =>
+        button.setAttribute("aria-pressed", String(button.dataset.topicValue === (state.child?.[0] ?? ""))));
+    }
+
+    function selectTopic(topic) {
+      if (state.topic !== topic) {
+        state.topic = topic;
+        state.child = null;
+      }
+      if (topic && state.kind === "verification") state.kind = "library";
+      syncTopics();
+      syncFilterButtons();
+      applyFilters();
+    }
+
+    if (topicGroups && availableTopics.length) {
+      for (const topic of [null, ...availableTopics]) {
+        const button = makeTopicButton(topic?.label ?? "すべて", topic?.id ?? "", () => selectTopic(topic));
+        button.setAttribute("aria-controls", "search-topic-details");
+        topicGroups.append(button);
+      }
+      topicPanel.hidden = false;
+    }
+    if (clearTopic) clearTopic.addEventListener("click", () => {
+      selectTopic(null);
+      searchInput.focus();
+    });
 
     function syncFilterButtons() {
       filterButtons.forEach(button => {
@@ -240,9 +450,8 @@
     }
 
     function applyFilters() {
-      const query = normalize(searchInput.value);
-      const terms = query ? query.split(" ").map(raw => ({raw, key: compact(raw)})) : [];
-      const needsIndex = state.mode === "full" && terms.length > 0;
+      const query = parseQuery(searchInput.value);
+      const needsIndex = state.mode === "full" && query.terms.length > 0;
       if (needsIndex && indexState === "idle") loadIndex();
       const waiting = needsIndex && indexState === "loading";
       const failed = needsIndex && indexState === "error";
@@ -254,18 +463,32 @@
       }
 
       let visibleTotal = 0;
-      for (const {card, path, title, guide} of records) {
-        const full = needsIndex && indexState === "ready" ? searchIndex.get(path) : null;
+      for (const record of records) {
+        const {card, path} = record;
         const {kind, status, category} = card.dataset;
-        const visible = terms.every(({raw, key}) =>
-          title.includes(raw) || (state.mode !== "title" && key && guide.includes(key))
-            || full?.includes(raw))
+        const full = needsIndex && indexState === "ready" ? searchIndex.get(path) : null;
+        record.score = searchScore(record, query, state.mode, full);
+        const visible = record.score >= 0
+          && (!state.topic || topicMatches(state.topic, record, state.child))
           && (state.kind === "all" || state.kind === kind)
           && (state.status === "all" || state.status === status)
           && (state.category === "all" || state.category === category
               || category.startsWith(state.category + "/"));
         card.hidden = !visible;
         if (visible) visibleTotal++;
+      }
+
+      // Move DOM nodes, not just their CSS order, so keyboard navigation follows rank.
+      // Leave hidden cards alone; resetting restores the default catalog order.
+      for (const [grid, entries] of grids) {
+        const ordered = entries.filter(({card}) => !card.hidden).sort((a, b) =>
+          b.score - a.score || Number(a.helper) - Number(b.helper) || a.index - b.index);
+        let cursor = grid.firstElementChild;
+        for (const {card} of ordered) {
+          while (cursor?.hidden) cursor = cursor.nextElementSibling;
+          if (cursor === card) cursor = cursor.nextElementSibling;
+          else grid.insertBefore(card, cursor);
+        }
       }
 
       sections.forEach(section => {
@@ -278,6 +501,7 @@
       if (resultCount) resultCount.textContent = String(visibleTotal);
       if (resultLabel) resultLabel.textContent = visibleTotal === 1 ? "item" : "items";
       if (emptyState) emptyState.hidden = waiting || visibleTotal !== 0;
+      if (clearTopic) clearTopic.hidden = !state.topic;
     }
 
     async function loadIndex() {
@@ -305,14 +529,17 @@
         : state.mode === "title" ? "タイトルやファイル名で検索…" : guidePlaceholder;
     }
 
-    function resetFilters(query = "") {
+    function resetFilters() {
       state.kind = "all";
       state.status = "all";
       state.category = "all";
+      state.topic = null;
+      state.child = null;
       state.mode = "guide";
       modes.forEach(mode => { mode.checked = mode.value === state.mode; });
       updatePlaceholder();
-      searchInput.value = query;
+      searchInput.value = "";
+      syncTopics();
       syncFilterButtons();
       applyFilters();
     }
@@ -322,18 +549,17 @@
         const {filterGroup: group, filterValue: value} = button.dataset;
         state[group] = value;
         if (group === "category" && value !== "all") state.kind = "library";
-        if (group === "kind" && value === "verification") state.category = "all";
+        if (group === "kind" && value === "verification") {
+          state.category = "all";
+          state.topic = null;
+          state.child = null;
+          syncTopics();
+        }
         syncFilterButtons();
         applyFilters();
       });
     });
     resetButtons.forEach(button => button.addEventListener("click", () => resetFilters()));
-    document.querySelectorAll("[data-search-example]").forEach(button => {
-      button.addEventListener("click", () => {
-        resetFilters(button.dataset.searchExample);
-        searchInput.focus();
-      });
-    });
     modes.forEach(mode => mode.addEventListener("change", () => {
       state.mode = mode.value;
       updatePlaceholder();
@@ -344,7 +570,10 @@
       indexState = "idle";
       applyFilters();
     });
-    searchInput.addEventListener("input", applyFilters);
+    searchInput.addEventListener("input", event => {
+      if (!event.isComposing) applyFilters();
+    });
+    searchInput.addEventListener("compositionend", applyFilters);
     document.addEventListener("keydown", event => {
       const active = document.activeElement;
       const typing = active && (active.matches("input,textarea,select") || active.isContentEditable);
@@ -362,16 +591,20 @@
     const initialQuery = new URLSearchParams(location.search).get("q");
     if (initialQuery && !searchInput.value) searchInput.value = initialQuery;
     updatePlaceholder();
+    syncTopics();
     syncFilterButtons();
     applyFilters();
   }
 
   function initialize() {
+    setupTheme();
     setupVerifyStatus();
     setupDashboard();
   }
 
-  if (document.readyState === "loading") {
+  if (typeof document === "undefined") {
+    module.exports = {makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
+  } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
     initialize();

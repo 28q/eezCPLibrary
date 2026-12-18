@@ -1081,27 +1081,55 @@ pre {
 }
 
 /* Problem search and examples */
+.search-topics {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.site-main .search-topic-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.search-topic-details {
+  border-left: 2px solid var(--line-strong);
+  margin-top: 10px;
+  padding-left: 10px;
+}
+
 .guide-presets {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
 }
+
 .guide-presets button {
+  min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-raised);
-  color: var(--accent);
-  padding: 6px 9px;
+  color: var(--ink);
+  padding: 6px 10px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
 }
+
 .guide-presets button:hover,
 .guide-presets button:focus-visible {
   background: var(--accent-soft);
   border-color: var(--accent);
 }
+
+.guide-presets button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
 .guide-hint {
   color: var(--muted);
   font-size: 12px;

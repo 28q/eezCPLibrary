@@ -31,13 +31,15 @@
       <label><input type="radio" name="search-mode" value="full"> 全文</label>
     </fieldset>
 
-    <div class="guide-presets" aria-label="検索例">
-      {% assign examples = "区間スケジューリング,辺削除 連結,k番目,格子点,線形漸化式,回文" | split: "," %}
-      {% for term in examples %}
-        <button type="button" data-search-example="{{ term | escape }}">{{ term | escape }}</button>
-      {% endfor %}
+    <div id="search-topics" class="search-topics" hidden>
+      <p class="search-topic-label" id="search-topic-label">分野から探す</p>
+      <div class="guide-presets" id="search-topic-groups" role="group" aria-labelledby="search-topic-label"></div>
+      <div class="search-topic-details" id="search-topic-details" hidden>
+        <p class="search-topic-label" id="search-subtopic-label"></p>
+        <div class="guide-presets" id="search-topic-children" role="group" aria-labelledby="search-subtopic-label"></div>
+      </div>
     </div>
-    <p class="guide-hint">空白で AND 検索。カードを開くと問題・適用条件・API を読めます。本文やコードまで探すには「全文」を選択。</p>
+    <p class="guide-hint">分野とキーワードを組み合わせて絞り込めます。複数の語は空白で区切って検索できます。</p>
     <div class="search-index-feedback" hidden>
       <span id="search-index-status" role="status"></span>
       <button type="button" id="search-index-retry" hidden>再試行</button>

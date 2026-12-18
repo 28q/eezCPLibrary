@@ -1,0 +1,77 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
+  require(path.resolve(process.argv[2]));
+const fixtures = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+
+const records = fixtures.map(([attrs, problem], index) => {
+  const dataset = Object.fromEntries(Object.entries(attrs)
+    .filter(([name]) => name.startsWith("data-"))
+    .map(([name, value]) => [name.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase()), value]));
+  return makeSearchRecord({
+    dataset,
+    hasAttribute: name => Object.hasOwn(attrs, name),
+    querySelector: () => problem ? {textContent: problem} : null
+  }, index);
+});
+
+function top(query, mode = "guide") {
+  const parsed = parseQuery(query);
+  return records.filter(r => r.card.dataset.kind === "library")
+    .map(record => [record, searchScore(record, parsed, mode)])
+    .filter(([, score]) => score >= 0)
+    .sort(([a, x], [b, y]) => y - x || Number(a.helper) - Number(b.helper) || a.index - b.index)
+    .map(([record]) => record.path);
+}
+
+const rankings = [
+  ["せぐき", "daily/data-structure/SegmentTree.hpp"],
+  ["セグ木", "daily/data-structure/SegmentTree.hpp"],
+  ["seg tree", "daily/data-structure/SegmentTree.hpp"],
+  ["ＳＥＧＴＲＥＥ", "daily/data-structure/SegmentTree.hpp"],
+  ["segment tree", "daily/data-structure/SegmentTree.hpp"],
+  ["dsu", "daily/data-structure/UnionFind.hpp"],
+  ["SCC", "daily/graph/StronglyConnectedComponents.hpp"],
+  ["区間加算 + 区間最小", "daily/data-structure/LazySegmentTree.hpp"],
+  ["区間 更新 最小値", "daily/data-structure/LazySegmentTree.hpp"],
+  ["点代入 区間最小", "daily/data-structure/SegmentTree.hpp"],
+  ["木のパス上のk番目の頂点", "daily/tree/HeavyLightDecomposition.hpp"],
+  ["線形漸化式", "daily/dp/LinearRecurrence.hpp"],
+  ["回文", "daily/string/Manacher.hpp"]
+];
+for (const [query, expected] of rankings) {
+  assert.equal(top(query)[0], expected, query);
+}
+for (const query of ["辺削除 連結", "k番目", "格子点", "区間スケジューリング", "offline dynamic connectivity"]) {
+  assert.ok(top(query).length, query);
+}
+assert.equal(top("せぐき", "title")[0], "daily/data-structure/SegmentTree.hpp");
+assert.deepEqual(top("木のパス上のk番目の頂点", "title"), []);
+assert.deepEqual(top("文字列 ZZZZX9"), [], "unmatched terms must not be dropped");
+const lattice = records.find(record => record.path === "fast/geometry/lattice.hpp");
+assert.ok(lattice);
+assert.equal(searchScore(lattice, parseQuery("namespace lattice"), "title", "namespace lattice"), -1);
+assert.ok(searchScore(lattice, parseQuery("namespace lattice"), "full", "namespace lattice") >= 0);
+
+const branches = [
+  ["sequence", "rank", "daily/data-structure/WaveletMatrix.hpp"],
+  ["graph", "connectivity", "daily/algorithm/OfflineLifetimes.hpp"],
+  ["tree", "path", "daily/tree/HeavyLightDecomposition.hpp"],
+  ["string", "palindrome", "daily/string/Manacher.hpp"],
+  ["math", "recurrence", "daily/dp/LinearRecurrence.hpp"],
+  ["geometry", "lattice", "fast/geometry/lattice.hpp"],
+  ["optimization", "scheduling", "daily/data-structure/DynamicIntervalScheduling.hpp"]
+];
+for (const [id, childId, expected] of branches) {
+  const topic = topics.find(topic => topic.id === id);
+  const child = topic.children.find(child => child[0] === childId);
+  const wide = records.filter(record => topicMatches(topic, record));
+  const narrow = records.filter(record => topicMatches(topic, record, child));
+  assert.ok(narrow.length > 0 && narrow.length < wide.length, id);
+  assert.ok(narrow.some(record => record.path === expected), expected);
+  assert.ok(narrow.every(record => record.card.dataset.kind === "library"), id);
+}
+console.log(`${rankings.length} top-result checks and ${branches.length} topic drill-down checks over ${records.length} cards`);
