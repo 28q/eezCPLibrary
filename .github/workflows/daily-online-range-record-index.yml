@@ -1,0 +1,24 @@
+name: Daily online range record ranks
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineRangeRecordIndex.hpp'
+      - 'tests/daily_online_range_record_index.cpp'
+      - '.github/workflows/daily-online-range-record-index.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check range ranks with online point replacements
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_range_record_index.cpp -o /tmp/daily-online-range-record-index
+          /tmp/daily-online-range-record-index

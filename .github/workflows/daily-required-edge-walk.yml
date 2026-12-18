@@ -1,0 +1,31 @@
+name: Daily required edge walk
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/RequiredEdgeWalk.hpp'
+      - 'daily/graph/FloydWarshall.hpp'
+      - 'docs/graph/RequiredEdgeWalk.md'
+      - 'tests/daily_required_edge_walk.cpp'
+      - '.github/workflows/daily-required-edge-walk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_required_edge_walk.cpp -o /tmp/required-edge-walk
+          /tmp/required-edge-walk
+          printf '#include "daily/graph/RequiredEdgeWalk.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/RequiredEdgeWalk.md >/tmp/required-edge-walk-example.cpp
+          $CXX $FLAGS -I. /tmp/required-edge-walk-example.cpp -o /tmp/required-edge-walk-example
+          /tmp/required-edge-walk-example

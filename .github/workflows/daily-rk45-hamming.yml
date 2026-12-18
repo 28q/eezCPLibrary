@@ -1,0 +1,37 @@
+name: Daily adaptive RK45 and extended Hamming
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-rk45-hamming.yml'
+      - 'daily/math/AdaptiveRK45.hpp'
+      - 'daily/math/ExtendedHammingCode.hpp'
+      - 'docs/math/AdaptiveRK45.md'
+      - 'docs/math/ExtendedHammingCode.md'
+      - 'tests/daily_rk45_hamming.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, standalone headers and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_rk45_hamming.cpp -o /tmp/math-oracles
+          /tmp/math-oracles
+          for h in math/AdaptiveRK45 math/ExtendedHammingCode; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/math-example.cpp -o /tmp/math-example
+            /tmp/math-example
+          done
