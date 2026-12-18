@@ -14810,5 +14810,418 @@
         "text": "。"
       }
     ]
+  },
+  "daily/string/NonOverlappingRepeat.hpp": {
+    "problem": "列と最小の間隔が与えられる。互いに重ならず、その間隔以上離れて2回現れる最長の連続部分列を求める。",
+    "statement": "列と最小の間隔が与えられる。互いに重ならず、その間隔以上離れて2回現れる最長の連続部分列を求める。",
+    "how": "長さを二分探索し、接尾辞配列の LCP グループの開始位置の最大差を調べる。",
+    "search_how": "離れた位置に同じフレーズが現れる最長の長さと開始位置を調べる。",
+    "tags": "最長繰り返し部分文字列 重ならない LCP 接尾辞配列 longest non-overlapping repeated substring disjoint repeat minimum gap",
+    "cost": "索引構築後は時間 O(N log(N+1))、追加空間 O(1)。",
+    "cost_parts": [
+      {
+        "text": "索引構築後は時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/TriangleAngleProfile.hpp": {
+    "problem": "相異なる平面上の整数点に対して、3点を選ぶ組を鋭角、直角、鈍角、同一直線上の4種類に分類し、それぞれの個数を求める。",
+    "statement": "相異なる平面上の整数点に対して、3点を選ぶ組を鋭角、直角、鈍角、同一直線上の4種類に分類し、それぞれの個数を求める。",
+    "how": "各点を中心に方向を偏角順に並べ、外積と内積の符号を用いて90度以上の組を二本のポインタで数える。",
+    "search_how": "点群から鋭角三角形、直角三角形、鈍角三角形、共線な3点の組の個数を数える。",
+    "tags": "鋭角 直角 鈍角 三角形 個数 共線 angle sweep acute right obtuse degenerate collinear triangle count ABC033 D",
+    "cost": "時間 O(N² log N)、追加領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N² log N)",
+        "tex": "O(N^2\\log N)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/BipartiteDegreeRealization.hpp": {
+    "problem": "左右それぞれの頂点の次数が与えられる。指定された次数を持つ単純二部グラフを求める。",
+    "statement": "左右それぞれの頂点の次数が与えられる。指定された次数を持つ単純二部グラフを求める。",
+    "how": "Gale–Ryser の不等式で実現可能性を判定し、残り次数が大きい右頂点から辺を張る。",
+    "search_how": "各行・各列に置く 1 の個数が指定された 0–1 行列を構成する。",
+    "tags": "二部次数列 0-1行列 行和 列和 Gale Ryser bipartite degree sequence row column sums",
+    "cost": "判定 O(N+M)、、構成 O((N+M+E)log(N+M+2))、、構成の領域 O(N+M+E)。",
+    "cost_parts": [
+      {
+        "text": "判定 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、、構成 "
+      },
+      {
+        "text": "O((N+M+E)log(N+M+2))",
+        "tex": "O((N+M+E)\\log(N+M+2))"
+      },
+      {
+        "text": "、、構成の領域 "
+      },
+      {
+        "text": "O(N+M+E)",
+        "tex": "O(N+M+E)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/BipartiteWeightedVertexCover.hpp": {
+    "problem": "各頂点に非負整数の重みが付いた二部グラフが与えられる。全辺を覆う頂点集合の最小重みと、重み最大の独立集合を求める。",
+    "statement": "各頂点に非負整数の重みが付いた二部グラフが与えられる。全辺を覆う頂点集合の最小重みと、重み最大の独立集合を求める。",
+    "how": "頂点重みを容量として最小カットに帰着する。被覆の補集合が最大重み独立集合になる。",
+    "search_how": "装置の監視費用が異なるとき、各接続のどちらかの装置を監視する最小費用を求める。",
+    "tags": "重み付き頂点被覆 最大重み独立集合 双対 最小カット weighted bipartite vertex cover maximum weight independent set",
+    "cost": "時間 O(N^2(N+M+1))、、領域 O(N+M+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^2(N+M+1))",
+        "tex": "O(N^2(N+M+1))"
+      },
+      {
+        "text": "、、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DulmageMendelsohn.hpp": {
+    "problem": "二部グラフが与えられる。余り得る頂点を含む左右の不均衡ブロックと、完全マッチングを持つ中核ブロックを求める。",
+    "statement": "二部グラフが与えられる。余り得る頂点を含む左右の不均衡ブロックと、完全マッチングを持つ中核ブロックを求める。",
+    "how": "最大マッチングの交互グラフで未マッチ頂点から届く領域を分け、残りを強連結成分に分解する。",
+    "search_how": "非零パターンだけから疎な長方形行列の行・列を並べ替え、ブロック上三角構造を抽出する。",
+    "tags": "ダルメージメンデルソーン ブロック三角 疎行列 構造ランク Dulmage Mendelsohn structural decomposition bipartite",
+    "cost": "時間 O((N+M)sqrt(N+1))、、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M)sqrt(N+1))",
+        "tex": "O((N+M)\\sqrt{N+1})"
+      },
+      {
+        "text": "、、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/MoWithUpdates.hpp": {
+    "problem": "点代入の列と時刻付き区間照会に対し、指定時刻での区間の集計値を求める。",
+    "how": "run_mo_with_updates で照会を並べ替える。端の追加・削除と、区間内部の点変更 replace を利用側で処理する。",
+    "cost": "Q と U が N と同程度なら O(N^(5/3)) 回の状態操作",
+    "tags": "更新ありMo 更新付きMo 時間付き区間クエリ 3次元Mo 区間頻度 種類数 頻度二乗和 点代入 temporal Mo modifications offline point assignment range query",
+    "summary": "点代入の列と時刻付き区間照会に対し、指定時刻での区間の集計値を求める。",
+    "given": [
+      "初期配列、点代入の時系列、適用回数と半開区間を指定する照会。"
+    ],
+    "find": [
+      "各照会時点の区間を集計した結果。"
+    ],
+    "constraints": [
+      "オフライン。State は端の増減と区間内部の変更に対応する。"
+    ],
+    "statement": "点代入の列と時刻付き区間照会に対し、指定時刻での区間の集計値を求める。",
+    "cost_parts": [
+      {
+        "text": "Q と U が N と同程度なら "
+      },
+      {
+        "text": "O(N^(5/3))",
+        "tex": "\\mathrm{O}(N^{5/3})"
+      },
+      {
+        "text": " 回の状態操作"
+      }
+    ]
+  },
+  "daily/algorithm/SubarrayFoldRuns.hpp": {
+    "problem": "列の各末尾について、その末尾に至る部分配列の集約結果が同じ連続左端をまとめて求める。",
+    "how": "append で末尾を伸ばし、runs で左端区間とその集約値のビューを得る。",
+    "cost": "追加直前に C ランなら追加 O(C+1)。GCD や AND・OR の C はビット幅程度",
+    "tags": "部分配列 gcd の列挙 各区間のGCD 部分配列 OR AND 同じ値の圧縮 GCDの個数 部分配列の集約 suffix fold runs subarray gcd bitwise OR AND distinct aggregates",
+    "summary": "列の各末尾について、その末尾に至る部分配列の集約結果が同じ連続左端をまとめて求める。",
+    "given": [
+      "左から逐次加わる要素と結合的な演算。"
+    ],
+    "find": [
+      "現在の末尾で終わる部分配列について、左端範囲と集約結果の組。"
+    ],
+    "constraints": [
+      "等値性は同じ値を右から演算しても保つ。演算は非可換でもよい。"
+    ],
+    "statement": "列の各末尾について、その末尾に至る部分配列の集約結果が同じ連続左端をまとめて求める。",
+    "cost_parts": [
+      {
+        "text": "追加直前に C ランなら追加 "
+      },
+      {
+        "text": "O(C+1)",
+        "tex": "\\mathrm{O}(C+1)"
+      },
+      {
+        "text": "。GCD や AND・OR の C はビット幅程度"
+      }
+    ]
+  },
+  "daily/algorithm/TopKSubarraySums.hpp": {
+    "problem": "長さに制限のある非空部分配列を和の降順に並べ、上位 K 件の和と端点を求める。",
+    "how": "top_k_subarray_sums に数列、上限件数、最小長・最大長を渡す。和が同じなら端点の辞書順。",
+    "cost": "出力 K′ 件で O(N+B log(B+1)+K′ log(N+K′+1))",
+    "tags": "区間和の大きい順 K個の最大部分配列和 上位K区間 長さ制約 区間和を列挙 端点 best k largest subarray sums bounded length endpoints interval heap RMQ",
+    "summary": "長さに制限のある非空部分配列を和の降順に並べ、上位 K 件の和と端点を求める。",
+    "given": [
+      "符号付き整数列、出力上限、正の長さ下限と上限。"
+    ],
+    "find": [
+      "各候補の和および半開区間の両端。"
+    ],
+    "constraints": [
+      "累積和と候補の和は符号付き 64 ビットに収める。B は累積和の 64 要素ブロック数。"
+    ],
+    "statement": "長さに制限のある非空部分配列を和の降順に並べ、上位 K 件の和と端点を求める。",
+    "cost_parts": [
+      {
+        "text": "出力 K′ 件で "
+      },
+      {
+        "text": "O(N+B log(B+1)+K′ log(N+K′+1))",
+        "tex": "\\mathrm{O}(N+B\\log(B+1)+K^{\\prime}\\log(N+K^{\\prime}+1))"
+      }
+    ]
+  },
+  "daily/algorithm/LongestMonotoneSubsequenceCount.hpp": {
+    "problem": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
+    "how": "count_longest_monotone_subsequences は全体 best と各末尾 ending の長さ・個数を返す。",
+    "cost": "時間 O(N log(N+1))、領域 O(N)",
+    "tags": "LISの数 LIS数え上げ 最長増加部分列の個数 広義増加 最長減少部分列 添字の選び方 最長単調部分列 LIS counting number of longest increasing subsequences",
+    "summary": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
+    "given": [
+      "順序を持つ列と、狭義または広義の単調性規則。"
+    ],
+    "find": [
+      "全体・各末尾の最大長および、達成する添字列の個数。"
+    ],
+    "constraints": [
+      "位置で区別する。既定値は uint64_t の法、別の加算型も指定できる。"
+    ],
+    "statement": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "\\mathrm{O}(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/convolution/EvenModXorConvolution.hpp": {
+    "problem": "長さ N が等しい二つの係数列と B が与えられる。各組の積を添字の XOR ごとに集計し、2^B を法とした結果を求める。",
+    "statement": "長さ N が等しい二つの係数列と B が与えられる。各組の積を添字の XOR ごとに集計し、2^B を法とした結果を求める。",
+    "how": "桁を増やして Walsh–Hadamard 変換し、最後に 2 の冪による割り算を行う。",
+    "search_how": "二人のビットマスクの XOR が各値になる組の個数を、符号なし整数の桁あふれと同じ法で集計する。",
+    "tags": "xor convolution power of two even modulus Walsh Hadamard wrap uint64 XOR畳み込み 偶数法",
+    "cost": "時間 O(N log N)、領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/math/BinaryExtensionField.hpp": {
+    "problem": "次数 B のモニックな二元多項式が与えられる。既約か確認し、その多項式で定義される体 GF(2^B) 上で演算する。",
+    "statement": "次数 B のモニックな二元多項式が与えられる。既約か確認し、その多項式で定義される体 GF(2^B) 上で演算する。",
+    "how": "ビット多項式として積を還元し、Frobenius 写像の反復で既約性を検査する。",
+    "search_how": "ビット列を有限体の元とみなし、積・逆元・体トレースや z²+z=a の解を求める。",
+    "tags": "binary extension finite field GF2 GF256 trace Artin Schreier polynomial irreducible 有限体 拡大体 トレース",
+    "cost": "構築・逆元・トレース O(B^2)、加算 O(1)、乗算・二次式照会 O(B)、累乗 O(B log(e+2))",
+    "cost_parts": [
+      {
+        "text": "構築・逆元・トレース "
+      },
+      {
+        "text": "O(B^2)",
+        "tex": "O(B^2)"
+      },
+      {
+        "text": "、加算 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、乗算・二次式照会 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": "、累乗 "
+      },
+      {
+        "text": "O(B log(e+2))",
+        "tex": "O(B\\log(e+2))"
+      }
+    ]
+  },
+  "daily/optimization/ExactCoverDLX.hpp": {
+    "problem": "列の部分集合を表す行が与えられる。必須列を各 1 回、任意列を高々 1 回含む行集合を求める。",
+    "statement": "列の部分集合を表す行が与えられる。必須列を各 1 回、任意列を高々 1 回含む行集合を求める。",
+    "how": "最小候補の必須列から分岐し、覆った列を Dancing Links で削除・復元する。",
+    "search_how": "選択候補を疎行列にし、数独の全制約やタイル配置の必須マスを重複なく満たす行を選ぶ。",
+    "tags": "DLX dancing links Algorithm X exact cover sudoku tiling secondary columns 完全被覆 数独 タイル",
+    "cost": "構築と領域 O(N)、時間 O(N(S+1)) とコールバックの時間。",
+    "cost_parts": [
+      {
+        "text": "構築と領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、時間 "
+      },
+      {
+        "text": "O(N(S+1))",
+        "tex": "O(N(S+1))"
+      },
+      {
+        "text": " とコールバックの時間。"
+      }
+    ]
+  },
+  "daily/optimization/CoinSystemCanonicality.hpp": {
+    "problem": "額面 1 を含む硬貨の額面列が与えられる。大きな額面から取る貪欲法が任意の金額で最小枚数になるか判定し、失敗するなら反例を求める。",
+    "statement": "額面 1 を含む硬貨の額面列が与えられる。大きな額面から取る貪欲法が任意の金額で最小枚数になるか判定し、失敗するなら反例を求める。",
+    "how": "Pearson の候補だけを調べ、貪欲法より少ない枚数で作れる金額を見つける。",
+    "search_how": "硬貨を何枚でも使えるお釣り問題で、最大額面から取る方針を事前に保証できるか調べる。",
+    "tags": "canonical coin system change making coin denominations greedy counterexample お釣り 硬貨 最少枚数 反例",
+    "cost": "時間 O(m^3)、領域 O(m)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(m^3)",
+        "tex": "O(m^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(m)",
+        "tex": "O(m)"
+      }
+    ]
+  },
+  "daily/geometry/DiskRangeAddPoints.hpp": {
+    "problem": "固定された整数点の列に対し、閉円板に含まれる全点に重みを加える操作と、指定した点または全点の累積値を求める操作を処理する。",
+    "statement": "固定された整数点の列に対し、閉円板に含まれる全点に重みを加える操作と、指定した点または全点の累積値を求める操作を処理する。",
+    "how": "固定点の k-d 木で外接箱を円板に対して判定し、完全に含まれる部分木は遅延加算する。",
+    "search_how": "複数の円の効果範囲にある各拠点について、重なった円の重み・作用の合計を求める。",
+    "tags": "円板 範囲加算 点照会 重なり 遅延 kd木 circle disk range update point query weighted stabbing",
+    "cost": "構築は平均 O(N log N)、更新は最悪 O(N)、点照会 O(log N)、全点照会 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築は平均 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、更新は最悪 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、点照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、全点照会 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

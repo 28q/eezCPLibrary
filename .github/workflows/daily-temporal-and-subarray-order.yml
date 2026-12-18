@@ -1,0 +1,30 @@
+name: Daily temporal queries and subarray order statistics
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/LongestMonotoneSubsequenceCount.hpp'
+      - 'daily/algorithm/LongestIncreasingSubsequence.hpp'
+      - 'daily/algorithm/MoWithUpdates.hpp'
+      - 'daily/algorithm/SubarrayFoldRuns.hpp'
+      - 'daily/algorithm/TopKSubarraySums.hpp'
+      - 'daily/algorithm/detail/SignedPrefixSum.hpp'
+      - 'daily/data-structure/RangeExtremumIndex.hpp'
+      - 'tests/daily_temporal_and_subarray_order.cpp'
+      - '.github/workflows/daily-temporal-and-subarray-order.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check time edits, fold runs and order witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_temporal_and_subarray_order.cpp -o /tmp/daily-order
+          /tmp/daily-order

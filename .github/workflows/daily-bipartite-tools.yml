@@ -1,0 +1,45 @@
+name: Daily bipartite tools
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/BipartiteDegreeRealization.hpp'
+      - 'daily/graph/BipartiteWeightedVertexCover.hpp'
+      - 'daily/graph/DulmageMendelsohn.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'daily/graph/StronglyConnectedComponents.hpp'
+      - 'daily/graph/MaxFlow.hpp'
+      - 'docs/graph/BipartiteDegreeRealization.md'
+      - 'docs/graph/BipartiteWeightedVertexCover.md'
+      - 'docs/graph/DulmageMendelsohn.md'
+      - 'verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp'
+      - 'verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp'
+      - 'tests/daily_bipartite_tools.cpp'
+      - '.github/workflows/daily-bipartite-tools.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free tests, standalones and sample builds
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_bipartite_tools.cpp -o /tmp/bipartite-tools
+          /tmp/bipartite-tools
+          for name in BipartiteDegreeRealization BipartiteWeightedVertexCover DulmageMendelsohn; do
+            printf '#include "daily/graph/%s.hpp"\n' "$name" | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+            sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' "docs/graph/$name.md" >/tmp/bip-ex.cpp
+            $CXX $FLAGS -I. /tmp/bip-ex.cpp -o /tmp/bip-ex
+            /tmp/bip-ex
+          done
+          $CXX $FLAGS verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp -o /tmp/mgraph1-is
+          $CXX $FLAGS verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp -o /tmp/mgraph1-dm
+          printf '1 1 1\n0 0\n' | /tmp/mgraph1-is | grep -qx 1
+          printf '1 1 1\n0 0\n' | /tmp/mgraph1-dm | grep -qx 1

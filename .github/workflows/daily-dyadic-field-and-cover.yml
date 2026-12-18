@@ -1,0 +1,42 @@
+name: Daily dyadic fields and exact cover
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-dyadic-field-and-cover.yml'
+      - 'daily/convolution/EvenModXorConvolution.hpp'
+      - 'daily/convolution/WalshHadamard.hpp'
+      - 'daily/math/BinaryExtensionField.hpp'
+      - 'daily/optimization/ExactCoverDLX.hpp'
+      - 'daily/optimization/CoinSystemCanonicality.hpp'
+      - 'docs/convolution/EvenModXorConvolution.md'
+      - 'docs/math/BinaryExtensionField.md'
+      - 'docs/optimization/ExactCoverDLX.md'
+      - 'docs/optimization/CoinSystemCanonicality.md'
+      - 'tests/daily_dyadic_field_and_cover.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dyadic_field_and_cover.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in convolution/EvenModXorConvolution math/BinaryExtensionField optimization/ExactCoverDLX optimization/CoinSystemCanonicality; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
