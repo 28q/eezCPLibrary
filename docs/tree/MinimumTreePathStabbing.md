@@ -16,9 +16,9 @@ documentation_of: ../../daily/tree/MinimumTreePathStabbing.hpp
 `minimum_tree_path_stabbing(n, edges, paths)`: 森の辺と各パスの端点を `pair<int,int>` の列で受け取ります。
 `TreePathStabbing{vertices, disjoint_paths}` の `vertices` は要素数が最小の頂点集合です。
 `disjoint_paths` は同じ個数の互いに頂点素なパスを、$0$ 始まりの入力番号で返します。
-各 `vertices[i]` は対応する `disjoint_paths[i]` のパス上の頂点です。どちらの列も貪欲法の選択順で、番号順ではありません。
-一点パスや重複パスを許します。指定パスがなければ両方の列が空です。
-範囲外の頂点は `std::out_of_range`、別々の木を結ぶ端点の組は `std::invalid_argument`。
+各 `vertices[i]` は対応する `disjoint_paths[i]` のパス上の頂点です。どちらの列も貪欲法の選択順で、番号順ではない。LCA の深さが同じパスは入力順に処理する。
+一点パスや重複パスを許します。指定パスがなければ両方の列が空だが、森を検査して LCA の表を前処理する。
+範囲外の頂点は `std::out_of_range`。別成分の端点対、閉路（自己ループ・平行辺を含む）、負の頂点数や `INT_MAX` の頂点数は `std::invalid_argument`。
 
 ## 計算量
 

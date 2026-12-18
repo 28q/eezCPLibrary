@@ -15,14 +15,14 @@ documentation_of: ../../daily/tree/TreeMassPartition.hpp
 
 `partition_tree_mass(mass, edges, capacity)`: 頂点重量列、`MassCutEdge{u,v,cost}`、成分上限を受け取ります。
 戻り値は `optional<MassPartition>`。解の `cost`、`cut_edges`、`component` は最小切断費用、切断した辺の入力番号の昇順列、頂点ごとの成分番号です。
-一つでも重量が上限を超える頂点があれば `nullopt`。全頂点が上限以下なら、全辺を切れば必ず実現できます。
+入力の森と辺費用を検査した後、一つでも重量が上限を超える頂点があれば `nullopt`。全頂点が上限以下なら、全辺を切れば必ず実現できます。
 重さや費用 $0$、空の森も許します。自己ループ・平行辺を含む森でない入力は例外です。
-辺費用の総和は `uint64_t` に収まる必要があります。擬多項式のため上限が小さい入力向けです。
+辺費用の総和は `uint64_t` に収まる必要があり、超過は `std::overflow_error`。頂点重量と上限は `size_t` で、上限には `SIZE_MAX` を指定できない（`std::length_error`）。
 
 ## 計算量
 
-頂点数を $N$ として、$B>0$ では時間 $O(NB^2)$、領域 $O(NB)$。
-$B=0$ では、時間・領域とも $O(N)$。辺数は森なので $N$ 以下に抑えられます。
+頂点数を $N$、辺数を $M$ として、DP を行う場合の時間 $O(1+N(B+1)+M(B+1)^2)$、領域 $O(1+N(B+1))$。重さの実測総和で上限を縮めず、各頂点で長さ $B+1$ の表を持つので、上限が小さい入力向け。
+重すぎる頂点がある場合は DP を作らず、検査だけで時間・領域 $O(N+M+1)$。
 
 ```cpp
 #include "daily/tree/TreeMassPartition.hpp"

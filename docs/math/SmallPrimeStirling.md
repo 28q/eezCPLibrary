@@ -13,9 +13,10 @@ documentation_of: ../../daily/math/SmallPrimeStirling.hpp
 
 - `SmallPrimeStirling(p,tables=StirlingPrimeTables::both,max_cells=25000000)`:
   \\(p\\) は 2 以上 65535 以下の素数。tables で first、second、both を選ぶ。
-  選んだ三角表の係数数の合計が予算を超えると std::length_error。
+  選んだ三角表は1種類あたり $p(p+1)/2$ 個の `uint16_t`。合計係数数が `max_cells` を超えると `std::length_error`。
+  予算に含めない階乗・逆階乗の長さ $p$ の表も使う。素数でない法や範囲外の法は `std::invalid_argument`。
 - `signed_first(n,k)` / `unsigned_first(n,k)`: 符号付き・符号なし第 1 種。どちらも first の表を使う。
-- `second(n,k)`: 第 2 種。構築していない種類への照会は std::logic_error。
+- `second(n,k)`：第2種。`modulus()` は法を返す。構築していない種類への照会は、値が0になる引数でも `std::logic_error`。
 
 値は \\([0,p)\\) の最小非負剰余で返す。\\(k>n\\) はゼロ、\\(n=k=0\\) は 1。
 前計算の大きさは \\(p\\) に依存し、大きな素数に対して二次サイズの表を避けるアルゴリズムではない。

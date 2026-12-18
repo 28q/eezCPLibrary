@@ -1,9 +1,11 @@
 ---
 title: 非等間隔座標での凸カーネル最小化と min-plus 畳み込み
-documentation_of: //daily/convolution/ConvexKernelMin.hpp
+documentation_of: ../../daily/convolution/ConvexKernelMin.hpp
 ---
 
-凸な離散カーネルと各点のコストから、指定した各座標での最小値を求めます。
+## 問題
+
+凸な離散カーネル、コスト付きの点列、照会座標に対して、カーネルの値をコストに足したときの最小値を求める。
 入力・照会の座標は等間隔でなくても使えます。
 
 ## API
@@ -14,11 +16,11 @@ documentation_of: //daily/convolution/ConvexKernelMin.hpp
   各照会座標 y に対し、`costs[j] + kernel[y-sources[j]-first_offset]` の最小値を求めます。
   カーネルの添字が `[0,kernel.size())` の範囲外になる候補は使いません。
   `sources` と `targets` は昇順（重複可）、`costs` は `sources` と同じ長さです。
-  返す要素は `optional<ConvexKernelMinimum>` で、候補なしなら `nullopt`、
-  それ以外は `value` と最左の元の入力添字 `source` を持ちます。
+  照会座標の入力順に `optional<ConvexKernelMinimum>` を返す。点またはカーネルが空の場合を含め、候補なしなら `nullopt`、
+  それ以外は `value` と同点なら最小の0始まりの入力添字 `source` を持ちます。
 - `minplus_convex_arbitrary(a,b)`：添字を座標とし、
   各 k に対する `min(a[i]+b[j]) (i+j=k)` を値の列として返します。
-  a は凸、b は任意です。どちらかが空なら空を返します。座標の配列は作りません。
+  a は凸、b は任意です。どちらかが空なら凸性を検査せず空を返す。それ以外は長さ $|a|+|b|-1$。座標の配列は作らない。
 
 入力値は符号付き64ビット整数です。差と和は符号付き128ビットで計算し、値もその型で返します。
 カーネル a の隣接差分は非減少である必要があります。座標順・長さ・凸性の違反は

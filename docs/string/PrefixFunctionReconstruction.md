@@ -9,7 +9,9 @@ documentation_of: ../../daily/string/PrefixFunctionReconstruction.hpp
 
 ## API
 
-- `eez::daily::reconstruct_prefix_function(pi,alphabet_size=64)`：記号 $0,1,\ldots,\mathrm{alphabet\_size}-1$ からなる列を返す。存在しなければ `nullopt`。記号数は $0$ から $64$。
+- `eez::daily::reconstruct_prefix_function(pi,alphabet_size=64)`：`span<const size_t>` を受け取り、記号 $0,1,\ldots,\mathrm{alphabet\_size}-1$ の `vector<unsigned>` を返す。
+  実現不能な配列や、記号数が不足する場合は `nullopt`。記号数が64を超える場合は `std::invalid_argument`。
+  記号数0では、空入力に限り空の復元結果が得られる。
 - $\pi_i>0$ では一致する記号が定まる。 $\pi_i=0$ なら、失敗リンク上で接頭辞を延長する記号を避け、最小のものを選ぶ。
 
 ~~~cpp
