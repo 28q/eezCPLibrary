@@ -10,6 +10,10 @@ data:
     path: daily/data-structure/DualSegmentTree.hpp
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
       \u304D\u533A\u9593\u4F5C\u7528\u3068\u4E00\u70B9\u53D6\u5F97\uFF09"
+  - icon: ':warning:'
+    path: daily/data-structure/DynamicArithmeticSubarrays.hpp
+    title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u7B49\u5DEE\u90E8\u5206\u914D\u5217\
+      \u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
@@ -25,6 +29,10 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/RangeAddGcd.hpp
     title: "\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\u6700\u5927\u516C\u7D04\u6570"
+  - icon: ':warning:'
+    path: daily/data-structure/RetroactivePriorityQueue.hpp
+    title: "\u904E\u53BB\u306E\u8FFD\u52A0\u30FB\u6700\u5C0F\u524A\u9664\u3092\u7DE8\
+      \u96C6\u3067\u304D\u308B\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
   - icon: ':warning:'
     path: daily/data-structure/RollbackLazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u7BC4\u56F2\u66F4\
@@ -65,6 +73,9 @@ data:
     path: tests/daily_cyclic_and_interval_dp.cpp
     title: tests/daily_cyclic_and_interval_dp.cpp
   - icon: ':warning:'
+    path: tests/daily_dynamic_arithmetic_subarrays.cpp
+    title: tests/daily_dynamic_arithmetic_subarrays.cpp
+  - icon: ':warning:'
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   - icon: ':warning:'
@@ -73,6 +84,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rectangle_intersection_pairs.cpp
     title: tests/daily_rectangle_intersection_pairs.cpp
+  - icon: ':warning:'
+    path: tests/daily_retroactive_priority.cpp
+    title: tests/daily_retroactive_priority.cpp
   - icon: ':warning:'
     path: tests/daily_sparse_persistent_statistics.cpp
     title: tests/daily_sparse_persistent_statistics.cpp
@@ -204,11 +218,13 @@ data:
   requiredBy:
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/data-structure/RollbackLazySegmentTree.hpp
+  - daily/data-structure/DynamicArithmeticSubarrays.hpp
   - daily/data-structure/OfflineRangeMex.hpp
   - daily/data-structure/LazySegmentTree.hpp
   - daily/data-structure/RangeAddGcd.hpp
   - daily/data-structure/DualSegmentTree.hpp
   - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/RetroactivePriorityQueue.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
   - daily/dp/MonotoneSubsequenceOpt.hpp
@@ -221,8 +237,10 @@ data:
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_partition_and_order.cpp
+  - tests/daily_retroactive_priority.cpp
   - tests/daily_standard_structures.cpp
   - tests/daily_text_selection.cpp
+  - tests/daily_dynamic_arithmetic_subarrays.cpp
   - tests/daily_rectangle_intersection_pairs.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_temporal_rank_ranges.cpp

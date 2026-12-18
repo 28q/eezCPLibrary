@@ -7,8 +7,15 @@ data:
     title: "\u91CD\u8907\u8981\u7D20\u304C\u3042\u308B\u5217\u306E\u96A3\u63A5\u4EA4\
       \u63DB\u8DDD\u96E2"
   - icon: ':warning:'
+    path: daily/string/PalindromeAdjacentSwaps.hpp
+    title: "\u96A3\u63A5\u4EA4\u63DB\u306B\u3088\u308B\u56DE\u6587\u306E\u6700\u5C0F\
+      \u69CB\u7BC9"
+  - icon: ':warning:'
     path: tests/daily_adjacent_swap_string_distance.cpp
     title: tests/daily_adjacent_swap_string_distance.cpp
+  - icon: ':warning:'
+    path: tests/daily_palindrome_adjacent_swaps.cpp
+    title: tests/daily_palindrome_adjacent_swaps.cpp
   - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
@@ -69,7 +76,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
+  - daily/string/PalindromeAdjacentSwaps.hpp
   - daily/string/AdjacentSwapStringDistance.hpp
+  - tests/daily_palindrome_adjacent_swaps.cpp
   - tests/daily_adjacent_swap_string_distance.cpp
   - tests/daily_sequence.cpp
   timestamp: '2026-12-18 18:28:52+09:00'

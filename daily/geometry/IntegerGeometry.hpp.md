@@ -72,6 +72,9 @@ data:
     path: daily/geometry/PointKdTree.hpp
     title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
       \u5F62\u691C\u7D22"
+  - icon: ':warning:'
+    path: daily/geometry/PointMultisetCongruence.hpp
+    title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
   - icon: ':heavy_check_mark:'
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
@@ -143,6 +146,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_plane_and_rook.cpp
     title: tests/daily_plane_and_rook.cpp
+  - icon: ':warning:'
+    path: tests/daily_point_multiset_congruence.cpp
+    title: tests/daily_point_multiset_congruence.cpp
   - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
@@ -217,6 +223,7 @@ data:
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
   - daily/geometry/MaximumCollinearPoints.hpp
+  - daily/geometry/PointMultisetCongruence.hpp
   - daily/geometry/ParallelogramCount.hpp
   - daily/geometry/MaximumWeightHalfPlane.hpp
   - daily/geometry/LatticePolygon.hpp
@@ -249,6 +256,7 @@ data:
   - tests/daily_geometry_basics.cpp
   - tests/daily_mesh_and_incidence.cpp
   - tests/daily_curve_and_box.cpp
+  - tests/daily_point_multiset_congruence.cpp
   - tests/daily_disk_range_add_points.cpp
   - tests/daily_convex_and_boundary.cpp
   - tests/daily_triangle_angle_profile.cpp

@@ -37,6 +37,10 @@ data:
     title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
       \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
   - icon: ':warning:'
+    path: daily/string/ReferenceSubstringCover.hpp
+    title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
+      \u6700\u5C0F\u5206\u5272"
+  - icon: ':warning:'
     path: daily/string/RepeatedSubstringProfile.hpp
     title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
       \u5206\u6587\u5B57\u5217"
@@ -67,6 +71,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_nonoverlapping_repeat.cpp
     title: tests/daily_nonoverlapping_repeat.cpp
+  - icon: ':warning:'
+    path: tests/daily_reference_substring_cover.cpp
+    title: tests/daily_reference_substring_cover.cpp
   - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
@@ -297,6 +304,7 @@ data:
   - daily/string/MultiStringCommonSubstring.hpp
   - daily/string/UniqueSubstringIndex.hpp
   - daily/string/LZFactorization.hpp
+  - daily/string/ReferenceSubstringCover.hpp
   - daily/string/Runs.hpp
   - daily/string/NonOverlappingRepeat.hpp
   - daily/string/FMIndex.hpp
@@ -311,6 +319,7 @@ data:
   - tests/periodic_substring_queries_example.cpp
   - tests/daily_text_toolbox.cpp
   - tests/periodic_substring_queries.cpp
+  - tests/daily_reference_substring_cover.cpp
   - tests/runs.cpp
   - tests/daily_text_indices.cpp
   timestamp: '2026-12-15 23:51:18+09:00'

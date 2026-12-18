@@ -25,6 +25,9 @@ data:
     title: "\u6700\u5927\u8FBA\u8CBB\u7528\u3092\u6700\u5C0F\u5316\u3059\u308B\u5272\
       \u5F53"
   - icon: ':warning:'
+    path: daily/tree/ForestListEdgeColoring.hpp
+    title: "\u68EE\u306E\u30EA\u30B9\u30C8\u8FBA\u5F69\u8272 (ForestListEdgeColoring)"
+  - icon: ':warning:'
     path: daily/tree/RootedTreePatternEmbedding.hpp
     title: "\u6839\u4ED8\u304D\u6728\u30D1\u30BF\u30FC\u30F3\u306E\u57CB\u3081\u8FBC\
       \u307F (RootedTreePatternEmbedding)"
@@ -43,6 +46,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_density_and_scheduling.cpp
     title: tests/daily_density_and_scheduling.cpp
+  - icon: ':warning:'
+    path: tests/daily_forest_list_edge_coloring.cpp
+    title: tests/daily_forest_list_edge_coloring.cpp
   - icon: ':warning:'
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
@@ -175,6 +181,7 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatching.hpp
   requiredBy:
+  - daily/tree/ForestListEdgeColoring.hpp
   - daily/tree/RootedTreePatternEmbedding.hpp
   - daily/optimization/BottleneckAssignment.hpp
   - daily/graph/PosetChainDecomposition.hpp
@@ -183,6 +190,7 @@ data:
   - daily/graph/BipartiteEdgeColoring.hpp
   - daily/graph/DulmageMendelsohn.hpp
   - tests/daily_constructive_graph.cpp
+  - tests/daily_forest_list_edge_coloring.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/bipartite_edge_coloring.cpp
   - tests/daily_graph_toolbox.cpp

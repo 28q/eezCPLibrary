@@ -16,6 +16,9 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   - icon: ':warning:'
+    path: tests/daily_counts_and_cg.cpp
+    title: tests/daily_counts_and_cg.cpp
+  - icon: ':warning:'
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
   - icon: ':warning:'
@@ -188,6 +191,7 @@ data:
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_series_and_factorization.cpp

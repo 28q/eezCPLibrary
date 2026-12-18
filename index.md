@@ -210,6 +210,10 @@ data:
       title: "\u6839\u4ED8\u304D\u68EE\u306E\u52D5\u7684\u6700\u5927\u91CD\u307F\u53CD\
         \u9396 (DynamicMaximumWeightAntichain)"
     - icon: ':warning:'
+      path: daily/data-structure/DynamicArithmeticSubarrays.hpp
+      title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u7B49\u5DEE\u90E8\u5206\u914D\u5217\
+        \u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
+    - icon: ':warning:'
       path: daily/data-structure/DynamicBitVector.hpp
       title: "\u633F\u5165\u524A\u9664\u3064\u304D\u30D3\u30C3\u30C8\u5217\u306E rank\u30FB\
         select"
@@ -420,6 +424,10 @@ data:
       path: daily/data-structure/RegisteredRectangleAddSum.hpp
       title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
         \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
+    - icon: ':warning:'
+      path: daily/data-structure/RetroactivePriorityQueue.hpp
+      title: "\u904E\u53BB\u306E\u8FFD\u52A0\u30FB\u6700\u5C0F\u524A\u9664\u3092\u7DE8\
+        \u96C6\u3067\u304D\u308B\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
     - icon: ':warning:'
       path: daily/data-structure/RetroactiveStack.hpp
       title: "\u904E\u53BB\u306E\u64CD\u4F5C\u3092\u5909\u66F4\u3067\u304D\u308B\u30B9\
@@ -871,6 +879,9 @@ data:
       path: daily/geometry/PointKdTree.hpp
       title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
         \u5F62\u691C\u7D22"
+    - icon: ':warning:'
+      path: daily/geometry/PointMultisetCongruence.hpp
+      title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/PointSetDiameter.hpp
       title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
@@ -1260,6 +1271,9 @@ data:
       path: daily/graph/TournamentHamiltonian.hpp
       title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u30CF\u30DF\u30EB\u30C8\u30F3\
         \u8DEF\u30FB\u9589\u8DEF"
+    - icon: ':warning:'
+      path: daily/graph/UniformSpanningForest.hpp
+      title: "\u4E00\u69D8\u5168\u57DF\u68EE\u306E\u4E71\u629E\u751F\u6210 (UniformSpanningForest)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
@@ -1332,11 +1346,18 @@ data:
       title: "2 \u306E\u51AA\u3092\u6CD5\u3068\u3059\u308B\u9023\u7ACB\u5408\u540C\
         \u5F0F"
     - icon: ':warning:'
+      path: daily/linear-algebra/PreconditionedConjugateGradient.hpp
+      title: "\u524D\u51E6\u7406\u4ED8\u304D\u5171\u5F79\u52FE\u914D\u6CD5"
+    - icon: ':warning:'
       path: daily/linear-algebra/RectangularPermanent.hpp
       title: "\u9577\u65B9\u5F62\u884C\u5217\u306E\u30D1\u30FC\u30DE\u30CD\u30F3\u30C8"
     - icon: ':warning:'
       path: daily/linear-algebra/RingCharacteristicPolynomial.hpp
       title: "\u53EF\u63DB\u74B0\u4E0A\u306E\u7279\u6027\u591A\u9805\u5F0F"
+    - icon: ':warning:'
+      path: daily/linear-algebra/SemiringPowerSums.hpp
+      title: "\u534A\u74B0\u4E0A\u306E\u51AA\u548C\u3068\u9577\u3055\u3067\u91CD\u307F\
+        \u4ED8\u3051\u3057\u305F\u51AA\u548C"
     - icon: ':warning:'
       path: daily/linear-algebra/SmithNormalForm.hpp
       title: "\u6574\u6570\u884C\u5217\u306ESmith\u6A19\u6E96\u5F62"
@@ -1412,6 +1433,10 @@ data:
     - icon: ':warning:'
       path: daily/math/EisensteinEuclid.hpp
       title: "Eisenstein \u6574\u6570\u306E Euclid \u4E92\u9664\u6CD5"
+    - icon: ':warning:'
+      path: daily/math/EulerianNumbers.hpp
+      title: "\u4E0B\u964D\u6570\u3054\u3068\u306E\u9806\u5217\u6570 (Eulerian \u6570\
+        )"
     - icon: ':heavy_check_mark:'
       path: daily/math/ExtendedGcd.hpp
       title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
@@ -1486,6 +1511,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/Nimber64.hpp
       title: "64\u30D3\u30C3\u30C8 nimber \u306E\u7A4D\u3068\u4F53\u6F14\u7B97"
+    - icon: ':heavy_check_mark:'
+      path: daily/math/PartialBellPolynomials.hpp
+      title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
+        \u3042\u308B\u96C6\u5408\u5206\u5272"
     - icon: ':warning:'
       path: daily/math/PellOrbits.hpp
       title: "Pell \u65B9\u7A0B\u5F0F\u306E\u5358\u6570\u3068\u8ECC\u9053"
@@ -1867,6 +1896,10 @@ data:
       title: "\u66F4\u65B0\u3067\u304D\u308B\u30D3\u30C3\u30C8\u5217\u306E\u533A\u9593\
         \u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2"
     - icon: ':warning:'
+      path: daily/string/PalindromeAdjacentSwaps.hpp
+      title: "\u96A3\u63A5\u4EA4\u63DB\u306B\u3088\u308B\u56DE\u6587\u306E\u6700\u5C0F\
+        \u69CB\u7BC9"
+    - icon: ':warning:'
       path: daily/string/PalindromeRangeIndex.hpp
       title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
     - icon: ':warning:'
@@ -1904,6 +1937,10 @@ data:
       path: daily/string/PrefixTrie.hpp
       title: "\u63A5\u982D\u8F9E\u30C8\u30E9\u30A4\uFF08\u591A\u91CD\u96C6\u5408\u30FB\
         \u9806\u4F4D\uFF09"
+    - icon: ':warning:'
+      path: daily/string/ReferenceSubstringCover.hpp
+      title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
+        \u6700\u5C0F\u5206\u5272"
     - icon: ':warning:'
       path: daily/string/RepeatedSubstringProfile.hpp
       title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
@@ -2006,6 +2043,9 @@ data:
       path: daily/tree/CentroidDecomposition.hpp
       title: "\u91CD\u5FC3\u5206\u89E3\uFF08\u91CD\u5FC3\u6728\u30FB\u91CD\u5FC3\u7956\
         \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
+    - icon: ':warning:'
+      path: daily/tree/ForestListEdgeColoring.hpp
+      title: "\u68EE\u306E\u30EA\u30B9\u30C8\u8FBA\u5F69\u8272 (ForestListEdgeColoring)"
     - icon: ':heavy_check_mark:'
       path: daily/tree/HeavyLightDecomposition.hpp
       title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
@@ -2110,6 +2150,10 @@ data:
     - icon: ':warning:'
       path: daily/tree/VirtualForest.hpp
       title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
+    - icon: ':warning:'
+      path: daily/tree/WeightedForestDomination.hpp
+      title: "\u68EE\u306E\u8CBB\u7528\u4ED8\u304D\u652F\u914D\u9802\u70B9\u96C6\u5408\
+        \ (WeightedForestDomination)"
     - icon: ':warning:'
       path: daily/tree/cut_forest_fold.hpp
       title: "\u6307\u5B9A\u8FBA\u3092\u5207\u3063\u305F\u6728\u306E\u6210\u5206\u96C6\
@@ -2710,6 +2754,9 @@ data:
       path: tests/daily_convex_and_boundary.cpp
       title: tests/daily_convex_and_boundary.cpp
     - icon: ':warning:'
+      path: tests/daily_counts_and_cg.cpp
+      title: tests/daily_counts_and_cg.cpp
+    - icon: ':warning:'
       path: tests/daily_coverage_and_multisets.cpp
       title: tests/daily_coverage_and_multisets.cpp
     - icon: ':warning:'
@@ -2743,6 +2790,9 @@ data:
       path: tests/daily_dyadic_field_and_cover.cpp
       title: tests/daily_dyadic_field_and_cover.cpp
     - icon: ':warning:'
+      path: tests/daily_dynamic_arithmetic_subarrays.cpp
+      title: tests/daily_dynamic_arithmetic_subarrays.cpp
+    - icon: ':warning:'
       path: tests/daily_dynamic_subset_sum_mex.cpp
       title: tests/daily_dynamic_subset_sum_mex.cpp
     - icon: ':warning:'
@@ -2757,6 +2807,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_exact_walk_and_ring.cpp
       title: tests/daily_exact_walk_and_ring.cpp
+    - icon: ':warning:'
+      path: tests/daily_forest_list_edge_coloring.cpp
+      title: tests/daily_forest_list_edge_coloring.cpp
     - icon: ':warning:'
       path: tests/daily_formal_and_tensor.cpp
       title: tests/daily_formal_and_tensor.cpp
@@ -2863,11 +2916,17 @@ data:
       path: tests/daily_pair_ranks_and_dynamic_gcd.cpp
       title: tests/daily_pair_ranks_and_dynamic_gcd.cpp
     - icon: ':warning:'
+      path: tests/daily_palindrome_adjacent_swaps.cpp
+      title: tests/daily_palindrome_adjacent_swaps.cpp
+    - icon: ':warning:'
       path: tests/daily_partition_and_order.cpp
       title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
       path: tests/daily_plane_and_rook.cpp
       title: tests/daily_plane_and_rook.cpp
+    - icon: ':warning:'
+      path: tests/daily_point_multiset_congruence.cpp
+      title: tests/daily_point_multiset_congruence.cpp
     - icon: ':warning:'
       path: tests/daily_polygon_algorithms.cpp
       title: tests/daily_polygon_algorithms.cpp
@@ -2905,11 +2964,17 @@ data:
       path: tests/daily_reduction_and_timetable.cpp
       title: tests/daily_reduction_and_timetable.cpp
     - icon: ':warning:'
+      path: tests/daily_reference_substring_cover.cpp
+      title: tests/daily_reference_substring_cover.cpp
+    - icon: ':warning:'
       path: tests/daily_regions_and_alignment.cpp
       title: tests/daily_regions_and_alignment.cpp
     - icon: ':warning:'
       path: tests/daily_rendezvous_and_routing.cpp
       title: tests/daily_rendezvous_and_routing.cpp
+    - icon: ':warning:'
+      path: tests/daily_retroactive_priority.cpp
+      title: tests/daily_retroactive_priority.cpp
     - icon: ':warning:'
       path: tests/daily_ring_and_combinatorics.cpp
       title: tests/daily_ring_and_combinatorics.cpp
@@ -3022,11 +3087,17 @@ data:
       path: tests/daily_triangle_angle_profile.cpp
       title: tests/daily_triangle_angle_profile.cpp
     - icon: ':warning:'
+      path: tests/daily_uniform_spanning_forest.cpp
+      title: tests/daily_uniform_spanning_forest.cpp
+    - icon: ':warning:'
       path: tests/daily_version_bits_and_intervals.cpp
       title: tests/daily_version_bits_and_intervals.cpp
     - icon: ':warning:'
       path: tests/daily_weighted_cyk_parser.cpp
       title: tests/daily_weighted_cyk_parser.cpp
+    - icon: ':warning:'
+      path: tests/daily_weighted_forest_domination.cpp
+      title: tests/daily_weighted_forest_domination.cpp
     - icon: ':warning:'
       path: tests/daily_weighted_manhattan_median.cpp
       title: tests/daily_weighted_manhattan_median.cpp
@@ -4078,6 +4149,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
       title: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
+      title: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
       title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
