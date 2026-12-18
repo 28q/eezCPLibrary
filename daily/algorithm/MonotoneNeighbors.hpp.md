@@ -92,13 +92,16 @@ title: "\u5DE6\u53F3\u306E\u6700\u8FD1\u508D\u3068\u30D2\u30B9\u30C8\u30B0\u30E9
   \u306E\u6700\u5927\u9577\u65B9\u5F62"
 ---
 
+数列に対して、各位置より小さい要素のうち左または右の最近傍を求める。
+また、幅 $1$ の柱を並べたヒストグラムに対して、内接する最大面積の長方形を求める。
+
 ## API
 
 名前空間は `eez::daily`。
 
 - `nearest_better(a, side, order=NeighborOrder::strict, better={})`：既定は各位置より真に小さい最も近い位置。`NeighborSide::left` / `right` で方向を選ぶ。存在しなければ $N$。
-- `NeighborOrder::or_equal` は同値も候補に含める。大きい側を探すときは `std::greater<>{}`。
-- `largest_histogram_rectangle(h)`：幅 $1$ の非負整数の柱について、長方形の半開区間 `[left,right)`、高さ `height`、面積 `area` を返す。最適解が複数なら一つ。最大面積が $0$ なら空区間 $[0,0)$。
+- `NeighborOrder::or_equal` は同値も候補に含める。大きい側を探すときは `std::greater<>{}`。比較は狭義弱順序とします。
+- `largest_histogram_rectangle(h)`：幅 $1$ の非負整数の柱について、長方形の半開区間 `[left,right)`、高さ `height`、面積 `area` を返す。最適解が複数なら一つ。空の入力を含め、最大面積が $0$ なら区間・高さ・面積はすべて $0$。
 - 高さは 64 ビット以下の整数。負なら `std::invalid_argument`、最大面積が `uint64_t` の上限を超えると `std::overflow_error`。
 
 ~~~cpp

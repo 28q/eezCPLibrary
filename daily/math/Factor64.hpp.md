@@ -14,6 +14,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
+  - icon: ':warning:'
+    path: daily/math/PerfectPowerPairs.hpp
+    title: "\u7A4D\u304C\u5B8C\u5168\u51AA\u306B\u306A\u308B\u7B26\u53F7\u4ED8\u304D\
+      \u6574\u6570\u306E\u7D44\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/math/PowerTower.hpp
     title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
@@ -29,6 +33,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_exact_math.cpp
     title: tests/daily_exact_math.cpp
+  - icon: ':warning:'
+    path: tests/daily_formal_and_tensor.cpp
+    title: tests/daily_formal_and_tensor.cpp
   - icon: ':warning:'
     path: tests/divisor_convolution.cpp
     title: tests/divisor_convolution.cpp
@@ -54,6 +61,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
     title: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
     title: verify/verify-yosupo-math/binomial_coefficient.test.cpp
@@ -201,7 +211,9 @@ data:
   - daily/math/SumTwoSquares.hpp
   - daily/math/PrimeKthRootCosets.hpp
   - daily/math/CompositeBinomial.hpp
+  - daily/math/PerfectPowerPairs.hpp
   - daily/convolution/DivisorConvolution.hpp
+  - tests/daily_formal_and_tensor.cpp
   - tests/daily_exact_math.cpp
   - tests/prime_kth_root_cosets.cpp
   - tests/sum_two_squares.cpp
@@ -224,6 +236,7 @@ data:
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
   - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

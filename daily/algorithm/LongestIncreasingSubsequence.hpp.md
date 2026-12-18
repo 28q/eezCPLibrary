@@ -86,13 +86,16 @@ title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3
   \u3068\u5FA9\u5143"
 ---
 
+数列に対して、最長増加部分列を一つと、各位置を末尾とする増加部分列の最長長を求める。
+選ぶ添字は増加する必要がありますが、連続している必要はありません。
+
 ## API
 
 名前空間は `eez::daily`。
 
 - `lis_length(a, order=LisOrder::strict, less={})`：最長部分列の長さ $L$ を返す。
 - `longest_increasing_subsequence(a, order, less)`：`indices` は有効な解一つの元の添字（昇順）。`ending_length[i]` は位置 $i$ を**最後に必ず使う**解の最長長。空列なら両方とも空。
-- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら減少方向。最適解が複数ある場合、辞書順最小などは保証しない。
+- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら減少方向。最適解が複数ある場合、辞書順最小などは保証しない。比較関数は狭義弱順序で、比較・長さの取得・添字アクセスは定数時間とします。
 
 ~~~cpp
 #include "daily/algorithm/LongestIncreasingSubsequence.hpp"
@@ -111,7 +114,7 @@ int main() {
 
 ## 計算量
 
-各長さについて末尾が最小の候補を持ち、狭義は lower bound、広義は upper bound で延長位置を探す。時間 $O(N\log(L+1))$。長さのみは作業領域 $O(L)$、復元は直前の候補を記録するため $O(N)$。
+各長さについて、指定された比較順で末尾が最小の候補を持ちます。狭義は lower bound、広義は upper bound で延長位置を探します。時間 $O(N\log(L+1))$。長さのみは作業領域 $O(L)$、復元は直前の候補を記録するため $O(N)$。
 
 ## 検証
 

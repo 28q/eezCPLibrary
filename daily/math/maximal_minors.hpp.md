@@ -3,13 +3,23 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: daily/graph/DirectedEulerCircuitCount.hpp
+    title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
+      \u6570 (DirectedEulerCircuitCount)"
+  - icon: ':heavy_check_mark:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
   - icon: ':warning:'
     path: tests/arborescence.cpp
     title: tests/arborescence.cpp
+  - icon: ':warning:'
+    path: tests/daily_capacity_and_euler.cpp
+    title: tests/daily_capacity_and_euler.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
+    title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
@@ -63,11 +73,14 @@ data:
   isVerificationFile: false
   path: daily/math/maximal_minors.hpp
   requiredBy:
+  - daily/graph/DirectedEulerCircuitCount.hpp
   - daily/graph/arborescence_weights.hpp
   - tests/arborescence.cpp
+  - tests/daily_capacity_and_euler.cpp
   timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
 documentation_of: daily/math/maximal_minors.hpp
 layout: document

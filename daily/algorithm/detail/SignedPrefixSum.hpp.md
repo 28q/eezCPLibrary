@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SortedPairSumIndex.hpp
+    title: "\u4E8C\u5217\u304B\u3089\u4E00\u3064\u305A\u3064\u9078\u3076\u548C\u306E\
+      \u9806\u4F4D\u3068\u500B\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
@@ -18,6 +22,9 @@ data:
     path: daily/optimization/BoundedLengthMaxSubarray.hpp
     title: "\u9577\u3055\u5236\u7D04\u3064\u304D\u6700\u5927\u90E8\u5206\u914D\u5217\
       \u548C"
+  - icon: ':warning:'
+    path: tests/daily_pair_ranks_and_dynamic_gcd.cpp
+    title: tests/daily_pair_ranks_and_dynamic_gcd.cpp
   - icon: ':warning:'
     path: tests/daily_signed_sequence_dp.cpp
     title: tests/daily_signed_sequence_dp.cpp
@@ -67,11 +74,13 @@ data:
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
   - daily/algorithm/TopKSubarraySums.hpp
+  - daily/algorithm/SortedPairSumIndex.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/optimization/BoundedLengthMaxSubarray.hpp
   - daily/dp/IntervalSumPartitionCount.hpp
   - tests/daily_temporal_and_subarray_order.cpp
   - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

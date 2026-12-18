@@ -1,0 +1,222 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/fps/ImplicitAlgebraicSeries.hpp
+    title: "\u4EE3\u6570\u65B9\u7A0B\u5F0F\u3092\u6E80\u305F\u3059\u5F62\u5F0F\u7684\
+      \u51AA\u7D1A\u6570"
+  - icon: ':warning:'
+    path: tests/daily_formal_and_tensor.cpp
+    title: tests/daily_formal_and_tensor.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/fps/FormalPowerSeries.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Convolution accepts two spans and returns their ordinary product.\n\
+    template<class F,class Convolution>\nclass FormalPowerSeries {\npublic:\n    using\
+    \ Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n    static std::size_t\
+    \ grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m); }\n\n    static\
+    \ F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"zero FPS denominator\"\
+    );\n        const F inv=[&] {\n            if constexpr(requires { a.inv(); })\
+    \ return a.inv();\n            else return F{1}/a;\n        }();\n        if(!(a*inv==F{1}))\
+    \ throw std::domain_error(\"FPS denominator is not a unit\");\n        return\
+    \ inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t k) {\n        F r{1};\n\
+    \        while(k) {\n            if(k&1) r=r*a;\n            k>>=1;\n        \
+    \    if(k) a=a*a;\n        }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
+    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
+    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
+    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
+    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
+    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
+    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
+    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+    \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
+    \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
+    \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
+    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
+    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
+    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
+    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
+    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
+    \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
+    public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
+    \ {}\n\n    Poly multiply(std::span<const F> a,std::span<const F> b,std::size_t\
+    \ n) {\n        if(!n || a.empty() || b.empty()) return Poly(n,F{0});\n      \
+    \  auto c=conv_(a.first(std::min(n,a.size())),b.first(std::min(n,b.size())));\n\
+    \        c.resize(n,F{0});\n        return c;\n    }\n\n    Poly inverse(std::span<const\
+    \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty()) throw\
+    \ std::invalid_argument(\"FPS inverse needs a unit constant\");\n        Poly\
+    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto m=grow(g.size(),n);\n\
+    \            auto correction=multiply(a,g,m);\n            for(auto& x:correction)\
+    \ x=F{0}-x;\n            correction[0]=correction[0]+F{2};\n            g=multiply(g,correction,m);\n\
+    \        }\n        return g;\n    }\n\n    Poly logarithm(std::span<const F>\
+    \ a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty() || !(a[0]==F{1}))\
+    \ throw std::invalid_argument(\"FPS log needs constant one\");\n        return\
+    \ log_with(a,integer_inverses(n),n);\n    }\n\n    Poly exponential(std::span<const\
+    \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(!a.empty() && !(a[0]==F{0}))\
+    \ throw std::invalid_argument(\"FPS exp needs constant zero\");\n        return\
+    \ exp_with(a,integer_inverses(n),n);\n    }\n\n    Poly power(std::span<const\
+    \ F> a,std::uint64_t k,std::size_t n) {\n        Poly result(n,F{0});\n      \
+    \  if(!n) return result;\n        if(!k) { result[0]=F{1};return result; }\n \
+    \       if(k==1) { std::copy_n(a.begin(),std::min(n,a.size()),result.begin());return\
+    \ result; }\n        const auto v=valuation(a,n);\n        if(v==n || (v && k>(n-1)/v))\
+    \ return result;\n        const auto shift=v?std::size_t(k)*v:0, len=n-shift;\n\
+    \        const auto lead=a[v],scale=inv_unit(lead);\n        const auto src=a.subspan(v,std::min(a.size()-v,len));\n\
+    \        Poly normalized(src.begin(),src.end());\n        for(auto& x:normalized)\
+    \ x=x*scale;\n        const auto div=integer_inverses(len);\n        auto log=log_with(normalized,div,len);\n\
+    \        for(auto& x:log) x=x*static_cast<F>(k);\n        const auto g=exp_with(log,div,len);\n\
+    \        const auto c=scalar_power(lead,k);\n        for(std::size_t i=0;i<len;++i)\
+    \ result[i+shift]=g[i]*c;\n        return result;\n    }\n\n    // ChooseRoot\
+    \ returns an optional scalar square root; either sign is valid.\n    template<class\
+    \ ChooseRoot>\n    std::optional<Poly> square_root(std::span<const F> a,std::size_t\
+    \ n,ChooseRoot choose) {\n        Poly result(n,F{0});\n        const auto v=valuation(a,n);\n\
+    \        if(v==n) return result;\n        if(v&1) return std::nullopt;\n     \
+    \   const auto c=choose(a[v]);\n        if(!c || !((*c) * (*c)==a[v])) return\
+    \ std::nullopt;\n        const auto half=inv_unit(F{2});\n        const auto len=n-v;\n\
+    \        const auto src=a.subspan(v,std::min(a.size()-v,len));\n        Poly g{*c};\n\
+    \        while(g.size()<len) {\n            const auto m=grow(g.size(),len);\n\
+    \            auto t=multiply(src,inverse(g,m),m);\n            for(std::size_t\
+    \ i=0;i<m;++i) t[i]=(t[i]+(i<g.size()?g[i]:F{0}))*half;\n            g=std::move(t);\n\
+    \        }\n        std::copy(g.begin(),g.end(),result.begin()+v/2);\n       \
+    \ return result;\n    }\n};\n}  // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Convolution accepts two spans\
+    \ and returns their ordinary product.\ntemplate<class F,class Convolution>\nclass\
+    \ FormalPowerSeries {\npublic:\n    using Poly=std::vector<F>;\nprivate:\n   \
+    \ Convolution conv_;\n    static std::size_t grow(std::size_t m,std::size_t n)\
+    \ { return m+std::min(m,n-m); }\n\n    static F inv_unit(F a) {\n        if(a==F{0})\
+    \ throw std::domain_error(\"zero FPS denominator\");\n        const F inv=[&]\
+    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
+    \     else return F{1}/a;\n        }();\n        if(!(a*inv==F{1})) throw std::domain_error(\"\
+    FPS denominator is not a unit\");\n        return inv;\n    }\n\n    static F\
+    \ scalar_power(F a,std::uint64_t k) {\n        F r{1};\n        while(k) {\n \
+    \           if(k&1) r=r*a;\n            k>>=1;\n            if(k) a=a*a;\n   \
+    \     }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
+    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
+    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
+    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
+    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
+    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
+    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
+    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+    \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
+    \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
+    \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
+    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
+    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
+    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
+    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
+    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
+    \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
+    public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
+    \ {}\n\n    Poly multiply(std::span<const F> a,std::span<const F> b,std::size_t\
+    \ n) {\n        if(!n || a.empty() || b.empty()) return Poly(n,F{0});\n      \
+    \  auto c=conv_(a.first(std::min(n,a.size())),b.first(std::min(n,b.size())));\n\
+    \        c.resize(n,F{0});\n        return c;\n    }\n\n    Poly inverse(std::span<const\
+    \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty()) throw\
+    \ std::invalid_argument(\"FPS inverse needs a unit constant\");\n        Poly\
+    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto m=grow(g.size(),n);\n\
+    \            auto correction=multiply(a,g,m);\n            for(auto& x:correction)\
+    \ x=F{0}-x;\n            correction[0]=correction[0]+F{2};\n            g=multiply(g,correction,m);\n\
+    \        }\n        return g;\n    }\n\n    Poly logarithm(std::span<const F>\
+    \ a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty() || !(a[0]==F{1}))\
+    \ throw std::invalid_argument(\"FPS log needs constant one\");\n        return\
+    \ log_with(a,integer_inverses(n),n);\n    }\n\n    Poly exponential(std::span<const\
+    \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(!a.empty() && !(a[0]==F{0}))\
+    \ throw std::invalid_argument(\"FPS exp needs constant zero\");\n        return\
+    \ exp_with(a,integer_inverses(n),n);\n    }\n\n    Poly power(std::span<const\
+    \ F> a,std::uint64_t k,std::size_t n) {\n        Poly result(n,F{0});\n      \
+    \  if(!n) return result;\n        if(!k) { result[0]=F{1};return result; }\n \
+    \       if(k==1) { std::copy_n(a.begin(),std::min(n,a.size()),result.begin());return\
+    \ result; }\n        const auto v=valuation(a,n);\n        if(v==n || (v && k>(n-1)/v))\
+    \ return result;\n        const auto shift=v?std::size_t(k)*v:0, len=n-shift;\n\
+    \        const auto lead=a[v],scale=inv_unit(lead);\n        const auto src=a.subspan(v,std::min(a.size()-v,len));\n\
+    \        Poly normalized(src.begin(),src.end());\n        for(auto& x:normalized)\
+    \ x=x*scale;\n        const auto div=integer_inverses(len);\n        auto log=log_with(normalized,div,len);\n\
+    \        for(auto& x:log) x=x*static_cast<F>(k);\n        const auto g=exp_with(log,div,len);\n\
+    \        const auto c=scalar_power(lead,k);\n        for(std::size_t i=0;i<len;++i)\
+    \ result[i+shift]=g[i]*c;\n        return result;\n    }\n\n    // ChooseRoot\
+    \ returns an optional scalar square root; either sign is valid.\n    template<class\
+    \ ChooseRoot>\n    std::optional<Poly> square_root(std::span<const F> a,std::size_t\
+    \ n,ChooseRoot choose) {\n        Poly result(n,F{0});\n        const auto v=valuation(a,n);\n\
+    \        if(v==n) return result;\n        if(v&1) return std::nullopt;\n     \
+    \   const auto c=choose(a[v]);\n        if(!c || !((*c) * (*c)==a[v])) return\
+    \ std::nullopt;\n        const auto half=inv_unit(F{2});\n        const auto len=n-v;\n\
+    \        const auto src=a.subspan(v,std::min(a.size()-v,len));\n        Poly g{*c};\n\
+    \        while(g.size()<len) {\n            const auto m=grow(g.size(),len);\n\
+    \            auto t=multiply(src,inverse(g,m),m);\n            for(std::size_t\
+    \ i=0;i<m;++i) t[i]=(t[i]+(i<g.size()?g[i]:F{0}))*half;\n            g=std::move(t);\n\
+    \        }\n        std::copy(g.begin(),g.end(),result.begin()+v/2);\n       \
+    \ return result;\n    }\n};\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/fps/FormalPowerSeries.hpp
+  requiredBy:
+  - daily/fps/ImplicitAlgebraicSeries.hpp
+  - tests/daily_formal_and_tensor.cpp
+  timestamp: '2026-12-19 03:20:11+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+documentation_of: daily/fps/FormalPowerSeries.hpp
+layout: document
+title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\u30FB\
+  \u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
+---
+
+## 問題
+
+係数列と必要な長さ \(N\) が与えられる。指定した形式的冪級数の演算結果を \(x^N\) 未満の係数で求める。
+
+## API
+
+`FormalPowerSeries<F,Conv>(conv), multiply, inverse, logarithm, exponential, power, square_root`
+
+未入力の係数は 0。各 API に必要な係数数を渡す。畳み込み関数は係数 span を 2 個受け取り、通常の積の係数 vector を返す。
+`inverse` は単元の定数項、`logarithm` は定数項 1、`exponential` は定数項 0 が必要。
+対数・指数・`power` は必要精度未満の正整数が単元であることが必要。冪は非負の整数指数で、0 乗は 1。非自明な冪では先頭非零係数が単元であることが必要。
+`square_root` はスカラー平方根を返すコールバックを取る。2 と先頭係数の平方根が単元となる場合に使える。奇数次数や平方根なしは `nullopt`。
+\(M(N)\) は長さ \(N\) の畳み込み時間。\(M(N)/N\) が非減少のときの計算量で、冪の先頭定数の累乗には別途 \(O(\log(k+2))\) 環演算。
+
+## 計算量
+
+時間 \(O(M(N))\)、補助領域 \(O(N)\) と畳み込み領域。
+
+## 使用例
+
+~~~cpp
+#include "daily/fps/FormalPowerSeries.hpp"
+#include "daily/convolution/ntt998.hpp"
+#include <cassert>
+#include <vector>
+int main() {
+    namespace ntt=eez::daily::ntt998;
+    eez::daily::FormalPowerSeries<ntt::mint,decltype(&ntt::convolution)> fps(&ntt::convolution);
+    const std::vector<ntt::mint> a{1,1};
+    assert(fps.power(a,3,4)==std::vector<ntt::mint>({1,3,3,1}));
+}
+~~~

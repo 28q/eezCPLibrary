@@ -88,10 +88,11 @@ title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947
 
 ## API
 
-`bipartite_coloring(n, edges)`: 0 始まりの頂点対の列を受け取る。非連結・自己ループ・多重辺に対応。
+`bipartite_coloring(n, edges)`: $0$ 始まりの頂点対の列を受け取ります。辺番号は入力順の $0$ 始まり。非連結・自己ループ・多重辺に対応。
 
-- `bipartite()` が真なら、`color[v]` は 0 または 1。孤立点は 0。閉路の列は空。
-- 偽なら `color` は空。`odd_vertices[i]` から次の頂点（最後なら先頭）への入力辺番号が `odd_edges[i]`。先頭頂点は末尾に繰り返さない。自己ループは長さ 1 の閉路になる。
+- `bipartite()` が真なら、`color[v]` は $0$ または $1$。各成分の最小番号の頂点は $0$。
+  空グラフでも真となり、この場合は `color` も空です。
+- 偽なら `color` は空。奇閉路は最短とは限りません。`odd_vertices[i]` から次の頂点（最後なら先頭）への入力辺番号が `odd_edges[i]`。先頭頂点は末尾に繰り返さない。自己ループは長さ 1 の閉路になる。
 
 ```cpp
 #include "daily/graph/BipartiteColoring.hpp"

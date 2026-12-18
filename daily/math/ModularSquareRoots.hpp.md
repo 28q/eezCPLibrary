@@ -17,6 +17,9 @@ data:
     title: tests/sum_two_squares.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - icon: ':heavy_check_mark:'
@@ -235,6 +238,7 @@ data:
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
 documentation_of: daily/math/ModularSquareRoots.hpp
 layout: document
 title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"

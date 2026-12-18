@@ -18,11 +18,17 @@ data:
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
   - icon: ':warning:'
+    path: tests/daily_capacity_and_euler.cpp
+    title: tests/daily_capacity_and_euler.cpp
+  - icon: ':warning:'
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
   - icon: ':warning:'
     path: tests/daily_exact_walk_and_ring.cpp
     title: tests/daily_exact_walk_and_ring.cpp
+  - icon: ':warning:'
+    path: tests/daily_formal_and_tensor.cpp
+    title: tests/daily_formal_and_tensor.cpp
   - icon: ':warning:'
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
@@ -66,6 +72,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
+    title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
@@ -121,8 +130,10 @@ data:
   - daily/math/ModInt.hpp
   - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_exact_walk_and_ring.cpp
+  - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_capacity_and_euler.cpp
   - tests/daily_q_binomial_and_krylov.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_rank_inversion_rectangle.cpp
@@ -136,6 +147,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp

@@ -69,15 +69,34 @@ layout: document
 title: "\u5BB9\u91CF\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 ---
 
-重さと価値を持つ品物列と容量が与えられる。合計の重さが容量以下となる選び方の最大価値と、各品物の採用個数を求める。
+重さと価値を持つ品物の列と容量に対して、合計重量が容量以下になる選び方の最大価値と、品物ごとの採用個数を求める。
 
 ## API
 
-- `knapsack(items, capacity, unbounded=false)`：重さと価値の組 `{weight,value}` の列を渡す。既定では各品物を高々1個、`true` なら何個でも選べる。
+- `eez::daily::knapsack(items, capacity, unbounded=false)`：`KnapsackItem{weight,value}` の列を渡す。既定では各品物を高々1個、`true` なら何個でも選べる。
 - 結果の `value` は最大価値、`multiplicities[i]` は品物 $i$ の採用個数。
 
 ## 制約（適用条件）
 
-- 容量 $W\geq0$、各品物の重さは正整数。空の選び方も許す。
+- 容量 $W\geq0$、各品物の重さは正整数。範囲外の容量・重さには `invalid_argument`。空の選び方を許し、価値0以下の品物は選ばない。
 - 実現可能な価値の和は符号付き64ビット整数に収まるとする。
-- $W\geq1$ では時間 $O(NW)$、追加空間 $O(W)$ 語と $O(NW)$ ビット。$W=0$ では選択個数列などの構築に $O(N)$。
+
+## 計算量
+
+品物数 $N$、容量 $W$ に対し、$N,W\ge1$ なら時間 $O(NW)$。追加領域は $O(N+W)$ 語と、復元表の $O(NW)$ ビット。
+$W=0$ では $O(N)$、$N=0$ では $O(W)$ 時間。両方0のときは定数時間。
+
+## 使用例
+
+~~~cpp
+#include "daily/dp/Knapsack.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    const std::vector<KnapsackItem> items{ {2, 3}, {3, 4}};
+    const auto one = knapsack(items, 4);
+    const auto many = knapsack(items, 4, true);
+    assert(one.value == 4 && one.multiplicities[1] == 1);
+    assert(many.value == 6 && many.multiplicities[0] == 2);
+}
+~~~
