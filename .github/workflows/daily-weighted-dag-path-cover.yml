@@ -1,0 +1,32 @@
+name: Daily weighted DAG path cover
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/WeightedDAGPathCover.hpp'
+      - 'daily/graph/MinCostFlow.hpp'
+      - 'daily/graph/TopologicalSort.hpp'
+      - 'docs/graph/WeightedDAGPathCover.md'
+      - 'tests/daily_weighted_dag_path_cover.cpp'
+      - '.github/workflows/daily-weighted-dag-path-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_weighted_dag_path_cover.cpp -o /tmp/weighted-path-cover
+          /tmp/weighted-path-cover
+          printf '#include "daily/graph/WeightedDAGPathCover.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/WeightedDAGPathCover.md >/tmp/weighted-path-cover-example.cpp
+          $CXX $FLAGS -I. /tmp/weighted-path-cover-example.cpp -o /tmp/weighted-path-cover-example
+          /tmp/weighted-path-cover-example

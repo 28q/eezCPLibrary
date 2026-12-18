@@ -1,0 +1,35 @@
+---
+title: 誤りを含む標本点からの多項式復元
+documentation_of: ../../daily/fps/ReedSolomonDecode.hpp
+---
+
+## 問題
+
+相異なる点での値の組が与えられる。最大 \(e\) 件の誤りを許し、次数が \(k\) 未満の多項式を復元する。
+
+## API
+
+`reed_solomon_decode<F>(x,y,k,e)`
+
+相異なる \(n\) 点、\(k\ge1\)、\(n\ge k+2e\) とする。係数は厳密な体上で演算する。
+復元できた場合は長さ \(k\) の `coefficients` と、誤りだった添字列 `errors`。範囲内に解がなければ `nullopt`。
+条件下の解は一意。高次・多数の標本には密な行列の負荷が大きい。生の整数に対する浮動小数点補間の代用ではない。
+
+## 計算量
+
+時間 \(O(n^2+n(k+2e)^2)\)、領域 \(O(n(k+2e))\)。
+
+## 使用例
+
+~~~cpp
+#include "daily/fps/ReedSolomonDecode.hpp"
+#include "daily/math/ModInt.hpp"
+#include <cassert>
+#include <vector>
+int main() {
+    using F=eez::daily::ModInt<101>;
+    const std::vector<F> x{0,1,2,3}, y{1,3,99,7};
+    const auto p=eez::daily::reed_solomon_decode<F>(x,y,2,1).value();
+    assert(p.coefficients==std::vector<F>({1,2}) && p.errors==std::vector<std::size_t>({2}));
+}
+~~~

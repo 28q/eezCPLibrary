@@ -1,0 +1,24 @@
+name: Daily global relabel and point assignment
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/GlobalRelabelArray.hpp'
+      - 'tests/daily_global_relabel.cpp'
+      - '.github/workflows/daily-global-relabel.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test label merges, swaps and detached positions
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_global_relabel.cpp -o /tmp/daily-global-relabel
+          /tmp/daily-global-relabel
