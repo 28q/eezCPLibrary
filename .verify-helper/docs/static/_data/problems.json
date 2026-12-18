@@ -7167,5 +7167,403 @@
       }
     ],
     "tags": "水平 垂直 線分 交差 平面走査 orthogonal crossings sweep line fenwick"
+  },
+  "daily/graph/BoundedFlow.hpp": {
+    "problem": "各有向辺の流量に下限と上限があるグラフに対し、頂点ごとの流出超過量を満たすフローが存在するか判定し、一つ復元する。",
+    "statement": "各有向辺の流量に下限と上限があるグラフに対し、頂点ごとの流出超過量を満たすフローが存在するか判定し、一つ復元する。",
+    "how": "bounded_circulation は一般の頂点別差分を、bounded_flow は指定値を流す s–t フローを扱う。",
+    "cost": "時間 O((N + 2)^2 (N + M))、領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N + 2)^2 (N + M))",
+        "tex": "\\mathrm{O}((N + 2)^2 (N + M))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ],
+    "tags": "bounded flow feasible circulation lower bound max flow 上下限 容量 下限付き流量 循環"
+  },
+  "daily/graph/JohnsonShortestPaths.hpp": {
+    "problem": "負辺を含み負閉路を含まない有向グラフに対し、指定した各始点から全頂点までの最短距離と経路を求める。",
+    "statement": "負辺を含み負閉路を含まない有向グラフに対し、指定した各始点から全頂点までの最短距離と経路を求める。",
+    "how": "JohnsonShortestPaths はポテンシャルを一回だけ求める。from(s) を必要な始点にだけ呼び、辺番号の経路を復元できる。",
+    "cost": "構築 O(NM + N + M)、始点ごと O((N + M) log(2 + M))、領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(NM + N + M)",
+        "tex": "\\mathrm{O}(NM + N + M)"
+      },
+      {
+        "text": "、始点ごと "
+      },
+      {
+        "text": "O((N + M) log(2 + M))",
+        "tex": "\\mathrm{O}((N + M) \\log(2 + M))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ],
+    "tags": "Johnson sparse graph shortest paths APSP potential ジョンソン ポテンシャル 負辺 最短路 疎グラフ"
+  },
+  "daily/graph/KCoreDecomposition.hpp": {
+    "problem": "無向グラフに対し、各頂点のコア番号と、後ろに残る隣接頂点への辺数を退化度以下に抑えた順序を求める。",
+    "statement": "無向グラフに対し、各頂点のコア番号と、後ろに残る隣接頂点への辺数を退化度以下に抑えた順序を求める。",
+    "how": "k_core_decomposition が返す core[v] が k 以上の頂点を残すと k-core が得られる。order は退化順序。",
+    "cost": "時間・領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ],
+    "tags": "k-core core number degeneracy ordering peeling undirected コア分解 退化度 最小次数"
+  },
+  "daily/tree/TreePathDifference.hpp": {
+    "problem": "木と重みつきパスの列に対し、各パスの重みを通過したすべての頂点または辺に加算し、最終値を求める。",
+    "statement": "木と重みつきパスの列に対し、各パスの重みを通過したすべての頂点または辺に加算し、最終値を求める。",
+    "how": "TreePathDifference に木を渡し、add_vertices と add_edges で更新を登録する。vertex_values と edge_values でまとめて取得する。",
+    "cost": "構築・領域 O(N)、更新 O(log N)、集計 O(N)",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}(\\log N)"
+      },
+      {
+        "text": "、集計 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ],
+    "tags": "tree difference path add Imos offline 木イモス パス加算 差分 オフライン"
+  },
+  "daily/tree/TreePathLift.hpp": {
+    "problem": "各辺の向きごとに値を持つ無向森に対し、祖先やパス上の頂点を求め、始点から終点への順序で辺値を結合する。",
+    "statement": "各辺の向きごとに値を持つ無向森に対し、祖先やパス上の頂点を求め、始点から終点への順序で辺値を結合する。",
+    "how": "TreePathLift では昇りと下りを別にダブリングする。方向別ラベルや、文字列連結・行列積のような非可換結合に対応する。",
+    "cost": "構築・領域 O(N log(2 + N))、照会 O(log(2 + N))",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N log(2 + N))",
+        "tex": "\\mathrm{O}(N \\log(2 + N))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(2 + N))",
+        "tex": "\\mathrm{O}(\\log(2 + N))"
+      }
+    ],
+    "tags": "binary lifting monoid path fold noncommutative forest LCA ancestor jump 木 ダブリング 非可換 経路集約"
+  },
+  "daily/math/SegmentedPrimeSieve.hpp": {
+    "problem": "整数区間 [L,R] に対し、その区間内の素数を求める。",
+    "how": "平方根以下の基底素数で、照会した区間だけを篩にかける。",
+    "cost": "幅 W の照会で基底素数の反復と O(W(1 + log log(R+3))) 時間。",
+    "tags": "区間篩 素数列挙 segmented sieve enumerate primes",
+    "statement": "整数区間 [L,R] に対し、その区間内の素数を求める。",
+    "statement_parts": [
+      {
+        "text": "整数区間 "
+      },
+      {
+        "text": "[L,R]",
+        "tex": "[L,R]"
+      },
+      {
+        "text": " に対し、その区間内の素数を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "幅 "
+      },
+      {
+        "text": "W",
+        "tex": "W"
+      },
+      {
+        "text": " の照会で基底素数の反復と "
+      },
+      {
+        "text": "O(W(1 + log log(R+3)))",
+        "tex": "O(W(1+\\log\\log(R+3)))"
+      },
+      {
+        "text": " 時間。"
+      }
+    ],
+    "examples": {
+      "enumerate_primes": "verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp"
+    }
+  },
+  "daily/math/BatchInverse.hpp": {
+    "problem": "体の要素列に対し、非零要素すべての逆元を求める。",
+    "how": "非零要素の累積積を用いて、全体で一度だけ除算する。",
+    "cost": "O(N) 回の乗算と1回の除算。",
+    "tags": "一括逆元 逆元列 modular inverse batch inversion prefix product",
+    "statement": "体の要素列に対し、非零要素すべての逆元を求める。",
+    "statement_parts": [
+      {
+        "text": "体の要素列に対し、非零要素すべての逆元を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 回の乗算と1回の除算。"
+      }
+    ]
+  },
+  "daily/math/LagrangeInterpolation.hpp": {
+    "problem": "多項式の標本値に対し、別の点での多項式の値を求める。",
+    "how": "ラグランジュ補間で評価する。任意標本点と連続標本点に対応する。",
+    "cost": "任意点の前計算 O(N²)、評価は O(N)。連続点は全体 O(N)。",
+    "tags": "ラグランジュ補間 多項式評価 Lagrange interpolation sample point consecutive",
+    "statement": "多項式の標本値に対し、別の点での多項式の値を求める。",
+    "statement_parts": [
+      {
+        "text": "多項式の標本値に対し、別の点での多項式の値を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "任意点の前計算 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、評価は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。連続点は全体 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/LinearRecurrence.hpp": {
+    "problem": "線形漸化式と初期項に対し、第 n 項を求める。",
+    "how": "係数多項式の二分累乗を行う。引き算や逆元を使わない。",
+    "cost": "次数 D で O(D²(1 + log n)) 演算、O(D) 領域。",
+    "tags": "線形漸化式 第n項 Kitamasa きたまさ 半環 linear recurrence nth term semiring",
+    "statement": "線形漸化式と初期項に対し、第 n 項を求める。",
+    "statement_parts": [
+      {
+        "text": "線形漸化式と初期項に対し、第 "
+      },
+      {
+        "text": "n",
+        "tex": "n"
+      },
+      {
+        "text": " 項を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "次数 "
+      },
+      {
+        "text": "D",
+        "tex": "D"
+      },
+      {
+        "text": " で "
+      },
+      {
+        "text": "O(D²(1 + log n))",
+        "tex": "O(D^2(1+\\log n))"
+      },
+      {
+        "text": " 演算、"
+      },
+      {
+        "text": "O(D)",
+        "tex": "O(D)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/convolution/WalshHadamard.hpp": {
+    "problem": "2つの配列に対し、添字の XOR による畳み込みを求める。",
+    "how": "Walsh–Hadamard 変換を使い、点ごとの積を逆変換する。",
+    "cost": "O(N log N) 回の演算。",
+    "tags": "XOR 畳み込み アダマール変換 WHT Walsh Hadamard FWT bitwise xor convolution",
+    "statement": "2つの配列に対し、添字の XOR による畳み込みを求める。",
+    "statement_parts": [
+      {
+        "text": "2つの配列に対し、添字の XOR による畳み込みを求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 回の演算。"
+      }
+    ],
+    "examples": {
+      "bitwise_xor_convolution": "verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp"
+    }
+  },
+  "daily/string/AhoCorasick.hpp": {
+    "problem": "パターン辞書と文字列に対して、重なりも含めて各パターンの出現回数と出現区間を求める。",
+    "how": "AhoCorasick で固定辞書を構築する。occurrence_counts は高速に数え、for_each_match は出現区間を列挙する。",
+    "cost": "回数 O(N+V+Q)、列挙 O(N+Z)",
+    "tags": "Aho Corasick Aho-Corasick AC trie 失敗リンク 複数パターン 出現回数",
+    "statement": "パターン辞書と文字列に対して、重なりも含めて各パターンの出現回数と出現区間を求める。",
+    "cost_parts": [
+      {
+        "text": "回数 "
+      },
+      {
+        "text": "O(N+V+Q)",
+        "tex": "O(N+V+Q)"
+      },
+      {
+        "text": "、列挙 "
+      },
+      {
+        "text": "O(N+Z)",
+        "tex": "O(N+Z)"
+      }
+    ],
+    "examples": {
+      "aho_corasick": "verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp"
+    }
+  },
+  "daily/string/WildcardMatching.hpp": {
+    "problem": "本文とパターンに対して、指定文字を任意の 1 バイトに置き換えて一致できる開始位置をすべて求める。",
+    "how": "wildcard_matches で位置ごとに可否を返す。本文とパターンの両方、またはパターンだけにワイルドカードを許す。",
+    "cost": "時間 O((N+M) log(N+M))",
+    "tags": "wildcard ワイルドカード 文字列検索 完全一致 パターンマッチ NTT exact",
+    "statement": "本文とパターンに対して、指定文字を任意の 1 バイトに置き換えて一致できる開始位置をすべて求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M) log(N+M))",
+        "tex": "O((N+M)\\log(N+M))"
+      }
+    ],
+    "examples": {
+      "wildcard_pattern_matching": "verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp"
+    }
+  },
+  "daily/string/StringSetLCP.hpp": {
+    "problem": "複数の列に対して、指定の 2 列の最長共通接頭辞長と、指定の接頭辞を共有する列の辞書順区間を求める。",
+    "how": "StringSetLCP で前処理する。lcp は入力 ID を受け取り、prefix_rank_range は順序配列における接頭辞グループを返す。",
+    "cost": "LCP O(1)、接頭辞区間 O(log N)",
+    "tags": "文字列集合 LCP 接頭辞グループ 辞書順 static word collection longest common prefix",
+    "statement": "複数の列に対して、指定の 2 列の最長共通接頭辞長と、指定の接頭辞を共有する列の辞書順区間を求める。",
+    "cost_parts": [
+      {
+        "text": "LCP "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、接頭辞区間 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      }
+    ]
+  },
+  "daily/string/LexicographicSubsequence.hpp": {
+    "problem": "列またはその指定区間に対して、ちょうど k 要素を順序を保って選んだときに、辞書順最小・最大になる位置列を求める。",
+    "how": "lexicographic_subsequence_indices で単発、LexicographicSubsequenceIndex.choose で多数の区間を処理する。",
+    "cost": "単発 O(N)、前処理済み区間 O(k)",
+    "tags": "lexicographic subsequence fixed length 辞書順最小 部分列 貪欲 単調スタック",
+    "statement": "列またはその指定区間に対して、ちょうど k 要素を順序を保って選んだときに、辞書順最小・最大になる位置列を求める。",
+    "cost_parts": [
+      {
+        "text": "単発 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、前処理済み区間 "
+      },
+      {
+        "text": "O(k)",
+        "tex": "O(k)"
+      }
+    ]
+  },
+  "daily/string/HammingMatching.hpp": {
+    "problem": "同長の連続部分列の不一致位置を求める。本文とパターンから、不一致が指定個数以下となる開始位置をすべて求める。",
+    "how": "HammingIndex で等長区間を比較し、hamming_matches で全整列を照合する。挿入・削除は扱わない。",
+    "cost": "1 対の上限付き照合 O(K+1)",
+    "tags": "hamming distance ハミング距離 k mismatch kangaroo LCE 不一致 置換 近似文字列検索",
+    "statement": "同長の連続部分列の不一致位置を求める。本文とパターンから、不一致が指定個数以下となる開始位置をすべて求める。",
+    "cost_parts": [
+      {
+        "text": "1 対の上限付き照合 "
+      },
+      {
+        "text": "O(K+1)",
+        "tex": "O(K+1)"
+      }
+    ]
   }
 }

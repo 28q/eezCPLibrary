@@ -1,0 +1,33 @@
+---
+title: 木のパス一括加算（木イモス）
+documentation_of: ../../daily/tree/TreePathDifference.hpp
+---
+
+木と重みつきパスの列に対し、各パスの重みを通過したすべての頂点または辺に加算し、最終値を求める。
+
+頂点・辺番号は 0 始まり。入力は根を指定した一つの無向木。頂点の値と辺の値は独立して管理する。
+
+## API
+
+- `TreePathDifference<T>(n,edges,root=0,zero=T{})`: 初期値は加法単位元 `zero`。型 `T` はコピー可能で `+=`、`-=` を持つ加法可換群。
+- `add_vertices(u,v,x)`: パス上の頂点すべてに $x$ を加算。両端も含む。
+- `add_edges(u,v,x)`: パス上の辺すべてに加算。$u=v$ なら辺はない。
+- `vertex_values()`、`edge_values()`: 頂点番号順・入力辺順の列を返す。呼び出しても記録済みの更新は消えない。
+
+固定幅整数では、差分の中間値と集計値がその型に収まる必要がある。
+
+## 計算量
+
+頂点数 $N$。構築と領域は $O(N)$。更新は最小共通祖先を求めるため $O(\log N)$、全値の集計は $O(N)$。
+`T` の加減算とコピーを定数時間とした計算量。
+
+```cpp
+#include "daily/tree/TreePathDifference.hpp"
+int main() {
+    std::vector<std::pair<int,int>> e = { {0,1}, {0,2} };
+    eez::daily::TreePathDifference<long long> d(3,e);
+    d.add_vertices(1,2,5);
+    d.add_edges(0,2,2);
+    return !(d.vertex_values()==std::vector<long long>{5,5,5} && d.edge_values()==std::vector<long long>{0,2});
+}
+```

@@ -33,6 +33,12 @@ class MinCostFlow {
             throw std::overflow_error("min-cost flow difference overflow");
         return a-b;
     }
+    // Evaluate a+b-c without rejecting cancellable intermediate overflow.
+    static Int reweight(Int a,Int b,Int c) {
+        if ((a<0)==(b<0) && (a<0)==(c<0))
+            return add(subtract(a,c),b);
+        return subtract(add(a,b),c);
+    }
     static Int product(Int d,Int n) {
         if (d<lo/n || d>hi/n) throw std::overflow_error("min-cost flow product overflow");
         return d*n;
@@ -104,7 +110,7 @@ public:
                 for (Id i:adj_[u]) {
                     auto [v,c,w]=arc_[i];
                     if (c==0) continue;
-                    Int nd=add(du,add(w,subtract(h[u],h[v])));
+                    Int nd=add(du,reweight(w,h[u],h[v]));
                     if (!d[v] || nd<*d[v]) { d[v]=nd; prev[v]=i; q.emplace(nd,v); }
                 }
             }

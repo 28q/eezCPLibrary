@@ -222,6 +222,15 @@ void costflow() {
     MinCostFlow cycle(3);
     cycle.add_edge(0,1,1,0); cycle.add_edge(2,2,1,-1);
     try { cycle.flow(0,1,1); assert(false); } catch (const std::invalid_argument&) {}
+    MinCostFlow exact(3);
+    auto e01=exact.add_edge(0,1,1,-inf);
+    auto e12=exact.add_edge(1,2,1,-1);
+    auto e02=exact.add_edge(0,2,1,-3);
+    auto first=exact.flow(0,2,1);
+    assert(first.flow==1 && first.cost==std::numeric_limits<ll>::min());
+    assert(exact.edge(e01).flow==1 && exact.edge(e12).flow==1 && exact.edge(e02).flow==0);
+    auto second=exact.flow(0,2,1);
+    assert(second.flow==1 && second.cost==-3 && exact.edge(e02).flow==1);
     MinCostFlow big(2);
     big.add_edge(0,1,2,inf);
     try { big.flow(0,1,2); assert(false); } catch (const std::overflow_error&) {}
