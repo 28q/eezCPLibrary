@@ -1,0 +1,25 @@
+name: Daily dynamic weighted range heavy hitters
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicRangeHeavyHitters.hpp'
+      - 'daily/data-structure/RegisteredFenwick2D.hpp'
+      - 'tests/daily_dynamic_range_heavy_hitters.cpp'
+      - '.github/workflows/daily-dynamic-range-heavy-hitters.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact weighted range majorities under edits
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_range_heavy_hitters.cpp -o /tmp/daily-dynamic-range-heavy-hitters
+          /tmp/daily-dynamic-range-heavy-hitters

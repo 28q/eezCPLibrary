@@ -1,0 +1,33 @@
+name: Daily exactly rounded binary64 sum
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-exact-binary64-sum.yml'
+      - 'daily/math/ExactBinary64Sum.hpp'
+      - 'docs/math/ExactBinary64Sum.md'
+      - 'tests/daily_exact_binary64_sum.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact dyadic oracle, cancellation, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_exact_binary64_sum.cpp -o /tmp/exact-sum-oracle
+          /tmp/exact-sum-oracle
+          printf '#include "daily/math/ExactBinary64Sum.hpp"\nint main(){}\n' >/tmp/exact-sum-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-sum-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/ExactBinary64Sum.md | sed '1d;$d' > /tmp/exact-sum-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/exact-sum-example.cpp -o /tmp/exact-sum-example
+          /tmp/exact-sum-example
