@@ -1,5 +1,5 @@
 ---
-title: 森の成分重量制約付き最小切断 (TreeMassPartition)
+title: 森の成分重量制約付き最小切断
 documentation_of: ../../daily/tree/TreeMassPartition.hpp
 ---
 
@@ -14,14 +14,15 @@ documentation_of: ../../daily/tree/TreeMassPartition.hpp
 ## API
 
 `partition_tree_mass(mass, edges, capacity)`: 頂点重量列、`MassCutEdge{u,v,cost}`、成分上限を受け取ります。
-`MassPartition{cost, cut_edges, component}` は最小切断費用、切断した辺の入力 ID、各頂点の成分番号です。
-上限を超える頂点があれば `nullopt`。重さや費用 $0$ も許します。
+戻り値は `optional<MassPartition>`。解の `cost`、`cut_edges`、`component` は最小切断費用、切断した辺の入力番号の昇順列、頂点ごとの成分番号です。
+一つでも重量が上限を超える頂点があれば `nullopt`。全頂点が上限以下なら、全辺を切れば必ず実現できます。
+重さや費用 $0$、空の森も許します。自己ループ・平行辺を含む森でない入力は例外です。
 辺費用の総和は `uint64_t` に収まる必要があります。擬多項式のため上限が小さい入力向けです。
 
 ## 計算量
 
-時間 $O(N(B+1)^2)$、領域 $O(N(B+1))$。
-頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+頂点数を $N$ として、$B>0$ では時間 $O(NB^2)$、領域 $O(NB)$。
+$B=0$ では、時間・領域とも $O(N)$。辺数は森なので $N$ 以下に抑えられます。
 
 ```cpp
 #include "daily/tree/TreeMassPartition.hpp"

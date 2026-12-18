@@ -5,7 +5,11 @@ documentation_of: ../../daily/tree/TreeDistanceMoments.hpp
 
 頂点に質量、辺に長さを持つ森に対し、各頂点から同じ成分の頂点への距離の冪を、相手の質量で重み付けして合計する。
 
-同じ連結成分だけを数える。辺の長さは非負。0 次の距離冪は距離が 0 でも 1。型は加減乗算ができ、長さと 0・1 を表せる環とする。整数型では中間値が型に収まること。
+頂点 $v$ の $k$ 次モーメントは、同じ連結成分 $C(v)$ にある頂点の重み $m_u$ を用いて
+$\sum_{u\in C(v)} m_u\,d(v,u)^k$ です。自身も含め、$k=0$ では距離 $0$ の冪も $1$ とします。
+
+辺長は非負。重みは負でも構いません。型は加減乗算ができ、長さと $0,1$ を表せる環とします。
+整数型では、累積値・二項係数・冪などの中間値も型に収まることが必要です。
 
 ## 問題例
 
@@ -13,7 +17,8 @@ documentation_of: ../../daily/tree/TreeDistanceMoments.hpp
 
 ## API
 
-`tree_distance_moments<Ring>(mass, edges, degree)` に `MomentTreeEdge{u,v,length}` の列を渡す。結果の `result[v][k]` は頂点 $v$ の $k$ 次モーメント。
+`tree_distance_moments<Ring>(mass, edges, degree)` に `MomentTreeEdge{u,v,length}` の列を渡す。明示した最高次数までを計算し、`result[v][k]` に $k$ 次モーメントを返します。
+入力の森が空なら結果も空です。
 
 ## 計算量
 

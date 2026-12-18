@@ -1,10 +1,10 @@
 ---
 title: 二重連結成分・関節点・1頂点削除後の連結性
-documentation_of: //daily/graph/BlockCutForest.hpp
+documentation_of: ../../daily/graph/BlockCutForest.hpp
 ---
 
-無向グラフの頂点二重連結成分と block-cut forest を構築します。
-並行辺を扱えますが、自己ループは受け付けません。孤立点も1頂点の成分として返します。
+無向グラフに対して、頂点二重連結成分と、指定した一頂点を除いた後の連結性を求める。
+平行辺は扱えますが、自己ループは受け付けません。孤立点は 1 頂点、橋は 2 頂点の成分になります。
 
 ## API
 
@@ -15,7 +15,8 @@ documentation_of: //daily/graph/BlockCutForest.hpp
 
 - `blocks()`：二重連結成分ごとの頂点列。列の順は未規定です。
 - `edge_blocks()`：入力した各辺に対して、その辺が含まれる成分の添字を返します。
-- `incidence_edges()`：元の頂点 v と、それを含む成分 i を `(v, n+i)` で表した森の辺列です。
+- `incidence_edges()`：元の頂点 $v$ と、それを含む成分 $i$ を `(v,n+i)` で結んだ森の辺列です。
+  関節点だけでなく、元グラフのすべての頂点を含む形式です。
 - `components()`：構築したグラフ全体の連結成分数。
 - `is_articulation(v)`：頂点 v の削除で連結成分数が増えるかを返します。
 - `components_without(v)`：頂点 v と接続辺を除いた残りのグラフ全体の連結成分数。
@@ -41,9 +42,9 @@ int main() {
 
 ## 計算量
 
-前処理・メモリは O(n+m) です。DFS を自前のスタックで行い、グラフの深さに比例する関数再帰は使いません。
-成分数・関節点は O(1)、森の辺列の生成は O(n+m) です。
-削除点 x の照会は O(log(deg(x)+2)) です。
+前処理時間・領域は $O(N+M)$。DFS は再帰を使いません。
+`components()`、`is_articulation`、`components_without` は $O(1)$。`incidence_edges()` は $O(N+M)$。
+`connected_without` は削除点 $x$ の次数を $d_x$ として $O(\log(d_x+2))$。
 `low[child] >= tin[x]` を満たす子の DFS 部分木は、x の削除でそれぞれ別の成分になります。
 部分木の区間を二分探索し、区間外の頂点は同じ残り側として判定します。
 
