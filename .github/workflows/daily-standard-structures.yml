@@ -1,0 +1,33 @@
+name: Daily basic data structures
+on:
+  push:
+    paths:
+      - 'daily/data-structure/**'
+      - 'tests/daily_standard_structures.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-*.test.cpp'
+      - '.github/workflows/daily-standard-structures.yml'
+  pull_request:
+    paths:
+      - 'daily/data-structure/**'
+      - 'tests/daily_standard_structures.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-*.test.cpp'
+      - '.github/workflows/daily-standard-structures.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile portable headers and run the independent state oracles
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_standard_structures.cpp -o /tmp/daily-basic
+          /tmp/daily-basic
+      - name: Compile the Library Checker entry points
+        run: |
+          for src in verify/verify-yosupo-ds/yosupo-daily-*.test.cpp; do
+            "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 "$src" -o "/tmp/$(basename "$src" .test.cpp)"
+          done

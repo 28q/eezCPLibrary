@@ -1,63 +1,45 @@
 ---
-title: UnionFind
+title: Union-Find（連結成分・サイズ・成分一覧）
 documentation_of: ../../daily/data-structure/UnionFind.hpp
 ---
 
-## 概要
+<!-- eez:problem-statement -->
 
-互いに素な集合を管理するデータ構造である。
-要素は$0$以上`size`未満の整数で表す。
+## 問題
 
-## 基本的な使い方
+頂点 $0,\ldots,N-1$ の無向グラフに対して、辺を追加しながら、二頂点の連結性や連結成分の大きさを求めます。
+
+## 制約（適用条件）
+
+- 辺の削除は扱いません。頂点は初めにすべて孤立しています。
+- $0\le N\le 2^{31}-1$。頂点の範囲検査は行いません。
+
+## API
+
+| 操作 | 返すもの |
+| --- | --- |
+| `UnionFind(n)` | 頂点 `n` 個の構造 |
+| `merge(u,v)` | 二成分を併合。新しく併合したときだけ `true` |
+| `same(u,v)` / `leader(v)` | 連結判定 / 現時点の代表元 |
+| `size(v)` / `component_count()` | 頂点 `v` の成分サイズ / 現在の成分数 |
+| `groups()` | 全成分の頂点列。各列は頂点昇順、列同士は最小頂点の昇順 |
+
+型名は従来どおり `::UnionFind` です。`eez::daily::UnionFind` でも名前を参照できます。
+代表元は併合によって変わります。探索時に経路を短縮します。
 
 ```cpp
-#include <cstdint>
-#include <vector>
-using namespace std;
-
 #include "daily/data-structure/UnionFind.hpp"
-
-UnionFind uf(5);
-uf.merge(0, 1);
-uf.merge(1, 2);
-
-bool connected = uf.same(0, 2);
+#include <cassert>
+int main() {
+    UnionFind uf(4);
+    assert(uf.merge(0, 1));
+    assert(!uf.merge(1, 0));
+    assert(uf.size(1) == 2 && uf.component_count() == 3);
+}
 ```
-
-このヘッダーは`vector`を修飾なしで用いるため、読み込み前に`<vector>`、`<cstdint>`、
-`using namespace std;`が必要である。
-
-## コンストラクタ
-
-```cpp
-explicit UnionFind(int n);
-```
-
-`n`個の要素を、それぞれ独立した集合として初期化する。
-
-## merge
-
-```cpp
-bool merge(int32_t x, int32_t y) noexcept;
-```
-
-`x`を含む集合と`y`を含む集合をサイズの大きい側へ併合する。
-新たに併合した場合は`true`、すでに同じ集合であった場合は`false`を返す。
-
-## same
-
-```cpp
-bool same(int32_t x, int32_t y) noexcept;
-```
-
-`x`と`y`が同じ集合に属する場合に`true`を返す。
-探索中に経路圧縮を行うため、オブジェクトの内部状態を変更する。
 
 ## 計算量
 
-- 構築：$O(N)$
-- `merge` / `same`：償却$O(\alpha(N))$
-- メモリ：$O(N)$
-
-$\alpha$は逆Ackermann関数である。
-添字の範囲検査は行わない。`0 <= x, y < N`が前提となる。
+- 構築・使用領域：$O(N)$。
+- `leader`・`same`・`merge`・`size`：償却 $O(\alpha(N))$。
+- `component_count`：$O(1)$。`groups`：償却 $O(N\alpha(N))$、出力 $O(N)$。

@@ -495,10 +495,10 @@
   },
   "daily/data-structure/UnionFind.hpp": {
     "problem": "道路を足すたびに 2 都市が行き来できるか判定したい",
-    "how": "都市を頂点とし、無向道路の追加で merge(u,v)、連結判定で same(u,v) を呼ぶ。",
-    "cost": "構築 O(N)、各操作は償却 O(α(N))",
-    "tags": "DSU Union Find 素集合データ構造 連結成分 連結判定 辺追加 uf",
-    "statement": "無向辺の追加と二頂点の照会に対し、その時点で二頂点が連結か判定する。",
+    "how": "merge(u,v) で併合し、same(u,v) で連結を判定。size は成分サイズ、component_count は成分数、groups は全成分を返す。",
+    "cost": "構築 O(N)、併合・連結・サイズは償却 O(α(N))、成分数 O(1)",
+    "tags": "DSU Union Find 素集合データ構造 連結成分 連結判定 辺追加 uf component_count leader groups 成分数 成分サイズ size",
+    "statement": "無向辺の追加に対し、二頂点の連結性や連結成分の大きさを求める。",
     "cost_parts": [
       {
         "text": "構築 "
@@ -508,13 +508,24 @@
         "tex": "\\mathrm{O}\\left(N\\right)"
       },
       {
-        "text": "、各操作は償却 "
+        "text": "、併合・連結・サイズは償却 "
       },
       {
         "text": "O(α(N))",
-        "tex": "\\mathrm{O}\\left(\\alpha (N)\\right)"
+        "tex": "\\mathrm{O}\\left(\\alpha(N)\\right)"
+      },
+      {
+        "text": "、成分数 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
       }
-    ]
+    ],
+    "search_how": "都市を頂点とし、無向道路の追加で merge(u,v)、連結判定で same(u,v) を呼ぶ。",
+    "examples": {
+      "unionfind": "verify/verify-yosupo-ds/yosupo-unionfind.test.cpp"
+    }
   },
   "daily/data-structure/UnionHistory.hpp": {
     "problem": "2 都市が初めてつながったのは何本目の道路か",
@@ -5112,5 +5123,187 @@
     "examples": {
       "tree_diameter": "verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp"
     }
+  },
+  "daily/data-structure/SlidingFoldQueue.hpp": {
+    "problem": "キューの末尾への追加と先頭の削除に対し、今の列を左から結合した値を求める。",
+    "how": "SlidingFoldQueue(identity,op) を使う。push、pop で両端を更新し、fold で先頭から順に集約する。",
+    "cost": "追加・削除は償却 O(1)、集約 O(1)",
+    "tags": "SWAG スライド区間集約 sliding window aggregation キュー queue aggregation 非可換 関数合成",
+    "examples": {
+      "queue_operate_all_composite": "verify/verify-yosupo-ds/yosupo-daily-queue-operate-all-composite.test.cpp"
+    },
+    "statement": "キューの末尾への追加と先頭の削除に対し、今の列を左から結合した値を求める。",
+    "cost_parts": [
+      {
+        "text": "追加・削除は償却 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
+      },
+      {
+        "text": "、集約 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/PotentialUnionFind.hpp": {
+    "problem": "相対関係を順に受け取り、矛盾の有無や二頂点間で確定した差を求める。",
+    "how": "impose(u,v,x) で A_u=A_v*x を追加し、矛盾した制約は採用しない。relation(u,v) は A_v^{-1}A_u。非可換群も扱う。",
+    "cost": "構築 O(N)、追加・照会は償却 O(α(N)) 回の群演算",
+    "tags": "重み付きUnionFind weighted dsu ポテンシャル 相対差 矛盾判定 連結成分 非可換群 relation",
+    "examples": {
+      "unionfind_with_potential": "verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp"
+    },
+    "statement": "相対関係を順に受け取り、矛盾の有無や二頂点間で確定した差を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、追加・照会は償却 "
+      },
+      {
+        "text": "O(α(N))",
+        "tex": "\\mathrm{O}\\left(\\alpha(N)\\right)"
+      },
+      {
+        "text": " 回の群演算"
+      }
+    ]
+  },
+  "daily/data-structure/RollbackUnionFind.hpp": {
+    "problem": "辺の追加と過去への巻き戻しに対し、各時点の連結性や成分数を求める。",
+    "how": "merge で連結し snapshot で深さを保存。rollback は成功した併合を取り消す。失敗した併合は履歴に記録しない。",
+    "cost": "併合・照会 O(log N)、1 回の取り消し O(1)",
+    "tags": "ロールバックDSU rollback union find 素集合 オフライン動的連結 巻き戻し 連結成分 サイズ snapshot undo",
+    "statement": "辺の追加と過去への巻き戻しに対し、各時点の連結性や成分数を求める。",
+    "cost_parts": [
+      {
+        "text": "併合・照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+      },
+      {
+        "text": "、1 回の取り消し "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/DualSegmentTree.hpp": {
+    "problem": "列への区間作用を時系列順に適用し、指定位置の値を求める。",
+    "how": "make_dual_segment_tree<F> で構築。apply で半開区間への作用、get で点の値、set で点を上書きする。区間積は不要。",
+    "cost": "構築 O(N)、区間作用・点取得・点代入 O(log N)",
+    "tags": "双対セグ木 dual segment tree 区間作用 一点取得 区間更新 点取得 アフィン",
+    "examples": {
+      "range_affine_point_get": "verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp"
+    },
+    "statement": "列への区間作用を時系列順に適用し、指定位置の値を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、区間作用・点取得・点代入 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/FenwickTree.hpp": {
+    "problem": "数列に点加算または区間加算を適用し、指定区間の和を求める。",
+    "how": "FenwickTree は add(i,x)、RangeFenwickTree は add(l,r,x)。sum(l,r) で照会し、点が非負なら FenwickTree の lower_bound で累積和を探索する。",
+    "cost": "構築 O(N)、更新・照会・探索 O(log N)",
+    "tags": "Fenwick BIT BIT木 二分累積和 点加算 区間加算 区間和 prefix sum kth",
+    "examples": {
+      "point_add_range_sum": "verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp"
+    },
+    "statement": "数列に点加算または区間加算を適用し、指定区間の和を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、更新・照会・探索 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/SegmentTree.hpp": {
+    "problem": "点の値が更新される列について、区間を左から結合した値や条件を満たす境界を求める。",
+    "how": "SegmentTree(a,identity,op) で構築。set で点を差し替え、fold で半開区間を集約。max_right、min_left は単調な述語による境界探索。",
+    "cost": "構築 O(N)、更新・集約・境界探索 O(log N)",
+    "tags": "セグ木 セグメント木 Segment Tree 点更新 区間積 非可換 max_right min_left 境界探索",
+    "examples": {
+      "point_set_range_composite": "verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp"
+    },
+    "statement": "点の値が更新される列について、区間を左から結合した値や条件を満たす境界を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、更新・集約・境界探索 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/LazySegmentTree.hpp": {
+    "problem": "列の各区間に写像を適用し、指定区間を左から結合した値を求める。",
+    "how": "make_lazy_segment_tree<F> に結合・作用・合成を渡す。apply で作用し、fold で集約。compose(newer,older) は古い作用の後に新しい作用。",
+    "cost": "構築 O(N)、区間更新・集約・境界探索 O(log N)",
+    "tags": "遅延セグ木 lazy segment tree 区間更新 区間積 アフィン 区間和 max_right min_left",
+    "examples": {
+      "range_affine_range_sum": "verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp"
+    },
+    "statement": "列の各区間に写像を適用し、指定区間を左から結合した値を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、区間更新・集約・境界探索 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+      }
+    ]
   }
 }

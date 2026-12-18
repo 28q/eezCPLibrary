@@ -1,63 +1,58 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
 #pragma once
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 
-#include<cstdint>
-#include<vector>
-using namespace std;
+struct UnionFind {
+    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}
 
-struct UnionFind{
-	private:
-	vector<int32_t> p;
-	public:
-	explicit UnionFind(uint32_t n) : p(n,-1){}
-	[[gnu::always_inline]]
-	inline bool same(int32_t x,int32_t y) noexcept{
-		int32_t* const __restrict__ p=this->p.data();
-		while(p[x]>=0){
-			const int32_t px=p[x];
-			if(p[px]>=0) p[x]=p[px];
-			x=px;
-		}
-		while(p[y]>=0){
-			const int32_t py=p[y];
-			if(p[py]>=0) p[y]=p[py];
-			y=py;
-		}
-		return x==y;
-	}
-	[[gnu::always_inline]]
-	inline bool merge(int32_t x,int32_t y) noexcept{
-		int32_t* const __restrict__ p=this->p.data();
-		for(;;){
-			const int32_t px=p[x];
-			if(px<0) break;
-			const int32_t ppx=p[px];
-			if(ppx<0){
-				x=px;
-				break;
-			}
-			p[x]=ppx;
-			x=ppx;
-		}
-		for(;;){
-			const int32_t py=p[y];
-			if(py<0) break;
-			const int32_t ppy=p[py];
-			if(ppy<0){
-				y=py;
-				break;
-			}
-			p[y]=ppy;
-			y=ppy;
-		}
-		if(x==y) return false;
-		if(p[x]>p[y]){
-			const int32_t t=x;
-			x=y;
-			y=t;
-		}
-		p[x]+=p[y];
-		p[y]=x;
-		return true;
-	}
+    std::int32_t leader(std::int32_t x) noexcept {
+        while (parent_[x] >= 0) {
+            const auto p = parent_[x];
+            if (parent_[p] >= 0) parent_[x] = parent_[p];
+            x = p;
+        }
+        return x;
+    }
+    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x) == leader(y); }
+    bool merge(std::int32_t x, std::int32_t y) noexcept {
+        x = leader(x); y = leader(y);
+        if (x == y) return false;
+        if (parent_[x] > parent_[y]) std::swap(x, y);
+        parent_[x] += parent_[y];
+        parent_[y] = x;
+        --components_;
+        return true;
+    }
+    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)]; }
+    std::uint32_t component_count() const noexcept { return components_; }
+
+    std::vector<std::vector<std::int32_t>> groups() {
+        std::vector<std::vector<std::int32_t>> result;
+        result.reserve(components_);
+        std::vector<std::int32_t> id(parent_.size(), -1);
+        for (std::int32_t v = 0; std::size_t(v) < parent_.size(); ++v) {
+            const auto r = leader(v);
+            if (id[r] < 0) {
+                id[r] = static_cast<std::int32_t>(result.size());
+                result.emplace_back().reserve(-parent_[r]);
+            }
+            result[id[r]].push_back(v);
+        }
+        return result;
+    }
+
+private:
+    static std::size_t checked(std::uint32_t n) {
+        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))
+            throw std::length_error("UnionFind size");
+        return n;
+    }
+    std::vector<std::int32_t> parent_;
+    std::uint32_t components_;
 };
+
+namespace eez::daily { using ::UnionFind; }
