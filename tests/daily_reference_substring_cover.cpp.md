@@ -3,8 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/string/ReferenceSubstringCover.hpp
-    title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
-      \u6700\u5C0F\u5206\u5272"
+    title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u9023\u7D9A\u533A\u9593\u306B\u3088\
+      \u308B\u6700\u5C0F\u5206\u5272"
   - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\

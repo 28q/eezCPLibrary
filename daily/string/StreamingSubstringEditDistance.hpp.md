@@ -98,10 +98,10 @@ title: "\u30B9\u30C8\u30EA\u30FC\u30E0\u672B\u5C3E\u306B\u4E00\u81F4\u3059\u308B
 
 ## API
 
-- `StreamingSubstringEditDistance(pattern, mode)`：既定の `StreamingEditMode::any_suffix` では入力の接尾部分列を自由に選ぶ。`entire_prefix` は入力済みの全体と比較する。
-- `push(byte)`：1バイト追加後の距離を返す。`distance()`：現在の距離。入力前はパターン長。
+- `StreamingSubstringEditDistance(pattern, mode)`：既定の `StreamingEditMode::any_suffix` では入力の連続した接尾辞（空も含む）を自由に選ぶ。`entire_prefix` は入力済みの全体と比較する。
+- `push(byte)`：1バイト追加後の距離を返す。`distance()`：現在の距離を `std::size_t` で返す。入力前はパターン長。空パターンなら `any_suffix` は常に $0$、`entire_prefix` は入力済みバイト数。
 - `reset()`：本文の状態を空に戻す。パターンは変わらない。
-- バイト単位で比較する。照合の開始位置や編集手順は返さない。
+- バイト単位で比較する。照合の開始位置や編集手順は返さない。`entire_prefix` では処理数が `SIZE_MAX` に達した後の追加が `std::length_error`。
 
 ~~~cpp
 #include "daily/string/StreamingSubstringEditDistance.hpp"
@@ -117,6 +117,6 @@ int main() {
 ## 計算量
 
 パターン長を $M$、異なるバイトの種類数を $A$、$W=\lceil M/64\rceil$ とする。
-構築時間 $O(M+(A+1)W)$、領域 $O((A+1)W)$ ワード。1バイト追加とリセットは $O(W)$。距離の参照と空パターンの操作は $O(1)$。
+構築時間 $O(1+M+(A+1)W)$、領域 $O(1+(A+1)W)$ ワード（バイト表は固定長）。1バイト追加とリセットは $O(1+W)$。距離の参照と空パターンの操作は $O(1)$。
 
 Myers のビットベクトル法で DP の隣接差分を保持する。入力のどこからでも照合を始める場合は、空パターンと入力済み全体を比較する境界値を常に0とする。

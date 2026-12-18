@@ -198,13 +198,13 @@ int main() {
 `eez::daily::AbsoluteGraphCenter(int n, std::vector<Edge> edges)`。
 頂点番号・辺 ID は 0 始まり、`Edge` のフィールドは
 `u, v, weight` です。重みは非負の `std::uint64_t` で、
-重み 0・平行辺・自己ループを許す。頂点数は正であること（空グラフには `std::invalid_argument`）。
+重み 0・平行辺・自己ループを許す。0 重みの辺と自己ループの内部は追加候補として調べない（端点で同等以上の解が得られる）。頂点数は正（違反は `std::invalid_argument`）、辺数は `INT_MAX` 以下。
 
 - `center(std::span<const int> terminals) const`:
   非空の頂点集合に対する絶対中心。`std::optional<Center>` を返し、
   指定頂点が異なる連結成分に分かれていれば `std::nullopt` です。
   同じ頂点を複数回指定しても結果は変わらない。空の指定は `std::invalid_argument`、範囲外の指定は `std::out_of_range`。
-  指定頂点が同じ成分にあれば、指定されていない成分が別にあっても中心を返す。
+  指定頂点が同じ成分にあれば、指定されていない成分が別にあっても中心を返す。頂点で最適半径を達成できれば、辺の内部にも同じ半径の点があっても頂点を返す。
 - `minimum_diameter_spanning_tree() const`:
   連結グラフの最小直径全域木。`Tree` には `center` と辺 ID の列
   `edges` が入り、木の直径は `center.twice_radius` です。
@@ -227,7 +227,7 @@ int main() {
 参考: [Hakimi](https://doi.org/10.1287/opre.12.3.450),
 [Hassin・Tamir](https://www.tau.ac.il/~hassin/diameter_95.pdf)。
 
-$N$ 頂点、$M$ 辺、重複込みの指定数 $P$、異なる指定頂点数 $K$ とする。
+$N$ 頂点、$M$ 辺、重複込みの指定数 $P$、異なる指定頂点数 $K$ とする。グラフ構築は時間・保持領域とも $O(N+M)$。以下は構築後に一回照会する費用で、重複を除くためのソート費用も含む。
 時間 $O(P\log(P+1)+K(N+M)\log(N+M+1)+NK\log(K+1)+MK)$、
 ピーク領域 $O(P+NK+N+M)$。全頂点の最小直径全域木では $P=K=N$ で、復元の最短路探索もこの上界に含む。GCC / Clang の非標準 128 bit 整数を使いますが、
 SIMD は不要です。

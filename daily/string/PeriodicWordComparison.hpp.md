@@ -77,8 +77,8 @@ title: "\u53CD\u5FA9\u3067\u8868\u3057\u305F2\u5217\u306E\u53B3\u5BC6\u306A\u8F9
 
 ## API
 
-- `eez::daily::compare_periodic_words(a,copies_a,b,copies_b)`： `{lcp,order}` を返す。比較値は $-1,0,1$。バイトは符号なしとして比較し、一方が接頭辞なら短い方が先。
-- 反復回数0や空ブロックは空列を表す。両方の展開長がそれぞれ `uint64_t` に収まること。ハッシュは使わない。
+- `eez::daily::compare_periodic_words(a,copies_a,b,copies_b)`： `{lcp,order}` を返す。比較値 `order` は、第1列が第2列より小さい・等しい・大きいとき、それぞれ $-1,0,1$。バイトは符号なしとして比較し、一方が接頭辞なら短い方が先。
+- 反復回数0や空ブロックは空列を表す。反復回数は符号なし64ビット。どちらかの展開長が同型に収まらない場合、相手が空でも `std::length_error`。ハッシュは使わない。
 
 ~~~cpp
 #include "daily/string/PeriodicWordComparison.hpp"

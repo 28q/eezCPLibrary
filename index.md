@@ -2674,8 +2674,8 @@ data:
         \u306B\u3059\u308B\u6539\u884C"
     - icon: ':warning:'
       path: daily/string/ReferenceSubstringCover.hpp
-      title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
-        \u6700\u5C0F\u5206\u5272"
+      title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u9023\u7D9A\u533A\u9593\u306B\u3088\
+        \u308B\u6700\u5C0F\u5206\u5272"
     - icon: ':warning:'
       path: daily/string/RegularSubstringProfile.hpp
       title: "DFA\u304C\u53D7\u7406\u3059\u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\

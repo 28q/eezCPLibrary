@@ -182,9 +182,9 @@ title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217
 
 ## API
 
-- `palindrome_range_counts(s,queries)`：列と0始まり半開区間の列を渡す。各区間の答えを入力順の `uint64_t` 列で返す。
+- `palindrome_range_counts(s,queries)`：列と0始まり半開区間の列を渡す。各区間の答えを入力順の `uint64_t` 列で返す。全クエリをまとめて処理する静的な API。
 - 列は `size()` と添字アクセスを持ち、要素は `==` で比較する。既に構築した `Manacher` を列の代わりに渡してもよい。
-- 空区間の答えは0。区間が不正なら例外。列長は $2^{31}-1$ 以下。
+- 空区間の答えは0。空区間も含めて $0\le l\le r\le N$ が必要で、違反は `std::out_of_range`。列長が $2^{31}-1$ を超えると `std::length_error`。
 
 ~~~cpp
 #include "daily/string/PalindromeRangeCounts.hpp"
@@ -199,6 +199,6 @@ int main() {
 
 ## 計算量
 
-列長を $N$、照会数を $Q$ として、時間 $O((N+Q)\log(N+2))$、追加領域 $O(N+Q)$。
+列長を $N$、照会数を $Q$ として、時間 $O(1+(N+Q)\log(N+2))$、追加領域 $O(1+N+Q)$。等値比較は定数時間とする。クエリが空でも長さ $N$ の列に対する走査は行う。
 
 Manacher の各半径を左半分では左端、右半分では右端で切る。完全な半径の和からの減少分を、事前にまとめた境界ごとに Fenwick 木で集計する。

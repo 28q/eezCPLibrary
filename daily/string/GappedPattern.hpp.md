@@ -173,9 +173,9 @@ title: "\u6587\u5B57\u30D6\u30ED\u30C3\u30AF\u3092\u6307\u5B9A\u7BC4\u56F2\u306E
 
 ## API
 
-- `eez::daily::GappedPattern<>(blocks,gaps)`：小文字英字版。任意バイトなら `ByteGappedPattern`。空でないブロックを1個以上渡し、各 `Gap{min,max}` は閉区間。
-- `analyze(text)`：最後のブロックの半開区間右端を、重複なしの昇順で `ends` に返す。構成できれば最も早く終わる配置1つを `earliest_ending` に返す。
-- 間隔は、前ブロックの半開区間の右端と次の左端との差。ブロックの外側には制約を課さない。
+- `eez::daily::GappedPattern<>(blocks,gaps)`：小文字英字版。任意バイトなら `ByteGappedPattern`。空でないブロックを $K\ge1$ 個と、ちょうど $K-1$ 個の `Gap{min,max}` を渡す。各間隔は非負の閉区間。ブロック不足、空ブロック、個数不一致、逆転した間隔は `std::invalid_argument`。
+- `analyze(text)`：最後のブロックの半開区間右端を、重複なしの昇順で `ends` に返す。最も早く終わる配置1つを `earliest_ending` に、ブロック順の半開区間の列で返す。一致がなければ `ends` は空、`earliest_ending` は `std::nullopt`。
+- 間隔は、前ブロックの半開区間の右端と次の左端との差。ブロックの外側には制約を課さない。小文字英字版ではブロック・テキストともに英小文字以外を含めると `std::invalid_argument`。
 
 ~~~cpp
 #include "daily/string/GappedPattern.hpp"
@@ -192,5 +192,5 @@ int main() {
 
 ## 計算量
 
-ブロック総長 $D$、文字種数 $\Sigma$、オートマトン状態数 $S$ に対して構築 $O(D+S\Sigma)$。
+ブロック総長 $D$、文字種数 $\Sigma$、オートマトン状態数 $S$ に対して構築時間 $O(D+S\Sigma)$、保持領域 $O(S\Sigma+K)$。
 テキスト長 $N$、一致イベント総数 $E$（同じ文字列が別のブロックにある場合は別々に数える）、ブロック数 $K$ に対して、1照会の時間 $O(N+E+K)$、追加空間 $O(E+K)$。

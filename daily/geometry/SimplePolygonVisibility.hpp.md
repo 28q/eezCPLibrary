@@ -234,9 +234,9 @@ title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048
 ## API
 
 - `eez::daily::simple_polygon_visibility(polygon,eye)`：整数頂点を周回順に渡す。時計回り・反時計回りとも可。終端に始点を繰り返さない。単純性は前提で検査しない。
-- 視点が厳密な内部にない場合、または頂点3個未満なら `nullopt`。
-- `boundary` は反時計回りの循環頂点列。各 `VisibilityRayHit` の正確な座標は $q+\mathrm{direction}\cdot\mathrm{numerator}/\mathrm{denominator}$。 `edge` はその点の乗る元の辺の始点番号。共線な中間頂点を含み得る。
-- `approximate_point(i)` と `approximate_area()` は `long double` の近似値。入力の各座標は $[-5\times10^8,5\times10^8]$。範囲外は `invalid_argument`。
+- 視点が境界上・外部にある場合、または頂点3個未満なら `std::nullopt`。ただし、その場合も座標範囲を先に検査する。
+- `boundary` は反時計回りの循環頂点列。`origin` は視点。各 `VisibilityRayHit` の正確な座標は $q+\mathrm{direction}\cdot\mathrm{numerator}/\mathrm{denominator}$。 比 `numerator/denominator` は正の分母を持つ既約分数。`edge` はその点の乗る入力辺の始点の 0-indexed 番号（最後の辺は末尾から先頭）。共線な中間頂点を含み得る。
+- `approximate_point(i)` と `approximate_area()` は `long double` の近似値。`approximate_point(i)` は境界列での 0-indexed 添字を取り、範囲外は `std::out_of_range`。入力の各座標は $[-5\times10^8,5\times10^8]$。範囲外は `invalid_argument`。
 
 ~~~cpp
 #include "daily/geometry/SimplePolygonVisibility.hpp"
