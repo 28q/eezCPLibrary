@@ -10,10 +10,10 @@ documentation_of: ../../daily/string/PackedBinaryHamming.hpp
 
 ## API
 
-- `eez::daily::PackedBinaryHamming(s)`：`'0'`・`'1'` の列で構築。 `PackedBinaryHamming(n,bit=false)` は初期値を揃える。
-- `get(i)`、`set(i,bit)`、`flip(i)`：1点の読み取り・更新。
-- `distance(l,other,r,len)`：この列の位置 $l$ と `other` の位置 $r$ から長さ `len` を比較。
-- `first_mismatch(l,other,r,len)` と `mismatches(l,other,r,len)`：最初の不一致位置、または全不一致位置。返す位置は区間先頭からの相対添字。最初の不一致がなければ `nullopt`。
+- `eez::daily::PackedBinaryHamming(s)`：`'0'`・`'1'` の列で構築。異なるバイトは `std::invalid_argument`。 `PackedBinaryHamming(n,bit=false)` は初期値を揃える。
+- `size()` は長さ。`get(i)`、`set(i,bit)`、`flip(i)` は0始まりで1点の読み取り・更新。範囲外は `std::out_of_range`。
+- `distance(l,other,r,len)`：この列の位置 $l$ と `other` の位置 $r$ から長さ `len` を比較。両方の区間が各列に収まること。長さ0なら各列の末尾も開始位置として使える。区間が範囲外なら `std::out_of_range`。64の倍数にそろえる必要はない。
+- `first_mismatch(l,other,r,len)` と `mismatches(l,other,r,len)`：最初の不一致位置、または全不一致位置。返す位置は区間先頭からの相対添字。最初の不一致がなければ `std::nullopt`。全不一致位置は相対添字の昇順で返す。
 
 ~~~cpp
 #include "daily/string/PackedBinaryHamming.hpp"
@@ -30,4 +30,4 @@ int main() {
 ## 計算量
 
 長さ $N$ の列を $O(\lceil N/64\rceil)$ ワードで保持する。点操作は $O(1)$。
-比較長 $L$ に対し距離と最初の不一致は $O(\lceil L/64\rceil+1)$、全列挙はその時間に不一致数を加えたもの。
+比較長 $L>0$ に対し距離と最初の不一致は最悪 $O(\lceil L/64\rceil)$ ワード演算、後者は不一致が見つかればそのワードで終了する。全列挙はこの時間に不一致数を加えたもの。$L=0$ は定数時間。

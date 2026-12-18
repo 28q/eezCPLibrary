@@ -12,9 +12,9 @@ documentation_of: ../../daily/graph/UnicyclicGraphDiameter.hpp
 ## API
 
 - `unicyclic_graph_diameter(n,edges)`: `TreeLengthEdge{u,v,length}` の列。頂点数と辺数が等しい連結無向グラフ。
-- `distance`: 最大の最短距離。`from`・`to`: それを達成する頂点 ID を昇順で返す。距離が同じなら組が辞書順最小。
+- `distance`: 最大の最短距離。`from`・`to`: それを達成する頂点 ID を昇順で返す。距離が同じなら組が辞書順最小。自己距離も候補なので、全頂点間の距離が $0$ なら $(0,0)$。
 - `vertices`・`edges`: 元の頂点 ID と入力辺 ID の順序付き最短経路。元と終点が同じ場合、頂点一つと辺なしの経路。
-- 長さ非負で総和は `int64_t` 以下。自己ループ一つの閉路、平行二辺の閉路、長さ 0 も扱う。
+- 長さは非負で、**全辺**の長さの総和が `int64_t` を超えると `std::overflow_error`。自己ループ一つの閉路、平行二辺の閉路、長さ $0$ も扱う。
 - 最長単純路ではなく、あくまで最短距離を全頂点対で最大化する。
 
 ## 計算量
