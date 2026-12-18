@@ -1,0 +1,24 @@
+name: Daily offline subarray multiset relations
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OfflineSubarrayMultisetRelations.hpp'
+      - 'tests/daily_offline_subarray_multiset_relations.cpp'
+      - '.github/workflows/daily-offline-subarray-multiset-relations.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact multiset comparisons and mismatch certificates
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_offline_subarray_multiset_relations.cpp -o /tmp/daily-offline-subarray-multiset-relations
+          /tmp/daily-offline-subarray-multiset-relations

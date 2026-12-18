@@ -1,0 +1,25 @@
+name: Daily static range distinct value ranks
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/StaticRangeDistinctValueIndex.hpp'
+      - 'daily/data-structure/StaticBitVector.hpp'
+      - 'tests/daily_static_range_distinct_value_index.cpp'
+      - '.github/workflows/daily-static-range-distinct-value-index.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check distinct-value ranks and leftmost witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_static_range_distinct_value_index.cpp -o /tmp/daily-static-range-distinct-value-index
+          /tmp/daily-static-range-distinct-value-index
