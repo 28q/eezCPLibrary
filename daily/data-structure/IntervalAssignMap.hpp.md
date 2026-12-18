@@ -1,0 +1,74 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_interval_majority_mo.cpp
+    title: tests/daily_interval_majority_mo.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/data-structure/IntervalAssignMap.hpp\"\n#include <cassert>\n\
+    #include <concepts>\n#include <functional>\n#include <iterator>\n#include <map>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Store only points where the\
+    \ value changes.\ntemplate<std::integral Int, class T, class Equal = std::equal_to<T>>\n\
+    class IntervalAssignMap {\n    T initial_;\n    std::map<Int, T> changes_;\n \
+    \   [[no_unique_address]] Equal equal_;\n\n    T before(typename std::map<Int,\
+    \ T>::const_iterator it) const {\n        return it == changes_.begin() ? initial_\
+    \ : std::prev(it)->second;\n    }\n\npublic:\n    explicit IntervalAssignMap(T\
+    \ initial, Equal eq = Equal{})\n        : initial_(std::move(initial)), equal_(std::move(eq))\
+    \ {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x)); }\n \
+    \   const std::map<Int, T>& changes() const { return changes_; }\n\n    void assign(Int\
+    \ l, Int r, T value) {\n        assert(l <= r);\n        if (l == r) return;\n\
+    \        auto first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n\
+    \        const T left = before(first), right = before(last);\n        auto hint\
+    \ = changes_.erase(first, last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
+    \ r, right);\n        if (!equal_(left, value)) changes_.emplace_hint(hint, l,\
+    \ std::move(value));\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <cassert>\n#include <concepts>\n#include <functional>\n\
+    #include <iterator>\n#include <map>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\n// Store only points where the value changes.\ntemplate<std::integral Int,\
+    \ class T, class Equal = std::equal_to<T>>\nclass IntervalAssignMap {\n    T initial_;\n\
+    \    std::map<Int, T> changes_;\n    [[no_unique_address]] Equal equal_;\n\n \
+    \   T before(typename std::map<Int, T>::const_iterator it) const {\n        return\
+    \ it == changes_.begin() ? initial_ : std::prev(it)->second;\n    }\n\npublic:\n\
+    \    explicit IntervalAssignMap(T initial, Equal eq = Equal{})\n        : initial_(std::move(initial)),\
+    \ equal_(std::move(eq)) {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x));\
+    \ }\n    const std::map<Int, T>& changes() const { return changes_; }\n\n    void\
+    \ assign(Int l, Int r, T value) {\n        assert(l <= r);\n        if (l == r)\
+    \ return;\n        auto first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n\
+    \        const T left = before(first), right = before(last);\n        auto hint\
+    \ = changes_.erase(first, last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
+    \ r, right);\n        if (!equal_(left, value)) changes_.emplace_hint(hint, l,\
+    \ std::move(value));\n    }\n};\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/data-structure/IntervalAssignMap.hpp
+  requiredBy:
+  - tests/daily_interval_majority_mo.cpp
+  timestamp: '2026-12-19 00:38:28+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/data-structure/IntervalAssignMap.hpp
+layout: document
+title: "\u533A\u9593\u4EE3\u5165\u3068\u5024\u306E\u5909\u5316\u70B9"
+---
+
+整数座標上で値が一定の状態から始め、区間 $[l,r)$ への上書きを行う。
+現在の各点の値と、値が変化する座標を求める。
+
+## API
+
+- `IntervalAssignMap<Int,T>(initial)`：全座標で同じ初期値。
+- `assign(l,r,value)`：半開区間を上書き。$l\le r$ が必要で、空区間には効果がありません。
+- `get(x)`：点の現在値。`changes()`：変化点とその右側の値を保持する順序付きマップへの定数参照。
+- 第3テンプレート引数に値の同値判定を指定できます。同値な隣接区間は統合し、同値類の代表を保持します。
+
+座標の加減算は行いません。右端を含まないため、座標型の最大値にも代入するには、より広い型を選びます。
+
+## 計算量
+
+変化点数を $M$、更新で除く変化点数を $K$ として、照会 $O(\log(M+1))$、更新 $O(\log(M+1)+K)$、領域 $O(M)$。

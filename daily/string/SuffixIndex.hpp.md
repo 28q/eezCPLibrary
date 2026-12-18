@@ -2,6 +2,21 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/string/DistinctSubstringIndex.hpp
+    title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
+      \u8F9E\u66F8\u9806\u9806\u4F4D"
+  - icon: ':warning:'
+    path: daily/string/HammingMatching.hpp
+    title: "\u4E0D\u4E00\u81F4\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u90E8\u5206\u6587\
+      \u5B57\u5217\u7167\u5408"
+  - icon: ':warning:'
+    path: daily/string/LZFactorization.hpp
+    title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
+  - icon: ':heavy_check_mark:'
+    path: daily/string/MultiStringCommonSubstring.hpp
+    title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
+      \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
@@ -10,6 +25,16 @@ data:
     path: daily/string/Runs.hpp
     title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
       \ Lyndon \u63A5\u982D\u8F9E"
+  - icon: ':warning:'
+    path: daily/string/UniqueSubstringIndex.hpp
+    title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
+      \u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_string_matching.cpp
+    title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/daily_substring_queries.cpp
+    title: tests/daily_substring_queries.cpp
   - icon: ':warning:'
     path: tests/periodic_substring_queries.cpp
     title: tests/periodic_substring_queries.cpp
@@ -23,6 +48,12 @@ data:
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
+    title: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
+    title: verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
     title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
@@ -197,9 +228,16 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
+  - daily/string/DistinctSubstringIndex.hpp
+  - daily/string/HammingMatching.hpp
   - daily/string/PeriodicSubstringQueries.hpp
+  - daily/string/MultiStringCommonSubstring.hpp
+  - daily/string/UniqueSubstringIndex.hpp
+  - daily/string/LZFactorization.hpp
   - daily/string/Runs.hpp
+  - tests/daily_substring_queries.cpp
   - tests/suffix_index.cpp
+  - tests/daily_string_matching.cpp
   - tests/periodic_substring_queries_example.cpp
   - tests/periodic_substring_queries.cpp
   - tests/runs.cpp
@@ -208,6 +246,8 @@ data:
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
+  - verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
+  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
 title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\u8F9E\

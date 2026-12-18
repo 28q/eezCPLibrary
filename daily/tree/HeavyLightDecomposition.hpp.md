@@ -17,11 +17,18 @@ data:
     title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
       \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
   - icon: ':warning:'
+    path: daily/tree/TreePathDifference.hpp
+    title: "\u6728\u306E\u30D1\u30B9\u4E00\u62EC\u52A0\u7B97\uFF08\u6728\u30A4\u30E2\
+      \u30B9\uFF09"
+  - icon: ':warning:'
     path: daily/tree/VirtualForest.hpp
     title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/daily_structured_graph.cpp
+    title: tests/daily_structured_graph.cpp
   - icon: ':warning:'
     path: tests/directed_vertex_failure_scc.cpp
     title: tests/directed_vertex_failure_scc.cpp
@@ -200,6 +207,7 @@ data:
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
   - daily/tree/VirtualForest.hpp
+  - daily/tree/TreePathDifference.hpp
   - daily/tree/TreePathCoverageIndex.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
@@ -214,6 +222,7 @@ data:
   - tests/cactus_path_fold.cpp
   - tests/virtual_forest.cpp
   - tests/spanning_forest_sensitivity.cpp
+  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

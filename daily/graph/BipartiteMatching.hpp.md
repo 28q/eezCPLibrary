@@ -1,0 +1,192 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/BipartiteEdgeColoring.hpp
+    title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
+      \u8272"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/BipartiteMatchingAnalysis.hpp
+    title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
+      \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
+  - icon: ':warning:'
+    path: daily/graph/DAGPathCover.hpp
+    title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
+  - icon: ':warning:'
+    path: tests/bipartite_edge_coloring.cpp
+    title: tests/bipartite_edge_coloring.cpp
+  - icon: ':warning:'
+    path: tests/bipartite_matching_analysis.cpp
+    title: tests/bipartite_matching_analysis.cpp
+  - icon: ':warning:'
+    path: tests/daily_constructive_graph.cpp
+    title: tests/daily_constructive_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_toolbox.cpp
+    title: tests/daily_graph_toolbox.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library:\
+    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n  \
+    \  // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
+    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
+    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
+    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
+    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
+    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
+    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
+    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
+    invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
+    \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
+    \ cursor(nl);\n    // Hopcroft-Karp; find the shortest augmenting length in left-vertex\
+    \ layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n \
+    \       queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
+    \        int limit=inf;\n        for(std::size_t i=0;i<queue.size();++i) {\n \
+    \           int u=queue[i];\n            if(dist[u]>=limit) break;\n         \
+    \   for(int id:adj[u]) {\n                int other=right[edges[id].second];\n\
+    \                if(other==-1) limit=dist[u]+1;\n                else {\n    \
+    \                int w=edges[other].first;\n                    if(dist[w]==inf)\
+    \ {dist[w]=dist[u]+1;queue.push_back(w);}\n                }\n            }\n\
+    \        }\n        if(limit==inf) break;\n        std::fill(cursor.begin(),cursor.end(),0);\n\
+    \        for(int start=0;start<nl;++start) if(left[start]==-1 && dist[start]==0)\
+    \ {\n            stack.clear(); path.clear(); stack.push_back(start);\n      \
+    \      while(!stack.empty()) {\n                int u=stack.back();\n        \
+    \        if(cursor[u]==adj[u].size()) {\n                    dist[u]=inf;\n  \
+    \                  stack.pop_back();\n                    if(!path.empty()) path.pop_back();\n\
+    \                    continue;\n                }\n                int id=adj[u][cursor[u]++],\
+    \ other=right[edges[id].second];\n                if(other==-1) {\n          \
+    \          if(dist[u]+1!=limit) continue;\n                    path.push_back(id);\n\
+    \                    for(int e:path) {\n                        auto [a,b]=edges[e];\n\
+    \                        left[a]=right[b]=e;\n                    }\n        \
+    \            break;\n                }\n                const int w=edges[other].first;\n\
+    \                if(dist[u]+1<limit && dist[w]==dist[u]+1) {\n               \
+    \     path.push_back(id);\n                    stack.push_back(w);\n         \
+    \       }\n            }\n        }\n    }\n\n    // From free left vertices,\
+    \ traverse unmatched L->R and matched R->L arcs.\n    std::vector<bool> reach_l(nl),\
+    \ reach_r(nr);\n    queue.clear();\n    for (int u=0;u<nl;++u) if (left[u]==-1)\
+    \ {\n        reach_l[u]=true;\n        queue.push_back(u);\n    }\n    for (std::size_t\
+    \ i=0;i<queue.size();++i) {\n        int u=queue[i];\n        for (int e:adj[u])\
+    \ {\n            int v=edges[e].second;\n            if (e==left[u] || reach_r[v])\
+    \ continue;\n            reach_r[v]=true;\n            if (right[v]!=-1) {\n \
+    \               int w=edges[right[v]].first;\n                if (!reach_l[w])\
+    \ { reach_l[w]=true; queue.push_back(w); }\n            }\n        }\n    }\n\
+    \    BipartiteMatching result{std::move(left), std::move(right), {}, {}, {}};\n\
+    \    for (int u=0;u<nl;++u) {\n        if (result.left_edge[u]!=-1) result.edge_ids.push_back(result.left_edge[u]);\n\
+    \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
+    \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
+    }\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
+    invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
+    \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
+    \ cursor(nl);\n    // Hopcroft-Karp; find the shortest augmenting length in left-vertex\
+    \ layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n \
+    \       queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
+    \        int limit=inf;\n        for(std::size_t i=0;i<queue.size();++i) {\n \
+    \           int u=queue[i];\n            if(dist[u]>=limit) break;\n         \
+    \   for(int id:adj[u]) {\n                int other=right[edges[id].second];\n\
+    \                if(other==-1) limit=dist[u]+1;\n                else {\n    \
+    \                int w=edges[other].first;\n                    if(dist[w]==inf)\
+    \ {dist[w]=dist[u]+1;queue.push_back(w);}\n                }\n            }\n\
+    \        }\n        if(limit==inf) break;\n        std::fill(cursor.begin(),cursor.end(),0);\n\
+    \        for(int start=0;start<nl;++start) if(left[start]==-1 && dist[start]==0)\
+    \ {\n            stack.clear(); path.clear(); stack.push_back(start);\n      \
+    \      while(!stack.empty()) {\n                int u=stack.back();\n        \
+    \        if(cursor[u]==adj[u].size()) {\n                    dist[u]=inf;\n  \
+    \                  stack.pop_back();\n                    if(!path.empty()) path.pop_back();\n\
+    \                    continue;\n                }\n                int id=adj[u][cursor[u]++],\
+    \ other=right[edges[id].second];\n                if(other==-1) {\n          \
+    \          if(dist[u]+1!=limit) continue;\n                    path.push_back(id);\n\
+    \                    for(int e:path) {\n                        auto [a,b]=edges[e];\n\
+    \                        left[a]=right[b]=e;\n                    }\n        \
+    \            break;\n                }\n                const int w=edges[other].first;\n\
+    \                if(dist[u]+1<limit && dist[w]==dist[u]+1) {\n               \
+    \     path.push_back(id);\n                    stack.push_back(w);\n         \
+    \       }\n            }\n        }\n    }\n\n    // From free left vertices,\
+    \ traverse unmatched L->R and matched R->L arcs.\n    std::vector<bool> reach_l(nl),\
+    \ reach_r(nr);\n    queue.clear();\n    for (int u=0;u<nl;++u) if (left[u]==-1)\
+    \ {\n        reach_l[u]=true;\n        queue.push_back(u);\n    }\n    for (std::size_t\
+    \ i=0;i<queue.size();++i) {\n        int u=queue[i];\n        for (int e:adj[u])\
+    \ {\n            int v=edges[e].second;\n            if (e==left[u] || reach_r[v])\
+    \ continue;\n            reach_r[v]=true;\n            if (right[v]!=-1) {\n \
+    \               int w=edges[right[v]].first;\n                if (!reach_l[w])\
+    \ { reach_l[w]=true; queue.push_back(w); }\n            }\n        }\n    }\n\
+    \    BipartiteMatching result{std::move(left), std::move(right), {}, {}, {}};\n\
+    \    for (int u=0;u<nl;++u) {\n        if (result.left_edge[u]!=-1) result.edge_ids.push_back(result.left_edge[u]);\n\
+    \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
+    \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
+    }\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/BipartiteMatching.hpp
+  requiredBy:
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/BipartiteMatchingAnalysis.hpp
+  - daily/graph/BipartiteEdgeColoring.hpp
+  - tests/daily_constructive_graph.cpp
+  - tests/bipartite_edge_coloring.cpp
+  - tests/daily_graph_toolbox.cpp
+  - tests/bipartite_matching_analysis.cpp
+  timestamp: '2026-12-19 00:27:38+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
+  - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+documentation_of: daily/graph/BipartiteMatching.hpp
+layout: document
+title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\u9802\
+  \u70B9\u88AB\u8986"
+---
+
+左右の頂点集合と辺の列に対し、辺数が最大のマッチングと、全辺の少なくとも一端を含む最小の頂点集合を求める。
+
+左右それぞれ 0 始まり。平行辺を許し、辺番号は入力の添字とする。
+
+## API
+
+`bipartite_matching(nl,nr,edges)` に `(左,右)` の辺を渡す。返り値:
+
+- `edge_ids`: 最大マッチングを構成する入力辺の番号。
+- `left_edge[u]`、`right_edge[v]`: マッチした辺の番号。対応する辺がない場合は `-1`。
+- `left_cover`、`right_cover`: 最小頂点被覆に含まれる左右それぞれの頂点番号。
+
+各辺が最大マッチングに使われ得るかまで調べるには `BipartiteMatchingAnalysis` を使う。
+
+## 計算量
+
+左右の総頂点数を $N$、辺数を $M$ とする。
+Hopcroft–Karp 法で時間 $O((N+M)\sqrt{N})$、領域 $O(N+M)$。最大マッチング後の交互パス探索から、最小頂点被覆を得る。
+
+```cpp
+#include "daily/graph/BipartiteMatching.hpp"
+int main() {
+    std::vector<std::pair<int,int>> e = { {0,0}, {0,1}, {1,0} };
+    auto r = eez::daily::bipartite_matching(2,2,e);
+    return !(r.edge_ids.size()==2 && r.left_cover.size()+r.right_cover.size()==2);
+}
+```

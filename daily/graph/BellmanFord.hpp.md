@@ -5,6 +5,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_toolbox.cpp
+    title: tests/daily_graph_toolbox.cpp
+  - icon: ':warning:'
+    path: tests/daily_structured_graph.cpp
+    title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -98,7 +104,9 @@ data:
   isVerificationFile: false
   path: daily/graph/BellmanFord.hpp
   requiredBy:
+  - tests/daily_graph_toolbox.cpp
   - tests/daily_classic_graph.cpp
+  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

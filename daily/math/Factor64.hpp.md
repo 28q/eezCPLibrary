@@ -27,6 +27,9 @@ data:
     path: tests/composite_binomial.cpp
     title: tests/composite_binomial.cpp
   - icon: ':warning:'
+    path: tests/daily_exact_math.cpp
+    title: tests/daily_exact_math.cpp
+  - icon: ':warning:'
     path: tests/divisor_convolution.cpp
     title: tests/divisor_convolution.cpp
   - icon: ':warning:'
@@ -66,6 +69,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
     title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
+    title: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
@@ -196,6 +202,7 @@ data:
   - daily/math/PrimeKthRootCosets.hpp
   - daily/math/CompositeBinomial.hpp
   - daily/convolution/DivisorConvolution.hpp
+  - tests/daily_exact_math.cpp
   - tests/prime_kth_root_cosets.cpp
   - tests/sum_two_squares.cpp
   - tests/divisor_convolution.cpp
@@ -216,6 +223,7 @@ data:
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

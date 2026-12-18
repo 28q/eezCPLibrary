@@ -1,0 +1,189 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/string/weighted_aho_corasick.hpp
+    title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
+  - icon: ':warning:'
+    path: tests/daily_string_matching.cpp
+    title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/weighted_aho_corasick.cpp
+    title: tests/weighted_aho_corasick.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
+    title: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
+    );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
+    \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
+    \ {\n        for (const std::string_view p : patterns) {\n            int v =\
+    \ 0;\n            for (char c : p) {\n                const auto x = letter(c);\n\
+    \                if (!nodes_[v].next[x]) {\n                    if (nodes_.size()\
+    \ >= Size(std::numeric_limits<int>::max()))\n                        throw std::length_error(\"\
+    too many automaton states\");\n                    nodes_[v].next[x] = states();\n\
+    \                    nodes_.emplace_back();\n                    nodes_.back().parent\
+    \ = v;\n                }\n                v = nodes_[v].next[x];\n          \
+    \  }\n            next_id_.push_back(nodes_[v].ids);\n            nodes_[v].ids\
+    \ = terminals_.size();\n            terminals_.push_back(v);\n            lengths_.push_back(p.size());\n\
+    \        }\n        for (int u : nodes_[0].next) if (u) bfs_.push_back(u);\n \
+    \       for (Size i = 1; i < bfs_.size(); ++i) {\n            const auto v = bfs_[i],\
+    \ f = nodes_[v].failure;\n            nodes_[v].output = nodes_[f].ids == none\
+    \ ? nodes_[f].output : f;\n            for (Size x = 0; x < Sigma; ++x) {\n  \
+    \              const int u = nodes_[v].next[x], w = nodes_[f].next[x];\n     \
+    \           if (!u) nodes_[v].next[x] = w;\n                else {\n         \
+    \           nodes_[u].failure = w;\n                    bfs_.push_back(u);\n \
+    \               }\n            }\n        }\n    }\n\n    int states() const {\
+    \ return static_cast<int>(nodes_.size()); }\n    int advance(int v, char c) const\
+    \ { check(v); return nodes_[v].next[letter(c)]; }\n    int parent(int v) const\
+    \ { check(v); return nodes_[v].parent; }\n    int failure(int v) const { check(v);\
+    \ return nodes_[v].failure; }\n    int terminal_state(Size id) const { return\
+    \ terminals_.at(id); }\n    const std::vector<int>& bfs_order() const { return\
+    \ bfs_; }\n\n    template<class Visit>\n    void for_each_output(int v, Visit&&\
+    \ visit) const {\n        check(v);\n        for (; v >= 0; v = nodes_[v].output)\n\
+    \            for (auto id = nodes_[v].ids; id != none; id = next_id_[id]) visit(id);\n\
+    \    }\n\n    template<class Visit>\n    void for_each_match(std::string_view\
+    \ text, Visit&& visit) const {\n        int v = 0;\n        Size r = 0;\n    \
+    \    auto output = [&](Size id) { visit(id, r - lengths_[id], r); };\n       \
+    \ for_each_output(v, output);\n        for (char c : text) {\n            ++r;\n\
+    \            v = advance(v, c);\n            for_each_output(v, output);\n   \
+    \     }\n    }\n\n    std::vector<Size> occurrence_counts(std::string_view text)\
+    \ const {\n        std::vector<Size> sum(nodes_.size());\n        int v = 0;\n\
+    \        ++sum[0];\n        for (char c : text) {\n            v = advance(v,\
+    \ c);\n            ++sum[v];\n        }\n        for (Size i = bfs_.size(); i\
+    \ > 1; --i) {\n            const auto u = bfs_[i - 1];\n            sum[nodes_[u].failure]\
+    \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
+    \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
+    \    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
+    \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
+    );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
+    \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
+    \ {\n        for (const std::string_view p : patterns) {\n            int v =\
+    \ 0;\n            for (char c : p) {\n                const auto x = letter(c);\n\
+    \                if (!nodes_[v].next[x]) {\n                    if (nodes_.size()\
+    \ >= Size(std::numeric_limits<int>::max()))\n                        throw std::length_error(\"\
+    too many automaton states\");\n                    nodes_[v].next[x] = states();\n\
+    \                    nodes_.emplace_back();\n                    nodes_.back().parent\
+    \ = v;\n                }\n                v = nodes_[v].next[x];\n          \
+    \  }\n            next_id_.push_back(nodes_[v].ids);\n            nodes_[v].ids\
+    \ = terminals_.size();\n            terminals_.push_back(v);\n            lengths_.push_back(p.size());\n\
+    \        }\n        for (int u : nodes_[0].next) if (u) bfs_.push_back(u);\n \
+    \       for (Size i = 1; i < bfs_.size(); ++i) {\n            const auto v = bfs_[i],\
+    \ f = nodes_[v].failure;\n            nodes_[v].output = nodes_[f].ids == none\
+    \ ? nodes_[f].output : f;\n            for (Size x = 0; x < Sigma; ++x) {\n  \
+    \              const int u = nodes_[v].next[x], w = nodes_[f].next[x];\n     \
+    \           if (!u) nodes_[v].next[x] = w;\n                else {\n         \
+    \           nodes_[u].failure = w;\n                    bfs_.push_back(u);\n \
+    \               }\n            }\n        }\n    }\n\n    int states() const {\
+    \ return static_cast<int>(nodes_.size()); }\n    int advance(int v, char c) const\
+    \ { check(v); return nodes_[v].next[letter(c)]; }\n    int parent(int v) const\
+    \ { check(v); return nodes_[v].parent; }\n    int failure(int v) const { check(v);\
+    \ return nodes_[v].failure; }\n    int terminal_state(Size id) const { return\
+    \ terminals_.at(id); }\n    const std::vector<int>& bfs_order() const { return\
+    \ bfs_; }\n\n    template<class Visit>\n    void for_each_output(int v, Visit&&\
+    \ visit) const {\n        check(v);\n        for (; v >= 0; v = nodes_[v].output)\n\
+    \            for (auto id = nodes_[v].ids; id != none; id = next_id_[id]) visit(id);\n\
+    \    }\n\n    template<class Visit>\n    void for_each_match(std::string_view\
+    \ text, Visit&& visit) const {\n        int v = 0;\n        Size r = 0;\n    \
+    \    auto output = [&](Size id) { visit(id, r - lengths_[id], r); };\n       \
+    \ for_each_output(v, output);\n        for (char c : text) {\n            ++r;\n\
+    \            v = advance(v, c);\n            for_each_output(v, output);\n   \
+    \     }\n    }\n\n    std::vector<Size> occurrence_counts(std::string_view text)\
+    \ const {\n        std::vector<Size> sum(nodes_.size());\n        int v = 0;\n\
+    \        ++sum[0];\n        for (char c : text) {\n            v = advance(v,\
+    \ c);\n            ++sum[v];\n        }\n        for (Size i = bfs_.size(); i\
+    \ > 1; --i) {\n            const auto u = bfs_[i - 1];\n            sum[nodes_[u].failure]\
+    \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
+    \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
+    \    }\n};\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/string/AhoCorasick.hpp
+  requiredBy:
+  - daily/string/weighted_aho_corasick.hpp
+  - tests/daily_string_matching.cpp
+  - tests/weighted_aho_corasick.cpp
+  timestamp: '2026-12-19 00:36:16+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
+documentation_of: daily/string/AhoCorasick.hpp
+layout: document
+title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013Corasick\uFF09"
+---
+
+## 問題
+
+パターン列 $P_0,\ldots,P_{Q-1}$ と文字列 $S$ に対して、各パターンと等しい連続区間をすべて求める。
+区間の重なりを許す。同じパターンが複数回登録された場合も、ID ごとに結果を求める。
+
+## API
+
+名前空間は `eez::daily`。
+
+- `AhoCorasick<>(patterns)`：英小文字の固定辞書を登録する。空パターンも登録でき、全境界に 1 回ずつ現れる。
+- `occurrence_counts(text)`：パターン ID ごとの出現回数。出現位置を列挙せずに数える。
+- `for_each_match(text, visit)`：出現ごとに `visit(id,l,r)` を呼ぶ。区間は $[l,r)$、右端の昇順。同じ右端での順番は指定しない。
+- `advance(state,c)`：状態遷移。`for_each_output(state,visit)`：その状態で終わるパターン ID を列挙する。分割入力を扱う際は状態を引き継げる。
+- `states()` / `parent(v)` / `failure(v)` / `terminal_state(id)`：状態数、トライの親、失敗リンク、パターン終端。根は $0$。
+- `AhoCorasick<Sigma,Alphabet>` で別の文字集合も扱える。`Alphabet(c)` は `0..Sigma-1` の値を返す。入力範囲外の値は例外。
+
+~~~cpp
+#include "daily/string/AhoCorasick.hpp"
+#include <cassert>
+#include <string_view>
+#include <vector>
+int main() {
+    const eez::daily::AhoCorasick<> ac(std::vector<std::string_view>{"aba", "ba", ""});
+    const auto count = ac.occurrence_counts("ababa");
+    assert((count == std::vector<std::size_t>{2, 2, 6}));
+    int state = ac.advance(ac.advance(0, 'b'), 'a');
+    assert(state == ac.terminal_state(1));
+}
+~~~
+
+## 計算量
+
+$P$ をパターン長の総和、$V$ を状態数、$\Sigma$ を文字集合サイズ、$N$ を本文長とする。
+
+- 構築は時間 $O(P+Q+\Sigma V)$、空間 $O(\Sigma V+Q)$。
+- 出現回数は時間 $O(N+V+Q)$。全列挙は時間 $O(N+Z)$（$Z$ は出現数）。
+- 遷移は $O(1)$。頻繁な重み更新と合計値取得には [重み付き版](weighted_aho_corasick.md) を使う。
+
+## 検証
+
+[Library Checker: Aho-Corasick](https://judge.yosupo.jp/problem/aho_corasick) で状態番号・親・失敗リンクを照合。
+出現列挙と回数は独立の直接探索で確認。

@@ -1,0 +1,137 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/geometry/ConvexEnclosingStrip.hpp
+    title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
+      \u884C\u5E2F"
+  - icon: ':heavy_check_mark:'
+    path: daily/geometry/ConvexHull.hpp
+    title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
+  - icon: ':warning:'
+    path: daily/geometry/FixedRadiusDisk.hpp
+    title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E\
+      \u6700\u5927\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/geometry/GridMetricDiameter.hpp
+    title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u30FB\u30C1\u30A7\u30D3\u30B7\u30A7\
+      \u30D5\u8DDD\u96E2\u306E\u76F4\u5F84"
+  - icon: ':warning:'
+    path: daily/geometry/GridNeighborhood.hpp
+    title: "\u52D5\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u5217\u6319"
+  - icon: ':warning:'
+    path: daily/geometry/PointKdTree.hpp
+    title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
+      \u5F62\u691C\u7D22"
+  - icon: ':heavy_check_mark:'
+    path: daily/geometry/PointSetDiameter.hpp
+    title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
+  - icon: ':warning:'
+    path: daily/geometry/SegmentBoxClip.hpp
+    title: "\u76F4\u7DDA\u30FB\u534A\u76F4\u7DDA\u30FB\u7DDA\u5206\u306E\u9577\u65B9\
+      \u5F62\u5185\u533A\u9593"
+  - icon: ':warning:'
+    path: daily/geometry/SimplePolygon.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u9762\u7A4D\u3068\u5185\u5916\u5224\
+      \u5B9A"
+  - icon: ':warning:'
+    path: tests/daily_geometric_search.cpp
+    title: tests/daily_geometric_search.cpp
+  - icon: ':warning:'
+    path: tests/daily_geometry_basics.cpp
+    title: tests/daily_geometry_basics.cpp
+  - icon: ':warning:'
+    path: tests/daily_geometry_metrics.cpp
+    title: tests/daily_geometry_metrics.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
+    title: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
+    title: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
+    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <compare>\n#include <cstdint>\n\
+    \nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct\
+    \ IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
+    \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
+    \ IntPoint b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y)\
+    \ * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint\
+    \ c) {\n    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr\
+    \ bool on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b,\
+    \ p) == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
+    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
+    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
+    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
+    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
+    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
+    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
+    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
+    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
+    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
+    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
+    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
+    \n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/geometry/IntegerGeometry.hpp
+  requiredBy:
+  - daily/geometry/SegmentBoxClip.hpp
+  - daily/geometry/PointKdTree.hpp
+  - daily/geometry/GridMetricDiameter.hpp
+  - daily/geometry/ConvexHull.hpp
+  - daily/geometry/ConvexEnclosingStrip.hpp
+  - daily/geometry/GridNeighborhood.hpp
+  - daily/geometry/FixedRadiusDisk.hpp
+  - daily/geometry/SimplePolygon.hpp
+  - daily/geometry/PointSetDiameter.hpp
+  - tests/daily_geometric_search.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_geometry_basics.cpp
+  timestamp: '2026-12-19 00:27:38+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
+  - verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
+documentation_of: daily/geometry/IntegerGeometry.hpp
+layout: document
+title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
+---
+
+整数座標の点や2本の閉線分に対して、向き・点の所属・交差の種類を求める。
+
+## API
+
+- `IntPoint{x,y}`：符号付き64ビット整数の点。辞書順（$x,y$）で比較できる。
+- `cross(a,b,c)`：$(b-a)\times(c-a)$。 `orientation(a,b,c)` は左折 $1$、右折 $-1$、一直線 $0$。
+- `on_segment(a,b,p)`：閉線分 $[a,b]$ に $p$ が含まれるか。
+- `segment_relation(a,b,c,d)`：`disjoint`（交点なし）、`touch`（端点を含む1点）、`proper_cross`（双方の内部で交差）、`overlap`（正長の共通区間）。点に退化する線分も扱う。
+- `squared_distance(a,b)`：2点間の平方距離。
+
+すべて $O(1)$ 時間・空間。各座標は $[-10^9,10^9]$（範囲の自動検査なし）。

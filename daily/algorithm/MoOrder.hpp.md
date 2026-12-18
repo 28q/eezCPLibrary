@@ -1,0 +1,81 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_interval_majority_mo.cpp
+    title: tests/daily_interval_majority_mo.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include\
+    \ <cassert>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
+    \ <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    inline std::vector<std::size_t> mo_order(int n, std::span<const std::pair<int,int>>\
+    \ ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t> order(ranges.size());\n\
+    \    if (order.empty()) return order;\n    for (auto [l, r] : ranges) {\n    \
+    \    assert(0 <= l && l <= r && r <= n);\n        (void)l; (void)r;\n    }\n \
+    \   std::iota(order.begin(), order.end(), std::size_t{0});\n    const int width\
+    \ = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
+    \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
+    \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
+    \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
+    \        return block % 2 ? r > y : r < y;\n    });\n    return order;\n}\n\n\
+    template<class State>\nvoid run_mo(int n, std::span<const std::pair<int,int>>\
+    \ ranges, State& state) {\n    int l = 0, r = 0;\n    for (auto i : mo_order(n,\
+    \ ranges)) {\n        const auto [ql, qr] = ranges[i];\n        while (l > ql)\
+    \ state.add_left(--l);\n        while (r < qr) state.add_right(r++);\n       \
+    \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
+    \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
+    }\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cassert>\n#include <cmath>\n\
+    #include <cstddef>\n#include <numeric>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ninline std::vector<std::size_t>\
+    \ mo_order(int n, std::span<const std::pair<int,int>> ranges) {\n    assert(n\
+    \ >= 0);\n    std::vector<std::size_t> order(ranges.size());\n    if (order.empty())\
+    \ return order;\n    for (auto [l, r] : ranges) {\n        assert(0 <= l && l\
+    \ <= r && r <= n);\n        (void)l; (void)r;\n    }\n    std::iota(order.begin(),\
+    \ order.end(), std::size_t{0});\n    const int width = std::max(1, int(n / std::sqrt(static_cast<long\
+    \ double>(ranges.size()))));\n    std::sort(order.begin(), order.end(), [&](auto\
+    \ a, auto b) {\n        const auto [l, r] = ranges[a];\n        const auto [x,\
+    \ y] = ranges[b];\n        const int block = l / width;\n        if (block !=\
+    \ x / width) return block < x / width;\n        return block % 2 ? r > y : r <\
+    \ y;\n    });\n    return order;\n}\n\ntemplate<class State>\nvoid run_mo(int\
+    \ n, std::span<const std::pair<int,int>> ranges, State& state) {\n    int l =\
+    \ 0, r = 0;\n    for (auto i : mo_order(n, ranges)) {\n        const auto [ql,\
+    \ qr] = ranges[i];\n        while (l > ql) state.add_left(--l);\n        while\
+    \ (r < qr) state.add_right(r++);\n        while (l < ql) state.remove_left(l++);\n\
+    \        while (r > qr) state.remove_right(--r);\n        state.answer(i);\n \
+    \   }\n    while (l < r) state.remove_left(l++);\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/MoOrder.hpp
+  requiredBy:
+  - tests/daily_interval_majority_mo.cpp
+  timestamp: '2026-12-19 00:38:28+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/MoOrder.hpp
+layout: document
+title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
+  \u52A0\u30FB\u524A\u9664\uFF09"
+---
+
+更新のない列と複数の半開区間が与えられる。
+区間の左端・右端を一つ動かす操作で状態を更新できるとき、全区間の答えを求めるための処理順を決める。
+
+## API
+
+- `mo_order(n,ranges)`：照会の入力上の番号を、処理する順に返す。区間は `span<const pair<int,int>>` で $0\le l\le r\le N$。
+- `run_mo(n,ranges,state)`：空区間から開始。状態の `add_left(i)`、`add_right(i)`、`remove_left(i)`、`remove_right(i)` で端を動かし、`answer(id)` で照会を処理する。
+- `answer` は状態が表す区間を変えないこと。終了時に状態は空区間に戻ります。
+
+削除を直接扱えない状態なら、スナップショットで戻す `RollbackMo` を参照。
+
+## 計算量
+
+照会数 $Q$ として、並べ替え $O(Q\log(Q+1))$、端の移動回数 $O(N\sqrt Q)$（$Q\ge1$）。
+追加領域 $O(Q)$。照会処理自体に別途 $Q$ 回の `answer` が必要です。

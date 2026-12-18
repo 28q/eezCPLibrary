@@ -1,0 +1,85 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_offline_toolkit.cpp
+    title: tests/daily_offline_toolkit.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/algorithm/KWayMerge.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <span>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n    struct Position\
+    \ { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
+    \ T>> sources_;\n    std::vector<Position> heap_;\n    Compare comp_;\n\n    auto\
+    \ later() const {\n        return [this](Position a, Position b) {\n         \
+    \   if (comp_(value(b), value(a))) return true;\n            if (comp_(value(a),\
+    \ value(b))) return false;\n            return a.source > b.source;\n        };\n\
+    \    }\n\npublic:\n    // The sorted underlying arrays are borrowed; only their\
+    \ views are copied.\n    explicit KWayMerge(std::vector<std::span<const T>> sources,\
+    \ Compare comp = {})\n        : sources_(std::move(sources)), comp_(std::move(comp))\
+    \ {\n        for (std::size_t i = 0; i < sources_.size(); ++i)\n            if\
+    \ (!sources_[i].empty()) heap_.push_back({i,0});\n        std::make_heap(heap_.begin(),\
+    \ heap_.end(), later());\n    }\n\n    bool empty() const { return heap_.empty();\
+    \ }\n    std::optional<Position> top() const {\n        if (empty()) return std::nullopt;\n\
+    \        return heap_.front();\n    }\n    const T& value(Position p) const {\
+    \ return sources_[p.source][p.index]; }\n\n    std::optional<Position> pop() {\n\
+    \        if (empty()) return std::nullopt;\n        std::pop_heap(heap_.begin(),\
+    \ heap_.end(), later());\n        auto head = heap_.back();\n        heap_.pop_back();\n\
+    \        const auto [i,j] = head;\n        if (j + 1 < sources_[i].size()) {\n\
+    \            heap_.push_back({i,j+1});\n            std::push_heap(heap_.begin(),\
+    \ heap_.end(), later());\n        }\n        return head;\n    }\n};\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ntemplate<class T, class Compare = std::less<>>\nclass\
+    \ KWayMerge {\npublic:\n    struct Position { std::size_t source, index; };\n\n\
+    private:\n    std::vector<std::span<const T>> sources_;\n    std::vector<Position>\
+    \ heap_;\n    Compare comp_;\n\n    auto later() const {\n        return [this](Position\
+    \ a, Position b) {\n            if (comp_(value(b), value(a))) return true;\n\
+    \            if (comp_(value(a), value(b))) return false;\n            return\
+    \ a.source > b.source;\n        };\n    }\n\npublic:\n    // The sorted underlying\
+    \ arrays are borrowed; only their views are copied.\n    explicit KWayMerge(std::vector<std::span<const\
+    \ T>> sources, Compare comp = {})\n        : sources_(std::move(sources)), comp_(std::move(comp))\
+    \ {\n        for (std::size_t i = 0; i < sources_.size(); ++i)\n            if\
+    \ (!sources_[i].empty()) heap_.push_back({i,0});\n        std::make_heap(heap_.begin(),\
+    \ heap_.end(), later());\n    }\n\n    bool empty() const { return heap_.empty();\
+    \ }\n    std::optional<Position> top() const {\n        if (empty()) return std::nullopt;\n\
+    \        return heap_.front();\n    }\n    const T& value(Position p) const {\
+    \ return sources_[p.source][p.index]; }\n\n    std::optional<Position> pop() {\n\
+    \        if (empty()) return std::nullopt;\n        std::pop_heap(heap_.begin(),\
+    \ heap_.end(), later());\n        auto head = heap_.back();\n        heap_.pop_back();\n\
+    \        const auto [i,j] = head;\n        if (j + 1 < sources_[i].size()) {\n\
+    \            heap_.push_back({i,j+1});\n            std::push_heap(heap_.begin(),\
+    \ heap_.end(), later());\n        }\n        return head;\n    }\n};\n} // namespace\
+    \ eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/KWayMerge.hpp
+  requiredBy:
+  - tests/daily_offline_toolkit.cpp
+  timestamp: '2026-12-19 00:38:28+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/KWayMerge.hpp
+layout: document
+title: "\u6574\u5217\u6E08\u307F\u8907\u6570\u5217\u306E\u9010\u6B21\u30DE\u30FC\u30B8"
+---
+
+整列済みの複数列に対して、全要素を整列順に先頭から取り出す。各要素の元の列番号と添字も求める。
+
+## API
+
+- `KWayMerge(sources, comp={})`：整列済みの列を参照する `std::span<const T>` のベクトルを渡す。既定は昇順。
+- `top()`：次の位置を返す。`pop()`：次の位置 `{source,index}` を返して進む。空ならどちらも `std::nullopt`。
+- `value(position)`：元の要素を参照する。同値なら列番号の小さい方から取り出し、同一列の順序は維持する。
+
+## 制約（適用条件）
+
+- 各入力列は同じ比較関数で整列済み。元データは借用するため、マージ中に破棄・移動・変更しない。
+- 列数 $K\geq2$ で構築 $O(K)$、取り出し1回 $O(\log K)$、追加空間 $O(K)$。覗くだけなら $O(1)$。

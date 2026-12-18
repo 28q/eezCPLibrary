@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/BoundedFlow.hpp
+    title: "\u4E0A\u4E0B\u9650\u5236\u7D04\u4ED8\u304D\u30D5\u30ED\u30FC\u306E\u5B9F\
+      \u884C\u53EF\u80FD\u6027"
+  - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_structured_graph.cpp
+    title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -128,7 +135,9 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
+  - daily/graph/BoundedFlow.hpp
   - tests/daily_classic_graph.cpp
+  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

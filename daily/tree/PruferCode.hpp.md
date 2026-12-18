@@ -1,0 +1,107 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_graph_toolbox.cpp
+    title: tests/daily_graph_toolbox.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/tree/PruferCode.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Vertices are 0 .. n-1. Trees with fewer than two\
+    \ vertices have no code here.\ninline std::vector<int> encode_prufer(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    if (n<2 || edges.size()!=std::size_t(n-1))\
+    \ throw std::invalid_argument(\"invalid Prufer tree size\");\n    std::vector<std::vector<int>>\
+    \ adj(n);\n    std::vector<int> degree(n);\n    for (auto [u,v]:edges) {\n   \
+    \     if (u<0 || u>=n || v<0 || v>=n || u==v) throw std::invalid_argument(\"invalid\
+    \ Prufer tree edge\");\n        adj[u].push_back(v); adj[v].push_back(u);\n  \
+    \      ++degree[u]; ++degree[v];\n    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>>\
+    \ leaves;\n    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<int>\
+    \ code;\n    code.reserve(n-2);\n    for (int i=0;i<n-2;++i) {\n        if (leaves.empty())\
+    \ throw std::invalid_argument(\"Prufer input is not a tree\");\n        int u=leaves.top();\
+    \ leaves.pop();\n        degree[u]=0;\n        for (int v:adj[u]) if (degree[v]>0)\
+    \ {\n            code.push_back(v);\n            if (--degree[v]==1) leaves.push(v);\n\
+    \            break;\n        }\n    }\n    if (leaves.size()!=2) throw std::invalid_argument(\"\
+    Prufer input is not a tree\");\n    return code;\n}\n\ninline std::vector<std::pair<int,int>>\
+    \ decode_prufer(std::span<const int> code) {\n    if (code.size()>std::size_t(std::numeric_limits<int>::max()-2))\n\
+    \        throw std::length_error(\"Prufer code too large\");\n    const int n=int(code.size())+2;\n\
+    \    std::vector<int> degree(n,1);\n    for (int v:code) {\n        if (v<0 ||\
+    \ v>=n) throw std::out_of_range(\"invalid Prufer symbol\");\n        ++degree[v];\n\
+    \    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>> leaves;\n\
+    \    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<std::pair<int,int>>\
+    \ edges;\n    edges.reserve(n-1);\n    for (int v:code) {\n        int u=leaves.top();\
+    \ leaves.pop();\n        edges.emplace_back(u,v);\n        if (--degree[v]==1)\
+    \ leaves.push(v);\n    }\n    int u=leaves.top(); leaves.pop();\n    edges.emplace_back(u,leaves.top());\n\
+    \    return edges;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <queue>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Vertices are 0 .. n-1. Trees with fewer than two vertices\
+    \ have no code here.\ninline std::vector<int> encode_prufer(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    if (n<2 || edges.size()!=std::size_t(n-1))\
+    \ throw std::invalid_argument(\"invalid Prufer tree size\");\n    std::vector<std::vector<int>>\
+    \ adj(n);\n    std::vector<int> degree(n);\n    for (auto [u,v]:edges) {\n   \
+    \     if (u<0 || u>=n || v<0 || v>=n || u==v) throw std::invalid_argument(\"invalid\
+    \ Prufer tree edge\");\n        adj[u].push_back(v); adj[v].push_back(u);\n  \
+    \      ++degree[u]; ++degree[v];\n    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>>\
+    \ leaves;\n    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<int>\
+    \ code;\n    code.reserve(n-2);\n    for (int i=0;i<n-2;++i) {\n        if (leaves.empty())\
+    \ throw std::invalid_argument(\"Prufer input is not a tree\");\n        int u=leaves.top();\
+    \ leaves.pop();\n        degree[u]=0;\n        for (int v:adj[u]) if (degree[v]>0)\
+    \ {\n            code.push_back(v);\n            if (--degree[v]==1) leaves.push(v);\n\
+    \            break;\n        }\n    }\n    if (leaves.size()!=2) throw std::invalid_argument(\"\
+    Prufer input is not a tree\");\n    return code;\n}\n\ninline std::vector<std::pair<int,int>>\
+    \ decode_prufer(std::span<const int> code) {\n    if (code.size()>std::size_t(std::numeric_limits<int>::max()-2))\n\
+    \        throw std::length_error(\"Prufer code too large\");\n    const int n=int(code.size())+2;\n\
+    \    std::vector<int> degree(n,1);\n    for (int v:code) {\n        if (v<0 ||\
+    \ v>=n) throw std::out_of_range(\"invalid Prufer symbol\");\n        ++degree[v];\n\
+    \    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>> leaves;\n\
+    \    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<std::pair<int,int>>\
+    \ edges;\n    edges.reserve(n-1);\n    for (int v:code) {\n        int u=leaves.top();\
+    \ leaves.pop();\n        edges.emplace_back(u,v);\n        if (--degree[v]==1)\
+    \ leaves.push(v);\n    }\n    int u=leaves.top(); leaves.pop();\n    edges.emplace_back(u,leaves.top());\n\
+    \    return edges;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/tree/PruferCode.hpp
+  requiredBy:
+  - tests/daily_graph_toolbox.cpp
+  timestamp: '2026-12-19 00:27:38+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/tree/PruferCode.hpp
+layout: document
+title: "Pr\xFCfer \u7B26\u53F7\u306E\u5909\u63DB"
+---
+
+頂点に 0 始まりのラベルが付いた木に対し、最小ラベルの葉を順に削除したときの隣接頂点列を求める。逆に、その列から木を復元する。
+
+頂点番号は $0,\ldots,N-1$ で、$N\geq2$。辺に重みはなく、根も指定しない。
+
+## API
+
+- `encode_prufer(n,edges)`: ラベル付き木を長さ $N-2$ の整数列に変換する。残りが二頂点になるまで、最小番号の葉を削除してその隣接頂点を順に記録する。
+- `decode_prufer(code)`: 長さ $N-2$ の列から辺のリストを復元する。辺の向きとリストの順序は木の同一性に影響しない。
+
+空の符号は二頂点の木を表す。一頂点と空の木は対象外。頂点数を固定するとラベル付き木と符号は一対一に対応する。
+
+## 計算量
+
+変換・復元の時間は $O(N\log N)$、領域は $O(N)$。最小番号の葉は優先度付きキューで管理する。
+
+```cpp
+#include "daily/tree/PruferCode.hpp"
+int main() {
+    using namespace eez::daily;
+    std::vector<std::pair<int,int>> e = { {0,2}, {1,2}, {2,3} };
+    auto c=encode_prufer(4,e);
+    return !(c==std::vector<int>{2,2} && decode_prufer(c).size()==3);
+}
+```

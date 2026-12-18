@@ -3,8 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/PalindromeRangeIndex.hpp
+    title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
+  - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
+  - icon: ':warning:'
+    path: tests/daily_substring_queries.cpp
+    title: tests/daily_substring_queries.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -67,6 +73,8 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
+  - daily/string/PalindromeRangeIndex.hpp
+  - tests/daily_substring_queries.cpp
   - tests/daily_string.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC

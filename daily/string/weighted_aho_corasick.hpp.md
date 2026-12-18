@@ -1,6 +1,10 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: daily/string/AhoCorasick.hpp
+    title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
+      Corasick\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/weighted_aho_corasick.cpp
@@ -13,139 +17,155 @@ data:
     links:
     - https://github.com/28q/eezCPLibrary
   bundledCode: "#line 2 \"daily/string/weighted_aho_corasick.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <string>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n// Fixed\
-    \ dictionary, dynamic pattern weights (initially zero).\nclass WeightedAhoCorasick\
-    \ {\n    using U = std::uint64_t;\n    struct Node {\n        std::array<int,\
-    \ 26> next{};\n        int failure = 0, in = 0, out = 0;\n        U own = 0;\n\
-    \    };\n    std::vector<Node> trie_{1};\n    std::vector<int> terminal_, bfs_;\n\
-    \    std::vector<U> bit_;\n\n    static int letter(char c) {\n        if (c <\
-    \ 'a' || c > 'z') throw std::invalid_argument(\"expected lowercase Latin letter\"\
-    );\n        return c - 'a';\n    }\n\n    void check_state(int state) const {\n\
-    \        if (state < 0 || static_cast<std::size_t>(state) >= trie_.size())\n \
-    \           throw std::out_of_range(\"automaton state\");\n    }\n\n    void update(int\
-    \ pos, U delta) {\n        for (auto i = std::size_t(pos) + 1; i < bit_.size();\
-    \ i += i & (U(0) - i))\n            bit_[i] += delta;\n    }\n\n    U point(int\
-    \ state) const {\n        U result = 0;\n        for (auto i = std::size_t(trie_[state].in)\
-    \ + 1; i; i &= i - 1) result += bit_[i];\n        return result;\n    }\n\npublic:\n\
-    \    using Weight = std::int64_t;\n\n    explicit WeightedAhoCorasick(const std::vector<std::string>&\
-    \ patterns) {\n        terminal_.reserve(patterns.size());\n        for (const\
-    \ auto& p : patterns) {\n            if (p.empty()) throw std::invalid_argument(\"\
-    empty pattern\");\n            int v = 0;\n            for (char c : p) {\n  \
-    \              const int x = letter(c);\n                if (!trie_[v].next[x])\
-    \ {\n                    if (trie_.size() >= std::size_t(std::numeric_limits<int>::max()))\n\
-    \                        throw std::length_error(\"too many automaton states\"\
-    );\n                    const int u = static_cast<int>(trie_.size());\n      \
-    \              trie_.emplace_back();\n                    trie_[v].next[x] = u;\n\
-    \                }\n                v = trie_[v].next[x];\n            }\n   \
-    \         terminal_.push_back(v);\n        }\n\n        bfs_.reserve(trie_.size());\n\
-    \        bfs_.push_back(0);\n        for (int u : trie_[0].next) if (u) bfs_.push_back(u);\n\
-    \        for (std::size_t i = 1; i < bfs_.size(); ++i) {\n            const int\
-    \ v = bfs_[i], link = trie_[v].failure;\n            for (int x = 0; x < 26; ++x)\
-    \ {\n                const int u = trie_[v].next[x], fallback = trie_[link].next[x];\n\
-    \                if (!u) trie_[v].next[x] = fallback;\n                else {\n\
-    \                    trie_[u].failure = fallback;\n                    bfs_.push_back(u);\n\
-    \                }\n            }\n        }\n\n        // Euler order of the\
-    \ failure tree, using first-child / next-sibling links.\n        const int n =\
-    \ states();\n        std::vector<int> head(n, -1), next(n, -1), stack{0};\n  \
-    \      for (int v = 1; v < n; ++v) {\n            const int p = trie_[v].failure;\n\
-    \            next[v] = head[p];\n            head[p] = v;\n        }\n       \
-    \ int clock = 1;\n        while (!stack.empty()) {\n            const int v =\
-    \ stack.back();\n            const int u = head[v];\n            if (u < 0) {\n\
-    \                trie_[v].out = clock;\n                stack.pop_back();\n  \
-    \          } else {\n                head[v] = next[u];\n                trie_[u].in\
+    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
+    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
+    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
+    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
+    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
+    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
+    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
+    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
+    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
+    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
+    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
+    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
+    );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
+    \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
+    \ {\n        for (const std::string_view p : patterns) {\n            int v =\
+    \ 0;\n            for (char c : p) {\n                const auto x = letter(c);\n\
+    \                if (!nodes_[v].next[x]) {\n                    if (nodes_.size()\
+    \ >= Size(std::numeric_limits<int>::max()))\n                        throw std::length_error(\"\
+    too many automaton states\");\n                    nodes_[v].next[x] = states();\n\
+    \                    nodes_.emplace_back();\n                    nodes_.back().parent\
+    \ = v;\n                }\n                v = nodes_[v].next[x];\n          \
+    \  }\n            next_id_.push_back(nodes_[v].ids);\n            nodes_[v].ids\
+    \ = terminals_.size();\n            terminals_.push_back(v);\n            lengths_.push_back(p.size());\n\
+    \        }\n        for (int u : nodes_[0].next) if (u) bfs_.push_back(u);\n \
+    \       for (Size i = 1; i < bfs_.size(); ++i) {\n            const auto v = bfs_[i],\
+    \ f = nodes_[v].failure;\n            nodes_[v].output = nodes_[f].ids == none\
+    \ ? nodes_[f].output : f;\n            for (Size x = 0; x < Sigma; ++x) {\n  \
+    \              const int u = nodes_[v].next[x], w = nodes_[f].next[x];\n     \
+    \           if (!u) nodes_[v].next[x] = w;\n                else {\n         \
+    \           nodes_[u].failure = w;\n                    bfs_.push_back(u);\n \
+    \               }\n            }\n        }\n    }\n\n    int states() const {\
+    \ return static_cast<int>(nodes_.size()); }\n    int advance(int v, char c) const\
+    \ { check(v); return nodes_[v].next[letter(c)]; }\n    int parent(int v) const\
+    \ { check(v); return nodes_[v].parent; }\n    int failure(int v) const { check(v);\
+    \ return nodes_[v].failure; }\n    int terminal_state(Size id) const { return\
+    \ terminals_.at(id); }\n    const std::vector<int>& bfs_order() const { return\
+    \ bfs_; }\n\n    template<class Visit>\n    void for_each_output(int v, Visit&&\
+    \ visit) const {\n        check(v);\n        for (; v >= 0; v = nodes_[v].output)\n\
+    \            for (auto id = nodes_[v].ids; id != none; id = next_id_[id]) visit(id);\n\
+    \    }\n\n    template<class Visit>\n    void for_each_match(std::string_view\
+    \ text, Visit&& visit) const {\n        int v = 0;\n        Size r = 0;\n    \
+    \    auto output = [&](Size id) { visit(id, r - lengths_[id], r); };\n       \
+    \ for_each_output(v, output);\n        for (char c : text) {\n            ++r;\n\
+    \            v = advance(v, c);\n            for_each_output(v, output);\n   \
+    \     }\n    }\n\n    std::vector<Size> occurrence_counts(std::string_view text)\
+    \ const {\n        std::vector<Size> sum(nodes_.size());\n        int v = 0;\n\
+    \        ++sum[0];\n        for (char c : text) {\n            v = advance(v,\
+    \ c);\n            ++sum[v];\n        }\n        for (Size i = bfs_.size(); i\
+    \ > 1; --i) {\n            const auto u = bfs_[i - 1];\n            sum[nodes_[u].failure]\
+    \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
+    \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
+    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/string/weighted_aho_corasick.hpp\"\
+    \n#include <cstdint>\n#line 7 \"daily/string/weighted_aho_corasick.hpp\"\n#include\
+    \ <string>\n#line 10 \"daily/string/weighted_aho_corasick.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Fixed dictionary, dynamic pattern weights (initially zero).\nclass WeightedAhoCorasick\
+    \ {\n    using U = std::uint64_t;\n    AhoCorasick<> machine_;\n    std::vector<int>\
+    \ in_, out_;\n    std::vector<U> own_, bit_;\n\n    static AhoCorasick<> make_machine(const\
+    \ std::vector<std::string>& patterns) {\n        for (const auto& p : patterns)\
+    \ if (p.empty()) throw std::invalid_argument(\"empty pattern\");\n        return\
+    \ AhoCorasick<>(patterns);\n    }\n\n    void update(int pos, U delta) {\n   \
+    \     for (auto i = std::size_t(pos) + 1; i < bit_.size(); i += i & (U(0) - i))\n\
+    \            bit_[i] += delta;\n    }\n\n    U point(int state) const {\n    \
+    \    U result = 0;\n        for (auto i = std::size_t(in_[state]) + 1; i; i &=\
+    \ i - 1) result += bit_[i];\n        return result;\n    }\n\npublic:\n    using\
+    \ Weight = std::int64_t;\n\n    explicit WeightedAhoCorasick(const std::vector<std::string>&\
+    \ patterns)\n        : machine_(make_machine(patterns)), in_(states()), out_(states()),\
+    \ own_(states()),\n          bit_(std::size_t(states()) + 1) {\n        // Euler\
+    \ order of the failure tree, using first-child / next-sibling links.\n       \
+    \ const int n = states();\n        std::vector<int> head(n, -1), next(n, -1),\
+    \ stack{0};\n        for (int v = 1; v < n; ++v) {\n            const int p =\
+    \ machine_.failure(v);\n            next[v] = head[p];\n            head[p] =\
+    \ v;\n        }\n        int clock = 1;\n        while (!stack.empty()) {\n  \
+    \          const int v = stack.back();\n            const int u = head[v];\n \
+    \           if (u < 0) {\n                out_[v] = clock;\n                stack.pop_back();\n\
+    \            } else {\n                head[v] = next[u];\n                in_[u]\
     \ = clock++;\n                stack.push_back(u);\n            }\n        }\n\
-    \        bit_.resize(std::size_t(n) + 1);\n    }\n\n    int states() const { return\
-    \ static_cast<int>(trie_.size()); }\n\n    int advance(int state, char c) const\
-    \ {\n        check_state(state);\n        return trie_[state].next[letter(c)];\n\
-    \    }\n\n    // Outputs must be representable by Weight. Internal arithmetic\
-    \ is modulo\n    // 2^64, so e.g. adding INT64_MIN and subtracting it from a Fenwick\
-    \ cell is safe.\n    void add_weight(std::size_t id, Weight delta) {\n       \
-    \ if (id >= terminal_.size()) throw std::out_of_range(\"pattern ID\");\n     \
-    \   auto& v = trie_[terminal_[id]];\n        const U d = static_cast<U>(delta);\n\
-    \        v.own += d;\n        update(v.in, d);\n        update(v.out, U(0) - d);\n\
-    \    }\n\n    Weight terminal_weight(int state) const {\n        check_state(state);\n\
-    \        return static_cast<Weight>(point(state));\n    }\n\n    Weight score(std::string_view\
-    \ text) const {\n        int state = 0;\n        U result = 0;\n        for (char\
-    \ c : text) {\n            state = advance(state, c);\n            result += point(state);\n\
-    \        }\n        return static_cast<Weight>(result);\n    }\n\n    // State\
-    \ IDs agree with advance(). A snapshot is not altered by later updates.\n    std::vector<Weight>\
-    \ snapshot_terminal_weights() const {\n        std::vector<U> total(trie_.size());\n\
-    \        for (std::size_t i = 1; i < bfs_.size(); ++i) {\n            const int\
-    \ v = bfs_[i];\n            total[v] = trie_[v].own + total[trie_[v].failure];\n\
+    \    }\n\n    int states() const { return machine_.states(); }\n    int advance(int\
+    \ state, char c) const { return machine_.advance(state, c); }\n\n    // Outputs\
+    \ must be representable by Weight. Internal arithmetic is modulo\n    // 2^64,\
+    \ so e.g. adding INT64_MIN and subtracting it from a Fenwick cell is safe.\n \
+    \   void add_weight(std::size_t id, Weight delta) {\n        const auto v = machine_.terminal_state(id);\n\
+    \        const U d = static_cast<U>(delta);\n        own_[v] += d;\n        update(in_[v],\
+    \ d);\n        update(out_[v], U(0) - d);\n    }\n\n    Weight terminal_weight(int\
+    \ state) const {\n        if (state < 0 || state >= states()) throw std::out_of_range(\"\
+    automaton state\");\n        return static_cast<Weight>(point(state));\n    }\n\
+    \n    Weight score(std::string_view text) const {\n        int state = 0;\n  \
+    \      U result = 0;\n        for (char c : text) {\n            state = advance(state,\
+    \ c);\n            result += point(state);\n        }\n        return static_cast<Weight>(result);\n\
+    \    }\n\n    // State IDs agree with advance(). A snapshot is not altered by\
+    \ later updates.\n    std::vector<Weight> snapshot_terminal_weights() const {\n\
+    \        std::vector<U> total(states());\n        const auto& bfs = machine_.bfs_order();\n\
+    \        for (std::size_t i = 1; i < bfs.size(); ++i) {\n            const int\
+    \ v = bfs[i];\n            total[v] = own_[v] + total[machine_.failure(v)];\n\
     \        }\n        return std::vector<Weight>(total.begin(), total.end());\n\
     \    }\n};\n} // namespace eez::daily\n"
   code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <vector>\n\n\
-    namespace eez::daily {\n// Fixed dictionary, dynamic pattern weights (initially\
-    \ zero).\nclass WeightedAhoCorasick {\n    using U = std::uint64_t;\n    struct\
-    \ Node {\n        std::array<int, 26> next{};\n        int failure = 0, in = 0,\
-    \ out = 0;\n        U own = 0;\n    };\n    std::vector<Node> trie_{1};\n    std::vector<int>\
-    \ terminal_, bfs_;\n    std::vector<U> bit_;\n\n    static int letter(char c)\
-    \ {\n        if (c < 'a' || c > 'z') throw std::invalid_argument(\"expected lowercase\
-    \ Latin letter\");\n        return c - 'a';\n    }\n\n    void check_state(int\
-    \ state) const {\n        if (state < 0 || static_cast<std::size_t>(state) >=\
-    \ trie_.size())\n            throw std::out_of_range(\"automaton state\");\n \
-    \   }\n\n    void update(int pos, U delta) {\n        for (auto i = std::size_t(pos)\
-    \ + 1; i < bit_.size(); i += i & (U(0) - i))\n            bit_[i] += delta;\n\
-    \    }\n\n    U point(int state) const {\n        U result = 0;\n        for (auto\
-    \ i = std::size_t(trie_[state].in) + 1; i; i &= i - 1) result += bit_[i];\n  \
-    \      return result;\n    }\n\npublic:\n    using Weight = std::int64_t;\n\n\
-    \    explicit WeightedAhoCorasick(const std::vector<std::string>& patterns) {\n\
-    \        terminal_.reserve(patterns.size());\n        for (const auto& p : patterns)\
-    \ {\n            if (p.empty()) throw std::invalid_argument(\"empty pattern\"\
-    );\n            int v = 0;\n            for (char c : p) {\n                const\
-    \ int x = letter(c);\n                if (!trie_[v].next[x]) {\n             \
-    \       if (trie_.size() >= std::size_t(std::numeric_limits<int>::max()))\n  \
-    \                      throw std::length_error(\"too many automaton states\");\n\
-    \                    const int u = static_cast<int>(trie_.size());\n         \
-    \           trie_.emplace_back();\n                    trie_[v].next[x] = u;\n\
-    \                }\n                v = trie_[v].next[x];\n            }\n   \
-    \         terminal_.push_back(v);\n        }\n\n        bfs_.reserve(trie_.size());\n\
-    \        bfs_.push_back(0);\n        for (int u : trie_[0].next) if (u) bfs_.push_back(u);\n\
-    \        for (std::size_t i = 1; i < bfs_.size(); ++i) {\n            const int\
-    \ v = bfs_[i], link = trie_[v].failure;\n            for (int x = 0; x < 26; ++x)\
-    \ {\n                const int u = trie_[v].next[x], fallback = trie_[link].next[x];\n\
-    \                if (!u) trie_[v].next[x] = fallback;\n                else {\n\
-    \                    trie_[u].failure = fallback;\n                    bfs_.push_back(u);\n\
-    \                }\n            }\n        }\n\n        // Euler order of the\
-    \ failure tree, using first-child / next-sibling links.\n        const int n =\
-    \ states();\n        std::vector<int> head(n, -1), next(n, -1), stack{0};\n  \
-    \      for (int v = 1; v < n; ++v) {\n            const int p = trie_[v].failure;\n\
-    \            next[v] = head[p];\n            head[p] = v;\n        }\n       \
-    \ int clock = 1;\n        while (!stack.empty()) {\n            const int v =\
-    \ stack.back();\n            const int u = head[v];\n            if (u < 0) {\n\
-    \                trie_[v].out = clock;\n                stack.pop_back();\n  \
-    \          } else {\n                head[v] = next[u];\n                trie_[u].in\
+    \ \"AhoCorasick.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <string>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n// Fixed dictionary, dynamic pattern weights (initially zero).\nclass WeightedAhoCorasick\
+    \ {\n    using U = std::uint64_t;\n    AhoCorasick<> machine_;\n    std::vector<int>\
+    \ in_, out_;\n    std::vector<U> own_, bit_;\n\n    static AhoCorasick<> make_machine(const\
+    \ std::vector<std::string>& patterns) {\n        for (const auto& p : patterns)\
+    \ if (p.empty()) throw std::invalid_argument(\"empty pattern\");\n        return\
+    \ AhoCorasick<>(patterns);\n    }\n\n    void update(int pos, U delta) {\n   \
+    \     for (auto i = std::size_t(pos) + 1; i < bit_.size(); i += i & (U(0) - i))\n\
+    \            bit_[i] += delta;\n    }\n\n    U point(int state) const {\n    \
+    \    U result = 0;\n        for (auto i = std::size_t(in_[state]) + 1; i; i &=\
+    \ i - 1) result += bit_[i];\n        return result;\n    }\n\npublic:\n    using\
+    \ Weight = std::int64_t;\n\n    explicit WeightedAhoCorasick(const std::vector<std::string>&\
+    \ patterns)\n        : machine_(make_machine(patterns)), in_(states()), out_(states()),\
+    \ own_(states()),\n          bit_(std::size_t(states()) + 1) {\n        // Euler\
+    \ order of the failure tree, using first-child / next-sibling links.\n       \
+    \ const int n = states();\n        std::vector<int> head(n, -1), next(n, -1),\
+    \ stack{0};\n        for (int v = 1; v < n; ++v) {\n            const int p =\
+    \ machine_.failure(v);\n            next[v] = head[p];\n            head[p] =\
+    \ v;\n        }\n        int clock = 1;\n        while (!stack.empty()) {\n  \
+    \          const int v = stack.back();\n            const int u = head[v];\n \
+    \           if (u < 0) {\n                out_[v] = clock;\n                stack.pop_back();\n\
+    \            } else {\n                head[v] = next[u];\n                in_[u]\
     \ = clock++;\n                stack.push_back(u);\n            }\n        }\n\
-    \        bit_.resize(std::size_t(n) + 1);\n    }\n\n    int states() const { return\
-    \ static_cast<int>(trie_.size()); }\n\n    int advance(int state, char c) const\
-    \ {\n        check_state(state);\n        return trie_[state].next[letter(c)];\n\
-    \    }\n\n    // Outputs must be representable by Weight. Internal arithmetic\
-    \ is modulo\n    // 2^64, so e.g. adding INT64_MIN and subtracting it from a Fenwick\
-    \ cell is safe.\n    void add_weight(std::size_t id, Weight delta) {\n       \
-    \ if (id >= terminal_.size()) throw std::out_of_range(\"pattern ID\");\n     \
-    \   auto& v = trie_[terminal_[id]];\n        const U d = static_cast<U>(delta);\n\
-    \        v.own += d;\n        update(v.in, d);\n        update(v.out, U(0) - d);\n\
-    \    }\n\n    Weight terminal_weight(int state) const {\n        check_state(state);\n\
-    \        return static_cast<Weight>(point(state));\n    }\n\n    Weight score(std::string_view\
-    \ text) const {\n        int state = 0;\n        U result = 0;\n        for (char\
-    \ c : text) {\n            state = advance(state, c);\n            result += point(state);\n\
-    \        }\n        return static_cast<Weight>(result);\n    }\n\n    // State\
-    \ IDs agree with advance(). A snapshot is not altered by later updates.\n    std::vector<Weight>\
-    \ snapshot_terminal_weights() const {\n        std::vector<U> total(trie_.size());\n\
-    \        for (std::size_t i = 1; i < bfs_.size(); ++i) {\n            const int\
-    \ v = bfs_[i];\n            total[v] = trie_[v].own + total[trie_[v].failure];\n\
+    \    }\n\n    int states() const { return machine_.states(); }\n    int advance(int\
+    \ state, char c) const { return machine_.advance(state, c); }\n\n    // Outputs\
+    \ must be representable by Weight. Internal arithmetic is modulo\n    // 2^64,\
+    \ so e.g. adding INT64_MIN and subtracting it from a Fenwick cell is safe.\n \
+    \   void add_weight(std::size_t id, Weight delta) {\n        const auto v = machine_.terminal_state(id);\n\
+    \        const U d = static_cast<U>(delta);\n        own_[v] += d;\n        update(in_[v],\
+    \ d);\n        update(out_[v], U(0) - d);\n    }\n\n    Weight terminal_weight(int\
+    \ state) const {\n        if (state < 0 || state >= states()) throw std::out_of_range(\"\
+    automaton state\");\n        return static_cast<Weight>(point(state));\n    }\n\
+    \n    Weight score(std::string_view text) const {\n        int state = 0;\n  \
+    \      U result = 0;\n        for (char c : text) {\n            state = advance(state,\
+    \ c);\n            result += point(state);\n        }\n        return static_cast<Weight>(result);\n\
+    \    }\n\n    // State IDs agree with advance(). A snapshot is not altered by\
+    \ later updates.\n    std::vector<Weight> snapshot_terminal_weights() const {\n\
+    \        std::vector<U> total(states());\n        const auto& bfs = machine_.bfs_order();\n\
+    \        for (std::size_t i = 1; i < bfs.size(); ++i) {\n            const int\
+    \ v = bfs[i];\n            total[v] = own_[v] + total[machine_.failure(v)];\n\
     \        }\n        return std::vector<Weight>(total.begin(), total.end());\n\
     \    }\n};\n} // namespace eez::daily\n"
-  dependsOn: []
+  dependsOn:
+  - daily/string/AhoCorasick.hpp
   isVerificationFile: false
   path: daily/string/weighted_aho_corasick.hpp
   requiredBy:
   - tests/weighted_aho_corasick.cpp
-  timestamp: '2026-12-15 22:55:11+09:00'
+  timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/weighted_aho_corasick.hpp

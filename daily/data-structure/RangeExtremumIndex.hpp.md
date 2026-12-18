@@ -3,6 +3,30 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/LZFactorization.hpp
+    title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
+  - icon: ':warning:'
+    path: daily/string/LexicographicSubsequence.hpp
+    title: "\u9577\u3055\u6307\u5B9A\u306E\u8F9E\u66F8\u9806\u6700\u5C0F\u30FB\u6700\
+      \u5927\u90E8\u5206\u5217"
+  - icon: ':warning:'
+    path: daily/string/PalindromeRangeIndex.hpp
+    title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
+  - icon: ':warning:'
+    path: daily/string/StringSetLCP.hpp
+    title: "\u6587\u5B57\u5217\u96C6\u5408\u306E\u6700\u9577\u5171\u901A\u63A5\u982D\
+      \u8F9E\u3068\u63A5\u982D\u8F9E\u30B0\u30EB\u30FC\u30D7"
+  - icon: ':warning:'
+    path: daily/string/UniqueSubstringIndex.hpp
+    title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
+      \u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_string_matching.cpp
+    title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/daily_substring_queries.cpp
+    title: tests/daily_substring_queries.cpp
+  - icon: ':warning:'
     path: tests/range_extremum_index.cpp
     title: tests/range_extremum_index.cpp
   _extendedVerifiedWith:
@@ -122,6 +146,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RangeExtremumIndex.hpp
   requiredBy:
+  - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/LexicographicSubsequence.hpp
+  - daily/string/UniqueSubstringIndex.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/StringSetLCP.hpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_string_matching.cpp
   - tests/range_extremum_index.cpp
   timestamp: '2026-12-16 03:37:51+09:00'
   verificationStatus: LIBRARY_ALL_AC
