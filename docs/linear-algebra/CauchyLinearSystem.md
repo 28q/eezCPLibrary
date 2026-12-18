@@ -12,9 +12,9 @@ documentation_of: ../../daily/linear-algebra/CauchyLinearSystem.hpp
 
 ## API
 
-- `CauchyLinearSystem<Field>(x,y)`: 節点列を受け取る。要素数の不一致、節点の重複は std::invalid_argument。
+- `CauchyLinearSystem<Field>(x,y)`: `vector<Field>` を2つ受け取り、節点を内部に所有する。要素数の不一致、節点の重複は std::invalid_argument。
 - `size()` / `determinant()`: 行列の次数と行列式。空行列の行列式は 1。
-- `solve(rhs)`: 右辺に対する一意な解を返す。右辺のサイズが不正なら std::invalid_argument。
+- `solve(rhs)`: `span<const Field>` の右辺に対する一意な解を `vector<Field>` で返す。未知数の順は $y$ と同じ。右辺のサイズが不正なら std::invalid_argument。
 - `inverse_entry(j,i)`: 逆行列の第 j 行・第 i 列。j は y の添字、i は x の添字。範囲外は std::out_of_range。
 
 Field は厳密な体を使う。浮動小数点による悪条件の解消や、合成数を法とする一般の剰余環は対象外。
@@ -22,7 +22,7 @@ Field は厳密な体を使う。浮動小数点による悪条件の解消や�
 ## 計算量
 
 前計算・右辺ごとの求解ともに体演算 \\(O(N^2)\\)（除算は \\(O(N)\\) 回）。
-行列式の取得と逆行列の一成分は \\(O(1)\\)、保存・作業領域は \\(O(N)\\)。
+行列式は計算済みの値を参照で返すため $O(1)$。逆行列の一成分は体演算 $O(1)$ で、除算を1回行う。保存・作業領域は $O(N)$。
 
 \\(P_x(t)=\prod_i(t-x_i)\\)、\\(Q_y(t)=\prod_j(t-y_j)\\) とする。
 \\(P(x_i)=b_iQ_y(x_i)\\) を補間する次数 \\(N-1\\) 以下の \\(P\\) を考えると、

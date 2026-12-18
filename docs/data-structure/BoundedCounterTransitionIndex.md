@@ -12,20 +12,20 @@ documentation_of: ../../daily/data-structure/BoundedCounterTransitionIndex.hpp
 ## API
 
 - `BoundedCounterTransitionIndex(capacity,steps)`：上限 $C$ と操作列を指定する。
-- `Step{delta,before,after}`：増分、操作前の状態、操作後の状態の各閉区間。前後の既定は $[0,C]$。
+- `Step{delta,before,after}`：増分、操作前の状態、操作後の状態の各閉区間。前後を省略した場合に許される状態は $[0,C]$ 全体。明示した前後制約は $[0,C]$ との共通部分に限り有効。
 - `set(i,step)`：操作の一点置換。 `size()`、`capacity()`：操作数と上限。
 - `relation(l,r)`：操作 $[l,r)$ を順に実行できる初期・最終状態の関係。
-- `Relation::inputs()`、`outputs()`、`deltas()`：それぞれ実現可能な初期状態・最終状態・全増分の閉区間。実行不可能なら `nullopt`。
+- `Relation::inputs()`、`outputs()`、`deltas()`：それぞれ実現可能な初期状態・最終状態・全増分の閉区間。実行不可能なら `nullopt`。三つは別々の候補範囲で、実行可能な両端の組は $x$ と $y$ の範囲に加え、$y-x$ の範囲も満たす必要がある。
 - `Relation::forward(x)`、`inverse(y)`：片側を固定した場合の反対側の実現可能区間。 `reachable(x,y)` は両端を固定した到達可能性。
 - `restore(l,r,x,y)`：両端を含む辞書順最小の状態列。存在しなければ `nullopt`。
 
 増分は区間内の**すべての整数**から選べる。途中の状態が制約外なら、その遷移は不可。丸めやクランプはしない。
-範囲外の添字や反転した区間は例外。 $0\le C\le\lfloor(2^{63}-1)/2\rfloor$。
-空の操作区間では状態が変わらない。
+各 `Step` に逆転した閉区間を渡すと `std::invalid_argument`、操作の添字や照会区間の範囲外は `std::out_of_range`。
+$0\le C\le\lfloor(2^{63}-1)/2\rfloor$。空の操作区間では $0\le x=y\le C$ の組だけが可能で、復元結果は $[x]$。
 
 ## 計算量
 
-操作数 $N$ に対して構築・領域は $O(N)$。点置換と操作区間の取得は $O(\log(N+1))$。
+操作数 $N$ に対して構築・領域は $O(N+1)$。点置換と非空の操作区間の取得は $O(1+\log(N+1))$、空区間の取得は $O(1)$。
 取得後の `Relation` の各照会は $O(1)$。
 長さ $L$ の操作区間の復元は、時間・追加領域ともに $O(L+1)$。
 
