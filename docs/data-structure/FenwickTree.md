@@ -19,11 +19,13 @@ documentation_of: ../../daily/data-structure/FenwickTree.hpp
 
 ## API
 
-- `FenwickTree<T>(n)` / `FenwickTree(a)`：ゼロ列または与えた列で初期化。
+- `FenwickTree<T>(n)` / `FenwickTree(a)`：長さ $n$ のゼロ列または既存の列 `a` で初期化。
 - `add(i,x)`、`set(i,x)`、`get(i)`：点加算、代入、取得。
 - `prefix_sum(r)`、`sum(l,r)`：接頭辞和、区間和。
 - `lower_bound(x)`：$[0,i+1)$ の和が $x$ 以上になる最小の $i$。なければ `size()`、$x\le0$ なら `0`。
-- `RangeFenwickTree<T>`：`add(l,r,x)` で区間加算。和・点取得は同じ API です。
+- `RangeFenwickTree<T>(n)` / `RangeFenwickTree(a)`：区間加算版。
+  `add(l,r,x)`、`prefix_sum(r)`、`sum(l,r)`、`get(i)`、`size()` を提供します。
+  `set` と `lower_bound` は点加算版のみです。
 
 ```cpp
 #include "daily/data-structure/FenwickTree.hpp"
@@ -39,4 +41,4 @@ int main() {
 ## 計算量
 
 - 構築・領域：$O(N)$。区間版は木を二本保持します。
-- 点・区間の更新、和、順位探索：各 $O(\log N)$。
+- 点・区間の更新、和、累積和の境界探索：各 $O(\log N)$（$N\le1$ では定数時間）。
