@@ -9,7 +9,7 @@ documentation_of: ../../fast/dp/IntervalBundleDAG.hpp
 
 `eez::fast::IntervalBundleDAG<Semiring>`。座標と頂点数は非負の `long long`（最大 `LLONG_MAX`）。区間はすべて半開。
 
-- `IntervalBundleDAG(n, skip, ops)`: 隣辺 \(i\to i+1\) の重みを `skip` に設定。隣辺を無効にしたいなら加法単位元を渡す。
+- `IntervalBundleDAG(n, skip, ops)`: 隣辺 \(i\to i+1\) の重みを `skip` に設定。隣辺を無効にする場合は加法単位元を渡します。
 - `set(id,l,r,s,t,weight)`: \([l,r)\) から \([s,t)\) への全頂点対に有向辺を 1 本ずつ追加。\(l<r\le s<t\) が必要。符号付き `int` の同一 ID は**置き換え**、別 ID は重複しても平行な辺として別々に数える。
 - `erase(id)`, `size()`: 削除できたかと現存する束の個数。
 - `evaluate(seeds, targets)`: 各 `Seed{l,r,value}` の区間の全頂点に `value` を初期値として加算。複数の種が同じ頂点を含めば基底値を足す。前向きに DP し、各ターゲット区間内の和を入力順に返す。空区間の種は何もしない、空ターゲットは 0、ターゲットなしは空配列。
