@@ -11,9 +11,9 @@ documentation_of: ../../daily/graph/MinimumParityOddCycle.hpp
 
 ## API
 
-- `minimum_parity_odd_cycle(n,edges)`: 辺は `ParityCycleEdge{u,v,weight,bit=true}`。自己ループと多重辺を許す。全ラベルが 1 の場合は通常の奇閉路。
+- `minimum_parity_odd_cycle(n,edges)`: 辺は `ParityCycleEdge{u,v,weight,bit=true}`。頂点数は $0$ 以上 `INT_MAX / 2` 以下。自己ループと多重辺を許す。ビット1の自己ループは1辺の閉路、ラベルの異なる平行辺2本は2辺の閉路になる。全ラベルが 1 の場合は通常の奇閉路。
 - 可能なら最小 `weight`、巡回順の `edge_ids` と `vertices` を返す。頂点列は始点を末尾にも置く。重みが同じなら辺数を最小化。
-- XOR が 1 の閉路がないか、全ての該当閉路の重みが `uint64_t` に収まらない場合は `nullopt`。
+- XOR が 1 の閉路がないか、全ての該当閉路の重みが `uint64_t` に収まらない場合は `nullopt`。上限ちょうどの重みは有効。同じ重み・辺数の解の間で選び方は未規定。
 
 ## 計算量
 
