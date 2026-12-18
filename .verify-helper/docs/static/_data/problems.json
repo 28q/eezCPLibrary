@@ -497,7 +497,7 @@
     ]
   },
   "daily/data-structure/UnionFind.hpp": {
-    "problem": "道路を足すたびに 2 都市が行き来できるか判定したい",
+    "problem": "無向辺の追加に対し、二頂点の連結性や連結成分の大きさを求める。",
     "how": "merge(u,v) で併合し、same(u,v) で連結を判定。size は成分サイズ、component_count は成分数、groups は全成分を返す。",
     "cost": "構築 O(N)、併合・連結・サイズは償却 O(α(N))、成分数 O(1)",
     "tags": "DSU Union Find 素集合データ構造 連結成分 連結判定 辺追加 uf component_count leader groups 成分数 成分サイズ size",
@@ -528,7 +528,10 @@
     "search_how": "都市を頂点とし、無向道路の追加で merge(u,v)、連結判定で same(u,v) を呼ぶ。",
     "examples": {
       "unionfind": "verify/verify-yosupo-ds/yosupo-unionfind.test.cpp"
-    }
+    },
+    "constraints": [
+      "辺の削除は不可。最初はすべて孤立し、頂点の範囲検査は行わない。"
+    ]
   },
   "daily/data-structure/UnionHistory.hpp": {
     "problem": "2 都市が初めてつながったのは何本目の道路か",
@@ -1595,24 +1598,31 @@
     ]
   },
   "daily/math/CompositeBinomial.hpp": {
-    "problem": "法が素数でないとき n 個から k 個を選ぶ方法は何通りか",
-    "how": "同じ法で CompositeBinomial を 1 回だけ作り、choose(n,k) を繰り返す。表の予算に収まらない素数冪では計算量が変わる。",
-    "cost": "表を使える素数冪 pᵉ ごとに O(1 + logₚ n) 回の演算",
+    "problem": "非負整数 n,k と正の法に対して、法が合成数でも二項係数をその法で割った剰余を求める。",
+    "how": "同じ法で前計算を再利用し、素数冪ごとの剰余を中国剰余定理で合成する。表を使わない計算には積の項数制限がある。",
+    "cost": "素数冪ごとに表あり O(1+logₚ(n+1))、表なし O((K+1)(1+logₚ(n+1))+log q)。",
     "tags": "nCr mod 組合せ 組み合わせ 二項係数 合成数",
     "examples": {
       "binomial_coefficient": "verify/verify-yosupo-math/binomial_coefficient.test.cpp"
     },
-    "statement": "整数 n,k と素数に限らない法に対し、二項係数をその法で割った余りを求める。",
+    "statement": "非負整数 n,k と正の法に対して、法が合成数でも二項係数をその法で割った剰余を求める。",
     "cost_parts": [
       {
-        "text": "表を使える素数冪 pᵉ ごとに "
+        "text": "素数冪ごとに表あり "
       },
       {
-        "text": "O(1 + logₚ n)",
-        "tex": "\\mathrm{O}\\left(1 + \\log _{p}  n\\right)"
+        "text": "O(1+logₚ(n+1))",
+        "tex": "O(1+\\log_p(n+1))"
       },
       {
-        "text": " 回の演算"
+        "text": "、表なし "
+      },
+      {
+        "text": "O((K+1)(1+logₚ(n+1))+log q)",
+        "tex": "O((K+1)(1+\\log_p(n+1))+\\log q)"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -2476,22 +2486,25 @@
     ]
   },
   "fast/convolution/ntt998.hpp": {
-    "problem": "同じ多項式を何度も別の多項式と掛けたい",
-    "how": "法 998244353 で共通の変換長を決め、固定側の forward の結果を保存する。各回はもう一方を変換し、点ごとに掛けて逆変換する。",
-    "cost": "変換長 L で 1 回 O(L log L)",
+    "problem": "2つの係数列に対して、法 998244353 の多項式積を求める。固定側の周波数列を再利用することもできる。",
+    "how": "変換専用の畳み込みは最大 2^25。固定側の再利用は通常 NTT の forward_to と pointwise_multiply を用い、変換長は最大 2^23。AVX2 ほかの対応CPUが必要。",
+    "cost": "変換長 L で O(L log(L+1))。",
     "tags": "NTT FFT 畳み込み SIMD AVX2 多項式積",
     "examples": {
       "convolution_mod_large": "verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp",
       "convolution_mod": "verify/verify-yosupo-convolution/yosupo-convolution-mod-ntt998.test.cpp"
     },
-    "statement": "固定多項式と複数の多項式に対し、それぞれと固定多項式との積を法 998244353 で求める。",
+    "statement": "2つの係数列に対して、法 998244353 の多項式積を求める。固定側の周波数列を再利用することもできる。",
     "cost_parts": [
       {
-        "text": "変換長 L で 1 回 "
+        "text": "変換長 L で "
       },
       {
-        "text": "O(L log L)",
-        "tex": "\\mathrm{O}\\left(L \\log  L\\right)"
+        "text": "O(L log(L+1))",
+        "tex": "O(L\\log(L+1))"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -3093,26 +3106,26 @@
     ]
   },
   "fast/fps/fps998.hpp": {
-    "problem": "多項式 f に掛けると低次 N 項が 1,0,… になる級数を求めたい",
-    "how": "定数項が非零の f を inv に渡す。繰り返し計算する場合は workspace を再利用する。",
-    "cost": "法 998244353 で O(N log N)",
+    "problem": "法 998244353 の係数列 f と打ち切り長 N に対して、積が x^N を法として 1 となる逆級数を求める。",
+    "how": "定数項が非零の f を inv に渡す。繰り返し計算する場合は workspace を再利用する。AVX2 ほかの対応CPUが必要。",
+    "cost": "O(N log(N+1))。",
     "tags": "FPS 形式的冪級数 逆元 逆数 ニュートン法",
     "examples": {
       "inv_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp"
     },
-    "statement": "定数項が非零の級数 f と打ち切り次数 N が与えられる。f との積が x^N を法として 1 となる逆級数を求める。",
+    "statement": "法 998244353 の係数列 f と打ち切り長 N に対して、積が x^N を法として 1 となる逆級数を求める。",
     "cost_parts": [
       {
-        "text": "法 998244353 で "
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
       },
       {
-        "text": "O(N log N)",
-        "tex": "\\mathrm{O}\\left(N \\log  N\\right)"
+        "text": "。"
       }
     ],
     "statement_parts": [
       {
-        "text": "定数項が非零の級数 f と打ち切り次数 N が与えられる。f との積が "
+        "text": "法 998244353 の係数列 f と打ち切り長 N に対して、積が "
       },
       {
         "text": "x^N",
@@ -3563,22 +3576,25 @@
     ]
   },
   "fast/io/fastio_unsafe.hpp": {
-    "problem": "形式が保証された大量の整数を高速に読み書きしたい",
-    "how": "入力の型に合わせて read_i64 などを使い、出力後に finish を呼ぶ。入力検査は行わない。",
-    "cost": "整数の読み書きは合計 O(入出力バイト数)",
+    "problem": "区切りと型の範囲が保証された整数列を読み取り、計算結果の整数列を書き出す。",
+    "how": "整数型に応じて読み書きし、最後に finish を呼ぶ。不正入力の検査はなく、パイプなどでは全入力を先に読み込む。",
+    "cost": "入出力バイト数 L に対し O(L) 時間。",
     "tags": "高速入出力 fast io 128bit",
     "examples": {
       "many_aplusb_128bit": "verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp",
       "many_aplusb": "verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp"
     },
-    "statement": "形式が保証された整数の入力を読み取り、計算結果の整数を出力する。",
+    "statement": "区切りと型の範囲が保証された整数列を読み取り、計算結果の整数列を書き出す。",
     "cost_parts": [
       {
-        "text": "整数の読み書きは合計 "
+        "text": "入出力バイト数 L に対し "
       },
       {
-        "text": "O(入出力バイト数)",
-        "tex": "\\mathrm{O}\\left(\\text{入出力バイト数}\\right)"
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": " 時間。"
       }
     ]
   },
@@ -5006,8 +5022,8 @@
     "cost": "構築・領域 O(N)、点代入・区間最小・閾値探索 O(log₈(N+1))"
   },
   "fast/data-structure/WidePrefixSum.hpp": {
-    "problem": "符号なし整数列の点加算を反映し、半開区間の和を求める。",
-    "statement": "符号なし整数列と点加算・区間照会に対し、各半開区間の和を指定ビット幅で求める。",
+    "problem": "符号なし整数列と点加算・区間照会に対して、各半開区間の和を指定ビット幅で求める。",
+    "statement": "符号なし整数列と点加算・区間照会に対して、各半開区間の和を指定ビット幅で求める。",
     "how": "WidePrefixSum<uint64_t> を列から構築し、add(i,d) で点加算する。sum(l,r) は [l,r)、prefix_sum(r) は [0,r) の和。",
     "cost": "構築 O(N)、加算・照会 O(log_B N)、B=8（64 bit）または16（32 bit）",
     "cost_parts": [
@@ -5036,8 +5052,9 @@
       "照会ごとに 32 または 64 ビット幅で区間内の総和を求める。"
     ],
     "constraints": [
-      "型は uint32_t または uint64_t、N は int の範囲。オーバーフローは型のビット幅で折り返す。",
-      "点加算・和専用。区間最小値・任意のモノイド・境界探索には対応しない。"
+      "型は uint32_t または uint64_t、N は 0 以上 INT_MAX 以下。オーバーフローは選んだ型のビット幅で折り返す。",
+      "点加算・和専用。区間最小値・任意のモノイド・境界探索には対応しない。",
+      "AVX2 有効ビルドは対応CPUが必要。無効でビルドするとスカラー実装を使う。"
     ],
     "tags": "Fenwick tree BIT binary indexed tree 動的累積和 点加算 区間和 前方和 AVX2 高分岐 加算 更新 SIMD",
     "examples": {
@@ -5185,7 +5202,7 @@
   },
   "daily/data-structure/PotentialUnionFind.hpp": {
     "problem": "相対関係を順に受け取り、矛盾の有無や二頂点間で確定した差を求める。",
-    "how": "impose(u,v,x) で A_u=A_v*x を追加し、矛盾した制約は採用しない。relation(u,v) は A_v^{-1}A_u。非可換群も扱う。",
+    "how": "impose(u,v,x) で A_u=A_v*x を追加し、矛盾した制約は採用しない。relation(u,v) は A_v^{-1}A_u、加法群なら A_u−A_v。非可換群も扱う。",
     "cost": "構築 O(N)、追加・照会は償却 O(α(N)) 回の群演算",
     "tags": "重み付きUnionFind weighted dsu ポテンシャル 相対差 矛盾判定 連結成分 非可換群 relation",
     "examples": {
@@ -5214,30 +5231,37 @@
   },
   "daily/data-structure/RollbackUnionFind.hpp": {
     "problem": "辺の追加と過去への巻き戻しに対し、各時点の連結性や成分数を求める。",
-    "how": "merge で連結し snapshot で深さを保存。rollback は成功した併合を取り消す。失敗した併合は履歴に記録しない。",
-    "cost": "併合・照会 O(log N)、1 回の取り消し O(1)",
+    "how": "merge で追加し、snapshot は成功した併合の件数を返す。rollback は現在の履歴をその件数まで戻す。捨てた分岐は復元しない。",
+    "cost": "併合は償却 O(log N)、頂点照会 O(log N)、1 回の取り消し O(1)",
     "tags": "ロールバックDSU rollback union find 素集合 オフライン動的連結 巻き戻し 連結成分 サイズ snapshot undo",
     "statement": "辺の追加と過去への巻き戻しに対し、各時点の連結性や成分数を求める。",
     "cost_parts": [
       {
-        "text": "併合・照会 "
+        "text": "併合は償却 "
       },
       {
         "text": "O(log N)",
-        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、頂点照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
       },
       {
         "text": "、1 回の取り消し "
       },
       {
         "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
+        "tex": "O(1)"
       }
     ]
   },
   "daily/data-structure/DualSegmentTree.hpp": {
     "problem": "列への区間作用を時系列順に適用し、指定位置の値を求める。",
-    "how": "make_dual_segment_tree<F> で構築。apply で半開区間への作用、get で点の値、set で点を上書きする。区間積は不要。",
+    "how": "make_dual_segment_tree<F> で構築。apply は半開区間への作用、get は点照会。set で一点だけ以前の作用を捨てて上書きする。区間積は不要。",
     "cost": "構築 O(N)、区間作用・点取得・点代入 O(log N)",
     "tags": "双対セグ木 dual segment tree 区間作用 一点取得 区間更新 点取得 アフィン",
     "examples": {
@@ -5388,6 +5412,9 @@
         "text": "O(log N)",
         "tex": "\\mathrm{O}\\left(\\log N\\right)"
       }
+    ],
+    "constraints": [
+      "区間は 0 始まりの半開区間。結合則と両側単位元が必要。境界探索の述語は単位元に対して真で、窓を広げたとき再び真にならない。"
     ]
   },
   "daily/data-structure/LazySegmentTree.hpp": {
@@ -5414,6 +5441,9 @@
         "text": "O(log N)",
         "tex": "\\mathrm{O}\\left(\\log N\\right)"
       }
+    ],
+    "constraints": [
+      "作用は集約に対して分配的。compose(newer,older) は古い作用の後に新しい作用を合成する。空の集約への作用は単位元。"
     ]
   },
   "daily/graph/StronglyConnectedComponents.hpp": {
@@ -5790,7 +5820,7 @@
   },
   "daily/math/PrimeCombinatorics.hpp": {
     "problem": "素数 p と上限 N < p に対して、二項係数・順列数・重複組合せ数を p で割った剰余を求める。",
-    "how": "階乗と逆階乗を前計算し、少数回の剰余積で照会を処理する。",
+    "how": "階乗と逆階乗を前計算する。照会する二項係数の上側は前計算上限以下でなければならない。",
     "cost": "前計算 O(N + √p)、照会 O(1)。",
     "tags": "組合せ 二項係数 順列 重複組合せ 素数法 階乗 逆階乗 binomial nCr nPr combinations factorial prime mod",
     "statement": "素数 p と上限 N < p に対して、二項係数・順列数・重複組合せ数を p で割った剰余を求める。",
@@ -5891,8 +5921,8 @@
   },
   "daily/graph/BellmanFord.hpp": {
     "statement": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
-    "how": "bellman_ford に辺の列と始点を渡す。state で到達不能・有限・負の無限大を区別し、有限なら距離と経路を取得できる。",
-    "cost": "時間 O(NM + N)、領域 O(N + M)、経路復元 O(L)",
+    "how": "state で到達不能・有限・負の無限大を区別し、有限なら distance と edge_path で距離・経路を取得する。distance 自体は生の整数値。",
+    "cost": "時間 O(NM)（辺なし O(N)）、領域 O(N+M)、経路復元 O(L)（空なら定数）",
     "tags": "Bellman Ford negative cycle 負辺 負閉路 ベルマンフォード 最短路",
     "problem": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
     "cost_parts": [
@@ -5900,23 +5930,36 @@
         "text": "時間 "
       },
       {
-        "text": "O(NM + N)",
-        "tex": "\\mathrm{O}(NM + N)"
+        "text": "O(NM)",
+        "tex": "O(NM)"
       },
       {
-        "text": "、領域 "
+        "text": "（辺なし "
       },
       {
-        "text": "O(N + M)",
-        "tex": "\\mathrm{O}(N + M)"
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "）、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
       },
       {
         "text": "、経路復元 "
       },
       {
         "text": "O(L)",
-        "tex": "\\mathrm{O}(L)"
+        "tex": "O(L)"
+      },
+      {
+        "text": "（空なら定数）"
       }
+    ],
+    "constraints": [
+      "始点が必要。負閉路上の中間値も含め、緩和で試した和が long long の範囲外なら例外。"
     ]
   },
   "daily/string/PrefixFunction.hpp": {
@@ -6350,7 +6393,10 @@
         "tex": "\\mathrm{O}(L)"
       }
     ],
-    "tags": "Floyd Warshall all pairs shortest path APSP ワーシャルフロイド 全点対最短路 負閉路"
+    "tags": "Floyd Warshall all pairs shortest path APSP ワーシャルフロイド 全点対最短路 負閉路",
+    "constraints": [
+      "負閉路に到達でき、そこから終点へ到達できる対だけを負の無限大とする。試した候補距離の和が long long の範囲外なら例外。"
+    ]
   },
   "daily/graph/GlobalMinCut.hpp": {
     "problem": "各辺に非負の重みをもつ無向グラフに対し、頂点集合を空でない二群に分け、群をまたぐ辺の重みの和を最小化する。",
@@ -6541,30 +6587,30 @@
     "tags": "円 直線 交点 接線 circle line intersection"
   },
   "daily/math/ExtendedGcd.hpp": {
-    "problem": "整数 a,b に対し、最大公約数とベズー係数を求める。",
-    "how": "拡張ユークリッド互除法で係数を追う。逆元の存在も判定できる。",
-    "cost": "入力の桁数に比例する演算、追加領域 O(1)。",
+    "problem": "2整数に対して最大公約数とベズー係数を、整数と正の法に対して逆元を求める。",
+    "how": "拡張ユークリッド互除法で a x+b y=g の係数を追う。正の法 m に対し、互いに素なら逆元を返す。",
+    "cost": "互除法 O(log(A+1))（A は最大絶対値）、逆元 O(log(m+1))。",
     "tags": "拡張ユークリッド ベズー 逆元 egcd bezout modular inverse",
-    "statement": "整数 a,b に対し、最大公約数とベズー係数を求める。",
+    "statement": "2整数に対して最大公約数とベズー係数を、整数と正の法に対して逆元を求める。",
     "statement_parts": [
       {
-        "text": "整数 "
-      },
-      {
-        "text": "a,b",
-        "tex": "a,b"
-      },
-      {
-        "text": " に対し、最大公約数とベズー係数を求める。"
+        "text": "2整数に対して最大公約数とベズー係数を、整数と正の法に対して逆元を求める。"
       }
     ],
     "cost_parts": [
       {
-        "text": "入力の桁数に比例する演算、追加領域 "
+        "text": "互除法 "
       },
       {
-        "text": "O(1)",
-        "tex": "O(1)"
+        "text": "O(log(A+1))",
+        "tex": "O(\\log(A+1))"
+      },
+      {
+        "text": "（A は最大絶対値）、逆元 "
+      },
+      {
+        "text": "O(log(m+1))",
+        "tex": "O(\\log(m+1))"
       },
       {
         "text": "。"
@@ -6572,33 +6618,33 @@
     ]
   },
   "daily/math/ChineseRemainder.hpp": {
-    "problem": "複数の合同条件に対し、全条件を満たす剰余類を求める。",
-    "how": "互いに素でない法も併合する。矛盾と法の64ビット超過を区別する。",
-    "cost": "最大の法 M に対して併合1回 O(log M)。",
+    "problem": "複数の合同条件に対して、全条件を満たす整数の剰余類を求める。また、一次合同式を1つの剰余類に変換できる。",
+    "how": "互いに素でない法も併合する。矛盾と併合後の法の64ビット超過を区別する。",
+    "cost": "併合1回 O(log(M+1))、Q 条件 O(Q log(M+1))（M は中間の法も含む）。",
     "tags": "中国剰余定理 CRT 一次合同式 modular equation noncoprime",
-    "statement": "複数の合同条件に対し、全条件を満たす剰余類を求める。",
+    "statement": "複数の合同条件に対して、全条件を満たす整数の剰余類を求める。また、一次合同式を1つの剰余類に変換できる。",
     "statement_parts": [
       {
-        "text": "複数の合同条件に対し、全条件を満たす剰余類を求める。"
+        "text": "複数の合同条件に対して、全条件を満たす整数の剰余類を求める。また、一次合同式を1つの剰余類に変換できる。"
       }
     ],
     "cost_parts": [
       {
-        "text": "最大の法 "
+        "text": "併合1回 "
       },
       {
-        "text": "M",
-        "tex": "M"
+        "text": "O(log(M+1))",
+        "tex": "O(\\log(M+1))"
       },
       {
-        "text": " に対して併合1回 "
+        "text": "、Q 条件 "
       },
       {
-        "text": "O(log M)",
-        "tex": "O(\\log M)"
+        "text": "O(Q log(M+1))",
+        "tex": "O(Q\\log(M+1))"
       },
       {
-        "text": "。"
+        "text": "（M は中間の法も含む）。"
       }
     ]
   },
@@ -8984,7 +9030,7 @@
   "daily/graph/BridgeAugmentation.hpp": {
     "problem": "連結な無向多重グラフに対し、追加後のグラフに橋が一本も残らないような最少本数の追加辺を求める。",
     "statement": "連結な無向多重グラフに対し、追加後のグラフに橋が一本も残らないような最少本数の追加辺を求める。",
-    "how": "時間・領域ともに $O(N+M)$。辺二重連結成分を縮約し、橋の木の DFS 葉順を作る。葉の個数 $L$ が奇数なら最初の葉を末尾にも加えて、列の向かい側の葉を結ぶ。非自明な橋の木では $\\lceil L/2\\rceil$ 本が必要十分。",
+    "how": "辺二重連結成分を縮約し、橋の木の葉同士を結ぶ。連結な入力に対して、橋をすべてなくす最少本数の追加辺を返す。",
     "cost": "時間 O(N+M)、領域 O(N+M)",
     "cost_parts": [
       {
@@ -9002,7 +9048,10 @@
         "tex": "O(N+M)"
       }
     ],
-    "tags": "橋 解消 追加 辺二重連結 bridge augmentation edge connectivity"
+    "tags": "橋 解消 追加 辺二重連結 bridge augmentation edge connectivity",
+    "constraints": [
+      "追加辺が既存辺と平行でもよい。非連結の非空グラフは対象外。空グラフや橋のない連結グラフでは空列を返す。"
+    ]
   },
   "daily/graph/NegativeCycle.hpp": {
     "problem": "重み付き有向グラフに対し、全頂点を対象として重み和が負の有向閉路を一本求める。",
@@ -9636,7 +9685,7 @@
   "daily/graph/EdgeFailureConnectivity.hpp": {
     "problem": "無向多重グラフと辺の除去質問に対し、指定した辺一本を消した後の二頂点の連結性を求める。",
     "statement": "無向多重グラフと辺の除去質問に対し、指定した辺一本を消した後の二頂点の連結性を求める。",
-    "how": "辺二重連結成分を縮約して、橋の片側を DFS 順の区間で保持する。",
+    "how": "connected_without で指定した辺一本を除いた後の連結性、components_without で成分数を得る。照会は互いに独立。",
     "cost": "前処理 O(N+M)、質問 O(1)",
     "cost_parts": [
       {
@@ -9700,13 +9749,16 @@
         "tex": "O(N+M+KN^2)"
       }
     ],
-    "tags": "Yen k shortest simple paths loopless 単純パス 第K最短 経路"
+    "tags": "Yen k shortest simple paths loopless 単純パス 第K最短 経路",
+    "constraints": [
+      "全辺が非負。平行辺は番号で区別。同距離の順序は未規定。64 ビットに収まるパスが足りなければ K 本未満。K=0 でも入力を検査する。"
+    ]
   },
   "daily/graph/StrongConnectivityAugmentation.hpp": {
     "problem": "有向グラフに対し、強連結にするために必要な追加辺の最少本数と、その本数を実現する向き付き辺を求める。",
     "statement": "有向グラフに対し、強連結にするために必要な追加辺の最少本数と、その本数を実現する向き付き辺を求める。",
-    "how": "縮約 DAG の源と吸収点を数え、構成では相互に到達できる対と残った各端点を新たな辺で結ぶ。",
-    "cost": "本数 O(N+M)、構成 O(S(N+M)+N+M)",
+    "how": "縮約 DAG の源と吸収点を数え、源から到達できる吸収点を組にして追加辺を構成する。返す端点は元の頂点番号。",
+    "cost": "本数 O(N+M)、構成 O(S(N+M))（縮約 DAG の源の数 S、成分が二つ以上）",
     "cost_parts": [
       {
         "text": "本数 "
@@ -9719,8 +9771,11 @@
         "text": "、構成 "
       },
       {
-        "text": "O(S(N+M)+N+M)",
-        "tex": "O(S(N+M)+N+M)"
+        "text": "O(S(N+M))",
+        "tex": "O(S(N+M))"
+      },
+      {
+        "text": "（縮約 DAG の源の数 S、成分が二つ以上）"
       }
     ],
     "tags": "SCC 強連結 化 追加辺 最小 Eswaran Tarjan strong connectivity augmentation"
@@ -9751,25 +9806,29 @@
   "daily/data-structure/PersistentUnionFind.hpp": {
     "problem": "過去の任意の版への辺追加で新しい版を作り、指定版の連結性と連結成分の大きさを求める。",
     "statement": "過去の任意の版への辺追加で新しい版を作り、指定版の連結性と連結成分の大きさを求める。",
-    "how": "要素数による併合と永続配列を組み合わせる。以前の版は読み書きの分岐元として残る。",
-    "cost": "照会・併合 O(log² N)、成功併合あたり追加領域 O(log N)。",
+    "how": "unite は任意の旧版を変更せず、新しい版を返す。すでに連結でも版番号を発行するため、同じ状態を指す別々の版を作れる。",
+    "cost": "照会・償却版作成 O(log² N)、成功併合あたり追加ノード O(log N)、版の管理は一版につき O(1)",
     "cost_parts": [
       {
-        "text": "照会・併合 "
+        "text": "照会・償却版作成 "
       },
       {
         "text": "O(log² N)",
         "tex": "O(\\log^2 N)"
       },
       {
-        "text": "、成功併合あたり追加領域 "
+        "text": "、成功併合あたり追加ノード "
       },
       {
         "text": "O(log N)",
         "tex": "O(\\log N)"
       },
       {
-        "text": "。"
+        "text": "、版の管理は一版につき "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
       }
     ],
     "tags": "persistent unionfind union find DSU branching 分岐 完全永続 素集合 連結成分",
@@ -11028,7 +11087,10 @@
         "tex": "O(N+M+\\max_i k_i^2)"
       }
     ],
-    "tags": "最小全域木 全域森 個数 同重み Kruskal matrix tree minimum spanning forest count"
+    "tags": "最小全域木 全域森 個数 同重み Kruskal matrix tree minimum spanning forest count",
+    "constraints": [
+      "平行辺は入力辺番号で区別し、自己ループは選ばない。厳密な体演算を使う。法で数えた結果が 0 でも存在しないとは限らない。"
+    ]
   },
   "daily/graph/PosetChainDecomposition.hpp": {
     "problem": "有向非巡回グラフに対し、到達関係で比較可能な頂点列への最小本数の分割と、比較不能な頂点の最大集合を求める。",

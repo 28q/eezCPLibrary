@@ -20,8 +20,10 @@ documentation_of: ../../daily/data-structure/PotentialUnionFind.hpp
 
 - `PotentialUnionFind(n,id,op,inv)`：必要なら最後に等値判定を指定します。
 - `impose(u,v,x)`：両立すれば `true`。すでに同じ関係が分かっている場合も `true`。
-- `relation(u,v)`：$A_v^{-1}A_u$。別成分なら `nullopt`。
+- `relation(u,v)`：$A_v^{-1}A_u$。引数の順を逆にすると逆元になります。
+  加法群であれば $A_u-A_v$。別成分なら `nullopt`。
 - `same`、`leader`、`size`、`component_count`：関係制約が結んだ成分を照会します。
+  `component_count` 以外は探索時に経路を短縮するため、非 `const` です。
 
 ```cpp
 #include "daily/data-structure/PotentialUnionFind.hpp"

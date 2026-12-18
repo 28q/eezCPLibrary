@@ -15,12 +15,14 @@ documentation_of: ../../daily/data-structure/DualSegmentTree.hpp
 
 `compose(newer,older)` は古い写像の後に新しい写像を適用します。
 作用は可換でなくてもよく、集約用のモノイドや恒等作用の値は不要です。
+`get` が `const` なので、`mapping` は `const` で呼び出せる必要があります。
 
 ## API
 
 - `make_dual_segment_tree<F>(a,mapping,compose)`：作用型 `F` を指定。
-- `apply(l,r,f)`：半開区間に作用。`get(i)`：現在の値。
-- `set(i,x)`：その点を直接上書きし、古い作用を残しません。
+- `apply(l,r,f)`：半開区間に作用。空区間への作用は何もしません。
+  `get(i)`：現在の値。`size()` は列の長さ。
+- `set(i,x)`：その点の古い作用を取り除いて上書きします。他の位置に対する作用は保たれます。
 
 ```cpp
 #include "daily/data-structure/DualSegmentTree.hpp"
@@ -39,4 +41,4 @@ int main() {
 ## 計算量
 
 - 構築と領域：$O(N)$。
-- 区間作用・点取得・点代入：$O(\log N)$ 回の写像演算。
+- 区間作用・点取得・点代入：$O(\log N)$ 回の写像演算。$N\le1$ なら有効な操作での演算回数は定数です。
