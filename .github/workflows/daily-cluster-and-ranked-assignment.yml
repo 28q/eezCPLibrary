@@ -1,0 +1,26 @@
+name: Daily clustering and ranked assignment
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-cluster-and-ranked-assignment.yml'
+      - 'daily/dp/DivideConquerDP.hpp'
+      - 'daily/dp/MultipleChoiceKnapsack.hpp'
+      - 'daily/optimization/KBestAssignments.hpp'
+      - 'daily/optimization/RectangularAssignment.hpp'
+      - 'daily/optimization/ReleasedWeightedCompletion.hpp'
+      - 'daily/optimization/WeightedLineKMedian.hpp'
+      - 'tests/daily_cluster_and_ranked_assignment.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_cluster_and_ranked_assignment.cpp -o /tmp/cluster-and-ranked-assignment
+          /tmp/cluster-and-ranked-assignment
