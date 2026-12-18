@@ -1,0 +1,42 @@
+name: Daily curve and box geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "daily/geometry/GridRegionBoundary.hpp"
+      - "daily/geometry/DiscreteFrechet.hpp"
+      - "daily/geometry/MovingPointProximity.hpp"
+      - "daily/geometry/BoxUnionVolume.hpp"
+      - "daily/geometry/OrthogonalPolygonBoolean.hpp"
+      - "docs/geometry/DiscreteFrechet.md"
+      - "docs/geometry/MovingPointProximity.md"
+      - "docs/geometry/BoxUnionVolume.md"
+      - "docs/geometry/OrthogonalPolygonBoolean.md"
+      - "tests/daily_curve_and_box.cpp"
+      - ".github/workflows/daily-curve-and-box.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in DiscreteFrechet MovingPointProximity BoxUnionVolume OrthogonalPolygonBoolean; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_curve_and_box.cpp -o /tmp/daily-curve-and-box
+          /tmp/daily-curve-and-box

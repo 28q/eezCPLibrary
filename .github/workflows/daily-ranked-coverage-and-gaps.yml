@@ -1,0 +1,26 @@
+name: Daily covered ranks and cyclic gap witnesses
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/CyclicGapIndex.hpp'
+      - 'daily/data-structure/RangeOccurrenceIndex.hpp'
+      - 'daily/data-structure/RankedIntervalSet.hpp'
+      - 'tests/daily_ranked_coverage_and_gaps.cpp'
+      - '.github/workflows/daily-ranked-coverage-and-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test sparse ranks, circle gaps and exact range postings
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_ranked_coverage_and_gaps.cpp -o /tmp/daily-covered
+          /tmp/daily-covered
