@@ -1,0 +1,33 @@
+name: Daily complex polynomial roots
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-complex-polynomial-roots.yml'
+      - 'daily/math/ComplexPolynomialRoots.hpp'
+      - 'docs/math/ComplexPolynomialRoots.md'
+      - 'tests/daily_complex_polynomial_roots.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Planted-root and analytic oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_complex_polynomial_roots.cpp -o /tmp/complex-oracle
+          /tmp/complex-oracle
+          printf '#include "daily/math/ComplexPolynomialRoots.hpp"\nint main(){}\n' >/tmp/complex-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/complex-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/ComplexPolynomialRoots.md | sed '1d;$d' > /tmp/complex-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/complex-example.cpp -o /tmp/complex-example
+          /tmp/complex-example

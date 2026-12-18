@@ -1,0 +1,24 @@
+name: Daily dynamic bounded subarray sums
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicBoundedSubarraySums.hpp'
+      - 'tests/daily_dynamic_bounded_subarray_sums.cpp'
+      - '.github/workflows/daily-dynamic-bounded-subarray-sums.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check point updates and bounded crossing witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_bounded_subarray_sums.cpp -o /tmp/daily-dynamic-bounded-subarray-sums
+          /tmp/daily-dynamic-bounded-subarray-sums
