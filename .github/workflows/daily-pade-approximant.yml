@@ -1,0 +1,34 @@
+name: Daily exact Padé approximation
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-pade-approximant.yml'
+      - 'daily/fps/PadeApproximant.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/fps/PadeApproximant.md'
+      - 'tests/daily_pade_approximant.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive finite-field oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_pade_approximant.cpp -o /tmp/pade-oracles
+          /tmp/pade-oracles
+          printf '#include "daily/fps/PadeApproximant.hpp"\nint main(){}\n' >/tmp/pade-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/pade-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/fps/PadeApproximant.md | sed '1d;$d' > /tmp/pade-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/pade-example.cpp -o /tmp/pade-example
+          /tmp/pade-example

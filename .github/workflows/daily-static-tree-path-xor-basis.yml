@@ -1,0 +1,32 @@
+name: Daily static tree path xor basis
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/StaticTreePathXorBasis.hpp'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'daily/linear-algebra/XorBasis.hpp'
+      - 'docs/tree/StaticTreePathXorBasis.md'
+      - 'tests/daily_static_tree_path_xor_basis.cpp'
+      - '.github/workflows/daily-static-tree-path-xor-basis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_static_tree_path_xor_basis.cpp -o /tmp/static-tree-path-xor-basis
+          /tmp/static-tree-path-xor-basis
+          printf '#include "daily/tree/StaticTreePathXorBasis.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/StaticTreePathXorBasis.md >/tmp/static-tree-path-xor-basis-example.cpp
+          $CXX $FLAGS -I. /tmp/static-tree-path-xor-basis-example.cpp -o /tmp/static-tree-path-xor-basis-example
+          /tmp/static-tree-path-xor-basis-example

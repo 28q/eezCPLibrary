@@ -1,0 +1,30 @@
+name: Daily small budget vertex cover
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/SmallBudgetVertexCover.hpp'
+      - 'docs/graph/SmallBudgetVertexCover.md'
+      - 'tests/daily_small_budget_vertex_cover.cpp'
+      - '.github/workflows/daily-small-budget-vertex-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_small_budget_vertex_cover.cpp -o /tmp/small-budget-vertex-cover
+          /tmp/small-budget-vertex-cover
+          printf '#include "daily/graph/SmallBudgetVertexCover.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/SmallBudgetVertexCover.md >/tmp/small-budget-vertex-cover-example.cpp
+          $CXX $FLAGS -I. /tmp/small-budget-vertex-cover-example.cpp -o /tmp/small-budget-vertex-cover-example
+          /tmp/small-budget-vertex-cover-example

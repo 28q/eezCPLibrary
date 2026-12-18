@@ -1,0 +1,30 @@
+name: Daily tree distance range pairs
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreeDistanceRangePairs.hpp'
+      - 'docs/tree/TreeDistanceRangePairs.md'
+      - 'tests/daily_tree_distance_range_pairs.cpp'
+      - '.github/workflows/daily-tree-distance-range-pairs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_distance_range_pairs.cpp -o /tmp/tree-distance-range-pairs
+          /tmp/tree-distance-range-pairs
+          printf '#include "daily/tree/TreeDistanceRangePairs.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/TreeDistanceRangePairs.md >/tmp/tree-distance-range-pairs-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-distance-range-pairs-example.cpp -o /tmp/tree-distance-range-pairs-example
+          /tmp/tree-distance-range-pairs-example

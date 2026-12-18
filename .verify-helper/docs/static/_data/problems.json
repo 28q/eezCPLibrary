@@ -20512,5 +20512,299 @@
         "text": "。"
       }
     ]
+  },
+  "daily/graph/SmallBudgetVertexCover.hpp": {
+    "problem": "無向グラフと頂点数の上限が与えられる。全ての辺の少なくとも一方の端点を含む、上限以下で要素数が最小の頂点集合を求める。",
+    "statement": "無向グラフと頂点数の上限が与えられる。全ての辺の少なくとも一方の端点を含む、上限以下で要素数が最小の頂点集合を求める。",
+    "how": "残り予算を超える次数の頂点は必須。次数 1 の頂点があれば、その隣接頂点を選べる。それ以外は、一つの頂点を選ぶ場合とその隣接頂点を全て選ぶ場合に分ける。",
+    "search_how": "辺で表される各ペアについて、少なくとも片方を選ぶ。グラフ全体の頂点数ではなく、選ぶ頂点数の上限が小さい場合に使う。",
+    "tags": "頂点被覆 選択個数 小さい解 FPT vertex cover parameterized branching budget size leaf reduction",
+    "cost": "時間 O((N+M)varphi^Klog(K+2))、領域 O(N+M+K^2)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M)varphi^Klog(K+2))",
+        "tex": "O((N+M)\\varphi^K\\log(K+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+K^2)",
+        "tex": "O(N+M+K^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineRangeFrequencyProfile.hpp": {
+    "problem": "点置換列に対し、指定時刻の区間内の出現頻度を集計し、種類数・頻度帯別の種類数・最頻度・H指数・第k頻度・等値対の数を求める。",
+    "how": "区間と時刻を Mo の順序で動かす。頻度が変わるときは、通過した一つのしきい値の累積個数だけを更新する。",
+    "cost": "Mo の各状態遷移 O(1)、頻度順位の取得 O(log(N+1))",
+    "tags": "頻度分布 頻度ヒストグラム 区間頻度帯 ちょうど一回出現 出現回数種類数 H指数 等しい値の組 第k頻度 最頻度 変更付きMo 点置換 Static Range Count Distinct Library Checker offline dynamic range frequency histogram spectrum kth frequency h-index singleton distinct mode equal pairs",
+    "summary": "点置換列に対し、指定時刻の区間内の出現頻度を集計し、種類数・頻度帯別の種類数・最頻度・H指数・第k頻度・等値対の数を求める。",
+    "given": [
+      "初期列と点置換列、照会ごとの適用済み置換数・区間・頻度帯・必要なら頻度順位。"
+    ],
+    "find": [
+      "指定した時点・区間の種類数、頻度1の種類数、頻度帯の種類数、最頻度、H指数、等値対数、第k頻度。"
+    ],
+    "constraints": [
+      "正の頻度だけを集計し、頻度帯の上下端は含む。比較上同じ値を同一種類とする。"
+    ],
+    "statement": "点置換列に対し、指定時刻の区間内の出現頻度を集計し、種類数・頻度帯別の種類数・最頻度・H指数・第k頻度・等値対の数を求める。",
+    "cost_parts": [
+      {
+        "text": "Mo の各状態遷移 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      },
+      {
+        "text": "、頻度順位の取得 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "\\mathrm{O}(\\log(N+1))"
+      }
+    ]
+  },
+  "daily/fps/PadeApproximant.hpp": {
+    "problem": "Padé 近似",
+    "statement": "形式的冪級数の先頭 L+M+1 項に対して、展開が一致する指定次数以下の分子と、定数項 1 の分母を求める。",
+    "how": "多項式の拡張 Euclid 法で次数を下げ、最初の候補で分母が正規化できるか判定する。",
+    "search_how": "pade_approximant<Field>(series,L,M) / numerator / denominator / rational approximation / extended polynomial Euclid / defective Padé",
+    "tags": "Padé パデ近似 形式的冪級数 有理関数 係数復元 多項式互除法",
+    "cost": "体演算 O(N²)、補助空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "体演算 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、補助空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/tree/StaticTreePathXorBasis.hpp": {
+    "problem": "各頂点に非負整数が書かれた木と頂点対が与えられる。二頂点間のパスから部分集合を選んで作れる XOR の集合を求める。",
+    "statement": "各頂点に非負整数が書かれた木と頂点対が与えられる。二頂点間のパスから部分集合を選んで作れる XOR の集合を求める。",
+    "how": "根から各端点への情報を深さ優先の XOR 基底として持ち、LCA より手前の行を除いて合成する。深さと部分木の高さで保存点を間引き、その間の値だけを再挿入する。",
+    "search_how": "パス上の頂点を任意個選ぶ。指定値を作れるか、XOR の最大値はいくつか、異なる値の昇順で何番目かを答える。",
+    "tags": "木 パス 線形基底 部分集合 XOR tree path xor basis maximum subset xor kth rank checkpoints",
+    "cost": "構築 O(NB)、クエリ O(B^2+BS+log N)、領域 O(N+B(1+N/S))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(NB)",
+        "tex": "O(NB)"
+      },
+      {
+        "text": "、クエリ "
+      },
+      {
+        "text": "O(B^2+BS+log N)",
+        "tex": "O(B^2+BS+\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+B(1+N/S))",
+        "tex": "O(N+B(1+N/S))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/PointLineCover.hpp": {
+    "problem": "整数座標の点列と本数上限Kに対して、全点を覆うK本以下の直線があるか判定し、一例を求める。",
+    "statement": "整数座標の点列と本数上限Kに対して、全点を覆うK本以下の直線があるか判定し、一例を求める。",
+    "how": "残せる直線がk本なら、異なるk+1点の2点が同じ直線に乗るとして、候補直線を分岐する。",
+    "search_how": "すべての点を少数の直線のどれかに載せられるか判定し、元の点番号で直線を復元する。",
+    "tags": "直線被覆 点集合 2本の直線 鳩の巣原理 point line cover pair of lines Codeforces 961D",
+    "cost": "小さいK向け。時間 O(N log(N+1) + N binom(K+1,2)^K)。",
+    "cost_parts": [
+      {
+        "text": "小さいK向け。時間 "
+      },
+      {
+        "text": "O(N log(N+1) + N binom(K+1,2)^K)",
+        "tex": "O(N\\log(N+1)+N\\binom{K+1}{2}^{K})"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/MeldableFrequencyTree.hpp": {
+    "problem": "共通の整数座標範囲上に複数の多重集合が与えられる。点置換・二集合の合併・値や順位での分割の後に、区間内個数、第 k 要素、最頻値を求める。",
+    "how": "値域を疎セグメント木で管理する。マージでは片側だけにある部分木を移し、分割では境目の経路だけで節点を分ける。",
+    "cost": "点更新・照会・分割 O(H)、マージ O(1+C)",
+    "tags": "マージ可能多重集合 セグ木マージ セグメント木の併合 頻度木 疎セグメント木 多重集合の分割 マージ木DP 部分木マージ 順位分割 第k要素 最頻値 順位統計 Ordered Set meldable frequency tree sparse segment tree merge split multiset rank kth mode",
+    "summary": "共通の整数座標範囲上に複数の多重集合が与えられる。点置換・二集合の合併・値や順位での分割の後に、区間内個数、第 k 要素、最頻値を求める。",
+    "given": [
+      "固定の整数座標範囲、多重集合の点更新・合併・分割と照会。"
+    ],
+    "find": [
+      "照会区間内の重複を含む個数、昇順第 k 要素、または最頻値。"
+    ],
+    "constraints": [
+      "H は木の高さの上界、C は合併する二つの疎木に共通する節点数。合併元は合併後に空になる。"
+    ],
+    "statement": "共通の整数座標範囲上に複数の多重集合が与えられる。点置換・二集合の合併・値や順位での分割の後に、区間内個数、第 k 要素、最頻値を求める。",
+    "cost_parts": [
+      {
+        "text": "点更新・照会・分割 "
+      },
+      {
+        "text": "O(H)",
+        "tex": "\\mathrm{O}(H)"
+      },
+      {
+        "text": "、マージ "
+      },
+      {
+        "text": "O(1+C)",
+        "tex": "\\mathrm{O}(1+C)"
+      }
+    ]
+  },
+  "daily/tree/TreeDistanceRangePairs.hpp": {
+    "problem": "無重みの森と距離の下限・上限が与えられる。辺数で測った距離がその区間内にある、相異なる頂点の組数を求める。",
+    "statement": "無重みの森と距離の下限・上限が与えられる。辺数で測った距離がその区間内にある、相異なる頂点の組数を求める。",
+    "how": "各部分木の深さ別の累積個数を持つ。最も長い配列を再利用して他の子の配列だけを走査し、LCA ごとに区間内の組を数える。短い配列の走査長の総和は頂点数以下になる。",
+    "search_how": "長さが $L$ 以上 $R$ 以下の単純パスを数える。始点と終点を逆にしたものは同じパスとみなす。[CSES Fixed-Length Paths II](https://cses.fi/problemset/task/2081/) の形式。",
+    "tags": "木 距離区間 パス個数 頂点対 fixed length paths II tree distance range pair count suffix merge",
+    "cost": "時間 O(N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/IntegerAliasSampler.hpp": {
+    "problem": "整数重みに比例した離散サンプリング",
+    "statement": "非負整数の重み列に対して、添字をそれぞれの重みに厳密に比例する確率で繰り返し抽選する。",
+    "how": "Vose の alias 表を整数だけで構築し、列と券の二つの一様乱数から一回の比較で選ぶ。",
+    "search_how": "IntegerAliasSampler(weights) / pick(column,ticket) / sample(engine) / alias method / exact weighted sampling",
+    "tags": "重み付き抽選 離散分布 乱択 alias O(1) 整数",
+    "cost": "前計算 O(N(1+log N))、選択 O(1)、保存 O(N)",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N(1+log N))",
+        "tex": "O(N(1+\\log N))"
+      },
+      {
+        "text": "、選択 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、保存 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/math/BernsteinPolynomial.hpp": {
+    "problem": "Bernstein 基底の多項式・部分区間分割",
+    "statement": "1 変数多項式に対して Bernstein 基底と単項式基底を変換し、指定点で分割した二つの多項式や微分を求める。",
+    "how": "de Casteljau の三角形で評価と分割を行い、係数の凸包で実区間上の値を挟む。",
+    "search_how": "BernsteinPolynomial(b) / from_power(a) / to_power() / split(t) / derivative() / coefficient_bounds() / de Casteljau",
+    "tags": "Bernstein ベルンシュタイン ベジエ Bezier 基底変換 凸包 多項式の区間評価",
+    "cost": "基底変換・評価・分割 O(N²)、微分・係数境界 O(N)、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "基底変換・評価・分割 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、微分・係数境界 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/string/ShortestCommonSupersequenceIndex.hpp": {
+    "problem": "2列の指定した接尾辞をともに部分列として含む最短の値列について、長さ・種類数・辞書順k番目の列を求める。",
+    "statement": "2列の指定した接尾辞をともに部分列として含む最短の値列について、長さ・種類数・辞書順k番目の列を求める。",
+    "how": "各接尾辞の先頭を消費する接尾辞DP。先頭が異なる分岐は異なる値列を作るので、最短分岐の個数を合計できる。",
+    "search_how": "最短共通超列を数え、辞書順で選ぶ。連続部分文字列の包含ではなく、飛び飛びの部分列の包含。",
+    "tags": "最短共通超列 最短共通スーパーシーケンス 部分列 種類数 辞書順 kth SCS shortest common supersequence LeetCode 1092",
+    "cost": "前処理・領域 O((N+1)(M+1))、長さ・個数 O(1)、復元 O(L+1)。",
+    "cost_parts": [
+      {
+        "text": "前処理・領域 "
+      },
+      {
+        "text": "O((N+1)(M+1))",
+        "tex": "O((N+1)(M+1))"
+      },
+      {
+        "text": "、長さ・個数 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L+1)",
+        "tex": "O(L+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
