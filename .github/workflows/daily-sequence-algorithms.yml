@@ -1,0 +1,46 @@
+name: Daily sequence algorithms
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/CoordinateCompression.hpp"
+      - "daily/algorithm/InversionCount.hpp"
+      - "daily/algorithm/LongestIncreasingSubsequence.hpp"
+      - "daily/algorithm/LongestCommonSubsequence.hpp"
+      - "daily/algorithm/MonotoneNeighbors.hpp"
+      - "daily/algorithm/SlidingWindowExtrema.hpp"
+      - "docs/algorithm/CoordinateCompression.md"
+      - "docs/algorithm/InversionCount.md"
+      - "docs/algorithm/LongestIncreasingSubsequence.md"
+      - "docs/algorithm/LongestCommonSubsequence.md"
+      - "docs/algorithm/MonotoneNeighbors.md"
+      - "docs/algorithm/SlidingWindowExtrema.md"
+      - "tests/daily_sequence.cpp"
+      - "verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp"
+      - ".github/workflows/daily-sequence-algorithms.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sequence:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, examples and LIS driver
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_sequence.cpp -o /tmp/sequence
+          /tmp/sequence
+          for h in CoordinateCompression InversionCount LongestIncreasingSubsequence LongestCommonSubsequence MonotoneNeighbors SlidingWindowExtrema; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/algorithm/$h.md" | sed '1d;$d' > /tmp/sequence-example.cpp
+            "$CXX" $flags -I. /tmp/sequence-example.cpp -o /tmp/sequence-example
+            /tmp/sequence-example
+          done
+          "$CXX" $flags verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp -o /tmp/sequence-lis
+          test "$(printf '4\n0 3 1 2\n' | /tmp/sequence-lis | xargs)" = "3 0 2 3"
