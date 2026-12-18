@@ -37,6 +37,9 @@ data:
     path: tests/daily_maximum_area_quadrilateral.cpp
     title: tests/daily_maximum_area_quadrilateral.cpp
   - icon: ':warning:'
+    path: tests/daily_minimum_cost_polygon_triangulation.cpp
+    title: tests/daily_minimum_cost_polygon_triangulation.cpp
+  - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
   _extendedVerifiedWith:
@@ -105,17 +108,18 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexHull.hpp
   requiredBy:
-  - tests/daily_convex_area_chord.cpp
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_geometry_checks.cpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_maximum_area_quadrilateral.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_convex_translation_contact.cpp
-  - tests/daily_disk_polygon_moments.cpp
   - daily/geometry/PointSetDiameter.hpp
   - daily/geometry/ConvexTranslationContact.hpp
+  - tests/daily_minimum_cost_polygon_triangulation.cpp
+  - tests/daily_maximum_area_quadrilateral.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_convex_area_chord.cpp
+  - tests/daily_convex_translation_contact.cpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_disk_polygon_moments.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_geometry_checks.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

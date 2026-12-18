@@ -81,6 +81,10 @@ data:
       title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u533A\u9593\u7167\u4F1A\u3092\u51E6\
         \u7406\u3059\u308B Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0"
     - icon: ':warning:'
+      path: daily/algorithm/MonotoneMatrixOrder.hpp
+      title: "\u884C\u30FB\u5217\u5358\u8ABF\u884C\u5217\u306E\u9806\u4F4D\u3068\u7B2C\
+        \ k \u8981\u7D20"
+    - icon: ':warning:'
       path: daily/algorithm/MonotoneNeighbors.hpp
       title: "\u5DE6\u53F3\u306E\u6700\u8FD1\u508D\u3068\u30D2\u30B9\u30C8\u30B0\u30E9\
         \u30E0\u306E\u6700\u5927\u9577\u65B9\u5F62"
@@ -290,6 +294,10 @@ data:
       path: daily/data-structure/DynamicBoundedSubarraySums.hpp
       title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u9577\u3055\u5236\u7D04\u90E8\u5206\u914D\
         \u5217\u548C"
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicClosestValuePair.hpp
+      title: "\u591A\u91CD\u96C6\u5408\u306E\u6700\u5C0F XOR \u30DA\u30A2\u30FB\u6700\
+        \u5C0F\u5DEE\u30DA\u30A2"
     - icon: ':warning:'
       path: daily/data-structure/DynamicDigitArithmetic.hpp
       title: "\u6841\u3092\u70B9\u66F4\u65B0\u3057\u305F\u52A0\u7B97\u30FB\u6E1B\u7B97\
@@ -628,6 +636,10 @@ data:
       path: daily/data-structure/SmallAlphabetRangeLIS.hpp
       title: "\u5024\u57DF\u304C\u5C0F\u3055\u3044\u5217\u306E\u70B9\u66F4\u65B0\u4ED8\
         \u304D\u533A\u9593 LIS"
+    - icon: ':warning:'
+      path: daily/data-structure/SmallAlphabetRangePairs.hpp
+      title: "\u5C0F\u3055\u3044\u5024\u57DF\u306E\u533A\u9593\u30E9\u30D9\u30EB\u7F6E\
+        \u63DB\u30FB\u30DA\u30A2\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/SparseAffineRangeSum.hpp
       title: "\u5DE8\u5927\u306A\u914D\u5217\u3078\u306E\u533A\u9593\u30A2\u30D5\u30A3\
@@ -1058,6 +1070,10 @@ data:
       path: daily/geometry/IntegerGeometry.hpp
       title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
     - icon: ':warning:'
+      path: daily/geometry/LargestClearScaledRectangle.hpp
+      title: "\u77E9\u5F62\u969C\u5BB3\u7269\u3092\u907F\u3051\u308B\u56FA\u5B9A\u7E26\
+        \u6A2A\u6BD4\u306E\u6700\u5927\u914D\u7F6E"
+    - icon: ':warning:'
       path: daily/geometry/LargestEmptyRectangle.hpp
       title: "\u758E\u306A\u70B9\u96C6\u5408\u3092\u907F\u3051\u308B\u6700\u5927\u306E\
         \u7A7A\u9577\u65B9\u5F62"
@@ -1108,6 +1124,10 @@ data:
       path: daily/geometry/MinimumAreaEnclosingRectangle.hpp
       title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
         \u65B9\u5F62"
+    - icon: ':warning:'
+      path: daily/geometry/MinimumCostPolygonTriangulation.hpp
+      title: "\u5BFE\u89D2\u7DDA\u306E\u8CBB\u7528\u3068\u7981\u6B62\u6761\u4EF6\u304C\
+        \u3042\u308B\u6700\u9069\u4E09\u89D2\u5F62\u5206\u5272"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/MinimumEnclosingCircle.hpp
       title: "\u6574\u6570\u5EA7\u6A19\u306E\u6700\u5C0F\u5305\u542B\u5186"
@@ -1611,6 +1631,10 @@ data:
       title: "\u8CC7\u6E90\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u30D1\u30EC\u30FC\
         \u30C8\u6700\u77ED\u8DEF"
     - icon: ':warning:'
+      path: daily/graph/PeriodicTimetableRoutes.hpp
+      title: "\u5468\u671F\u7684\u306A\u6642\u523B\u8868\u306E\u6700\u65E9\u5230\u7740\
+        \u30FB\u6700\u9045\u51FA\u767A (PeriodicTimetableRoutes)"
+    - icon: ':warning:'
       path: daily/graph/PosetChainDecomposition.hpp
       title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
     - icon: ':warning:'
@@ -1794,6 +1818,10 @@ data:
       path: daily/linear-algebra/LowRankFactorization.hpp
       title: "\u4F4E\u30E9\u30F3\u30AF\u5206\u89E3\u3068\u72EC\u7ACB\u306A\u5217"
     - icon: ':warning:'
+      path: daily/linear-algebra/MatrixFreeLSQR.hpp
+      title: "\u884C\u5217\u3092\u4FDD\u5B58\u3057\u306A\u3044\u6700\u5C0F\u4E8C\u4E57\
+        \u6CD5 LSQR"
+    - icon: ':warning:'
       path: daily/linear-algebra/MatrixKrylov.hpp
       title: "\u7DDA\u5F62\u5199\u50CF\u306EKrylov\u5217\u3068\u30D9\u30AF\u30C8\u30EB\
         \u7D2F\u4E57"
@@ -1827,6 +1855,10 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/RowHermiteNormalForm.hpp
       title: "\u884C\u30A8\u30EB\u30DF\u30FC\u30C8\u6A19\u6E96\u5F62"
+    - icon: ':warning:'
+      path: daily/linear-algebra/ScaledPivotLU.hpp
+      title: "\u884C\u30B9\u30B1\u30FC\u30EB\u4ED8\u304D\u90E8\u5206\u30D4\u30DC\u30C3\
+        \u30C8 LU \u5206\u89E3"
     - icon: ':warning:'
       path: daily/linear-algebra/SemiringPowerSums.hpp
       title: "\u534A\u74B0\u4E0A\u306E\u51AA\u548C\u3068\u9577\u3055\u3067\u91CD\u307F\
@@ -2150,6 +2182,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/SignedDecimalInteger.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
+    - icon: ':warning:'
+      path: daily/math/SignedLogNumber.hpp
+      title: "\u7B26\u53F7\u4ED8\u304D\u5BFE\u6570\u30B9\u30B1\u30FC\u30EB\u306E\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/math/SmallPrimeStirling.hpp
       title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
@@ -2634,6 +2669,10 @@ data:
       title: "\u63A5\u982D\u8F9E\u30C8\u30E9\u30A4\uFF08\u591A\u91CD\u96C6\u5408\u30FB\
         \u9806\u4F4D\uFF09"
     - icon: ':warning:'
+      path: daily/string/QuadraticWordWrap.hpp
+      title: "\u884C\u306E\u4F59\u308A\u5E45\u306E\u4E8C\u4E57\u548C\u3092\u6700\u5C0F\
+        \u306B\u3059\u308B\u6539\u884C"
+    - icon: ':warning:'
       path: daily/string/ReferenceSubstringCover.hpp
       title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
         \u6700\u5C0F\u5206\u5272"
@@ -2901,6 +2940,10 @@ data:
       title: "\u6839\u4ED8\u304D\u6728\u30D1\u30BF\u30FC\u30F3\u306E\u57CB\u3081\u8FBC\
         \u307F (RootedTreePatternEmbedding)"
     - icon: ':warning:'
+      path: daily/tree/SignedActiveTreeExtrema.hpp
+      title: "\u7B26\u53F7\u4ED8\u304D\u8FBA\u306E\u68EE\u3067\u306E\u6709\u52B9\u9802\
+        \u70B9\u307E\u3067\u306E\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F (SignedActiveTreeExtrema)"
+    - icon: ':warning:'
       path: daily/tree/SignedMaximumTreePath.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
         \ (SignedMaximumTreePath)"
@@ -2977,6 +3020,10 @@ data:
       path: daily/tree/TreePathPalindromeSubsequence.hpp
       title: "\u6728\u30D1\u30B9\u4E0A\u306E\u6700\u9577\u56DE\u6587\u90E8\u5206\u5217\
         \ (TreePathPalindromeSubsequence)"
+    - icon: ':warning:'
+      path: daily/tree/TreePathSubpathExtrema.hpp
+      title: "\u30D1\u30B9\u66F4\u65B0\u306B\u5BFE\u5FDC\u3059\u308B\u6728\u306E\u6700\
+        \u5927\u30FB\u6700\u5C0F\u90E8\u5206\u30D1\u30B9\u548C (TreePathSubpathExtrema)"
     - icon: ':warning:'
       path: daily/tree/TreeRadiusCover.hpp
       title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
@@ -3754,6 +3801,9 @@ data:
       path: tests/daily_dynamic_bounded_subarray_sums.cpp
       title: tests/daily_dynamic_bounded_subarray_sums.cpp
     - icon: ':warning:'
+      path: tests/daily_dynamic_closest_value_pair.cpp
+      title: tests/daily_dynamic_closest_value_pair.cpp
+    - icon: ':warning:'
       path: tests/daily_dynamic_digit_arithmetic.cpp
       title: tests/daily_dynamic_digit_arithmetic.cpp
     - icon: ':warning:'
@@ -3964,6 +4014,9 @@ data:
       path: tests/daily_labeled_boarding_route.cpp
       title: tests/daily_labeled_boarding_route.cpp
     - icon: ':warning:'
+      path: tests/daily_largest_clear_scaled_rectangle.cpp
+      title: tests/daily_largest_clear_scaled_rectangle.cpp
+    - icon: ':warning:'
       path: tests/daily_largest_empty_rectangle.cpp
       title: tests/daily_largest_empty_rectangle.cpp
     - icon: ':warning:'
@@ -4003,6 +4056,9 @@ data:
       path: tests/daily_math_fundamentals.cpp
       title: tests/daily_math_fundamentals.cpp
     - icon: ':warning:'
+      path: tests/daily_matrix_free_lsqr.cpp
+      title: tests/daily_matrix_free_lsqr.cpp
+    - icon: ':warning:'
       path: tests/daily_maximum_area_quadrilateral.cpp
       title: tests/daily_maximum_area_quadrilateral.cpp
     - icon: ':warning:'
@@ -4027,6 +4083,9 @@ data:
       path: tests/daily_minimum_cost_disjoint_paths.cpp
       title: tests/daily_minimum_cost_disjoint_paths.cpp
     - icon: ':warning:'
+      path: tests/daily_minimum_cost_polygon_triangulation.cpp
+      title: tests/daily_minimum_cost_polygon_triangulation.cpp
+    - icon: ':warning:'
       path: tests/daily_minimum_cycle_basis.cpp
       title: tests/daily_minimum_cycle_basis.cpp
     - icon: ':warning:'
@@ -4047,6 +4106,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_mixed_radix_gray.cpp
       title: tests/daily_mixed_radix_gray.cpp
+    - icon: ':warning:'
+      path: tests/daily_monotone_matrix_order.cpp
+      title: tests/daily_monotone_matrix_order.cpp
     - icon: ':warning:'
       path: tests/daily_montgomery64.cpp
       title: tests/daily_montgomery64.cpp
@@ -4153,6 +4215,9 @@ data:
       path: tests/daily_periodic_and_radial.cpp
       title: tests/daily_periodic_and_radial.cpp
     - icon: ':warning:'
+      path: tests/daily_periodic_timetable_routes.cpp
+      title: tests/daily_periodic_timetable_routes.cpp
+    - icon: ':warning:'
       path: tests/daily_persistent_range_value_order.cpp
       title: tests/daily_persistent_range_value_order.cpp
     - icon: ':warning:'
@@ -4194,6 +4259,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_quadratic_rank_and_symmetric.cpp
       title: tests/daily_quadratic_rank_and_symmetric.cpp
+    - icon: ':warning:'
+      path: tests/daily_quadratic_word_wrap.cpp
+      title: tests/daily_quadratic_word_wrap.cpp
     - icon: ':warning:'
       path: tests/daily_quadrature_hermite_obstacles.cpp
       title: tests/daily_quadrature_hermite_obstacles.cpp
@@ -4285,6 +4353,9 @@ data:
       path: tests/daily_run_length_index.cpp
       title: tests/daily_run_length_index.cpp
     - icon: ':warning:'
+      path: tests/daily_scaled_pivot_lu.cpp
+      title: tests/daily_scaled_pivot_lu.cpp
+    - icon: ':warning:'
       path: tests/daily_segment_triangle_section_3d.cpp
       title: tests/daily_segment_triangle_section_3d.cpp
     - icon: ':warning:'
@@ -4300,6 +4371,12 @@ data:
       path: tests/daily_shortest_common_supersequence_index.cpp
       title: tests/daily_shortest_common_supersequence_index.cpp
     - icon: ':warning:'
+      path: tests/daily_signed_active_tree_extrema.cpp
+      title: tests/daily_signed_active_tree_extrema.cpp
+    - icon: ':warning:'
+      path: tests/daily_signed_log_number.cpp
+      title: tests/daily_signed_log_number.cpp
+    - icon: ':warning:'
       path: tests/daily_signed_sequence_dp.cpp
       title: tests/daily_signed_sequence_dp.cpp
     - icon: ':warning:'
@@ -4311,6 +4388,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_small_alphabet_range_lis.cpp
       title: tests/daily_small_alphabet_range_lis.cpp
+    - icon: ':warning:'
+      path: tests/daily_small_alphabet_range_pairs.cpp
+      title: tests/daily_small_alphabet_range_pairs.cpp
     - icon: ':warning:'
       path: tests/daily_small_budget_vertex_cover.cpp
       title: tests/daily_small_budget_vertex_cover.cpp
@@ -4458,6 +4538,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_tree_path_palindrome_subsequence.cpp
       title: tests/daily_tree_path_palindrome_subsequence.cpp
+    - icon: ':warning:'
+      path: tests/daily_tree_path_subpath_extrema.cpp
+      title: tests/daily_tree_path_subpath_extrema.cpp
     - icon: ':warning:'
       path: tests/daily_tree_terminal_multicut.cpp
       title: tests/daily_tree_terminal_multicut.cpp

@@ -124,24 +124,24 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - tests/daily_incremental_topological_order.cpp
+  - daily/graph/WeightedDAGPathCover.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/DAGReachability.hpp
+  - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_incremental_topological_order.cpp
   - tests/daily_dag_grundy_game.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGReachability.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

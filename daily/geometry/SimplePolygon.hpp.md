@@ -10,6 +10,10 @@ data:
     title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
       \u70B9\u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/geometry/MinimumCostPolygonTriangulation.hpp
+    title: "\u5BFE\u89D2\u7DDA\u306E\u8CBB\u7528\u3068\u7981\u6B62\u6761\u4EF6\u304C\
+      \u3042\u308B\u6700\u9069\u4E09\u89D2\u5F62\u5206\u5272"
+  - icon: ':warning:'
     path: daily/geometry/MonotonePolygonIndex.hpp
     title: "x\u5358\u8ABF\u306A\u51F9\u591A\u89D2\u5F62\u306E\u70B9\u5305\u542B\u3092\
       \u4E8C\u5206\u63A2\u7D22"
@@ -34,6 +38,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_cost_polygon_triangulation.cpp
+    title: tests/daily_minimum_cost_polygon_triangulation.cpp
   - icon: ':warning:'
     path: tests/daily_orthogonal_polygon_nesting.cpp
     title: tests/daily_orthogonal_polygon_nesting.cpp
@@ -115,19 +122,21 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_regions_and_alignment.cpp
-  - tests/daily_grid_and_lattice.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_orthogonal_polygon_nesting.cpp
-  - daily/geometry/PolygonClosestPair.hpp
-  - daily/geometry/SimplePolygonVisibility.hpp
   - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
   - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/MinimumCostPolygonTriangulation.hpp
+  - daily/geometry/SimplePolygonVisibility.hpp
   - daily/geometry/PolygonTriangulation.hpp
+  - tests/daily_minimum_cost_polygon_triangulation.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_orthogonal_polygon_nesting.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -23,6 +23,10 @@ data:
     title: "\u70B9\u3092\u6700\u3082\u591A\u304F\u542B\u3080\u6B63\u65B9\u5F62\u3068\
       \u6700\u5C0F\u306E\u8FBA\u9577"
   - icon: ':warning:'
+    path: daily/tree/TreePathSubpathExtrema.hpp
+    title: "\u30D1\u30B9\u66F4\u65B0\u306B\u5BFE\u5FDC\u3059\u308B\u6728\u306E\u6700\
+      \u5927\u30FB\u6700\u5C0F\u90E8\u5206\u30D1\u30B9\u548C (TreePathSubpathExtrema)"
+  - icon: ':warning:'
     path: tests/daily_axis_aligned_square_coverage.cpp
     title: tests/daily_axis_aligned_square_coverage.cpp
   - icon: ':warning:'
@@ -34,6 +38,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/daily_tree_path_subpath_extrema.cpp
+    title: tests/daily_tree_path_subpath_extrema.cpp
   - icon: ':warning:'
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
@@ -229,15 +236,17 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
-  - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - tests/daily_profiles_and_bounded_partitions.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

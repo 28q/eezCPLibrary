@@ -236,8 +236,8 @@ data:
   timestamp: '2026-12-16 03:46:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
   - verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
+  - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
 documentation_of: daily/fps/HermitePointTree.hpp
 layout: document
 title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"

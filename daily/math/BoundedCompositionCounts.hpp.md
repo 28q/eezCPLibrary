@@ -54,8 +54,8 @@ data:
   isVerificationFile: false
   path: daily/math/BoundedCompositionCounts.hpp
   requiredBy:
-  - tests/daily_lp_and_euclid.cpp
   - verify/custom/atcoder-dp-m.cpp
+  - tests/daily_lp_and_euclid.cpp
   timestamp: '2026-12-19 03:25:49+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

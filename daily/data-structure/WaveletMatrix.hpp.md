@@ -136,11 +136,11 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
-  - tests/daily_polar_sector_index.cpp
-  - tests/daily_substring_document_frequency.cpp
-  - tests/daily_range_queries_and_sets.cpp
   - daily/geometry/PolarSectorIndex.hpp
   - daily/string/SubstringDocumentFrequency.hpp
+  - tests/daily_polar_sector_index.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_substring_document_frequency.cpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

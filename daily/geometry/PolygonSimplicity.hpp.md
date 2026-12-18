@@ -6,8 +6,15 @@ data:
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/MinimumCostPolygonTriangulation.hpp
+    title: "\u5BFE\u89D2\u7DDA\u306E\u8CBB\u7528\u3068\u7981\u6B62\u6761\u4EF6\u304C\
+      \u3042\u308B\u6700\u9069\u4E09\u89D2\u5F62\u5206\u5272"
+  - icon: ':warning:'
     path: tests/daily_geometry_checks.cpp
     title: tests/daily_geometry_checks.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_cost_polygon_triangulation.cpp
+    title: tests/daily_minimum_cost_polygon_triangulation.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -66,6 +73,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonSimplicity.hpp
   requiredBy:
+  - daily/geometry/MinimumCostPolygonTriangulation.hpp
+  - tests/daily_minimum_cost_polygon_triangulation.cpp
   - tests/daily_geometry_checks.cpp
   timestamp: '2026-12-19 02:03:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
