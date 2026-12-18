@@ -1,0 +1,18 @@
+---
+title: K区間の重み付き最大被覆
+documentation_of: ../../daily/optimization/MaxCoverageByIntervals.hpp
+---
+
+位置ごとの非負重みと候補区間に対して、高々 $K$ 個の区間を選び、その和集合に含まれる重みの合計を最大にする。
+
+## API
+
+- `max_coverage_by_intervals(weights, intervals, k)`：候補は半開区間 `{l,r}`。 `weight` が最適値、`indices` が選んだ元の候補番号。
+- 重なる位置の重みは一度だけ足す。空区間は無視する。
+
+## 制約（適用条件）
+
+- 全位置の重みの合計は符号なし64ビットに収まること。重みが負では包含区間を除外できないため適用不可。
+- 列長 $N$、候補数 $M$、$K'=\min(K,M)$ として時間 $O(N+M\log(M+1)+K'M)$、空間 $O(N+M+K'M)$。
+
+検索例：重なってもよい区間をK個選ぶ、和集合の重みを最大化、maximum weighted interval coverage.

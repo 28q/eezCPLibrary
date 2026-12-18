@@ -1,0 +1,26 @@
+name: Daily density and scheduling
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-density-and-scheduling.yml'
+      - 'daily/dp/StockTradePlan.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'daily/optimization/BottleneckAssignment.hpp'
+      - 'daily/optimization/MaxCoverageByIntervals.hpp'
+      - 'daily/optimization/MaximumDensitySegment.hpp'
+      - 'daily/optimization/PreemptiveDeadlineSchedule.hpp'
+      - 'tests/daily_density_and_scheduling.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_density_and_scheduling.cpp -o /tmp/density-scheduling
+          /tmp/density-scheduling
