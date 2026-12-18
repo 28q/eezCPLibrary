@@ -1,0 +1,25 @@
+name: Daily window frontiers and stable merge ranks
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/MonotoneWindowFrontiers.hpp'
+      - 'daily/algorithm/SortedMergeView.hpp'
+      - 'tests/daily_window_frontiers_and_co_ranks.cpp'
+      - '.github/workflows/daily-window-frontiers-and-co-ranks.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check monotone range boundaries and stable merge witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_window_frontiers_and_co_ranks.cpp -o /tmp/daily-frontier
+          /tmp/daily-frontier

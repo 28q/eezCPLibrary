@@ -1,0 +1,48 @@
+name: Daily LP, regression, and Euclid
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-lp-and-euclid.yml'
+      - 'daily/optimization/SimplexLinearProgram.hpp'
+      - 'daily/optimization/IsotonicL2.hpp'
+      - 'daily/math/BoundedCompositionCounts.hpp'
+      - 'daily/math/EisensteinEuclid.hpp'
+      - 'docs/optimization/SimplexLinearProgram.md'
+      - 'docs/optimization/IsotonicL2.md'
+      - 'docs/math/BoundedCompositionCounts.md'
+      - 'docs/math/EisensteinEuclid.md'
+      - 'tests/daily_lp_and_euclid.cpp'
+      - 'verify/custom/atcoder-dp-m.cpp'
+      - 'daily/math/ModInt.hpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_lp_and_euclid.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in optimization/SimplexLinearProgram optimization/IsotonicL2 math/BoundedCompositionCounts math/EisensteinEuclid; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/atcoder-dp-m.cpp -o /tmp/dp-m
+          diff -u <(printf '5\n') <(printf '3 4\n1 2 3\n' | /tmp/dp-m)
+          diff -u <(printf '0\n') <(printf '1 10\n9\n' | /tmp/dp-m)
+          diff -u <(printf '1\n') <(printf '2 0\n0 0\n' | /tmp/dp-m)
+          diff -u <(printf '665683269\n') <(printf '4 100000\n100000 100000 100000 100000\n' | /tmp/dp-m)

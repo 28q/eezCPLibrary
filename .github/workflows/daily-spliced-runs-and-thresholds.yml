@@ -1,0 +1,26 @@
+name: Daily run splicing and signed sum thresholds
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SubarraySumThreshold.hpp'
+      - 'daily/algorithm/detail/SignedPrefixSum.hpp'
+      - 'daily/data-structure/SpliceableRunSequence.hpp'
+      - 'tests/daily_spliced_runs_and_thresholds.cpp'
+      - '.github/workflows/daily-spliced-runs-and-thresholds.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check compressed list edits and interval length witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_spliced_runs_and_thresholds.cpp -o /tmp/daily-spliced
+          /tmp/daily-spliced

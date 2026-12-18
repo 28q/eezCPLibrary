@@ -1,0 +1,35 @@
+name: Daily tree color and cardinality
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/NearestTreeColor.hpp'
+      - 'daily/tree/CentroidDecomposition.hpp'
+      - 'daily/tree/TreeCardinalityCut.hpp'
+      - 'docs/tree/NearestTreeColor.md'
+      - 'docs/tree/TreeCardinalityCut.md'
+      - 'tests/daily_tree_color_and_cardinality.cpp'
+      - '.github/workflows/daily-tree-color-and-cardinality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_color_and_cardinality.cpp -o /tmp/tree-color
+          /tmp/tree-color
+          for name in NearestTreeColor TreeCardinalityCut; do
+            printf '#include "daily/tree/%s.hpp"\n' "$name" | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+            sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' "docs/tree/$name.md" >/tmp/tree-color-example.cpp
+            $CXX $FLAGS -I. /tmp/tree-color-example.cpp -o /tmp/tree-color-example
+            /tmp/tree-color-example
+          done

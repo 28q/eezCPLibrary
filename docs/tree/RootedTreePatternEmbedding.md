@@ -1,0 +1,39 @@
+---
+title: 根付き木パターンの埋め込み (RootedTreePatternEmbedding)
+documentation_of: ../../daily/tree/RootedTreePatternEmbedding.hpp
+---
+
+根付きのパターン木と探索先の根付き森が与えられる。すべての親子辺を保つ、パターンから探索先への頂点の単射を求める。
+
+## 問題例
+
+部署の階層図に、指定した役割と直属関係を満たす小さなパターンを見つけ、対応する部署を列挙する。
+
+## API
+
+- `embed_rooted_tree_pattern(pattern_parent, host_parent, host_anchor = nullopt, compatible = ...)`。
+- 親 ID は 0 始まり。根の親は `-1`。パターンは木一つまたは空、探索先は森。
+- `host_anchor` を指定するとパターンの根をその頂点に固定する。未指定なら探索先の根以外にも置ける。
+- `compatible(p,h)` はパターン頂点と探索先頂点の適合性。省略時はすべて適合する。ラベル比較などを渡せる。
+- 成功時は各パターン頂点の対応先 ID の列、失敗時は `nullopt`。空パターンの対応は空列。
+- 余分な枝は無視するが、辺を長さ 2 以上の経路に置き換えることはできない。各マッチング状態の候補辺数は `INT_MAX` 以下。
+
+## 計算量
+
+時間 $O(P+H+PH\sqrt{P+H+1})$、領域 $O(P+H+PH)$。
+$P,H$ はそれぞれパターン・探索先の頂点数で、適合判定を定数時間とします。多くの頂点対を扱うため、大きな木同士には向きません。 C++20、AVX2 不要です。
+
+部分木の組ごとに、パターン側の各子を互いに異なる探索先側の子へ割り当てられるかを二部マッチングで判定する。異なる子の部分木は互いに交わらないため、局所的な割当を連結できる。
+
+```cpp
+#include "daily/tree/RootedTreePatternEmbedding.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<int> pattern{-1, 0};
+    const std::vector<int> host{-1, 0, 0, 1};
+    const auto map = embed_rooted_tree_pattern(pattern, host, 1);
+    assert((map == std::vector<int>{1, 3}));
+}
+```
