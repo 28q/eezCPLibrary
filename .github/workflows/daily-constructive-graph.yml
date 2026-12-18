@@ -1,0 +1,41 @@
+name: Daily constructive graph algorithms
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/DAGPathCover.hpp'
+      - 'daily/graph/DAGReachability.hpp'
+      - 'daily/graph/FundamentalCycles.hpp'
+      - 'daily/graph/GraphDegreeRealization.hpp'
+      - 'daily/graph/StableMatching.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'daily/graph/TopologicalSort.hpp'
+      - 'docs/graph/DAGPathCover.md'
+      - 'docs/graph/DAGReachability.md'
+      - 'docs/graph/FundamentalCycles.md'
+      - 'docs/graph/GraphDegreeRealization.md'
+      - 'docs/graph/StableMatching.md'
+      - 'tests/daily_constructive_graph.cpp'
+      - '.github/workflows/daily-constructive-graph.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against independent oracles and run examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_constructive_graph.cpp -o /tmp/daily-constructive-graph
+          /tmp/daily-constructive-graph
+          for doc in docs/graph/{DAGPathCover,DAGReachability,FundamentalCycles,GraphDegreeRealization,StableMatching}.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "$doc" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
