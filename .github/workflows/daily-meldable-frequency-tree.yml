@@ -1,0 +1,24 @@
+name: Daily meldable sparse frequency trees
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/MeldableFrequencyTree.hpp'
+      - 'tests/daily_meldable_frequency_tree.cpp'
+      - '.github/workflows/daily-meldable-frequency-tree.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check destructive melds and rank splits
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_meldable_frequency_tree.cpp -o /tmp/daily-meldable-frequency-tree
+          /tmp/daily-meldable-frequency-tree
