@@ -21709,5 +21709,327 @@
         "text": "。"
       }
     ]
+  },
+  "daily/graph/ExactColorSpanningForest.hpp": {
+    "problem": "重み付き無向グラフ、各辺が指定色かどうか、整数 $K$ が与えられる。元の各連結成分を張り、指定色の辺をちょうど $K$ 本含む全域森の最小重みと辺集合を求める。",
+    "statement": "重み付き無向グラフ、各辺が指定色かどうか、整数 $K$ が与えられる。元の各連結成分を張り、指定色の辺をちょうど $K$ 本含む全域森の最小重みと辺集合を求める。",
+    "how": "指定色への追加料金を二分探索する。修正後の重みが同じ辺は一つのグループとして扱い、最小重みを保ったままグループ内の指定色本数を調整する。",
+    "search_how": "二種類の道路があるグラフで、指定された種類をちょうど $K$ 本使い、各連結成分を接続する費用の総和を最小化する。",
+    "tags": "全域木 赤青 辺数制約 色付き最小全域木 exact red blue edge count colored mst spanning forest penalty WQS binary search",
+    "cost": "時間 O(Mlog(M+2)+(N+Malpha(N))log(W+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Mlog(M+2)+(N+Malpha(N))log(W+2))",
+        "tex": "O(M\\log(M+2)+(N+M\\alpha(N))\\log(W+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/PythagoreanTriples.hpp": {
+    "problem": "ピタゴラス数の列挙",
+    "statement": "斜辺または周長の上限に対して、整数辺の直角三角形または原始ピタゴラス数を重複なく列挙する。",
+    "how": "Berggren 木の原始三角形を枝刈りして列挙し、必要なら有効な整数倍を出力する。",
+    "search_how": "for_each_pythagorean_triple(limit,bound,mode,visit) / primitive Pythagorean triples / integer right triangles / Berggren tree / perimeter",
+    "tags": "ピタゴラス数 原始三つ組 整数直角三角形 周長 斜辺 Berggren Pythagorean",
+    "cost": "時間 O(T+1)、空間 O(H+1)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(T+1)",
+        "tex": "O(T+1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(H+1)",
+        "tex": "O(H+1)"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineIntervalPriorityIndex.hpp": {
+    "problem": "優先度付き閉区間の追加・削除・優先度変更に対し、点を含む区間の個数、最優先区間、または優先順の先頭 k 件を求める。",
+    "how": "区間を疎セグメント木の基本区間に分解し、照会点への経路上にある優先順の集合をヒープで併合する。",
+    "cost": "更新 O(H log(N+1))、個数・最優先 O(H)、先頭 k 件 O(H+k log(H+1))",
+    "tags": "区間 stabbing 指定点を含む区間 優先順位 区間の追加削除 優先度更新 上位k件 最小優先区間 最大優先区間 疎セグメント木 区間被覆 個数 ABC128 E Roadwork online interval stabbing priority maximum minimum top k",
+    "summary": "優先度付き閉区間の追加・削除・優先度変更に対し、点を含む区間の個数、最優先区間、または優先順の先頭 k 件を求める。",
+    "given": [
+      "優先度付きの閉区間の登録・ID指定の削除と優先度変更、点と件数を指定する照会。"
+    ],
+    "find": [
+      "点を含む区間の個数・最優先区間・優先順の上位 k 区間。"
+    ],
+    "constraints": [
+      "端点・優先度は符号付き64ビット、H は座標木の高さ。座標の事前登録は不要。"
+    ],
+    "statement": "優先度付き閉区間の追加・削除・優先度変更に対し、点を含む区間の個数、最優先区間、または優先順の先頭 k 件を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(H log(N+1))",
+        "tex": "\\mathrm{O}(H\\log(N+1))"
+      },
+      {
+        "text": "、個数・最優先 "
+      },
+      {
+        "text": "O(H)",
+        "tex": "\\mathrm{O}(H)"
+      },
+      {
+        "text": "、先頭 k 件 "
+      },
+      {
+        "text": "O(H+k log(H+1))",
+        "tex": "\\mathrm{O}(H+k\\log(H+1))"
+      }
+    ]
+  },
+  "daily/string/MinimumCostBracketCompletion.hpp": {
+    "problem": "各位置で開き括弧・閉じ括弧を置く費用と可否に対して、正しい括弧列の最小費用と達成する列を求める。",
+    "statement": "各位置で開き括弧・閉じ括弧を置く費用と可否に対して、正しい括弧列の最小費用と達成する列を求める。",
+    "how": "開き括弧が不足する接頭辞ごとに、その時点までの変更候補から最小の差分費用をヒープで選ぶ。",
+    "search_how": "不明な括弧を最小コストで補完する。位置ごとの負費用、固定括弧、選べない括弧を扱う。",
+    "tags": "括弧列 補完 最小費用 貪欲 ヒープ least cost bracket sequence parentheses completion Codeforces 3D",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/DynamicWeightedTreeDiameter.hpp": {
+    "problem": "非負重み付きの木が与えられる。辺一本の重みを更新しながら、二頂点間の距離の最大値とその端点を求める。",
+    "statement": "非負重み付きの木が与えられる。辺一本の重みを更新しながら、二頂点間の距離の最大値とその端点を求める。",
+    "how": "オイラーツアー上の根からの深さを使う。辺重みの変更は部分木の範囲加算になり、順序付き三点の深さの式の最大値をセグメント木で更新する。",
+    "search_how": "道路網が木で、道路の長さだけが変わる。各更新の後、最も離れた二地点とその距離を答える。",
+    "tags": "動的直径 木 辺更新 最長距離 weighted tree dynamic diameter edge update Euler tour segment tree",
+    "cost": "構築 O(N)、更新 O(log N)、取得 O(1)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/ExactBinary64Sum.hpp": {
+    "problem": "binary64 の丸めを一回にする正確な総和",
+    "statement": "有限の binary64 値の列に対して、実数として足した和を最近接・偶数丸めで求める。",
+    "how": "最小非正規化数を単位とする整数を正負別に蓄え、差の上位ビットを一度だけ丸める。",
+    "search_how": "ExactBinary64Sum / add(x) / merge(other) / size() / value() / exact sum / superaccumulator / reproducible summation",
+    "tags": "正確な総和 丸め誤差 浮動小数点 binary64 再現性 superaccumulator 浮動小数点相殺",
+    "cost": "各操作 O(1)、空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicRangeHeavyHitters.hpp": {
+    "problem": "各位置に値と重みを持つ列に対し、点置換後の区間内で重みの合計が区間総重みの 1/d を超える値をすべて求める。",
+    "how": "候補を絞る重み付き集約をセグメント木に持ち、登録済み位置・値を使う二次元 Fenwick 木で候補の真の重みを検証する。",
+    "cost": "頻出値照会 O(D log(D+1)L_N + D L_N L_P)",
+    "tags": "重み付き区間過半数 多数決 頻出値 上位頻出区間 動的頻度 点置換 区間ヒストグラム Misra Gries weighted range heavy hitters dynamic majority point update exact threshold LeetCode 1157",
+    "summary": "各位置に値と重みを持つ列に対し、点置換後の区間内で重みの合計が区間総重みの 1/d を超える値をすべて求める。",
+    "given": [
+      "位置ごとの値と非負重み、代入可能な値、操作列、照会区間と割合の分母。"
+    ],
+    "find": [
+      "指定区間で重みの合計が総重みの 1/d を超える値と、その正確な合計重み。"
+    ],
+    "constraints": [
+      "D は分母上限、P は登録組数、L_N=log(N+1)、L_P=log(P+1)。重みの総和は uint64_t に収まる。"
+    ],
+    "statement": "各位置に値と重みを持つ列に対し、点置換後の区間内で重みの合計が区間総重みの 1/d を超える値をすべて求める。",
+    "cost_parts": [
+      {
+        "text": "頻出値照会 "
+      },
+      {
+        "text": "O(D log(D+1)L_N + D L_N L_P)",
+        "tex": "\\mathrm{O}(D\\log(D+1)L_N + DL_NL_P)"
+      }
+    ]
+  },
+  "daily/tree/ActiveTreeDiameter.hpp": {
+    "problem": "非負重み付きの固定された木が与えられる。各頂点の有効・無効を切り替えながら、有効頂点同士の最大距離や、指定頂点から最も遠い有効頂点を求める。",
+    "statement": "非負重み付きの固定された木が与えられる。各頂点の有効・無効を切り替えながら、有効頂点同士の最大距離や、指定頂点から最も遠い有効頂点を求める。",
+    "how": "ある頂点から集合内で最も遠い点の一つは、その集合の直径の両端のどちらか。区間ごとにその両端を持ち、二集合の結合では端点の組だけを調べる。",
+    "search_how": "複数の観測地点が開閉する。二つの開いている地点の中で最も遠い組、または現在地から最も遠い開いている地点を答える。途中の無効頂点は通過してよい。",
+    "tags": "木 有効頂点 直径 最遠点 トグル weighted tree active subset diameter farthest red marked vertices toggle",
+    "cost": "構築 O(N)、更新 O(log^2 N)、直径 O(1)、最遠点 O(log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log^2 N)",
+        "tex": "O(\\log^2 N)"
+      },
+      {
+        "text": "、直径 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、最遠点 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/MaximumAreaQuadrilateral.hpp": {
+    "problem": "整数座標の点列に対して、4点を頂点に持つ自己交差のない四角形の最大面積と頂点番号を求める。",
+    "statement": "整数座標の点列に対して、4点を頂点に持つ自己交差のない四角形の最大面積と頂点番号を求める。",
+    "how": "内側の対角線を固定し、両側の三角形の面積を独立に最大化する。凸多角形では回転する対角線に合わせて候補頂点を進める。",
+    "search_how": "凹四角形も含めて4点で囲める最大面積を求める。凸多角形の頂点だけなら回転キャリパーで高速化。",
+    "tags": "四角形 最大面積 凸多角形 回転キャリパー maximum area quadrilateral rotating calipers Codeforces 340B",
+    "cost": "一般 O(N³)、厳密凸 O(H²)、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "一般 "
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": "、厳密凸 "
+      },
+      {
+        "text": "O(H²)",
+        "tex": "O(H^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/WeightedReservoir.hpp": {
+    "problem": "重み付き非復元リザーバサンプリング",
+    "statement": "相異なる ID と重みが順次与えられるとき、全要素を保存せずに重みに比例する非復元抽選を行う。",
+    "how": "指数分布の競争を対数キーで表し、最小 K 個のキーをヒープに保つ。",
+    "search_how": "WeightedReservoir(K) / sample(id,weight,engine) / consider(id,weight,u) / merge(other) / ordered_ids() / exponential race",
+    "tags": "非復元抽選 重み付きサンプリング リザーバ 乱択 reservoir sampling weighted without replacement merge",
+    "cost": "追加 O(1+log(K+1))、結合・順序付き取得 O(K(1+log(K+1)))、空間 O(K)",
+    "cost_parts": [
+      {
+        "text": "追加 "
+      },
+      {
+        "text": "O(1+log(K+1))",
+        "tex": "O(1+\\log(K+1))"
+      },
+      {
+        "text": "、結合・順序付き取得 "
+      },
+      {
+        "text": "O(K(1+log(K+1)))",
+        "tex": "O(K(1+\\log(K+1)))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      }
+    ]
   }
 }

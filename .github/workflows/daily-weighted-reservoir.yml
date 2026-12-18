@@ -1,0 +1,33 @@
+name: Daily weighted reservoir
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-weighted-reservoir.yml'
+      - 'daily/math/WeightedReservoir.hpp'
+      - 'docs/math/WeightedReservoir.md'
+      - 'tests/daily_weighted_reservoir.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent offline and probability oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_weighted_reservoir.cpp -o /tmp/reservoir-oracle
+          /tmp/reservoir-oracle
+          printf '#include "daily/math/WeightedReservoir.hpp"\nint main(){}\n' >/tmp/reservoir-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/reservoir-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/WeightedReservoir.md | sed '1d;$d' > /tmp/reservoir-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/reservoir-example.cpp -o /tmp/reservoir-example
+          /tmp/reservoir-example
