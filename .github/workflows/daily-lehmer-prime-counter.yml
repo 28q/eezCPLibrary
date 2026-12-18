@@ -1,0 +1,36 @@
+name: Daily Lehmer prime counter
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-lehmer-prime-counter.yml'
+      - 'daily/math/LehmerPrimeCounter.hpp'
+      - 'docs/math/LehmerPrimeCounter.md'
+      - 'tests/daily_lehmer_prime_counter.cpp'
+      - 'verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent sieve oracle, standalone header, docs and judge adapter
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_lehmer_prime_counter.cpp -o /tmp/lehmer-oracle
+          /tmp/lehmer-oracle
+          printf '#include "daily/math/LehmerPrimeCounter.hpp"\nint main(){}\n' >/tmp/lehmer-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/lehmer-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/LehmerPrimeCounter.md | sed '1d;$d' > /tmp/lehmer-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/lehmer-example.cpp -o /tmp/lehmer-example
+          /tmp/lehmer-example
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp -o /tmp/lehmer-lc
+          test "$(printf '100000000000\n' | /tmp/lehmer-lc)" = 4118054813

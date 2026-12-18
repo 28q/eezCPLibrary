@@ -20873,5 +20873,332 @@
         "text": "。"
       }
     ]
+  },
+  "daily/fps/CyclotomicPolynomial.hpp": {
+    "problem": "円分多項式",
+    "statement": "正整数 n に対して、原始 n 乗根を根とするモニック多項式の係数を求める。",
+    "how": "Möbius 関数による積公式を、疎な因子の差分と累積で処理する。",
+    "search_how": "cyclotomic_polynomial<Ring>(n,max_degree) / cyclotomic polynomial / Möbius product / primitive roots of unity",
+    "tags": "円分多項式 Möbius 原始 n 乗根 cyclotomic メビウス",
+    "cost": "時間 O(√n + 2^ω·D)、空間 O(D + 2^ω)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(√n + 2^ω·D)",
+        "tex": "O(\\sqrt n+2^\\omega D)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(D + 2^ω)",
+        "tex": "O(D+2^\\omega)"
+      }
+    ]
+  },
+  "daily/graph/LabeledBoardingRoute.hpp": {
+    "problem": "各辺のラベルと移動費用、各頂点で各ラベルに乗り始める費用、始点と終点が与えられる。同じラベルの辺を続ける間は乗車料金を払い直さず、最小費用の経路を求める。",
+    "statement": "各辺のラベルと移動費用、各頂点で各ラベルに乗り始める費用、始点と終点が与えられる。同じラベルの辺を続ける間は乗車料金を払い直さず、最小費用の経路を求める。",
+    "how": "駅で降りている状態と、実際に接続する各ラベルに乗っている状態を分け、乗車・降車・移動の辺を張って Dijkstra 法を適用する。",
+    "search_how": "複数の鉄道会社が運行する路線で、同じ会社を使い続ける間は最初の一度だけ料金を払う。初乗りが駅・会社ごとに異なる場合や、特定の駅では乗車できない場合も扱える。[ARC061 E](https://atcoder.jp/contests/arc061/tasks/arc061_c) は初乗り一律の例。",
+    "tags": "乗換 乗車 料金 路線 色付き辺 shortest path transfer boarding cost line colored edges subway",
+    "cost": "時間 O((N+M)log(N+M+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M)log(N+M+2))",
+        "tex": "O((N+M)\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/SubarrayXorEndingIndex.hpp": {
+    "problem": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
+    "how": "累積 XOR のビット列をウェーブレット行列に格納し、候補左端の添字区間を XOR 順に絞り込む。",
+    "cost": "構築・全体集約 O(NW)、一右端の照会 O(W)",
+    "tags": "長さ制約 XOR 和 最大部分配列XOR 区間XOR 第k XOR 値域個数 右端固定 累積XOR ビット圧縮 ウェーブレット行列 CSES Maximum Xor Subarray bounded-length subarray xor order kth count wavelet matrix prefix xor",
+    "summary": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
+    "given": [
+      "符号なし64ビット整数列、右端・長さ範囲・順位や XOR 値域の指定。"
+    ],
+    "find": [
+      "候補区間の XOR 順位に対応する値と端点、または値域内の個数。全右端に対する個数・極値も求める。"
+    ],
+    "constraints": [
+      "非空区間を対象とする。W は累積 XOR の有効ビット数（最低1、最大64）。値域と長さ範囲は両端を含む。"
+    ],
+    "statement": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・全体集約 "
+      },
+      {
+        "text": "O(NW)",
+        "tex": "\\mathrm{O}(NW)"
+      },
+      {
+        "text": "、一右端の照会 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "\\mathrm{O}(W)"
+      }
+    ]
+  },
+  "daily/string/PalindromeRadiiReconstruction.hpp": {
+    "problem": "各位置の最大の奇数長・偶数長回文半径に対して、両方を満たす整数列を復元するか、存在しないと判定する。",
+    "statement": "各位置の最大の奇数長・偶数長回文半径に対して、両方を満たす整数列を復元するか、存在しないと判定する。",
+    "how": "既知の最右回文の中は反射し、右端を延ばす箇所の文字一致をUnion-Findでまとめてから半径を照合する。",
+    "search_how": "Manacherの奇数と偶数の回文半径配列が実現可能か調べ、元の文字列の一例を整数ラベルで得る。",
+    "tags": "回文 半径 復元 文字列構成 inverse Manacher palindrome radii reconstruction realizability",
+    "cost": "時間 O(N α(N))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N α(N))",
+        "tex": "O(N\\alpha(N))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/IncreasingTreeLabelings.hpp": {
+    "problem": "無向木と法が与えられる。各頂点を根にしたとき、親から子へ増加するように $1,2,\\ldots,N$ を一度ずつ割り当てる方法の数を、それぞれ法で割った余りを求める。",
+    "statement": "無向木と法が与えられる。各頂点を根にしたとき、親から子へ増加するように $1,2,\\ldots,N$ を一度ずつ割り当てる方法の数を、それぞれ法で割った余りを求める。",
+    "how": "根ごとの個数は $N!$ を部分木サイズの積で割った値。根を隣へ動かすと変わる部分木サイズは一組だけなので、法と共通する素因数の指数と、法と互いに素な部分を分けて更新する。",
+    "search_how": "根から順番に頂点を追加し、常に追加済みの頂点と隣接する未追加の頂点を選ぶ。その順番を全ての開始頂点について数える。[ABC160 F](https://atcoder.jp/contests/abc160/tasks/abc160_f) は法が素数の場合の例。",
+    "tags": "木 全方位 木フック長 線形拡張 数え上げ 合成数 increasing tree labeling tree hook length rerooting composite modulus",
+    "cost": "時間 O(N(1+D)+sqrt M)、領域 O(N(1+D))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N(1+D)+sqrt M)",
+        "tex": "O(N(1+D)+\\sqrt M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N(1+D))",
+        "tex": "O(N(1+D))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/AffineXorWeightDistribution.hpp": {
+    "problem": "アフィン XOR 空間のハミング重み分布",
+    "statement": "ビット列の生成元とオフセットに対して、アフィン XOR 空間内の異なるビット列をハミング重み別に数える。",
+    "how": "階数と余次元の小さい側を Gray 符号で列挙し、双対側を列挙した場合は MacWilliams の公式で戻す。",
+    "search_how": "affine_xor_weight_distribution(width,generators,offset,max_enumeration_bits) / affine XOR weight enumerator / MacWilliams / dual code",
+    "tags": "XOR 基底 ハミング重み Popcount 符号理論 MacWilliams 双対符号 Krawtchouk",
+    "cost": "時間 O(NW + W² + 2^s)、空間 O(W+1)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NW + W² + 2^s)",
+        "tex": "O(NW+W^2+2^s)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(W+1)",
+        "tex": "O(W+1)"
+      }
+    ]
+  },
+  "daily/geometry/ExactPlanarAffineMap.hpp": {
+    "problem": "整数座標の対応点の列に対して、すべての入力点を対応先に正確に写す平面アフィン変換を求める。",
+    "statement": "整数座標の対応点の列に対して、すべての入力点を対応先に正確に写す平面アフィン変換を求める。",
+    "how": "基準点との差分の独立な方向を探し、行列式で有理係数を求めて全対応を照合する。",
+    "search_how": "平行移動・せん断・拡大縮小を含む正確な座標変換を、対応点の制約から構成する。",
+    "tags": "アフィン変換 対応点 整数 有理数 せん断 座標写像 affine transformation point correspondence exact planar rational shear",
+    "cost": "構築 O(N+1)、領域・評価 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
+      },
+      {
+        "text": "、領域・評価 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineRangeInversions.hpp": {
+    "problem": "位置ごとに代入可能な値が登録された列に対し、点置換の後で任意の区間内の転倒数をオンラインに求める。",
+    "how": "完全ブロック区間の転倒数を前計算し、点置換の寄与を左境界と右境界の差分に分ける。端のブロックは二次元 Fenwick 木で数える。",
+    "cost": "点置換 O(B+K(log(B+1)+log(K+1))+L_N L_P)、照会 O(B L_N L_P+log(K+1))",
+    "tags": "動的区間転倒数 点更新区間転倒数 点置換 転倒数 オンライン転倒数 平方分割 2D Fenwick 動的配列 static_range_inversions_query online dynamic range inversions count arbitrary subarray inversion point assignment square root decomposition",
+    "summary": "位置ごとに代入可能な値が登録された列に対し、点置換の後で任意の区間内の転倒数をオンラインに求める。",
+    "given": [
+      "初期列、位置ごとの代入可能な値、逐次の点置換と区間照会。"
+    ],
+    "find": [
+      "各区間内の i<j かつ A_i>A_j を満たす位置の組の個数。"
+    ],
+    "constraints": [
+      "B はブロック幅、K はブロック数、P は登録組数。L_N=log(N+1)、L_P=log(P+1)。同値は転倒に含めない。"
+    ],
+    "statement": "位置ごとに代入可能な値が登録された列に対し、点置換の後で任意の区間内の転倒数をオンラインに求める。",
+    "cost_parts": [
+      {
+        "text": "点置換 "
+      },
+      {
+        "text": "O(B+K(log(B+1)+log(K+1))+L_N L_P)",
+        "tex": "\\mathrm{O}(B+K(\\log(B+1)+\\log(K+1))+L_N L_P)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(B L_N L_P+log(K+1))",
+        "tex": "\\mathrm{O}(B L_N L_P+\\log(K+1))"
+      }
+    ]
+  },
+  "daily/tree/DynamicTreeIndependentSet.hpp": {
+    "problem": "固定した木と各頂点の重みが与えられる。一点の重みを更新しながら、互いに隣接しない頂点集合の重みの最大値を求める。",
+    "statement": "固定した木と各頂点の重みが与えられる。一点の重みを更新しながら、互いに隣接しない頂点集合の重みの最大値を求める。",
+    "how": "各頂点を選ぶ場合と選ばない場合の DP を heavy chain 上の max-plus 行列にまとめる。一点更新の影響を鎖の根から次の鎖へ伝播させる。",
+    "search_how": "頂点に利益があり、辺でつながる二頂点を同時に選べない。各更新後に、利益合計の最大値を答える。選ばないという選択もできる。",
+    "tags": "動的木DP 独立集合 頂点更新 HLD maximum weight independent set dynamic tree dp point update max-plus",
+    "cost": "構築 O(N)、更新 O(log^2 N)、取得 O(1)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log^2 N)",
+        "tex": "O(\\log^2 N)"
+      },
+      {
+        "text": "、取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/SuffixPrefixOverlapIndex.hpp": {
+    "problem": "辞書の語列と始点の語に対して、始点の接尾辞と各辞書語の接頭辞が一致する最長の長さを求める。",
+    "statement": "辞書の語列と始点の語に対して、始点の接尾辞と各辞書語の接頭辞が一致する最長の長さを求める。",
+    "how": "トライの失敗リンクを長い順にたどり、対応する部分木で未確定の辞書語だけを順に処理する。",
+    "search_how": "複数の語を連結するとき、ある語の末尾が各候補の先頭と何文字重なるか一括で求める。",
+    "tags": "接尾辞 接頭辞 最長重なり 複数パターン 文字列連結 overlap graph suffix prefix overlap Aho Corasick",
+    "cost": "構築 O(L+D+1)、ID照会 O((D+F+1) α(D+1))、任意の語はさらに O(|S|)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(L+D+1)",
+        "tex": "O(L+D+1)"
+      },
+      {
+        "text": "、ID照会 "
+      },
+      {
+        "text": "O((D+F+1) α(D+1))",
+        "tex": "O((D+F+1)\\alpha(D+1))"
+      },
+      {
+        "text": "、任意の語はさらに "
+      },
+      {
+        "text": "O(|S|)",
+        "tex": "O(|S|)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/LehmerPrimeCounter.hpp": {
+    "problem": "Lehmer 法による素数の個数",
+    "statement": "全クエリの上限と複数の閉区間に対して、それぞれに含まれる正の素数の個数を求める。",
+    "how": "平方根までのふるいと Lehmer の再帰・メモ化を組み合わせ、商列以外の任意の照会値にも対応する。",
+    "search_how": "LehmerPrimeCounter(max_value,max_sieve,max_cache) / count(x) / count_range(a,b) / prime counting / arbitrary pi queries / Counting Primes",
+    "tags": "素数個数 π(x) 素数の区間個数 Lehmer Meissel 小表 メモ化",
+    "cost": "前計算 O(S log log S)、ふるい内の照会 O(1)、ふるい外は Lehmer 再帰",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(S log log S)",
+        "tex": "O(S\\log\\log S)"
+      },
+      {
+        "text": "、ふるい内の照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、ふるい外は Lehmer 再帰"
+      }
+    ],
+    "examples": {
+      "counting_primes": "verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp"
+    }
   }
 }

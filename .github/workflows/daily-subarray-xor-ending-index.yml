@@ -1,0 +1,25 @@
+name: Daily bounded subarray XOR by ending position
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SubarrayXorEndingIndex.hpp'
+      - 'daily/data-structure/StaticBitVector.hpp'
+      - 'tests/daily_subarray_xor_ending_index.cpp'
+      - '.github/workflows/daily-subarray-xor-ending-index.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check endpoint ranks and bounded XOR summaries
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_subarray_xor_ending_index.cpp -o /tmp/daily-subarray-xor-ending-index
+          /tmp/daily-subarray-xor-ending-index

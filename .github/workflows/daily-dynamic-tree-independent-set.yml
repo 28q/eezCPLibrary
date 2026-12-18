@@ -1,0 +1,31 @@
+name: Daily dynamic tree independent set
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/DynamicTreeIndependentSet.hpp'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'docs/tree/DynamicTreeIndependentSet.md'
+      - 'tests/daily_dynamic_tree_independent_set.cpp'
+      - '.github/workflows/daily-dynamic-tree-independent-set.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_dynamic_tree_independent_set.cpp -o /tmp/dynamic-tree-independent-set
+          /tmp/dynamic-tree-independent-set
+          printf '#include "daily/tree/DynamicTreeIndependentSet.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/DynamicTreeIndependentSet.md >/tmp/dynamic-tree-independent-set-example.cpp
+          $CXX $FLAGS -I. /tmp/dynamic-tree-independent-set-example.cpp -o /tmp/dynamic-tree-independent-set-example
+          /tmp/dynamic-tree-independent-set-example
