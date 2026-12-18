@@ -14,12 +14,12 @@ documentation_of: ../../daily/graph/MinimumCostDisjointPaths.hpp
 - `minimum_cost_disjoint_paths(n,arcs,source,target,count,mode)`。入力辺は `CostedDisjointArc{from,to,cost}`。
 - `PathDisjointness::edge` が既定。内部頂点も共用しない場合は `internal_vertex`。どちらでも入力辺一つは高々一回しか使わない。
 - 成功時は `cost` と `paths` を返す。各パスは順序付きの `vertices`・`edge_ids`。指定本数が不可能なら `nullopt`。
-- 始点と終点は異なる頂点。必要本数 0 は費用 0 の空列。平行な直通辺を別のパスに使える。
-- 費用は非負で総和が `INT64_MAX / 8` 以下。負の閉路や負費用を含む入力は対象外。
+- 始点と終点は異なる頂点。必要本数 0 は、入力全体を検査してから費用 0 の空列を返す。平行な直通辺を別のパスに使える。
+- 費用は非負。自己ループ・始点への辺・終点からの辺はパスには使わないが、**入力辺すべて**の費用を検査し、総和が `INT64_MAX / 8` を超えると `std::overflow_error`。
 
 ## 計算量
 
-時間 $O((K+1)(N+M)\log(N+M+2))$、領域 $O(N+M)$。
+時間 $O((K+1)(N+M)\log(N+M+2))$、領域 $O(N+M)$。$K=0$ または $K>M$ なら、フローグラフを構築せず辺の検査だけを $O(M+1)$ 時間・$O(1)$ 領域で行う。
 $N,M$ は頂点数・辺数、$K$ は指定本数。費用をすべて 1 とする辺素モードは [CSES: Distinct Routes II](https://cses.fi/problemset/task/2130) に対応します。 C++20、AVX2 不要です。
 
 辺容量 1 の最小費用流を必要本数だけ流し、正の流量を持つ入力辺を単純パスへ分解する。内部頂点を共用しないときは、頂点を容量 1 の入出力に分ける。

@@ -11,7 +11,7 @@ documentation_of: ../../daily/algorithm/SlidingWindowExtrema.hpp
 
 - `sliding_argbest(a, width, better={}, tie=WindowTie::first)`：出力の $l$ 番目は窓 $[l,l+W)$ を代表する**元の列の添字**。
 - 既定は最小値かつ同値なら最左。`std::greater<>{}` で最大値、`WindowTie::last` で同値の最右を選ぶ。
-- 幅が列長を超える場合は空。幅 $0$ は `std::invalid_argument`。値そのものは戻った添字で入力を引きます。比較関数は狭義弱順序であることが必要です。
+- 幅が列長を超える場合は空。幅 $0$ は `std::invalid_argument`。値そのものは戻った添字で入力を引きます。比較関数は狭義弱順序であることが必要です。比較が両方向とも偽となる要素を同着とするので、要素自体が等しくなくても同着になり得ます。
 
 ~~~cpp
 #include "daily/algorithm/SlidingWindowExtrema.hpp"

@@ -12,7 +12,7 @@ documentation_of: ../../daily/algorithm/LongestIncreasingSubsequence.hpp
 
 - `lis_length(a, order=LisOrder::strict, less={})`：最長部分列の長さ $L$ を返す。
 - `longest_increasing_subsequence(a, order, less)`：`indices` は有効な解一つの元の添字（昇順）。`ending_length[i]` は位置 $i$ を**最後に必ず使う**解の最長長。空列なら両方とも空。
-- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら減少方向。最適解が複数ある場合、辞書順最小などは保証しない。比較関数は狭義弱順序で、比較・長さの取得・添字アクセスは定数時間とします。
+- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら狭義減少・広義非増加。最適解が複数ある場合、辞書順最小などは保証しない。比較関数は狭義弱順序で、比較・長さの取得・添字アクセスは定数時間とします。
 
 ~~~cpp
 #include "daily/algorithm/LongestIncreasingSubsequence.hpp"

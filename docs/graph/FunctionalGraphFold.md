@@ -9,7 +9,7 @@ documentation_of: ../../daily/graph/FunctionalGraphFold.hpp
 ## API
 
 - `FunctionalGraphFold(successor, labels, identity, combine)`：0-index の次頂点列 `successor` と、
-  各頂点から出る辺の値 `labels` をコピーします。結合は結合律と単位元を持ち、可換である必要はありません。
+  各頂点から出る辺の値 `labels` をコピーします。結合は結合律と単位元を持ち、可換である必要はありません。照会で使う `combine` は `const` で呼び出せる必要があります。
   `combine(a,b)` は a の区間に b の区間を続ける順序です。
 - `jump(v, k)`：v から k 歩進んだ頂点。集約演算は実行しません。
 - `fold(v,k)`：$v$ から $k$ 歩で通る辺の値を順に結合します。$k=0$ は単位元。
@@ -50,8 +50,8 @@ int main() {
 各高さで使うステップは定数個なので、尾の移動は $O(\log(N+1))$ です。
 
 閉路上では1周分や端数を、閉路を一列に並べたセグメント木から順序を保って求めます。
-周回分は二乗法で結合するので、到達情報とジャンプは $O(\log(N+1))$、
-集約は $O(\log(N+1)+\log(k+1))$。$k=0$ では定数回の処理で終わります。
+周回分は二乗法で結合するので、集約は $O(\log(N+1)+\log(k+1))$ 回の結合で、$k=0$ なら結合はありません。
+到達情報とジャンプは最悪 $O(\log(N+1))$。ジャンプ先が閉路上の場合や、到達情報の目標が閉路上の場合は $O(1)$ です。
 
 参考：[Okasaki, Purely Functional Data Structures](https://www.cs.tufts.edu/~nr/cs257/archive/chris-okasaki/dissertation.pdf)。
 ローカル例：[ABC367 E](https://atcoder.jp/contests/abc367/tasks/abc367_e)、
