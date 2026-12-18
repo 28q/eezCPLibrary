@@ -179,8 +179,8 @@ data:
   timestamp: '2026-12-16 03:43:45+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
   - verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
+  - verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
 documentation_of: fast/graph/ShortCycles.hpp
 layout: document
 title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u91CD\u307F\u548C\u3068\u611F\

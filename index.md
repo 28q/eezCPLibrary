@@ -9,6 +9,11 @@ data:
     - icon: ':warning:'
       path: IO/fastio_unsafe.hpp
       title: IO/fastio_unsafe.hpp
+  - name: benchmarks
+    pages:
+    - icon: ':warning:'
+      path: benchmarks/point_segment_trees.cpp
+      title: benchmarks/point_segment_trees.cpp
   - name: convolution
     pages:
     - icon: ':warning:'
@@ -486,9 +491,17 @@ data:
       title: ntt998
   - name: fast/data-structure
     pages:
+    - icon: ':heavy_check_mark:'
+      path: fast/data-structure/BitSegmentTree.hpp
+      title: "\u70B9\u4EE3\u5165\u3068\u975E\u53EF\u63DB\u533A\u9593\u7A4D\u306E\u30D3\
+        \u30C3\u30C8\u30BB\u30B0\u30E1\u30F3\u30C8\u6728"
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
+    - icon: ':heavy_check_mark:'
+      path: fast/data-structure/Int32MinTree.hpp
+      title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\
+        \u533A\u9593\u6700\u5C0F\u306EAVX2\u6728"
     - icon: ':heavy_check_mark:'
       path: fast/data-structure/InversionTable.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u548C"
@@ -893,6 +906,9 @@ data:
       path: tests/bipolar_orientation.cpp
       title: tests/bipolar_orientation.cpp
     - icon: ':warning:'
+      path: tests/bit_segment_tree.cpp
+      title: tests/bit_segment_tree.cpp
+    - icon: ':warning:'
       path: tests/black_box_determinant.cpp
       title: tests/black_box_determinant.cpp
     - icon: ':warning:'
@@ -1108,6 +1124,9 @@ data:
     - icon: ':warning:'
       path: tests/independent_set_index.cpp
       title: tests/independent_set_index.cpp
+    - icon: ':warning:'
+      path: tests/int32_min_tree.cpp
+      title: tests/int32_min_tree.cpp
     - icon: ':warning:'
       path: tests/interval_bundle_dag.cpp
       title: tests/interval_bundle_dag.cpp
@@ -1544,6 +1563,9 @@ data:
       path: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1579,6 +1601,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
       title: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp

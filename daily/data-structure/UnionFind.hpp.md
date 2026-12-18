@@ -49,8 +49,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - data-structure/UnionFind.hpp
   - tests/daily.cpp
+  - data-structure/UnionFind.hpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

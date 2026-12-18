@@ -66,8 +66,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/OfflineLifetimes.hpp
   requiredBy:
-  - tests/offline_lifetimes.cpp
   - tests/rollback_potential_dsu.cpp
+  - tests/offline_lifetimes.cpp
   timestamp: '2026-12-15 22:40:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
