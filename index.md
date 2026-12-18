@@ -444,12 +444,18 @@ data:
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
     - icon: ':heavy_check_mark:'
+      path: daily/math/PrimeCombinatorics.hpp
+      title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
+    - icon: ':heavy_check_mark:'
       path: daily/math/PrimeFloorTable.hpp
       title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
         \u304D\u7D2F\u7A4D\u548C"
     - icon: ':heavy_check_mark:'
       path: daily/math/PrimeKthRootCosets.hpp
       title: "\u7D20\u6570\u6CD5\u306E k \u4E57\u6839\u96C6\u5408"
+    - icon: ':warning:'
+      path: daily/math/PrimeSieve.hpp
+      title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
     - icon: ':warning:'
       path: daily/math/QuadraticSurdFloorMoments.hpp
       title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u5E8A\u95A2\u6570\u30E2\u30FC\u30E1\
@@ -1105,6 +1111,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
+    - icon: ':warning:'
+      path: tests/daily_math_fundamentals.cpp
+      title: tests/daily_math_fundamentals.cpp
     - icon: ':warning:'
       path: tests/daily_prefix_and_imos.cpp
       title: tests/daily_prefix_and_imos.cpp
@@ -2009,6 +2018,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
       title: verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
+      title: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
       title: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp

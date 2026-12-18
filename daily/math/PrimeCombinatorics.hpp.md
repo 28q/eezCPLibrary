@@ -1,0 +1,115 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_math_fundamentals.cpp
+    title: tests/daily_math_fundamentals.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
+    title: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n\n#include <cassert>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n\
+    \    using W = std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n\
+    \        if (p < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p\
+    \ % d == 0) return false;\n        return true;\n    }\n\n    U mul(U a, U b)\
+    \ const { return W(a) * b % p_; }\n    U power(U a, U e) const {\n        U r\
+    \ = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r = mul(r, a);\n\
+    \        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\npublic:\n\
+    \    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p) || n >=\
+    \ p) throw std::invalid_argument(\"need prime p and limit below p\");\n      \
+    \  if (n >= fact_.max_size()) throw std::length_error(\"factorial table too large\"\
+    );\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+    \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
+    \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
+    \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
+    \ const { return p_; }\n    U limit() const { return static_cast<U>(fact_.size()\
+    \ - 1); }\n    U factorial(U n) const {\n        assert(n <= limit());\n     \
+    \   return fact_[n];\n    }\n    U inv_factorial(U n) const {\n        assert(n\
+    \ <= limit());\n        return inv_fact_[n];\n    }\n    U inverse(U n) const\
+    \ {\n        assert(n > 0 && n <= limit());\n        return mul(inv_fact_[n],\
+    \ fact_[n - 1]);\n    }\n    U choose(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], mul(inv_fact_[k], inv_fact_[n - k])) :\
+    \ 0;\n    }\n    U permute(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], inv_fact_[n - k]) : 0;\n    }\n    U multi_choose(U\
+    \ n, U k) const {\n        if (k == 0) return 1;\n        if (n == 0) return 0;\n\
+    \        assert(W(n) + k - 1 <= limit());\n        return choose(static_cast<U>(W(n)\
+    \ + k - 1), k);\n    }\n};\n\n}  // namespace eez::daily\n"
+  code: "#pragma once\n\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeCombinatorics\
+    \ {\n    using U = std::uint32_t;\n    using W = std::uint64_t;\n\n    U p_;\n\
+    \    static bool is_prime(U p) {\n        if (p < 2) return false;\n        for\
+    \ (U d = 2; d <= p / d; ++d) if (p % d == 0) return false;\n        return true;\n\
+    \    }\n\n    U mul(U a, U b) const { return W(a) * b % p_; }\n    U power(U a,\
+    \ U e) const {\n        U r = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if\
+    \ (e & 1) r = mul(r, a);\n        return r;\n    }\n\n    std::vector<U> fact_,\
+    \ inv_fact_;\n\npublic:\n    PrimeCombinatorics(U p, U n) : p_(p) {\n        if\
+    \ (!is_prime(p) || n >= p) throw std::invalid_argument(\"need prime p and limit\
+    \ below p\");\n        if (n >= fact_.max_size()) throw std::length_error(\"factorial\
+    \ table too large\");\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+    \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
+    \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
+    \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
+    \ const { return p_; }\n    U limit() const { return static_cast<U>(fact_.size()\
+    \ - 1); }\n    U factorial(U n) const {\n        assert(n <= limit());\n     \
+    \   return fact_[n];\n    }\n    U inv_factorial(U n) const {\n        assert(n\
+    \ <= limit());\n        return inv_fact_[n];\n    }\n    U inverse(U n) const\
+    \ {\n        assert(n > 0 && n <= limit());\n        return mul(inv_fact_[n],\
+    \ fact_[n - 1]);\n    }\n    U choose(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], mul(inv_fact_[k], inv_fact_[n - k])) :\
+    \ 0;\n    }\n    U permute(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], inv_fact_[n - k]) : 0;\n    }\n    U multi_choose(U\
+    \ n, U k) const {\n        if (k == 0) return 1;\n        if (n == 0) return 0;\n\
+    \        assert(W(n) + k - 1 <= limit());\n        return choose(static_cast<U>(W(n)\
+    \ + k - 1), k);\n    }\n};\n\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/math/PrimeCombinatorics.hpp
+  requiredBy:
+  - tests/daily_math_fundamentals.cpp
+  timestamp: '2026-12-19 00:12:14+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
+documentation_of: daily/math/PrimeCombinatorics.hpp
+layout: document
+title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
+---
+
+素数 $p$ と上限 $N<p$ が与えられる。
+同じ法 $p$ に対し、二項係数・順列数・重複組合せ数を求める。
+
+## API
+
+- `PrimeCombinatorics(p, N)`：階乗と逆階乗を前計算する。引数は符号なし32ビット整数。
+  素数判定を含め $O(N+\sqrt p)$ 時間・$O(N)$ 空間。
+  $p$ が素数でないか $N\geq p$ なら `std::invalid_argument`。
+- `modulus()`, `limit()`：法 $p$ と前計算上限 $N$ を返す。
+- `factorial(n)`, `inv_factorial(n)`：$0\leq n\leq N$ で $n!$ と $(n!)^{-1}$。
+- `inverse(n)`：$1\leq n\leq N$ で $n^{-1}$。
+- `choose(n,k)`, `permute(n,k)`：$0\leq n\leq N$ で $\binom{n}{k}$ と $n(n-1)\cdots(n-k+1)$。
+  $k>n$ なら $0$。
+- `multi_choose(n,k)`：$n$ 種類から重複を許して $k$ 個選ぶ個数 $\binom{n+k-1}{k}$。
+  $k=0$ なら $1$、$n=0<k$ なら $0$。それ以外は $n+k-1\leq N$ が必要。
+
+すべての照会は $O(1)$。数値は $[0,p)$ の剰余で返す。
+合成数法や $n\geq p$ の二項係数には `CompositeBinomial` を参照。
+
+~~~cpp
+#include <cassert>
+#include "daily/math/PrimeCombinatorics.hpp"
+
+int main() {
+    const eez::daily::PrimeCombinatorics c(998244353, 100);
+    assert(c.choose(10, 3) == 120);
+    assert(c.permute(10, 3) == 720);
+    assert(c.multi_choose(3, 4) == 15);
+}
+~~~
