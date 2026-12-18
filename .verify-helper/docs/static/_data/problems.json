@@ -25057,5 +25057,308 @@
         "tex": "\\mathrm{O}(S+M\\log(S+1))"
       }
     ]
+  },
+  "daily/tree/WeightedForestRadiusCover.hpp": {
+    "problem": "辺の長さが 1 の森、被覆対象の頂点、各頂点の設置費用と設置可否、距離上限 $R$ が与えられる。各対象から距離 $R$ 以内に設置頂点が少なくとも 1 個あるように選び、費用の総和を最小化する。",
+    "statement": "辺の長さが 1 の森、被覆対象の頂点、各頂点の設置費用と設置可否、距離上限 $R$ が与えられる。各対象から距離 $R$ 以内に設置頂点が少なくとも 1 個あるように選び、費用の総和を最小化する。",
+    "how": "各部分木で最も近い設置点までの距離と未被覆点の最大深さを状態とし、子の状態をマージする。小さい半径向け。",
+    "search_how": "候補地ごとに異なる費用で施設を建て、指定された頂点すべてを距離 $R$ 以内の施設でカバーする。",
+    "tags": "木 被覆 施設配置 支配集合 距離 半径 コスト radius cover weighted distance dominating set facility tree",
+    "cost": "時間O(N(R+2)^4log(R+2))、領域O(N(R+2)^2)。",
+    "cost_parts": [
+      {
+        "text": "時間"
+      },
+      {
+        "text": "O(N(R+2)^4log(R+2))",
+        "tex": "O(N(R+2)^4\\log(R+2))"
+      },
+      {
+        "text": "、領域"
+      },
+      {
+        "text": "O(N(R+2)^2)",
+        "tex": "O(N(R+2)^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/ContinuousFrechet.hpp": {
+    "problem": "連続 Fréchet 距離のしきい値判定",
+    "statement": "2本の折れ線に対して、両方の点が後戻りせず、距離を上限以下に保ったまま始点から終点まで移動できるか判定する。",
+    "statement_parts": [
+      {
+        "text": "2本の折れ線に対して、両方の点が後戻りせず、距離を上限以下に保ったまま始点から終点まで移動できるか判定する。"
+      }
+    ],
+    "how": "各辺対の凸な自由空間で、境界の到達可能区間を伝播する。",
+    "search_how": "continuous_frechet_within / FrechetPoint / strong continuous Fréchet / free-space diagram / polygonal curves",
+    "tags": "連続フレシェ距離 折れ線 軌跡比較 自由空間 類似度 matching curve polyline similarity threshold",
+    "cost": "時間 O(NM+N+M)、追加領域 O(min(N,M))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM+N+M)",
+        "tex": "O(NM+N+M)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(min(N,M))",
+        "tex": "O(\\min(N,M))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/PohligHellmanPlan.hpp": {
+    "problem": "素因数分解が既知の位数をもつ群の元に対する離散対数",
+    "statement": "群の元とその位数の素因数分解が与えられる。クエリの元が生成部分群に属するかを判定し、属す場合は元の冪指数を求める。",
+    "how": "Pohlig–Hellman 法で素数冪ごとに指数を持ち上げ、各桁では位数が素数の部分群で前計算した探索表を使う。",
+    "search_how": "Pohlig–Hellman algorithm / discrete logarithm / smooth order / cyclic subgroup / BSGS / 離散対数 / 群 / 素数冪 / PohligHellmanPlan",
+    "tags": "離散対数 群論 数論 素因数分解",
+    "cost": "前処理 O(log(N+1)+Σ_i(log N+B_i log(B_i+1)))、クエリ O(1+Σ_i e_i(log N+ceil(p_i/B_i) log(B_i+1)))、空間 O(Σ_i B_i)",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(log(N+1)+Σ_i(log N+B_i log(B_i+1)))",
+        "tex": "O(\\log(N+1)+\\sum_i(\\log N+B_i\\log(B_i+1)))"
+      },
+      {
+        "text": "、クエリ "
+      },
+      {
+        "text": "O(1+Σ_i e_i(log N+ceil(p_i/B_i) log(B_i+1)))",
+        "tex": "O(1+\\sum_i e_i(\\log N+\\lceil p_i/B_i\\rceil\\log(B_i+1)))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(Σ_i B_i)",
+        "tex": "O(\\sum_i B_i)"
+      }
+    ]
+  },
+  "daily/string/LexicographicShuffle.hpp": {
+    "problem": "辞書順最小の文字列インターリーブ",
+    "statement": "複数のバイト列に対して、各列内の順序を保って全バイトを混ぜたときの辞書順最小列を求める。",
+    "statement_parts": [
+      {
+        "text": "複数のバイト列に対して、各列内の順序を保って全バイトを混ぜたときの辞書順最小列を求める。"
+      }
+    ],
+    "how": "大きい終端記号を使う接尾辞順位で、次の出力元をヒープから選ぶ。",
+    "search_how": "lexicographic_shuffle / lexicographically smallest stable interleaving / Morgan and a String / k-way string merge",
+    "tags": "辞書順最小 文字列マージ インターリーブ シャッフル 接尾辞配列 heap string interleaving merge shuffle",
+    "cost": "時間 O(K+N log(N+1))、追加領域 O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(K+N log(N+1))",
+        "tex": "O(K+N\\log(N+1))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/BidirectionalDijkstra.hpp": {
+    "problem": "非負辺長の固定有向グラフと始点・終点の組が与えられる。各組について最短距離と、入力の辺 ID からなる経路を求める。",
+    "statement": "非負辺長の固定有向グラフと始点・終点の組が与えられる。各組について最短距離と、入力の辺 ID からなる経路を求める。",
+    "how": "始点側は元の向き、終点側は逆向きの辺で探索する。両方向の未確定最小距離の和が暫定解以上なら探索を打ち切る。",
+    "search_how": "固定の道路網で、毎回異なる出発地と目的地の最短距離を一組ずつ求める。",
+    "tags": "双方向 ダイクストラ 有向 最短経路 点対 反復 bidirectional Dijkstra directed point-to-point shortest path",
+    "cost": "構築O(N+M)、1 クエリ（走査した辺数を $A$、返す辺数を $P$ とする）O((A+1)log(A+2)+P)、領域O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "構築"
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、1 クエリ（走査した辺数を $A$、返す辺数を $P$ とする）"
+      },
+      {
+        "text": "O((A+1)log(A+2)+P)",
+        "tex": "O((A+1)\\log(A+2)+P)"
+      },
+      {
+        "text": "、領域"
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/RegisteredRectanglePaint.hpp": {
+    "problem": "登録済み座標境界の長方形を塗り・消去・反転しながら、任意の登録長方形内の塗られた面積と辞書順最初の塗り点を求める。",
+    "how": "座標を圧縮し、短い軸の各帯の長い軸に二値遅延木を持って、塗られた長さと帯幅の積を合計する。",
+    "cost": "更新・照会 O(log(X+1)+(A+1) log(Y+1))、領域 O(XY+X+Y)",
+    "tags": "長方形塗りつぶし 長方形反転 二値ペイント 矩形面積 座標圧縮 長方形 XOR 面積 単位セル数 遅延セグメント木 2D rectangle paint flip parity area registered coordinates compressed strips binary lazy segment tree",
+    "summary": "登録済み座標境界の長方形を塗り・消去・反転しながら、任意の登録長方形内の塗られた面積と辞書順最初の塗り点を求める。",
+    "given": [
+      "縦横の境界座標、長方形の塗り・消去・反転または面積・点照会。"
+    ],
+    "find": [
+      "塗られた面積、辞書順最初の塗り点、指定点の状態。"
+    ],
+    "constraints": [
+      "座標はint64_t、長方形は半開、長方形境界は登録済み。一点照会の座標は未登録可。"
+    ],
+    "statement": "登録済み座標境界の長方形を塗り・消去・反転しながら、任意の登録長方形内の塗られた面積と辞書順最初の塗り点を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・照会 "
+      },
+      {
+        "text": "O(log(X+1)+(A+1) log(Y+1))",
+        "tex": "\\mathrm{O}(\\log(X+1)+(A+1)\\log(Y+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(XY+X+Y)",
+        "tex": "\\mathrm{O}(XY+X+Y)"
+      }
+    ]
+  },
+  "daily/linear-algebra/PowerMomentInverse.hpp": {
+    "problem": "相異なる点とべきモーメントから重みを復元",
+    "statement": "相異なる点と、点の各べきに対する重み付き和が与えられる。すべての和に一致する重みを点の入力順に求める。",
+    "how": "消失多項式から Lagrange 基底を記述し、べきに対する線形汎関数を全基底で評価する。",
+    "search_how": "transposed Vandermonde inversion / power moments / inverse moment problem / sparse coefficient reconstruction / 転置 Vandermonde / べき和 / モーメント逆変換 / PowerMomentInverse",
+    "tags": "線形代数 モーメント 疎係数復元 有限体 転置 Vandermonde",
+    "cost": "前処理・各求解 O(N^2) 体演算、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "前処理・各求解 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": " 体演算、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/string/MinimalAbsentWords.hpp": {
+    "problem": "極小欠如語の列挙",
+    "statement": "バイト列とアルファベットに対して、現れないが任意の真の連続部分列は現れる語をすべて求める。",
+    "statement_parts": [
+      {
+        "text": "バイト列とアルファベットに対して、現れないが任意の真の連続部分列は現れる語をすべて求める。"
+      }
+    ],
+    "how": "接尾辞オートマトンの状態と接尾辞リンク先の右拡張集合の差を取る。",
+    "search_how": "minimal_absent_words / for_each_minimal_absent_word / minimal forbidden factors / DAWG / suffix automaton",
+    "tags": "極小欠如語 最小禁止語 連続部分列 非出現 接尾辞オートマトン minimal absent words forbidden substring factors",
+    "cost": "時間 O(A+1+N(1+σ)+Z)、出力以外の領域 O(N+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(A+1+N(1+σ)+Z)",
+        "tex": "O(A+1+N(1+\\sigma)+Z)"
+      },
+      {
+        "text": "、出力以外の領域 "
+      },
+      {
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/EliminationFill.hpp": {
+    "problem": "無向グラフと頂点の消去順序が与えられる。各頂点を消す直前に残っている隣接頂点どうしを全て結ぶ。新しく必要な辺、各頂点を消す時に残っている隣接頂点、およびその最大個数を求める。",
+    "statement": "無向グラフと頂点の消去順序が与えられる。各頂点を消す直前に残っている隣接頂点どうしを全て結ぶ。新しく必要な辺、各頂点を消す時に残っている隣接頂点、およびその最大個数を求める。",
+    "how": "消去順に頂点を追加する DSU で消去木を構築し、元の辺の端点から親をたどって消去後の隣接頂点を列挙する。",
+    "search_how": "変数を指定順に消去してどの変数間に依存が増えるかを求める。疎行列の記号的 Cholesky 分解や木分解のバッグ構成にも対応する。",
+    "tags": "フィルイン 消去木 消去順序 補完 弦グラフ 木分解 elimination fill-in elimination tree symbolic Cholesky chordal completion",
+    "cost": "時間O((N+M)alpha(N)+F)、領域O(N+M+F)。",
+    "cost_parts": [
+      {
+        "text": "時間"
+      },
+      {
+        "text": "O((N+M)alpha(N)+F)",
+        "tex": "O((N+M)\\alpha(N)+F)"
+      },
+      {
+        "text": "、領域"
+      },
+      {
+        "text": "O(N+M+F)",
+        "tex": "O(N+M+F)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/SetPartitionIndex.hpp": {
+    "problem": "ブロック番号列で表した集合分割の辞書順と順位",
+    "statement": "集合の要素数と、任意でブロック数が与えられる。初出順に番号を付けた分割の辞書順順位、または指定順位の分割を求める。",
+    "how": "残り要素数と既出ブロック数ごとの補完数を前計算し、同じ長さの既出ブロック候補をまとめて飛ばす。",
+    "search_how": "set partition lexicographic rank unrank / restricted growth string / RGS / Bell number / Stirling number second kind / 集合分割順位 / rank select / SetPartitionIndex",
+    "tags": "集合分割 組合せ論 辞書順 順位 復元 Bell数 第二種Stirling数",
+    "cost": "前処理・空間 O((N+1)(K+1))、順位計算・選択 O(N)、総数 O(1)",
+    "cost_parts": [
+      {
+        "text": "前処理・空間 "
+      },
+      {
+        "text": "O((N+1)(K+1))",
+        "tex": "O((N+1)(K+1))"
+      },
+      {
+        "text": "、順位計算・選択 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、総数 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
   }
 }

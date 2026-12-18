@@ -1,0 +1,34 @@
+name: Daily power moment inversion
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-power-moment-inverse.yml'
+      - 'daily/linear-algebra/PowerMomentInverse.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/linear-algebra/PowerMomentInverse.md'
+      - 'tests/daily_power_moment_inverse.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent forward sums and division-count oracle, standalone include and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_power_moment_inverse.cpp -o /tmp/power-moment-oracle
+          /tmp/power-moment-oracle
+          printf '#include "daily/linear-algebra/PowerMomentInverse.hpp"\nint main(){}\n' >/tmp/power-moment-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/power-moment-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/linear-algebra/PowerMomentInverse.md | sed '1d;$d' > /tmp/power-moment-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/power-moment-example.cpp -o /tmp/power-moment-example
+          /tmp/power-moment-example

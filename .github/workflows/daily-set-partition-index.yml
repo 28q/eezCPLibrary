@@ -1,0 +1,33 @@
+name: Daily set partition indexing
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-set-partition-index.yml'
+      - 'daily/math/SetPartitionIndex.hpp'
+      - 'docs/math/SetPartitionIndex.md'
+      - 'tests/daily_set_partition_index.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive set partitions and full-width rank oracle, standalone include and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_set_partition_index.cpp -o /tmp/set-partition-oracle
+          /tmp/set-partition-oracle
+          printf '#include "daily/math/SetPartitionIndex.hpp"\nint main(){}\n' >/tmp/set-partition-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/set-partition-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/SetPartitionIndex.md | sed '1d;$d' > /tmp/set-partition-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/set-partition-example.cpp -o /tmp/set-partition-example
+          /tmp/set-partition-example

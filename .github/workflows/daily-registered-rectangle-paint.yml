@@ -1,0 +1,24 @@
+name: Daily registered rectangle paint
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/RegisteredRectanglePaint.hpp'
+      - 'tests/daily_registered_rectangle_paint.cpp'
+      - '.github/workflows/daily-registered-rectangle-paint.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Boolean rectangle paint, area and witness against a grid
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_registered_rectangle_paint.cpp -o /tmp/daily-registered-rectangle-paint
+          /tmp/daily-registered-rectangle-paint
