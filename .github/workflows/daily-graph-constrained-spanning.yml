@@ -1,0 +1,48 @@
+name: Daily graph criticality and constrained spanning
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/ShortestPathCriticality.hpp'
+      - 'daily/graph/KBestSpanningTrees.hpp'
+      - 'daily/graph/DominatorTree.hpp'
+      - 'daily/graph/ShortestPath.hpp'
+      - 'daily/graph/KruskalForest.hpp'
+      - 'daily/graph/detail/WideGraphSum.hpp'
+      - 'daily/tree/SignedMaximumTreePath.hpp'
+      - 'daily/tree/TreeDiameter.hpp'
+      - 'daily/tree/TreeMassPartition.hpp'
+      - 'docs/graph/ShortestPathCriticality.md'
+      - 'docs/graph/KBestSpanningTrees.md'
+      - 'docs/tree/SignedMaximumTreePath.md'
+      - 'docs/tree/TreeMassPartition.md'
+      - 'tests/daily_graph_constrained_spanning.cpp'
+      - 'verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp'
+      - '.github/workflows/daily-graph-constrained-spanning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free tests and examples
+        run: |
+          export FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_graph_constrained_spanning.cpp -o /tmp/check
+          /tmp/check
+          for doc in docs/graph/{ShortestPathCriticality,KBestSpanningTrees}.md docs/tree/{SignedMaximumTreePath,TreeMassPartition}.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' "$doc" >/tmp/example.cpp
+            $CXX $FLAGS -I. /tmp/example.cpp -o /tmp/example
+            /tmp/example
+          done
+          for header in daily/graph/{ShortestPathCriticality,KBestSpanningTrees}.hpp daily/tree/{SignedMaximumTreePath,TreeMassPartition}.hpp; do
+            printf '#include "%s"\n' "$header" | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          done
+          $CXX $FLAGS verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp -o /tmp/mst
+          printf '3 3\n0 1 2\n0 2 5\n1 2 1\n' | /tmp/mst | grep -qx 3
