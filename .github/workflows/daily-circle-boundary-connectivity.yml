@@ -1,0 +1,37 @@
+name: Daily circle boundary connectivity
+on:
+  pull_request:
+    paths:
+      - "daily/geometry/CircleBoundaryConnectivity.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "docs/geometry/CircleBoundaryConnectivity.md"
+      - "tests/daily_circle_boundary_connectivity.cpp"
+      - ".github/workflows/daily-circle-boundary-connectivity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_circle_boundary_connectivity.cpp -o /tmp/daily-circle-boundary-connectivity
+          /tmp/daily-circle-boundary-connectivity
+          for h in CircleBoundaryConnectivity; do
+            printf '#include "daily/geometry/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/geometry/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done
