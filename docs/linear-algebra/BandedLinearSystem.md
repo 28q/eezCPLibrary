@@ -1,24 +1,24 @@
 ---
 title: 帯行列の行列式と連立一次方程式
-documentation_of: //daily/linear-algebra/BandedLinearSystem.hpp
+documentation_of: ../../daily/linear-algebra/BandedLinearSystem.hpp
 ---
 
 ## 問題
 
-上下の帯幅が小さい正方行列 \(A\) と、右辺 \(b\) が与えられる。行列式および一意な解 \(Ax=b\) を求める。
+上下の帯幅が小さい正方行列 \(A\) と、右辺 \(b\) が与えられる。行列式と、\(Ax=b\) の一意解を求める。
 
 ## API
 
 `BandedLinearSystem<F>(rows,lower,upper), determinant(), solve(rhs)`
 
 体の厳密な演算を想定する。
-各行は対角から下側 `lower`、上側 `upper` の範囲を行列の端で切り詰め、左から並べる。
-`solve(rhs)` は正則行列の解を返す。特異なら右辺に関係なく `nullopt`。
-空行列の行列式は 1。下帯幅を \(L\)、上帯幅を \(U\)、\(W=L+U+1\) とする。
+行列の次数 \(n\) は外側ベクトルの長さ。行 \(i\) は列 \([\max(0,i-L),\min(n,i+U+1))\) の値を昇順に並べる。帯の内側の零も省略しない。
+`solve(rhs)` は分解を再利用して、正則行列の解を返す。右辺は長さ \(n\)。行・右辺の長さが不正なら `std::invalid_argument`、長さが正しく行列が特異なら右辺に関係なく `std::nullopt`。
+空行列の行列式は1で、空の右辺には空の解を返す。下帯幅を \(L\)、上帯幅を \(U\)、\(W=L+U+1\) とする。
 
 ## 計算量
 
-前処理 \(O(1+n(L+1)W\log(W+1))\)、領域 \(O(1+nW)\)、右辺ごと \(O(1+nW)\)
+\(n>0\) で前処理 \(O(n(L+1)W\log(W+1))\)、領域および右辺ごとの時間 \(O(nW)\)。\(W+1\) は対角行列（\(W=1\)）の処理も含めるため。空行列は定数時間。
 
 ## 使用例
 

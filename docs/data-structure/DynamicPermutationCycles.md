@@ -7,11 +7,13 @@ documentation_of: ../../daily/data-structure/DynamicPermutationCycles.hpp
 
 ## API
 
-- `DynamicPermutationCycles(p,seed)`：$0,\ldots,N-1$ の置換から構築。既定 seed で再現可能。
-- `swap_successors(u,v)`：現在の $p(u)$ と $p(v)$ を交換する。
-- `successor(v,k)`：$p^k(v)$。$k$ は符号なし64ビットで、省略時は $1$。
+- `DynamicPermutationCycles(p,seed)`：$0,\ldots,N-1$ の置換から構築。既定 seed で再現可能。値の重複や範囲外の要素は `std::invalid_argument`。空置換の巡回数は 0。
+- `swap_successors(u,v)`：現在の $p(u)$ と $p(v)$ を交換する。頂点の名前や入辺は入れ替えない。同じ頂点を指定すると何もしない。
+- `successor(v,k)`：$p^k(v)$。$k$ は符号なし64ビットで、省略時は $1$。$k=0$ なら $v$ 自身で、大きな $k$ は巡回長で剰余を取る。
 - `cycle_count()`、`cycle_size(v)`、`same_cycle(u,v)`：巡回数、長さ、同じ巡回かどうか。
 
+頂点を指定する照会・更新では、存在しない頂点は `std::out_of_range`。
+異なる頂点での出辺交換は、同じ巡回なら 2 つに分割し、別々の巡回なら 1 つに併合する。
 期待時間は優先度の seed と操作列が独立なときの値。意図的に固定 seed に合わせた入力に対する均衡は保証しない。
 
 ## 計算量
