@@ -11,10 +11,10 @@ documentation_of: ../../daily/string/LocalAffineAlignment.hpp
 
 ## API
 
-- `eez::daily::local_affine_alignment(a,b,pair_score={},gap={},traceback=true)`。`pair_score(x,y)` は2つの `unsigned char` を受け取り、`int` や `int64_t` の得点を返す。既定の一致は2、不一致は−1。
-- `LocalAffineGaps{first_open,first_extend,second_open,second_extend}` は片側だけを消費する列の費用。長さ $L$ の連続ギャップには `open` と $(L-1)$ 回の `extend` を課す。ギャップの側が変わると開き直す。
-- 返値は `score`、0始まり半開区間の `first_range,second_range` と `columns`。列は `AlignmentColumn::pair`、`first_only`、`second_only`。復元なしでも区間と得点は返る。
-- 最大得点が0なら空区間2つを返す。得点は $[-10^{12},10^{12}]$、ギャップ費用は $[0,10^{12}]$。範囲外は `invalid_argument`。2列の合計長上限は $9\times10^6$。
+- `eez::daily::local_affine_alignment(a,b,pair_score={},gap={},traceback=true)`。`pair_score(x,y)` は2つの `unsigned char` を受け取り、`int` や `int64_t` などの整数得点を返す。既定の一致は2、不一致は−1。
+- `LocalAffineGaps{first_open,first_extend,second_open,second_extend}` は`first_*` は第1列だけ、`second_*` は第2列だけの文字を消費する列の費用。長さ $L$ の連続ギャップには `open` と $(L-1)$ 回の `extend` を課す。ギャップの側が変わると開き直す。
+- 返値は `score`、0始まり半開区間の `first_range,second_range` と `columns`。列は `AlignmentColumn::pair`、`first_only`、`second_only`。`traceback=false` では `columns` が空になるが、区間と得点は返る。同点の最適解ではいずれか1つを選ぶ。
+- 最大得点が0なら空区間2つを返す。得点は $[-10^{12},10^{12}]$、ギャップ費用は $[0,10^{12}]$。得点・ギャップ費用の範囲外は `std::invalid_argument`。合計長が $9\times10^6$ を超える場合は `std::length_error`。
 
 ~~~cpp
 #include "daily/string/LocalAffineAlignment.hpp"
@@ -28,6 +28,6 @@ int main() {
 ## 計算量
 
 任意の位置から整列を開始できる動的計画法。最後の列が文字対か、どちらの側のギャップかを状態とする。
-両列の長さを $N,M$ として、時間 $O((N+1)(M+1))$。空間は復元ありで同じ、なしで $O(M+1)$。
+両列の長さを $N,M$ として、非空の場合、得点関数をちょうど $NM$ 回呼ぶ。1回にかかる時間を $T$ とすると時間 $O(NM(1+T))$。空間は復元ありで $O(NM)$、なしで $O(M)$。一方が空なら、得点関数を使わず定数時間・領域で返る。
 
 参考：[Smith–Waterman の局所整列](https://doi.org/10.1016/0022-2836(81)90087-5)、[Gotoh のアフィンギャップ](https://doi.org/10.1016/0022-2836(82)90398-9)。
