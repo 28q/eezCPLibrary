@@ -1,0 +1,28 @@
+---
+title: トポロジカル順序の個数・順位・選択
+documentation_of: ../../daily/graph/TopologicalOrderIndex.hpp
+---
+
+22 頂点以下の有向グラフに対し、トポロジカル順序の総数、辞書順の順位と指定順位の順序を求める。
+
+自己ループや閉路を含むグラフでは順序の個数は 0。並行辺を許す。0 頂点なら空列が一つの順序。順位は 0 始まり。
+
+## API
+
+`TopologicalOrderIndex(n, edges)` に有向辺を渡す。
+- `count()` と `rank(order)` は `{value,excess}` を返す。真値が符号なし64ビットの最大値を超える場合のみ `excess=true` で、値を最大値に飽和させる。
+- `kth(k)`: 符号なし64ビット順位の順序。存在しなければ `nullopt`。
+- `rank` に有効な順序でない列を渡すと `std::invalid_argument`。
+
+## 計算量
+
+前処理は時間 $O(M+N2^N)$、領域 $O(2^N+N)$。個数照会は $O(1)$、順位と選択は各 $O(N^2)$。既に置いた頂点集合ごとの遷移で数える。
+
+```cpp
+#include "daily/graph/TopologicalOrderIndex.hpp"
+int main() {
+    std::vector<std::pair<int,int>> e={ {0,2},{1,2} };
+    eez::daily::TopologicalOrderIndex x(3,e);
+    return !(x.count().value==2 && x.kth(1)==std::vector<int>{1,0,2});
+}
+```
