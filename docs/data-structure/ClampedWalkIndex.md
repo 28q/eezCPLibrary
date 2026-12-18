@@ -9,10 +9,11 @@ documentation_of: ../../daily/data-structure/ClampedWalkIndex.hpp
 
 ## API
 
-- `ClampedWalkIndex(capacity,steps)`：最大状態 $C$ と初期操作列。
-- `Step::shift(delta,bounds)`、`Step{amount,direction,bounds}`：符号付き増分、または符号なしの増減量と向き。上下限の既定値は $[0,C]$。
+- `ClampedWalkIndex(capacity,steps)`：最大状態 $C$ と初期操作列。`capacity()`、`size()` は容量と操作数。
+- `Step::shift(delta,bounds)`、`Step{amount,direction,bounds}`：符号付き `int64_t` の増分、または `uint64_t` の増減量と `Direction::add` / `Direction::subtract`。上下限の既定値は $[0,C]$。`single(C,step)` は操作一つの写像。
 - `set(i,step)`：時刻 $i$ の操作を更新する。
 - `query(l,r)`、`all()`：半開区間または全操作を左から適用した `Transfer`。空区間は恒等写像。取得した Transfer は値なので、その後に点更新しても既取得の写像は変わらない。
+- `Transfer::identity(C)` は容量 $C$ の恒等写像、`capacity()` で写像の容量を読む。
 - `Transfer::apply(x)`、`image()`：状態 $x$ からの出力、または全ての入力で取り得る出力の閉区間。
 - `Transfer::preimage({lo,hi})`：その出力閉区間に入る全ての入力の閉区間。妥当な出力区間と実際の出力範囲が交わらない場合は `nullopt`。逆順や容量超えの出力境界は std::out_of_range。
 - `Transfer::then(after)`：この写像の後に、同じ全体容量を持つ `after` を適用する。容量が異なれば std::invalid_argument。
@@ -27,7 +28,7 @@ documentation_of: ../../daily/data-structure/ClampedWalkIndex.hpp
 
 ## 計算量
 
-$N$ 操作に対して構築・領域 $O(N)$、操作変更・区間取得 $O(1+\log(N+1))$。
+$N$ 操作で構築・領域 $O(N+1)$、操作変更・区間取得 $O(1+\log(N+1))$。空の区間取得は定数時間。
 全区間の取得、写像の合成・適用・逆像の取得は $O(1)$。
 最小出力 $A$、最大出力 $B$、立ち上がり位置 $p$ から
 $f(x)=A+\min(B-A,\max(0,x-p))$ と表せるため、累積増分の大きな符号付き整数は不要。

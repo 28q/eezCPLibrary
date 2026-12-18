@@ -7,7 +7,7 @@ documentation_of: ../../daily/data-structure/DynamicPermutationCycles.hpp
 
 ## API
 
-- `DynamicPermutationCycles(p,seed)`：$0,\ldots,N-1$ の置換から構築。既定 seed で再現可能。値の重複や範囲外の要素は `std::invalid_argument`。空置換の巡回数は 0。
+- `DynamicPermutationCycles(p,seed)`：$0,\ldots,N-1$ の置換から構築。既定 seed で再現可能。値の重複や範囲外の要素は `std::invalid_argument`、長さが `INT_MAX` を超えれば `std::length_error`。空置換の巡回数は 0。
 - `swap_successors(u,v)`：現在の $p(u)$ と $p(v)$ を交換する。頂点の名前や入辺は入れ替えない。同じ頂点を指定すると何もしない。
 - `successor(v,k)`：$p^k(v)$。$k$ は符号なし64ビットで、省略時は $1$。$k=0$ なら $v$ 自身で、大きな $k$ は巡回長で剰余を取る。
 - `cycle_count()`、`cycle_size(v)`、`same_cycle(u,v)`：巡回数、長さ、同じ巡回かどうか。
@@ -18,5 +18,5 @@ documentation_of: ../../daily/data-structure/DynamicPermutationCycles.hpp
 
 ## 計算量
 
-構築は期待 $O(N\log N)$、巡回数以外の更新・照会は期待 $O(\log N)$。
-巡回数は $O(1)$、領域は $O(N)$。
+頂点数 $N$ に対し、構築は期待 $O(1+N\log(N+1))$、異なる頂点の出辺交換と個別照会は期待 $O(1+\log(N+1))$。
+巡回数、同じ有効頂点を指定する出辺交換は $O(1)$、領域は $O(N+1)$。木が偏ったときの一操作は最悪 $O(N+1)$。

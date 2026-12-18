@@ -10,10 +10,10 @@ documentation_of: ../../daily/algorithm/MonotoneNeighbors.hpp
 
 名前空間は `eez::daily`。
 
-- `nearest_better(a, side, order=NeighborOrder::strict, better={})`：既定は各位置より真に小さい最も近い位置。`NeighborSide::left` / `right` で方向を選ぶ。存在しなければ $N$。
-- `NeighborOrder::or_equal` は同値も候補に含める。大きい側を探すときは `std::greater<>{}`。比較は狭義弱順序とします。
+- `nearest_better(a, side, order=NeighborOrder::strict, better={})`：既定は各位置より真に小さい最も近い位置。`NeighborSide::left` / `right` で方向を選ぶ。`size_t` の添字を入力と同じ順で返す。存在しなければ $N$。`or_equal` でも位置自身は候補にしない。
+- `NeighborOrder::or_equal` は同値も候補に含める（`better` がどちら向きにも偽となる値を同値とする）。大きい側を探すときは `std::greater<>{}`。比較は狭義弱順序とします。
 - `largest_histogram_rectangle(h)`：幅 $1$ の非負整数の柱について、長方形の半開区間 `[left,right)`、高さ `height`、面積 `area` を返す。最適解が複数なら一つ。空の入力を含め、最大面積が $0$ なら区間・高さ・面積はすべて $0$。
-- 高さは 64 ビット以下の整数。負なら `std::invalid_argument`、最大面積が `uint64_t` の上限を超えると `std::overflow_error`。
+- 列は `size()` と $0$ 始まり添字で読み出せること。高さは 64 ビット以下の整数、出力の高さと面積は `uint64_t`。負なら `std::invalid_argument`、最大面積が `uint64_t` の上限を超えると `std::overflow_error`。
 
 ~~~cpp
 #include "daily/algorithm/MonotoneNeighbors.hpp"

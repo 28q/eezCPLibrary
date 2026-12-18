@@ -7,8 +7,9 @@ documentation_of: ../../daily/geometry/SquareCount2D.hpp
 
 ## API
 
-- `count_point_set_squares(points)`：4点集合を一回として、個数を符号なし64ビットで返す。
-- 座標は $[-10^9,10^9]$。重複点は一つにまとめ、個数が型に収まらなければ例外。
+- `count_point_set_squares(points)`：`span<const IntPoint>` を渡す。順序・回転の表し方に関係なく4座標の集合を1回として、個数を符号なし64ビットで返す。
+- 座標は $[-10^9,10^9]$。座標範囲は前提で、検査しない。重複点は一つにまとめ、異なる座標が4つ未満なら0。
+  個数が型に収まらなければ `std::overflow_error`。
 
 各辺を90度回して残りの頂点を求め、代表となる辺だけを数える。
 入力長 $M$、異なる点数 $N$ に対し時間 $O(M\log(M+1)+N^2\log(N+1))$、領域 $O(M)$。
