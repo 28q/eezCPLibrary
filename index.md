@@ -291,6 +291,10 @@ data:
       title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u9577\u3055\u5236\u7D04\u90E8\u5206\u914D\
         \u5217\u548C"
     - icon: ':warning:'
+      path: daily/data-structure/DynamicDigitArithmetic.hpp
+      title: "\u6841\u3092\u70B9\u66F4\u65B0\u3057\u305F\u52A0\u7B97\u30FB\u6E1B\u7B97\
+        \u306E\u7167\u4F1A"
+    - icon: ':warning:'
       path: daily/data-structure/DynamicFrequencySpectrum.hpp
       title: "\u52D5\u7684\u591A\u91CD\u96C6\u5408\u306E\u983B\u5EA6\u5206\u5E03\u3068\
         \u6700\u983B\u5024"
@@ -316,6 +320,10 @@ data:
       path: daily/data-structure/DynamicRangePresenceBitmap.hpp
       title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u533A\u9593\u306E\u5B58\u5728\u96C6\u5408\
         \u30FBmex\u30FB\u6B20\u756A\u9806\u4F4D"
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicRangeXorBasis.hpp
+      title: "\u70B9\u66F4\u65B0\u3064\u304D\u533A\u9593\u90E8\u5206\u96C6\u5408 XOR\
+        \ \u57FA\u5E95"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/DynamicSequenceFold.hpp
       title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
@@ -526,6 +534,10 @@ data:
     - icon: ':warning:'
       path: daily/data-structure/RangeAddGcd.hpp
       title: "\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\u6700\u5927\u516C\u7D04\u6570"
+    - icon: ':warning:'
+      path: daily/data-structure/RangeAddValueOrder.hpp
+      title: "\u533A\u9593\u52A0\u7B97\u3064\u304D\u306E\u5024\u57DF\u500B\u6570\u30FB\
+        \u9806\u4F4D"
     - icon: ':warning:'
       path: daily/data-structure/RangeBitwiseStatistics.hpp
       title: "\u533A\u9593\u30D3\u30C3\u30C8\u6F14\u7B97\u3068\u30D3\u30C3\u30C8\u5225\
@@ -777,6 +789,9 @@ data:
       path: daily/dp/RollbackSubsetSum.hpp
       title: "\u8FFD\u52A0\u3092\u5DFB\u304D\u623B\u305B\u308B\u90E8\u5206\u548C\u5230\
         \u9054\u5224\u5B9A"
+    - icon: ':warning:'
+      path: daily/dp/RookPolynomial.hpp
+      title: "Rook \u591A\u9805\u5F0F"
     - icon: ':warning:'
       path: daily/dp/SparseObstaclePaths.hpp
       title: "\u758E\u306A\u901A\u884C\u7981\u6B62\u70B9\u3092\u907F\u3051\u308B\u683C\
@@ -1251,6 +1266,10 @@ data:
       title: "\u92ED\u89D2\u30FB\u76F4\u89D2\u30FB\u920D\u89D2\u4E09\u89D2\u5F62\u306E\
         \u500B\u6570"
     - icon: ':warning:'
+      path: daily/geometry/TriangleBoxSection3D.hpp
+      title: "3\u6B21\u5143\u306E\u4E09\u89D2\u5F62\u3068\u8EF8\u5E73\u884C\u306A\u76F4\
+        \u65B9\u4F53\u306E\u5171\u901A\u90E8\u5206"
+    - icon: ':warning:'
       path: daily/geometry/TriangleMeshTopology.hpp
       title: "\u4E09\u89D2\u5F62\u30E1\u30C3\u30B7\u30E5\u306E\u8FBA\u30FB\u9762\u96A3\
         \u63A5\u3068\u5883\u754C\u8F2A\u90ED"
@@ -1369,6 +1388,10 @@ data:
     - icon: ':warning:'
       path: daily/graph/DAGTransitiveReduction.hpp
       title: "DAG \u306E\u63A8\u79FB\u7C21\u7D04 (DAGTransitiveReduction)"
+    - icon: ':warning:'
+      path: daily/graph/DegreeTwoKernel.hpp
+      title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6B21\u6570 2 \u306E\u9396\u5727\
+        \u7E2E (DegreeTwoKernel)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/DirectedEulerCircuitCount.hpp
       title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
@@ -1467,6 +1490,10 @@ data:
       path: daily/graph/HypergraphDerivation.hpp
       title: "\u8907\u6570\u306E\u524D\u63D0\u3092\u6301\u3064\u898F\u5247\u306E\u6700\
         \u5C0F\u5C0E\u51FA\u8CBB\u7528 (HypergraphDerivation)"
+    - icon: ':warning:'
+      path: daily/graph/IncrementalBipartiteMatching.hpp
+      title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u4E8C\u90E8\u6700\u5927\
+        \u30DE\u30C3\u30C1\u30F3\u30B0 (IncrementalBipartiteMatching)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IncrementalBridgeForest.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
@@ -1483,6 +1510,10 @@ data:
       path: daily/graph/IncrementalTopologicalOrder.hpp
       title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
         \u30B8\u30AB\u30EB\u9806\u5E8F (IncrementalTopologicalOrder)"
+    - icon: ':warning:'
+      path: daily/graph/IncrementalXorWalks.hpp
+      title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B XOR \u6B69\u9053\u7A7A\
+        \u9593 (IncrementalXorWalks)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IndependentSetIndex.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
@@ -1997,6 +2028,9 @@ data:
     - icon: ':warning:'
       path: daily/math/LinearDiophantineBox.hpp
       title: "\u9577\u65B9\u5F62\u5185\u306E\u4E00\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
+    - icon: ':warning:'
+      path: daily/math/MixedRadixGrayCode.hpp
+      title: "\u6DF7\u5408\u57FA\u6570\u306E Gray \u9806\u5217\u6319\u30FB\u9806\u4F4D"
     - icon: ':heavy_check_mark:'
       path: daily/math/ModInt.hpp
       title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
@@ -2350,6 +2384,10 @@ data:
       path: daily/string/AhoCorasick.hpp
       title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
         Corasick\uFF09"
+    - icon: ':warning:'
+      path: daily/string/AlphabeticPrefixTree.hpp
+      title: "\u8A18\u53F7\u9806\u3092\u4FDD\u3064\u6700\u5C0F\u8CBB\u7528\u306E\u4E8C\
+        \u9032\u63A5\u982D\u8F9E\u6728"
     - icon: ':warning:'
       path: daily/string/AnagramMatching.hpp
       title: "\u30D0\u30A4\u30C8\u306E\u4E26\u3079\u66FF\u3048\u3092\u8A31\u3059\u30D1\
@@ -2742,6 +2780,9 @@ data:
       path: daily/tree/AdditiveTreeReconstruction.hpp
       title: "\u8DDD\u96E2\u884C\u5217\u304B\u3089\u306E\u91CD\u307F\u4ED8\u304D\u6728\
         \u306E\u5FA9\u5143 (AdditiveTreeReconstruction)"
+    - icon: ':warning:'
+      path: daily/tree/AllRootTreeInversions.hpp
+      title: "\u5168\u3066\u306E\u6839\u3067\u306E\u6728\u306E\u8EE2\u5012\u6570 (AllRootTreeInversions)"
     - icon: ':warning:'
       path: daily/tree/AncestorClosedKnapsack.hpp
       title: "\u7956\u5148\u9078\u629E\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\
@@ -3524,8 +3565,14 @@ data:
       path: tests/daily_alias_bernstein.cpp
       title: tests/daily_alias_bernstein.cpp
     - icon: ':warning:'
+      path: tests/daily_all_root_tree_inversions.cpp
+      title: tests/daily_all_root_tree_inversions.cpp
+    - icon: ':warning:'
       path: tests/daily_allocation_and_retro.cpp
       title: tests/daily_allocation_and_retro.cpp
+    - icon: ':warning:'
+      path: tests/daily_alphabetic_prefix_tree.cpp
+      title: tests/daily_alphabetic_prefix_tree.cpp
     - icon: ':warning:'
       path: tests/daily_assignment_and_schedules.cpp
       title: tests/daily_assignment_and_schedules.cpp
@@ -3650,6 +3697,9 @@ data:
       path: tests/daily_degree_bounded_tree_subgraph.cpp
       title: tests/daily_degree_bounded_tree_subgraph.cpp
     - icon: ':warning:'
+      path: tests/daily_degree_two_kernel.cpp
+      title: tests/daily_degree_two_kernel.cpp
+    - icon: ':warning:'
       path: tests/daily_dense_matrix_exponential.cpp
       title: tests/daily_dense_matrix_exponential.cpp
     - icon: ':warning:'
@@ -3704,6 +3754,9 @@ data:
       path: tests/daily_dynamic_bounded_subarray_sums.cpp
       title: tests/daily_dynamic_bounded_subarray_sums.cpp
     - icon: ':warning:'
+      path: tests/daily_dynamic_digit_arithmetic.cpp
+      title: tests/daily_dynamic_digit_arithmetic.cpp
+    - icon: ':warning:'
       path: tests/daily_dynamic_frequency_spectrum.cpp
       title: tests/daily_dynamic_frequency_spectrum.cpp
     - icon: ':warning:'
@@ -3715,6 +3768,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dynamic_range_presence_bitmap.cpp
       title: tests/daily_dynamic_range_presence_bitmap.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_range_xor_basis.cpp
+      title: tests/daily_dynamic_range_xor_basis.cpp
     - icon: ':warning:'
       path: tests/daily_dynamic_subarray_multiplicity_totals.cpp
       title: tests/daily_dynamic_subarray_multiplicity_totals.cpp
@@ -3860,6 +3916,9 @@ data:
       path: tests/daily_increasing_tree_labelings.cpp
       title: tests/daily_increasing_tree_labelings.cpp
     - icon: ':warning:'
+      path: tests/daily_incremental_bipartite_matching.cpp
+      title: tests/daily_incremental_bipartite_matching.cpp
+    - icon: ':warning:'
       path: tests/daily_incremental_reachability.cpp
       title: tests/daily_incremental_reachability.cpp
     - icon: ':warning:'
@@ -3871,6 +3930,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_incremental_weighted_forest.cpp
       title: tests/daily_incremental_weighted_forest.cpp
+    - icon: ':warning:'
+      path: tests/daily_incremental_xor_walks.cpp
+      title: tests/daily_incremental_xor_walks.cpp
     - icon: ':warning:'
       path: tests/daily_indexed_linked_list.cpp
       title: tests/daily_indexed_linked_list.cpp
@@ -3982,6 +4044,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_minimum_weight_vertex_separator.cpp
       title: tests/daily_minimum_weight_vertex_separator.cpp
+    - icon: ':warning:'
+      path: tests/daily_mixed_radix_gray.cpp
+      title: tests/daily_mixed_radix_gray.cpp
     - icon: ':warning:'
       path: tests/daily_montgomery64.cpp
       title: tests/daily_montgomery64.cpp
@@ -4133,6 +4198,9 @@ data:
       path: tests/daily_quadrature_hermite_obstacles.cpp
       title: tests/daily_quadrature_hermite_obstacles.cpp
     - icon: ':warning:'
+      path: tests/daily_range_add_value_order.cpp
+      title: tests/daily_range_add_value_order.cpp
+    - icon: ':warning:'
       path: tests/daily_range_bitwise_statistics.cpp
       title: tests/daily_range_bitwise_statistics.cpp
     - icon: ':warning:'
@@ -4207,6 +4275,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_rollback_queues_and_rank.cpp
       title: tests/daily_rollback_queues_and_rank.cpp
+    - icon: ':warning:'
+      path: tests/daily_rook_polynomial.cpp
+      title: tests/daily_rook_polynomial.cpp
     - icon: ':warning:'
       path: tests/daily_rooted_tree_pattern_embedding.cpp
       title: tests/daily_rooted_tree_pattern_embedding.cpp
@@ -4393,6 +4464,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_triangle_angle_profile.cpp
       title: tests/daily_triangle_angle_profile.cpp
+    - icon: ':warning:'
+      path: tests/daily_triangle_box_section_3d.cpp
+      title: tests/daily_triangle_box_section_3d.cpp
     - icon: ':warning:'
       path: tests/daily_triangle_point_containment_counts.cpp
       title: tests/daily_triangle_point_containment_counts.cpp

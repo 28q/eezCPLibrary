@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/TriangleBoxSection3D.hpp
+    title: "3\u6B21\u5143\u306E\u4E09\u89D2\u5F62\u3068\u8EF8\u5E73\u884C\u306A\u76F4\
+      \u65B9\u4F53\u306E\u5171\u901A\u90E8\u5206"
+  - icon: ':warning:'
     path: tests/daily_segment_triangle_section_3d.cpp
     title: tests/daily_segment_triangle_section_3d.cpp
+  - icon: ':warning:'
+    path: tests/daily_triangle_box_section_3d.cpp
+    title: tests/daily_triangle_box_section_3d.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -104,7 +111,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/SegmentTriangleSection3D.hpp
   requiredBy:
+  - daily/geometry/TriangleBoxSection3D.hpp
   - tests/daily_segment_triangle_section_3d.cpp
+  - tests/daily_triangle_box_section_3d.cpp
   timestamp: '2026-12-19 04:24:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

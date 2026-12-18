@@ -7,6 +7,10 @@ data:
     title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048\
       \u308B\u9818\u57DF\u306E\u5883\u754C"
   - icon: ':warning:'
+    path: daily/geometry/TriangleBoxSection3D.hpp
+    title: "3\u6B21\u5143\u306E\u4E09\u89D2\u5F62\u3068\u8EF8\u5E73\u884C\u306A\u76F4\
+      \u65B9\u4F53\u306E\u5171\u901A\u90E8\u5206"
+  - icon: ':warning:'
     path: daily/optimization/WeightedCompletionSchedule.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5B8C\u4E86\u6642\u523B\u306E\u7DCF\u548C\u3092\
       \u6700\u5C0F\u306B\u3059\u308B\u9806\u5E8F"
@@ -19,6 +23,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_simple_polygon_visibility.cpp
     title: tests/daily_simple_polygon_visibility.cpp
+  - icon: ':warning:'
+    path: tests/daily_triangle_box_section_3d.cpp
+    title: tests/daily_triangle_box_section_3d.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -59,11 +66,13 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_ranked_schedules_and_matroids.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - daily/geometry/SimplePolygonVisibility.hpp
   - daily/optimization/WeightedCompletionSchedule.hpp
+  - daily/geometry/TriangleBoxSection3D.hpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_triangle_box_section_3d.cpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

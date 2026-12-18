@@ -73,10 +73,10 @@ data:
   isVerificationFile: false
   path: daily/math/maximal_minors.hpp
   requiredBy:
+  - daily/graph/DirectedEulerCircuitCount.hpp
+  - daily/graph/arborescence_weights.hpp
   - tests/arborescence.cpp
   - tests/daily_capacity_and_euler.cpp
-  - daily/graph/arborescence_weights.hpp
-  - daily/graph/DirectedEulerCircuitCount.hpp
   timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

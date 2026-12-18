@@ -91,9 +91,9 @@ title: "\u96A3\u63A5\u4EA4\u63DB\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u8F9E
 
 ## API
 
-- `eez::daily::lexicographic_within_adjacent_swaps(a,k,cmp=std::less<>{})`：添字で参照できる列と `uint64_t` の予算を渡す。比較器を変えるとその順序で最小化する。
+- `eez::daily::lexicographic_within_adjacent_swaps(a,k,cmp=std::less<>{})`：`size()` と添字アクセスを持つ列と `uint64_t` の予算を渡す。比較器は厳密弱順序を定める。比較器を変えるとその順序で最小化する。
 - `indices` は値を取り出す順の元の0始まりの添字。比較器で同値な要素の相対順は維持する。
-- `swaps_used` は返した添字順を実現する最小の交換回数。交換操作そのものは列挙しない。
+- `swaps_used` は返した添字順を実現する最小の交換回数。交換操作そのものは列挙しない。空入力なら費用0と空の添字列。予算0なら元の添字順を返す。
 
 ~~~cpp
 #include "daily/string/LexicographicWithinAdjacentSwaps.hpp"

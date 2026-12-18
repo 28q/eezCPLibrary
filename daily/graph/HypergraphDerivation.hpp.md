@@ -107,7 +107,10 @@ title: "\u8907\u6570\u306E\u524D\u63D0\u3092\u6301\u3064\u898F\u5247\u306E\u6700
 - `minimum_hypergraph_derivation(n,rules,mode)`: `DerivationRule{head,cost,premises}` の前提を全て満たして出力を得る。前提が空なら、規則費用だけで直接作れる。
 - `DerivationCost::sum`（既定）は前提費用の和に規則費用を足す。重複前提の費用も出現ごとに数え、異なる枝の作業を共有する最適化は行わない。
 - `DerivationCost::parallel_max` は前提費用の最大値に規則費用を足す（前提が空なら最大値は 0）。
-- `cost[v]` と `chosen_rule[v]` は最小費用と選んだ規則の入力順 ID。有限の導出がないか費用が `uint64_t` に収まらない場合は `nullopt`。`order` では各選択規則の前提が出力より先に現れる。
+- `cost[v]` と `chosen_rule[v]` は最小費用と選んだ規則の入力順 ID。有限の導出がないか費用が `uint64_t` に収まらない場合は `nullopt`。`order` では各選択規則の前提が出力より先に現れる。`order` は費用が確定した頂点のみを、費用の非減少順に一度ずつ並べる。
+
+頂点番号は $0$ 以上 $N$ 未満。規則の出力や前提が範囲外なら `std::out_of_range`。
+`uint64_t` の最大値ちょうどの費用は有効。範囲を超える候補は、その規則での導出だけを除外する。
 
 ## 計算量
 

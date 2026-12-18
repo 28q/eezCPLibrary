@@ -207,14 +207,14 @@ title: "\u8FBA\u306E\u5909\u66F4\u306B\u5BFE\u5FDC\u3059\u308B\u68EE\u306E\u90E8
 
 ## API
 
-- `EulerTourForest<T>(values,seed)`: 頂点値だけ渡し、初期状態では全頂点が孤立。乱択シードは省略可。`T{}` は加算の単位元とし、値の加算と整数倍を定義する。
-- `link(u,v)` は別成分なら辺を追加、`cut(u,v)` は直接つながる既存辺を削除する。どちらも変更できなければ偽。`connected(u,v)` で連結判定。
+- `EulerTourForest<T>(values,seed)`: 頂点値だけ渡し、初期状態では全頂点が孤立。乱択シードは省略可。`T{}` は加算の単位元とし、値の加算は結合的・可換とし、`delta * count` で同じ値の `count` 回分の和を定義する。最大頂点数は `INT_MAX / 3`。
+- `link(u,v)` は別成分なら辺を追加し、自己ループや閉路を作る辺は追加しない。`cut(u,v)` は直接つながる既存辺を削除する。どちらも変更できなければ偽。頂点番号が範囲外なら `std::out_of_range`。`connected(u,v)` で連結判定。
 - `component(v)` は成分の `size,sum`。`add_component(v,delta)` は成分全体に加算、`set(v,x)` は頂点値の置換。
-- `subtree(v,parent)` は辺 `v-parent` を除いた `v` 側の `size,sum`、`add_subtree(v,parent,delta)` は同じ範囲の加算。辺がなければそれぞれ `nullopt` と偽を返す。
+- `subtree(v,parent)` は辺 `v-parent` を除いた `v` 側の `size,sum`、`add_subtree(v,parent,delta)` は同じ範囲の加算。`subtree` も内部でツアーを分割・再結合するため非 const。辺がなければそれぞれ `nullopt` と偽を返す。
 
 ## 計算量
 
-初期化 $O(N)$、各操作の期待時間 $O(\log(N+2))$、領域 $O(N)$。
+初期化 $O(N)$、各操作の期待時間 $O(\log(N+2))$、領域 $O(N)$。乱択木が偏ると一操作の最悪時間は $O(N)$。
 $N$ は頂点数。値の演算は定数時間でオーバーフローしないことが前提です。 C++20、AVX2 不要です。
 
 森をオイラーツアー列の集合として持つ。各辺の二つの向きを表す位置の間に片側の成分が並ぶため、列の分割・結合と遅延加算で処理できる。
