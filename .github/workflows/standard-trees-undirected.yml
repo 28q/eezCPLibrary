@@ -1,0 +1,44 @@
+name: Daily standard tree and undirected graph algorithms
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreeDiameter.hpp'
+      - 'daily/tree/CentroidDecomposition.hpp'
+      - 'daily/graph/BipartiteColoring.hpp'
+      - 'daily/graph/KruskalForest.hpp'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/tree/TreeDiameter.md'
+      - 'docs/tree/CentroidDecomposition.md'
+      - 'docs/graph/BipartiteColoring.md'
+      - 'docs/graph/KruskalForest.md'
+      - 'tests/standard_trees_undirected.cpp'
+      - 'verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp'
+      - '.github/workflows/standard-trees-undirected.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check against independent oracles, then run examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/standard_trees_undirected.cpp -o /tmp/eez-standard-d
+          /tmp/eez-standard-d
+          for doc in docs/tree/{TreeDiameter,CentroidDecomposition}.md docs/graph/{BipartiteColoring,KruskalForest}.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "$doc" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp -o /tmp/eez-td
+          "$CXX" "${flags[@]}" verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp -o /tmp/eez-msf
+          printf '2\n0 1 7\n' | /tmp/eez-td | awk 'NR==1{a=($1==7 && $2==2)} NR==2{b=(($1==0 && $2==1)||($1==1 && $2==0))} END{exit !(a&&b)}'
+          printf '3 3\n0 1 9\n0 2 2\n1 2 4\n' | /tmp/eez-msf | awk 'NR==1{a=($1==6)} NR==2{b=($1==1 && $2==2)} END{exit !(a&&b)}'

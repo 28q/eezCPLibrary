@@ -5009,5 +5009,108 @@
     "examples": {
       "point_add_range_sum": "verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp"
     }
+  },
+  "daily/graph/BipartiteColoring.hpp": {
+    "problem": "無向グラフに対し、二部彩色を求める。存在しなければ奇閉路を一つ求める。",
+    "how": "bipartite_coloring に辺を渡し、color または odd_vertices・odd_edges を読む。",
+    "cost": "時間・空間 O(N+M)",
+    "tags": "二部グラフ 二部性 2彩色 奇数閉路 彩色 bipartite odd cycle",
+    "statement": "無向グラフに対し、二部彩色を求める。存在しなければ奇閉路を一つ求める。",
+    "constraints": [
+      "非連結・自己ループ・平行辺を許す。"
+    ],
+    "cost_parts": [
+      {
+        "text": "時間・空間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ]
+  },
+  "daily/graph/KruskalForest.hpp": {
+    "problem": "重み付き無向グラフに対し、最小または最大全域森の入力辺番号と連結成分数を求める。",
+    "how": "kruskal_forest の edge_ids と components を読む。最大化には std::greater<> を指定する。",
+    "cost": "構築 O(N+M log(M+1))、空間 O(N+M)",
+    "tags": "クラスカル 最小全域木 最大全域木 MST MSF Kruskal spanning forest",
+    "statement": "重み付き無向グラフに対し、最小または最大全域森の入力辺番号と連結成分数を求める。",
+    "constraints": [
+      "負の重み・非連結・平行辺に対応。総重みは必要な型で利用側が加算する。"
+    ],
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M log(M+1))",
+        "tex": "O(N+M\\log(M+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "examples": {
+      "minimum_spanning_tree": "verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp"
+    }
+  },
+  "daily/tree/CentroidDecomposition.hpp": {
+    "problem": "無向森に対し、各頂点の重心木での親と深さ、必要に応じて元の森での各重心祖先までの距離を求める。",
+    "how": "parent と level で重心祖先をたどる。距離を保存した場合は dist[v][level[a]] が祖先 a までの距離になる。",
+    "cost": "構築 O(N log(N+1))、空間は距離表なし O(N)・あり O(N log(N+1))",
+    "tags": "重心分解 重心木 centroid decomposition centroid ancestor tree distances",
+    "statement": "無向森に対し、各頂点の重心木での親と深さ、必要に応じて元の森での各重心祖先までの距離を求める。",
+    "constraints": [
+      "距離は辺数。距離表は必要な場合だけ構築する。"
+    ],
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間は距離表なし "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "・あり "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      }
+    ]
+  },
+  "daily/tree/TreeDiameter.hpp": {
+    "problem": "非負の辺長をもつ木に対し、直径とそのパス、各頂点の最遠距離、頂点中心を求める。",
+    "how": "tree_diameter に辺を渡し、path・eccentricity・radius・centers を読む。",
+    "cost": "時間・空間 O(N)",
+    "tags": "木の直径 半径 中心 最遠点 tree diameter eccentricity vertex center",
+    "statement": "非負の辺長をもつ木に対し、直径とそのパス、各頂点の最遠距離、頂点中心を求める。",
+    "constraints": [
+      "距離は符号付き64ビット整数。中心は頂点のみを対象とする。"
+    ],
+    "cost_parts": [
+      {
+        "text": "時間・空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "examples": {
+      "tree_diameter": "verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp"
+    }
   }
 }
