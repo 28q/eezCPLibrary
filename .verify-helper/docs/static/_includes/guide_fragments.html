@@ -1,0 +1,7 @@
+{%- for part in include.parts -%}
+  {%- if part.tex -%}
+    <span class="guide-math"><span class="guide-math-fallback">{{ part.text | escape }}</span><span class="guide-math-tex">\({{ part.tex | escape }}\)</span></span>
+  {%- else -%}
+    {{ part.text | escape }}
+  {%- endif -%}
+{%- endfor -%}

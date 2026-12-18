@@ -85,6 +85,7 @@ jobs:
           node --check _site/assets/js/site.js
           python3 - <<'PY'
           import json
+          import re
           from html.parser import HTMLParser
           from pathlib import Path
 
@@ -93,19 +94,38 @@ jobs:
               index_url = None
               card_attrs = {}
               modes = set()
+              card_statements = {}
+              current_card = None
+              problem_text = None
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if "data-library-card" in attrs:
                       self.paths.add(attrs["data-path"])
                       self.card_attrs[attrs["data-path"]] = attrs
+                      self.current_card = attrs["data-path"]
+                  if self.current_card and "guide-problem" in attrs.get("class", "").split():
+                      self.problem_text = ""
                   if attrs.get("name") == "search-mode":
                       self.modes.add(attrs.get("value"))
                   if attrs.get("id") == "library-search":
                       self.index_url = attrs.get("data-index-url")
 
+              def handle_data(self, data):
+                  if self.problem_text is not None:
+                      self.problem_text += data
+
+              def handle_endtag(self, tag):
+                  if tag == "span" and self.problem_text is not None:
+                      self.card_statements[self.current_card] = self.problem_text.strip()
+                      self.problem_text = None
+                  if tag == "a":
+                      self.current_card = None
+
           dashboard = Dashboard()
-          dashboard.feed(Path("_site/index.html").read_text(encoding="utf-8"))
+          index_html = Path("_site/index.html").read_text(encoding="utf-8")
+          dashboard.feed(index_html)
+          assert "MathJax.js" not in index_html, "The compact listing must not load MathJax"
           assert dashboard.paths
           assert dashboard.index_url and dashboard.index_url.endswith("/assets/search-index.json")
           index = json.loads(Path("_site/assets/search-index.json").read_text(encoding="utf-8"))
@@ -117,12 +137,32 @@ jobs:
           assert dashboard.modes == {"guide", "title", "full"}, dashboard.modes
           source = Path(".verify-helper/docs/static/_data/problems.json")
           guides = json.loads(source.read_text(encoding="utf-8"))
-          for path in dashboard.paths & guides.keys():
-              attrs, guide = dashboard.card_attrs[path], guides[path]
-              assert attrs["data-guide-how"] == guide["how"], path
+          wish = re.compile(r"したい|求めたい|知りたい|欲しい|ほしい|得たい|選びたい|使いたい|見つけたい|調べたい|数えたい|作りたい|判定したい|比べたい")
+          expressions = 0
+          missing_new_source = set(guides) - dashboard.paths
+          # New headers may still be waiting for their first verification-helper build.
+          print(f"{len(dashboard.paths & guides.keys())} generated guide cards; {len(missing_new_source)} not yet generated")
+          for path, guide in guides.items():
+              shown = guide.get("statement") or guide.get("summary") or guide["problem"]
+              assert not wish.search(shown) and not wish.search(guide["how"]), path
+              if "cost_parts" in guide:
+                  assert "".join(part["text"] for part in guide["cost_parts"]) == guide["cost"], path
+                  expressions += sum("tex" in part for part in guide["cost_parts"])
+              if "statement_parts" in guide:
+                  assert "".join(part["text"] for part in guide["statement_parts"]) == shown, path
+                  expressions += sum("tex" in part for part in guide["statement_parts"])
+              if path not in dashboard.paths:
+                  continue
+              attrs = dashboard.card_attrs[path]
+              assert dashboard.card_statements[path] == shown, path
+              assert attrs["data-guide-problem"] == guide["problem"], path
+              assert attrs["data-guide-summary"] == guide.get("summary", ""), path
+              assert attrs["data-guide-how"] == guide.get("search_how", guide["how"]), path
               assert attrs["data-guide-cost"] == guide["cost"], path
               constraints = attrs["data-guide-constraints"]
               assert constraints == " ".join(guide.get("constraints", [])), path
+          assert expressions
+          print(f"{len(guides)} statement records; {expressions} TeX fragments with readable fallback")
 
           class StatementPage(HTMLParser):
               def __init__(self):
@@ -131,9 +171,17 @@ jobs:
                   self.in_h2 = False
                   self.fragment = ""
                   self.has_fallback = False
+                  self.fragments = {"guide-math-tex": [], "guide-math-fallback": []}
+                  self.in_formula = None
+                  self.formula_text = ""
 
               def handle_starttag(self, tag, attrs):
-                  self.has_fallback |= dict(attrs).get("id") == "library-problem"
+                  attrs = dict(attrs)
+                  self.has_fallback |= attrs.get("id") == "library-problem"
+                  formula = attrs.get("class", "")
+                  if formula in self.fragments:
+                      self.in_formula = formula
+                      self.formula_text = ""
                   if tag == "h2":
                       self.in_h2 = True
                       self.fragment = ""
@@ -141,8 +189,13 @@ jobs:
               def handle_data(self, data):
                   if self.in_h2:
                       self.fragment += data
+                  if self.in_formula:
+                      self.formula_text += data
 
               def handle_endtag(self, tag):
+                  if tag == "span" and self.in_formula:
+                      self.fragments[self.in_formula].append(self.formula_text)
+                      self.in_formula = None
                   if tag == "h2":
                       self.h2.append(self.fragment.strip())
                       self.in_h2 = False
@@ -169,4 +222,24 @@ jobs:
           assert legacy.has_fallback and legacy.h2.count("問題") == 1
           assert "関連問題・検証" in legacy.h2
           assert "/problem/gcd_convolution" in rendered and "検証コード" in rendered
+
+          def check_formulas(path, markup_type):
+              guide = guides[path]
+              page, rendered = load_page(path)
+              statements = guide.get("statement_parts", []) if markup_type == "legacy" else []
+              parts = [part for part in statements + guide["cost_parts"] if "tex" in part]
+              assert page.fragments["guide-math-fallback"] == [part["text"] for part in parts], path
+              assert page.fragments["guide-math-tex"] == [
+                  r"\(" + part["tex"] + r"\)" for part in parts
+              ], path
+              assert "MathJax.js" in rendered, path
+              assert page.has_fallback == (markup_type == "legacy"), path
+              return page, rendered
+
+          check_formulas("daily/convolution/DivisorConvolution.hpp", "legacy")
+          check_formulas("daily/math/ModularSquareRoots.hpp", "legacy")
+          inequality, rendered = check_formulas("daily/math/SummatoryDeconvolution.hpp", "legacy")
+          assert "B < n" in inequality.fragments["guide-math-fallback"]
+          assert "B &lt; n" in rendered
+          check_formulas("fast/data-structure/OnlineRectangle.hpp", "authored")
           PY
