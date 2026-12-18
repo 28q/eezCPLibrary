@@ -8587,5 +8587,199 @@
     "examples": {
       "find_linear_recurrence": "verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp"
     }
+  },
+  "daily/geometry/LatticePolygon.hpp": {
+    "problem": "格子多角形に対して、境界・内部の格子点数を求める。",
+    "statement": "格子多角形に対して、境界・内部の格子点数を求める。",
+    "how": "辺の格子点数と符号なし面積を求め、穴を含む Pick の定理を適用する。",
+    "cost": "O(N log(C+2))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(C+2))",
+        "tex": "O(N\\log(C+2))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "格子点 多角形 穴 境界 Pick lattice polygon interior boundary"
+  },
+  "daily/geometry/ManhattanNearest.hpp": {
+    "problem": "固定点集合に対して、各問い合わせ点のマンハッタン最近点を求める。",
+    "statement": "固定点集合に対して、各問い合わせ点のマンハッタン最近点を求める。",
+    "how": "座標の符号を変えた4方向の走査で左下の最大スコアを集計する。",
+    "cost": "O((N+Q) log(N+Q))。",
+    "cost_parts": [
+      {
+        "text": "O((N+Q) log(N+Q))",
+        "tex": "O((N+Q)\\log(N+Q))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "マンハッタン 最近点 オフライン manhattan nearest rectilinear distance"
+  },
+  "daily/geometry/GridDistanceTransform.hpp": {
+    "problem": "印付きグリッドに対して、各マスの最近接印と平方ユークリッド距離を求める。",
+    "statement": "印付きグリッドに対して、各マスの最近接印と平方ユークリッド距離を求める。",
+    "how": "水平距離を計算した後、列ごとに二次関数の下包絡線を構築する。",
+    "cost": "O(H+HW)。",
+    "cost_parts": [
+      {
+        "text": "O(H+HW)",
+        "tex": "O(H+HW)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "グリッド 距離変換 最近点 下包絡線 distance transform euclidean nearest grid"
+  },
+  "daily/geometry/BinaryGridRectangles.hpp": {
+    "problem": "真偽グリッドに対して、真だけを含む長方形の個数と最大面積を求める。",
+    "statement": "真偽グリッドに対して、真だけを含む長方形の個数と最大面積を求める。",
+    "how": "行ごとの高さ配列を単調スタックで処理し、個数と最大長方形を求める。",
+    "cost": "O(H+HW)。",
+    "cost_parts": [
+      {
+        "text": "O(H+HW)",
+        "tex": "O(H+HW)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "グリッド 長方形 全1 最大面積 monotone stack maximal rectangle count"
+  },
+  "daily/dp/MonotoneSubsequenceOpt.hpp": {
+    "problem": "各要素にキーと整数重みを持つ列に対して、単調部分列の最大重み、その個数、添字列を求める。",
+    "statement": "各要素にキーと整数重みを持つ列に対して、単調部分列の最大重み、その個数、添字列を求める。",
+    "how": "座標圧縮し、各キー範囲で最大重みと同点の個数をセグメント木で集約する。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "重み付き LIS 最長増加部分列 個数 復元 subsequence max weight",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/SubsetPartition.hpp": {
+    "problem": "各ブロックの費用が与えられる。全要素を重複なく分け、最小費用と分割のマスクを求める。",
+    "statement": "各ブロックの費用が与えられる。全要素を重複なく分け、最小費用と分割のマスクを求める。",
+    "how": "残集合の最小添字を含むブロックだけを列挙する部分集合 DP。",
+    "cost": "時間 O(3^N)、空間 O(2^N)。",
+    "tags": "分割 集合 べき集合 部分集合 bitmask partition",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(3^N)",
+        "tex": "O(3^N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(2^N)",
+        "tex": "O(2^N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/TwoMachineFlowShop.hpp": {
+    "problem": "各仕事を2台の機械で順に処理する。全仕事の完了時刻が最小となる実施順を求める。",
+    "statement": "各仕事を2台の機械で順に処理する。全仕事の完了時刻が最小となる実施順を求める。",
+    "how": "Johnson 則で二群に分け、各群を処理時間順に並べる。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "フローショップ 2機械 Johnson 順序 スケジューリング makespan",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineRangeInversions.hpp": {
+    "problem": "列と半開区間列に対して、各区間内にある反転の数を求める。",
+    "statement": "列と半開区間列に対して、各区間内にある反転の数を求める。",
+    "how": "Mo 法で窓を動かし、Fenwick 木で端点に関わる反転を数える。",
+    "cost": "時間 O(N log(N+1)+Q log(Q+1)+(N√Q+Q) log(N+1))、空間 O(N+Q)。",
+    "tags": "転倒数 反転数 区間 Mo Fenwick inversions",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1)+Q log(Q+1)+(N√Q+Q) log(N+1))",
+        "tex": "O(N\\log(N+1)+Q\\log(Q+1)+(N\\sqrt Q+Q)\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/MinimaxSequencePartition.hpp": {
+    "problem": "非負整数列と分割数が与えられる。区間和の最大値が最小となる連続区間分割を求める。",
+    "statement": "非負整数列と分割数が与えられる。区間和の最大値が最小となる連続区間分割を求める。",
+    "how": "区間和の上限を二分探索し、左から貪欲に区切る。",
+    "cost": "時間 O(N log(U+2))、空間 O(K)。",
+    "tags": "非負 列 分割 最大値最小 二分探索 split minimize maximum",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(U+2))",
+        "tex": "O(N\\log(U+2))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

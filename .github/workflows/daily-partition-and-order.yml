@@ -1,0 +1,30 @@
+name: Daily partition and order algorithms
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-partition-and-order.yml'
+      - 'daily/dp/MinimaxSequencePartition.hpp'
+      - 'daily/dp/SubsetPartition.hpp'
+      - 'daily/dp/MonotoneSubsequenceOpt.hpp'
+      - 'daily/optimization/TwoMachineFlowShop.hpp'
+      - 'daily/algorithm/OfflineRangeInversions.hpp'
+      - 'daily/algorithm/MoOrder.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/data-structure/SegmentTree.hpp'
+      - 'tests/daily_partition_and_order.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_partition_and_order.cpp -o /tmp/partition-order
+          /tmp/partition-order
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp -o /tmp/inversions-adapter
