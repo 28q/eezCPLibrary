@@ -4877,5 +4877,98 @@
         "text": " 区間"
       }
     ]
+  },
+  "fast/data-structure/BitSegmentTree.hpp": {
+    "problem": "個々の関数を書き換えながら、指定区間の関数を左から順に合成する。",
+    "statement": "結合的な演算と点代入・半開区間が与えられる。各区間で左から順に演算した結果を求める。",
+    "summary": "点代入と、積順を保つ区間積・境界探索を行う。",
+    "given": [
+      "長さ N の列と、結合的な二項演算・単位元。",
+      "点代入、半開区間、または単調な積の条件が与えられる。"
+    ],
+    "find": [
+      "区間内を左から順に結合した結果を求める。境界探索では条件を満たす最遠の端点を求める。"
+    ],
+    "how": "BitSegmentTree の set で代入し、prod で区間積を得る。max_right、min_left は単調な条件で境界を探す。",
+    "constraints": [
+      "演算は非可換でよい。AVX は不要。",
+      "区間更新は非対応。大規模なアフィン更新混合では ACL が速い例もある。"
+    ],
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、点代入・区間積・境界探索 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "\\mathrm{O}(\\log(N+1))"
+      }
+    ],
+    "tags": [
+      "セグ木",
+      "区間積",
+      "非可換",
+      "点代入",
+      "境界探索",
+      "Segment Tree",
+      "max_right",
+      "min_left"
+    ],
+    "examples": {
+      "point_set_range_composite": "verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp"
+    },
+    "cost": "構築・領域 O(N)、点代入・区間積・境界探索 O(log(N+1))"
+  },
+  "fast/data-structure/Int32MinTree.hpp": {
+    "problem": "在庫数を一点ずつ更新し、区間の最小数と閾値を下回る最初の位置を求める。",
+    "statement": "符号付き32ビット整数列への点代入と半開区間が与えられる。区間最小値や閾値を下回る位置を求める。",
+    "summary": "AVX2 の8分木で点代入・区間最小・閾値探索を行う。",
+    "given": [
+      "符号付き32ビットの整数列。",
+      "点代入、半開区間、または端点と閾値が与えられる。"
+    ],
+    "find": [
+      "区間最小値、または指定した向きで閾値を最初に下回る位置を求める。"
+    ],
+    "how": "Int32MinTree の set と prod を使う。first_less、last_less は閾値を厳密に下回るレーンを探す。",
+    "constraints": [
+      "AVX2 が必要。最小値専用で任意の合成演算や範囲代入は非対応。",
+      "最小が毎回変わる更新では通常のセグ木が速い例もある。"
+    ],
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、点代入・区間最小・閾値探索 "
+      },
+      {
+        "text": "O(log₈(N+1))",
+        "tex": "\\mathrm{O}(\\log_{8}(N+1))"
+      }
+    ],
+    "tags": [
+      "セグ木",
+      "区間最小",
+      "RMQ",
+      "閾値",
+      "点代入",
+      "AVX2",
+      "SIMD"
+    ],
+    "examples": {
+      "staticrmq": "verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp"
+    },
+    "cost": "構築・領域 O(N)、点代入・区間最小・閾値探索 O(log₈(N+1))"
   }
 }
