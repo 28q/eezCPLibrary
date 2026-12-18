@@ -1,0 +1,56 @@
+name: Daily sparse series and spectra
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-sparse-and-spectrum.yml'
+      - 'daily/fps/SparseFormalPowerSeries.hpp'
+      - 'daily/fps/PolynomialProductMany.hpp'
+      - 'daily/convolution/FourierTransform.hpp'
+      - 'daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp'
+      - 'docs/fps/SparseFormalPowerSeries.md'
+      - 'docs/fps/PolynomialProductMany.md'
+      - 'docs/convolution/FourierTransform.md'
+      - 'docs/linear-algebra/SymmetricTridiagonalSpectrum.md'
+      - 'tests/daily_sparse_and_spectrum.cpp'
+      - 'daily/convolution/ntt998.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'daily/math/ModularSquareRoots.hpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-sparse-fps-*.test.cpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_sparse_and_spectrum.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in fps/SparseFormalPowerSeries fps/PolynomialProductMany convolution/FourierTransform linear-algebra/SymmetricTridiagonalSpectrum; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          for op in inv log exp pow sqrt; do
+            "$CXX" "${flags[@]}" "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-$op.test.cpp" -o "/tmp/sparse-fps-$op"
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp -o /tmp/poly-product-many
+          diff -u <(printf '1 998244352 1\n') <(printf '3 2\n0 1\n1 1\n' | /tmp/sparse-fps-inv)
+          diff -u <(printf '0 1 499122176\n') <(printf '3 2\n0 1\n1 1\n' | /tmp/sparse-fps-log)
+          diff -u <(printf '1 1 499122177\n') <(printf '3 1\n1 1\n' | /tmp/sparse-fps-exp)
+          diff -u <(printf '1 3 3\n') <(printf '3 2 3\n0 1\n1 1\n' | /tmp/sparse-fps-pow)
+          printf '3 3\n0 1\n1 2\n2 1\n' | /tmp/sparse-fps-sqrt | grep -Ex '(1 1 0|998244352 998244352 0)'
+          diff -u <(printf '4 6 2\n') <(printf '3\n0 2\n1 1 1\n1 2 1\n' | /tmp/poly-product-many)

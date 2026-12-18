@@ -1,0 +1,37 @@
+---
+title: 区間グラフの最小彩色 (IntervalGraphColoring)
+documentation_of: ../../daily/graph/IntervalGraphColoring.hpp
+---
+
+区間が複数与えられる。重なる区間を別の色に分けるのに必要な最小の色数と、各区間の色を求める。
+
+## 問題例
+
+会議の開始・終了時刻から、同時に使う会議が一室に重ならないように最小数の部屋を割り当てる。
+
+## API
+
+- `color_interval_graph(intervals, mode)`: 各区間は `ColorInterval{left,right}`。符号付き 64 ビット座標で `left <= right`。
+- `mode` は既定の `IntervalOverlap::HalfOpen`（右端を含まない）か `Closed`（両端を含む）。
+- `color_count` は最小色数、`color[i]` は区間 $i$ の色番号、`clique` は色数と同じ大きさの互いに重なる区間 ID 列。
+- `overlap_point` は `clique` の各区間が含む一点。入力が空のとき、または半開区間がすべて空のときは `nullopt`。
+- 半開の空区間は孤立頂点とし、ほかのどの区間とも色を共有できる。空区間だけが与えられた場合の色数は 1。
+
+## 計算量
+
+時間 $O(N\log(N+2))$、領域 $O(N)$。
+$N$ は入力区間数です。重なる区間対を列挙しません。 C++20、AVX2 不要です。
+
+開始順に処理して使用が終わった色を再利用する。新しい色が必要な時点では、すべての使用中区間が新しい区間と同時に重なる。
+
+```cpp
+#include "daily/graph/IntervalGraphColoring.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<ColorInterval> intervals{ {0, 3}, {3, 5}, {2, 4} };
+    const auto result = color_interval_graph(intervals);
+    assert(result.color_count == 2 && result.clique.size() == 2);
+}
+```

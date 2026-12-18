@@ -16287,5 +16287,288 @@
         "text": "。"
       }
     ]
+  },
+  "daily/fps/SparseFormalPowerSeries.hpp": {
+    "problem": "次数と係数の疎な列が与えられる。元の冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
+    "statement": "次数と係数の疎な列が与えられる。元の冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
+    "how": "形式微分の恒等式を用いて、入力の非零項だけを走査する係数漸化式を立てる。",
+    "search_how": "数項だけからなる母関数を展開し、逆元や平方根の遠い次数の係数まで求める。",
+    "tags": "sparse FPS formal power series inverse logarithm exponential power sqrt 疎形式的冪級数 指数 対数 冪 漸化式",
+    "cost": "時間 O((N+1)(S+1))、領域 O(N+S)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)(S+1))",
+        "tex": "O((N+1)(S+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+S)",
+        "tex": "O(N+S)"
+      }
+    ],
+    "examples": {
+      "inv_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp",
+      "log_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp",
+      "exp_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp",
+      "pow_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp",
+      "sqrt_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp"
+    }
+  },
+  "daily/fps/PolynomialProductMany.hpp": {
+    "problem": "複数の多項式と必要な係数数が与えられる。すべての積、または指定精度未満の係数を求める。",
+    "statement": "複数の多項式と必要な係数数が与えられる。すべての積、または指定精度未満の係数を求める。",
+    "how": "短い多項式の組を優先して結合し、必要な精度で切り捨てる。",
+    "search_how": "多数の独立な選択肢の母関数を掛け、合計値の数え上げ表を一括で求める。",
+    "tags": "product of polynomial sequence generating function multiplying many polynomials Huffman 母関数 多項式積 一括積",
+    "cost": "時間 O(N+K log(K+1)+Σ M(a+b-1))、保持する係数の総数は O(N)。畳み込みの作業領域は別。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+K log(K+1)+Σ M(a+b-1))",
+        "tex": "O(N+K\\log(K+1)+\\sum M(a+b-1))"
+      },
+      {
+        "text": "、保持する係数の総数は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。畳み込みの作業領域は別。"
+      }
+    ],
+    "examples": {
+      "product_of_polynomial_sequence": "verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp"
+    }
+  },
+  "daily/convolution/FourierTransform.hpp": {
+    "problem": "複素係数列、または二つの実係数列が与えられる。離散 Fourier 変換・逆変換、または実係数の畳み込みを求める。",
+    "statement": "複素係数列、または二つの実係数列が与えられる。離散 Fourier 変換・逆変換、または実係数の畳み込みを求める。",
+    "how": "基数 2 の蝶演算に加え、Bluestein の変形で任意の長さを線形畳み込みへ移す。",
+    "search_how": "素数長の信号の周波数成分を求める。実数列を近似的に畳み込む用途にも使える。",
+    "tags": "FFT DFT Bluestein arbitrary length complex real numerical convolution 高速フーリエ 周波数 任意長 実畳み込み",
+    "cost": "時間 O(N log N)、領域 O(N)。基数 2 のインプレース変換は追加領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。基数 2 のインプレース変換は追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp": {
+    "problem": "実対称三重対角行列が与えられる。値以下の固有値の個数、または昇順で k 番目の固有値を求める。",
+    "statement": "実対称三重対角行列が与えられる。値以下の固有値の個数、または昇順で k 番目の固有値を求める。",
+    "how": "Sturm 列に相当するピボットの符号で個数を見積もり、しきい値を二分する。",
+    "search_how": "近傍相互作用だけを持つ対称なモデルで、密行列を作らずに最大・最小固有値を得る。",
+    "tags": "symmetric tridiagonal eigenvalue Sturm spectrum bisection 対称三重対角 固有値 スペクトル 二分探索",
+    "cost": "構築・領域・個数判定 O(N)、固有値照会 O(N log(1/ε+2))。",
+    "cost_parts": [
+      {
+        "text": "構築・領域・個数判定 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、固有値照会 "
+      },
+      {
+        "text": "O(N log(1/ε+2))",
+        "tex": "O(N\\log(1/\\varepsilon+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/IntervalGraphColoring.hpp": {
+    "problem": "区間が複数与えられる。重なる区間を別の色に分けるのに必要な最小の色数と、各区間の色を求める。",
+    "statement": "区間が複数与えられる。重なる区間を別の色に分けるのに必要な最小の色数と、各区間の色を求める。",
+    "how": "開始順に処理して使用が終わった色を再利用する。新しい色が必要な時点では、すべての使用中区間が新しい区間と同時に重なる。",
+    "search_how": "会議の開始・終了時刻から、同時に使う会議が一室に重ならないように最小数の部屋を割り当てる。",
+    "tags": "区間グラフ彩色 会議室割当 予約スケジュール 最大同時区間 interval graph coloring interval partitioning meeting room assignment maximum overlap clique",
+    "cost": "時間 O(Nlog(N+2))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/ClosestPoints3D.hpp": {
+    "problem": "3次元空間の2本の閉線分、または点と閉三角形に対して、最短距離と、その距離を達成する点を求める。",
+    "statement": "3次元空間の2本の閉線分、または点と閉三角形に対して、最短距離と、その距離を達成する点を求める。",
+    "how": "境界への射影による候補と、平行でない方向が定める内部の停留点を比較する。",
+    "search_how": "3D の線分同士がどこで最も近いか、または三角形の面上で与えた点に一番近い点を求める。",
+    "tags": "3次元 空間 最近点 最近距離 射影 線分 三角形 重心座標 3D closest points segment distance point triangle",
+    "cost": "時間・領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/SubstringDocumentFrequency.hpp": {
+    "problem": "固定された複数のバイト列に対して、パターンを連続部分列として含む入力の本数と、すべての入力での出現回数の合計を求める。",
+    "statement": "固定された複数のバイト列に対して、パターンを連続部分列として含む入力の本数と、すべての入力での出現回数の合計を求める。",
+    "how": "接尾辞配列の一致区間と、同じ文書の直前位置に対するウェーブレット行列の範囲頻度を使う。",
+    "search_how": "複数の記事のうち単語が登場する記事数と、記事内での重複を含めた総出現回数をそれぞれ求める。",
+    "tags": "文書頻度 文書数 部分文字列 転置索引 接尾辞配列 distinct document frequency substring corpus occurrence wavelet matrix",
+    "cost": "構築・領域 O(N log N)、照会 O((P+1)log N)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O((P+1)log N)",
+        "tex": "O((P+1)\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicSubsetSumMex.hpp": {
+    "problem": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
+    "how": "insert、erase、set_count で出現数を変更する。mex は最小の作れない和、frontier は最初の障害も返す。",
+    "cost": "変更・照会 O(W)、領域 O(D+1)",
+    "tags": "部分和のMEX 部分和で作れない最小値 作れない最小の金額 動的コイン 硬貨の追加削除 区間被覆 greedy dynamic subset sum mex missing coin sum smallest unrepresentable positive integer",
+    "summary": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
+    "given": [
+      "正整数の多重集合と値の追加・削除。"
+    ],
+    "find": [
+      "任意の部分集合で作れない最小の正整数。"
+    ],
+    "constraints": [
+      "各出現を高々一度使う。表現上限を超える最小欠損値は nullopt。W はビット幅、D は異なる値の個数。"
+    ],
+    "statement": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
+    "cost_parts": [
+      {
+        "text": "変更・照会 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "\\mathrm{O}(W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(D+1)",
+        "tex": "\\mathrm{O}(D+1)"
+      }
+    ]
+  },
+  "daily/graph/OutdegreeParityOrientation.hpp": {
+    "problem": "無向多重グラフと各頂点の出次数の偶奇が与えられる。一部の辺の固定方向を守りながら、指定した偶奇を満たす全辺の向き付けを求める。",
+    "statement": "無向多重グラフと各頂点の出次数の偶奇が与えられる。一部の辺の固定方向を守りながら、指定した偶奇を満たす全辺の向き付けを求める。",
+    "how": "自由な辺だけの全域森を取り、葉側から出次数の偶奇が合わない頂点の親辺を反転する。最後に根で偶奇が合わなければ、その成分全体が不可能性の証明になる。",
+    "search_how": "道路の一部を既存の一方通行のまま残して、各交差点から出る道路の本数を指定された偶数・奇数にする。",
+    "tags": "偶奇付き辺向き付け 偶数出次数 一部固定 辺の方向 outdegree parity orientation even degrees fixed edge direction",
+    "cost": "時間 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/MaximumWeightHalfPlane.hpp": {
+    "problem": "平面上の整数点と符号付き重みに対して、点を含む閉半平面のうち領域内の重みの総和が最大になるものを求める。",
+    "statement": "平面上の整数点と符号付き重みに対して、点を含む閉半平面のうち領域内の重みの総和が最大になるものを求める。",
+    "how": "各点を支点として境界を回転させ、点が出入りする角度とその直後の両方を整数演算で評価する。",
+    "search_how": "正負の得点がついた点を1本の直線で分け、一方の側にある点の得点を最大にする。",
+    "tags": "半平面 最大重み 回転スイープ 線形分離 符号付き点 maximum weight half plane angular sweep geometric classifier",
+    "cost": "時間 O(N log N + U² log(U+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + U² log(U+1))",
+        "tex": "O(N\\log N+U^2\\log(U+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
