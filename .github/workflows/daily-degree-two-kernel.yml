@@ -1,0 +1,30 @@
+name: Daily degree two kernel
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/DegreeTwoKernel.hpp'
+      - 'docs/graph/DegreeTwoKernel.md'
+      - 'tests/daily_degree_two_kernel.cpp'
+      - '.github/workflows/daily-degree-two-kernel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_degree_two_kernel.cpp -o /tmp/degree-two-kernel
+          /tmp/degree-two-kernel
+          printf '#include "daily/graph/DegreeTwoKernel.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/DegreeTwoKernel.md >/tmp/degree-two-kernel-example.cpp
+          $CXX $FLAGS -I. /tmp/degree-two-kernel-example.cpp -o /tmp/degree-two-kernel-example
+          /tmp/degree-two-kernel-example

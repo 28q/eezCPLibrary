@@ -1,0 +1,24 @@
+name: Daily range add value order
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/RangeAddValueOrder.hpp'
+      - 'tests/daily_range_add_value_order.cpp'
+      - '.github/workflows/daily-range-add-value-order.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signed translations and order statistics against a vector
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_range_add_value_order.cpp -o /tmp/daily-range-add-value-order
+          /tmp/daily-range-add-value-order
