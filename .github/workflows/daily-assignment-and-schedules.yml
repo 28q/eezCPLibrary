@@ -1,0 +1,26 @@
+name: Daily assignment and schedules
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-assignment-and-schedules.yml'
+      - 'daily/optimization/RectangularAssignment.hpp'
+      - 'daily/optimization/PrecedenceMaxCostSchedule.hpp'
+      - 'daily/optimization/WeightedTardiness.hpp'
+      - 'daily/optimization/ConvexResourceAllocation.hpp'
+      - 'tests/daily_assignment_and_schedules.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_assignment_and_schedules.cpp -o /tmp/assignment-schedules
+          /tmp/assignment-schedules
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp -o /tmp/assignment-adapter

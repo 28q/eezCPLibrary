@@ -9972,5 +9972,585 @@
         "text": "。"
       }
     ]
+  },
+  "daily/graph/DirectedReachabilityBatch.hpp": {
+    "problem": "有向グラフと頂点対の列に対し、各対の第一頂点から第二頂点へ到達できるかを求める。",
+    "statement": "有向グラフと頂点対の列に対し、各対の第一頂点から第二頂点へ到達できるかを求める。",
+    "how": "SCC 縮約 DAG で最大 64 個の始点または終点の情報を一度に伝播する。",
+    "cost": "時間 O(N+M+Q+(N+M) ceil(U/64))、領域 O(N+M+Q)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+Q+(N+M) ceil(U/64))",
+        "tex": "O(N+M+Q+(N+M)\\lceil U/64\\rceil)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+Q)",
+        "tex": "O(N+M+Q)"
+      }
+    ],
+    "tags": "有向 到達可能性 一括 batch reachability bitset SCC reachability queries"
+  },
+  "daily/graph/ShortestWalkCount.hpp": {
+    "problem": "非負重み付き有向グラフと始点に対し、各頂点への最短距離と、その距離を実現するウォークの個数を求める。",
+    "statement": "非負重み付き有向グラフと始点に対し、各頂点への最短距離と、その距離を実現するウォークの個数を求める。",
+    "how": "Dijkstra の最短距離を保存し、その距離を保つ辺だけのグラフを縮約して数える。",
+    "cost": "時間 O((N+M) log(N+M+2))、領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M) log(N+M+2))",
+        "tex": "O((N+M)\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "tags": "最短 経路数 ウォーク 無限 ゼロ閉路 shortest walk count multiplicity"
+  },
+  "daily/graph/ProductShortestPath.hpp": {
+    "problem": "非負重みとラベルの付いた有向グラフ、有限状態機械、始点・終点に対し、終点で受理される最小費用の移動を求める。",
+    "statement": "非負重みとラベルの付いた有向グラフ、有限状態機械、始点・終点に対し、終点で受理される最小費用の移動を求める。",
+    "how": "グラフと状態機械の直積上で辺をその場で展開し、添字付き優先度付きキューで最短路を求める。",
+    "cost": "時間 O(KN+KM log(KN+2))、領域 O(KN)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(KN+KM log(KN+2))",
+        "tex": "O(KN+KM\\log(KN+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(KN)",
+        "tex": "O(KN)"
+      }
+    ],
+    "tags": "状態付き 最短路 有限オートマトン Dijkstra graph product automaton"
+  },
+  "daily/tree/NearestActiveTreeVertex.hpp": {
+    "problem": "無向・辺重みなしの森と頂点の有効化・無効化に対し、指定頂点に最も近い有効頂点とその距離を求める。",
+    "statement": "無向・辺重みなしの森と頂点の有効化・無効化に対し、指定頂点に最も近い有効頂点とその距離を求める。",
+    "how": "重心祖先ごとに距離と有効頂点番号を順序付き集合で保持し、最寄り候補を比較する。",
+    "cost": "更新 O(log^2(N+2))、照会 O(log(N+2))",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      }
+    ],
+    "tags": "重心分解 動的 有効 頂点 最寄り centroid dynamic nearest active tree vertex"
+  },
+  "daily/data-structure/FractionalCascade.hpp": {
+    "problem": "複数の整列済み列に対して、同じキーの下限・上限を各列で求める。",
+    "statement": "複数の整列済み列に対して、同じキーの下限・上限を各列で求める。",
+    "how": "後続の列から要素を半数ずつ取り込み、最初だけ二分探索した後は橋をたどる。",
+    "cost": "前計算・領域 O(N+C)、K列の照会 O(log(N+1)+K)。",
+    "cost_parts": [
+      {
+        "text": "前計算・領域 "
+      },
+      {
+        "text": "O(N+C)",
+        "tex": "O(N+C)"
+      },
+      {
+        "text": "、K列の照会 "
+      },
+      {
+        "text": "O(log(N+1)+K)",
+        "tex": "O(\\log(N+1)+K)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "fractional cascading multi catalogs simultaneous binary search lower upper bound 複数列 同時二分探索 下限 上限"
+  },
+  "daily/data-structure/WaveletRangeSum.hpp": {
+    "problem": "キーと重みの列に対して、添字・キーの範囲を満たす重みの総和や、キー順の先頭 k 個の重みを求める。",
+    "statement": "キーと重みの列に対して、添字・キーの範囲を満たす重みの総和や、キー順の先頭 k 個の重みを求める。",
+    "how": "キーのビットごとに安定分割し、ゼロ側の個数と重み和を保持する。",
+    "cost": "構築 O(N log N)、照会 O(log M)、領域 O(N log M)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log M)",
+        "tex": "O(\\log M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N log M)",
+        "tex": "O(N\\log M)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "weighted wavelet matrix range sum rectangle sum k smallest weight rank 重み付き 長方形和 キー順 選択",
+    "examples": {
+      "rectangle_sum": "verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp"
+    }
+  },
+  "daily/data-structure/DynamicPermutationCycles.hpp": {
+    "problem": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
+    "statement": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
+    "how": "各巡回を暗黙の平衡二分木で持つ。同じ巡回の出辺交換で分割、異なる巡回なら結合する。",
+    "cost": "構築 期待 O(N log N)、更新・照会 期待 O(log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 期待 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、更新・照会 期待 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "dynamic permutation cycles swap successors split join orbit successor power implicit treap 動的置換 巡回 出辺交換"
+  },
+  "daily/data-structure/MinMaxHeap.hpp": {
+    "problem": "キーの挿入に対して、最小と最大の両側からの取得・削除を処理する。",
+    "statement": "キーの挿入に対して、最小と最大の両側からの取得・削除を処理する。",
+    "how": "連続配列の深さごとに最小層・最大層を交互に置く min-max heap を使う。",
+    "cost": "構築 O(N)、両端の取得 O(1)、追加・削除 O(log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、両端の取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、追加・削除 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "min max heap double ended priority queue contiguous array 両端 優先度付きキュー 最小 最大 ヒープ",
+    "examples": {
+      "double_ended_priority_queue": "verify/verify-yosupo-ds/yosupo-daily-double_ended_priority_queue.test.cpp"
+    }
+  },
+  "daily/geometry/ConvexMaxTriangle.hpp": {
+    "problem": "凸多角形に対して、頂点を3つ選んでできる最大面積の三角形を求める。",
+    "statement": "凸多角形に対して、頂点を3つ選んでできる最大面積の三角形を求める。",
+    "how": "1頂点を固定し、外積を最大化する頂点を回転キャリパーで単調に動かす。",
+    "cost": "O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "最大三角形 凸多角形 キャリパー convex largest triangle"
+  },
+  "daily/geometry/PolygonClosestPair.hpp": {
+    "problem": "2つの多角形に対して、重なりの有無・最短距離・最近点対を求める。",
+    "statement": "2つの多角形に対して、重なりの有無・最短距離・最近点対を求める。",
+    "how": "辺の交差と包含を調べ、交わらなければ端点から相手の辺への射影を比較する。",
+    "cost": "O(NM)。",
+    "cost_parts": [
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "多角形 距離 最近点 交差 distance between polygons closest pair"
+  },
+  "daily/geometry/PolygonTriangulation.hpp": {
+    "problem": "単純多角形に対して、元の頂点だけを使った三角形分割を求める。",
+    "statement": "単純多角形に対して、元の頂点だけを使った三角形分割を求める。",
+    "how": "耳の候補ごとに内部・辺上の頂点数を持ち、耳を一つ除くたびに更新する。",
+    "cost": "O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "耳切り 三角形分割 単純多角形 ear clipping simple polygon triangulation"
+  },
+  "daily/optimization/ConvexResourceAllocation.hpp": {
+    "problem": "個数の合計と各箱の上下限が与えられる。増分費用の合計が最小の整数配分を求める。",
+    "statement": "個数の合計と各箱の上下限が与えられる。増分費用の合計が最小の整数配分を求める。",
+    "how": "単調非減少の増分費用を二分探索し、同値の単位を必要数だけ割り当てる。",
+    "cost": "時間 O(64N log(W+2))、空間 O(N)。",
+    "tags": "資源 個数 凸 増分 resource allocation convex",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(64N log(W+2))",
+        "tex": "O(64N\\log(W+2))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/WeightedTardiness.hpp": {
+    "problem": "処理時間・締切・重みが与えられる。重み付き遅れ時間の総和が最小の実施順を求める。",
+    "statement": "処理時間・締切・重みが与えられる。重み付き遅れ時間の総和が最小の実施順を求める。",
+    "how": "処理済み集合を状態とし、最後に処理した仕事を選ぶ部分集合 DP。",
+    "cost": "時間 O(N 2^N)、空間 O(2^N)。",
+    "tags": "締切 遅れ tardiness job scheduling subset dp",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N 2^N)",
+        "tex": "O(N2^N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(2^N)",
+        "tex": "O(2^N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/PrecedenceMaxCostSchedule.hpp": {
+    "problem": "先行関係と完了時刻による費用が与えられる。最大費用が最小の実施順を求める。",
+    "statement": "先行関係と完了時刻による費用が与えられる。最大費用が最小の実施順を求める。",
+    "how": "Lawler 則で、後続がない仕事の中から現在時刻での費用が最小のものを末尾に置く。",
+    "cost": "時間 O(N²+M)、空間 O(N+M)。",
+    "tags": "先行制約 締切 スケジュール Lawler precedence minmax",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N²+M)",
+        "tex": "O(N^2+M)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/RectangularAssignment.hpp": {
+    "problem": "長方形の費用行列に対して、各行に異なる列を割り当てる最小合計費用を求める。",
+    "statement": "長方形の費用行列に対して、各行に異なる列を割り当てる最小合計費用を求める。",
+    "how": "ハンガリー法の増加路と双対ポテンシャルを用いる。",
+    "cost": "時間 O(N²M)、空間 O(N+M)。",
+    "tags": "割当 ハンガリー 二部マッチング assignment Hungarian",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N²M)",
+        "tex": "O(N^2 M)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/RationalFunctionCoefficient.hpp": {
+    "problem": "2つの多項式と添字に対して、有理母関数のその位置の係数を求める。",
+    "how": "符号反転した分母を掛け、目的位置と同じ偶奇の係数だけを残す。",
+    "cost": "時間 O(D+M(D)log(k+1))、畳み込みを除く領域 O(D)。",
+    "tags": "Bostan Mori rational generating function linear recurrence 有理母関数 形式的冪級数 係数",
+    "statement": "2つの多項式と添字に対して、有理母関数のその位置の係数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(D+M(D)log(k+1))",
+        "tex": "O(D+M(D)\\log(k+1))"
+      },
+      {
+        "text": "、畳み込みを除く領域 "
+      },
+      {
+        "text": "O(D)",
+        "tex": "O(D)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "kth_term_of_linearly_recurrent_sequence": "verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp"
+    }
+  },
+  "daily/convolution/DirichletSeries.hpp": {
+    "problem": "数論的関数の有限列に対して、ディリクレ畳み込みまたは畳み込み逆元を求める。",
+    "how": "約数とその商を掛けて合成する。逆元は小さい添字から確定して倍数へ伝える。",
+    "cost": "積・逆元とも O(N log(N+1)) 時間、O(N) 領域。",
+    "tags": "Dirichlet convolution arithmetic function inverse ディリクレ 畳み込み 逆元 約数",
+    "statement": "数論的関数の有限列に対して、ディリクレ畳み込みまたは畳み込み逆元を求める。",
+    "cost_parts": [
+      {
+        "text": "積・逆元とも "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/math/LinearDiophantineBox.hpp": {
+    "problem": "整数の長方形と一次方程式に対して、範囲内の格子点解の個数と辞書順の指定解を求める。",
+    "how": "一般解を整数の1パラメータに直し、両座標の上下限で絞り込む。",
+    "cost": "構築 O(log U)、各照会 O(1)。",
+    "tags": "linear Diophantine equation box lattice rank 一次不定方程式 格子点",
+    "statement": "整数の長方形と一次方程式に対して、範囲内の格子点解の個数と辞書順の指定解を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(log U)",
+        "tex": "O(\\log U)"
+      },
+      {
+        "text": "、各照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/convolution/BinomialTransform.hpp": {
+    "problem": "係数列に対して、二項係数で重み付けした二項変換、またはその逆変換を求める。",
+    "how": "階乗で重み付けし、全項を1回の畳み込みで計算する。",
+    "cost": "時間 O(M(N)+N) と逆元1回、畳み込みを除く領域 O(N)。",
+    "tags": "binomial transform inverse convolution 二項変換 逆変換",
+    "statement": "係数列に対して、二項係数で重み付けした二項変換、またはその逆変換を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M(N)+N)",
+        "tex": "O(M(N)+N)"
+      },
+      {
+        "text": " と逆元1回、畳み込みを除く領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/SquarefreePolynomial.hpp": {
+    "problem": "完全体上の多項式に対して、平方因子を含まない多項式へ重複度ごとに分解する。",
+    "how": "導関数との最大公約数を使い、標数の倍数の重複度には Frobenius 逆写像を適用する。",
+    "cost": "上界 O((N+1)³) 体演算、領域 O(N+1)。",
+    "tags": "squarefree polynomial perfect field Frobenius 平方因子 重根 有限体",
+    "statement": "完全体上の多項式に対して、平方因子を含まない多項式へ重複度ごとに分解する。",
+    "cost_parts": [
+      {
+        "text": "上界 "
+      },
+      {
+        "text": "O((N+1)³)",
+        "tex": "O((N+1)^3)"
+      },
+      {
+        "text": " 体演算、領域 "
+      },
+      {
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/FMIndex.hpp": {
+    "problem": "固定バイト列とパターンに対して、一致する接尾辞の順位範囲、出現回数、出現位置を求める。",
+    "how": "BWTの後方探索で範囲を絞り、サンプリングした接尾辞位置から復元する。",
+    "cost": "照会 O(9M+1)、1位置の復元 O(9 min(R,N+1)+1)",
+    "tags": "FM index BWT locate backward search bitvector 照合 位置復元",
+    "statement": "固定バイト列とパターンに対して、一致する接尾辞の順位範囲、出現回数、出現位置を求める。",
+    "cost_parts": [
+      {
+        "text": "照会 "
+      },
+      {
+        "text": "O(9M+1)",
+        "tex": "O(9M+1)"
+      },
+      {
+        "text": "、1位置の復元 "
+      },
+      {
+        "text": "O(9 min(R,N+1)+1)",
+        "tex": "O(9\\min(R,N+1)+1)"
+      }
+    ]
+  },
+  "daily/string/OrderPreservingMatching.hpp": {
+    "problem": "列とパターンに対して、全要素の大小と同値の関係が一致する連続部分列の開始位置を求める。",
+    "how": "先に出た値の直前・直後の順位を境界に使い、接頭辞の失敗リンクで照合する。",
+    "cost": "O(N+M log(D+1))",
+    "tags": "order preserving matching OPM ordinal ranking 大小関係 一致 順位 パターン照合",
+    "statement": "列とパターンに対して、全要素の大小と同値の関係が一致する連続部分列の開始位置を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N+M log(D+1))",
+        "tex": "O(N+M\\log(D+1))"
+      }
+    ]
+  },
+  "daily/string/ShortestAbsentSubsequence.hpp": {
+    "problem": "列と記号集合に対して、部分列として現れない最短の語のうち辞書順最小を求める。",
+    "how": "各記号を選んだ後に残る接尾辞の最小長を維持し、長さと記号で候補を選ぶ。",
+    "cost": "O(A log(A+1)+N log(D+1))",
+    "tags": "shortest absent subsequence missing word 最短欠落部分列 最短不出現 辞書順",
+    "statement": "列と記号集合に対して、部分列として現れない最短の語のうち辞書順最小を求める。",
+    "cost_parts": [
+      {
+        "text": "O(A log(A+1)+N log(D+1))",
+        "tex": "O(A\\log(A+1)+N\\log(D+1))"
+      }
+    ]
+  },
+  "daily/string/SuffixTree.hpp": {
+    "problem": "固定列に対して、接尾辞を格納する圧縮トライの辺・終端・部分木の辞書順範囲を求める。",
+    "how": "接尾辞配列の隣接間の最長共通接頭辞を使って枝を分ける。",
+    "cost": "構築 O(N log N+N)",
+    "tags": "suffix tree compressed trie suffix array interval 接尾辞木 部分木 辞書順",
+    "statement": "固定列に対して、接尾辞を格納する圧縮トライの辺・終端・部分木の辞書順範囲を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N+N)",
+        "tex": "O(N\\log N+N)"
+      }
+    ]
   }
 }

@@ -1,0 +1,44 @@
+name: Daily series and factorization
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-series-and-factorization.yml'
+      - 'daily/fps/RationalFunctionCoefficient.hpp'
+      - 'daily/convolution/DirichletSeries.hpp'
+      - 'daily/math/LinearDiophantineBox.hpp'
+      - 'daily/convolution/BinomialTransform.hpp'
+      - 'daily/fps/SquarefreePolynomial.hpp'
+      - 'docs/fps/RationalFunctionCoefficient.md'
+      - 'docs/convolution/DirichletSeries.md'
+      - 'docs/math/LinearDiophantineBox.md'
+      - 'docs/convolution/BinomialTransform.md'
+      - 'docs/fps/SquarefreePolynomial.md'
+      - 'tests/daily_series_and_factorization.cpp'
+      - 'verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, docs and official adapter
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_series_and_factorization.cpp -o /tmp/eez-series
+          /tmp/eez-series
+          for h in fps/RationalFunctionCoefficient convolution/DirichletSeries math/LinearDiophantineBox convolution/BinomialTransform fps/SquarefreePolynomial; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-series-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-series-example.cpp -o /tmp/eez-series-example
+            /tmp/eez-series-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp -o /tmp/eez-kth-recurrence
+          diff -u <(printf '55\n') <(printf '2 10\n0 1\n1 1\n' | /tmp/eez-kth-recurrence)
