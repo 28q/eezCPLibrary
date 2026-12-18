@@ -12,11 +12,11 @@ documentation_of: ../../daily/algorithm/MultisetPermutation.hpp
 
 名前空間は `eez::daily`。
 
-- `MultisetPermutation(pool, less={})`：多重集合を登録する。等値は `less` でどちらも小さくないとき。等値の要素は並びの個数に重複して数えず、復元では各同値類の代表 1 個で表す。
+- `MultisetPermutation(pool, less={})`：多重集合を登録する。辞書順は狭義弱順序の `less` で決まります。等値はどちらも比較で先に来ないとき。等値の要素は並びの個数に重複して数えず、復元では各同値類の代表 1 個で表す。
 - `count(cap)`：個数と `cap` の小さい方を `value` に返す。厳密に `cap` を上回る場合だけ `exceeds` が真。
 - `kth(k)`：0 始まりで $k$ 番目の順列。該当なしは `nullopt`。$k$ は `uint64_t` の最大値も指定できる。
-- `rank(seq, cap)`：0 始まりの順位を `count` と同じ規則で返す。多重集合が異なる列には `nullopt`。
-- `cap` の既定値は `uint64_t` の最大値。空の多重集合には空列が 1 通りだけある。
+- `rank(seq, cap)`：0 始まりの順位を `count` と同じ規則で返す。多重集合が異なる列には `nullopt`。上限を超えた後も、残りの要素が元の多重集合に一致するか検査します。
+- `cap` の既定値は `uint64_t` の最大値。空の多重集合には空列が 1 通りだけあります。`exceeds=false` なら `value=cap` でも厳密値が得られています。
 
 ~~~cpp
 #include "daily/algorithm/MultisetPermutation.hpp"

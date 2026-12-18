@@ -7,13 +7,14 @@ documentation_of: ../../daily/data-structure/SegmentTreeBeats.hpp
 
 ## API
 
-- `SegmentTreeBeats(a)`：`vector<long long>` から構築。
+- `SegmentTreeBeats(a)`：`vector<long long>` から構築。`size()` は列長。
 - `chmin(l,r,x)` / `chmax(l,r,x)`：各値を $\min(a_i,x)$ / $\max(a_i,x)$ に置換。
 - `add(l,r,x)`：各値に $x$ を加算。
 - `fold(l,r)`：`{sum,min,max}`。空区間は和 $0$、極値は `std::nullopt`。
 
-全区間は $0$ 始まりの半開区間。遅延評価を進めるため、照会は非 `const`。
-符号付き `long long` の中間値（加算タグ、極値の差、差と個数の積、部分和など）をオーバーフローさせないこと。
+全区間は $0$ 始まりの半開区間。空区間の更新は何もしません。
+照会も遅延評価を進めるため非 `const` で、値の変更は行いません。
+符号付き `long long` の中間値（加算タグ、極値の差、差と個数の積、部分和など）をオーバーフローさせないこと。範囲外の中間値を実行時に検査する構造ではありません。
 例えば、初期値と制限値の絶対値が $10^9$ 以下、加算値の絶対値の総和が $10^9$ 以下、$N\le 10^6$ なら十分。
 
 ## 計算量

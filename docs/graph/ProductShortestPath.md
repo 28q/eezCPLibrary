@@ -11,9 +11,12 @@ documentation_of: ../../daily/graph/ProductShortestPath.hpp
 
 `product_shortest_path(graph, K, source, initial, target, transition, accept)`。
 - 辺型は `ProductPathArc{to,weight,label}`。
-- `transition(state,label)` は遷移後の状態、または遷移禁止を表す `-1`。
+- `transition(state,label)` は $0$ 以上 $K$ 未満の遷移後状態、または遷移禁止を表す `-1`。
+  実際に呼ばれた遷移がそれ以外を返すと `std::out_of_range`。
 - `accept(state)` は終点で受理するかを返す。両関数は同じ入力に同じ結果を返すこと。
-- 結果は `distance, vertices, states, edge_slots` を含む `optional`。辺の番号は出発頂点の隣接リスト内の位置。
+- 結果は `distance, vertices, states, edge_slots` を含む `optional`。
+  `states[i]` は `vertices[i]` に到着した時点の状態。`edge_slots[i]` は `graph[vertices[i]]` 内での辺の位置です。
+  表現可能な受理経路がなければ `nullopt`。始点が終点で初期状態を受理する場合、移動しない費用 $0$ の経路も候補です。
 
 ## 計算量
 

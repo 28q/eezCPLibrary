@@ -1,25 +1,24 @@
 ---
 title: 単調性を保つ区分三次補間 (PCHIP)
-documentation_of: //daily/math/MonotoneCubicSpline.hpp
+documentation_of: ../../daily/math/MonotoneCubicSpline.hpp
 ---
 
 ## 問題
 
-昇順の標本点 \(x_i\) と値 \(y_i\) が与えられる。各標本を通り、隣接点の間で増減の向きを変えない補間値と傾きを求める。
+厳密昇順の標本位置と各位置の値に対して、隣接標本間の単調性を保つ区分三次補間の値と傾きを求める。
 
 ## API
 
-`MonotoneCubicSpline(x,y), value(t), derivative(t)`
+- `eez::daily::MonotoneCubicSpline(x,y)`：同じ長さの `std::vector<long double>` を渡す。節点が2個未満、横座標が厳密昇順でない、または標本に非有限値があれば `invalid_argument`。節点2個の場合は線形補間。
+  途中の節点で、隣り合う区間の増減の向きが異なるか、片方が平坦なら傾きを0とする。
+- `value(t)`・`derivative(t)` は補間値・一階導関数。両端を含む標本範囲内のみで、範囲外や非有限の照会点は `out_of_range`。
 
-節点は 2 個以上とし、横座標は厳密昇順・すべての標本は有限。
-傾きの符号が変わる点または隣の区間が平坦な点では傾きを 0 とする。
-`value(t)`、`derivative(t)` は閉区間内のみ。外挿はしない。
 隣接点を通る区分三次 Hermite 補間。値と一階導関数は数学上連続だが、二階導関数の連続性は保証しない。
-浮動小数点演算のため丸めがあり、極端な桁では前処理や微分がオーバーフローすることがある。
+浮動小数点のため丸めがある。節点間隔・区間や節点の傾き・一階導関数の計算結果が非有限になると `overflow_error`。
 
 ## 計算量
 
-前処理とメモリ \(O(n)\)、各照会 \(O(\log n)\)。
+前処理とメモリ $O(n)$、各照会 $O(\log n)$。
 
 ## 使用例
 

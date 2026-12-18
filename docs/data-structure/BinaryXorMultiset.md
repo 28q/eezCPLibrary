@@ -8,10 +8,12 @@ documentation_of: ../../daily/data-structure/BinaryXorMultiset.hpp
 
 ## API
 
-- `BinaryXorMultiset<Width> s`：空から開始。キーと照会値は `uint64_t` の下位 $W=\texttt{Width}$ ビットに収まる必要があり、既定は $64$。
+- `BinaryXorMultiset<Width> s`：空から開始。キー・照会値は `uint64_t` の下位 $W=\texttt{Width}$ ビットに収まること。$1\le W\le64$、既定は $64$。
+  幅を超える引数は空集合への照会でも `std::out_of_range`。
 - `insert(k)`、`erase_one(k)`、`count(k)`：1個挿入、1個削除、個数。未登録の削除は `false`。
 - `min_xor_key(x)` / `max_xor_key(x)`：対応する**元のキー**を返す。XOR 値が必要なら戻り値と $x$ の XOR を取る。空集合では `nullopt`。
-- `size()`：重複を含む要素数。`storage_nodes()`：再利用待ちを含む確保済みノード数。
+- `size()`：重複を含む要素数。総数が `UINT64_MAX` のときの挿入は `std::overflow_error`。
+  `storage_nodes()`：根と再利用待ちを含むノード数。空でも根の 1 個があります。
 
 ## 計算量
 

@@ -3,9 +3,10 @@ title: 同値規則つきの固定終点最短路
 documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 ---
 
-非負重み付き有向多重グラフと固定した終点に対し、各始点からの最短路のうち、辺数を最小にし、さらに頂点列・辺番号列の辞書順で最小の路を求める。
+非負重み付き有向多重グラフと固定した終点に対し、指定した始点からの経路を求める。
+優先順位は、重み和、辺数、頂点列の辞書順、入力辺番号列の辞書順です。
 
-自己ループ、並行辺、重み 0 の辺を許す。距離は符号なし64ビットに収まる路だけを扱う。最短路の辺数を最小にすることで閉路を含まない。
+自己ループ、並行辺、重み 0 の辺を許す。距離は符号なし 64 ビットに収まる路だけを扱います。上限ちょうどは有効です。最短路の辺数を最小にすることで閉路を含まない。
 
 ## 問題例
 
@@ -14,9 +15,10 @@ documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 ## API
 
 `CanonicalShortestRoutes(n, edges, target)`。辺型は `CanonicalRouteArc{from,to,weight}`。
-- `metric(source)`: 距離と辺数を取得する。
-- `route(source)`: 同じ指標と頂点列・入力辺番号列を復元する。
-- どちらも到達不能なら `nullopt`。
+- `metric(source)`：距離 `weight` と辺数 `hops`。
+- `route(source)`：上の指標 `metric`、頂点列 `vertices`、入力の辺番号列 `edges`。
+- 符号なし 64 ビットに収まる経路がなければ、どちらも `nullopt`。
+  始点が終点自身なら距離・辺数は $0$、頂点列はその一点だけになります。
 
 ## 計算量
 

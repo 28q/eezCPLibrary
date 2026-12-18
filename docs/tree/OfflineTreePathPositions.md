@@ -9,7 +9,9 @@ documentation_of: ../../daily/tree/OfflineTreePathPositions.hpp
 
 ## API
 
-`offline_tree_path_positions(parent, queries)`。親は頂点番号または根を表す `-1`、質問型は `TreePathPositionQuery{from,to,k}`。答えは入力順。親配列、質問頂点の検証は `offline_lca` に従う。
+`offline_tree_path_positions(parent, queries)`。親は $0$ 始まりの頂点番号または根を表す `-1`。質問型は `TreePathPositionQuery{from,to,k}`。
+`vector<int>` を照会の入力順に返します。質問の端点が範囲外なら、$k$ の値にかかわらず例外です。親配列・端点の検証は `offline_lca` に従います。
+この一括 API の負の $k$ は $-1$ ですが、`TreePathLift` の負の $k$ は例外です。
 
 ## 計算量
 
