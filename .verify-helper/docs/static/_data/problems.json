@@ -22073,5 +22073,320 @@
         "tex": "O(K)"
       }
     ]
+  },
+  "daily/tree/MaximumWeightConnectedSubtree.hpp": {
+    "problem": "頂点と辺に正負の得点が付いた森が与えられる。空でない連結部分木の最大得点を求める。各頂点または各辺を必ず含める場合の最大得点も求める。",
+    "statement": "頂点と辺に正負の得点が付いた森が与えられる。空でない連結部分木の最大得点を求める。各頂点または各辺を必ず含める場合の最大得点も求める。",
+    "how": "辺の両側から得られる、接続点を含む最大得点を全方位 DP で求める。指定した部分から正の寄与を持つ枝だけをたどれば最適解の一例を復元できる。",
+    "search_how": "地点と道路の採用にそれぞれ利益または費用がある。採用した地点を一つの連結部分にまとめながら利益を最大化する。特定の地点や道路を必須にした場合の答えも得られる。",
+    "tags": "木 森 連結部分木 全方位 最大得点 maximum weight connected subtree prize collecting tree reroot forced vertices edges",
+    "cost": "構築 O(N)、得点取得 O(1)、復元 O(S)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、得点取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/WeightedPalindromePartition.hpp": {
+    "problem": "小文字英字列と各位置の開始費用・可否に対して、回文の連続区間への最小費用の分割を求める。",
+    "statement": "小文字英字列と各位置の開始費用・可否に対して、回文の連続区間への最小費用の分割を求める。",
+    "how": "回文木のseries linkで同じ長さ差の末尾回文をまとめ、各開始位置からの最小費用を集約する。",
+    "search_how": "回文区間への分割で切る位置の費用・禁止を指定し、最適な境界を復元する。",
+    "tags": "回文 分割 重み 最小費用 回文木 切断 eertree series links weighted palindrome partition LeetCode 132",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/BoundedCounterTransitionIndex.hpp": {
+    "problem": "有界整数カウンタの操作列に対し、増分範囲と前後状態範囲の点置換を処理し、指定区間で実現可能な初期・最終状態や条件を満たす状態列を求める。",
+    "how": "状態の開始値・終了値・差を区間で持ち、二つの操作列の接点の整数状態を消去して合成する。",
+    "cost": "点置換・区間関係 O(log(N+1))、長さ L の復元 O(L+1)",
+    "tags": "有界カウンタ 到達可能範囲 状態区間 差分制約 増分区間 遷移合成 動的区間DP 温度区間 Air Conditioner CF1304C bounded counter interval-valued transitions sequence reachability difference bounds point updates witness restore",
+    "summary": "有界整数カウンタの操作列に対し、増分範囲と前後状態範囲の点置換を処理し、指定区間で実現可能な初期・最終状態や条件を満たす状態列を求める。",
+    "given": [
+      "整数カウンタの上限、増分や前後状態が閉区間で制約された操作列、その点置換と区間照会。"
+    ],
+    "find": [
+      "指定操作区間で実行可能な初期・最終状態、片側固定時の候補の範囲、または両端を結ぶ状態列。"
+    ],
+    "constraints": [
+      "増分区間には穴がなく、すべての状態が 0 以上かつカウンタ上限以下でなければならない。クランプは行わない。"
+    ],
+    "statement": "有界整数カウンタの操作列に対し、増分範囲と前後状態範囲の点置換を処理し、指定区間で実現可能な初期・最終状態や条件を満たす状態列を求める。",
+    "cost_parts": [
+      {
+        "text": "点置換・区間関係 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "\\mathrm{O}(\\log(N+1))"
+      },
+      {
+        "text": "、長さ L の復元 "
+      },
+      {
+        "text": "O(L+1)",
+        "tex": "\\mathrm{O}(L+1)"
+      }
+    ]
+  },
+  "daily/linear-algebra/CauchyLinearSystem.hpp": {
+    "problem": "Cauchy 行列の連立方程式",
+    "statement": "互いに異なる節点から定義される Cauchy 行列に対して、任意の右辺の解・行列式・逆行列成分を求める。",
+    "how": "Cauchy の部分分数を多項式補間に帰着し、節点重みと一括逆元で密行列を作らず解く。",
+    "search_how": "CauchyLinearSystem<Field>(x,y) / solve(rhs) / determinant() / inverse_entry(j,i) / structured Cauchy matrix",
+    "tags": "Cauchy コーシー行列 連立一次方程式 構造行列 逆行列 行列式 barycentric",
+    "cost": "前計算・求解 O(N²)、逆行列成分 O(1)、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "前計算・求解 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、逆行列成分 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/graph/OfflineDynamicReachability.hpp": {
+    "problem": "有向辺の有効期間と、時刻を指定したクエリが与えられる。その時刻に有効な辺だけを使った到達可能性や、到達できる頂点の個数を求める。",
+    "statement": "有向辺の有効期間と、時刻を指定したクエリが与えられる。その時刻に有効な辺だけを使った到達可能性や、到達できる頂点の個数を求める。",
+    "how": "クエリ時刻を圧縮し、辺の有効期間を区間木に載せる。遷移閉包をビット列で持ち、辺の追加で新たに立ったビットだけを記録してロールバックする。",
+    "search_how": "期間内だけ通行できる一方通行の辺がある。指定時刻ごとに、二地点間の到達可否、ある地点からの到達先数、または到達可能な順序付き頂点対の総数を答える。",
+    "tags": "動的 到達可能性 辺追加 削除 時系列 区間 ロールバック offline dynamic reachability directed transitive closure edge lifetimes rollback bitset",
+    "cost": "時間 O(Nlceil N/64rceil+(M+Q+Nlceil N/64rceil M)log(Q+2))、領域 O(N^2+Mlog(Q+2)+Q)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Nlceil N/64rceil+(M+Q+Nlceil N/64rceil M)log(Q+2))",
+        "tex": "O(N\\lceil N/64\\rceil+(M+Q+N\\lceil N/64\\rceil M)\\log(Q+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N^2+Mlog(Q+2)+Q)",
+        "tex": "O(N^2+M\\log(Q+2)+Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/IndexedMinMaxQueue.hpp": {
+    "problem": "整数 ID ごとにキーの追加・置換・削除を処理し、現在の最小キー・最大キーを持つ ID を照会または取り出す。",
+    "how": "ID を最小側と最大側の二つのヒープに保持し、逆引きで両方の対応位置を更新する。",
+    "cost": "構築・領域 O(N)、更新・取り出し O(log(M+1))、両端照会 O(1)",
+    "tags": "両端優先度キュー 添字付き優先度キュー ID指定削除 更新可能ヒープ 最小最大取り出し 添字付きminmaxヒープ Indexed min max queue addressable double ended priority queue change-key delete handle Library Checker",
+    "summary": "整数 ID ごとにキーの追加・置換・削除を処理し、現在の最小キー・最大キーを持つ ID を照会または取り出す。",
+    "given": [
+      "キーを持つ ID の集合と、ID ごとのキー登録・変更・削除。"
+    ],
+    "find": [
+      "最小・最大のキーを持つ ID、またはその ID とキーの取り出し。"
+    ],
+    "constraints": [
+      "N は ID 容量、M は登録中の件数。比較上の同値はどちらの端からも小さい ID を優先する。"
+    ],
+    "statement": "整数 ID ごとにキーの追加・置換・削除を処理し、現在の最小キー・最大キーを持つ ID を照会または取り出す。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、更新・取り出し "
+      },
+      {
+        "text": "O(log(M+1))",
+        "tex": "\\mathrm{O}(\\log(M+1))"
+      },
+      {
+        "text": "、両端照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/optimization/GoldenSectionMinimum.hpp": {
+    "problem": "黄金分割探索による連続最小化",
+    "statement": "閉区間上の単峰関数に対して、導関数を使わず最小点を含む区間と評価済みの最良点を求める。",
+    "how": "黄金比で区間を縮小し、一方の内点の関数値を次回も使う。",
+    "search_how": "golden_section_minimum(f,left,right,abs_tol,rel_tol,max_steps) / GoldenMinimumStatus / continuous unimodal / derivative-free minimization",
+    "tags": "黄金分割探索 連続値 単峰 最小化 導関数不要 golden section optimization",
+    "cost": "反復 I 回で関数評価 O(I+1)、追加空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "反復 I 回で関数評価 "
+      },
+      {
+        "text": "O(I+1)",
+        "tex": "O(I+1)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/tree/DynamicTreeMedian.hpp": {
+    "problem": "木と各頂点の非負需要が与えられる。頂点の需要を更新しながら、全頂点への距離を需要で重み付けした総和が最小となる頂点をすべて求める。",
+    "statement": "木と各頂点の非負需要が与えられる。頂点の需要を更新しながら、全頂点への距離を需要で重み付けした総和が最小となる頂点をすべて求める。",
+    "how": "ある頂点を除いたとき、どの連結成分にも全需要の半分を超える需要がなければ最適。部分木の需要を DFS 順の Fenwick 木で保持し、中央の需要順位から最適頂点列の両端を特定する。",
+    "search_how": "木状の道路網で各地点の利用者数が変わる。利用者全員の移動距離の合計を最小にする施設の候補地点を求める。辺の長さがどれも正なら、最適な頂点の集合は辺長の具体値に依存しない。",
+    "tags": "木 中央値 施設配置 需要更新 tree median weighted 1-median dynamic demand optimal vertex path",
+    "cost": "構築 O(N)、更新 O(log N)、取得 O(log^2 N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、取得 "
+      },
+      {
+        "text": "O(log^2 N)",
+        "tex": "O(\\log^2 N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/RegularSubstringProfile.hpp": {
+    "problem": "列と決定性有限オートマトンに対して、受理される空でない連続部分列の個数と最短・最長区間を求める。",
+    "statement": "列と決定性有限オートマトンに対して、受理される空でない連続部分列の個数と最短・最長区間を求める。",
+    "how": "右端を延ばしながら各状態の区間数と左端の最小・最大をまとめて遷移する。",
+    "search_how": "決定性オートマトンで部分文字列を分類し、受理区間の総数・終端別個数・最短最長区間を求める。",
+    "tags": "部分文字列 連続部分列 受理 DFA 決定性有限オートマトン 正則言語 regular substring count deterministic automaton acceptance",
+    "cost": "時間 O((N+1)Q)、追加領域 O(Q)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)Q)",
+        "tex": "O((N+1)Q)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(Q)",
+        "tex": "O(Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/RestartedGMRES.hpp": {
+    "problem": "再始動付き GMRES",
+    "statement": "実正方行列の行列ベクトル積と右辺に対して、非対称でも使える再始動付き反復法で連立方程式の近似解を求める。",
+    "how": "再直交化した Arnoldi 基底で残差最小化し、Givens 回転と直接残差の再計算で収束を確認する。",
+    "search_how": "restarted_gmres(apply,b,options,initial) / GMRESOptions / GMRESResult / residual_norm / matrix-free nonsymmetric linear solve",
+    "tags": "GMRES Arnoldi Krylov 非対称 線形方程式 反復法 疎行列 行列ベクトル積 再始動",
+    "cost": "行列積を除く O(NM + INM)、作業領域 O(NM)",
+    "cost_parts": [
+      {
+        "text": "行列積を除く "
+      },
+      {
+        "text": "O(NM + INM)",
+        "tex": "O(NM+INM)"
+      },
+      {
+        "text": "、作業領域 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      }
+    ]
   }
 }
