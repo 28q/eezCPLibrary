@@ -200,9 +200,10 @@ title: "\u6247\u5F62\u5185\u306E\u70B9\u6570\u3068\u8DDD\u96E2\u306E\u9806\u4F4D
 ## API
 
 - `PolarSectorIndex(origin,points)`：中心・各点は `IntPoint`、各座標の絶対値は $10^9$ 以下。同座標の点も入力番号ごとに数える。
-- `Sector{first,last,full_circle=false}`：方向 `first` から `last` まで反時計回りの範囲。両端を含み、同じ方向ならその半直線だけを指す。 `full_circle` なら全方向。通常の方向ベクトルは非零で各成分の絶対値 $2\cdot10^9$ 以下。
-- `count(sector,lower_squared,upper_squared)`：距離の**二乗**が半開区間内にあるものを数える。中心そのものは全方向に含め、二乗距離は0。
-- `kth_squared_distance(sector,k)`：0始まりで第 $k$ 位の二乗距離。存在しなければ `nullopt`。整数演算のみで判定する。
+- `Sector{first,last,full_circle=false}`：方向 `first` から `last` まで反時計回りの範囲。両端を含み、同じ方向ならその半直線だけを指す。 `full_circle` なら全方向になり、方向ベクトルは検査しない。通常の方向ベクトルは非零で各成分の絶対値 $2\cdot10^9$ 以下。
+- `count(sector,lower_squared,upper_squared)`：距離の**二乗**が半開区間内にあるものを数える。中心と同座標の点は全方向に含め、二乗距離は0。両閾値が等しければ0件、下限が上限より大きければ `std::invalid_argument`。
+- `kth_squared_distance(sector,k)`：0始まりで第 $k$ 位の二乗距離。存在しなければ `nullopt`。距離が等しくても点の個数分だけ順位を占める。整数演算のみで判定する。
+- `full_circle=false` のゼロ方向は `std::invalid_argument`。中心・点・有効な方向の座標が制限外なら `std::out_of_range`。
 
 ~~~cpp
 #include "daily/geometry/PolarSectorIndex.hpp"

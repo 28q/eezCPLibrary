@@ -92,9 +92,10 @@ title: "\u30D0\u30A4\u30C8\u96C6\u5408\u30D1\u30BF\u30FC\u30F3\u306E\u9010\u6B21
 
 ## API
 
-- `StreamingClassMatcher(pattern, k=0)`：各位置の集合を `Class = std::bitset<256>` で指定する。
+- `StreamingClassMatcher(pattern, k=0)`：各位置の集合を `span<const Class>`（`Class = std::bitset<256>`）で指定する。
+  集合に含むバイトがなければ必ずその位置で1不一致。`length()` はパターン長、`limit()` はパターン長で上限を切った許容数を返す。
 - `push(byte)`：1バイトを追加し、末尾で終わる長さ $M$ の照合結果を返す。同じインスタンスに続けて追加すれば、入力の分割位置をまたぐ一致も検出する。
-- `mismatches()`：現在の末尾での不一致数。本文が短いか上限を超える場合は `nullopt`。空パターンはすべての境界で0。
+- `mismatches()`：現在の末尾での実際の不一致数（上限以内の場合だけ取得可能）。本文が短いか上限を超える場合は `nullopt`。空パターンはすべての境界で0。
 - `reset()`：本文の状態を空に戻す。パターンは変わらない。
 
 ~~~cpp

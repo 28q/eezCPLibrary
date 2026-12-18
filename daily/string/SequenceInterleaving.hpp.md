@@ -115,9 +115,9 @@ title: "2\u5217\u306E\u6DF7\u305C\u65B9\u306E\u500B\u6570\u3068\u5207\u308A\u66F
 ## API
 
 - `sequence_interleaving(a,b,target,reconstruct=true)`：各列は `size()` と添字アクセスを持ち、要素を `==` で比較する。
-- `embeddings` は各位置をどちらの元の列から取るかの方法数。同じ値でも選ぶ元の列が違えば別の方法。符号なし64ビットを厳密に超える場合だけ `overflow=true` で飽和。
-- `min_switches` は隣接位置で元の列が変わった回数の最小値。構成不能なら `nullopt`。すべて空なら1通り、切り替え0回。
-- `source` は最小回数の構成例。 `source[j]=0` は第1列、1は第2列から順に取る。 `reconstruct=false` では空列を返す。
+- `embeddings` は各位置をどちらの元の列から取るかの方法数。同じ値でも選ぶ元の列が違えば別の方法。個数が `UINT64_MAX` を超えると `embeddings=UINT64_MAX`、`overflow=true`。ちょうど上限の個数は `overflow=false`。
+- `min_switches` は隣接位置で元の列が変わった回数の最小値。目標長が元の2列の長さの和と異なるか、要素順を保って構成できなければ `nullopt`（方法数も0）。すべて空なら1通り、切り替え0回。
+- `source` は最小回数の構成例。 `source[j]=0` は第1列、1は第2列から順に取る。 `reconstruct=false` や構成不能時は空列を返す。最小切り替え回数が同じ構成の選び方は未規定。
 
 ~~~cpp
 #include "daily/string/SequenceInterleaving.hpp"

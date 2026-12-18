@@ -181,8 +181,10 @@ title: "\u77E9\u5F62\u969C\u5BB3\u7269\u3092\u907F\u3051\u308B\u76F4\u4EA4\u6700
 
 - `eez::daily::shortest_rectilinear_obstacle_path(start,goal,obstacles,cell_budget=2000000)`。
 - 障害物は `RectilinearObstacle{low,high}` の列で、各座標の下限・上限を渡す。重なりを許し、幅0または高さ0の矩形は無視する。
-- 解があれば `RectilinearObstaclePath{length,points}` を返す。折れ線の座標列は始点と終点を含み、一直線の途中の頂点は省く。始点や終点が障害物内部、または到達不能なら `nullopt`。
-- 各座標は $[-10^9,10^9]$。範囲外または上下限が逆なら `invalid_argument`。圧縮後の格子が予算を超えるか、圧縮格子の大きさ・障害物数のいずれかが `INT32_MAX` を超えると `length_error`。
+- 解があれば `RectilinearObstaclePath{length,points}` を返す。`length` は `uint64_t` の正確な長さ、`points` は始点から終点までの座標列で、一直線の途中の頂点は省く。
+  有効な始点と終点が同じなら、長さ0でその点だけを返す。始点や終点が障害物内部、または到達不能なら `nullopt`。
+- 各座標は $[-10^9,10^9]$。範囲外または上下限が逆なら `invalid_argument`。予算は圧縮後の格子点数 $XY$ ではなく、格子辺の中点などを含む $S=(2X-1)(2Y-1)$ に適用する。
+  $S$ が予算を超えるか、圧縮格子の大きさ・障害物数のいずれかが `INT32_MAX` を超えると `length_error`。
 
 ~~~cpp
 #include "daily/geometry/RectilinearObstaclePath.hpp"

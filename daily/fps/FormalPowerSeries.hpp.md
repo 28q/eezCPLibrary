@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/fps/BivariateSeriesInverse.hpp
+    title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
   - icon: ':warning:'
     path: daily/fps/ImplicitAlgebraicSeries.hpp
     title: "\u4EE3\u6570\u65B9\u7A0B\u5F0F\u3092\u6E80\u305F\u3059\u5F62\u5F0F\u7684\
@@ -10,6 +13,9 @@ data:
     path: daily/math/PartialBellPolynomials.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
       \u3042\u308B\u96C6\u5408\u5206\u5272"
+  - icon: ':warning:'
+    path: tests/daily_bivariate_series_inverse.cpp
+    title: tests/daily_bivariate_series_inverse.cpp
   - icon: ':warning:'
     path: tests/daily_counts_and_cg.cpp
     title: tests/daily_counts_and_cg.cpp
@@ -29,6 +35,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
@@ -184,14 +193,17 @@ data:
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
   - daily/fps/ImplicitAlgebraicSeries.hpp
+  - daily/fps/BivariateSeriesInverse.hpp
   - daily/math/PartialBellPolynomials.hpp
   - tests/daily_formal_and_tensor.cpp
+  - tests/daily_bivariate_series_inverse.cpp
   - tests/daily_counts_and_cg.cpp
   timestamp: '2026-12-19 03:20:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp

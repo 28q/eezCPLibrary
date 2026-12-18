@@ -11,6 +11,10 @@ data:
     title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
       \u5727\u7E2E\u3068\u63A2\u7D22"
   - icon: ':warning:'
+    path: daily/data-structure/StaticRangeDistinctValueIndex.hpp
+    title: "\u533A\u9593\u5185\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570\u30FB\
+      \u9806\u4F4D"
+  - icon: ':warning:'
     path: daily/string/FMIndex.hpp
     title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u3068\
       \u51FA\u73FE\u4F4D\u7F6E"
@@ -20,6 +24,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rollback_queues_and_rank.cpp
     title: tests/daily_rollback_queues_and_rank.cpp
+  - icon: ':warning:'
+    path: tests/daily_static_range_distinct_value_index.cpp
+    title: tests/daily_static_range_distinct_value_index.cpp
   - icon: ':warning:'
     path: tests/daily_subarray_xor_ending_index.cpp
     title: tests/daily_subarray_xor_ending_index.cpp
@@ -89,10 +96,12 @@ data:
   path: daily/data-structure/StaticBitVector.hpp
   requiredBy:
   - daily/algorithm/SubarrayXorEndingIndex.hpp
+  - daily/data-structure/StaticRangeDistinctValueIndex.hpp
   - daily/data-structure/EliasFano.hpp
   - daily/string/FMIndex.hpp
   - tests/daily_subarray_xor_ending_index.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_static_range_distinct_value_index.cpp
   - tests/daily_rollback_queues_and_rank.cpp
   - tests/daily_text_indices.cpp
   timestamp: '2026-12-19 00:34:00+09:00'
@@ -109,7 +118,7 @@ title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
 
 - `StaticBitVector(bits)`：`vector<bool>` から構築。`get(i)` で点を参照。
 - `rank(r, bit=true)`：$[0,r)$ のうち `bit` と一致する数。
-- `select(k, bit=true)`：$0$ 始まりで $k$ 番目の `bit` の添字。足りなければ `size()`。
+- `select(k, bit=true)`：$0$ 始まりで $k$ 番目の `bit` の添字。足りなければ `size()`。順位超過は有効な入力なので、アサート失敗にはならない。
 - `next(i, bit=true)`：$i$ 以上で最初に `bit` と一致する添字。なければ `size()`。
 
 `rank` と `next` は境界 0 と $N$ を含めて指定できる。`rank(N,bit)` は全体の個数、`next(N,bit)` は $N$。
@@ -119,4 +128,4 @@ title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
 ## 計算量
 
 長さ $N$ として、構築 $O(N)$、領域 $O(1+N/64)$ 語。
-点・rank は $O(1)$。select・next はワードを二分探索した後、そのワードの高々 63 個の下位ビットを落として位置を求めるため $O(\log(2+N/64))$。
+点・rank は $O(1)$。select・next はワードを二分探索した後、そのワードの高々 63 個の下位ビットを落として位置を求めるため最悪 $O(\log(2+N/64))$。該当位置がないときは二分探索せず $O(1)$。

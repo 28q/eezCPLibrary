@@ -94,9 +94,10 @@ title: "\u540C\u3058\u9577\u3055\u306E\u4ED6\u306E\u8A9E\u3068\u533A\u5225\u3067
 
 ## API
 
-- `eez::daily::minimum_unique_abbreviation(target,dictionary)`：最短の略記、または区別不能なら `nullopt`。対象語の長さは $22$ 以下。同一の対象語が辞書にあれば区別不能。
+- `eez::daily::minimum_unique_abbreviation(target,dictionary)`：最短の略記、または区別不能なら `nullopt`。対象語と辞書語は `string_view` バイト列、対象の長さが22バイトを超えると `std::length_error`。同一の対象語が辞書にあれば区別不能。
 - 結果の `text` は略記、`keep_mask` の下位から第 $i$ ビットは、元の第 $i$ バイトを残すかを表す。同じ長さなら数値として最小のマスク。元の語に数字がある場合も区別条件はマスクで定義する。
-- 長さが異なる辞書語は比較の対象外。
+- 長さが異なる辞書語は比較の対象外。同じ長さの辞書語がなければ、対象の長さの十進表記だけを返す（空の対象なら空文字列）。
+  略記の長さは出力バイト数。省略区間の長さが10以上なら、十進の桁数に応じて2バイト分を数える。
 
 ~~~cpp
 #include "daily/string/MinimumUniqueAbbreviation.hpp"

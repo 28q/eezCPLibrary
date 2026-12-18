@@ -84,8 +84,9 @@ title: "\u8A18\u53F7\u3054\u3068\u306E\u9078\u629E\u6570\u3092\u6307\u5B9A\u3057
 
 ## API
 
-- `eez::daily::lexicographic_quota_subsequence<T>(text,quotas,cmp)`：元の添字を昇順で返す。構成できなければ `nullopt`。 `cmp` は厳密弱順序、既定は `std::less<T>`。
-- 指定は `pair<T,size_t>` の列で渡す。比較で同値の記号を区別せず、同じ記号の指定は足し合わせる。指定されていない記号は選ばない。
+- `eez::daily::lexicographic_quota_subsequence<T>(text,quotas,cmp)`：`span<const T>` と `span<const pair<T,size_t>>` を渡す。元の0始まりの添字を昇順で返す。構成できなければ `nullopt`。 `cmp` は厳密弱順序、既定は `std::less<T>`。
+- 指定は `pair<T,size_t>` の列で渡す。比較で同値の記号を区別せず、同じ記号の指定は足し合わせる。指定されていない記号や、合計指定数が0の記号は選ばない。指定総数が入力長を越えるか、各記号の出現数が不足すれば `nullopt`。
+  正の指定がなければ、`nullopt` ではなく空の添字列を返す。
 
 ~~~cpp
 #include "daily/string/LexicographicQuotaSubsequence.hpp"

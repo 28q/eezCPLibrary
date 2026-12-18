@@ -19,6 +19,10 @@ data:
     title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
       \u884C\u79FB\u52D5"
   - icon: ':warning:'
+    path: daily/geometry/DiskPolygonMoments.hpp
+    title: "\u5186\u76E4\u3068\u591A\u89D2\u5F62\u306E\u5171\u901A\u90E8\u5206\u306E\
+      \u9762\u7A4D\u30FB\u91CD\u5FC3\u30FB\u4E8C\u6B21\u30E2\u30FC\u30E1\u30F3\u30C8"
+  - icon: ':warning:'
     path: daily/geometry/GeometricMedian.hpp
     title: "\u5E73\u9762\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u5E7E\u4F55\u4E2D\u592E\
       \u5024"
@@ -66,6 +70,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
+  - icon: ':warning:'
+    path: tests/daily_disk_polygon_moments.cpp
+    title: tests/daily_disk_polygon_moments.cpp
   - icon: ':warning:'
     path: tests/daily_geometry_checks.cpp
     title: tests/daily_geometry_checks.cpp
@@ -146,12 +153,14 @@ data:
   - daily/geometry/LargestInscribedDisk.hpp
   - daily/geometry/ConvexTranslationContact.hpp
   - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/DiskPolygonMoments.hpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_curve_and_box.cpp
   - tests/daily_convex_translation_contact.cpp
   - tests/daily_convex_and_boundary.cpp
   - tests/daily_sweep_and_contours.cpp
   - tests/daily_regions_and_alignment.cpp
+  - tests/daily_disk_polygon_moments.cpp
   - tests/daily_polygon_algorithms.cpp
   - tests/daily_polygon_mass_properties.cpp
   - tests/daily_plane_and_rook.cpp

@@ -1005,28 +1005,21 @@
     ]
   },
   "daily/graph/CactusPathFold.hpp": {
-    "problem": "カクタスの 2 点間に単純路が何本あるか繰り返し聞かれる",
-    "how": "各向きの辺に 1 を置き、積で道をつなぎ和で候補をまとめる半環で fold を呼ぶ。",
-    "cost": "構築 O(N + M)、照会 O(log²(N + M)) 回の演算",
+    "problem": "辺の両向きにラベルを持つ無向カクタス森に対し、指定二頂点を結ぶ各単純路の順序付き積の和を求める。",
+    "how": "全ラベルを 1 にすると経路数。一般には乗法が非可換でもよい。fold は同一頂点なら積の単位元、別成分なら nullopt。",
+    "cost": "構築・領域 O(1+N+M)、照会 O(1+log²(N+M+1))。",
     "tags": "サボテン 単純パス 経路数",
-    "statement": "カクタスグラフと二頂点の照会に対し、指定頂点間の単純路の本数を求める。",
+    "statement": "辺の両向きにラベルを持つ無向カクタス森に対し、指定二頂点を結ぶ各単純路の順序付き積の和を求める。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "構築・領域 O(1+N+M)、照会 "
       },
       {
-        "text": "O(N + M)",
-        "tex": "\\mathrm{O}\\left(N + M\\right)"
+        "text": "O(1+log²(N+M+1))",
+        "tex": "O(1+\\log^2(N+M+1))"
       },
       {
-        "text": "、照会 "
-      },
-      {
-        "text": "O(log²(N + M))",
-        "tex": "\\mathrm{O}\\left(\\log ^{2}(N + M)\\right)"
-      },
-      {
-        "text": " 回の演算"
+        "text": "。"
       }
     ]
   },
@@ -1102,7 +1095,7 @@
   },
   "daily/graph/EulerTrailCover.hpp": {
     "problem": "有向・無向グラフに対して、各辺をちょうど一度使う最少本数のトレイル分解を求める。",
-    "how": "minimum_euler_trail_cover で辺をトレイルに分解する。得た列の本数が答えで、実際の通り方も分かる。",
+    "how": "minimum_euler_trail_cover は最少本数の分解を走査順の頂点・辺 ID 列で返す。各トレイルは 1 辺以上を含み、孤立点に対応する空トレイルはない。",
     "cost": "O(N + M)",
     "tags": "オイラー路 Euler trail 有向 無向",
     "examples": {
@@ -1291,11 +1284,11 @@
     ]
   },
   "daily/graph/RangeEdgeGraph.hpp": {
-    "problem": "ある駅の区間から別の区間の全駅へ同額の切符で移動できる",
-    "how": "RangeEdgeGraph の add で区間対と運賃を登録し、非負運賃なら展開後のグラフに Dijkstra 法を使う。",
+    "problem": "順序付き頂点と区間対ごとの共通重みに対し、元の頂点間の最短距離・到達可能性を保つ圧縮グラフを構成する。",
+    "how": "半開区間から半開区間の全辺をまとめて追加する。重みは負でも構成できるが、負辺があれば Dijkstra 法は使わない。容量や単純路の構造は保たない。",
     "cost": "元の頂点 N・非空追加 Q。O(N+Q) 頂点、O(N+Q log(N+1)) 辺。探索は別。",
     "tags": "区間辺 区間から区間 セグ木グラフ 最短路",
-    "statement": "駅の区間から別の区間の全駅へ同額で移動する切符に対し、運賃が非負の場合の駅間の最小運賃を求める。",
+    "statement": "順序付き頂点と区間対ごとの共通重みに対し、元の頂点間の最短距離・到達可能性を保つ圧縮グラフを構成する。",
     "cost_parts": [
       {
         "text": "元の頂点 N・非空追加 Q。"
@@ -7281,7 +7274,7 @@
   },
   "daily/data-structure/StaticBitVector.hpp": {
     "problem": "静的なビット列に対し、各ビットの接頭辞の出現数や、指定した出現順の位置を求める。",
-    "how": "rank(r,bit) は [0,r) の個数、select は0始まりの出現順位、next は i を含めた次の位置。select と next の該当なしは size()。不正な添字は保証外。",
+    "how": "rank(r,bit) は [0,r) の個数。select は 0 始まりの出現順位で、順位超過でも例外でなく size()。next も該当なしは size()。",
     "cost": "rank O(1)、select O(log(2+N/64))",
     "tags": "static bit vector bitvector succinct rank select next set bit ビット列 出現順",
     "statement": "静的なビット列に対し、各ビットの接頭辞の出現数や、指定した出現順の位置を求める。",
@@ -8883,31 +8876,13 @@
   },
   "daily/data-structure/IntervalCoverage.hpp": {
     "problem": "整数の半開区間が増減する集合に対して、被覆の長さ、最大の重なり数、点の被覆数を求める。",
-    "how": "境界を登録し、insert・erase_one で区間を一つずつ更新。union_length、max_overlap、coverage で照会する。",
-    "cost": "更新 O(log(C+1)+log(I+1))、点 O(log(C+1))、全体 O(1)",
+    "how": "両端が登録済みの半開区間を一件ずつ増減する。重複は数え、存在しない組の削除は false。非空の未登録端点は例外。空の更新区間では登録を検査しない。",
+    "cost": "C は異なる境界数、I は現在の区間種類数。更新 O(1+log(C+1)+log(I+1))、点 O(1+log(C+1))、全体 O(1)。",
     "tags": "interval coverage dynamic counted overlaps segment tree union length 区間被覆 最大重なり 和集合長",
     "statement": "整数の半開区間が増減する集合に対して、被覆の長さ、最大の重なり数、点の被覆数を求める。",
     "cost_parts": [
       {
-        "text": "更新 "
-      },
-      {
-        "text": "O(log(C+1)+log(I+1))",
-        "tex": "O(\\log(C+1)+\\log(I+1))"
-      },
-      {
-        "text": "、点 "
-      },
-      {
-        "text": "O(log(C+1))",
-        "tex": "O(\\log(C+1))"
-      },
-      {
-        "text": "、全体 "
-      },
-      {
-        "text": "O(1)",
-        "tex": "O(1)"
+        "text": "C は異なる境界数、I は現在の区間種類数。更新 O(1+log(C+1)+log(I+1))、点 O(1+log(C+1))、全体 O(1)。"
       }
     ],
     "constraints": [
@@ -10324,7 +10299,7 @@
         "text": "。"
       }
     ],
-    "tags": "円 多角形 共通面積 扇形 circle polygon intersection area"
+    "tags": "円 多角形 共通面積 扇形 circle polygon intersection area 円板共通面積 近似 半径負 invalid_argument"
   },
   "daily/geometry/PolygonBoundaryIndex.hpp": {
     "problem": "頂点の周回順に対して、周長、指定弧長での座標、問い合わせ点から境界までの最近点を求める。",
@@ -10545,22 +10520,18 @@
   "daily/graph/ProductShortestPath.hpp": {
     "problem": "非負重みとラベルの付いた有向グラフ、有限状態機械、始点・終点に対し、終点で受理される最小費用の移動を求める。",
     "statement": "非負重みとラベルの付いた有向グラフ、有限状態機械、始点・終点に対し、終点で受理される最小費用の移動を求める。",
-    "how": "グラフと状態機械の直積上で辺をその場で展開し、添字付き優先度付きキューで最短路を求める。",
-    "cost": "時間 O(KN+KM log(KN+2))、領域 O(KN)",
+    "how": "グラフと状態機械の直積上で辺をその場で展開する。入力辺は全て検査するが、transition は実際に探索する状態・辺だけ、accept は終点状態だけに呼ぶ。",
+    "cost": "入力 N 頂点 M 辺、K 状態、実際の遷移評価 A≤KM。時間 O(KN+M+A log(KN+1))、追加領域 O(KN)。",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "入力 N 頂点 M 辺、K 状態、実際の遷移評価 A≤KM。時間 "
       },
       {
-        "text": "O(KN+KM log(KN+2))",
-        "tex": "O(KN+KM\\log(KN+2))"
+        "text": "O(KN+M+A log(KN+1))",
+        "tex": "O(KN+M+A\\log(KN+1))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(KN)",
-        "tex": "O(KN)"
+        "text": "、追加領域 O(KN)。"
       }
     ],
     "tags": "状態付き 最短路 有限オートマトン Dijkstra graph product automaton",
@@ -10627,32 +10598,18 @@
   "daily/data-structure/WaveletRangeSum.hpp": {
     "problem": "キーと重みの列に対して、添字・キーの範囲を満たす重みの総和や、キー順の先頭 k 個の重みを求める。",
     "statement": "キーと重みの列に対して、添字・キーの範囲を満たす重みの総和や、キー順の先頭 k 個の重みを求める。",
-    "how": "キーのビットごとに安定分割し、ゼロ側の個数と重み和を保持する。",
-    "cost": "構築 O(N log N)、照会 O(log M)、領域 O(N log M)。",
+    "how": "キーのビットごとに安定分割し、ゼロ側の個数と重み和を保持する。smallest_sum は重みではなくキー順、同値キーは元の添字順。",
+    "cost": "構築 O(1+N log(N+1))、照会 O(1+log(M+1))、領域 O(1+N(1+log(M+1)))（M は異なるキー数）。",
     "cost_parts": [
       {
         "text": "構築 "
       },
       {
-        "text": "O(N log N)",
-        "tex": "O(N\\log N)"
+        "text": "O(1+N log(N+1))",
+        "tex": "O(1+N\\log(N+1))"
       },
       {
-        "text": "、照会 "
-      },
-      {
-        "text": "O(log M)",
-        "tex": "O(\\log M)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N log M)",
-        "tex": "O(N\\log M)"
-      },
-      {
-        "text": "。"
+        "text": "、照会 O(1+log(M+1))、領域 O(1+N(1+log(M+1)))（M は異なるキー数）。"
       }
     ],
     "tags": "weighted wavelet matrix range sum rectangle sum k smallest weight rank 重み付き 長方形和 キー順 選択",
@@ -11253,7 +11210,7 @@
         "text": "。"
       }
     ],
-    "tags": "最小面積 外接長方形 回転キャリパー oriented bounding rectangle"
+    "tags": "最小面積 外接長方形 回転キャリパー oriented bounding rectangle 凸包順 edge 厳密凸 無検査 退化 corners"
   },
   "daily/string/DictionarySegmentation.hpp": {
     "problem": "辞書とテキストに対して、各接頭辞を辞書語で区切る方法の個数・最小語数・最小語数を達成する区切り方を求める。",
@@ -11308,7 +11265,7 @@
     "problem": "列と記号別の選択数に対して、指定回数を満たす辞書順最小部分列を求める。",
     "how": "残りの出現数で必要数を補えるときだけ、より大きな末尾を単調スタックから外す。",
     "cost": "O((N+Q) log(D+2))",
-    "tags": "lexicographic smallest subsequence exact quotas monotone stack 辞書順最小 部分列 個数制約",
+    "tags": "lexicographic smallest subsequence exact quotas monotone stack 辞書順最小 部分列 個数制約 厳密弱順序 comparator 合算 指定0 添字",
     "statement": "列と記号別の選択数に対して、指定回数を満たす辞書順最小部分列を求める。",
     "cost_parts": [
       {
@@ -11852,23 +11809,19 @@
   "daily/graph/DirectedSimpleCycles.hpp": {
     "problem": "有向グラフに対し、同じ頂点を二度通らない閉路を、巡回シフトによる重複を除いて列挙する。",
     "statement": "有向グラフに対し、同じ頂点を二度通らない閉路を、巡回シフトによる重複を除いて列挙する。",
-    "how": "強連結成分ごとに、失敗する枝とその依存関係を記録しながら出力ごとに探索する。",
+    "how": "平行辺を重複除去してから Johnson 法で列挙する。最小頂点の非減少順。emit が false なら最後の閉路でも false を返し、閉路がなければコールバックなしで true。",
     "search_how": "依存グラフで循環参照をすべて列挙する。同じ循環を開始位置違いで重複表示せず、上限件数で停止する。",
-    "cost": "時間 O(M log(M+2)+(C+1)(N+M) log(N+2))、領域 O(N+M)",
+    "cost": "M は入力辺数、D は重複除去後、C は実際の出力数。コールバック外の時間 O(1+N+M log(M+2)+(C+1)(N+D) log(N+2))、領域 O(1+N+M)。",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "M は入力辺数、D は重複除去後、C は実際の出力数。コールバック外の時間 "
       },
       {
-        "text": "O(M log(M+2)+(C+1)(N+M) log(N+2))",
-        "tex": "O(M\\log(M+2)+(C+1)(N+M)\\log(N+2))"
+        "text": "O(1+N+M log(M+2)+(C+1)(N+D) log(N+2))",
+        "tex": "O(1+N+M\\log(M+2)+(C+1)(N+D)\\log(N+2))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N+M)",
-        "tex": "O(N+M)"
+        "text": "、領域 O(1+N+M)。"
       }
     ],
     "tags": "有向単純閉路 Johnson列挙 循環参照 directed simple cycles elementary circuits",
@@ -12704,25 +12657,18 @@
   "daily/data-structure/DynamicBitVector.hpp": {
     "problem": "挿入・削除・区間反転のあるビット列に対して、順位・選択を求める。",
     "statement": "挿入・削除・区間反転のあるビット列に対して、順位・選択を求める。",
-    "how": "暗黙 Treap に各部分列の長さと 1 の数を持つ。削除したノードは再利用する。",
-    "cost": "各照会・更新 期待 O(log N)、領域 O(P)。",
+    "how": "暗黙 Treap に各部分列の長さと 1 の個数を持つ。現在の列上で操作し、消したビットは反転後の値。指定順位がなければ nullopt。",
+    "cost": "木をたどる操作は期待 O(1+log(N+1))、配列の拡張は償却、領域 O(P+1)（P は過去の最大長）。",
     "cost_parts": [
       {
-        "text": "各照会・更新 期待 "
+        "text": "木をたどる操作は期待 "
       },
       {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
+        "text": "O(1+log(N+1))",
+        "tex": "O(1+\\log(N+1))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(P)",
-        "tex": "O(P)"
-      },
-      {
-        "text": "。"
+        "text": "、配列の拡張は償却、領域 O(P+1)（P は過去の最大長）。"
       }
     ],
     "tags": "dynamic bitvector insert delete flip rank select mutable binary sequence treap 動的 ビット列 rank select 挿入 削除 反転 k番目の1 k番目の0",
@@ -12760,31 +12706,10 @@
     "problem": "未登録座標の区間が増減するとき、指定区間と交わる要素を元のID付きで求める。",
     "statement": "未登録座標の区間が増減するとき、指定区間と交わる要素を元のID付きで求める。",
     "how": "開始位置順の Treap に部分木の最大右端を持ち、交差しない部分木を枝刈りする。",
-    "cost": "追加・削除 期待 O(log N)、K件の報告 期待 O((K+1) log N)、領域 O(N)。",
+    "cost": "有効区間 N、実際の出力件数 K。追加・削除 期待 O(1+log(N+1))、列挙 期待 O((K+1)(1+log(N+1)))、保持領域 O(N+1)。",
     "cost_parts": [
       {
-        "text": "追加・削除 期待 "
-      },
-      {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
-      },
-      {
-        "text": "、K件の報告 期待 "
-      },
-      {
-        "text": "O((K+1) log N)",
-        "tex": "O((K+1)\\log N)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "有効区間 N、実際の出力件数 K。追加・削除 期待 O(1+log(N+1))、列挙 期待 O((K+1)(1+log(N+1)))、保持領域 O(N+1)。"
       }
     ],
     "tags": "interval overlap index dynamic interval tree report stabbing witness range interval enumeration 区間 交差 重複 予約 衝突 列挙 ID 動的 未登録",
@@ -13677,7 +13602,7 @@
         "text": "。"
       }
     ],
-    "tags": "多角形 内部 最短路 可視グラフ 凹 shortest path in simple polygon visibility graph geodesic"
+    "tags": "多角形 内部 最短路 可視グラフ 凹 shortest path in simple polygon visibility graph geodesic 可視性 多角形境界 同一点 0距離 自己交差前提"
   },
   "daily/geometry/SphericalPolygonMeasure.hpp": {
     "problem": "一つの開半球に入る単純な球面多角形の輪郭に対して、符号付き面積と短い大円弧をたどった周長を求める。",
@@ -14454,7 +14379,7 @@
         "text": "。"
       }
     ],
-    "tags": "最大内接円 多角形 離れた地点 境界距離 polylabel largest inscribed circle maximal disk"
+    "tags": "最大内接円 多角形 離れた地点 境界距離 polylabel largest inscribed circle maximal disk max_cells 奇数 精度 停滞 上限推定"
   },
   "daily/string/DynamicDictionaryOccurrences.hpp": {
     "problem": "辞書語の追加・削除と、現在の全辞書語がテキストに現れる総回数の照会を処理する。",
@@ -14492,7 +14417,7 @@
     "problem": "対象語と辞書に対して、同じ長さの他の語から区別できる最短の略記を求める。",
     "how": "相違位置の部分集合累積で区別できない候補を除き、省略長の十進桁数を目的値に使う。",
     "cost": "O(D(N+1)+(N+1)2^N)",
-    "tags": "minimum unique abbreviation shortest bitmask SOS dictionary 略記 省略 最短 辞書 部分集合",
+    "tags": "minimum unique abbreviation shortest bitmask SOS dictionary 略記 省略 最短 辞書 部分集合 22バイト 十進桁数 length_error keep_mask",
     "statement": "対象語と辞書に対して、同じ長さの他の語から区別できる最短の略記を求める。",
     "cost_parts": [
       {
@@ -14516,7 +14441,7 @@
   },
   "daily/data-structure/FirstFitIntervals.hpp": {
     "problem": "位置の下限と必要な長さに対し、連続した空き領域を最初に確保できる位置を求める。",
-    "how": "first_fit と allocate で左端から場所を探す。reserve で指定区間を確保し、release で解放する。",
+    "how": "既存の空き区間の途中からでも、指定した下限以降で連続領域を確保できればよい。release は予約 ID を使わず、全体が使用中なら複数の予約をまたいで解放できる。",
     "cost": "M 個の空き成分、各操作は期待 O(1+log(M+1))、領域 O(M+1)",
     "tags": "連続空き区間 最初に空いている席 左詰め割り当て 大きな座標 区間予約 区間確保 空きブロック メモリ割り当て 座席予約 contiguous first fit free run allocator seat reservation",
     "summary": "位置の下限と必要な長さに対し、連続した空き領域を最初に確保できる位置を求める。",
@@ -15167,7 +15092,7 @@
   "daily/data-structure/RangeOccurrenceIndex.hpp": {
     "problem": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
     "how": "positions(l,r,x) は位置列のビューを返す。count、kth、next、previous も使える。",
-    "cost": "構築 O(N log(N+1))、照会 O(1+log(D+1)+log(F+1))、生成されたビューはコピーなし",
+    "cost": "構築 O(1+N log(N+1))、照会 O(1+log(D+1)+log(F+1))（D は同値類数、F は指定値の全体出現数）。",
     "tags": "静的区間頻度 頻度じゃなく出現位置 区間でk番目に同じ値 次の出現位置 前の同じ色 色ごとの位置列 位置リスト occurrence select range frequency posting list",
     "summary": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
     "given": [
@@ -15177,7 +15102,7 @@
       "x と同値の要素の位置。個数、指定順位、直前・直後の索引も取得できる。"
     ],
     "constraints": [
-      "照会は半開区間。kth・next・previous は該当位置がなければ値なし。positions が返すビューは本体の破棄・移動・代入後に使えない。"
+      "照会は 0 始まりの半開区間。範囲外は例外だが、kth・next・previous の該当なしは nullopt。positions のビューは本体の破棄・移動・代入後に使えない。"
     ],
     "statement": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
     "cost_parts": [
@@ -15185,18 +15110,18 @@
         "text": "構築 "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "\\mathrm{O}(N\\log(N+1))"
+        "text": "O(1+N log(N+1))",
+        "tex": "O(1+N\\log(N+1))"
       },
       {
         "text": "、照会 "
       },
       {
         "text": "O(1+log(D+1)+log(F+1))",
-        "tex": "\\mathrm{O}(1+\\log(D+1)+\\log(F+1))"
+        "tex": "O(1+\\log(D+1)+\\log(F+1))"
       },
       {
-        "text": "、生成されたビューはコピーなし"
+        "text": "（D は同値類数、F は指定値の全体出現数）。"
       }
     ]
   },
@@ -15204,7 +15129,7 @@
     "problem": "バイト列と決定性有限オートマトンに対して、受理語への最小編集回数と編集手順を求める。",
     "how": "入力位置と状態の直積グラフで、挿入・削除・置換・一致を表す辺の0–1最短路を取る。",
     "cost": "O((N+1)S(A+1))",
-    "tags": "DFA edit distance regular language automaton accepted word 0-1 bfs 編集距離 オートマトン 受理語 復元",
+    "tags": "DFA edit distance regular language automaton accepted word 0-1 bfs 編集距離 オートマトン 受理語 復元 01 BFS 置換 文字集合外 バイト edit script",
     "statement": "バイト列と決定性有限オートマトンに対して、受理語への最小編集回数と編集手順を求める。",
     "cost_parts": [
       {
@@ -15272,14 +15197,14 @@
         "text": "。"
       }
     ],
-    "tags": "重み付き中央値 マンハッタン距離 1-メディアン 施設配置 距離和 最小解の範囲 weighted Manhattan rectilinear median L1 facility location optimal box"
+    "tags": "重み付き中央値 マンハッタン距離 1-メディアン 施設配置 距離和 最小解の範囲 weighted Manhattan rectilinear median L1 facility location optimal box uint64_t cost 満杯 許容矩形 制約 最適集合"
   },
   "daily/math/IntervalWalkCount.hpp": {
     "problem": "歩数 n、区間 [0,H]、始点 a と終点 b が与えられる。各歩が +1 または -1 で全点が区間内にある歩道を数える。",
     "statement": "歩数 n、区間 [0,H]、始点 a と終点 b が与えられる。各歩が +1 または -1 で全点が区間内にある歩道を数える。",
     "how": "二つの壁での反射を、周期的にずらした二項係数の差にまとめる。",
     "search_how": "上下限を守って一定回数だけ水位を 1 ずつ増減させ、指定水位で終わる方法を数える。",
-    "tags": "ballot reflection lattice walk height bounded two barriers 反射原理 格子路 道数 歩道",
+    "tags": "ballot reflection lattice walk height bounded two barriers 反射原理 格子路 道数 歩道 反射原理 区間 choose コールバック 高さ0",
     "cost": "二項係数照会 O(1+n/(H+2)) 回、補助領域 O(1)",
     "cost_parts": [
       {
@@ -15435,27 +15360,20 @@
   "daily/graph/FuelPriceRouting.hpp": {
     "problem": "給油単価を持つ頂点、燃料消費量を持つ有向辺、タンク容量・初期燃料・終点で必要な燃料が与えられる。条件を満たす経路と給油計画の最小費用を求める。",
     "statement": "給油単価を持つ頂点、燃料消費量を持つ有向辺、タンク容量・初期燃料・終点で必要な燃料が与えられる。条件を満たす経路と給油計画の最小費用を求める。",
-    "how": "頂点と残り燃料を状態にし、燃料の購入・道路の通過を辺とする状態グラフで Dijkstra 法を実行する。",
+    "how": "頂点と残り燃料を状態にし Dijkstra 法を使う。終点での購入も可。必要量以上で終了し、連続する同じ頂点での購入はまとめて返す。費用が uint64_t の範囲外の経路は飛ばす。",
     "search_how": "燃料が安い地点で追加購入しながら、タンク容量を超えずに目的地へ移動する最安の給油計画を求める。",
     "tags": "給油最短経路 燃料制約 タンク容量 fuel price routing gas station shortest path",
-    "cost": "容量を B として時間 O((N+M)(B+1)log((N+M)(B+1)+2))、領域 O((N+M)(B+1))。",
+    "cost": "入力辺 M、消費量が容量 B 以下の辺 F、X=(N+F)(B+1)。時間 O(M+X log(X+1))、追加領域 O(X)。",
     "cost_parts": [
       {
-        "text": "容量を B として時間 "
+        "text": "入力辺 M、消費量が容量 B 以下の辺 F、X=(N+F)(B+1)。時間 "
       },
       {
-        "text": "O((N+M)(B+1)log((N+M)(B+1)+2))",
-        "tex": "O((N+M)(B+1)\\log((N+M)(B+1)+2))"
+        "text": "O(M+X log(X+1))",
+        "tex": "O(M+X\\log(X+1))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O((N+M)(B+1))",
-        "tex": "O((N+M)(B+1))"
-      },
-      {
-        "text": "。"
+        "text": "、追加領域 O(X)。"
       }
     ],
     "constraints": [
@@ -15995,7 +15913,7 @@
   "daily/data-structure/StaticIntervalStabbingIndex.hpp": {
     "problem": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
     "how": "点を含む半開区間を優先度・入力ID順で扱う。端点と照会点が同じならその端点イベントを全て反映した版を使い、右端は含めない。",
-    "cost": "構築 O(N log(N+1))、照会 O(1+log(N+1))",
+    "cost": "入力区間 N、非空区間 P。構築・領域 O(1+N+P log(P+1))、照会 O(1+log(P+1))。",
     "tags": "点を覆う区間 区間を突く 点包含 区間の優先順位 最大重みの区間 active interval interval stabbing ranked stabbing priority kth persistent sweep",
     "summary": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
     "given": [
@@ -16010,18 +15928,14 @@
     "statement": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "入力区間 N、非空区間 P。構築・領域 "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "\\mathrm{O}(N\\log(N+1))"
+        "text": "O(1+N+P log(P+1))",
+        "tex": "O(1+N+P\\log(P+1))"
       },
       {
-        "text": "、照会 "
-      },
-      {
-        "text": "O(1+log(N+1))",
-        "tex": "\\mathrm{O}(1+\\log(N+1))"
+        "text": "、照会 O(1+log(P+1))。"
       }
     ]
   },
@@ -16119,35 +16033,14 @@
     "how": "同じ向きの地点対の接尾最早便を使い、待機と同時刻の乗継を許す。到達不能は時刻・旅程ともに nullopt。旅程は入力便 ID の列。",
     "search_how": "駅で待つことができるとき、先に出る普通列車より後発の快速が早く着く場合も含めて、最短の乗継を求める。",
     "tags": "時刻表 最早到着 待ち時間 乗換 FIFO ダイクストラ 便 timetable earliest arrival scheduled trips temporal shortest path",
-    "cost": "構築 O(N+Mlog(M+2))、検索 O(N+Plog(M+2))、領域 O(N+M)、経路復元 O(L)。",
+    "cost": "地点 N、便 M。構築 O(1+N+M log(M+1))。検索は走査した有向地点対 A と登録回数 S、対ごとの便数 m_a に対し O(N+Σ_(a∈A) log(m_a+1)+S log(S+1))。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "地点 N、便 M。構築 O(1+N+M log(M+1))。検索は走査した有向地点対 A と登録回数 S、対ごとの便数 m_a に対し "
       },
       {
-        "text": "O(N+Mlog(M+2))",
-        "tex": "O(N+M\\log(M+2))"
-      },
-      {
-        "text": "、検索 "
-      },
-      {
-        "text": "O(N+Plog(M+2))",
-        "tex": "O(N+P\\log(M+2))"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N+M)",
-        "tex": "O(N+M)"
-      },
-      {
-        "text": "、経路復元 "
-      },
-      {
-        "text": "O(L)",
-        "tex": "O(L)"
+        "text": "O(N+Σ_(a∈A) log(m_a+1)+S log(S+1))",
+        "tex": "O(N+\\sum_{a\\in A}\\log(m_a+1)+S\\log(S+1))"
       },
       {
         "text": "。"
@@ -16280,7 +16173,7 @@
     "statement": "符号付き整数列と正の整数 K が与えられる。積が整数の K 乗になる添字対 i<j を数える。",
     "how": "素因数の指数を K で割った余りを記録し、補い合う署名を照合する。",
     "search_how": "二つの数を掛けて平方数・立方数などになる組を、積の符号やゼロを含めて数える。",
-    "tags": "perfect power pair kth power square cube factor exponent signature 平方数 完全冪 立方数 ペア 積",
+    "tags": "perfect power pair kth power square cube factor exponent signature 平方数 完全冪 立方数 ペア 積 K=1 奇数冪 負 64ビット 極値 overflow_error",
     "cost": "素因数分解を除く時間 O(N log(N+1))、領域 O(N)。",
     "cost_parts": [
       {
@@ -16670,7 +16563,7 @@
     "statement": "許容バイト集合を位置ごとに持つパターンに対して、逐次入力の末尾で終わる照合が不一致数の上限以内かを求める。",
     "how": "バイトと不一致数ごとのビットマスクを使う多倍長 Shift-And で、追加した1バイトに対して状態を更新する。",
     "search_how": "数字・英字などの文字種を位置ごとに指定する固定長パターンを、間違いを何箇所か許してストリーム中で探す。",
-    "tags": "文字クラス バイト集合 オンライン パターン照合 不一致 Hamming distance approximate streaming bitap shift-and character class",
+    "tags": "文字クラス バイト集合 オンライン パターン照合 不一致 Hamming distance approximate streaming bitap shift-and character class bitset unsigned char limit クラス空 不一致数 実値",
     "cost": "各バイト O((E+1)W)、領域 O((256+E)W) ワード。",
     "cost_parts": [
       {
@@ -17572,8 +17465,8 @@
   },
   "daily/data-structure/DynamicWeightedQuantile.hpp": {
     "problem": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
-    "how": "整数座標の重みを挿入・加減し、重みを多重度とみなした順位を得る。総重み0なら費用0・中央値なし。偶数の総重みでは2つの中央順位が最適閉区間の両端。",
-    "cost": "各変更・照会 O(W)、領域 O(D+1)",
+    "how": "整数座標の重みを多重度とみなす。重みが正なら中央二順位の閉区間が最適点集合。空なら中央値なし・費用ゼロ。費用は Cost の hi*2^64+lo で、そのまま比較・十進表示できる。",
+    "cost": "座標ビット幅 W、正の座標数 D。変更・照会 O(1+min(W,D))、総重み O(1)、領域 O(D+1)。",
     "tags": "動的重み付き中央値 重み付き順位 分位点 L1距離 絶対値の和 絶対偏差 最小化 ABC127 F dynamic weighted quantile median absolute deviation cost unregistered keys",
     "summary": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
     "given": [
@@ -17588,18 +17481,14 @@
     "statement": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
     "cost_parts": [
       {
-        "text": "各変更・照会 "
+        "text": "座標ビット幅 W、正の座標数 D。変更・照会 "
       },
       {
-        "text": "O(W)",
-        "tex": "\\mathrm{O}(W)"
+        "text": "O(1+min(W,D))",
+        "tex": "O(1+\\min(W,D))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(D+1)",
-        "tex": "\\mathrm{O}(D+1)"
+        "text": "、総重み O(1)、領域 O(D+1)。"
       }
     ]
   },
@@ -17673,7 +17562,7 @@
     "statement": "符号付きの位置重みを持つ列とオートマトンに対して、受理される部分列のうち位置重みの合計が最大のものを求める。",
     "how": "位置とオートマトン状態で DP し、飛ばす場合と遷移して位置重みを加える場合を比較する。",
     "search_how": "文字を削除して禁止語や禁止部分列を避ける最小コスト、または正規言語に適合する得点最大の部分列を求める。",
-    "tags": "オートマトン DFA 正規言語 重み付き部分列 削除 禁止パターン weighted accepted subsequence deletion CF1096D",
+    "tags": "オートマトン DFA 正規言語 重み付き部分列 削除 禁止パターン weighted accepted subsequence deletion CF1096D DFA 到達不能 採用禁止 同率 位置 overflow",
     "cost": "時間 O((N+1)S+A)、復元なしの領域 O(S)。",
     "cost_parts": [
       {
@@ -17913,24 +17802,17 @@
     "how": "元の強連結成分ごとに正向き・逆向きの支配木を使い、指定辺を消したとき根と辺端点のどちら向きの到達が失われるかも返す。",
     "search_how": "一方向の通信回線を一つの故障で取り除いたとき、相互通信できていた端末が分断される回線を列挙する。",
     "tags": "有向強橋 強連結性 辺除去 通信分断 支配木 directed strong bridge edge dominator directed edge failure SCC split",
-    "cost": "時間 O(N+Mlog(N+2))、領域 O(N+M)。",
+    "cost": "N_C は成分内頂点数、M_C は成分内のループ以外の辺数。時間 O(1+N+M+Σ_C M_C log(N_C+1))、領域 O(1+N+M)。",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "N_C は成分内頂点数、M_C は成分内のループ以外の辺数。時間 "
       },
       {
-        "text": "O(N+Mlog(N+2))",
-        "tex": "O(N+M\\log(N+2))"
+        "text": "O(1+N+M+Σ_C M_C log(N_C+1))",
+        "tex": "O(1+N+M+\\sum_C M_C\\log(N_C+1))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N+M)",
-        "tex": "O(N+M)"
-      },
-      {
-        "text": "。"
+        "text": "、領域 O(1+N+M)。"
       }
     ]
   },
@@ -18285,7 +18167,7 @@
     "statement": "固定した平面上の整数点に対して、マンハッタン距離が指定値以下の点対数、または距離の指定順位の値を求める。",
     "how": "45度回転に相当する座標変換で最大座標差に直し、走査と Fenwick 木で数える。第 K 距離は二分探索する。",
     "search_how": "2地点間の L1 距離が一定以下の組をすべて列挙せずに数え、距離の中央値や K 番目を求める。",
-    "tags": "マンハッタン距離 点対数 K番目 距離 順位 L1 Manhattan distance pair counting kth order statistic",
+    "tags": "マンハッタン距離 点対数 K番目 距離 順位 L1 Manhattan distance pair counting kth order statistic 全点対 距離重複 直径 0始まり 長さ例外",
     "cost": "閾値照会 O(N log N)、順位選択 O((B+1)N log N)。",
     "cost_parts": [
       {
@@ -18515,20 +18397,17 @@
     "how": "各閉路を入力辺IDの GF(2) ベクトルとして、総重み最小の独立基底を返す。頂点列は始点を末尾に繰り返し、辺列は閉路順。",
     "search_how": "配線網の任意の閉ループを、合計長さの短い独立ループの組から合成できるようにする。",
     "tags": "最小サイクル基底 閉路空間 偶部分グラフ de Pina minimum cycle basis cycle space shortest odd cycle support vector",
-    "cost": "時間 O((N+M)α(N+1)+RN(N+M) log(N+M+2)+R²B)、領域 O(N+M+RB+RN)",
+    "cost": "閉路空間次元 R、B=ceil(R/64)、最短路探索回数 P≤RN、出力長 L。時間 O(1+(N+M)α(N+1)+P(N+M) log(N+M+2)+R²B)、領域 O(1+N+M+RB+L)。",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "閉路空間次元 R、B=ceil(R/64)、最短路探索回数 P≤RN、出力長 L。時間 "
       },
       {
-        "text": "O((N+M)α(N+1)+RN(N+M) log(N+M+2)+R²B)",
-        "tex": "O((N+M)\\alpha(N+1)+RN(N+M)\\log(N+M+2)+R^2 B)"
+        "text": "O(1+(N+M)α(N+1)+P(N+M) log(N+M+2)+R²B)",
+        "tex": "O(1+(N+M)\\alpha(N+1)+P(N+M)\\log(N+M+2)+R^2B)"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N+M+RB+RN)"
+        "text": "、領域 O(1+N+M+RB+L)。"
       }
     ]
   },
@@ -18564,7 +18443,7 @@
     "statement": "必要な要素の多重集合に対して、逐次入力される列から、順序を問わず必要な要素を個数分含む最短の連続区間を求める。",
     "how": "各値の直近の必要個数の位置を保持し、それらの最古時点のうち最小のものを窓の左端とする。",
     "search_how": "指定の文字を重複も含めて全て持つ最短部分文字列を、本文を保持せずストリーミングで求める。",
-    "tags": "最短窓 多重集合 文字数 条件 順不同 minimum window substring multiset coverage streaming LeetCode 76",
+    "tags": "最短窓 多重集合 文字数 条件 順不同 minimum window substring multiset coverage streaming LeetCode 76 stream push processed 半開区間 右端 reset",
     "cost": "各追加 O(log(σ+1))、領域 O(R)。",
     "cost_parts": [
       {
@@ -18589,7 +18468,7 @@
   "daily/data-structure/OnlineIntervalThresholdIndex.hpp": {
     "problem": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
     "how": "同じ両端の登録区間だけを多重度付きで取り消す。kth_covered は重なり回数ではなく、覆われた異なる座標の順位。空区間は登録しない。",
-    "cost": "挿入・削除 O(1+W+log(M+1))、範囲照会・探索 O(1+W)",
+    "cost": "挿入・削除 償却 O(1+W+log(M+1))、範囲照会・探索 最悪 O(1+W)。",
     "tags": "オンライン区間被覆 端点登録なし 区間を1件撤回 重なり閾値 最小重複 最大重複 被覆しているk番目 最左予約枠 interval multiset coverage overlap threshold dynamic unregistered rank",
     "summary": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
     "given": [
@@ -18604,18 +18483,14 @@
     "statement": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
     "cost_parts": [
       {
-        "text": "挿入・削除 "
+        "text": "挿入・削除 償却 "
       },
       {
         "text": "O(1+W+log(M+1))",
-        "tex": "\\mathrm{O}(1+W+\\log(M+1))"
+        "tex": "O(1+W+\\log(M+1))"
       },
       {
-        "text": "、範囲照会・探索 "
-      },
-      {
-        "text": "O(1+W)",
-        "tex": "\\mathrm{O}(1+W)"
+        "text": "、範囲照会・探索 最悪 O(1+W)。"
       }
     ]
   },
@@ -18736,7 +18611,7 @@
     "statement": "基本対称式の係数または累乗和が与えられる。Newton の恒等式を使い、累乗和・基本対称式・完全対称式に変換する。",
     "how": "基本対称式を係数に持つ積の形式微分と逆元から、長さを切った漸化式を計算する。",
     "search_how": "積 Π(1+x_i t) の係数だけから、根の累乗和や重複選択を許した積の総和を得る。",
-    "tags": "Newton identities elementary complete homogeneous symmetric polynomials power sums ニュートン恒等式 基本対称式 累乗和 完全対称式",
+    "tags": "Newton identities elementary complete homogeneous symmetric polynomials power sums ニュートン恒等式 基本対称式 累乗和 完全対称式 Newton p1 添字 定数項 単元 e0",
     "cost": "前二者 O(n min(n+1,E))、逆方向 O(n²)、領域 O(n+1)。",
     "cost_parts": [
       {
@@ -19117,41 +18992,20 @@
   "daily/graph/ExactLengthWalk.hpp": {
     "problem": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
     "statement": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
-    "how": "頂点・辺を再訪できる歩道を辺数ちょうど k で最小化する。歩道が存在しないなら nullopt。復元は入力辺 ID を通過順に返し、出力件数の上限を超える解は例外。",
+    "how": "ちょうど k 本の辺を通り、頂点・辺は再訪可。出力上限は辺数を数え、存在する解だけに適用する。",
     "search_how": "道路の通過回数が指定されたとき、同じ道路を繰り返し通ることも許して、最安の移動列を求める。",
     "tags": "固定長 最短路 辺数制約 min-plus 行列累乗 exact-length walk fixed-edge-count shortest walk min-plus doubling",
-    "cost": "構築 O(M+N^3log(L+1))、構築領域 O(N^2log(L+1))、費用クエリ O(N+N^2log(K+1))、復元追加 O(K)。",
+    "cost": "b は前処理上限のビット長、p は照会 K の立っているビット数。構築 O(1+M+bN²+max(0,b−1)N³)、費用照会 O(N+N²p+log(K+1))、出力追加時間 O(K+1)。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "b は前処理上限のビット長、p は照会 K の立っているビット数。構築 "
       },
       {
-        "text": "O(M+N^3log(L+1))",
-        "tex": "O(M+N^3\\log(L+1))"
+        "text": "O(1+M+bN²+max(0,b−1)N³)",
+        "tex": "O(1+M+bN^2+\\max(0,b-1)N^3)"
       },
       {
-        "text": "、構築領域 "
-      },
-      {
-        "text": "O(N^2log(L+1))",
-        "tex": "O(N^2\\log(L+1))"
-      },
-      {
-        "text": "、費用クエリ "
-      },
-      {
-        "text": "O(N+N^2log(K+1))",
-        "tex": "O(N+N^2\\log(K+1))"
-      },
-      {
-        "text": "、復元追加 "
-      },
-      {
-        "text": "O(K)",
-        "tex": "O(K)"
-      },
-      {
-        "text": "。"
+        "text": "、費用照会 O(N+N²p+log(K+1))、出力追加時間 O(K+1)。"
       }
     ]
   },
@@ -19193,7 +19047,7 @@
     "statement": "バイト正規表現と本文に対して、全体・接頭辞・連続部分列の一致を判定する。",
     "how": "選択と反復を Thompson の空遷移付き NFA に変換し、到達可能な状態を入力バイトごとにまとめて更新する。",
     "search_how": "複数の選択肢やグループの反復を含む固定パターンを、バックトラックによる指数時間を避けて照合する。",
-    "tags": "正規表現 Thompson NFA 非決定性オートマトン 連結 選択 繰り返し regex no backtracking regular language",
+    "tags": "正規表現 Thompson NFA 非決定性オートマトン 連結 選択 繰り返し regex no backtracking regular language NUL 改行 byte literal regex empty prefix",
     "cost": "構築 O(P)、照会 O((N+1)(P+1))。",
     "cost_parts": [
       {
@@ -19432,7 +19286,7 @@
     "statement": "中心と固定点列に対して、方向と距離の両範囲に入る点を数え、方向範囲内の指定順位の二乗距離を求める。",
     "how": "偏角順の環を高々2区間に分け、距離の二乗の頻度をウェーブレット行列で取得する。",
     "search_how": "指定した方角を向くセンサーの扇形に範囲内の点が何個あるか、何番目に近い点までの距離はいくらかを求める。",
-    "tags": "扇形 偏角 方角 範囲頻度 二乗距離 円環 sector angle polar range count kth distance wavelet matrix",
+    "tags": "扇形 偏角 方角 範囲頻度 二乗距離 円環 sector angle polar range count kth distance wavelet matrix 中心重複 方向無視 半開区間 full_circle squared distance",
     "cost": "構築・領域 O(N log N)、個数 O(log N)、順位選択 O(log² N)。",
     "cost_parts": [
       {
@@ -19558,7 +19412,7 @@
     "statement": "色ラベル付きの点集合に対して、指定色を除いた最近点と、色が異なる入力点の最近点対を求める。",
     "how": "平衡 k-d 木の外接箱で距離を下から評価し、指定色しかない部分木も省いて探索する。",
     "search_how": "同じ種類の点を候補から外して一番近い点を探す、または異なる色の点を1つずつ選ぶ最短距離を求める。",
-    "tags": "異色 最近点 最近点対 色制約 k-d 木 bichromatic closest pair different color nearest neighbor",
+    "tags": "異色 最近点 最近点対 色制約 k-d 木 bichromatic closest pair different color nearest neighbor 異色 Euclidean squared int64 入力範囲 KD tree",
     "cost": "構築は平均 O(N log N)、最近点は最悪 O(N)、点対は最悪 O(N²)。",
     "cost_parts": [
       {
@@ -19728,7 +19582,7 @@
     "statement": "正の約数候補と上限 X が与えられる。候補の少なくとも一つの倍数である正整数の個数と和を求める。",
     "how": "包除の項を最小公倍数ごとにまとめ、照会上限を超える項を生成しない。",
     "search_how": "非常に大きな区間で、複数の周期イベントの少なくとも一つが発生する時刻数と時刻の和を求める。",
-    "tags": "union of multiples sparse inclusion exclusion LCM divisibility count sum 倍数 和集合 包除 最小公倍数",
+    "tags": "union of multiples sparse inclusion exclusion LCM divisibility count sum 倍数 和集合 包除 最小公倍数 倍数 包除 states max_query 範囲外 lcm",
     "cost": "構築 O(D²+D S log(S+1))、領域 O(D+S)、照会 O(S)。",
     "cost_parts": [
       {
@@ -19809,7 +19663,7 @@
     "statement": "2つの元の列の順序を保ちながら全要素を混ぜて目標列を作る方法の個数と、元の列を切り替える最小回数を求める。",
     "how": "元の2列から使った長さで DP し、個数と、最後の元の列ごとの切り替え回数を持つ。",
     "search_how": "2種類の順序済みデータを順序を崩さず混ぜて目標列を作る方法を数え、取り出し元の切り替えが少ない手順を復元する。",
-    "tags": "交互混合 文字列 マージ 埋め込み 切り替え DP interleaving string weave count minimum switches LeetCode 97",
+    "tags": "交互混合 文字列 マージ 埋め込み 切り替え DP interleaving string weave count minimum switches LeetCode 97 UINT64_MAX 飽和 構成不能 min_switches source",
     "cost": "時間 O((N+1)(M+1))、復元なしは領域 O(min(N,M)+1)。",
     "cost_parts": [
       {
@@ -22238,7 +22092,7 @@
     "statement": "境界が交わらない直交多角形の輪郭集合に対して、直接の親・深さ・子の内部を除いた面積と偶奇塗りつぶし面積を求める。",
     "how": "左端の垂直辺から伸ばす左向きレイが最初に当たる辺をxスイープで求め、辺の向きでその輪郭とその親のどちらかを選ぶ。",
     "search_how": "外周、穴、穴の中の島の関係を親子の森として取り出し、子を差し引いた面積を得る。",
-    "tags": "直交多角形 輪郭 入れ子 包含木 穴 面積 xスイープ orthogonal polygon nesting ring containment hierarchy even odd fill",
+    "tags": "直交多角形 輪郭 入れ子 包含木 穴 面積 xスイープ orthogonal polygon nesting ring containment hierarchy even odd fill nested rings 穴 島 深さ 偶奇",
     "cost": "時間 O(E log(E+1))、領域 O(E)。",
     "cost_parts": [
       {
@@ -22263,48 +22117,27 @@
   "daily/tree/EqualDistanceTreeVertices.hpp": {
     "problem": "非負の辺長を持つ木と二頂点が与えられる。二頂点から等距離にある頂点の個数と、それらの頂点の重みの総和を求める。頂点重みは更新できる。",
     "statement": "非負の辺長を持つ木と二頂点が与えられる。二頂点から等距離にある頂点の個数と、それらの頂点の重みの総和を求める。頂点重みは更新できる。",
-    "how": "長さ 0 の辺を縮約する。二頂点間のパスの中点が頂点なら、そこから双方へ向かう二方向の成分を除く。中点が正長の辺の内部なら該当する頂点はない。",
+    "how": "0 長辺を縮約する。異なる縮約成分の中点が頂点ならその成分で元 ID 最小の midpoint を返す。u と v の縮約成分が同じなら全頂点が等距離で、midpoint だけ nullopt。",
     "search_how": "二人が同じ移動距離で到着できる待ち合わせ場所の個数を求める。[Codeforces 519E](https://codeforces.com/problemset/problem/519/E) は辺長が全て 1 の場合。",
     "tags": "木 等距離 中点 待ち合わせ weighted tree equidistant vertices midpoint queries dynamic vertex mass zero-length contraction",
-    "cost": "構築 O(Nalpha(N))、クエリ O(log^2 N)、重み更新 O(log N)、領域 O(N)。",
+    "cost": "N は元頂点数、C は縮約後の頂点数。構築 O(N α(N))、照会 O(1+log²(C+1))、重み更新 O(1+log(C+1))、領域 O(N)。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "N は元頂点数、C は縮約後の頂点数。構築 "
       },
       {
-        "text": "O(Nalpha(N))",
-        "tex": "O(N\\alpha(N))"
+        "text": "O(N α(N))",
+        "tex": "O(N\\\\alpha(N))"
       },
       {
-        "text": "、クエリ "
-      },
-      {
-        "text": "O(log^2 N)",
-        "tex": "O(\\log^2 N)"
-      },
-      {
-        "text": "、重み更新 "
-      },
-      {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "、照会 O(1+log²(C+1))、重み更新 O(1+log(C+1))、領域 O(N)。"
       }
     ]
   },
   "daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp": {
     "problem": "点置換される整数列に対し、すべての連続区間における出現回数が t 回以上またはちょうど t 回の値の種類数を合計する。値を指定した区間数も求める。",
-    "how": "各値の出現位置を順序付き集合で保持し、最初の出現と t 回目の出現で左右の端の選び方を数える。置換で変わる近傍寄与だけを更新する。",
-    "cost": "更新 O(log(N+1)+K²)、全種類照会 O(1)、値別照会 O(log(N+1))",
+    "how": "対象は指定の一部分ではなく全ての非空区間。exactly(t) は t+1 までの集計を用い、K 自体への exactly は不可。存在しない値でもしきい値は検査する。",
+    "cost": "更新 O(log(N+1)+K²)（同値置換 O(1)）、全種類 O(1)、値別 O(1+log(D+1))（D は現在の種類数）。",
     "tags": "全区間の種類数の和 全部分配列のdistinct総和 動的 部分配列 種類数 総和 出現回数 ちょうど一回 頻度 寄与 ABC371 E I Hate Sigma Problems dynamic subarray distinct count sum singleton multiplicity point updates contribution",
     "summary": "点置換される整数列に対し、すべての連続区間における出現回数が t 回以上またはちょうど t 回の値の種類数を合計する。値を指定した区間数も求める。",
     "given": [
@@ -22323,21 +22156,10 @@
       },
       {
         "text": "O(log(N+1)+K²)",
-        "tex": "\\mathrm{O}(\\log(N+1)+K^2)"
+        "tex": "O(\\log(N+1)+K^2)"
       },
       {
-        "text": "、全種類照会 "
-      },
-      {
-        "text": "O(1)",
-        "tex": "\\mathrm{O}(1)"
-      },
-      {
-        "text": "、値別照会 "
-      },
-      {
-        "text": "O(log(N+1))",
-        "tex": "\\mathrm{O}(\\log(N+1))"
+        "text": "（同値置換 O(1)）、全種類 O(1)、値別 O(1+log(D+1))（D は現在の種類数）。"
       }
     ]
   },
@@ -22346,7 +22168,7 @@
     "statement": "凸多角形と面積比p/qに対して、片側の面積が目標に最も近くなる頂点間の対角線と側を求める。",
     "how": "片側の面積が増減する向きを使って始点・終点を進め、目標をまたぐ2つの対角線を比較する。",
     "search_how": "ピザを対角線で切って、1/4や任意の有理数に最も近い面積の側を選ぶ。",
-    "tags": "凸多角形 面積比 対角線 しゃくとり法 四等分 convex polygon area fraction chord two pointer ABC250 F",
+    "tags": "凸多角形 面積比 対角線 しゃくとり法 四等分 convex polygon area fraction chord two pointer ABC250 F p/q 面積2倍 絶対誤差 分数 未約分",
     "cost": "時間 O(N)、追加領域 O(1)。",
     "cost_parts": [
       {
@@ -22373,7 +22195,7 @@
     "statement": "実ベクトルに対し、総和固定の非負単体または絶対値和制約の L1 球に属する最も近いベクトルを求める。",
     "how": "閾値付き正部分の形を利用し、降順に並べた座標差で有効集合を調べる。",
     "search_how": "simplex_projection(y,mass) / l1_ball_projection(y,radius) / Euclidean projection / probability simplex / water filling / prox",
-    "tags": "確率単体 L1 球 射影 ユークリッド距離 最適化 water filling simplex projection proximal",
+    "tags": "確率単体 L1 球 射影 ユークリッド距離 最適化 water filling simplex projection proximal span 質量0 半径0 空 L1 ball",
     "cost": "時間 O(N log N)、空間 O(N)",
     "cost_parts": [
       {
@@ -22395,48 +22217,34 @@
   "daily/tree/DynamicTreeTransport.hpp": {
     "problem": "非負の輸送単価を持つ木と、総和が 0 の符号付き頂点供給量が与えられる。二頂点の供給量を反対向きに同量更新しながら、需給を満たす最小輸送費を求める。",
     "statement": "非負の輸送単価を持つ木と、総和が 0 の符号付き頂点供給量が与えられる。二頂点の供給量を反対向きに同量更新しながら、需給を満たす最小輸送費を求める。",
-    "how": "木では各辺を切った片側の供給量の和が、その辺の正味流量になる。二点の供給変更はパス上の流量の範囲加算なので、heavy-light 分解とブロックで絶対値の重み付き和を保つ。",
+    "how": "木では各辺を切った片側の供給量の和が正味流量。edge_flow は入力方向が正で、cost は単価×絶対流量の総和。予算超過の更新では状態を変えない。",
     "search_how": "複数の倉庫と配送先が木状の道路でつながる。需要や供給の移し替えのたびに、道路ごとの正味輸送量と全体の最小輸送費を求める。",
     "tags": "輸送 木 需給 最小費用 流量 動的 earth mover tree transport dynamic supply balance weighted absolute flow HLD",
-    "cost": "構築 O(Nlog(B+2))、更新 O((N/B+Blog(N+2))log(B+2))、取得 O(1)、領域 O(N)。",
+    "cost": "N≥1、B は指定幅を N 以下に丸めた最大ブロック長。構築 O(N log(B+1))、更新 O((ceil(N/B)+B log(N+1)) log(B+1))、取得 O(1)、領域 O(N)。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "N≥1、B は指定幅を N 以下に丸めた最大ブロック長。構築 "
       },
       {
-        "text": "O(Nlog(B+2))",
-        "tex": "O(N\\log(B+2))"
+        "text": "O(N log(B+1))",
+        "tex": "O(N\\log(B+1))"
       },
       {
         "text": "、更新 "
       },
       {
-        "text": "O((N/B+Blog(N+2))log(B+2))",
-        "tex": "O((N/B+B\\log(N+2))\\log(B+2))"
+        "text": "O((ceil(N/B)+B log(N+1)) log(B+1))",
+        "tex": "O((\\lceil N/B\\rceil+B\\log(N+1))\\log(B+1))"
       },
       {
-        "text": "、取得 "
-      },
-      {
-        "text": "O(1)",
-        "tex": "O(1)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "、取得 O(1)、領域 O(N)。"
       }
     ]
   },
   "daily/data-structure/CanonicalPersistentArray.hpp": {
     "problem": "永続配列の区間上書き・区間コピーに対し、版の内容の等価判定や最初の相違位置を求める。共通の基準版を使った三者マージでは合成版か最初の衝突位置を返す。",
-    "how": "内容ごとに永続木の節点を共有して版を正準化し、三者マージで等しい部分木を飛ばす。",
-    "cost": "版全体の等価判定 O(1)、最初の相違 O(H)、区間更新 O(H log(M+1))",
+    "how": "比較同値の値は最初に保存された代表値にまとめ、内容ごとに節点を共有する。三者マージで等しい部分木を飛ばし、衝突時は新しい節点を作らない。",
+    "cost": "版全体の等価判定 O(1)、最初の相違 O(H)、区間更新 償却 O(H log(M+1))。三者マージは走査 V で衝突 O(V)、成功 償却 O(V log(M+1))。",
     "tags": "内容比較 永続配列 永続セグ木 ハッシュなし 等価判定 差分検出 最初の相違 区間コピー 三者マージ ブランチ 衝突位置 canonical persistent array exact equality interning hash-consing range copy first difference three-way merge conflict",
     "summary": "永続配列の区間上書き・区間コピーに対し、版の内容の等価判定や最初の相違位置を求める。共通の基準版を使った三者マージでは合成版か最初の衝突位置を返す。",
     "given": [
@@ -22451,25 +22259,14 @@
     "statement": "永続配列の区間上書き・区間コピーに対し、版の内容の等価判定や最初の相違位置を求める。共通の基準版を使った三者マージでは合成版か最初の衝突位置を返す。",
     "cost_parts": [
       {
-        "text": "版全体の等価判定 "
-      },
-      {
-        "text": "O(1)",
-        "tex": "\\mathrm{O}(1)"
-      },
-      {
-        "text": "、最初の相違 "
-      },
-      {
-        "text": "O(H)",
-        "tex": "\\mathrm{O}(H)"
-      },
-      {
-        "text": "、区間更新 "
+        "text": "版全体の等価判定 O(1)、最初の相違 O(H)、区間更新 償却 "
       },
       {
         "text": "O(H log(M+1))",
-        "tex": "\\mathrm{O}(H\\log(M+1))"
+        "tex": "O(H\\log(M+1))"
+      },
+      {
+        "text": "。三者マージは走査 V で衝突 O(V)、成功 償却 O(V log(M+1))。"
       }
     ]
   },
@@ -22478,7 +22275,7 @@
     "statement": "文字を置換できる本文と固定パターンに対して、各本文区間からパターンまたはその指定区間を作る部分列の埋め込みを数える。",
     "how": "区間を読むときの上三角遷移をセグメント木に持ち、照会では必要な状態範囲だけを左から順に適用する。",
     "search_how": "編集するテキストから指定パターンの添字の選び方を、文章の区間ごとに数える。部分文字列ではなく部分列。",
-    "tags": "部分列 埋め込み 点更新 区間 セグメント木 固定パターン dynamic subsequence count range update ABC211 C",
+    "tags": "部分列 埋め込み 点更新 区間 セグメント木 固定パターン dynamic subsequence count range update ABC211 C mod 1 空パターン 参照寿命 64 bytes",
     "cost": "構築 O((N+1)(M+1)³)、更新 O((M+1)³ log(N+1))、照会 O((K+1)² log(N+1)+1)。",
     "cost_parts": [
       {
@@ -22512,7 +22309,7 @@
     "statement": "整数の分子・分母から有理数を構成し、約分した表現で厳密な四則演算と比較を行う。",
     "how": "交差約分と64ビット二語演算で途中の桁あふれを避け、約分後の範囲だけを検査する。",
     "search_how": "Rational64(numerator,denominator) / + - * / / numerator() / denominator() / exact fraction / checked rational",
-    "tags": "有理数 分数 約分 厳密算術 rational fraction 整数二語 64ビット",
+    "tags": "有理数 分数 約分 厳密算術 rational fraction 整数二語 64ビット int64_t numerator INT64_MIN 二語 exact overflow",
     "cost": "四則演算 O(W) ワード演算、空間 O(1)",
     "cost_parts": [
       {
@@ -22536,7 +22333,7 @@
     "statement": "整数座標の始点・終点と軸平行矩形の障害物に対して、矩形の内部を通らない水平・垂直の最短折れ線を求める。",
     "how": "障害物の辺と端点の座標を圧縮し、通行を禁止する格子点と辺を2次元差分で集約してDijkstra法を適用する。",
     "search_how": "矩形障害物を避けながら、境界に沿って通れるマンハッタン距離の最短経路を復元する。",
-    "tags": "直交経路 矩形障害物 最短路 座標圧縮 マンハッタン Dijkstra rectilinear obstacle path Manhattan shortest path Hanan grid",
+    "tags": "直交経路 矩形障害物 最短路 座標圧縮 マンハッタン Dijkstra rectilinear obstacle path Manhattan shortest path Hanan grid cell_budget 圧縮辺 中点 0距離 折れ線",
     "cost": "時間 O(R log(R+1)+S log(S+1))、領域 O(R+S)。",
     "cost_parts": [
       {
@@ -22856,6 +22653,320 @@
       {
         "text": "O(N+S+(B+Q) log(B+Q+N+1))",
         "tex": "\\mathrm{O}(N+S+(B+Q)\\log(B+Q+N+1))"
+      }
+    ]
+  },
+  "daily/tree/EulerTourForest.hpp": {
+    "problem": "頂点に値を持つ無向森が与えられる。辺の追加・削除の間に、連結成分全体や指定辺の片側の連結部分について、一括加算と総和の取得を行う。",
+    "statement": "頂点に値を持つ無向森が与えられる。辺の追加・削除の間に、連結成分全体や指定辺の片側の連結部分について、一括加算と総和の取得を行う。",
+    "how": "森をオイラーツアー列の集合として持つ。各辺の二つの向きを表す位置の間に片側の成分が並ぶため、列の分割・結合と遅延加算で処理できる。",
+    "search_how": "木の辺を付け替えながら、親に向かう辺を一つ指定し、その辺から離れる側の全頂点に値を足したり、その総和を求めたりする。[Library Checker: Dynamic Tree Subtree Add Subtree Sum](https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum) の形式。",
+    "tags": "オイラーツアー木 動的森 部分木 加算 総和 連結成分 Euler tour tree subtree add subtree sum dynamic forest component aggregate",
+    "cost": "初期化 O(N)、各操作の期待時間 O(log(N+2))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "初期化 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、各操作の期待時間 "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/BivariateSeriesInverse.hpp": {
+    "problem": "2 変数形式的冪級数の逆元",
+    "statement": "2変数形式的冪級数の長方形係数表に対して、逆元の同じ範囲の係数を求める。",
+    "how": "長い辺方向に Newton 法を行い、短い辺の係数を桁上がりしない間隔でパックする。",
+    "search_how": "bivariate_series_inverse<Field>(f,N,M,convolution) / inverse of bivariate FPS / inverse of formal power series 2d / Kronecker substitution",
+    "tags": "2変数 形式的冪級数 FPS 逆元 二次元 畳み込み Newton Kronecker Library Checker bivariate",
+    "cost": "NTT 使用時 O(NM log(NM))、空間 O(NM)",
+    "cost_parts": [
+      {
+        "text": "NTT 使用時 "
+      },
+      {
+        "text": "O(NM log(NM))",
+        "tex": "O(NM\\log(NM))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      }
+    ],
+    "examples": {
+      "inv_of_formal_power_series_2d": "verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp"
+    }
+  },
+  "daily/string/LexicographicWithinAdjacentSwaps.hpp": {
+    "problem": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。",
+    "statement": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。",
+    "how": "残りの交換予算で先頭へ移せる範囲を残存数で探し、その範囲で最小の要素をセグメント木で選ぶ。",
+    "search_how": "少ない隣接スワップで列を辞書順最小にする。重複があっても元の添字と使用回数を復元する。",
+    "tags": "隣接交換 辞書順最小 貪欲 セグメント木 交換予算 lexicographically smallest adjacent swaps budget LeetCode 1505",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。"
+      }
+    ]
+  },
+  "daily/tree/IncrementalWeightedForest.hpp": {
+    "problem": "初めは辺がない無向グラフに、非負長の辺を追加する操作が与えられる。異なる成分を結ぶ辺だけを追加しながら、頂点間距離や各成分の直径を求める。",
+    "statement": "初めは辺がない無向グラフに、非負長の辺を追加する操作が与えられる。異なる成分を結ぶ辺だけを追加しながら、頂点間距離や各成分の直径を求める。",
+    "how": "成分を結合するとき、小さい側だけを付け直して二分累乗の表を更新する。新しい直径は旧直径二つと、追加した辺を通る最長パスの最大値。",
+    "search_how": "道路を一本ずつ建設する。建設済みの道路では閉路ができないとき、同じ成分の二地点間の距離や、成分内で最も離れた二地点を問い合わせる。",
+    "tags": "増分 森 辺追加 直径 最遠点 パス順位 incremental weighted forest link only diameter distance kth dynamic tree merge small to large",
+    "cost": "初期化と全追加の合計 O(Nlog^2(N+2)+Qlog(N+2))、各クエリ O(log(N+2))、領域 O(Nlog(N+2))。",
+    "cost_parts": [
+      {
+        "text": "初期化と全追加の合計 "
+      },
+      {
+        "text": "O(Nlog^2(N+2)+Qlog(N+2))",
+        "tex": "O(N\\log^2(N+2)+Q\\log(N+2))"
+      },
+      {
+        "text": "、各クエリ "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/StaticRangeDistinctValueIndex.hpp": {
+    "problem": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "how": "各値の最初の区間内出現を直前出現位置で判定する。値で分ける木の各節点に圧縮順位表を持つ。",
+    "cost": "順位・値域内の種類数 O(L_N L_σ)、全種類数 O(L_N)",
+    "tags": "区間の異なる第k値 重複除去 区間の種類数 値域ごとの種類数 値の順位 初出位置 distinct kth smallest unique value range distinct rank distinct rectangle sparse wavelet rank Static Range Count Distinct",
+    "summary": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "given": [
+      "静的な符号付き整数列、照会範囲、必要なら順位または値域。"
+    ],
+    "find": [
+      "区間内の値の種類数、値域に限った種類数、または第 k 値と区間内の最初の添字。"
+    ],
+    "constraints": [
+      "L_N=log(N+1)、L_σ=log(σ+1)、σ は列全体の異なる値の数。順位は重複を数えない。"
+    ],
+    "statement": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "cost_parts": [
+      {
+        "text": "順位・値域内の種類数 "
+      },
+      {
+        "text": "O(L_N L_σ)",
+        "tex": "\\mathrm{O}(L_NL_\\sigma)"
+      },
+      {
+        "text": "、全種類数 "
+      },
+      {
+        "text": "O(L_N)",
+        "tex": "\\mathrm{O}(L_N)"
+      }
+    ]
+  },
+  "daily/math/SmallPrimeStirling.hpp": {
+    "problem": "小さい素数を法とする大きな Stirling 数",
+    "statement": "固定の小さな素数 p と非常に大きい n,k に対して、符号付き・符号なし第1種または第2種 Stirling 数の剰余を求める。",
+    "how": "標数 p の周期ブロックで生成関数を分け、小さな係数表と Lucas の定理を使う。",
+    "search_how": "SmallPrimeStirling(p,tables,max_cells) / signed_first(n,k) / unsigned_first(n,k) / second(n,k) / small p large n Stirling / Lucas theorem",
+    "tags": "Stirling スターリング数 第1種 第2種 小素数 大きい n Lucas 下降階乗",
+    "cost": "前計算・空間 O(p²)、各クエリ O(1+log_p(n+1))",
+    "cost_parts": [
+      {
+        "text": "前計算・空間 "
+      },
+      {
+        "text": "O(p²)",
+        "tex": "O(p^2)"
+      },
+      {
+        "text": "、各クエリ "
+      },
+      {
+        "text": "O(1+log_p(n+1))",
+        "tex": "O(1+\\log_p(n+1))"
+      }
+    ],
+    "examples": {
+      "stirling_number_of_the_first_kind_small_p_large_n": "verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp",
+      "stirling_number_of_the_second_kind_small_p_large_n": "verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp"
+    }
+  },
+  "daily/graph/KDistinctWalkDistances.hpp": {
+    "problem": "非負長の有向辺を持つグラフ、始点、整数 $K$ が与えられる。各頂点へ到達する歩道の長さを重複なしで並べ、小さい方から高々 $K$ 個求める。",
+    "statement": "非負長の有向辺を持つグラフ、始点、整数 $K$ が与えられる。各頂点へ到達する歩道の長さを重複なしで並べ、小さい方から高々 $K$ 個求める。",
+    "how": "Dijkstra 法を拡張し、各頂点で異なる距離を高々 $K$ 個確定する。ある接頭歩道に異なる短い長さが既に $K$ 個あれば、同じ接尾歩道を付けた結果も順位の対象外になる。",
+    "search_how": "最短距離と、それより厳密に長い次の距離を求める。最短経路が複数あっても、同じ距離は一度だけ数える。長さ 0 の閉路があっても、距離の順位は変わらない。",
+    "tags": "第2最短距離 相異なる長さ ゼロ閉路 distinct walk lengths second shortest strict distance distinct k shortest values",
+    "cost": "時間 O(N+M+KMlog(KM+2))、構築領域 O(N+M+KN+KM)、保持領域 O(N+KN)、復元 O(L)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+KMlog(KM+2))",
+        "tex": "O(N+M+KM\\log(KM+2))"
+      },
+      {
+        "text": "、構築領域 "
+      },
+      {
+        "text": "O(N+M+KN+KM)",
+        "tex": "O(N+M+KN+KM)"
+      },
+      {
+        "text": "、保持領域 "
+      },
+      {
+        "text": "O(N+KN)",
+        "tex": "O(N+KN)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/DiskPolygonMoments.hpp": {
+    "problem": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。",
+    "statement": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。",
+    "how": "多角形の辺を円周との交点で分け、円盤中心を軸にした符号付き三角形・扇形の積分を合計する。",
+    "search_how": "円で切り抜いた多角形の面積だけでなく重心や二次モーメントを求める。",
+    "tags": "円盤 多角形 共通部分 重心 面積モーメント 円クリップ disk polygon intersection centroid second moment",
+    "cost": "時間 O(N)、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。"
+      }
+    ]
+  },
+  "daily/graph/HypergraphDerivation.hpp": {
+    "problem": "各規則の出力頂点、必要な前提頂点の列、非負の規則費用が与えられる。全ての前提を満たして規則を適用するとき、各頂点を得る最小費用を求める。",
+    "statement": "各規則の出力頂点、必要な前提頂点の列、非負の規則費用が与えられる。全ての前提を満たして規則を適用するとき、各頂点を得る最小費用を求める。",
+    "how": "最小費用が確定した頂点から、その頂点を前提とする規則の未確定数を減らす。全ての前提が確定した規則だけを優先キューに追加する。",
+    "search_how": "素材を全て用意して製品を作る。素材調達や作り方には選択肢があり、規則の依存関係に閉路があっても、有限の手順で作れる製品とその最小費用を求める。前提を並行処理した場合の完了時刻も扱う。",
+    "tags": "依存関係 AND OR 超辺 ハイパーグラフ レシピ 導出 Knuth Dijkstra hypergraph derivation crafting AND OR shortest path",
+    "cost": "時間 O(N+P+Mlog(M+2))、領域 O(N+P+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+P+Mlog(M+2))",
+        "tex": "O(N+P+M\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+P+M)",
+        "tex": "O(N+P+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineSubarrayMultisetRelations.hpp": {
+    "problem": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "how": "四次元 Mo で二つの区間を動かし、値ごとの個数を維持して、最初の相違を階層ビット集合で取得する。",
+    "cost": "Mo の各端点移動・差の取得 O(1+log₆₄(K+1))",
+    "tags": "二つの区間比較 部分配列の並べ替え 同じ多重集合 ハッシュなし 集合の等価 包含 共通部分 対称差 相違位置 ABC367 F Rearrange Query exact subarray multiset equality count intersection union subset difference four dimensional Mo",
+    "summary": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "given": [
+      "二つの静的な整数列と、各列から区間を一つ指定するオフライン照会。"
+    ],
+    "find": [
+      "集合・多重集合の共通部分と和集合の大きさ、包含・等価、個数や存在が異なる最小の値。"
+    ],
+    "constraints": [
+      "範囲は半開区間。K は異なる値の数。二列の長さが異なってもよい。"
+    ],
+    "statement": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "cost_parts": [
+      {
+        "text": "Mo の各端点移動・差の取得 "
+      },
+      {
+        "text": "O(1+log₆₄(K+1))",
+        "tex": "\\mathrm{O}(1+\\log_{64}(K+1))"
       }
     ]
   }

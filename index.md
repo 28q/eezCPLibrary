@@ -119,6 +119,10 @@ data:
       title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
         \u3092\u6570\u3048\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/OfflineSubarrayMultisetRelations.hpp
+      title: "\u4E8C\u3064\u306E\u533A\u9593\u306E\u96C6\u5408\u30FB\u591A\u91CD\u96C6\
+        \u5408\u3092\u53B3\u5BC6\u306B\u6BD4\u8F03\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/PairXorOrder.hpp
       title: "\u5168\u4F4D\u7F6E\u30DA\u30A2\u306E XOR \u306E\u9806\u4F4D\u30FB\u7D44\
         \u6570\u30FB\u7AEF\u70B9"
@@ -623,6 +627,10 @@ data:
       title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u533A\u9593\u306E\u512A\u5148\u5EA6\
         \u9806\u4F4D"
     - icon: ':warning:'
+      path: daily/data-structure/StaticRangeDistinctValueIndex.hpp
+      title: "\u533A\u9593\u5185\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570\u30FB\
+        \u9806\u4F4D"
+    - icon: ':warning:'
       path: daily/data-structure/StaticRangeXorBasis.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\u5E95"
     - icon: ':heavy_check_mark:'
@@ -791,6 +799,9 @@ data:
       title: daily/ntt998.hpp
   - name: daily/fps
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/fps/BivariateSeriesInverse.hpp
+      title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
     - icon: ':heavy_check_mark:'
       path: daily/fps/ConsecutiveSampleShift.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
@@ -961,6 +972,10 @@ data:
       path: daily/geometry/DiscreteFrechet.hpp
       title: "\u6298\u308C\u7DDA\u306E\u96E2\u6563\u30D5\u30EC\u30B7\u30A7\u8DDD\u96E2\
         \u3068\u5BFE\u5FDC"
+    - icon: ':warning:'
+      path: daily/geometry/DiskPolygonMoments.hpp
+      title: "\u5186\u76E4\u3068\u591A\u89D2\u5F62\u306E\u5171\u901A\u90E8\u5206\u306E\
+        \u9762\u7A4D\u30FB\u91CD\u5FC3\u30FB\u4E8C\u6B21\u30E2\u30FC\u30E1\u30F3\u30C8"
     - icon: ':warning:'
       path: daily/geometry/DiskRangeAddPoints.hpp
       title: "\u56FA\u5B9A\u70B9\u96C6\u5408\u3078\u306E\u5186\u677F\u4E00\u62EC\u52A0\
@@ -1420,6 +1435,10 @@ data:
       path: daily/graph/GraphGameRetrograde.hpp
       title: "\u6709\u5411\u30B2\u30FC\u30E0\u30B0\u30E9\u30D5\u306E\u52DD\u6557\u3068\
         \u624B\u6570"
+    - icon: ':warning:'
+      path: daily/graph/HypergraphDerivation.hpp
+      title: "\u8907\u6570\u306E\u524D\u63D0\u3092\u6301\u3064\u898F\u5247\u306E\u6700\
+        \u5C0F\u5C0E\u51FA\u8CBB\u7528 (HypergraphDerivation)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IncrementalBridgeForest.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
@@ -1445,6 +1464,10 @@ data:
     - icon: ':warning:'
       path: daily/graph/KCoreDecomposition.hpp
       title: "k-core \u3068\u9000\u5316\u9806\u5E8F"
+    - icon: ':warning:'
+      path: daily/graph/KDistinctWalkDistances.hpp
+      title: "\u76F8\u7570\u306A\u308B\u6B69\u9053\u9577\u306E\u5C0F\u3055\u3044\u65B9\
+        \u304B\u3089 K \u500B (KDistinctWalkDistances)"
     - icon: ':warning:'
       path: daily/graph/KShortestSimplePaths.hpp
       title: "\u77ED\u3044\u9806\u306B K \u672C\u306E\u9802\u70B9\u5358\u7D14\u30D1\
@@ -2030,6 +2053,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/SignedDecimalInteger.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
+    - icon: ':heavy_check_mark:'
+      path: daily/math/SmallPrimeStirling.hpp
+      title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
+        \u306A Stirling \u6570"
     - icon: ':warning:'
       path: daily/math/SmoothNumberIndex.hpp
       title: "\u6307\u5B9A\u7D20\u56E0\u6570\u3060\u3051\u304B\u3089\u306A\u308B\u6574\
@@ -2385,6 +2412,10 @@ data:
       title: "\u9577\u3055\u6307\u5B9A\u306E\u8F9E\u66F8\u9806\u6700\u5C0F\u30FB\u6700\
         \u5927\u90E8\u5206\u5217"
     - icon: ':warning:'
+      path: daily/string/LexicographicWithinAdjacentSwaps.hpp
+      title: "\u96A3\u63A5\u4EA4\u63DB\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u8F9E\
+        \u66F8\u9806\u6700\u5C0F\u5316"
+    - icon: ':warning:'
       path: daily/string/LongestBudgetAlignment.hpp
       title: "\u4E0D\u4E00\u81F4\u8CBB\u7528\u304C\u4E0A\u9650\u4EE5\u5185\u306E\u6700\
         \u9577\u5BFE\u5FDC\u533A\u9593"
@@ -2680,6 +2711,10 @@ data:
       title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042\
         \u308B\u9802\u70B9 (EqualDistanceTreeVertices)"
     - icon: ':warning:'
+      path: daily/tree/EulerTourForest.hpp
+      title: "\u8FBA\u306E\u5909\u66F4\u306B\u5BFE\u5FDC\u3059\u308B\u68EE\u306E\u90E8\
+        \u5206\u6728\u52A0\u7B97\u30FB\u7DCF\u548C (EulerTourForest)"
+    - icon: ':warning:'
       path: daily/tree/ForestLabeling.hpp
       title: "\u68EE\u306E\u30E9\u30D9\u30EB\u5272\u5F53\u3068\u56FA\u5B9A\u30E9\u30D9\
         \u30EB\u5225\u306E\u6700\u5C0F\u8CBB\u7528 (ForestLabeling)"
@@ -2694,6 +2729,10 @@ data:
       path: daily/tree/IncreasingTreeLabelings.hpp
       title: "\u5168\u3066\u306E\u6839\u3067\u306E\u5358\u8ABF\u5897\u52A0\u30E9\u30D9\
         \u30EB\u4ED8\u3051\u6570 (IncreasingTreeLabelings)"
+    - icon: ':warning:'
+      path: daily/tree/IncrementalWeightedForest.hpp
+      title: "\u8FBA\u8FFD\u52A0\u3067\u6210\u9577\u3059\u308B\u68EE\u306E\u8DDD\u96E2\
+        \u3068\u76F4\u5F84 (IncrementalWeightedForest)"
     - icon: ':warning:'
       path: daily/tree/LinkCutPathFold.hpp
       title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u304C\u3067\u304D\u308B\u68EE\
@@ -3427,6 +3466,9 @@ data:
       path: tests/daily_bipartite_tools.cpp
       title: tests/daily_bipartite_tools.cpp
     - icon: ':warning:'
+      path: tests/daily_bivariate_series_inverse.cpp
+      title: tests/daily_bivariate_series_inverse.cpp
+    - icon: ':warning:'
       path: tests/daily_bounded_counter_transition_index.cpp
       title: tests/daily_bounded_counter_transition_index.cpp
     - icon: ':warning:'
@@ -3535,6 +3577,9 @@ data:
       path: tests/daily_directed_strong_bridges.cpp
       title: tests/daily_directed_strong_bridges.cpp
     - icon: ':warning:'
+      path: tests/daily_disk_polygon_moments.cpp
+      title: tests/daily_disk_polygon_moments.cpp
+    - icon: ':warning:'
       path: tests/daily_disk_range_add_points.cpp
       title: tests/daily_disk_range_add_points.cpp
     - icon: ':warning:'
@@ -3606,6 +3651,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_equal_distance_tree_vertices.cpp
       title: tests/daily_equal_distance_tree_vertices.cpp
+    - icon: ':warning:'
+      path: tests/daily_euler_tour_forest.cpp
+      title: tests/daily_euler_tour_forest.cpp
     - icon: ':warning:'
       path: tests/daily_exact_binary64_sum.cpp
       title: tests/daily_exact_binary64_sum.cpp
@@ -3703,11 +3751,17 @@ data:
       path: tests/daily_grid_and_lattice.cpp
       title: tests/daily_grid_and_lattice.cpp
     - icon: ':warning:'
+      path: tests/daily_hypergraph_derivation.cpp
+      title: tests/daily_hypergraph_derivation.cpp
+    - icon: ':warning:'
       path: tests/daily_increasing_tree_labelings.cpp
       title: tests/daily_increasing_tree_labelings.cpp
     - icon: ':warning:'
       path: tests/daily_incremental_reachability.cpp
       title: tests/daily_incremental_reachability.cpp
+    - icon: ':warning:'
+      path: tests/daily_incremental_weighted_forest.cpp
+      title: tests/daily_incremental_weighted_forest.cpp
     - icon: ':warning:'
       path: tests/daily_indexed_linked_list.cpp
       title: tests/daily_indexed_linked_list.cpp
@@ -3730,6 +3784,9 @@ data:
       path: tests/daily_inversion_class_permutations.cpp
       title: tests/daily_inversion_class_permutations.cpp
     - icon: ':warning:'
+      path: tests/daily_k_distinct_walk_distances.cpp
+      title: tests/daily_k_distinct_walk_distances.cpp
+    - icon: ':warning:'
       path: tests/daily_key_versions_and_stabbing.cpp
       title: tests/daily_key_versions_and_stabbing.cpp
     - icon: ':warning:'
@@ -3744,6 +3801,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_lehmer_prime_counter.cpp
       title: tests/daily_lehmer_prime_counter.cpp
+    - icon: ':warning:'
+      path: tests/daily_lexicographic_within_adjacent_swaps.cpp
+      title: tests/daily_lexicographic_within_adjacent_swaps.cpp
     - icon: ':warning:'
       path: tests/daily_link_cut_path_fold.cpp
       title: tests/daily_link_cut_path_fold.cpp
@@ -3834,6 +3894,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_offline_subarray_aggregate_bands.cpp
       title: tests/daily_offline_subarray_aggregate_bands.cpp
+    - icon: ':warning:'
+      path: tests/daily_offline_subarray_multiset_relations.cpp
+      title: tests/daily_offline_subarray_multiset_relations.cpp
     - icon: ':warning:'
       path: tests/daily_offline_toolkit.cpp
       title: tests/daily_offline_toolkit.cpp
@@ -4045,6 +4108,9 @@ data:
       path: tests/daily_small_budget_vertex_cover.cpp
       title: tests/daily_small_budget_vertex_cover.cpp
     - icon: ':warning:'
+      path: tests/daily_small_prime_stirling.cpp
+      title: tests/daily_small_prime_stirling.cpp
+    - icon: ':warning:'
       path: tests/daily_small_terminal_steiner_forest.cpp
       title: tests/daily_small_terminal_steiner_forest.cpp
     - icon: ':warning:'
@@ -4077,6 +4143,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
+    - icon: ':warning:'
+      path: tests/daily_static_range_distinct_value_index.cpp
+      title: tests/daily_static_range_distinct_value_index.cpp
     - icon: ':warning:'
       path: tests/daily_static_tree_path_xor_basis.cpp
       title: tests/daily_static_tree_path_xor_basis.cpp
@@ -5013,6 +5082,9 @@ data:
       path: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
       title: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5401,6 +5473,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
+      title: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
+      title: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp

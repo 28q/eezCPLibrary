@@ -162,9 +162,10 @@ title: "\u8272\u3092\u9664\u5916\u3059\u308B\u6700\u8FD1\u70B9\u3068\u7570\u8272
 ## API
 
 - `ColoredNearestNeighbors(sites)`：`Site{point,color}` の列。座標の絶対値は $10^9$ 以下。色は任意の符号付き64ビット整数で、同じ座標の点も別々に数える。
-- `nearest_other(point,excluded)`：指定色を除いた最近点。 `nearest_other(id)` は入力点の位置と色を使用する。
+- `nearest_other(point,excluded)`：指定色を除いた最近点。 `nearest_other(id)` は入力点の位置と色を使用する。どちらも `Neighbor{id,squared_distance}` を返す。
+  IDは0始まり。範囲外のIDや点の座標は `std::out_of_range`。座標制約は登録点だけでなく照会点にも適用。
 - `closest_pair()`：色の異なる入力点対と平方距離。距離が同じ場合は最近点では入力番号、点対では昇順にした入力番号の組が辞書順最小のものを返す。
-- 条件を満たす点や組がなければ `nullopt`。距離計算は整数で、結果は平方距離。
+- 条件を満たす点や組がなければ `nullopt`。距離計算は整数で、結果はユークリッド距離の2乗を表す `int64_t`。異色で同座標の点対は距離0になる。
 
 ~~~cpp
 #include "daily/geometry/ColoredNearestNeighbors.hpp"

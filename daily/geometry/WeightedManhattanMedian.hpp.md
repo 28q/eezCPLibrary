@@ -90,12 +90,12 @@ title: "\u91CD\u307F\u4ED8\u304D\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2
 
 - `eez::daily::planar::weighted_manhattan_median(points,bounds)`：
   `WeightedManhattanPoint{x,y,weight}` の列と
-  `ManhattanMedianBox{min_x,max_x,min_y,max_y}` を渡す。端点はいずれも両側を含む。
+  `ManhattanMedianBox{min_x,max_x,min_y,max_y}` を渡す。点・端点の座標は `int64_t`、重みは `uint64_t`。端点はいずれも両側を含む。
 - 結果の `minimizers` は、目的関数を最小化するすべての整数座標を含む長方形。
   `bounds` を省略すると、両座標は `int64_t` の全範囲を取れる。
 - 結果の `cost` は最小距離和。値が `uint64_t` に収まらない場合は `nullopt` だが、
-  `minimizers` はその場合も厳密。
-- 空の点列と全重みが 0 の場合、最適解は指定範囲の全体で距離和は 0。
+  `minimizers` はその場合も厳密。最小距離和が表現可能かどうかの判定は厳密で、ちょうど `UINT64_MAX` の距離和は値として返す。
+- 空の点列、または全重みが0の場合、最適解は指定範囲の全体で距離和は 0。
   範囲の上下が逆なら `invalid_argument`、重み和が `uint64_t` を超える場合は `overflow_error`。
 
 ## 計算量

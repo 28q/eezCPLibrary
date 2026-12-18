@@ -21,6 +21,9 @@ data:
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
   - icon: ':warning:'
+    path: tests/daily_bivariate_series_inverse.cpp
+    title: tests/daily_bivariate_series_inverse.cpp
+  - icon: ':warning:'
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   - icon: ':warning:'
@@ -211,6 +214,7 @@ data:
   - tests/daily_cauchy_linear_system.cpp
   - tests/daily_cyclotomic_polynomial.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_bivariate_series_inverse.cpp
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp

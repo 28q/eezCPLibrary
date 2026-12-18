@@ -282,15 +282,15 @@ title: "\u4F9B\u7D66\u91CF\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700
 
 ## API
 
-- `DynamicTreeTransport(supply,edges,root=0,block_size=0)`: 正の供給量は送り出し、負は受け取り。全体の和は 0。無向木の各辺には非負の単位輸送費 `TreeLengthEdge::length` を指定する。
-- `transfer(u,v,delta)`: `supply[u] += delta`、`supply[v] -= delta`。`cost()` は最小輸送費、`edge_flow(id)` は元の入力辺 `u→v` を正とした正味流量。
-- 辺単価の合計を `L` とする。`L <= LLONG_MAX/8`、供給量の絶対値合計は `supply_budget() == (LLONG_MAX/8) / max(1,L)` 以下。上限を超える更新は例外になり、状態を変えない。
-- `block_size=0` は概ね頂点数の平方根。辺容量の制約や辺集合の変更は扱わない。
+- `DynamicTreeTransport(supply,edges,root=0,block_size=0)`: 頂点数は `supply.size()`。正の供給量は送り出し、負は受け取り。全体の和は 0。無向木の各辺には非負の単位輸送費 `TreeLengthEdge::length` を指定する。
+- `transfer(u,v,delta)`: `supply[u] += delta`、`supply[v] -= delta`。`cost()` は最小輸送費、`edge_flow(id)` は入力順・$0$ 始まりの辺 ID に対し、元の入力辺 `u→v` を正とする正味流量。`delta=0` または $u=v$ なら変更しないが、端点は検査する。
+- 辺単価の合計を `L` とする。`L <= LLONG_MAX/8`、供給量の絶対値合計は `supply_budget() == (LLONG_MAX/8) / max(1,L)` 以下。初期状態と更新後の両方に適用する。更新で超えるなら `std::overflow_error` になり、状態を変えない。
+- `block_size=0` は $\max(1,\lceil\sqrt N\rceil)$ を選ぶ。負の幅は `std::invalid_argument`。辺容量の制約や辺集合の変更は扱わない。
 
 ## 計算量
 
-構築 $O(N\log(B+2))$、更新 $O((N/B+B\log(N+2))\log(B+2))$、取得 $O(1)$、領域 $O(N)$。
-$N$ は頂点数、$B$ は有効なブロック幅。 C++20、AVX2 不要です。
+非空木の頂点数を $N$、実際に使うブロックの最大要素数を $B$（指定幅と $N$ の小さい方）とする。
+構築 $O(N\log(B+1))$、更新 $O((\lceil N/B\rceil+B\log(N+1))\log(B+1))$、取得 $O(1)$、領域 $O(N)$。空木では初期化・費用取得は定数時間。
 
 木では各辺を切った片側の供給量の和が、その辺の正味流量になる。二点の供給変更はパス上の流量の範囲加算なので、heavy-light 分解とブロックで絶対値の重み付き和を保つ。
 

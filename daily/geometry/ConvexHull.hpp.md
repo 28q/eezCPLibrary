@@ -22,6 +22,9 @@ data:
     path: tests/daily_convex_translation_contact.cpp
     title: tests/daily_convex_translation_contact.cpp
   - icon: ':warning:'
+    path: tests/daily_disk_polygon_moments.cpp
+    title: tests/daily_disk_polygon_moments.cpp
+  - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
   - icon: ':warning:'
@@ -110,6 +113,7 @@ data:
   - tests/daily_convex_area_chord.cpp
   - tests/daily_convex_translation_contact.cpp
   - tests/daily_convex_and_boundary.cpp
+  - tests/daily_disk_polygon_moments.cpp
   - tests/daily_polygon_algorithms.cpp
   - tests/daily_geometry_checks.cpp
   timestamp: '2026-12-19 00:27:38+09:00'

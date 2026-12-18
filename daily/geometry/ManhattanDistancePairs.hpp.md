@@ -159,9 +159,9 @@ title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u304C\u95BE\u5024\u4EE5
 ## API
 
 - `ManhattanDistancePairs(points)`：`Point{x,y}` の列。異なる入力番号の順序なし組を数える。同座標でも別の入力なら距離0の対になる。
-- `pairs()`：全点対数。`count_at_most(radius)`：距離が `radius` 以下の点対数。
-- `kth(k)`：0始まり順位 $k$ の距離。範囲外なら `nullopt`。
-- 入力の座標は絶対値 $2^{62}-1$ 以下。距離・順位・個数は符号なし64ビット。全点対数が型に収まらなければ例外。
+- `pairs()`：全点対数。`count_at_most(radius)`：距離が `radius` 以下の点対数。閾値が点集合の直径以上なら、全件数を直ちに返す。
+- `kth(k)`：0始まり順位 $k$ の距離。同じ距離でも異なる点対なら順位上は別の項目。範囲外（点が0個または1個の場合を含む）は `nullopt`。
+- 入力の座標は絶対値 $2^{62}-1$ 以下。距離・順位・個数は符号なし64ビット。座標が範囲外なら `std::out_of_range`、全点対数が型に収まらなければ `std::length_error`。
 
 ~~~cpp
 #include "daily/geometry/ManhattanDistancePairs.hpp"

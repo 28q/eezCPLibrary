@@ -6,6 +6,9 @@ data:
     title: "\u76F4\u7DDA\u30FB\u7DDA\u5206\u3078\u306E\u5C04\u5F71\u3068\u8DDD\u96E2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/daily_disk_polygon_moments.cpp
+    title: tests/daily_disk_polygon_moments.cpp
+  - icon: ':warning:'
     path: tests/daily_polygon_mass_properties.cpp
     title: tests/daily_polygon_mass_properties.cpp
   _extendedVerifiedWith: []
@@ -115,6 +118,7 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonMassProperties.hpp
   requiredBy:
+  - tests/daily_disk_polygon_moments.cpp
   - tests/daily_polygon_mass_properties.cpp
   timestamp: '2026-12-19 03:44:27+09:00'
   verificationStatus: LIBRARY_NO_TESTS

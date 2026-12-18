@@ -129,8 +129,8 @@ title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9
 
 - `ScheduledEarliestArrival(n,trips)`: `ScheduledTrip{from,to,departure,arrival}` の列を前処理する。
 - `earliest_from(source,start_time)`: 各地点への最早到着を表す `Paths` を返す。時刻は符号付き 64 ビット、`departure <= arrival`。
-- `arrival(v)` は最早到着の optional。`arrivals()` は全地点の optional 時刻列への const 参照。`itinerary(v)` は一つの最早経路を、時系列の入力便 ID の列で返す。
-  Paths は結果と復元情報を所有する。前計算オブジェクトの破棄後も使えるが、arrivals の参照自体は Paths に従う。
+- `arrival(v)` は最早到着の optional。`arrivals()` は全地点の optional 時刻列への const 参照。`itinerary(v)` は一つの最早経路を、時系列の $0$ 始まりの入力便 ID 列で返す。範囲外の地点は `arrival`・`itinerary` とも例外。
+  Paths は結果と復元情報を所有する。前計算オブジェクトの破棄後も使える。`arrivals()` は `Paths` 内部への参照なので、その一時オブジェクトの寿命を越えて保持しない。
 - 待機および到着時刻と同時刻の乗継を許す。乗継の最低時間は $0$。到達不能な地点については時刻・便列とも `nullopt`。符号付き64ビットの最小・最大時刻も有効で、時刻に番兵値は使わない。
 - 出発地点の最早到着は開始時刻で、便列は空。最早の旅程が複数あるとき、そのどれを返すかは未規定。
 
@@ -138,8 +138,9 @@ title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9
 
 ## 計算量
 
-構築 $O(N+M\log(M+2))$、検索 $O(N+P\log(M+2))$、領域 $O(N+M)$、経路復元 $O(L)$。
-$N$ は地点数、$M$ は便数、$P$ は便がある異なる有向地点対の数、$L$ は経路の便数です。 C++20、AVX2 不要です。
+地点数 $N$、便数 $M$ に対し構築 $O(1+N+M\log(M+1))$、保持領域 $O(1+N+M)$。
+検索で到達済み地点から調べる有向地点対の集合を $A$、その対 $a$ の便数を $m_a$、キューへの到着時刻の登録回数（開始地点を含む）を $S$ とすると、時間 $O(N+\sum_{a\in A}\log(m_a+1)+S\log(S+1))$、一時領域 $O(N+S)$。$S\le |A|+1$。
+結果が持つ領域は $O(N)$、長さ $L$ の経路復元は $O(L+1)$。
 
 同じ向きの停留所の組ごとに出発時刻でソートし、各接尾区間から最も早く着く便を取得する。早く着くほど後の選択肢が減らないので Dijkstra 法で到着が確定する。
 

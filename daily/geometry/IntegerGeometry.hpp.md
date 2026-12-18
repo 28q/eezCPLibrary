@@ -191,6 +191,9 @@ data:
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
   - icon: ':warning:'
+    path: tests/daily_disk_polygon_moments.cpp
+    title: tests/daily_disk_polygon_moments.cpp
+  - icon: ':warning:'
     path: tests/daily_disk_range_add_points.cpp
     title: tests/daily_disk_range_add_points.cpp
   - icon: ':warning:'
@@ -392,6 +395,7 @@ data:
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_orthogonal_polygon_nesting.cpp
   - tests/daily_regions_and_alignment.cpp
+  - tests/daily_disk_polygon_moments.cpp
   - tests/daily_polygon_algorithms.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_collinear_triple_count.cpp
