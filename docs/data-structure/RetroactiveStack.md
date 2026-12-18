@@ -3,17 +3,17 @@ title: 過去の操作を変更できるスタック
 documentation_of: ../../daily/data-structure/RetroactiveStack.hpp
 ---
 
-固定長の操作列の各時刻に push、pop、または何もしない操作が置かれる。
+各時刻に push・pop・空操作のいずれかを置く固定長の操作列が与えられる。
 過去の操作を書き換えながら、任意の時刻まで実行した後に残る要素数と
 上から $k$ 番目の要素を求める。
 
 ## API
 
 - `RetroactiveStack<T>(slots)`：すべての時刻を何もしない操作として初期化。
-- `set_push(i,x)`、`set_pop(i)`、`clear(i)`：時刻 $i$ の操作を置き換える。再生時にスタックが空なら、その時点の pop は効果がありません。
+- `set_push(i,x)`、`set_pop(i)`、`clear(i)`：時刻 $i$ の操作を置き換える。一つの時刻に操作は一つだけなので、元から操作があっても上書きできる。再生時にスタックが空なら、その時点の pop は何も取り除かない。
   pop の操作自体は残るので、後からそれより前に push を追加すると有効になることがあります。
 - `size(t)`：操作 $[0,t)$ を順番に適用した後のサイズ。時刻 $t$ の操作はまだ含みません。`t=slots` なら全操作を適用します。
-- `kth(t,k=0)`：上から $k$ 番目の値。上端を $0$ とし、存在しない場合は `nullopt`。
+- `kth(t,k=0)`：上から $k$ 番目の値。上端を $0$ とし、存在しない場合は `nullopt`。返す値はコピー。値が重複しても `kth_slot` で元の push を区別できる。
 - `kth_slot(t,k)`：同じ要素を push した時刻を `optional<size_t>` で返します。該当なしは `nullopt`。
   更新時刻は $0$ 以上 `slots` 未満、照会境界は `slots` 以下で、範囲外は `std::out_of_range`。
 
@@ -23,5 +23,5 @@ documentation_of: ../../daily/data-structure/RetroactiveStack.hpp
 
 ## 計算量
 
-$N$ 時刻について初期化・領域 $O(N)$、各操作 $O(1+\log(N+1))$。
+$N$ 時刻について初期化・領域 $O(N+1)$、各操作 $O(1+\log(N+1))$。空の接頭区間 $t=0$ の照会は定数時間。
 値のコピーを定数時間とする。

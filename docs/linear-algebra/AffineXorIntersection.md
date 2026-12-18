@@ -1,21 +1,22 @@
 ---
 title: XOR アフィン空間の共通部分と分離証明
-documentation_of: //daily/linear-algebra/AffineXorIntersection.hpp
+documentation_of: ../../daily/linear-algebra/AffineXorIntersection.hpp
 ---
 
-固定した2つの XOR 線形空間 U、V に対して、原点のずらし方を変えながら
-`(a XOR U) ∩ (b XOR V)` を調べます。共通部分が空なら、そのことを検証できるパリティマスクを返します。
+## 問題
+
+2つの固定した XOR 線形空間 $U,V$ と、それぞれの移動量 $a,b$ に対して、移動後の共通部分を求める。共通部分が空なら、そのことを検証できるパリティマスクを返す。
 
 ## API
 
 `eez::daily::AffineXorIntersection<Word>(generators_u, generators_v)` を構築します。
 生成元は `std::span<const Word>` です。Word は8・16・32・64ビットの符号なし整数で、既定は `uint64_t` です。
-線型従属・重複・ゼロを含む生成元列も使えます。
+線形従属・重複・ゼロを含む生成元列も使えます。生成元列が空なら、対応する空間はゼロだけを含みます。
 
 - `directions()`：共通の方向空間 U∩V の線型独立な基底を読み取り専用 span で返します。
   基底の各要素は最上位のセットビットの位置が異なります。span は索引の生存中だけ有効です。
 - `query(a,b)`：`std::variant<Hit, Disjoint>` を返します。
-  - `Hit{origin}`：共通部分中の1点。共通部分の全体は origin と U∩V の要素との XOR です。
+  - `Hit{origin}`：共通部分中の1点。共通部分の全体は `origin` と $U\cap V$ の要素との XOR です。共通方向の基底が空なら、共通部分はこの1点だけ。
   - `Disjoint{parity_mask}`：U、V の全ての生成元 g に対して
     `popcount(parity_mask & g)` は偶数、`popcount(parity_mask & (a^b))` は奇数です。
     従って、2つのアフィン空間はこのパリティの値で分離されています。

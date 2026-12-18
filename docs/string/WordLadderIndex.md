@@ -10,9 +10,9 @@ documentation_of: ../../daily/string/WordLadderIndex.hpp
 
 ## API
 
-- `eez::daily::WordLadderIndex(words)`：同じバイト長の語を `span<const string_view>` で渡す。
-- `shortest_path(start,target)`：入力順のIDで始点と終点を指定する。最短経路のID列、到達不能なら `nullopt`。
-- 同じ内容の語は同じ頂点。始点と終点の内容が同じなら始点IDだけを返す。それ以外の途中の語には、その内容の最初のIDを使う。
+- `eez::daily::WordLadderIndex(words)`：同じバイト長の語を `span<const string_view>` で渡す。長さが揃わなければ `std::invalid_argument`。空の辞書も構築できる。
+- `shortest_path(start,target)`：0-indexed 入力IDで始点と終点を指定する。最短経路のID列、到達不能なら `std::nullopt`。IDが範囲外なら `std::out_of_range`。置換回数は成功時の返却列の長さから1を引いた値。
+- 同じ内容の語は同じ頂点。始点と終点の内容が同じなら始点IDだけを返す。内容が異なる始点・終点では指定したIDをそのまま使い、途中の語だけが、その内容の最初の入力IDになる。
 
 ~~~cpp
 #include "daily/string/WordLadderIndex.hpp"

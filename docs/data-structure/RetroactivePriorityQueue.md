@@ -8,11 +8,11 @@ documentation_of: ../../daily/data-structure/RetroactivePriorityQueue.hpp
 
 ## API
 
-- `RetroactivePriorityQueue<T,Less>(n,less)`：$0$ から $N-1$ の時刻をすべて空にする。既定では値の小さい順を優先する。
+- `RetroactivePriorityQueue<T,Less>(n,less)`：$0$ から $N-1$ の時刻をすべて空にする。既定では値の小さい順を優先する。比較器は狭義弱順序で const 呼び出し可能であること。
 - `insert_push(i,x)`、`insert_pop(i)`：空の時刻 $i$ に操作を追加する。
 - `erase(i)`：時刻 $i$ の操作を取り消す。
 - `size()`、`empty()`：全履歴を適用した後の要素数・空判定。
-- `top()`：最優先の `{slot,value}`。空なら `nullopt`。
+- `top()`：最優先の `{slot,value}`。空なら `nullopt`。値はコピーで、過去の候補を保存した結果は後から変更されない。
 - `survives(i)`：時刻 $i$ の push が履歴の最後まで残るか。pop・空スロット・消費済み push では false。`occupied(i)` はどの種類の操作でも置かれていれば真。
 - `slots()`：時刻の枠数。
 
@@ -23,8 +23,8 @@ documentation_of: ../../daily/data-structure/RetroactivePriorityQueue.hpp
 
 ## 計算量
 
-初期化・領域 $O(N)$、各履歴編集 $O(1+\log(N+1))$、最後の状態の照会 $O(1)$。
-値の比較・コピーを定数時間とする。時刻の数は `int` の範囲内。
+初期化・領域 $O(N+1)$、各履歴編集 $O(1+\log(N+1))$、最後の状態の照会 $O(1)$。
+値の比較・コピーを定数時間とする。時刻の数は `int` の範囲内。超過は `std::length_error`。時刻が $0$ 個なら有効な編集はなく、最終状態は常に空。
 
 ## 考え方
 

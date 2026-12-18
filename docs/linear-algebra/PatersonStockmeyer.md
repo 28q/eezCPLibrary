@@ -16,8 +16,8 @@ documentation_of: ../../daily/linear-algebra/PatersonStockmeyer.hpp
   上限がゼロ、またはブロック幅が上限を超える場合は std::invalid_argument。
 - `evaluate<Coef>(coefficients,zero,add_scaled)`:
   低次数から順に並べた係数列と加法単位元を受け取る。
-  add_scaled(acc,c,power) は acc に左からの積 c*power を加える。
-  係数が空なら zero、上限を超えれば std::length_error。
+  `add_scaled(acc,c,power)` は `acc` を更新し、左からの積 `c*power` を加える。コールバックには最後のブロックから渡し、同じブロック内では低次数から渡す。全体で次数の昇順にはならない。
+  係数が空ならコールバックを呼ばず `zero`、上限を超えれば `std::length_error`。
 - block_size() と capacity() は選んだブロック幅と係数数上限。
 
 積の結合律・加法への分配律、および左からの作用について
@@ -26,7 +26,7 @@ documentation_of: ../../daily/linear-algebra/PatersonStockmeyer.hpp
 
 ## 計算量
 
-ブロック幅 \\(B\\) で、前計算は高々 \\(B\\) 回の代数内の積、保存は \\(O(B)\\) 個の代数の元。
+ブロック幅 \\(B\\) で、前計算は、$B=1$ なら積0回、$B>1$ なら $B-2$ 回と、係数数上限が $B$ を超える場合の追加1回。保存は $O(B)$ 個の代数の元。
 係数数 \\(N>0\\) の照会一回で、代数内の積は正確に \\(\lfloor(N-1)/B\rfloor\\) 回、
 add_scaled は \\(N\\) 回。評価の追加領域は定数個の代数の元。
 

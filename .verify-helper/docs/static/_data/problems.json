@@ -208,38 +208,41 @@
   },
   "daily/data-structure/DynamicAntichain.hpp": {
     "problem": "上司と部下を同時に選ばず、評価点の合計を最大化したい",
-    "how": "親配列で固定森を指定する。set_weight は点更新、best_subtree は部分木内だけ、best_all は森全体。空の反鎖も可で、最適値だけを返す。",
-    "cost": "構築 O(N)、変更 O(log² N)、部分木 O(log N)、全体 O(1)",
+    "how": "部分木と森全体の最大反鎖値を更新する。空選択を許す。実行時に総和を検査しないので、選ばれない頂点も含めた正の重みの総和が常に long long に収まること。",
+    "cost": "構築・領域 O(N+1)、変更 O(log²(N+1))、部分木 O(log(N+1))（N≥1）、全体 O(1)。",
     "tags": "動的木DP 祖先 子孫 反鎖 木DP 動的DP",
     "statement": "根付き森と更新される頂点の得点に対し、祖先・子孫を同時に選ばない頂点集合の最大得点を求める。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "構築・領域 "
       },
       {
-        "text": "O(N)",
-        "tex": "\\mathrm{O}\\left(N\\right)"
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
       },
       {
         "text": "、変更 "
       },
       {
-        "text": "O(log² N)",
-        "tex": "\\mathrm{O}\\left(\\log ^{2} N\\right)"
+        "text": "O(log²(N+1))",
+        "tex": "O(\\log^2(N+1))"
       },
       {
         "text": "、部分木 "
       },
       {
-        "text": "O(log N)",
-        "tex": "\\mathrm{O}\\left(\\log  N\\right)"
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
       },
       {
-        "text": "、全体 "
+        "text": "（N≥1）、全体 "
       },
       {
         "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -1512,7 +1515,7 @@
   },
   "daily/linear-algebra/AffineXorIntersection.hpp": {
     "problem": "2 種類の XOR 操作でそれぞれ到達できる値に共通項はあるか",
-    "how": "操作マスクの集合を 2 組登録し、開始値を query に渡す。解があれば共通空間の方向も調べられる。",
+    "how": "共通の方向空間を前処理し、照会では共通原点か、両空間を分離するパリティマスクを返す。基底が空でも共通点が1点ある場合は区別する。",
     "cost": "ビット幅 W、マスク計 K 個で構築 O(W(K + 1))、照会 O(W)",
     "tags": "アフィン空間 XOR基底 GF2 線形基底",
     "examples": {
@@ -1538,7 +1541,7 @@
   },
   "daily/linear-algebra/AlternatingForm.hpp": {
     "problem": "交代行列の Pfaffian を符号込みで求めたい",
-    "how": "対角が 0 の交代行列を reduce_alternating_form に渡す。同時に階数も得られる。",
+    "how": "交代ブロックを順に消去してパフィアンとランクを求める。基底を要求した場合、変換行列でランク以降の列が根基の基底になる。",
     "cost": "n 次で O(n³) 回の体演算",
     "tags": "パフィアン 歪対称行列 標準形",
     "examples": {
@@ -2511,8 +2514,8 @@
   },
   "daily/tree/TreeDistanceConvolution.hpp": {
     "problem": "木で距離が d の頂点対の個数を全 d で求めたい",
-    "how": "a[u] を左因子、b[v] を右因子として距離別に加算する。両列を 1 にした個数集計に限り、正距離の順序なし対数は結果の半分。",
-    "cost": "単位辺、NTT 利用時 O(N log² N)、順序付き",
+    "how": "距離ごとに順序付き頂点対の a[u]×b[v] を集計する。積が非可換でも左因子を保てば使える。非空木で畳み込みを 2N−1 回呼び、空の木では呼ばない。",
+    "cost": "木処理 O(N log(N+1)) に畳み込みの累計を加える。各畳み込みが O(L log(L+1)) なら全体 O(N log²(N+1))。",
     "tags": "木の距離分布 重心分解 頂点対数 畳み込み",
     "examples": {
       "frequency_table_of_tree_distance": "verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp"
@@ -2520,14 +2523,28 @@
     "statement": "木に対し、頂点間の距離ごとに、その距離を持つ順序付き頂点対の個数を求める。",
     "cost_parts": [
       {
-        "text": "単位辺、NTT 利用時 "
+        "text": "木処理 "
       },
       {
-        "text": "O(N log² N)",
-        "tex": "\\mathrm{O}\\left(N \\log ^{2} N\\right)"
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
       },
       {
-        "text": "、順序付き"
+        "text": " に畳み込みの累計を加える。各畳み込みが "
+      },
+      {
+        "text": "O(L log(L+1))",
+        "tex": "O(L\\log(L+1))"
+      },
+      {
+        "text": " なら全体 "
+      },
+      {
+        "text": "O(N log²(N+1))",
+        "tex": "O(N\\log^2(N+1))"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -4604,7 +4621,7 @@
   },
   "daily/tree/TreePathCoverageIndex.hpp": {
     "problem": "ラベル付きの森と利用回数付きのパス列に対して、一定以上利用される頂点・辺のラベルの範囲件数や第 k 小を求める。",
-    "how": "重み付きパスを prepare に渡し、得られた頻度集約から kth や count_range を呼ぶ。",
+    "how": "正のしきい値以上で覆われる対象を一度ずつ数える。異なる対象の同じラベルは重複する。準備済みの結果は度数表を共有所有し、元の索引がなくても照会できる。",
     "cost": "K 本の準備 O(K log(K+1)+K log(N+1))、件数・順位照会 O((K+1) log(σ+2))",
     "tags": "木 パス 被覆 仮想木 永続セグ木 順位 範囲件数",
     "statement": "ラベル付きの森と利用回数付きのパス列に対して、一定以上利用される頂点・辺のラベルの範囲件数や第 k 小を求める。",
@@ -7290,7 +7307,7 @@
   },
   "daily/data-structure/StampedArray.hpp": {
     "problem": "固定長の配列に対し、点の代入と取得、配列全体の初期値への一括リセットを行う。",
-    "how": "点代入順の添字ビューを持つ。リセットは印を消すだけで古い要素を破棄しない。添字列を保持したければコピーする。",
+    "how": "リセットで現在の印をクリアするが、古い要素は個別に破棄しない。touched_indices は長さ固定の借用ビューで、リセット後の再代入で内容が上書きされる。保存する場合はコピーする。",
     "cost": "点操作・リセット・添字ビュー取得 O(1)、触った全 K 位置の走査 O(K)、領域 O(N)",
     "tags": "stamped array resettable array epoch sparse set 全体初期化 一括リセット 点代入 変更添字",
     "statement": "固定長の配列に対し、点の代入と取得、配列全体の初期値への一括リセットを行う。",
@@ -9451,7 +9468,7 @@
   "daily/data-structure/CartesianTree.hpp": {
     "problem": "数列に対して、添字順に並び各部分木が最小値を根とする Cartesian 木を求める。",
     "statement": "数列に対して、添字順に並び各部分木が最小値を根とする Cartesian 木を求める。",
-    "how": "中順が元の順序で、比較順（同値は最左）をヒープ条件とする木を構成。存在しない添字は N、空列の root も N。",
+    "how": "中順巡回を元の添字順に保つ Cartesian 木を作る。半開区間 [l,r) の最優先位置は l,r−1 の LCA。LCA 索引は別途必要で、この API は元の値を保存しない。",
     "cost": "構築 O(N)、領域 O(N)。",
     "cost_parts": [
       {
@@ -9480,7 +9497,7 @@
   "daily/data-structure/RangeModeIndex.hpp": {
     "problem": "静的な数列と半開区間に対して、その区間の最頻値と出現数を求める。",
     "statement": "静的な数列と半開区間に対して、その区間の最頻値と出現数を求める。",
-    "how": "完全ブロックの最頻値を前計算し、両端の候補を出現位置列で調べる。照会は到着順で処理できる。",
+    "how": "比較同値な要素を同一の値として数える。頻度同点なら比較順で先の同値類を選び、その類が元の全配列で最初に現れた表現を返す。表現が照会区間に現れている必要はない。",
     "cost": "前計算 O(N√N)、照会 O(√N)、領域 O(N)。",
     "cost_parts": [
       {
@@ -9793,7 +9810,7 @@
   },
   "daily/string/SubstringConcatenation.hpp": {
     "problem": "固定列の区間を並べた2つのリストに対して、連結した仮想列の共通接頭辞長と辞書順を求める。",
-    "how": "接尾辞索引を使い、区間境界まで一致するときは次の区間へ進む。連結列は生成しない。",
+    "how": "元の列の LCE で、対応する区間の一致部分をまとめて飛ばす。比較前に両方のリストの全区間を検査する。",
     "cost": "前処理 O(N log N)、照会 O(K+1)",
     "tags": "substring concatenation virtual strings lcp lexicographic comparison 部分列連結 仮想列 辞書順 共通接頭辞",
     "statement": "固定列の区間を並べた2つのリストに対して、連結した仮想列の共通接頭辞長と辞書順を求める。",
@@ -10297,25 +10314,32 @@
   "daily/data-structure/HeavyHitters.hpp": {
     "problem": "重み付きストリームに対して、頻出キーの候補と各キーの重みの上下界を求める。",
     "statement": "重み付きストリームに対して、頻出キーの候補と各キーの重みの上下界を求める。",
-    "how": "重み付き Misra–Gries により、K 個以下のカウンターと消去した重みから頻度の誤差を証明する。",
-    "cost": "追加 最悪 O(K)、照会 O(log K)、併合 最悪 O(K²)、領域 O(K)。",
+    "how": "Misra–Gries 型の要約で閾値を厳密に超える頻出キーを見落とさないが、候補には閾値以下も含み得る。併合は容量だけを検査し、比較同値関係の一致は前提。重み0は更新しない。",
+    "cost": "追加最悪 O(K)、上下界 O(log(K+1))、D 候補の列挙 O(D+1)、併合最悪 O(K²)、領域 O(K)。",
     "cost_parts": [
       {
-        "text": "追加 最悪 "
+        "text": "追加最悪 "
       },
       {
         "text": "O(K)",
         "tex": "O(K)"
       },
       {
-        "text": "、照会 "
+        "text": "、上下界 "
       },
       {
-        "text": "O(log K)",
-        "tex": "O(\\log K)"
+        "text": "O(log(K+1))",
+        "tex": "O(\\log(K+1))"
       },
       {
-        "text": "、併合 最悪 "
+        "text": "、D 候補の列挙 "
+      },
+      {
+        "text": "O(D+1)",
+        "tex": "O(D+1)"
+      },
+      {
+        "text": "、併合最悪 "
       },
       {
         "text": "O(K²)",
@@ -12476,7 +12500,7 @@
   },
   "daily/string/ApproximateDictionary.hpp": {
     "problem": "辞書・照会語・編集距離の上限に対して、上限以内の辞書語と距離を求める。",
-    "how": "辞書トライをたどりながら帯状の編集距離DPを更新し、復帰できない枝を打ち切る。",
+    "how": "トライ上で帯付き編集距離 DP を行い、位置ごとの結果を語の辞書順に返す。配列を作らずコールバックで受け取ることもできる。",
     "cost": "照会 O((V+1)B+A)",
     "tags": "approximate dictionary fuzzy lookup bounded levenshtein trie edit distance 近似照合 辞書 編集距離",
     "statement": "辞書・照会語・編集距離の上限に対して、上限以内の辞書語と距離を求める。",
@@ -13208,7 +13232,7 @@
   },
   "daily/string/WordLadderIndex.hpp": {
     "problem": "同じ長さの辞書語と2語のIDに対して、毎回1文字だけ置換する最短の辞書内経路を求める。",
-    "how": "1位置を除いた前後のトライ頂点の組でバケットを作り、バケットを1度ずつ探索する。",
+    "how": "1位置を除いた残りが同じ語をまとめて幅優先で探索する。途中の同値語には最初の入力IDを使い、指定した端点IDは保つ。",
     "cost": "照会 O(V(L+1)+1)",
     "tags": "word ladder shortest transformation Hamming BFS bucket 辞書 最短経路 文字置換",
     "statement": "同じ長さの辞書語と2語のIDに対して、毎回1文字だけ置換する最短の辞書内経路を求める。",
@@ -13819,7 +13843,7 @@
   },
   "daily/string/GrammarPatternOccurrences.hpp": {
     "problem": "リテラル・連結・反復で表した列に対して、固定パターンの出現回数を展開せずに求める。",
-    "how": "各文法節点でKMPの全状態の遷移と出現数を記録し、連結で合成する。",
+    "how": "各圧縮ノードを KMP 状態の遷移と出現数として持ち、連結と反復を合成する。展開長とは別に出現数の上限超過を記録する。",
     "cost": "連結 O(M)、照会 O(1)",
     "tags": "grammar compressed text straight line program SLP KMP pattern count 連結文法 圧縮列 出現数 展開なし",
     "statement": "リテラル・連結・反復で表した列に対して、固定パターンの出現回数を展開せずに求める。",
@@ -14445,7 +14469,7 @@
   },
   "daily/string/DynamicDictionaryOccurrences.hpp": {
     "problem": "辞書語の追加・削除と、現在の全辞書語がテキストに現れる総回数の照会を処理する。",
-    "how": "追加と削除の履歴を別々の対数個のオートマトンにまとめ、照会結果の差を取る。",
+    "how": "追加と成功した削除の辞書を分けて構築し、出現数の差を返す。compact で現存する語の多重集合だけから構造を作り直す。",
     "cost": "照会 O((N+1)(1+log(H+1)))",
     "tags": "dynamic dictionary occurrences Aho automata logarithmic multiset insert delete 動的辞書 挿入 削除 出現数",
     "statement": "辞書語の追加・削除と、現在の全辞書語がテキストに現れる総回数の照会を処理する。",
@@ -14569,7 +14593,7 @@
   },
   "daily/data-structure/RetroactiveStack.hpp": {
     "problem": "固定時刻の push・pop を編集しながら、任意時刻のスタックサイズと上から k 番目の要素を求める。",
-    "how": "set_push、set_pop、clear で操作を編集する。size(t)、kth(t,k)、kth_slot(t,k) で時刻 t より前の履歴を照会する。",
+    "how": "固定スロットの操作を上書きし、[0,t) を再生した後のスタックを照会する。空の pop は replay 時だけ無効で操作は残る。kth は値のコピー、kth_slot は重複値も区別できる push 時刻。",
     "cost": "各編集・照会 O(1+log(N+1))、領域 O(N)",
     "tags": "過去のスタック操作を変更 push pop 取り消す プッシュ ポップ 遡及データ構造 操作の訂正 過去時刻の先頭 上からk番目 fully retroactive stack editable history canceled pushes",
     "summary": "固定時刻の push・pop を編集しながら、任意時刻のスタックサイズと上から k 番目の要素を求める。",
@@ -14602,7 +14626,7 @@
   },
   "daily/data-structure/OfflineRangeMinGap.hpp": {
     "problem": "整数列と複数の区間に対し、区間内の異なる二位置の値の絶対差の最小値と達成する位置の組を求める。",
-    "how": "offline_range_min_gap に配列と区間列を渡す。Mo と値順の隣接差を用い、最小なら辞書順最小の位置の組を返す。",
+    "how": "静的な照会を並べ替え、値・添字順で隣り合う候補を管理する。最小距離が同じなら添字の辞書順最小。長さ0・1の照会には組がなく、値差は UINT64_MAX ちょうどまで扱える。",
     "cost": "時間 O(Q log(Q+1)+M log(N+1))、領域 O(N+Q)",
     "tags": "区間最小値差 一番近いふたつ 数の差の最小 最小絶対差 位置ペア 同じ値 Mo range min gap minimum absolute difference closest pair in subarray offline",
     "summary": "整数列と複数の区間に対し、区間内の異なる二位置の値の絶対差の最小値と達成する位置の組を求める。",
@@ -16303,7 +16327,7 @@
   "daily/string/DistinctLcsIndex.hpp": {
     "problem": "2つの列に対して、異なる最長共通部分列の個数と辞書順での順位・順位選択を求める。異なる位置でも同じ内容の部分列は1通りと数える。",
     "statement": "2つの列に対して、異なる最長共通部分列の個数と辞書順での順位・順位選択を求める。異なる位置でも同じ内容の部分列は1通りと数える。",
-    "how": "最長共通部分列の長さを求め、最初に現れる同じ記号への遷移で解を重複なく分割する。",
+    "how": "両列で次に現れるトークンを使い、同じ内容を重複して数えずに最長共通部分列を辞書順で扱う。総数が飽和しても表現可能な順位は選べる。",
     "search_how": "2つの文字列の LCS を辞書順に並べて種類数や K 番目を求める。位置の選び方が違うだけなら重複として除く。",
     "tags": "最長共通部分列 異なる LCS 種類数 辞書順 k番目 distinct LCS word count rank select",
     "cost": "ソート後の構築 O((N+1)(M+1)(σ+1))、順位・順位選択 O(Lσ)。",
@@ -16468,7 +16492,7 @@
   },
   "daily/data-structure/SpliceableRunSequence.hpp": {
     "problem": "繰り返しを含む列に区間の切り出し・挿入・代入を行い、指定範囲の同値連続区間を求める。",
-    "how": "圧縮列を所有ごと切り出し、別の列へ移すと移動元は空になる。照会のランは指定境界に切り詰め、同値の左端を比較して最長を返す。",
+    "how": "繰り返しを連続区間単位で切り貼りする。隣接する同値区間を結合すると左側の代表値を残す。列挙で渡す値は借用で、コールバックの戻り値では途中停止しない。",
     "cost": "木操作は期待 O(1+log(R+1))、列挙は出力件数を加える",
     "tags": "ランレングス圧縮 動的列 切り貼り 切り出し 挿入 移動 連続同色区間 区間代入 連続ブロック run-length sequence splice cut rope longest equal run treap",
     "summary": "繰り返しを含む列に区間の切り出し・挿入・代入を行い、指定範囲の同値連続区間を求める。",
@@ -17203,7 +17227,7 @@
   },
   "daily/data-structure/RetroactivePriorityQueue.hpp": {
     "problem": "優先度付きキューの過去の追加や最小削除を書き換え、すべての操作の後に残る個数と最優先の要素を求める。",
-    "how": "固定スロットの履歴を編集し、全履歴後の個数と先頭を得る。途中で空を pop する編集は無変更で false。不正なスロットIDは例外。",
+    "how": "固定時刻の push/最小値取り出しを編集し、全履歴の適用後だけを照会する。途中で空の pop が生じる編集は変更せず拒否。比較同値なら小さい時刻を先に取り出し、top は値のコピーを返す。",
     "cost": "各履歴編集 O(1+log(N+1))、最後の状態の照会 O(1)",
     "tags": "部分遡及 優先度付きキュー 過去のヒープを編集 過去の削除取り消し 最小値 取り出し 時系列 partially retroactive priority queue delete-min editable history bridge",
     "summary": "優先度付きキューの過去の追加や最小削除を書き換え、すべての操作の後に残る個数と最優先の要素を求める。",
@@ -17785,8 +17809,8 @@
   },
   "daily/data-structure/SmallAlphabetRangeLIS.hpp": {
     "problem": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
-    "how": "小さい値域の点代入と区間LIS。previous は既に選んだ直前のランクで、出力長には含めない。広義増加では同ランクを続けて選べる。",
-    "cost": "区間照会 O(B S+S² log(M+1))、点代入 O(B S²+S³ log(M+1))",
+    "how": "値域をランク化し、狭義・広義の区間 LIS 長を点更新しながら求める。previous は先に選んだランクであり長さには含めない。空区間でも previous を検査し、全区間は all で根の行列から直接照会する。",
+    "cost": "区間照会 O(BS+S² log(M+1))、点代入 O(BS²+S³ log(M+1))、全区間 O(S)。",
     "tags": "点更新あり区間LIS 動的LIS 最長増加部分列 最長非減少部分列 値域が小さい 小アルファベット max-plus matrix point set range LIS dynamic longest increasing subsequence",
     "summary": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
     "given": [
@@ -17804,15 +17828,25 @@
         "text": "区間照会 "
       },
       {
-        "text": "O(B S+S² log(M+1))",
-        "tex": "\\mathrm{O}(BS+S^2\\log(M+1))"
+        "text": "O(BS+S² log(M+1))",
+        "tex": "O(BS+S^2\\log(M+1))"
       },
       {
         "text": "、点代入 "
       },
       {
-        "text": "O(B S²+S³ log(M+1))",
-        "tex": "\\mathrm{O}(BS^2+S^3\\log(M+1))"
+        "text": "O(BS²+S³ log(M+1))",
+        "tex": "O(BS^2+S^3\\log(M+1))"
+      },
+      {
+        "text": "、全区間 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -17892,7 +17926,7 @@
   },
   "daily/data-structure/GlobalRelabelArray.hpp": {
     "problem": "配列全体で同じラベルを一括置換・交換し、点代入も行いながら各位置のラベルと出現数を求める。",
-    "how": "比較上同値のラベルを一群として管理する。replace_all は実際に変わった位置数を返し、比較同値への変更と未登録ラベルからの変更は0。",
+    "how": "比較同値なら現在の代表表現に統合する。全体置換では統合先の既存表現を使い、点取得はコピーを返す。get と materialize は const でも内部の経路圧縮を行う。",
     "cost": "全体置換・交換・個数照会 O(1+log(D+1))、領域 O(N+G)",
     "tags": "同じ文字を全部置き換える 一括リネーム 色の全体置換 全体色交換 点代入と一括変更 出現数 ABC342 C global relabel replace all color merge label swap DSU",
     "summary": "配列全体で同じラベルを一括置換・交換し、点代入も行いながら各位置のラベルと出現数を求める。",
@@ -18571,7 +18605,7 @@
   "daily/linear-algebra/BinaryQuadraticSpectrum.hpp": {
     "problem": "二元体上の二次多項式と周波数マスクが与えられる。線形項を加えた式の 0・1 の個数、または対応する Walsh 値を求める。",
     "statement": "二元体上の二次多項式と周波数マスクが与えられる。線形項を加えた式の 0・1 の個数、または対応する Walsh 値を求める。",
-    "how": "二次項で結ばれた変数を二つずつ消去し、線形項だけが残ったあとの符号と指数を求める。",
+    "how": "二次項を2変数ずつ消去し、線形マスクごとの Walsh 値を符号と指数に分けて返す。真理値数が 2^64 の場合は専用フラグで表す。",
     "search_how": "64 個までのビット変数を持つ二次パリティ式に対し、線形条件を足したときの出力偏りを全割当てなしで評価する。",
     "tags": "binary quadratic Boolean function Walsh spectrum quadratic bias Arf GF2 二元体 二次形式 パリティ 偏り",
     "cost": "構築 O(d²)、照会と領域 O(d)",
@@ -18595,7 +18629,7 @@
   "daily/dp/DigitSumIndex.hpp": {
     "problem": "整数の上限 U、基数 b、桁和 S が与えられる。[0,U] のうち桁和が S の整数の個数、順位、指定順位の値を求める。",
     "statement": "整数の上限 U、基数 b、桁和 S が与えられる。[0,U] のうち桁和が S の整数の個数、順位、指定順位の値を求める。",
-    "how": "上限に一致する状態と既に小さい状態の桁 DP を作り、上位桁から順位を復元する。",
+    "how": "上限への一致・未満を桁 DP で保持し、数値順に選択または順位を求める。可能な桁和を超えた場合は空の索引を返す。",
     "search_how": "条件を満たす数を順に生成せずに、例えば十進法で桁和 10 の K 番目の整数を得る。",
     "tags": "digit sum rank select bounded digit DP radix kth 桁和 順位 K番目 数え上げ",
     "cost": "前処理 O(Db(S+1))、領域 O(D(S+1))、照会 O(Db)。",
@@ -18857,7 +18891,7 @@
   },
   "daily/data-structure/IndexedLinkedList.hpp": {
     "problem": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
-    "how": "操作の引数は位置順位でなく固定ハンドル。移動や回転の不変操作は false。列端の next/previous は循環せず nullopt。",
+    "how": "ハンドルを前後リンクで管理し、反転後も見かけの順序で挿入・移動する。順序復元は現在の向きの所有配列。二つのハンドルを取る操作は未挿入と無効な番号を区別する。",
     "cost": "各編集・隣接照会 O(1)、領域 O(N)",
     "tags": "双方向連結リスト 添字連結リスト 要素の直後に挿入 配列で連結リスト 削除再挿入 並べ替え O(1)反転 ABC344 E indexed doubly linked list stable handles insert or erase rotate",
     "summary": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
@@ -19402,7 +19436,7 @@
   "daily/string/ConstrainedAdjacentSwaps.hpp": {
     "problem": "元の列と目標の列、隣接交換できない値の組に対して、変換可能かを判定し、可能なら交換の最小回数と要素の対応を求める。",
     "statement": "元の列と目標の列、隣接交換できない値の組に対して、変換可能かを判定し、可能なら交換の最小回数と要素の対応を求める。",
-    "how": "同値の順序を保存する対応を作り、逆転した組の中に禁止組がないことを値ごとの最右位置で確認する。",
+    "how": "同じ値どうしを出現順で対応させ、禁止された逆転がないか検査する。可能なら反転数と元の0始まり位置を返す。",
     "search_how": "隣に来ても交換できない組があるとき、目的の並びを作れるか、作れるなら何回の隣接交換が必要かを調べる。",
     "tags": "制約付き隣接交換 禁止組 転倒数 並べ替え forbidden pairs adjacent swaps partially commutative trace monoid",
     "cost": "時間 O((N+F)log(N+F+1)+Σ d(sourceᵢ))、領域 O(N+F)。",
@@ -19562,7 +19596,7 @@
   "daily/string/RepeatedSubsequenceCounter.hpp": {
     "problem": "2つのバイト列に対して、一方の反復列に部分列として含められる他方の最大反復回数、または目標に必要な最小反復回数を求める。",
     "statement": "2つのバイト列に対して、一方の反復列に部分列として含められる他方の最大反復回数、または目標に必要な最小反復回数を求める。",
-    "how": "1コピーを読むごとの照合位置の遷移と完了回数を記録し、巡回に入った後を商と余りで計算する。",
+    "how": "一巡した時点でのパターン内の位置を状態にして周期を見つける。最大個数の照会と、目標に達する最小反復回数の照会に使う。",
     "search_how": "非常に長い繰り返し文字列を展開せず、別の反復パターンを飛び飛びに何回読み取れるかを計算する。",
     "tags": "反復列 部分列 周期 機能グラフ repeated subsequence cycle skipping count the repetitions LeetCode 466",
     "cost": "前処理 O((|A|+1)|B|)、回数照会 O(1)、逆照会 O(log(|B|+1))。",
@@ -21020,7 +21054,7 @@
   "daily/linear-algebra/AffineXorWeightDistribution.hpp": {
     "problem": "アフィン XOR 空間のハミング重み分布",
     "statement": "ビット列の生成元とオフセットに対して、アフィン XOR 空間内の異なるビット列をハミング重み別に数える。",
-    "how": "階数と余次元の小さい側を Gray 符号で列挙し、双対側を列挙した場合は MacWilliams の公式で戻す。",
+    "how": "階数と余次元の小さい方の空間を列挙し、必要なら MacWilliams の公式で重み分布を復元する。列挙予算はその空間の次元で指定する。",
     "search_how": "affine_xor_weight_distribution(width,generators,offset,max_enumeration_bits) / affine XOR weight enumerator / MacWilliams / dual code",
     "tags": "XOR 基底 ハミング重み Popcount 符号理論 MacWilliams 双対符号 Krawtchouk",
     "cost": "時間 O(NW + W² + 2^s)、空間 O(W+1)",
@@ -23134,7 +23168,7 @@
   "daily/linear-algebra/SymmetricJacobiEigen.hpp": {
     "problem": "対称実行列の Jacobi 固有値分解",
     "statement": "密な対称実行列に対して、負の値も含む固有値と対応する正規直交固有ベクトルを近似する。",
-    "how": "直交 Jacobi 回転を左右に掛けて非対角成分を消し、回転を固有ベクトルに蓄積する。",
+    "how": "最大絶対値で正規化して Jacobi 回転を適用する。昇順の固有値と対応するベクトルを返し、未収束の近似とオーバーフローを区別する。",
     "search_how": "symmetric_jacobi_eigen(A,tolerance,max_sweeps) / eigenvalues / eigenvectors / symmetric real eigendecomposition / orthogonal Jacobi rotations",
     "tags": "対称実行列 固有値 固有ベクトル 固有値分解 Jacobi PCA symmetric eigen decomposition",
     "cost": "時間 O(N²+IN³)、空間 O(N²)",
@@ -23217,7 +23251,7 @@
   "daily/linear-algebra/PatersonStockmeyer.hpp": {
     "problem": "Paterson–Stockmeyer 法による多項式評価",
     "statement": "積が高価な代数の元 X に対して、多項式を評価し、同じ X のべきの前計算を複数回の照会で共用する。",
-    "how": "係数をブロックに分け、短いべきを前計算し、長いべきでブロック間だけ Horner 結合する。",
+    "how": "小さい累乗を共用し、ブロックを高次数側から合成する。係数は左から掛け、代数内の積を減らす。",
     "search_how": "PatersonStockmeyer(base,one,max_terms,multiply,block) / evaluate(coefficients,zero,add_scaled) / matrix polynomial / blocked Horner",
     "tags": "多項式評価 行列 多項式の行列代入 代数 Paterson Stockmeyer ブロック Horner",
     "cost": "前計算 O(B) 積、各評価 O(N/B) 積と N 回の係数加算、空間 O(B)",
@@ -23465,7 +23499,7 @@
   "daily/linear-algebra/DenseMatrixExponential.hpp": {
     "problem": "密実行列の指数関数",
     "statement": "有限の実正方行列に対して、非対称の場合も含めて行列指数関数 exp(A) を近似する。",
-    "how": "2の冪で行列ノルムを小さくし、対角 Padé 近似と繰り返し二乗を組み合わせる。",
+    "how": "スケーリングと Padé 近似の後に二乗を繰り返す。空行列の成功と計算打ち切り・数値失敗は状態で区別する。",
     "search_how": "dense_matrix_exponential(A,max_squarings) / MatrixExponentialStatus / matrix exp / expm / scaling and squaring / Pade",
     "tags": "行列指数関数 行列指数 expm Padé 線形ODE 連続時間マルコフ 行列 スケーリングと二乗",
     "cost": "時間 O((S+1)N³)、空間 O(N²)",
@@ -23687,8 +23721,8 @@
   },
   "daily/data-structure/DynamicDigitArithmetic.hpp": {
     "problem": "同じ基数・桁数の二数に対し、一桁を置換しながら、和・差の各桁と桁範囲の桁和、非零桁、繰り上がり・借りを求める。",
-    "how": "加算時の繰り上がりと減算時の借りを二状態の区間遷移として保持し、下位から上位へ合成する。",
-    "cost": "構築・領域 O(N)、更新・範囲照会 O(log(N+1))",
+    "how": "下位からの繰り上がり・借りを二状態の表で合成する。空区間の summarize は指定したフラグを、result_slice は下位桁由来のフラグを返す。上下限を含む基数で桁和は digit_sum.decimal() が使える。",
+    "cost": "構築・領域 O(N+1)、更新・範囲照会 O(1+log(N+1))、全体集計・比較 O(1)。",
     "tags": "多倍長整数桁更新 繰り上がり 借り 動的加算 動的減算 基数 桁和 動的二進数 非零桁 順位 HackerRank Changing Bits dynamic radix digit arithmetic binary addition carry borrow point updates",
     "summary": "同じ基数・桁数の二数に対し、一桁を置換しながら、和・差の各桁と桁範囲の桁和、非零桁、繰り上がり・借りを求める。",
     "given": [
@@ -23706,15 +23740,25 @@
         "text": "構築・領域 "
       },
       {
-        "text": "O(N)",
-        "tex": "\\mathrm{O}(N)"
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
       },
       {
         "text": "、更新・範囲照会 "
       },
       {
-        "text": "O(log(N+1))",
-        "tex": "\\mathrm{O}(\\log(N+1))"
+        "text": "O(1+log(N+1))",
+        "tex": "O(1+\\log(N+1))"
+      },
+      {
+        "text": "、全体集計・比較 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
       }
     ]
   },
@@ -24096,7 +24140,7 @@
   "daily/tree/SignedActiveTreeExtrema.hpp": {
     "problem": "辺に正負の重みが付いた森が与えられる。頂点の有効・無効を切り替えながら、指定頂点から有効頂点までの単純パスの重みの最小値と最大値を求める。",
     "statement": "辺に正負の重みが付いた森が与えられる。頂点の有効・無効を切り替えながら、指定頂点から有効頂点までの単純パスの重みの最小値と最大値を求める。",
-    "how": "重心分解の重心ごとに、枝別の有効頂点までの最小・最大重みを持つ。照会点と同じ枝は除外し、その重心を必ず通るパスだけを比較するので、負辺があっても正確に求められる。",
+    "how": "重心ごとに同じ枝を除外し、実際に重心を通る単純パスだけ比較する。負辺を許す。有効な照会元自身は除外指定がなければ重み0の候補。同点の目的地は未規定。",
     "search_how": "経路に費用となる辺と割引となる辺がある。出発点から利用可能な目的地までの最小費用・最大費用と、その目的地を求める。途中は無効頂点も通ってよい。",
     "tags": "重心分解 有効頂点 符号付き 辺重み 最寄り 最遠 signed weighted forest nearest farthest active vertices centroid branch exclusion extrema",
     "cost": "構築 O(Nlog(N+2))、更新 O(log^2(N+2))、取得 O(log(N+2))、領域 O(Nlog(N+2))。",
@@ -24298,7 +24342,7 @@
   "daily/graph/PeriodicTimetableRoutes.hpp": {
     "problem": "辺ごとの始発時刻、運行間隔、所要時間、任意の終発上限が与えられる。待ち時間を許して、指定時刻以降に出発する最早到着経路、または指定時刻までに到着する最遅出発経路を求める。",
     "statement": "辺ごとの始発時刻、運行間隔、所要時間、任意の終発上限が与えられる。待ち時間を許して、指定時刻以降に出発する最早到着経路、または指定時刻までに到着する最遅出発経路を求める。",
-    "how": "辺ごとに次の発車時刻を定数時間で求めて前向きに Dijkstra 法を適用する。最遅出発では辺を逆に見て、到着期限を満たす最後の発車時刻を使う。",
+    "how": "待機・同時刻の乗換を許す。終発上限は実際の便を周期条件で制限する。最早到着・最遅出発で返す時刻は実際の便の時刻で、照会の開始条件や締切と一致するとは限らない。",
     "search_how": "同じ間隔で発車する電車を乗り継ぐ。今から最も早く到着する時刻と、到着期限に間に合う最も遅い出発時刻の両方を求める。[ABC192 E](https://atcoder.jp/contests/abc192/tasks/abc192_e) は最早到着のみの例。",
     "tags": "時刻表 電車 周期 最早到着 最遅出発 periodic timetable earliest arrival latest departure FIFO train route",
     "cost": "構築 O(N+M)、一回の経路計算 O((N+M)log(M+2))、領域 O(N+M)。",
@@ -24331,7 +24375,7 @@
   },
   "daily/algorithm/MonotoneMatrixOrder.hpp": {
     "problem": "全行・全列が単調な暗黙行列に対し、値の順位・閉値域のセル数、第 k 値、および最初の同値セルを比較のみで求める。",
-    "how": "階段状の単調境界を求め、残った行の中点から重み付き中央値を試して比較だけで選択する。長辺が非常に長い場合は各行で二分探索する。",
+    "how": "同じ比較順で各行列が単調なアクセス関数を用い、値の中点を取らずに重み付き中央値で順位を絞る。同値セルの座標は内部転置によらず元の行列で辞書順最小。空行列ではセルを参照しない。",
     "cost": "順位 O(min(H+W,H log(W+1)))、第k値は順位と行候補ソートを O(log(P+1)) 回",
     "tags": "行列 第k小 行列順位 ソート済み行列 単調行列 矩形 暗黙行列 値域個数 比較のみ 二分探索 重み付き中央値 sorted monotone matrix kth smallest element implicit matrix order statistics comparison selection rectangular LeetCode378",
     "summary": "全行・全列が単調な暗黙行列に対し、値の順位・閉値域のセル数、第 k 値、および最初の同値セルを比較のみで求める。",

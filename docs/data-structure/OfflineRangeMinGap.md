@@ -10,7 +10,7 @@ documentation_of: ../../daily/data-structure/OfflineRangeMinGap.hpp
 ## API
 
 - `offline_range_min_gap(a,ranges)`：`std::int64_t` の列と、`pair<int,int>` の区間列を渡します。
-  区間は $0\le l\le r\le N$ の半開区間です。
+  区間は $0\le l\le r\le N$ の半開区間。範囲外や逆順は `std::out_of_range`。配列長が `INT_MAX` を超えると `std::length_error`（照会が空でも検査）。
 - 戻り値は照会順の `vector<optional<RangeMinGapAnswer>>`。各答えには差 `gap` と、元の列での昇順の位置 `first`、`second` が入ります。
 - 最小差を達成する組が複数なら位置の組の辞書順最小。長さが $2$ 未満なら `nullopt`。
 
@@ -24,4 +24,4 @@ documentation_of: ../../daily/data-structure/OfflineRangeMinGap.hpp
 
 区間の端の追加・削除回数を $M$ とすると
 時間 $O(Q\log(Q+1)+M\log(N+1))$、領域 $O(N+Q)$。
-$Q\ge1$ なら、窓の端を動かす回数は $M=O(N\sqrt Q)$。照会がないときは定数時間です。
+$Q\ge1$ なら、窓の端を動かす回数は $M=O(N\sqrt Q)$。照会がないときは配列の長さだけを検査し、定数時間で空列を返す。
