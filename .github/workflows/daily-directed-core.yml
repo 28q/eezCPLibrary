@@ -1,0 +1,49 @@
+name: Daily directed graph basics
+on:
+  pull_request: &events
+    paths:
+      - ".github/workflows/daily-directed-core.yml"
+      - "daily/graph/StronglyConnectedComponents.hpp"
+      - "daily/graph/TopologicalSort.hpp"
+      - "daily/graph/ShortestPath.hpp"
+      - "daily/graph/FunctionalGraph*.hpp"
+      - "daily/logic/TwoSat.hpp"
+      - "daily/logic/twosat_assumptions.hpp"
+      - "tests/daily_directed_core.cpp"
+      - "docs/graph/StronglyConnectedComponents.md"
+      - "docs/graph/TopologicalSort.md"
+      - "docs/graph/ShortestPath.md"
+      - "docs/graph/FunctionalGraph.md"
+      - "docs/logic/TwoSat.md"
+      - "verify/verify-yosupo-graph/yosupo-scc.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp"
+      - "verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp"
+      - "verify/verify-yosupo-other/yosupo-two-sat.test.cpp"
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test headers, regressions and documentation
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          for t in daily_directed_core twosat_assumptions functional_graph_fold; do
+            "$CXX" "${flags[@]}" tests/$t.cpp -o /tmp/eez-dir-test && /tmp/eez-dir-test
+          done
+          for p in graph/StronglyConnectedComponents graph/TopologicalSort graph/ShortestPath graph/FunctionalGraph logic/TwoSat; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/$p.md > /tmp/eez-dir-doc.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-dir-doc.cpp -o /tmp/eez-dir-doc && /tmp/eez-dir-doc
+          done
+          for p in graph/yosupo-scc graph/yosupo-cycle-detection graph/yosupo-shortest-path other/yosupo-two-sat; do
+            "$CXX" "${flags[@]}" verify/verify-yosupo-$p.test.cpp -o /tmp/eez-dir-driver
+          done
