@@ -1,0 +1,50 @@
+name: Daily number theory and algebra
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-number-algebra.yml'
+      - 'daily/math/ExtendedGcd.hpp'
+      - 'daily/math/ChineseRemainder.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'daily/math/IntegerKthRoot.hpp'
+      - 'daily/linear-algebra/DenseMatrix.hpp'
+      - 'daily/linear-algebra/FieldLinearSystem.hpp'
+      - 'docs/math/ExtendedGcd.md'
+      - 'docs/math/ChineseRemainder.md'
+      - 'docs/math/ModInt.md'
+      - 'docs/math/IntegerKthRoot.md'
+      - 'docs/linear-algebra/DenseMatrix.md'
+      - 'docs/linear-algebra/FieldLinearSystem.md'
+      - 'tests/daily_number_algebra.cpp'
+      - 'verify/verify-yosupo-math/yosupo-*-daily.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, examples and Library Checker drivers
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_number_algebra.cpp -o /tmp/num-algebra
+          /tmp/num-algebra
+          for h in math/ExtendedGcd math/ChineseRemainder math/ModInt math/IntegerKthRoot linear-algebra/DenseMatrix linear-algebra/FieldLinearSystem; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/num-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/num-example.cpp -o /tmp/num-example
+            /tmp/num-example
+          done
+          for s in kth-root-integer pow-of-matrix system-of-linear-equations; do
+            "$CXX" "${flags[@]}" "verify/verify-yosupo-math/yosupo-$s-daily.test.cpp" -o "/tmp/$s"
+          done
+          diff -u <(printf '3\n4\n') <(printf '2\n63 3\n64 3\n' | /tmp/kth-root-integer)
+          diff -u <(printf '8 5\n5 3\n') <(printf '2 5\n1 1\n1 0\n' | /tmp/pow-of-matrix)
+          diff -u <(printf '0\n4\n') <(printf '1 1\n2\n8\n' | /tmp/system-of-linear-equations)

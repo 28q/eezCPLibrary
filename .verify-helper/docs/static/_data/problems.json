@@ -6462,5 +6462,378 @@
       }
     ],
     "tags": "円 直線 交点 接線 circle line intersection"
+  },
+  "daily/math/ExtendedGcd.hpp": {
+    "problem": "整数 a,b に対し、最大公約数とベズー係数を求める。",
+    "how": "拡張ユークリッド互除法で係数を追う。逆元の存在も判定できる。",
+    "cost": "入力の桁数に比例する演算、追加領域 O(1)。",
+    "tags": "拡張ユークリッド ベズー 逆元 egcd bezout modular inverse",
+    "statement": "整数 a,b に対し、最大公約数とベズー係数を求める。",
+    "statement_parts": [
+      {
+        "text": "整数 "
+      },
+      {
+        "text": "a,b",
+        "tex": "a,b"
+      },
+      {
+        "text": " に対し、最大公約数とベズー係数を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "入力の桁数に比例する演算、追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/ChineseRemainder.hpp": {
+    "problem": "複数の合同条件に対し、全条件を満たす剰余類を求める。",
+    "how": "互いに素でない法も併合する。矛盾と法の64ビット超過を区別する。",
+    "cost": "最大の法 M に対して併合1回 O(log M)。",
+    "tags": "中国剰余定理 CRT 一次合同式 modular equation noncoprime",
+    "statement": "複数の合同条件に対し、全条件を満たす剰余類を求める。",
+    "statement_parts": [
+      {
+        "text": "複数の合同条件に対し、全条件を満たす剰余類を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "最大の法 "
+      },
+      {
+        "text": "M",
+        "tex": "M"
+      },
+      {
+        "text": " に対して併合1回 "
+      },
+      {
+        "text": "O(log M)",
+        "tex": "O(\\log M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/ModInt.hpp": {
+    "problem": "固定した法 P に対し、四則演算や累乗の剰余を求める。",
+    "how": "固定法の剰余型で式を書く。除算は逆元がある値だけに定義する。",
+    "cost": "加減乗算 O(1)、除算 O(log P)。",
+    "tags": "剰余型 合成数法 固定法 modular integer modint",
+    "statement": "固定した法 P に対し、四則演算や累乗の剰余を求める。",
+    "statement_parts": [
+      {
+        "text": "固定した法 "
+      },
+      {
+        "text": "P",
+        "tex": "P"
+      },
+      {
+        "text": " に対し、四則演算や累乗の剰余を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "加減乗算 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、除算 "
+      },
+      {
+        "text": "O(log P)",
+        "tex": "O(\\log P)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/IntegerKthRoot.hpp": {
+    "problem": "非負整数 x に対し、r^k ≤ x を満たす最大の整数 r を求める。",
+    "how": "整数の二分探索を行い、積は除算で事前に上限を判定する。",
+    "cost": "x ≥ 2 で O(log x) 時間。",
+    "tags": "整数累乗根 整数平方根 乗根 integer kth root floor sqrt",
+    "statement": "非負整数 x に対し、r^k ≤ x を満たす最大の整数 r を求める。",
+    "statement_parts": [
+      {
+        "text": "非負整数 "
+      },
+      {
+        "text": "x",
+        "tex": "x"
+      },
+      {
+        "text": " に対し、"
+      },
+      {
+        "text": "r^k ≤ x",
+        "tex": "r^k\\le x"
+      },
+      {
+        "text": " を満たす最大の整数 "
+      },
+      {
+        "text": "r",
+        "tex": "r"
+      },
+      {
+        "text": " を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "x ≥ 2",
+        "tex": "x\\ge 2"
+      },
+      {
+        "text": " で "
+      },
+      {
+        "text": "O(log x)",
+        "tex": "O(\\log x)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ],
+    "examples": {
+      "kth_root_integer": "verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp"
+    }
+  },
+  "daily/linear-algebra/DenseMatrix.hpp": {
+    "problem": "密行列に対し、行列積と非負整数乗を求める。",
+    "how": "半環の演算・単位元を差し替えて、二分累乗や min-plus 行列積を行う。",
+    "cost": "正方 N 次の累乗 O(N³ log k) 演算（k ≥ 2）。",
+    "tags": "密行列 行列積 行列累乗 半環 dense matrix product power semiring min plus",
+    "statement": "密行列に対し、行列積と非負整数乗を求める。",
+    "statement_parts": [
+      {
+        "text": "密行列に対し、行列積と非負整数乗を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "正方 "
+      },
+      {
+        "text": "N",
+        "tex": "N"
+      },
+      {
+        "text": " 次の累乗 "
+      },
+      {
+        "text": "O(N³ log k)",
+        "tex": "O(N^3\\log k)"
+      },
+      {
+        "text": " 演算（"
+      },
+      {
+        "text": "k ≥ 2",
+        "tex": "k\\ge 2"
+      },
+      {
+        "text": "）。"
+      }
+    ],
+    "examples": {
+      "pow_of_matrix": "verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp"
+    }
+  },
+  "daily/linear-algebra/FieldLinearSystem.hpp": {
+    "problem": "体上の行列 A と右辺 b に対し、Ax=b の特殊解と零空間の基底を求める。",
+    "how": "掃き出し法で既約行階段形を作る。階数・行列式・逆行列にも使える。",
+    "cost": "正方 N 次の逆行列 O(N³) 演算。",
+    "tags": "連立一次方程式 掃き出し 階数 行列式 逆行列 gaussian elimination RREF rank nullspace",
+    "statement": "体上の行列 A と右辺 b に対し、Ax=b の特殊解と零空間の基底を求める。",
+    "statement_parts": [
+      {
+        "text": "体上の行列 "
+      },
+      {
+        "text": "A",
+        "tex": "A"
+      },
+      {
+        "text": " と右辺 "
+      },
+      {
+        "text": "b",
+        "tex": "b"
+      },
+      {
+        "text": " に対し、"
+      },
+      {
+        "text": "Ax=b",
+        "tex": "Ax=b"
+      },
+      {
+        "text": " の特殊解と零空間の基底を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "正方 "
+      },
+      {
+        "text": "N",
+        "tex": "N"
+      },
+      {
+        "text": " 次の逆行列 "
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": " 演算。"
+      }
+    ],
+    "examples": {
+      "system_of_linear_equations": "verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp"
+    }
+  },
+  "daily/string/PrefixTrie.hpp": {
+    "problem": "列の多重集合に対し、完全一致と接頭辞一致の個数、登録列の辞書順での順位を求める。",
+    "how": "PrefixTrie に追加・削除する。count_prefix で接頭辞一致を数え、order_of_key と kth で辞書順の順位・選択を行う。",
+    "cost": "個数・更新 O(L log(σ+1))、順位・選択は最悪 O(Lσ)",
+    "tags": "trie prefix 接頭辞 トライ prefix dictionary rank select 辞書 多重集合",
+    "statement": "列の多重集合に対し、完全一致と接頭辞一致の個数、登録列の辞書順での順位を求める。",
+    "cost_parts": [
+      {
+        "text": "個数・更新 "
+      },
+      {
+        "text": "O(L log(σ+1))",
+        "tex": "O(L\\log(\\sigma+1))"
+      },
+      {
+        "text": "、順位・選択は最悪 "
+      },
+      {
+        "text": "O(Lσ)",
+        "tex": "O(L\\sigma)"
+      }
+    ]
+  },
+  "daily/string/LyndonFactorization.hpp": {
+    "problem": "列に対して、Lyndon 語への分解と、辞書順最小になる巡回シフトの開始位置を求める。",
+    "how": "lyndon_factor_boundaries で境界、minimal_cyclic_rotation で最小シフトと周期を求める。",
+    "cost": "時間 O(N)、出力を除く空間 O(1)",
+    "tags": "Lyndon Duval リンドン 分解 辞書順最小 最小巡回シフト necklace minimal rotation",
+    "statement": "列に対して、Lyndon 語への分解と、辞書順最小になる巡回シフトの開始位置を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、出力を除く空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ],
+    "examples": {
+      "lyndon_factorization": "verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp"
+    }
+  },
+  "daily/string/SubsequenceIndex.hpp": {
+    "problem": "固定の列に対し、指定値の前後の出現位置と、区間内でパターンと等しい部分列を構成する添字列を求める。",
+    "how": "next と prev で前後の位置を探す。earliest と latest で最も左寄り・右寄りの埋め込みを復元する。",
+    "cost": "構築 O(N log(σ+1))、1 要素探索 O(log(σ+1)+log(f+1))",
+    "tags": "subsequence 部分列 出現位置 occurrence 埋め込み next prev 文字探索",
+    "statement": "固定の列に対し、指定値の前後の出現位置と、区間内でパターンと等しい部分列を構成する添字列を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(σ+1))",
+        "tex": "O(N\\log(\\sigma+1))"
+      },
+      {
+        "text": "、1 要素探索 "
+      },
+      {
+        "text": "O(log(σ+1)+log(f+1))",
+        "tex": "O(\\log(\\sigma+1)+\\log(f+1))"
+      }
+    ]
+  },
+  "daily/string/EditDistance.hpp": {
+    "problem": "2 列に対して一方を他方に変える挿入・削除・置換の最小回数を求める。必要なら操作列も復元する。",
+    "how": "edit_distance で距離、edit_distance_at_most で上限付き判定、edit_alignment で復元を行う。",
+    "cost": "通常 O(NM)、上限 D で O(N min(M+1,D+1))",
+    "tags": "edit distance Levenshtein 編集距離 レーベンシュタイン 挿入 削除 置換 アラインメント 帯DP",
+    "statement": "2 列に対して一方を他方に変える挿入・削除・置換の最小回数を求める。必要なら操作列も復元する。",
+    "cost_parts": [
+      {
+        "text": "通常 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      },
+      {
+        "text": "、上限 "
+      },
+      {
+        "text": "D",
+        "tex": "D"
+      },
+      {
+        "text": " で "
+      },
+      {
+        "text": "O(N min(M+1,D+1))",
+        "tex": "O(N\\min(M+1,D+1))"
+      }
+    ]
+  },
+  "daily/algorithm/MultisetPermutation.hpp": {
+    "problem": "重複を含む値の多重集合に対して、異なる順列の個数と、指定した順列の辞書順での順位を求める。",
+    "how": "count と rank は上限を区別して飽和させる。kth は uint64_t の順位から順列を復元する。",
+    "cost": "個数 O(N log N)、順位・選択は最悪 O(N²σ log N)",
+    "tags": "multiset permutation 順列 重複順列 多重集合 辞書順 列挙 rank unrank kth 順位 上限",
+    "statement": "重複を含む値の多重集合に対して、異なる順列の個数と、指定した順列の辞書順での順位を求める。",
+    "cost_parts": [
+      {
+        "text": "個数 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、順位・選択は最悪 "
+      },
+      {
+        "text": "O(N²σ log N)",
+        "tex": "O(N^2\\sigma\\log N)"
+      }
+    ]
   }
 }

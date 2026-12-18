@@ -1,0 +1,44 @@
+name: Daily string and combinatorial sequences
+on:
+  pull_request:
+    paths:
+      - "daily/string/PrefixTrie.hpp"
+      - "daily/string/LyndonFactorization.hpp"
+      - "daily/string/SubsequenceIndex.hpp"
+      - "daily/string/EditDistance.hpp"
+      - "daily/algorithm/MultisetPermutation.hpp"
+      - "docs/string/PrefixTrie.md"
+      - "docs/string/LyndonFactorization.md"
+      - "docs/string/SubsequenceIndex.md"
+      - "docs/string/EditDistance.md"
+      - "docs/algorithm/MultisetPermutation.md"
+      - "tests/daily_string_combinatorial.cpp"
+      - "verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp"
+      - ".github/workflows/daily-string-combinatorial.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  strings:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, examples and the judge adapter
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_string_combinatorial.cpp -o /tmp/daily-string-combinatorial
+          /tmp/daily-string-combinatorial
+          for h in string/PrefixTrie string/LyndonFactorization string/SubsequenceIndex string/EditDistance algorithm/MultisetPermutation; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/string-combinatorial-example.cpp
+            "$CXX" $flags -I. /tmp/string-combinatorial-example.cpp -o /tmp/string-combinatorial-example
+            /tmp/string-combinatorial-example
+          done
+          "$CXX" $flags verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp -o /tmp/lyndon
+          test "$(printf 'ababab\n' | /tmp/lyndon)" = "0 2 4 6"
