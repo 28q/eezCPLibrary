@@ -19010,5 +19010,274 @@
         "text": "。"
       }
     ]
+  },
+  "daily/data-structure/OnlineRangeDistinctProfile.hpp": {
+    "problem": "点代入を順に受け取り、各区間に現れる異なるラベル、一度だけ現れるラベル、二度以上現れるラベルの種類数を求める。",
+    "how": "set で点代入し、query または distinct で区間を答える。同値ラベルの直前と二つ前の位置をブロックで管理する。",
+    "cost": "点代入 O(B+1+log(N+1))、区間照会 O(B+(1+N/B)log(B+1))",
+    "tags": "点更新ありオンライン区間種類数 復号付き区間クエリ 一度だけ現れる値 区間シングルトン 重複色 更新あり distinct singleton repeated range online point set previous occurrence",
+    "summary": "点代入を順に受け取り、各区間に現れる異なるラベル、一度だけ現れるラベル、二度以上現れるラベルの種類数を求める。",
+    "given": [
+      "初期ラベル列と、先の操作が未確定でも受け取れる点代入・区間照会。"
+    ],
+    "find": [
+      "区間内の種類数、一度だけ現れる種類数、二度以上現れる種類数。"
+    ],
+    "constraints": [
+      "値は比較上の同値で数える。B はブロック長。"
+    ],
+    "statement": "点代入を順に受け取り、各区間に現れる異なるラベル、一度だけ現れるラベル、二度以上現れるラベルの種類数を求める。",
+    "cost_parts": [
+      {
+        "text": "点代入 "
+      },
+      {
+        "text": "O(B+1+log(N+1))",
+        "tex": "\\mathrm{O}(B+1+\\log(N+1))"
+      },
+      {
+        "text": "、区間照会 "
+      },
+      {
+        "text": "O(B+(1+N/B)log(B+1))",
+        "tex": "\\mathrm{O}(B+(1+N/B)\\log(B+1))"
+      }
+    ]
+  },
+  "daily/string/ThompsonRegex.hpp": {
+    "problem": "バイト正規表現と本文に対して、全体・接頭辞・連続部分列の一致を判定する。",
+    "statement": "バイト正規表現と本文に対して、全体・接頭辞・連続部分列の一致を判定する。",
+    "how": "選択と反復を Thompson の空遷移付き NFA に変換し、到達可能な状態を入力バイトごとにまとめて更新する。",
+    "search_how": "複数の選択肢やグループの反復を含む固定パターンを、バックトラックによる指数時間を避けて照合する。",
+    "tags": "正規表現 Thompson NFA 非決定性オートマトン 連結 選択 繰り返し regex no backtracking regular language",
+    "cost": "構築 O(P)、照会 O((N+1)(P+1))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(P)",
+        "tex": "O(P)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O((N+1)(P+1))",
+        "tex": "O((N+1)(P+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/DegreeBoundedTreeSubgraph.hpp": {
+    "problem": "重み付き無向森と各頂点の選択次数の上下限が与えられる。すべての上下限を満たす辺部分集合の重みの総和を最大化または最小化する。",
+    "statement": "重み付き無向森と各頂点の選択次数の上下限が与えられる。すべての上下限を満たす辺部分集合の重みの総和を最大化または最小化する。",
+    "how": "親への辺を選ぶかどうかを状態にする。子への辺を追加する場合と省く場合の最適値の差を並べ、必ず必要な辺を先に取り、残りを次数範囲内で最適に選ぶ。",
+    "search_how": "各拠点に最低・最高何本の回線を残すかが決まっている木状の回線候補から、費用の最も小さい構成を求める。",
+    "tags": "次数制約 辺選択 木のbマッチング 下限 上限 degree constrained forest subgraph tree b matching select edges bounded degree",
+    "cost": "時間 O(N+M+sum_v d_vlog(d_v+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+sum_v d_vlog(d_v+2))",
+        "tex": "O(N+M+\\sum_v d_v\\log(d_v+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/LengthLimitedPrefixCode.hpp": {
+    "problem": "記号の重みと符号語の長さ上限が与えられる。上限を守る接頭符号のうち、重み付き符号長を最小にする長さを求める。",
+    "statement": "記号の重みと符号語の長さ上限が与えられる。上限を守る接頭符号のうち、重み付き符号長を最小にする長さを求める。",
+    "how": "小さい重みの項目を二つずつまとめる package-merge により、上限を守る長さを選ぶ。",
+    "search_how": "符号語を固定ビット長以下に収めつつ、頻出記号をなるべく短く符号化する。",
+    "tags": "length limited Huffman binary prefix code package merge optimal coding 長さ制限 ハフマン 接頭符号 符号長",
+    "cost": "時間 O(n log(n+1)+nL)、領域 O(nL+n)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n log(n+1)+nL)",
+        "tex": "O(n\\log(n+1)+nL)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(nL+n)",
+        "tex": "O(nL+n)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/PosetZetaPlan.hpp": {
+    "problem": "半順序を表す関係の辺と要素ごとの値が与えられる。各要素の下集合・上集合での和、またはその逆変換を求める。",
+    "statement": "半順序を表す関係の辺と要素ごとの値が与えられる。各要素の下集合・上集合での和、またはその逆変換を求める。",
+    "how": "推移閉包をビット列で一度だけ作り、比較可能な組を重複なく使って加算・減算する。",
+    "search_how": "依存関係で間接的につながった要素まで集計し、複数の経路で到達しても一度だけ数える。",
+    "tags": "poset zeta mobius inversion transitive closure general incidence algebra 半順序 推移閉包 逆変換",
+    "cost": "構築 O((n+m)B)、変換ごと O(nB+P)、領域 O(nB)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O((n+m)B)",
+        "tex": "O((n+m)B)"
+      },
+      {
+        "text": "、変換ごと "
+      },
+      {
+        "text": "O(nB+P)",
+        "tex": "O(nB+P)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(nB)",
+        "tex": "O(nB)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/UnlabeledTreeCounts.hpp": {
+    "problem": "頂点数の上限 N が与えられる。同型な木を同一視した、根付き木と根なし木の個数を頂点数ごとに求める。",
+    "statement": "頂点数の上限 N が与えられる。同型な木を同一視した、根付き木と根なし木の個数を頂点数ごとに求める。",
+    "how": "根の枝の多重集合を Pólya の母関数で数え、頂点・辺の根付けの恒等式から根なし木を得る。",
+    "search_how": "頂点ラベルを区別せず、枝の順番も区別しない木構造の種類数を頂点数ごとに集計する。",
+    "tags": "unlabeled trees rooted unrooted Otter Pólya dissymmetry enumeration 無標識木 根付き木 根なし木 数え上げ",
+    "cost": "時間 O(n²)、領域 O(n+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n+1)",
+        "tex": "O(n+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/CholeskyFactor.hpp": {
+    "problem": "実対称正定値行列 A が与えられる。A=LL^T の分解を作り、連立方程式や A±vv^T の更新を処理する。",
+    "statement": "実対称正定値行列 A が与えられる。A=LL^T の分解を作り、連立方程式や A±vv^T の更新を処理する。",
+    "how": "下三角因子を作って右辺ごとに解き、階数 1 の変更では因子を順に更新する。",
+    "search_how": "共分散行列のように対称正定値な行列に、観測一件分の寄与を足したり消したりしてから解を得る。",
+    "tags": "Cholesky SPD factorization rank one update downdate log determinant コレスキー 正定値 階数1更新 ダウンデート",
+    "cost": "構築 O(n³)、照会・更新 O(n²)、領域 O(n²)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(n³)",
+        "tex": "O(n^3)"
+      },
+      {
+        "text": "、照会・更新 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/BoxUnionSurfaceArea.hpp": {
+    "problem": "軸平行な直方体の列に対して、内側の空洞の壁を含む和集合の表面積を求める。",
+    "statement": "軸平行な直方体の列に対して、内側の空洞の壁を含む和集合の表面積を求める。",
+    "how": "各軸ごとに、境界座標の直前と直後の断面の対称差の面積を区間木で集める。",
+    "search_how": "多数の箱を接着した形の露出面を、重なった面を除いて数える。空洞の内壁は表面に含める。",
+    "tags": "直方体 和集合 表面積 3D 空洞 対称差 box union surface area voxel boundary sweep",
+    "cost": "時間 O(N² log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N² log(N+1))",
+        "tex": "O(N^2\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/PairXorOrder.hpp": {
+    "problem": "整数列の異なる二位置を選ぶ全ての組について、XOR の閾値別の組数や指定順位の値・位置を求める。",
+    "how": "PairXorOrder に配列を渡す。count_at_most で組数、kth と kth_pair で順位の値と二位置を求める。",
+    "cost": "閾値・順位照会 O(W(D+1))、領域 O(N+D+1)",
+    "tags": "k番目に小さいXOR 二位置のXORの順位 全ペアxor XORがK以下 組数 端点復元 xorの順序統計 kth pair xor threshold unordered distinct indices",
+    "summary": "整数列の異なる二位置を選ぶ全ての組について、XOR の閾値別の組数や指定順位の値・位置を求める。",
+    "given": [
+      "符号なし整数列、XOR の閾値または順位。"
+    ],
+    "find": [
+      "全ての位置ペアから閾値条件を満たす数、または指定順位の XOR と元の二位置。"
+    ],
+    "constraints": [
+      "固定値との XOR ではなく位置の組。W はビット幅、D は値の種類数。"
+    ],
+    "statement": "整数列の異なる二位置を選ぶ全ての組について、XOR の閾値別の組数や指定順位の値・位置を求める。",
+    "cost_parts": [
+      {
+        "text": "閾値・順位照会 "
+      },
+      {
+        "text": "O(W(D+1))",
+        "tex": "\\mathrm{O}(W(D+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+D+1)",
+        "tex": "\\mathrm{O}(N+D+1)"
+      }
+    ]
   }
 }

@@ -1,0 +1,24 @@
+name: Daily online range distinct and singleton counts
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineRangeDistinctProfile.hpp'
+      - 'tests/daily_online_range_distinct_profile.cpp'
+      - '.github/workflows/daily-online-range-distinct-profile.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check point edits and the first two occurrences per range
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_range_distinct_profile.cpp -o /tmp/daily-online-distinct
+          /tmp/daily-online-distinct
