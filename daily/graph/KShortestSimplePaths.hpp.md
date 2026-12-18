@@ -146,7 +146,7 @@ $K>0$ で始点と終点が同じなら、重み $0$・頂点一つ・辺なし�
 ## API
 
 `k_shortest_simple_paths(n, edges, source, target, k)`。辺型は `SimplePathEdge{from,to,weight}`。出力はパスごとの `weight`、`vertices`、`edges`（$0$ 始まりの入力辺番号）。
-$K=0$ でも入力を検査した上で空列を返します。全辺の重みは非負であることが必要です。
+$K=0$ でも入力を検査した上で空列を返します。頂点数が負か、負重みがあれば `std::invalid_argument`。範囲外の頂点 ID は `std::out_of_range`。
 
 ## 計算量
 

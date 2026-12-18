@@ -136,24 +136,22 @@ title: "\u5E38\u5FAE\u5206\u65B9\u7A0B\u5F0F\u306E\u9069\u5FDC\u523B\u307F\u6570
 ## API
 
 `adaptive_rk45(f, start, end, state, options)`:
-有限な初期・終了時刻と long double の初期ベクトルを受け取る。
+有限な初期・終了時刻と `std::vector<long double>` の初期状態を値渡しで受け取る。
 逆向きの積分も可能。同時刻なら関数を評価せず初期状態を返す。
 
-- f(t, state, derivative) は読み取り専用の状態 span を受け取り、微分の span 全体に書き込む。
-- RK45Options では正の initial_step、正の abs_tol、\\([0,1]\\) の rel_tol、最大試行回数 max_attempts を指定する。
+- `f(t,state,derivative)` は `std::span<const long double>` の状態を受け取り、同じ長さの `std::span<long double>` に微分を全て書き込む。未書き込みの成分も非有限値として扱う。
+- `RK45Options` の `initial_step` と `abs_tol` は正かつ有限、`rel_tol` は $[0,1]$。`max_attempts` は受理と棄却の両方を含む上限。0でも指定でき、開始・終了時刻が違えば更新なしで `attempt_limit`。
 - RK45Solution の time と state は最後に受理した時刻と状態。evaluations、accepted、rejected も返す。
-- status は reached_end、attempt_limit、step_underflow、nonfinite。
-  非有限な段階値・微分値などで停止する場合も最後に受理した状態は残す。
-  不正な初期状態・引数では std::invalid_argument。
+- `status` は `RK45Status::reached_end`（終了時刻に到達）、`attempt_limit`（試行上限）、`step_underflow`（時刻が進まない、または時刻差が非有限）、`nonfinite`（段階状態・微分・誤差推定が非有限）。途中で異常停止した試行は `accepted`, `rejected` のどちらにも加えず、呼んだ関数評価は `evaluations` に含む。非有限な初期値・不正な設定は `std::invalid_argument`。
 
-各成分の局所誤差推定を \\(\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|y_\mathrm{old}|,|y_\mathrm{new}|)\\)
+各成分の局所誤差推定を $\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|y_\mathrm{old}|,|y_\mathrm{new}|)$
 で割り、その最大値で刻みを受理する。大域誤差は保証しない。
 滑らかな非剛性の方程式向け。イベント検出や不連続での自動分割はしない。
 
 ## 計算量
 
-状態次元を \\(D\\)、試行回数を \\(I\\) とすると、関数評価は最大 \\(7I\\) 回。
-付帯処理は \\(O(D+ID)\\)、空間は \\(O(D)\\)。
+状態次元を $D$、試行回数を $I$ とすると、関数評価は最大 $7I$ 回。
+付帯処理は $O(D+ID)$、空間は $O(D)$。これはコールバック内部の時間・領域を含まない。
 
 ## 使用例
 

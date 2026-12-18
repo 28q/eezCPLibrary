@@ -223,44 +223,44 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
-  - daily/data-structure/MaxSubarrayTree.hpp
-  - daily/data-structure/RollbackLazySegmentTree.hpp
-  - daily/data-structure/DynamicArithmeticSubarrays.hpp
-  - daily/data-structure/OfflineRangeMex.hpp
+  - tests/daily_profiles_and_bounded_partitions.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_retroactive_priority.cpp
+  - tests/daily_dynamic_arithmetic_subarrays.cpp
+  - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_advanced_range_maps.cpp
+  - tests/daily_clamped_walk.cpp
+  - tests/daily_text_edits_and_ladders.cpp
+  - tests/daily_rectangle_intersection_pairs.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/geometry/RectangleIntersectionPairs.hpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
   - daily/data-structure/LazySegmentTree.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/DynamicArithmeticSubarrays.hpp
   - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/OfflineRangeMex.hpp
+  - daily/data-structure/RollbackLazySegmentTree.hpp
+  - daily/data-structure/RangeAddGcd.hpp
   - daily/data-structure/ClampedWalkIndex.hpp
+  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
   - daily/data-structure/RetroactivePriorityQueue.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
-  - daily/dp/MinSumOfSegmentMaxima.hpp
   - daily/dp/MonotoneSubsequenceOpt.hpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
-  - daily/geometry/RectangleIntersectionPairs.hpp
-  - daily/string/DynamicStringHash.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
   - daily/string/DynamicParentheses.hpp
-  - tests/daily_text_edits_and_ladders.cpp
-  - tests/daily_clamped_walk.cpp
-  - tests/daily_advanced_range_maps.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_retroactive_priority.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_text_selection.cpp
-  - tests/daily_dynamic_arithmetic_subarrays.cpp
-  - tests/daily_rectangle_intersection_pairs.cpp
-  - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
+  - daily/string/DynamicStringHash.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SegmentTree.hpp
 layout: document
 title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\
@@ -279,14 +279,14 @@ title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A
 
 - 結合則と両側単位元が必要です。可換である必要はありません。
   `fold`・境界探索は `const` なので、演算オブジェクトも `const` で呼び出せること。
-- 境界探索の述語は単位元に対して真。区間を片側に広げ、一度偽になったら再び真にならないことが必要です。
+- 境界探索の述語は単位元に対して真。区間を片側に広げ、一度偽になったら再び真にならないことが必要です。単位元に対して偽なら `std::invalid_argument`。
 - 区間は $0$ 始まりの半開区間です。範囲外・逆順の端点は `std::out_of_range`。
 
 ## API
 
 - `SegmentTree(a, identity, op)`：列から構築。`SegmentTree(n, identity, op)` なら単位元で初期化。
 - `set(i,x)` / `get(i)`：点代入 / 点取得。
-- `fold(l,r)` / `all_fold()`：区間積 / 全体積。空区間は単位元です。
+- `fold(l,r)` / `all_fold()`：区間積 / 全体積。空区間は単位元です。空列でも `fold(0,0)` と `all_fold()` を照会できます。
 - `max_right(l,pred)`：`pred(fold(l,r))` が真になる最大の $r$。$r$ の候補は $l$ から $N$。
 - `min_left(r,pred)`：`pred(fold(l,r))` が真になる最小の $l$。$l$ の候補は $0$ から $r$。
 

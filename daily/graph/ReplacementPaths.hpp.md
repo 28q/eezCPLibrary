@@ -195,7 +195,7 @@ int main() {
 - `Edge{int u, int v, long long weight}`: 無向辺。多重辺と自己ループを許します。
 - `ReplacementPaths(int n, std::vector<Edge> edges, int s, int t)`:
   頂点数 `n`、辺列、始点 `s`、終点 `t` を渡します。
-  頂点と辺の ID は 0 始まりで、辺 ID は入力順です。
+  頂点と辺の ID は 0 始まりで、辺 ID は入力順です。辺数が `INT_MAX` を超えると `std::length_error`。
   元の辺の重みは正。自己ループ・到達不能な成分を含め、全入力辺の重みの総和が `long long` に収まること。正確に上限値なら有効。
 - `long long distance() const`: 元の最短距離。
 - `long long without(int id) const`: 指定の辺を取り除いた場合の最短距離。

@@ -87,9 +87,9 @@ title: "\u5206\u5272\u30B0\u30E9\u30D5\u3078\u306E\u6700\u5C0F\u8FBA\u7DE8\u96C6
 
 ## API
 
-- `minimum_split_graph_editing(n,edges)`: 頂点は `0..n-1`。自己ループを無視し、重複辺と逆順の同じ辺はまとめる。
+- `minimum_split_graph_editing(n,edges)`: 頂点は `0..n-1`。自己ループを無視し、重複辺と逆順の同じ辺はまとめる。頂点数が負なら `std::invalid_argument`、範囲外の辺端点は `std::out_of_range`（自己ループの端点も検査）。
 - `clique`、`independent` は編集後の二つの頂点集合。`add` はクリーク側の欠けた辺数、`remove` は独立集合側に存在する辺数。
-- `edit_count()` は最小編集回数。`is_split()` は編集なしで分割グラフなら真。追加・削除する辺の一覧は作らない。
+- `edit_count()` は最小編集回数。`is_split()` は編集なしで分割グラフなら真。追加・削除する辺の一覧は作らない。入力のループ・重複辺を整理した単純グラフに対する答えであり、それらを消す回数は数えない。
 
 ## 計算量
 

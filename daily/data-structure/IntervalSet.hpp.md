@@ -68,8 +68,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/IntervalSet.hpp
   requiredBy:
-  - daily/data-structure/MexSet.hpp
   - tests/daily_range_queries_and_sets.cpp
+  - daily/data-structure/MexSet.hpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -90,7 +90,7 @@ title: "\u533A\u9593\u96C6\u5408\uFF08\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u9023
 - `covers(l,r)`：区間全体が含まれるか。空区間は真。
 - `intervals()`：最大区間を左端順に格納したマップの定数参照。更新前のスナップショットではありません。
 
-各区間は $l\le r$ を満たすこと。空区間の更新には効果がありません。
+各区間は $l\le r$ を満たすこと。逆順は `assert` の対象で、例外から回復できる入力ではありません。空区間の更新には効果がありません。
 右端は含まないため、座標型の最大値を要素に含めるなら、より広い型を使います。
 
 ## 計算量

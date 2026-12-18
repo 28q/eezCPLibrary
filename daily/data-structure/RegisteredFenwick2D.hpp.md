@@ -9,6 +9,9 @@ data:
     path: daily/data-structure/OfflineDynamicDistinctCount.hpp
     title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u533A\u9593\u5185\u7570\u306A\u308B\
       \u5024\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/data-structure/OnlineRangeInversions.hpp
+    title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u8EE2\u5012\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
@@ -16,6 +19,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_distinct_modulo_snapshots.cpp
     title: tests/daily_distinct_modulo_snapshots.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_range_inversions.cpp
+    title: tests/daily_online_range_inversions.cpp
   - icon: ':warning:'
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
@@ -109,17 +115,19 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RegisteredFenwick2D.hpp
   requiredBy:
+  - tests/daily_online_range_inversions.cpp
+  - tests/daily_distinct_modulo_snapshots.cpp
+  - tests/registered_fenwick2d.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - daily/data-structure/OnlineRangeInversions.hpp
+  - daily/data-structure/DynamicInversionCount.hpp
   - daily/data-structure/RegisteredRectangleAddSum.hpp
   - daily/data-structure/OfflineDynamicDistinctCount.hpp
-  - daily/data-structure/DynamicInversionCount.hpp
-  - tests/daily_distinct_modulo_snapshots.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/registered_fenwick2d.cpp
   timestamp: '2026-12-15 22:53:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
 documentation_of: daily/data-structure/RegisteredFenwick2D.hpp
 layout: document
 title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\u5143\

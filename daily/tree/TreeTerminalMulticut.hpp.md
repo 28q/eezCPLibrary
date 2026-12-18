@@ -131,9 +131,9 @@ title: "\u68EE\u306E\u30E9\u30D9\u30EB\u4ED8\u304D\u7AEF\u70B9\u3092\u5206\u96E2
 ## API
 
 - `minimum_tree_terminal_multicut(labels, edges)`: `labels[v] == -1` は未指定、非負整数は端点ラベル。辺の費用は非負。
-- `TerminalMulticut::cost` は最小費用、`removed_edges` は削除する辺の入力順 ID。複数の最適解があれば一つ返す。
+- `TerminalMulticut::cost` は最小費用、`removed_edges` は削除する辺の入力添字。列の並びは添字順とは限りません。複数の最適解があれば一つ返す。
 - 異なるラベルのみ分離する。同じラベルを接続する必要はなく、孤立頂点や端点のない連結成分も許す。
-- 入力は無向森、全辺の費用合計は `LLONG_MAX - 1` 以下。
+- 入力は無向森。閉路や `-1` 未満のラベルは `std::invalid_argument`。全辺費用の合計が `LLONG_MAX - 1` を超えると `std::overflow_error`（切る必要がない辺も含む）。
 
 ## 計算量
 

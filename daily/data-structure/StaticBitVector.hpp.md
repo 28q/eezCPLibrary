@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SubarrayXorEndingIndex.hpp
+    title: "\u9577\u3055\u5236\u7D04\u4ED8\u304D\u9023\u7D9A\u533A\u9593\u306E XOR\
+      \ \u9806\u4F4D"
+  - icon: ':warning:'
     path: daily/data-structure/EliasFano.hpp
     title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
       \u5727\u7E2E\u3068\u63A2\u7D22"
@@ -16,6 +20,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rollback_queues_and_rank.cpp
     title: tests/daily_rollback_queues_and_rank.cpp
+  - icon: ':warning:'
+    path: tests/daily_subarray_xor_ending_index.cpp
+    title: tests/daily_subarray_xor_ending_index.cpp
   - icon: ':warning:'
     path: tests/daily_text_indices.cpp
     title: tests/daily_text_indices.cpp
@@ -81,11 +88,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/StaticBitVector.hpp
   requiredBy:
+  - tests/daily_text_indices.cpp
+  - tests/daily_rollback_queues_and_rank.cpp
+  - tests/daily_subarray_xor_ending_index.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
   - daily/data-structure/EliasFano.hpp
   - daily/string/FMIndex.hpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/daily_rollback_queues_and_rank.cpp
-  - tests/daily_text_indices.cpp
+  - daily/algorithm/SubarrayXorEndingIndex.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

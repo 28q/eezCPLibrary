@@ -3,12 +3,19 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/PalindromeRadiiReconstruction.hpp
+    title: "\u56DE\u6587\u534A\u5F84\u304B\u3089\u306E\u6574\u6570\u5217\u306E\u5FA9\
+      \u5143"
+  - icon: ':warning:'
     path: daily/string/PalindromeRangeCounts.hpp
     title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
       \u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
+  - icon: ':warning:'
+    path: tests/daily_palindrome_radii_reconstruction.cpp
+    title: tests/daily_palindrome_radii_reconstruction.cpp
   - icon: ':warning:'
     path: tests/daily_palindrome_range_counts.cpp
     title: tests/daily_palindrome_range_counts.cpp
@@ -80,11 +87,13 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
-  - daily/string/PalindromeRangeIndex.hpp
-  - daily/string/PalindromeRangeCounts.hpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_substring_queries.cpp
   - tests/daily_string.cpp
-  - tests/daily_palindrome_range_counts.cpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
+  - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/PalindromeRangeCounts.hpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
