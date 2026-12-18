@@ -24689,5 +24689,339 @@
         "text": "。"
       }
     ]
+  },
+  "daily/math/GreedyEgyptianFraction.hpp": {
+    "problem": "非負の有理数と項数上限に対する貪欲エジプト分数分解",
+    "statement": "非負の有理数と項数上限が与えられる。整数部を取り除き、残りを超えない最大の単位分数を順に引いて、分母列と残りを求める。",
+    "how": "各ステップで切り上げ商を分母に選び、約分してから残りの既約分母を計算する。",
+    "search_how": "greedy Egyptian fraction decomposition / unit fractions / Sylvester / 分数分解 / 単位分数 / uint64_t / 残差 / オーバーフロー / greedy_egyptian_fraction",
+    "tags": "整数 数論 有理数 貪欲法 エジプト分数",
+    "cost": "時間 O((T+1) log U)、追加領域 O(1)（出力を除く）",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((T+1) log U)",
+        "tex": "O((T+1)\\log U)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "（出力を除く）"
+      }
+    ]
+  },
+  "daily/string/CartesianTreeMatching.hpp": {
+    "problem": "本文列とパターン列に対して、パターンと同じCartesian木の形を持つ連続部分列の開始位置を求める。",
+    "statement": "本文列とパターン列に対して、パターンと同じCartesian木の形を持つ連続部分列の開始位置を求める。",
+    "how": "直近の自分以下の先行要素までの距離で木の形を表し、窓で距離を切り詰めながらKMPで照合する。",
+    "search_how": "要素の絶対値や全ての大小関係ではなく、部分区間の極値の位置の構造が同じ箇所を探す。",
+    "tags": "Cartesian木 カルテシアン木 連続部分列 構造照合 最小位置 Cartesian tree matching parent-distance streaming KMP",
+    "cost": "時間 O(N+M)、領域 O(M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M)",
+        "tex": "O(M)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "本文列とパターン列に対して、パターンと同じCartesian木の形を持つ連続部分列の開始位置を求める。"
+      }
+    ]
+  },
+  "daily/data-structure/LayeredHistogramIndex.hpp": {
+    "problem": "登録済み少数レベルのヒストグラムを区間 clamp・代入しながら、最大長方形の面積と位置、指定高さ以上の非空部分区間数・最長区間を求める。",
+    "how": "各登録高さについてその高さ以上の連続区間の情報を合成し、範囲の高さ clamp をレベルごとの全0・全1更新として遅延合成する。",
+    "cost": "更新・照会 O((K+1)(S+log(M+2)))、領域 O(N+(M+1)(K+1))",
+    "tags": "動的ヒストグラム 最大長方形 最大面積 区間chmin 区間chmax 区間代入 遅延せぐき 少数高さ 閾値 連続区間 最長ラン LeetCode 84 layered histogram dynamic maximum rectangle in histogram clamp threshold runs",
+    "summary": "登録済み少数レベルのヒストグラムを区間 clamp・代入しながら、最大長方形の面積と位置、指定高さ以上の非空部分区間数・最長区間を求める。",
+    "given": [
+      "幅1で登録済み少数レベルのヒストグラム、区間高さ更新または照会区間と閾値。"
+    ],
+    "find": [
+      "最大長方形の面積と位置・高さ、閾値以上が続く区間の個数と最長。"
+    ],
+    "constraints": [
+      "正の高さは64種類以下。初期列と追加高さから登録する。高さuint32_t、棒の本数2^32-1以下。"
+    ],
+    "statement": "登録済み少数レベルのヒストグラムを区間 clamp・代入しながら、最大長方形の面積と位置、指定高さ以上の非空部分区間数・最長区間を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・照会 "
+      },
+      {
+        "text": "O((K+1)(S+log(M+2)))",
+        "tex": "\\mathrm{O}((K+1)(S+\\log(M+2)))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+(M+1)(K+1))",
+        "tex": "\\mathrm{O}(N+(M+1)(K+1))"
+      }
+    ]
+  },
+  "daily/optimization/NelderMead.hpp": {
+    "problem": "実数の目的関数と初期単体に対する微分不要の局所最小化",
+    "statement": "実数空間の目的関数と初期単体が与えられる。微分を使わず、目的値の小さい点を近似的に求める。",
+    "how": "目的値で単体の頂点を並べ替え、最悪の頂点を反射・拡大・収縮する。いずれも有効でなければ全体を縮小する。",
+    "search_how": "Nelder–Mead / Nelder Mead / downhill simplex / derivative-free optimization / 連続最適化 / 多変数 / 目的関数 / 微分なし / nelder_mead",
+    "tags": "数値計算 局所探索 連続最適化",
+    "cost": "時間 O((I+1)(N^2+NC_f))、空間 O(N^2)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((I+1)(N^2+NC_f))",
+        "tex": "O((I+1)(N^2+NC_f))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      }
+    ]
+  },
+  "daily/tree/TreeLongPathPacking.hpp": {
+    "problem": "非負の辺長を持つ森と下限 $L$ が与えられる。長さが $L$ 以上の空でない単純パスを、同じ辺を二度使わずに選べる最大本数を求める。頂点は共有してよい。",
+    "statement": "非負の辺長を持つ森と下限 $L$ が与えられる。長さが $L$ 以上の空でない単純パスを、同じ辺を二度使わずに選べる最大本数を求める。頂点は共有してよい。",
+    "how": "各部分木で完成本数を最大化し、同じ本数なら最長の未使用端を親に残す。未使用端を長さ順に並べ、両端からの貪欲で組にする。",
+    "search_how": "木の辺素なパスを $K$ 本選び、最短パスの長さを最大化する。",
+    "tags": "辺素 辺素パス パス詰め込み 木 長さ下限 ボトルネック edge-disjoint path packing maximin weighted forest",
+    "cost": "構築O(N)、count / packO(Nlog(N+1))、maximize_minimum（辺長合計を $S$ とする）O(Nlog(N+1)log(2+S/k))、作業領域O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、count / pack"
+      },
+      {
+        "text": "O(Nlog(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、maximize_minimum（辺長合計を $S$ とする）"
+      },
+      {
+        "text": "O(Nlog(N+1)log(2+S/k))",
+        "tex": "O(N\\log(N+1)\\log(2+S/k))"
+      },
+      {
+        "text": "、作業領域"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/PolygonLatticeRows.hpp": {
+    "problem": "整数頂点の輪郭集合と高さの列に対して、領域に含まれる各水平行の格子点を整数閉区間の列として求める。",
+    "statement": "整数頂点の輪郭集合と高さの列に対して、領域に含まれる各水平行の格子点を整数閉区間の列として求める。",
+    "how": "高さの順に有効な辺を掃引し、有理数の交点を対にして丸める。水平辺と頂点の境界も取り込む。",
+    "search_how": "穴やへこみのある多角形で、指定した各行の格子点を列挙または一括で数える。",
+    "tags": "格子点 多角形 水平断面 走査線 区間 穴 polygon lattice scanline integer rows even odd",
+    "cost": "時間 O((N+Q) log(N+Q+1)+K+R)、領域 O(N+Q+R)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+Q) log(N+Q+1)+K+R)",
+        "tex": "O((N+Q)\\log(N+Q+1)+K+R)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q+R)",
+        "tex": "O(N+Q+R)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数頂点の輪郭集合と高さの列に対して、領域に含まれる各水平行の格子点を整数閉区間の列として求める。"
+      }
+    ]
+  },
+  "daily/data-structure/ForwardJumpSequence.hpp": {
+    "problem": "前進ジャンプ先と値を点置換しながら、指定回数・最初の境界通過・集約値の単調条件で停止した位置と、順序付き集約を求める。",
+    "how": "ブロック内を逆順に走査して外までの所要手数とモノイド積を持ち、条件が切れる最後のブロックだけ直接たどる。",
+    "cost": "構築・領域 O(N)、更新 O(S)、照会 O(S+N/S+1)",
+    "tags": "前進ジャンプ 動的ジャンプ Holes CF13E 平方分割 モノイド 非可換 区間脱出 予算付き パス集約 動的 successor forward jump sequence sqrt dynamic path monoid predicate max prefix",
+    "summary": "前進ジャンプ先と値を点置換しながら、指定回数・最初の境界通過・集約値の単調条件で停止した位置と、順序付き集約を求める。",
+    "given": [
+      "前進ジャンプ先とモノイドの値の列、点置換、開始位置・回数または停止条件。"
+    ],
+    "find": [
+      "到達位置、実際の手数、最後の出発位置とジャンプ順の集約。"
+    ],
+    "constraints": [
+      "列の長さ固定。ジャンプ先は現在位置より大きく、列外はN。条件は経路の接頭辞に沿って単調。"
+    ],
+    "statement": "前進ジャンプ先と値を点置換しながら、指定回数・最初の境界通過・集約値の単調条件で停止した位置と、順序付き集約を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "\\mathrm{O}(S)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(S+N/S+1)",
+        "tex": "\\mathrm{O}(S+N/S+1)"
+      }
+    ]
+  },
+  "daily/fps/RationalPointInterpolation.hpp": {
+    "problem": "相異なる点で与えられた値から有理関数を補間",
+    "statement": "相異なる点と対応する値、分子・分母の次数上限が与えられる。各点で極をもたず指定値をとる有理関数を求める。",
+    "how": "点の消失多項式と値の補間多項式に拡張 Euclid 法を適用し、分母次数と点での極を確認する。",
+    "search_how": "rational point interpolation / rational function reconstruction / 有理式補間 / 有理関数復元 / 多点補間 / 拡張ユークリッド / rational_point_interpolation",
+    "tags": "多項式 補間 有理関数 有限体",
+    "cost": "時間 O(N^2) 体演算、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": " 体演算、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/graph/BottleneckShortestRoutes.hpp": {
+    "problem": "各辺に非負のリスクと長さが付いた有向グラフと始点が与えられる。各終点に対し、経路上の最大リスクを最小化し、その条件を満たす経路のうち長さの和が最小のものを求める。",
+    "statement": "各辺に非負のリスクと長さが付いた有向グラフと始点が与えられる。各終点に対し、経路上の最大リスクを最小化し、その条件を満たす経路のうち長さの和が最小のものを求める。",
+    "how": "最大リスクだけをダイクストラ法で求め、その値以下の辺に限定して長さを最小化する。同じリスクの終点をまとめて処理できる。",
+    "search_how": "通る道路の最大難易度を最小化し、同じ最大難易度なら総移動時間を最小化する。",
+    "tags": "最大辺 最小 最大 リスク ボトルネック 有向 最短経路 minimax bottleneck risk threshold directed shortest path",
+    "cost": "構築と長さ探索 1 回O(N+Mlog(M+2))、最小リスクO(1)、復元（返す辺数を $P$ とする）O(P)、作業領域（出力を除く）O(N+M+Q)。",
+    "cost_parts": [
+      {
+        "text": "構築と長さ探索 1 回"
+      },
+      {
+        "text": "O(N+Mlog(M+2))",
+        "tex": "O(N+M\\log(M+2))"
+      },
+      {
+        "text": "、最小リスク"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、復元（返す辺数を $P$ とする）"
+      },
+      {
+        "text": "O(P)",
+        "tex": "O(P)"
+      },
+      {
+        "text": "、作業領域（出力を除く）"
+      },
+      {
+        "text": "O(N+M+Q)",
+        "tex": "O(N+M+Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicPrefixAverage.hpp": {
+    "problem": "符号付き整数列を点置換しながら、指定区間の左端から始まる接頭区間の最小・最大平均、および指定した有理数以上・以下で終端が最初の接頭区間を求める。",
+    "how": "各ブロックの累積和の点に上下凸包を構築し、元の開始位置に対応する点から傾きが最小・最大となる候補を二分探索する。",
+    "cost": "構築・領域 O(N)、更新 O(S)、照会 O(S+M log(S+1))",
+    "tags": "接頭平均 区間接頭辞 平均最大 平均最小 最初の接頭辞 有理数 クロス積 浮動小数点不要 動的凸包 平方分割 dynamic prefix average minimum maximum mean rational threshold point update convex hull sqrt",
+    "summary": "符号付き整数列を点置換しながら、指定区間の左端から始まる接頭区間の最小・最大平均、および指定した有理数以上・以下で終端が最初の接頭区間を求める。",
+    "given": [
+      "符号付き32ビット整数列と点置換、区間、最小長、必要に応じて有理数の閾値。"
+    ],
+    "find": [
+      "最大・最小平均の接頭区間、または指定閾値を満たす最初の接頭区間の終了位置・和・長さ。"
+    ],
+    "constraints": [
+      "区間開始を左端に固定。長さは正、列長2^32-1以下。閾値の分母は正のuint32_t。"
+    ],
+    "statement": "符号付き整数列を点置換しながら、指定区間の左端から始まる接頭区間の最小・最大平均、および指定した有理数以上・以下で終端が最初の接頭区間を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "\\mathrm{O}(S)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(S+M log(S+1))",
+        "tex": "\\mathrm{O}(S+M\\log(S+1))"
+      }
+    ]
   }
 }

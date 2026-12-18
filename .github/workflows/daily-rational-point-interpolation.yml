@@ -1,0 +1,34 @@
+name: Daily rational point interpolation
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-rational-point-interpolation.yml'
+      - 'daily/fps/RationalPointInterpolation.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/fps/RationalPointInterpolation.md'
+      - 'tests/daily_rational_point_interpolation.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive finite-field oracle, standalone include and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_rational_point_interpolation.cpp -o /tmp/rational-point-oracle
+          /tmp/rational-point-oracle
+          printf '#include "daily/fps/RationalPointInterpolation.hpp"\nint main(){}\n' >/tmp/rational-point-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/rational-point-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/fps/RationalPointInterpolation.md | sed '1d;$d' > /tmp/rational-point-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/rational-point-example.cpp -o /tmp/rational-point-example
+          /tmp/rational-point-example
