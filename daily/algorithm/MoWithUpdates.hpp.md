@@ -11,11 +11,18 @@ data:
     title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
       \u5206\u5E03"
   - icon: ':warning:'
+    path: daily/algorithm/OfflineRangeModeByValue.hpp
+    title: "\u70B9\u5909\u66F4\u5C65\u6B74\u3068\u5024\u57DF\u3092\u6307\u5B9A\u3059\
+      \u308B\u533A\u9593\u6700\u983B\u5024"
+  - icon: ':warning:'
     path: tests/daily_offline_range_absolute_differences.cpp
     title: tests/daily_offline_range_absolute_differences.cpp
   - icon: ':warning:'
     path: tests/daily_offline_range_frequency_profile.cpp
     title: tests/daily_offline_range_frequency_profile.cpp
+  - icon: ':warning:'
+    path: tests/daily_offline_range_mode_by_value.cpp
+    title: tests/daily_offline_range_mode_by_value.cpp
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
@@ -103,11 +110,13 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoWithUpdates.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
-  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
-  - tests/daily_offline_range_frequency_profile.cpp
-  - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_temporal_and_subarray_order.cpp
+  - tests/daily_offline_range_mode_by_value.cpp
+  - tests/daily_offline_range_absolute_differences.cpp
+  - tests/daily_offline_range_frequency_profile.cpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  - daily/algorithm/OfflineRangeModeByValue.hpp
+  - daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
   timestamp: '2026-12-19 03:12:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -192,9 +192,9 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixTree.hpp
   requiredBy:
-  - daily/string/ShortestAbsentSubstring.hpp
-  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/daily_text_indices.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - daily/string/ShortestAbsentSubstring.hpp
   timestamp: '2026-12-19 02:00:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/PolygonCycleIsometries.hpp
+    title: "\u591A\u89D2\u5F62\u306E\u9802\u70B9\u5217\u3092\u4FDD\u3064\u56DE\u8EE2\
+      \u3068\u93E1\u6620"
+  - icon: ':warning:'
     path: daily/string/GrammarPatternOccurrences.hpp
     title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
       \u30D1\u30BF\u30FC\u30F3\u51FA\u73FE\u6570"
@@ -21,6 +25,9 @@ data:
   - icon: ':warning:'
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_polygon_cycle_isometries.cpp
+    title: tests/daily_polygon_cycle_isometries.cpp
   - icon: ':warning:'
     path: tests/daily_run_length_index.cpp
     title: tests/daily_run_length_index.cpp
@@ -79,16 +86,18 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
+  - tests/daily_polygon_cycle_isometries.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_run_length_index.cpp
+  - tests/daily_text_structure.cpp
+  - tests/daily_string.cpp
+  - daily/geometry/PolygonCycleIsometries.hpp
   - daily/string/GrammarPatternOccurrences.hpp
   - daily/string/RunLengthPatternMatching.hpp
-  - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/PrefixBorderIndex.hpp
+  - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/RunLengthIndex.hpp
-  - tests/daily_text_structure.cpp
-  - tests/daily_text_toolbox.cpp
-  - tests/daily_string.cpp
-  - tests/daily_run_length_index.cpp
-  - tests/daily_text_grammar_and_packing.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

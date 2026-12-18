@@ -83,13 +83,13 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - daily/string/PalindromeAdjacentSwaps.hpp
-  - daily/string/AdjacentSwapStringDistance.hpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
   - tests/daily_palindrome_adjacent_swaps.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - tests/daily_sequence.cpp
   - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/daily_sequence.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
+  - daily/string/AdjacentSwapStringDistance.hpp
+  - daily/string/PalindromeAdjacentSwaps.hpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

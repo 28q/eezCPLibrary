@@ -27,6 +27,10 @@ data:
     title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
       \u30B8\u30AB\u30EB\u9806\u5E8F (IncrementalTopologicalOrder)"
   - icon: ':warning:'
+    path: daily/graph/OnlineIncrementalSCC.hpp
+    title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30AA\u30F3\u30E9\u30A4\
+      \u30F3\u5F37\u9023\u7D50\u6210\u5206 (OnlineIncrementalSCC)"
+  - icon: ':warning:'
     path: daily/graph/PosetChainDecomposition.hpp
     title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
   - icon: ':warning:'
@@ -54,6 +58,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_incremental_topological_order.cpp
     title: tests/daily_incremental_topological_order.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_incremental_scc.cpp
+    title: tests/daily_online_incremental_scc.cpp
   - icon: ':warning:'
     path: tests/daily_reduction_and_timetable.cpp
     title: tests/daily_reduction_and_timetable.cpp
@@ -124,24 +131,26 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - daily/graph/WeightedDAGPathCover.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/DAGReachability.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_incremental_topological_order.cpp
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_dag_grundy_game.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
+  - tests/daily_online_incremental_scc.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGReachability.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/OnlineIncrementalSCC.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

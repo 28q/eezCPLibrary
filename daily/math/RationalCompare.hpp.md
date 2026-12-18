@@ -66,13 +66,13 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
-  - daily/optimization/WeightedCompletionSchedule.hpp
-  - daily/geometry/TriangleBoxSection3D.hpp
-  - daily/geometry/SimplePolygonVisibility.hpp
-  - tests/daily_ranked_schedules_and_matroids.cpp
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_simple_polygon_visibility.cpp
   - tests/daily_triangle_box_section_3d.cpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - daily/geometry/TriangleBoxSection3D.hpp
+  - daily/optimization/WeightedCompletionSchedule.hpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

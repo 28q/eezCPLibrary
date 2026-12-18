@@ -192,21 +192,21 @@ data:
   isVerificationFile: false
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
-  - daily/fps/ImplicitAlgebraicSeries.hpp
-  - daily/fps/BivariateSeriesInverse.hpp
-  - daily/math/PartialBellPolynomials.hpp
+  - tests/daily_counts_and_cg.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_bivariate_series_inverse.cpp
-  - tests/daily_counts_and_cg.cpp
+  - daily/math/PartialBellPolynomials.hpp
+  - daily/fps/BivariateSeriesInverse.hpp
+  - daily/fps/ImplicitAlgebraicSeries.hpp
   timestamp: '2026-12-19 03:20:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
 documentation_of: daily/fps/FormalPowerSeries.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\u30FB\
