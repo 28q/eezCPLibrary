@@ -11,14 +11,14 @@ documentation_of: ../../daily/math/EisensteinEuclid.hpp
 
 `EisensteinInteger<Z>, eisenstein_divmod, eisenstein_gcd, eisenstein_extended_gcd`
 
-\(\omega^2+\omega+1=0\)。座標を `a,b` とし、ノルムは \(a^2-ab+b^2\)。
-`eisenstein_divmod(x,y)` は \(x=qy+r\) と \(N(r)<N(y)\) を満たす商と余り。0 除算は例外。
-拡張版は \(g=xu+yv\) を満たす `gcd,u,v`。最大公約数は 6 個の単元倍のうち座標対が辞書順最大のものに統一する。
+\(\omega^2+\omega+1=0\)。`EisensteinInteger<Z>{a,b}` は \(a+b\omega\) を表す。`norm()` は \(a^2-ab+b^2\)、`conjugate()` の座標は \((a-b,-b)\)。
+`eisenstein_divmod(x,y)` は \(x=qy+r\) を満たす \((q,r)\) を返す。\(x/y\) の2座標の床・天井の組を調べ、ノルムが最小の余りを選ぶ。同点でも一組だけ返す。\(y=0\) は `std::domain_error`。
+拡張版は \(g=xu+yv\) を満たす `gcd,u,v`。最大公約数は6個の単元倍のうち座標対が辞書順最大のものに統一する。両入力が0なら最大公約数も0。`eisenstein_gcd` は内部で拡張版を呼び出すため、係数が不要でも中間値の条件は同じ。
 \(Q\) は入力ノルムの最大値。型 Z は負数と正確な整数算術をサポートし、ノルム、積、Bézout 係数などすべての中間値を収める必要がある。固定幅型でのあふれは検査しない。
 
 ## 計算量
 
-余り付き除算は定数回、互除法 \(O(\log(Q+2))\) 回の整数算術。追加領域は定数個の整数。
+両座標を最も近い整数に丸めた候補だけでも \(N(r)\le3N(y)/4\) となるため、最良候補のノルムも同じ上界を満たす。余り付き除算は定数回、互除法は \(Q\ge2\) で \(O(\log Q)\) 回の整数算術。追加領域は定数個の整数（多倍長型のビット計算量は別）。
 
 ## 使用例
 

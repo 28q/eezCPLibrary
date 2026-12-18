@@ -12,10 +12,12 @@ documentation_of: ../../daily/graph/CapacitatedStableMatching.hpp
 ## API
 
 - `capacitated_stable_matching(resident_preference,facility_preference,capacity)` に希望順の ID 列を渡す。各列は順位の高い順で、同順位・重複なし。
-- 両者が互いを列挙する組だけが有効。受入先は空席がある場合、列挙した応募者を空席より優先する。
+- 相互に列挙した組だけを許可する。片方のリストにあるだけの組は無視する。
+  応募者は許可先なら未配属より好み、受入先は許可された応募者を空席より優先する。
 - `resident_match[r]` は応募者の配属先 ID、未配属は `-1`。
 - `assigned[f]` は受入先が採用した応募者を、その受入先の希望順に並べた列。
-- 安定な割当のうち各応募者にとって最良の割当を返す。定員 $0$ と不完全リストを許す。
+- 安定な割当のうち各応募者にとって最良の割当を返す。定員 0 と不完全リスト、空の側を許す。全応募者を配属できるとは限らない。
+- 定員列の長さ不一致と同じリスト内の ID 重複は std::invalid_argument、範囲外の希望 ID は std::out_of_range。
 
 ## 計算量
 

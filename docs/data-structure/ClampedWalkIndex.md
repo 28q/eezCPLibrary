@@ -12,13 +12,14 @@ documentation_of: ../../daily/data-structure/ClampedWalkIndex.hpp
 - `ClampedWalkIndex(capacity,steps)`：最大状態 $C$ と初期操作列。
 - `Step::shift(delta,bounds)`、`Step{amount,direction,bounds}`：符号付き増分、または符号なしの増減量と向き。上下限の既定値は $[0,C]$。
 - `set(i,step)`：時刻 $i$ の操作を更新する。
-- `query(l,r)`、`all()`：半開区間または全操作を左から適用した `Transfer`。空区間は恒等写像。
+- `query(l,r)`、`all()`：半開区間または全操作を左から適用した `Transfer`。空区間は恒等写像。取得した Transfer は値なので、その後に点更新しても既取得の写像は変わらない。
 - `Transfer::apply(x)`、`image()`：状態 $x$ からの出力、または全ての入力で取り得る出力の閉区間。
-- `Transfer::preimage({lo,hi})`：その出力閉区間に入る全ての入力の閉区間。該当なしなら `nullopt`。
-- `Transfer::then(after)`：この写像の後に、同じ全体容量を持つ `after` を適用する。
+- `Transfer::preimage({lo,hi})`：その出力閉区間に入る全ての入力の閉区間。妥当な出力区間と実際の出力範囲が交わらない場合は `nullopt`。逆順や容量超えの出力境界は std::out_of_range。
+- `Transfer::then(after)`：この写像の後に、同じ全体容量を持つ `after` を適用する。容量が異なれば std::invalid_argument。
 
 座標・容量は `uint64_t`。途中の状態も全体の容量内に収まり、容量自体は点更新で変更できない。
-各操作の上下限は $0\le lo\le hi\le C$。加減算の結果が整数型の外に出る場合も、上下限に切り詰めた値を正確に返す。
+各操作の上下限は $0\le lo\le hi\le C$。加減算は数学上の整数で行ってから切り詰めた値と同じになり、符号なし整数の折り返しは起きない。
+容量を超える入力状態、逆向き・範囲外の操作区間、不正な操作の上下限は std::out_of_range。
 途中時点の最大値や、初めて上限に達した時刻は返さない。
 
 [ABC196 E](https://atcoder.jp/contests/abc196/tasks/abc196_e) は、状態全体を平行移動して十分大きな容量に収めると、更新なしの全区間合成で解ける。
