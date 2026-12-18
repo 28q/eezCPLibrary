@@ -82,6 +82,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/BlockedStaticFold.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04"
+    - icon: ':warning:'
+      path: daily/data-structure/DifferenceArray.hpp
+      title: "\u3044\u3082\u3059\u6CD5\uFF081 \u6B21\u5143\u30FB2 \u6B21\u5143\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/DualSegmentTree.hpp
       title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
@@ -122,6 +125,9 @@ data:
       path: daily/data-structure/PotentialUnionFind.hpp
       title: "\u91CD\u307F\u4ED8\u304D Union-Find\uFF08\u5DEE\u30FB\u76F8\u5BFE\u95A2\
         \u4FC2\u3068\u77DB\u76FE\u5224\u5B9A\uFF09"
+    - icon: ':warning:'
+      path: daily/data-structure/PrefixSum.hpp
+      title: "\u7D2F\u7A4D\u548C\uFF081 \u6B21\u5143\u30FB2 \u6B21\u5143\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/RangeExtremumIndex.hpp
       title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
@@ -1099,6 +1105,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
+    - icon: ':warning:'
+      path: tests/daily_prefix_and_imos.cpp
+      title: tests/daily_prefix_and_imos.cpp
     - icon: ':warning:'
       path: tests/daily_sequence.cpp
       title: tests/daily_sequence.cpp
