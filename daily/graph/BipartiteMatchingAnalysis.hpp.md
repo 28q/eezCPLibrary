@@ -191,9 +191,9 @@ int main() {
 辺の端点は左・右それぞれ 0 始まりです。
 辺 ID は入力 `edges` の添字とし、平行辺も区別します。
 左右どちらかが空で辺もなければ、両方の結果配列は空。負の頂点数は std::invalid_argument、
-範囲外の端点は std::out_of_range。
+範囲外の端点は `std::out_of_range`。左右の頂点数の合計が `INT_MAX - 2` を超えるか、入力辺数が `INT_MAX` を超えると `std::length_error`。
 
-- `matching`: 一つの最大マッチングに含まれる辺 ID の列です。
+- `matching`: 一つの最大マッチングに含まれる辺 ID を、左端頂点の ID 順に並べた列です。
 - `status[id]`: すべての最大マッチングに含まれる辺は `MatchingEdge::forced`、
   含む解と含まない解が両方あれば `MatchingEdge::optional`、
   どの最大マッチングにも含まれなければ `MatchingEdge::never` です。

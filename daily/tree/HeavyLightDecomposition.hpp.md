@@ -13,6 +13,10 @@ data:
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
+    path: daily/tree/ActiveTreeDiameter.hpp
+    title: "\u6709\u52B9\u306A\u9802\u70B9\u96C6\u5408\u306E\u6728\u4E0A\u76F4\u5F84\
+      \ (ActiveTreeDiameter)"
+  - icon: ':warning:'
     path: daily/tree/DynamicTreeIndependentSet.hpp
     title: "\u9802\u70B9\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\
       \u6700\u5927\u72EC\u7ACB\u96C6\u5408 (DynamicTreeIndependentSet)"
@@ -38,6 +42,9 @@ data:
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/daily_active_tree_diameter.cpp
+    title: tests/daily_active_tree_diameter.cpp
   - icon: ':warning:'
     path: tests/daily_dynamic_tree_independent_set.cpp
     title: tests/daily_dynamic_tree_independent_set.cpp
@@ -233,6 +240,7 @@ data:
   - daily/tree/DynamicTreeIndependentSet.hpp
   - daily/tree/IncreasingTreeLabelings.hpp
   - daily/tree/TreePathCoverageIndex.hpp
+  - daily/tree/ActiveTreeDiameter.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
   - daily/graph/CactusPathFold.hpp
@@ -249,6 +257,7 @@ data:
   - tests/daily_dynamic_tree_independent_set.cpp
   - tests/daily_static_tree_path_xor_basis.cpp
   - tests/spanning_forest_sensitivity.cpp
+  - tests/daily_active_tree_diameter.cpp
   - tests/daily_structured_graph.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
   verificationStatus: LIBRARY_ALL_AC

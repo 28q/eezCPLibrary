@@ -141,7 +141,8 @@ title: "\u540C\u4E00\u76F4\u7DDA\u4E0A\u306B\u3042\u308B\u4E09\u70B9\u7D44\u306E
 ## API
 
 - `eez::daily::collinear_triple_counts(points)`：`IntPoint` の列を渡す。返値の `collinear` と `noncollinear` は全体の組数。
-- `collinear_through[i]`、`noncollinear_through(i)` は0始まりの番号 $i$ を含む組の数。番号は順不同。同じ座標を含む組は面積0。
+- `collinear_through[i]`、`noncollinear_through(i)` は0始まりの番号 $i$ を含む組の数。番号は順不同。同じ座標の点を2個以上含む組は面積0。
+  `noncollinear_through(i)` の範囲外の番号は `std::out_of_range`。点数が3未満なら有効な各番号の個数は0。
 - 各座標は $[-10^9,10^9]$。範囲外なら `invalid_argument`。点数上限は $4\,800\,000$、超過なら `length_error`。個数は `uint64_t`。
 
 ~~~cpp

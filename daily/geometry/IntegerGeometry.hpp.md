@@ -64,6 +64,10 @@ data:
     title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u4E00\u62EC\u6700\
       \u8FD1\u70B9"
   - icon: ':warning:'
+    path: daily/geometry/MaximumAreaQuadrilateral.hpp
+    title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u6700\u5927\u9762\u7A4D\u306E\
+      \u56DB\u89D2\u5F62"
+  - icon: ':warning:'
     path: daily/geometry/MaximumCollinearPoints.hpp
     title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
       \u756A\u53F7"
@@ -192,6 +196,9 @@ data:
     path: tests/daily_lattice_segment_union_count.cpp
     title: tests/daily_lattice_segment_union_count.cpp
   - icon: ':warning:'
+    path: tests/daily_maximum_area_quadrilateral.cpp
+    title: tests/daily_maximum_area_quadrilateral.cpp
+  - icon: ':warning:'
     path: tests/daily_maximum_weight_half_plane.cpp
     title: tests/daily_maximum_weight_half_plane.cpp
   - icon: ':warning:'
@@ -316,6 +323,7 @@ data:
   - daily/geometry/PolygonClosestPair.hpp
   - daily/geometry/SegmentIntersectionSweep.hpp
   - daily/geometry/FixedRadiusDisk.hpp
+  - daily/geometry/MaximumAreaQuadrilateral.hpp
   - daily/geometry/PointLineCover.hpp
   - daily/geometry/SimplePolygon.hpp
   - daily/geometry/SquareCount2D.hpp
@@ -331,6 +339,7 @@ data:
   - daily/geometry/ExactPlanarAffineMap.hpp
   - daily/geometry/PolygonTriangulation.hpp
   - tests/daily_polar_sector_index.cpp
+  - tests/daily_maximum_area_quadrilateral.cpp
   - tests/daily_triangle_point_containment_counts.cpp
   - tests/daily_offline_ray_segment_hits.cpp
   - tests/daily_lattice_segment_union_count.cpp

@@ -139,7 +139,8 @@ title: "\u92ED\u89D2\u30FB\u76F4\u89D2\u30FB\u920D\u89D2\u4E09\u89D2\u5F62\u306E
 ## API
 
 - `triangle_angle_profile(points)`：`IntPoint` の列を渡す。`acute, right, obtuse, degenerate` が各分類の個数。
-- 各座標は絶対値 $10^9$ 以下、点数は $2\cdot10^6$ 以下。範囲外または重複点は例外。点数が3未満ならすべて0。
+- 各座標は絶対値 $10^9$ 以下、点数は $2\cdot10^6$ 以下。点数超過は `std::length_error`、座標の範囲外は `std::out_of_range`、重複点は `std::invalid_argument`。
+  有効な点列で点数が3未満ならすべて0。入力順は区別せず、4分類の合計は $\binom{N}{3}$。
 
 ~~~cpp
 #include "daily/geometry/TriangleAngleProfile.hpp"

@@ -6,6 +6,10 @@ data:
     path: daily/geometry/DiskUnionMeasure.hpp
     title: "\u5186\u677F\u306E\u548C\u96C6\u5408\u306E\u9762\u7A4D\u3068\u5168\u5883\
       \u754C\u9577"
+  - icon: ':warning:'
+    path: daily/graph/ExactColorSpanningForest.hpp
+    title: "\u6307\u5B9A\u8272\u306E\u8FBA\u6570\u304C\u3061\u3087\u3046\u3069 K \u306E\
+      \u6700\u5C0F\u5168\u57DF\u68EE (ExactColorSpanningForest)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
@@ -42,6 +46,9 @@ data:
   - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
+  - icon: ':warning:'
+    path: tests/daily_exact_color_spanning_forest.cpp
+    title: tests/daily_exact_color_spanning_forest.cpp
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
@@ -148,6 +155,7 @@ data:
   requiredBy:
   - data-structure/UnionFind.hpp
   - daily/geometry/DiskUnionMeasure.hpp
+  - daily/graph/ExactColorSpanningForest.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - daily/graph/SmallTerminalSteinerForest.hpp
   - daily/graph/MinimumCycleBasis.hpp
@@ -166,6 +174,7 @@ data:
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_suffix_prefix_overlap_index.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC

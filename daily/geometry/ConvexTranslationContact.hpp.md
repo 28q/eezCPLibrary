@@ -207,9 +207,10 @@ title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73
 ## API
 
 - `ConvexTranslationContact(a,b)`：順不同の `IntPoint` 列。点や線分への退化も可。入力の座標は絶対値 $5\cdot10^8$ 以下。
-- `collision_region()`： $A\cap(B+t)\ne\varnothing$ となる $t$ の凸包 $A-B$。空・点・線分の可能性もある。
-- `locate(t)`：`separated` は領域外、`contact` は境界、`overlap` は2次元の内部。点や線分だけの移動領域では、属していれば `contact`。移動ベクトルの各座標は絶対値 $10^9$ 以下。ここまでの判定は整数演算。
-- `nearest_boundary(t)`：境界上の最も近い移動ベクトル `translation`、追加移動 `displacement`、距離 `distance`。領域が空なら `nullopt`。最近点と距離は `long double` の近似値。
+- `collision_region()`： $A\cap(B+t)\ne\varnothing$ となる $t$ の凸包 $A-B$。空・点・線分の可能性もある。返値は内部頂点を参照する `span<const IntPoint>` なので、構築したオブジェクトの生存中に使う。
+- `locate(t)`：`separated` は領域外、`contact` は境界、`overlap` は2次元の内部。点や線分だけの移動領域では、属していれば `contact`。移動ベクトルの各座標は絶対値 $10^9$ 以下。この判定は整数演算で、範囲外なら `std::out_of_range`。入力点が指定の範囲外の場合も構築時に同じ例外。
+- `nearest_boundary(t)`：境界上の最も近い移動ベクトル `translation`、追加移動 `displacement`、距離 `distance`。領域が空なら `nullopt`。両ベクトルは `complex<long double>`（実部が $x$、虚部が $y$）、距離は `long double` の近似値。接触済みなら追加移動と距離は0。
+  境界に達すると接触するため、厳密に交差がなくなる移動を返すものではない。
 
 ~~~cpp
 #include "daily/geometry/ConvexTranslationContact.hpp"

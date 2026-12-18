@@ -282,6 +282,6 @@ int main() {
 完全マッチングは `daily/graph/BipartiteMatchingAnalysis.hpp` の Hopcroft–Karp 法を使います。
 左右の頂点数を $L,R$、入力辺数を $M$、補完後の片側の頂点数を $K$ とする。
 時間 $O(L+R+M\sqrt K\log(\Delta+1))$、領域 $O(L+R+M)$。
-$\Delta=0$ なら辺はなく、$\Delta=1$ でも辺ごとに色を出力する。
+$\Delta=0$ なら頂点数の符号だけを検査して空の結果を返すため、時間・領域はどちらも $O(1)$。$\Delta=1$ でも辺ごとに色を出力します。
 
 検証：[Edge Coloring of Bipartite Graph](https://judge.yosupo.jp/problem/bipartite_edge_coloring)。

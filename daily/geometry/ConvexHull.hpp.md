@@ -28,6 +28,9 @@ data:
     path: tests/daily_geometry_metrics.cpp
     title: tests/daily_geometry_metrics.cpp
   - icon: ':warning:'
+    path: tests/daily_maximum_area_quadrilateral.cpp
+    title: tests/daily_maximum_area_quadrilateral.cpp
+  - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
   _extendedVerifiedWith:
@@ -98,6 +101,7 @@ data:
   requiredBy:
   - daily/geometry/PointSetDiameter.hpp
   - daily/geometry/ConvexTranslationContact.hpp
+  - tests/daily_maximum_area_quadrilateral.cpp
   - tests/daily_geometry_metrics.cpp
   - tests/daily_geometry_basics.cpp
   - tests/daily_convex_translation_contact.cpp

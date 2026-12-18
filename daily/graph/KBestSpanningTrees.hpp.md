@@ -177,7 +177,7 @@ title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanning
 ## API
 
 `k_best_spanning_trees(n, edges, k)`: `KruskalEdge{u,v,weight}` を受け取ります。
-`RankedSpanningTree{weight, edges}` の `edges` は入力順の辺 ID です。
+`RankedSpanningTree{weight, edges}` の `edges` は入力の添字を使う辺 ID の列で、列自体は添字の昇順ではありません。
 同じ重みの順序は未規定。平行辺は別の辺で、自己ループは採用されません。
 非連結または $K=0$ なら空。$K>0$ で頂点数 $0$ または $1$ の場合、重み $0$ の空集合を一つ返す。
 端点は 0 始まりで、$K=0$ でも入力端点を検査する。
@@ -186,7 +186,7 @@ title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanning
 ## 計算量
 
 時間 $O(M\log(M+2)+KN(M\alpha(N)+N+K+\log(KN+2)))$、領域 $O(M+KN(N+K))$。
-頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+頂点数を $N$、辺数を $M$ とします。$K=0$ の場合は、端点の検査だけを $O(M+1)$ 時間・$O(1)$ 追加領域で行います。C++20、AVX2 不要です。
 
 ```cpp
 #include "daily/graph/KBestSpanningTrees.hpp"

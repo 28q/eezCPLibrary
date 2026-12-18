@@ -7,6 +7,10 @@ data:
     title: "\u91CD\u307F\u4ED8\u304D\u5358\u9589\u8DEF\u30B0\u30E9\u30D5\u306E\u76F4\
       \u5F84 (UnicyclicGraphDiameter)"
   - icon: ':warning:'
+    path: daily/tree/ActiveTreeDiameter.hpp
+    title: "\u6709\u52B9\u306A\u9802\u70B9\u96C6\u5408\u306E\u6728\u4E0A\u76F4\u5F84\
+      \ (ActiveTreeDiameter)"
+  - icon: ':warning:'
     path: daily/tree/SignedMaximumTreePath.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
       \ (SignedMaximumTreePath)"
@@ -18,6 +22,9 @@ data:
     path: daily/tree/TreeEdgeCutMetrics.hpp
     title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
       \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"
+  - icon: ':warning:'
+    path: tests/daily_active_tree_diameter.cpp
+    title: tests/daily_active_tree_diameter.cpp
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
@@ -112,11 +119,13 @@ data:
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/tree/TreeDiameterPartition.hpp
   - daily/tree/TreeEdgeCutMetrics.hpp
+  - daily/tree/ActiveTreeDiameter.hpp
   - daily/graph/UnicyclicGraphDiameter.hpp
   - tests/daily_unicyclic_graph_diameter.cpp
   - tests/daily_tree_edge_cut_metrics.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_active_tree_diameter.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC

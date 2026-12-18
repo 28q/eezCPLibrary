@@ -112,9 +112,9 @@ title: "\u8272\u3054\u3068\u306E\u6728\u306E\u30D1\u30B9\u6570 (TreePathColorCou
 
 ## API
 
-- `tree_path_color_counts(color,edges,color_count,include_singletons=true)`: 出力の `c` 番目が色 `c` を含むパスの数。色は `0..color_count-1`。
+- `tree_path_color_counts(color,edges,color_count,include_singletons=true)`: 出力の `c` 番目が色 `c` を含むパスの数。色は `0..color_count-1`。現れない色の件数は $0$ で、空の森でも結果の長さは `color_count`。
 - `include_singletons` が真なら頂点一つのパスも数える。一つのパスに同じ色が複数回出現しても、その色への加算は一回。
-- 無向森を渡す。連結成分をまたぐパスは存在しない。自己ループや多重辺を含む閉路は入力不可。
+- 無向森を渡す。連結成分をまたぐパスは存在しない。自己ループや多重辺を含む閉路、負の色数は `std::invalid_argument`。範囲外の色 ID・辺端点は `std::out_of_range`。
 
 ## 計算量
 

@@ -6,6 +6,10 @@ data:
     path: daily/data-structure/DynamicInversionCount.hpp
     title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u5168\u8EE2\u5012\u6570"
   - icon: ':warning:'
+    path: daily/data-structure/DynamicRangeHeavyHitters.hpp
+    title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\
+      \u983B\u51FA\u5024"
+  - icon: ':warning:'
     path: daily/data-structure/OfflineDynamicDistinctCount.hpp
     title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u533A\u9593\u5185\u7570\u306A\u308B\
       \u5024\u306E\u500B\u6570"
@@ -19,6 +23,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_distinct_modulo_snapshots.cpp
     title: tests/daily_distinct_modulo_snapshots.cpp
+  - icon: ':warning:'
+    path: tests/daily_dynamic_range_heavy_hitters.cpp
+    title: tests/daily_dynamic_range_heavy_hitters.cpp
   - icon: ':warning:'
     path: tests/daily_online_range_inversions.cpp
     title: tests/daily_online_range_inversions.cpp
@@ -118,11 +125,13 @@ data:
   - daily/data-structure/OnlineRangeInversions.hpp
   - daily/data-structure/RegisteredRectangleAddSum.hpp
   - daily/data-structure/OfflineDynamicDistinctCount.hpp
+  - daily/data-structure/DynamicRangeHeavyHitters.hpp
   - daily/data-structure/DynamicInversionCount.hpp
   - tests/daily_online_range_inversions.cpp
   - tests/daily_distinct_modulo_snapshots.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/registered_fenwick2d.cpp
+  - tests/daily_dynamic_range_heavy_hitters.cpp
   timestamp: '2026-12-15 22:53:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
