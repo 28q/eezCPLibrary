@@ -1,10 +1,10 @@
 ---
 title: 二部多重グラフの最小辺彩色
-documentation_of: //daily/graph/BipartiteEdgeColoring.hpp
+documentation_of: ../../daily/graph/BipartiteEdgeColoring.hpp
 ---
 
-無向二部グラフの辺を、同じ頂点に接する辺同士が同色にならないように彩色します。
-色数はグラフの最大次数 Δ に等しく、最小です。並行辺は別々の辺として扱います。
+無向二部多重グラフに対し、端点を共有する辺を異なる色に塗るための最小色数と彩色を求める。
+最大次数を $\Delta$ とすると、最小色数は $\Delta$。平行辺同士も異なる色になる。
 
 ## API
 
@@ -39,6 +39,8 @@ int main() {
 奇数次数では完全マッチングを1色として抜きます。残った偶数次数のグラフでは各頂点で辺を対にし、
 対をたどる偶閉路ごとに辺を交互に2群へ分けます。両群は次数が半分の正則グラフなので、再帰して彩色します。
 完全マッチングは `daily/graph/BipartiteMatchingAnalysis.hpp` の Hopcroft–Karp 法を使います。
-時間 O(L+R+m√K log Δ)、メモリ O(L+R+m) です。
+左右の頂点数を $L,R$、入力辺数を $M$、補完後の片側の頂点数を $K$ とする。
+時間 $O(L+R+M\sqrt K\log(\Delta+1))$、領域 $O(L+R+M)$。
+$\Delta=0$ なら辺はなく、$\Delta=1$ でも辺ごとに色を出力する。
 
 検証：[Edge Coloring of Bipartite Graph](https://judge.yosupo.jp/problem/bipartite_edge_coloring)。

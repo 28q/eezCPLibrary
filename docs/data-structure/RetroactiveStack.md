@@ -10,10 +10,12 @@ documentation_of: ../../daily/data-structure/RetroactiveStack.hpp
 ## API
 
 - `RetroactiveStack<T>(slots)`：すべての時刻を何もしない操作として初期化。
-- `set_push(i,x)`、`set_pop(i)`、`clear(i)`：時刻 $i$ の操作を置き換える。空のスタックに対する pop は無視する。
-- `size(t)`：操作 $[0,t)$ を順番に適用した後のサイズ。
+- `set_push(i,x)`、`set_pop(i)`、`clear(i)`：時刻 $i$ の操作を置き換える。再生時にスタックが空なら、その時点の pop は効果がありません。
+  pop の操作自体は残るので、後からそれより前に push を追加すると有効になることがあります。
+- `size(t)`：操作 $[0,t)$ を順番に適用した後のサイズ。時刻 $t$ の操作はまだ含みません。`t=slots` なら全操作を適用します。
 - `kth(t,k=0)`：上から $k$ 番目の値。上端を $0$ とし、存在しない場合は `nullopt`。
-- `kth_slot(t,k)`：同じ要素を追加した時刻を返す。
+- `kth_slot(t,k)`：同じ要素を push した時刻を `optional<size_t>` で返します。該当なしは `nullopt`。
+  更新時刻は $0$ 以上 `slots` 未満、照会境界は `slots` 以下で、範囲外は `std::out_of_range`。
 
 途中の push や pop の訂正によって、その後に残る要素が変わる場合に使える。
 各区間は内部で打ち消せなかった pop と残りの push の個数だけで要約できる。

@@ -9,12 +9,13 @@ documentation_of: ../../daily/data-structure/IntervalCoverage.hpp
 ## API
 
 - `IntervalCoverage(endpoints)`：更新で使う境界の候補を集合として登録。座標型は cv 修飾のない 64 ビット以下の整数型（`bool` を除く）。
-- `insert(l,r)` / `erase_one(l,r)`：区間を一つ追加・削除。入っていない区間の削除は `false`。追加した同じ両端で削除します。
+- `insert(l,r)` / `erase_one(l,r)`：区間を一つ追加・削除。削除には追加と同じ端点の組が必要です。
+  重複して追加すると重なり数が増え、削除では一件だけ減ります。未登録の端点ではなく、存在しない端点の組を削除したときは `false`。
 - `union_length()`：和集合の長さ。`max_overlap()`：最大重なり数。`size()`：重複込みの区間数。
-- `coverage(x)`：点を覆う区間数。照会する点は登録不要。空区間の追加は無視します。
+- `coverage(x)`：点を覆う区間数。照会する点は登録不要で、全候補区間の外は $0$。空区間は未登録の端点でも追加を無視し、削除は偽です。
 
 長さと個数は `uint64_t`。符号付き64ビット座標の両極端の差も表せます。
-$l>r$ や未登録の非空区間の端はエラーです。
+$l>r$ は `std::invalid_argument`、非空区間の未登録端点は `std::out_of_range`。
 
 ## 計算量
 

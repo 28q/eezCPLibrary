@@ -11,7 +11,9 @@ documentation_of: ../../daily/data-structure/OfflineDistinctCount.hpp
 - `offline_distinct_count(a, queries)`：`vector<T>` と `vector<pair<size_t,size_t>>` から、回答の `vector<size_t>` を返す。
 - 第 3 引数に狭義弱順序の比較関数を指定できる。順序上で区別できない値は同一扱い。
 
-各区間は $0\le l_i\le r_i\le |a|$。空区間は $0$。数列への更新はありません。
+各区間は $0\le l_i\le r_i\le |a|$。範囲の条件は呼び出し側で保証します（例外による検査はありません）。
+空区間の答えは $0$。数列への更新はできず、照会の区間をすべて事前に渡す必要があります。
+後の照会が前の答えに依存する場合は `PersistentDistinctRange` を使います。
 右端を左から進め、各値について最も右の出現位置だけを Fenwick 木に残します。
 
 ## 計算量

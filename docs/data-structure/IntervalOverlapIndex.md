@@ -7,14 +7,16 @@ documentation_of: ../../daily/data-structure/IntervalOverlapIndex.hpp
 
 ## API
 
-- `insert(l,r)`：非空の半開区間を追加し一意の ID を返す。`erase(id)`：ID で削除。
-- `first_overlap(l,r)`：$[l,r)$ と正の長さで交わる最初の区間。なければ `nullopt`。
+- `insert(l,r)`：非空の半開区間を追加し、入力発行順の $0$ 始まりの ID を返します。削除した ID は再利用しません。
+  `erase(id)` は存在する ID を削除したときのみ真。`size()` は現在の区間数。
+- `first_overlap(l,r)`：$[l,r)$ と正の長さで交わる左端・ID の辞書順で最初の区間。なければ `nullopt`。
 - `overlaps(l,r,limit)`：交差する区間を最大 `limit` 件まで、左端・ID 順で返す。省略時は全件。
 - 区間の情報は `{begin,end,id}`。同一座標の別区間も区別できる。照会境界の事前登録は不要。
 
-端で触れるだけの区間は含まない。空の照会は何も返さない。
+端で触れるだけの区間は含めません。空の照会や `limit=0` は空列。
+  挿入は $l<r$、照会は $l\le r$ が必要で、違反時は `std::invalid_argument`。座標は `int64_t`。
 
 ## 計算量
 
 有効区間数 $N$ で追加・削除は期待 $O(1+\log N)$、$K$ 件を返す照会は期待 $O((K+1)(1+\log N))$。
-領域は $O(N)$（出力を除く）。固定 seed を操作列が狙う場合に均衡は保証しない。
+領域は $O(N)$（出力を除く）。乱数木が偏ると更新・照会とも最悪 $O(N)$。固定 seed を狙った操作列に対して均衡は保証しません。
