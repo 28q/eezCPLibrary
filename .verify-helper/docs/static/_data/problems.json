@@ -21351,5 +21351,309 @@
     "examples": {
       "counting_primes": "verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp"
     }
+  },
+  "daily/tree/TreePathColorCounts.hpp": {
+    "problem": "各頂点に色が付いた森が与えられる。各色について、その色の頂点を一つ以上含む単純パスの数を求める。",
+    "statement": "各頂点に色が付いた森が与えられる。各色について、その色の頂点を一つ以上含む単純パスの数を求める。",
+    "how": "色ごとに、その色を消して残る連結成分のパス数を全体から引く。一度の DFS で各色の遮断済み部分木のサイズを管理し、残る各成分の大きさを得る。",
+    "search_how": "各色の頂点を少なくとも一度通るパスの数をまとめて求める。[ABC163 F](https://atcoder.jp/contests/abc163/tasks/abc163_f) と同様に、両端を入れ替えたパスは区別しない。",
+    "tags": "木 色付きパス 色ごとのパス数 path pass i color paths forest remove color component count",
+    "cost": "時間 O(N+C)、領域 O(N+C)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+C)",
+        "tex": "O(N+C)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+C)",
+        "tex": "O(N+C)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/InversionClassPermutations.hpp": {
+    "problem": "長さ N と転倒数 K に対し、転倒数がちょうど K になる順列の総数、第 k 順列、または与えられた順列の辞書順順位を求める。",
+    "how": "転倒数別の順列個数を打ち切り付き DP で前計算し、各桁の Lehmer digit を辞書順に探索する。",
+    "cost": "構築・領域 O(M)、順位・復元 O(N log(N+1))",
+    "tags": "転倒数が等しい順列 転倒数kの順列 個数 辞書順順位 第k順列 順列復元 Mahonian numbers inversion class fixed inversion count permutation rank unrank Lehmer code",
+    "summary": "長さ N と転倒数 K に対し、転倒数がちょうど K になる順列の総数、第 k 順列、または与えられた順列の辞書順順位を求める。",
+    "given": [
+      "順列の長さ N と目標の転倒数 K、必要なら辞書順順位または順列。"
+    ],
+    "find": [
+      "転倒数が K の順列の個数、指定順位の順列、または順列の辞書順順位。"
+    ],
+    "constraints": [
+      "M は対称な小さい方の転倒数までに必要な DP 表の要素数。個数・順位が uint64_t に収まらなければ nullopt。"
+    ],
+    "statement": "長さ N と転倒数 K に対し、転倒数がちょうど K になる順列の総数、第 k 順列、または与えられた順列の辞書順順位を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(M)",
+        "tex": "\\mathrm{O}(M)"
+      },
+      {
+        "text": "、順位・復元 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "\\mathrm{O}(N\\log(N+1))"
+      }
+    ]
+  },
+  "daily/math/OnlineWeightedCovariance.hpp": {
+    "problem": "オンライン重み付き共分散",
+    "statement": "非負重みを持つ二変量観測に対して、観測全体を保存せず、重み付き平均と分散・共分散・相関を求める。",
+    "how": "平均を引いたモーメントと信頼度補正を群の結合公式で更新する。",
+    "search_how": "OnlineWeightedCovariance / add(x,y,w) / merge(other) / mean / population / reliability_unbiased / correlation / Chan Welford",
+    "tags": "統計 共分散 分散 相関 重み付き Welford Chan オンライン 並列集計 covariance",
+    "cost": "各操作 O(1)、空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/geometry/CollinearTripleCount.hpp": {
+    "problem": "整数座標の点列に対して、同一直線上にある三点組と正の面積の三角形をなす三点組を全体と点ごとに数える。",
+    "statement": "整数座標の点列に対して、同一直線上にある三点組と正の面積の三角形をなす三点組を全体と点ごとに数える。",
+    "how": "基準点からの差分の向きの符号を統一して既約化し、同じ直線に乗る点の多重度を合計する。",
+    "search_how": "重複座標があっても共線な三点と面積が正の三角形を、全体と基準点ごとに数えられる。",
+    "tags": "共線 非共線 三点 三角形 数え上げ collinear triple noncollinear point triples triangle count ABC224 C",
+    "cost": "時間 O(N log(N+1)+U² log(U+1))、領域 O(N+U)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1)+U² log(U+1))",
+        "tex": "O(N\\log(N+1)+U^2\\log(U+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+U)",
+        "tex": "O(N+U)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DirectedShortestCycles.hpp": {
+    "problem": "非負重み付き有向グラフが与えられる。各頂点から一本以上の辺を通って同じ頂点に戻る経路の最小費用を求める。",
+    "statement": "非負重み付き有向グラフが与えられる。各頂点から一本以上の辺を通って同じ頂点に戻る経路の最小費用を求める。",
+    "how": "強連結成分の外へ出ると元の頂点には戻れない。成分内だけで Dijkstra 法を実行し、始点へ入る最後の辺を選ぶ。",
+    "search_how": "各町から出発し、一方通行の辺を使って元の町に戻る最短の経路を求める。自己ループ一本でもよい。[ABC191 E](https://atcoder.jp/contests/abc191/tasks/abc191_e) の形式。",
+    "tags": "有向 最短閉路 閉歩道 強連結成分 directed shortest cycle per vertex return walk Dijkstra SCC",
+    "cost": "構築 O(N+M)、一頂点 O((N_C+M_C)log(M_C+2))、全頂点 O(N+sum_C N_C(N_C+M_C)log(M_C+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、一頂点 "
+      },
+      {
+        "text": "O((N_C+M_C)log(M_C+2))",
+        "tex": "O((N_C+M_C)\\log(M_C+2))"
+      },
+      {
+        "text": "、全頂点 "
+      },
+      {
+        "text": "O(N+sum_C N_C(N_C+M_C)log(M_C+2))",
+        "tex": "O(N+\\sum_C N_C(N_C+M_C)\\log(M_C+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/CommonSubsequenceEmbeddings.hpp": {
+    "problem": "2列に対して、同じ部分列になる添字集合の組を数える。全体と右列の各位置で終わる組数を求める。",
+    "statement": "2列に対して、同じ部分列になる添字集合の組を数える。全体と右列の各位置で終わる組数を求める。",
+    "how": "右列の末尾別に前の行までの寄与を保存し、左列の新しい位置を追加するたびに厳密に左の末尾から拡張する。",
+    "search_how": "共通部分列の選び方を数える。同じ値列でも位置の選び方は別々に集計する。",
+    "tags": "共通部分列 添字の組 数え上げ 重み付き 非交差マッチング common subsequence embedding index pairs ABC130 E",
+    "cost": "時間 O(NM+M+1)、領域 O(M+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM+M+1)",
+        "tex": "O(NM+M+1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M+1)",
+        "tex": "O(M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/SubarraySpreadOrder.hpp": {
+    "problem": "整数列と長さ制約に対し、最大値と最小値の差が指定範囲に入る連続区間の個数や最長区間、差で並べた辞書順付き順位を求める。",
+    "how": "最大値と最小値を単調キューで追い、幅の条件を満たす最遠右端を各左端について計算する。",
+    "cost": "個数・最長・順位 O(N)、第 k 区間 O(NW)",
+    "tags": "区間幅 最大値と最小値の差 最大絶対差 幅が閾値以下 連続区間の個数 最長連続部分配列 長さ制約 差の順位 第k区間 しゃくとり 単調キュー subarray spread rank kth bounded max minus min continuous subarrays LeetCode 2762 1438",
+    "summary": "整数列と長さ制約に対し、最大値と最小値の差が指定範囲に入る連続区間の個数や最長区間、差で並べた辞書順付き順位を求める。",
+    "given": [
+      "符号付き64ビット整数列、許される区間長の範囲、幅の範囲または順位。"
+    ],
+    "find": [
+      "長さ制約下で指定の幅を持つ区間数や最長区間、または幅順での指定順位の区間。"
+    ],
+    "constraints": [
+      "幅は最大値から最小値を引いた値で、uint64_t。W は全体の幅に必要なビット数（最低1）。"
+    ],
+    "statement": "整数列と長さ制約に対し、最大値と最小値の差が指定範囲に入る連続区間の個数や最長区間、差で並べた辞書順付き順位を求める。",
+    "cost_parts": [
+      {
+        "text": "個数・最長・順位 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、第 k 区間 "
+      },
+      {
+        "text": "O(NW)",
+        "tex": "\\mathrm{O}(NW)"
+      }
+    ]
+  },
+  "daily/tree/TreePathPalindromeSubsequence.hpp": {
+    "problem": "頂点に文字が書かれた木と頂点対が与えられる。二頂点のパスを順に読んでできる列の、最長回文部分列の長さと一例を求める。",
+    "statement": "頂点に文字が書かれた木と頂点対が与えられる。二頂点のパスを順に読んでできる列の、最長回文部分列の長さと一例を求める。",
+    "how": "両端の片方を捨てる遷移と、両端のラベルが等しい場合に両方を選ぶ遷移を比較する。各頂点対から一歩進む頂点を先に求め、短いパスの結果を共有する。",
+    "search_how": "パス上の文字を飛ばして選び、前から読んでも後ろから読んでも同じになる最長の列を作る。全パスでの最長値は [Codeforces 1771D](https://codeforces.com/problemset/problem/1771/D) の形式。",
+    "tags": "木 パス 最長回文 部分列 tree path longest palindromic subsequence LPS all pairs string labels",
+    "cost": "前処理 O(N^2)、長さ O(1)、復元 O(L)、領域 O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、長さ "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/FloatingInterval.hpp": {
+    "problem": "外側丸め区間演算",
+    "statement": "真値を含む浮動小数点区間に対して、四則演算や平方根の真値を含む区間を求める。",
+    "how": "IEEE 演算の結果を nextafter で外側に広げ、演算の最小・最大を覆う。",
+    "search_how": "FloatingInterval<F>(lo,hi) / lower / upper / contains / reciprocal / square / square_root / hull / intersection / outward enclosure",
+    "tags": "区間演算 外向き丸め 誤差区間 数値計算 丸め誤差 浮動小数点 interval arithmetic directed rounding",
+    "cost": "各操作 O(1)、空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/geometry/TrianglePointContainmentCounts.hpp": {
+    "problem": "整数座標の点列から3点を選び、その凸包の内側・境界・外側に指定点がある三点組をそれぞれ数える。",
+    "statement": "整数座標の点列から3点を選び、その凸包の内側・境界・外側に指定点がある三点組をそれぞれ数える。",
+    "how": "指定点からの偏角をソートし、開半円・閉半円に収まる三点組を二ポインタで集計する。",
+    "search_how": "指定点を内部に含む三角形を数える。辺上、退化三角形、外側も区別する。",
+    "tags": "三角形 点包含 内外判定 境界 偏角ソート 半円 数え上げ point in triangle triangle containment count convex hull antipodal",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

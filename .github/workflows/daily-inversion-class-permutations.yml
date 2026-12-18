@@ -1,0 +1,24 @@
+name: Daily fixed-inversion permutation ranks
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/InversionClassPermutations.hpp'
+      - 'tests/daily_inversion_class_permutations.cpp'
+      - '.github/workflows/daily-inversion-class-permutations.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Mahonian counts and lexicographic witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_inversion_class_permutations.cpp -o /tmp/daily-inversion-class-permutations
+          /tmp/daily-inversion-class-permutations

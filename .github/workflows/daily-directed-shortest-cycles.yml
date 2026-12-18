@@ -1,0 +1,31 @@
+name: Daily directed shortest cycles
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/DirectedShortestCycles.hpp'
+      - 'daily/graph/StronglyConnectedComponents.hpp'
+      - 'docs/graph/DirectedShortestCycles.md'
+      - 'tests/daily_directed_shortest_cycles.cpp'
+      - '.github/workflows/daily-directed-shortest-cycles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_directed_shortest_cycles.cpp -o /tmp/directed-shortest-cycles
+          /tmp/directed-shortest-cycles
+          printf '#include "daily/graph/DirectedShortestCycles.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/DirectedShortestCycles.md >/tmp/directed-shortest-cycles-example.cpp
+          $CXX $FLAGS -I. /tmp/directed-shortest-cycles-example.cpp -o /tmp/directed-shortest-cycles-example
+          /tmp/directed-shortest-cycles-example

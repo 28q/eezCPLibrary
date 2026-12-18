@@ -1,0 +1,30 @@
+name: Daily tree path palindrome subsequence
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreePathPalindromeSubsequence.hpp'
+      - 'docs/tree/TreePathPalindromeSubsequence.md'
+      - 'tests/daily_tree_path_palindrome_subsequence.cpp'
+      - '.github/workflows/daily-tree-path-palindrome-subsequence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_path_palindrome_subsequence.cpp -o /tmp/tree-path-palindrome-subsequence
+          /tmp/tree-path-palindrome-subsequence
+          printf '#include "daily/tree/TreePathPalindromeSubsequence.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/TreePathPalindromeSubsequence.md >/tmp/tree-path-palindrome-subsequence-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-path-palindrome-subsequence-example.cpp -o /tmp/tree-path-palindrome-subsequence-example
+          /tmp/tree-path-palindrome-subsequence-example
