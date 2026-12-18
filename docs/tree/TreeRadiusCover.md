@@ -14,14 +14,15 @@ documentation_of: ../../daily/tree/TreeRadiusCover.hpp
 
 ## API
 
-`cover_tree_terminals(n, edges, terminals, radius)` を呼ぶ。
-- `centers`：最少個数の中心の列。指定頂点がなければ空。
-- `separated`：指定頂点の部分集合。同じ成分の二頂点は距離が半径の $2$ 倍を超えるため、一つの中心で同時に覆えません。
+`cover_tree_terminals(n, edges, terminals, radius)` に、$0$ 始まりの森と指定頂点列を渡す。範囲外の頂点は `std::out_of_range`、負の半径・閉路（自己ループ・平行辺を含む）などは `std::invalid_argument`。
+- `centers`：最少個数の中心の列。指定頂点がなければ空だが、森の検査と前処理は行う。
+- `separated`：指定頂点の部分集合。同じ成分の二頂点は距離が半径の $2$ 倍を超え、別成分の二頂点も一つの中心では同時に覆えない。
   `centers[i]` は `separated[i]` を処理したときに選んだ中心です。集合の大きさが中心数に一致し、最適性の証明になります。
 
 ## 計算量
 
-重心分解と二分累乗法の前処理を含め、指定数 $T$ に対し時間 $O(N\log(N+2)+T\log(T+2)+T\log^2(N+2))$、領域 $O(N\log(N+2)+T)$。深い指定頂点から見て未被覆なら、半径分の祖先（途中で根に達すれば根）を選ぶ。
+頂点数 $N$、重複込みの指定頂点数 $T$、実際に選んだ中心数 $K$ とする。重心分解とダブリングを含む時間は $O(1+(N+T)\log(N+2)+T\log(T+2)+K\log(N+2)\log(K+2))$、領域 $O(1+N\log(N+2)+T)$。
+指定頂点ごとの最近傍探索は $O(\log(N+2))$。中心を追加する場合だけ各重心の集合を更新する。深い指定頂点から見て未被覆なら、半径分の祖先（途中で根に達すれば根）を選ぶ。
 
 ```cpp
 #include "daily/tree/TreeRadiusCover.hpp"

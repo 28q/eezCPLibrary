@@ -10,8 +10,8 @@ documentation_of: ../../daily/string/PrefixSuffixPairs.hpp
 
 ## API
 
-- `eez::daily::prefix_suffix_pairs(words)`：バイト列の `span<const string_view>` を渡す。各位置の `count` と `earliest` を返す。
-- `earliest` は0始まりで、該当なしなら `nullopt`。重複語は入力位置ごとに数え、空語は任意の語の接頭辞・接尾辞とする。
+- `eez::daily::prefix_suffix_pairs(words)`：バイト列の `span<const string_view>` を渡す。入力順に `PrefixSuffixPairInfo{count,earliest}` を1件ずつ返す。`count` の型は `size_t` で、現位置と後続の語は含めない。
+- `earliest` は0始まりで、該当なしなら `nullopt`。同一の全長の語も条件を満たし、重複語は入力位置ごとに数える。空語は任意の語の接頭辞・接尾辞とし、現在の語が空なら以前の空語だけを数える。
 
 ~~~cpp
 #include "daily/string/PrefixSuffixPairs.hpp"
@@ -26,4 +26,4 @@ int main() {
 
 ## 計算量
 
-語数 $W$、総長 $L$ として、先頭と末尾から同時に読んだ文字対のトライを使う。期待時間 $O(L+W+1)$、追加空間 $O(L+W+1)$。
+語数 $W$、総長 $L$ として、先頭と末尾から同時に読んだ文字対のトライを使う。ハッシュ表を用いるので期待時間 $O(L+W+1)$。追加空間 $O(L+W+1)$。各照会で辞書全体を走査するわけではない。

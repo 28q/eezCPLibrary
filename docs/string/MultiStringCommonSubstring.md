@@ -12,10 +12,10 @@ $Q$ 本の文字列と整数 $K$ に対して、異なる入力 ID のうち少�
 
 名前空間は `eez::daily`。
 
-- `longest_shared_substring(words,k)`：$1\le k\le Q$ に対し、答えの一つを `{word,start,length}` で返す。
-- `word` は元の文字列 ID。`start` はその文字列での開始位置。
-- 非空の候補がないときは長さ $0$。空文字列や NUL を含むバイト列も可。
-- 全文字列の長さと区切り文字数の合計は `INT_MAX` 未満とする。
+- `longest_shared_substring(words,k)`：$1\le k\le Q$ に対し、答えの一つを `{word,start,length}` で返す。$k$ がこの範囲外なら `std::out_of_range`。
+- `word` と `start` はそれぞれ元の文字列IDとその中での開始位置（どちらも0始まり）。`length` はバイト数。
+- 非空の候補がないときは `{0,0,0}`。$k=1$ では最長の入力文字列を返し、同じ長さなら入力順の最初。空文字列や NUL を含むバイト列も可。
+- 全文字列の長さと区切り文字数の合計は `INT_MAX` 未満、文字列数は `INT_MAX-256` 以下。超過は `std::length_error`。
 
 ~~~cpp
 #include "daily/string/MultiStringCommonSubstring.hpp"
@@ -33,7 +33,7 @@ int main() {
 ## 計算量
 
 区切りを含めた合計長を $T$ とする。
-時間 $O(T\log T)$、領域 $O(T+(T/64)\log(T/64+1))$。
+時間 $O(T\log T)$、領域 $O(T+(T/64)\log(T/64+1))$。$k=1$ や非空の入力が $k$ 本未満の場合は、文字列数に線形の検査だけで、接尾辞配列を作らない。
 接尾辞配列上の区間を左右に動かし、含まれる入力 ID が $K$ 個以上ある間、隣接 LCP の最小値を調べる。
 
 ## 検証

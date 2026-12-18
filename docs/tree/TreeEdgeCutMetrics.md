@@ -15,11 +15,11 @@ documentation_of: ../../daily/tree/TreeEdgeCutMetrics.hpp
 
 - `tree_edge_cut_metrics(n,edges)`: 非負長さの `TreeLengthEdge{u,v,length}` を持つ無向森。
 - `result[i][0]` は入力辺 $i$ を消したときの u 側、`result[i][1]` は v 側。
-- `vertex_count` は頂点数。`eccentricity`・`farthest` は元の端点からその側の最遠距離と頂点 ID。
+- `vertex_count` はその側の頂点数（`size_t`）。他の連結成分は含めない。`eccentricity`・`farthest` は元の端点からその側の最遠距離と頂点 ID。
 - `diameter`・`diameter_start`・`diameter_end` は側の直径と端点 ID。長さ $0$ の一点パスを許す。
-- 同距離の最遠頂点は ID 最小。同長の直径は、昇順にした端点の組が辞書順最小。
+- 同距離の最遠頂点は ID 最小。直径端点は昇順で返し、同長ならその組が辞書順最小。両端同一の一点も候補に含める。
 - 切断前の各連結成分の直径が `int64_t` に収まること（範囲超過は std::overflow_error）。離れた成分の辺長や、枝分かれを含む全辺長の合計に対する制限ではない。
-  切断同士は独立。他の成分の頂点は答えに含まない。辺がなければ、孤立頂点があっても結果列は空。
+  切断同士は独立。他の成分の頂点は答えに含まない。辺がなければ、孤立頂点があっても結果列は空。非空の頂点集合の前処理は行う。
 
 各側の頂点 ID は元のグラフ上の番号。長さ 0 の枝では、最遠点や端点が入力辺に接する頂点と一致するとは限らない。
 閉路・平行辺・自己ループや負の辺長は std::invalid_argument、範囲外の端点は std::out_of_range。

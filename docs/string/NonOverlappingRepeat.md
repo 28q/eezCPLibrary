@@ -9,8 +9,8 @@ documentation_of: ../../daily/string/NonOverlappingRepeat.hpp
 
 ## API
 
-- `longest_nonoverlapping_repeat(index, gap = 0)`：バイト列または整数列の `SuffixIndex` と $G$ を渡す。解がなければ `nullopt`。
-- `first, second` は2箇所の開始位置、`length` は長さ。最長解が複数なら索引の順序で辞書順最小の内容を選び、その左端と右端の出現を返す。
+- `longest_nonoverlapping_repeat(index, gap = 0)`：バイト列または整数列の `SuffixIndex` と `int gap` を渡す。負の間隔は `std::invalid_argument`。解がなければ `nullopt`。
+- `first,second` は0始まりの開始位置、`length` は長さ。間隔条件は `second - first - length >= gap`。最長解が複数なら索引が設定する記号順序で辞書順最小の内容を選び、その左端と右端の出現を返す。
 
 ~~~cpp
 #include "daily/string/NonOverlappingRepeat.hpp"
