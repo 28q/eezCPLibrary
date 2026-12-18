@@ -1,0 +1,25 @@
+name: Daily ranked schedules and matroids
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-ranked-schedules-and-matroids.yml'
+      - 'daily/math/RationalCompare.hpp'
+      - 'daily/optimization/KBestIntervalSchedules.hpp'
+      - 'daily/optimization/WeightedCompletionSchedule.hpp'
+      - 'daily/optimization/WeightedMatroidGreedy.hpp'
+      - 'daily/optimization/WeightedParallelUnitJobs.hpp'
+      - 'tests/daily_ranked_schedules_and_matroids.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_ranked_schedules_and_matroids.cpp -o /tmp/ranked-schedules-and-matroids
+          /tmp/ranked-schedules-and-matroids
