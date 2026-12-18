@@ -1,0 +1,48 @@
+name: Daily quadratic form and symmetric counts
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-quadratic-rank-and-symmetric.yml'
+      - 'daily/linear-algebra/BinaryQuadraticSpectrum.hpp'
+      - 'daily/dp/DigitSumIndex.hpp'
+      - 'daily/convolution/SubsetIntersectionHistogram.hpp'
+      - 'daily/math/SymmetricPolynomialIdentities.hpp'
+      - 'docs/linear-algebra/BinaryQuadraticSpectrum.md'
+      - 'docs/dp/DigitSumIndex.md'
+      - 'docs/convolution/SubsetIntersectionHistogram.md'
+      - 'docs/math/SymmetricPolynomialIdentities.md'
+      - 'tests/daily_quadratic_rank_and_symmetric.cpp'
+      - 'daily/dp/SubsetZeta.hpp'
+      - 'daily/convolution/WalshHadamard.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'verify/custom/codeforces-919b.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_quadratic_rank_and_symmetric.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in linear-algebra/BinaryQuadraticSpectrum dp/DigitSumIndex convolution/SubsetIntersectionHistogram math/SymmetricPolynomialIdentities; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/codeforces-919b.cpp -o /tmp/eez-cf919b
+          diff -u <(printf '19\n') <(printf '1\n' | /tmp/eez-cf919b)
+          diff -u <(printf '28\n') <(printf '2\n' | /tmp/eez-cf919b)

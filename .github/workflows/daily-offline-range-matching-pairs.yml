@@ -1,0 +1,24 @@
+name: Daily offline range matching pairs
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OfflineRangeMatchingPairs.hpp'
+      - 'tests/daily_offline_range_matching_pairs.cpp'
+      - '.github/workflows/daily-offline-range-matching-pairs.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check cross-range matches and ordered weighted products
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_offline_range_matching_pairs.cpp -o /tmp/daily-range-matching
+          /tmp/daily-range-matching

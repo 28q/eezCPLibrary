@@ -1,0 +1,24 @@
+name: Daily online interval thresholds and covered ranks
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineIntervalThresholdIndex.hpp'
+      - 'tests/daily_online_interval_threshold_index.cpp'
+      - '.github/workflows/daily-online-interval-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check unregistered interval changes and overlap witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_interval_threshold_index.cpp -o /tmp/daily-interval-threshold
+          /tmp/daily-interval-threshold

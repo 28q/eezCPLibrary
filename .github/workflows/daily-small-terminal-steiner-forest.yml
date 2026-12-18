@@ -1,0 +1,34 @@
+name: Daily small-terminal Steiner forest
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/SmallTerminalSteinerForest.hpp'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/graph/SmallTerminalSteinerForest.md'
+      - 'tests/daily_small_terminal_steiner_forest.cpp'
+      - 'verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp'
+      - '.github/workflows/daily-small-terminal-steiner-forest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_small_terminal_steiner_forest.cpp -o /tmp/steiner-forest
+          /tmp/steiner-forest
+          printf '#include "daily/graph/SmallTerminalSteinerForest.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/SmallTerminalSteinerForest.md >/tmp/steiner-forest-example.cpp
+          $CXX $FLAGS -I. /tmp/steiner-forest-example.cpp -o /tmp/steiner-forest-example
+          /tmp/steiner-forest-example
+          $CXX $FLAGS verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp -o /tmp/steiner-projection
+          printf '2 1\n0 1 7\n2\n0 1\n' | /tmp/steiner-projection | grep -qx '7 1'

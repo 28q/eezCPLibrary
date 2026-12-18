@@ -1,0 +1,40 @@
+---
+title: 少数端点の最小シュタイナー森 (SmallTerminalSteinerForest)
+documentation_of: ../../daily/graph/SmallTerminalSteinerForest.hpp
+---
+
+非負重み付き無向グラフと、互いに連結にする必要のある頂点対の列が与えられる。すべての対を連結にする最小重みの辺部分集合を求める。
+
+## 問題例
+
+複数の通信ペアを回線で結ぶ。ペアごとに別の木にするか、一部のペアで回線を共用するかも選び、全体の設置費用を最小にする。
+
+## API
+
+- `minimum_small_terminal_steiner_forest(n,edges,demands,max_states=2000000)`: `SteinerForestEdge{u,v,weight}` と連結を求める端点対の列を渡す。
+- `SmallTerminalSteinerForest{weight,edges}`: 最小総重みと選んだ入力辺 ID の昇順列。連結要求を満たせなければ `nullopt`。
+- 各需要対は連結にするが、無関係なグループを分離する必要はない。同一頂点同士の要求は無視する。
+- 端点総数は 16 以下。状態数 $N\cdot 2^K$ が `max_states` 以下であること。辺重みは非負で総和は `INT64_MAX` 以下。
+- 平行辺・自己ループ・非連結グラフに対応。復元の最後に閉路を取り除くので、戻り値の辺集合は森。
+
+実行可能な森の各連結成分は、要求グループの分割を一つ定めます。逆に分割の各組を結ぶ最小木を合併すれば、全要求を満たします。共通の辺は一度だけ残し、不要な閉路も取り除けます。
+
+## 計算量
+
+時間 $O(N3^K+2^K(N+M)\log(N+M+2)+3^G+P\alpha(N))$、領域 $O(N2^K+M+2^G)$。
+$N,M$ は頂点数・辺数、$K$ は実質的な要求端点数、$G$ は要求の推移的なグループ数、$P$ は要求数です。全端点を一つのグループとする場合は、[Library Checker: Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) に対応します。 C++20、AVX2 不要です。
+
+連結を要求する頂点対をグループ化する。端点部分集合ごとの最小シュタイナー木を前処理し、どのグループを同じ木にまとめるかを部分集合 DP で決める。
+
+```cpp
+#include "daily/graph/SmallTerminalSteinerForest.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<SteinerForestEdge> edges{ {0, 1, 1}, {2, 3, 1}, {1, 2, 100} };
+    const std::vector<std::pair<int,int>> demands{ {0, 1}, {2, 3} };
+    const auto result = minimum_small_terminal_steiner_forest(4, edges, demands);
+    assert(result && result->weight == 2 && result->edges.size() == 2);
+}
+```
