@@ -1,0 +1,169 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_classic_graph.cpp
+    title: tests/daily_classic_graph.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
+    \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
+    \ to; long long cap; };\n    std::vector<std::vector<std::size_t>> adj_;\n   \
+    \ std::vector<Arc> arcs_;\n\n    void check(int v) const {\n        if (v < 0\
+    \ || static_cast<std::size_t>(v) >= adj_.size())\n            throw std::out_of_range(\"\
+    max-flow vertex\");\n    }\n\npublic:\n    struct Edge { int from, to; long long\
+    \ capacity, flow; };\n\n    explicit MaxFlow(int n) {\n        if (n < 0) throw\
+    \ std::invalid_argument(\"negative graph size\");\n        adj_.resize(n);\n \
+    \   }\n\n    std::size_t add_edge(int u, int v, long long cap) {\n        check(u);\
+    \ check(v);\n        if (cap < 0) throw std::invalid_argument(\"negative capacity\"\
+    );\n        const auto i = arcs_.size();\n        adj_[u].push_back(i); adj_[v].push_back(i\
+    \ + 1);\n        arcs_.push_back({v, cap}); arcs_.push_back({u, 0});\n       \
+    \ return i / 2;\n    }\n\n    std::size_t edge_count() const { return arcs_.size()\
+    \ / 2; }\n    Edge edge(std::size_t i) const {\n        if (i >= edge_count())\
+    \ throw std::out_of_range(\"max-flow edge\");\n        const auto &a = arcs_[2\
+    \ * i], &b = arcs_[2 * i + 1];\n        return {b.to, a.to, a.cap + b.cap, b.cap};\n\
+    \    }\n\n    // Returns the additional flow, up to limit, in the current residual\
+    \ network.\n    long long flow(int s, int t, long long limit = std::numeric_limits<long\
+    \ long>::max()) {\n        check(s); check(t);\n        if (s == t || limit <\
+    \ 0) throw std::invalid_argument(\"invalid max-flow terminals or limit\");\n \
+    \       std::vector<int> level(adj_.size());\n        std::vector<std::size_t>\
+    \ next(adj_.size()), path;\n        std::vector<long long> cap;\n        long\
+    \ long sent = 0;\n        while (sent < limit) {\n            std::fill(level.begin(),\
+    \ level.end(), -1);\n            std::queue<int> q;\n            q.push(s); level[s]\
+    \ = 0;\n            while (!q.empty()) {\n                const int u = q.front();\
+    \ q.pop();\n                for (auto i : adj_[u]) {\n                    auto\
+    \ [v, c] = arcs_[i];\n                    if (c > 0 && level[v] == -1) {\n   \
+    \                     level[v] = level[u] + 1;\n                        q.push(v);\n\
+    \                    }\n                }\n            }\n            if (level[t]\
+    \ == -1) break;\n            std::fill(next.begin(), next.end(), 0);\n       \
+    \     while (sent < limit) {\n                path.clear(); cap.clear(); cap.push_back(limit\
+    \ - sent);\n                int u = s;\n                while (u != t) {\n   \
+    \                 auto& p = next[u];\n                    while (p < adj_[u].size())\
+    \ {\n                        auto [v, c] = arcs_[adj_[u][p]];\n              \
+    \          if (c > 0 && level[v] == level[u] + 1) break;\n                   \
+    \     ++p;\n                    }\n                    if (p == adj_[u].size())\
+    \ {\n                        if (path.empty()) break;\n                      \
+    \  u = arcs_[path.back() ^ 1].to;\n                        path.pop_back(); cap.pop_back();\n\
+    \                        ++next[u];\n                    } else {\n          \
+    \              auto i = adj_[u][p];\n                        path.push_back(i);\n\
+    \                        cap.push_back(std::min(cap.back(), arcs_[i].cap));\n\
+    \                        u = arcs_[i].to;\n                    }\n           \
+    \     }\n                if (u != t) break;\n                const auto f = cap.back();\n\
+    \                for (auto i : path) {\n                    arcs_[i].cap -= f;\n\
+    \                    arcs_[i ^ 1].cap += f;\n                }\n             \
+    \   sent += f;\n            }\n        }\n        return sent;\n    }\n\n    //\
+    \ Source-side reachability in the current residual graph.\n    std::vector<bool>\
+    \ min_cut(int s) const {\n        check(s);\n        std::vector<bool> reachable(adj_.size());\n\
+    \        std::queue<int> q;\n        q.push(s); reachable[s] = true;\n       \
+    \ while (!q.empty()) {\n            int u = q.front(); q.pop();\n            for\
+    \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
+    \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
+    \                    q.push(v);\n                }\n            }\n        }\n\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's algorithm\
+    \ with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int to; long\
+    \ long cap; };\n    std::vector<std::vector<std::size_t>> adj_;\n    std::vector<Arc>\
+    \ arcs_;\n\n    void check(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+    \ >= adj_.size())\n            throw std::out_of_range(\"max-flow vertex\");\n\
+    \    }\n\npublic:\n    struct Edge { int from, to; long long capacity, flow; };\n\
+    \n    explicit MaxFlow(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
+    negative graph size\");\n        adj_.resize(n);\n    }\n\n    std::size_t add_edge(int\
+    \ u, int v, long long cap) {\n        check(u); check(v);\n        if (cap < 0)\
+    \ throw std::invalid_argument(\"negative capacity\");\n        const auto i =\
+    \ arcs_.size();\n        adj_[u].push_back(i); adj_[v].push_back(i + 1);\n   \
+    \     arcs_.push_back({v, cap}); arcs_.push_back({u, 0});\n        return i /\
+    \ 2;\n    }\n\n    std::size_t edge_count() const { return arcs_.size() / 2; }\n\
+    \    Edge edge(std::size_t i) const {\n        if (i >= edge_count()) throw std::out_of_range(\"\
+    max-flow edge\");\n        const auto &a = arcs_[2 * i], &b = arcs_[2 * i + 1];\n\
+    \        return {b.to, a.to, a.cap + b.cap, b.cap};\n    }\n\n    // Returns the\
+    \ additional flow, up to limit, in the current residual network.\n    long long\
+    \ flow(int s, int t, long long limit = std::numeric_limits<long long>::max())\
+    \ {\n        check(s); check(t);\n        if (s == t || limit < 0) throw std::invalid_argument(\"\
+    invalid max-flow terminals or limit\");\n        std::vector<int> level(adj_.size());\n\
+    \        std::vector<std::size_t> next(adj_.size()), path;\n        std::vector<long\
+    \ long> cap;\n        long long sent = 0;\n        while (sent < limit) {\n  \
+    \          std::fill(level.begin(), level.end(), -1);\n            std::queue<int>\
+    \ q;\n            q.push(s); level[s] = 0;\n            while (!q.empty()) {\n\
+    \                const int u = q.front(); q.pop();\n                for (auto\
+    \ i : adj_[u]) {\n                    auto [v, c] = arcs_[i];\n              \
+    \      if (c > 0 && level[v] == -1) {\n                        level[v] = level[u]\
+    \ + 1;\n                        q.push(v);\n                    }\n          \
+    \      }\n            }\n            if (level[t] == -1) break;\n            std::fill(next.begin(),\
+    \ next.end(), 0);\n            while (sent < limit) {\n                path.clear();\
+    \ cap.clear(); cap.push_back(limit - sent);\n                int u = s;\n    \
+    \            while (u != t) {\n                    auto& p = next[u];\n      \
+    \              while (p < adj_[u].size()) {\n                        auto [v,\
+    \ c] = arcs_[adj_[u][p]];\n                        if (c > 0 && level[v] == level[u]\
+    \ + 1) break;\n                        ++p;\n                    }\n         \
+    \           if (p == adj_[u].size()) {\n                        if (path.empty())\
+    \ break;\n                        u = arcs_[path.back() ^ 1].to;\n           \
+    \             path.pop_back(); cap.pop_back();\n                        ++next[u];\n\
+    \                    } else {\n                        auto i = adj_[u][p];\n\
+    \                        path.push_back(i);\n                        cap.push_back(std::min(cap.back(),\
+    \ arcs_[i].cap));\n                        u = arcs_[i].to;\n                \
+    \    }\n                }\n                if (u != t) break;\n              \
+    \  const auto f = cap.back();\n                for (auto i : path) {\n       \
+    \             arcs_[i].cap -= f;\n                    arcs_[i ^ 1].cap += f;\n\
+    \                }\n                sent += f;\n            }\n        }\n   \
+    \     return sent;\n    }\n\n    // Source-side reachability in the current residual\
+    \ graph.\n    std::vector<bool> min_cut(int s) const {\n        check(s);\n  \
+    \      std::vector<bool> reachable(adj_.size());\n        std::queue<int> q;\n\
+    \        q.push(s); reachable[s] = true;\n        while (!q.empty()) {\n     \
+    \       int u = q.front(); q.pop();\n            for (auto i : adj_[u]) {\n  \
+    \              auto [v, c] = arcs_[i];\n                if (c > 0 && !reachable[v])\
+    \ {\n                    reachable[v] = true;\n                    q.push(v);\n\
+    \                }\n            }\n        }\n        return reachable;\n    }\n\
+    };\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/MaxFlow.hpp
+  requiredBy:
+  - tests/daily_classic_graph.cpp
+  timestamp: '2026-12-19 00:15:04+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/graph/MaxFlow.hpp
+layout: document
+title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
+---
+
+各辺に非負の容量をもつ有向グラフに対し、始点から終点まで流せる量の最大値を求める。
+
+頂点は $0,\ldots,N-1$。平行辺、自己ループ、容量 $0$ を許す。
+流量と容量は `long long`。
+
+## API
+
+- `MaxFlow(n)`、`add_edge(u,v,c)`: 容量 $c$ の有向辺を追加し、追加順の辺番号を返す。
+- `flow(s,t,limit)`: 現在の残余グラフ上で、上限 `limit` まで流量を追加し、その増分を返す。省略時の上限は `LLONG_MAX`。$s=t$ は不可。
+- `edge(i)`: 入力辺の `from, to, capacity, flow`。 `edge_count()` は入力辺数。
+- `min_cut(s)`: 現在の残余グラフで $s$ から到達できる頂点のフラグ列。$t$ に到達できない状態まで流すと、最小 $s$-$t$ カットの始点側になる。
+
+同じ始点・終点で何度でも追加できる。総流量が `LLONG_MAX` を超える場合は分割して流し、総和を呼び出し側のより広い型で管理する。
+上限に達しても残余パスがないとは限らない。
+
+## 計算量
+
+頂点数 $N$、辺数 $M$ として、Dinic 法の時間は最悪 $O(N^2 M)$、領域は $O(N+M)$。
+`min_cut` は $O(N+M)$。レベルグラフの探索は再帰しない。
+
+```cpp
+#include "daily/graph/MaxFlow.hpp"
+int main() {
+    eez::daily::MaxFlow g(3);
+    g.add_edge(0, 1, 4);
+    g.add_edge(1, 2, 3);
+    g.add_edge(0, 2, 1);
+    return !(g.flow(0, 2) == 4 && !g.min_cut(0)[2]);
+}
+```

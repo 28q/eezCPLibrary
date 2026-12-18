@@ -243,6 +243,9 @@ data:
       title: "\u8FBA\u306E\u5185\u90E8\u3092\u542B\u3080\u7121\u5411\u30B0\u30E9\u30D5\
         \u306E\u7D76\u5BFE\u4E2D\u5FC3\u3068\u6700\u5C0F\u76F4\u5F84\u5168\u57DF\u6728"
     - icon: ':warning:'
+      path: daily/graph/BellmanFord.hpp
+      title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
+    - icon: ':warning:'
       path: daily/graph/BipartiteColoring.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\
         \u9589\u8DEF\u306E\u5FA9\u5143"
@@ -310,6 +313,12 @@ data:
       path: daily/graph/KruskalForest.hpp
       title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\
         \u57DF\u68EE"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/Lowlink.hpp
+      title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
+    - icon: ':warning:'
+      path: daily/graph/MaxFlow.hpp
+      title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
     - icon: ':warning:'
       path: daily/graph/MinimumCutLattice.hpp
       title: "\u6700\u5C0F\u30AB\u30C3\u30C8\u306E\u675F"
@@ -1108,6 +1117,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/daily_classic_graph.cpp
+      title: tests/daily_classic_graph.cpp
     - icon: ':warning:'
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
@@ -1975,6 +1987,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
       title: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp

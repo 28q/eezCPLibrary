@@ -1,0 +1,137 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_classic_graph.cpp
+    title: tests/daily_classic_graph.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
+    \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
+    \ State { unreachable, finite, negative_infinity };\n    int source;\n    std::vector<State>\
+    \ state;\n    std::vector<long long> distance;\n    std::vector<int> parent;\n\
+    \    std::vector<std::size_t> parent_edge;\n\n    // Empty for a nonfinite target\
+    \ or the empty path to the source.\n    std::vector<std::size_t> edge_path(int\
+    \ target) const {\n        if (state.at(target) != State::finite) return {};\n\
+    \        std::vector<std::size_t> p;\n        for (int v = target; v != source;\
+    \ v = parent[v]) p.push_back(parent_edge[v]);\n        std::reverse(p.begin(),\
+    \ p.end());\n        return p;\n    }\n};\n\ninline BellmanFordResult bellman_ford(int\
+    \ n, std::span<const BellmanFordEdge> edges, int source) {\n    using State =\
+    \ BellmanFordResult::State;\n    if (n < 0 || source < 0 || source >= n) throw\
+    \ std::invalid_argument(\"invalid graph size or source\");\n    const auto check\
+    \ = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"Bellman-Ford\
+    \ vertex\");\n    };\n    std::vector<std::vector<int>> adj(n);\n    for (auto\
+    \ [u, v, w] : edges) {\n        check(u); check(v);\n        adj[u].push_back(v);\n\
+    \    }\n    BellmanFordResult res{source, std::vector<State>(n), std::vector<long\
+    \ long>(n),\n                          std::vector<int>(n, -1), std::vector<std::size_t>(n,\
+    \ edges.size())};\n    res.state[source] = State::finite;\n    std::vector<int>\
+    \ affected;\n    for (int k = 0; k < n; ++k) {\n        bool changed = false;\n\
+    \        for (std::size_t i = 0; i < edges.size(); ++i) {\n            auto [u,\
+    \ v, w] = edges[i];\n            if (res.state[u] != State::finite || res.state[v]\
+    \ == State::negative_infinity) continue;\n            auto d = res.distance[u];\n\
+    \            if ((w > 0 && d > std::numeric_limits<long long>::max() - w) ||\n\
+    \                (w < 0 && d < std::numeric_limits<long long>::min() - w))\n \
+    \               throw std::overflow_error(\"Bellman-Ford relaxation overflow\"\
+    );\n            d += w;\n            if (res.state[v] == State::unreachable ||\
+    \ d < res.distance[v]) {\n                changed = true;\n                if\
+    \ (k == n - 1) {\n                    // Mark on enqueue, including during this\
+    \ scan, so a\n                    // vertex with many relaxable incoming edges\
+    \ is visited once.\n                    res.state[v] = State::negative_infinity;\n\
+    \                    affected.push_back(v);\n                } else {\n      \
+    \              res.state[v] = State::finite;\n                    res.distance[v]\
+    \ = d; res.parent[v] = u; res.parent_edge[v] = i;\n                }\n       \
+    \     }\n        }\n        if (!changed) return res;\n    }\n    for (std::size_t\
+    \ i = 0; i < affected.size(); ++i)\n        for (int v : adj[affected[i]])\n \
+    \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
+    \ = State::negative_infinity;\n                affected.push_back(v);\n      \
+    \      }\n    return res;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
+    \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
+    \ State { unreachable, finite, negative_infinity };\n    int source;\n    std::vector<State>\
+    \ state;\n    std::vector<long long> distance;\n    std::vector<int> parent;\n\
+    \    std::vector<std::size_t> parent_edge;\n\n    // Empty for a nonfinite target\
+    \ or the empty path to the source.\n    std::vector<std::size_t> edge_path(int\
+    \ target) const {\n        if (state.at(target) != State::finite) return {};\n\
+    \        std::vector<std::size_t> p;\n        for (int v = target; v != source;\
+    \ v = parent[v]) p.push_back(parent_edge[v]);\n        std::reverse(p.begin(),\
+    \ p.end());\n        return p;\n    }\n};\n\ninline BellmanFordResult bellman_ford(int\
+    \ n, std::span<const BellmanFordEdge> edges, int source) {\n    using State =\
+    \ BellmanFordResult::State;\n    if (n < 0 || source < 0 || source >= n) throw\
+    \ std::invalid_argument(\"invalid graph size or source\");\n    const auto check\
+    \ = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"Bellman-Ford\
+    \ vertex\");\n    };\n    std::vector<std::vector<int>> adj(n);\n    for (auto\
+    \ [u, v, w] : edges) {\n        check(u); check(v);\n        adj[u].push_back(v);\n\
+    \    }\n    BellmanFordResult res{source, std::vector<State>(n), std::vector<long\
+    \ long>(n),\n                          std::vector<int>(n, -1), std::vector<std::size_t>(n,\
+    \ edges.size())};\n    res.state[source] = State::finite;\n    std::vector<int>\
+    \ affected;\n    for (int k = 0; k < n; ++k) {\n        bool changed = false;\n\
+    \        for (std::size_t i = 0; i < edges.size(); ++i) {\n            auto [u,\
+    \ v, w] = edges[i];\n            if (res.state[u] != State::finite || res.state[v]\
+    \ == State::negative_infinity) continue;\n            auto d = res.distance[u];\n\
+    \            if ((w > 0 && d > std::numeric_limits<long long>::max() - w) ||\n\
+    \                (w < 0 && d < std::numeric_limits<long long>::min() - w))\n \
+    \               throw std::overflow_error(\"Bellman-Ford relaxation overflow\"\
+    );\n            d += w;\n            if (res.state[v] == State::unreachable ||\
+    \ d < res.distance[v]) {\n                changed = true;\n                if\
+    \ (k == n - 1) {\n                    // Mark on enqueue, including during this\
+    \ scan, so a\n                    // vertex with many relaxable incoming edges\
+    \ is visited once.\n                    res.state[v] = State::negative_infinity;\n\
+    \                    affected.push_back(v);\n                } else {\n      \
+    \              res.state[v] = State::finite;\n                    res.distance[v]\
+    \ = d; res.parent[v] = u; res.parent_edge[v] = i;\n                }\n       \
+    \     }\n        }\n        if (!changed) return res;\n    }\n    for (std::size_t\
+    \ i = 0; i < affected.size(); ++i)\n        for (int v : adj[affected[i]])\n \
+    \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
+    \ = State::negative_infinity;\n                affected.push_back(v);\n      \
+    \      }\n    return res;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/BellmanFord.hpp
+  requiredBy:
+  - tests/daily_classic_graph.cpp
+  timestamp: '2026-12-19 00:15:04+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/graph/BellmanFord.hpp
+layout: document
+title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
+---
+
+負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。
+
+頂点・辺番号は 0 始まり。辺長は `long long`。
+
+## API
+
+`bellman_ford(n, edges, s)` に `BellmanFordEdge{from,to,cost}` の列を渡す。
+
+- `state[v]`: `unreachable`、`finite`、`negative_infinity` のいずれか。負の無限大になるのは、始点から到達できる負閉路からさらに到達できる頂点のみ。
+- `distance[v]`、`parent[v]`、`parent_edge[v]`: 有限の場合のみ距離を参照できる。始点以外の有限頂点では最短路の直前頂点・辺も参照できる。
+- `edge_path(v)`: 始点から頂点 $v$ までの最短路を入力辺番号の列で返す。有限でない場合と、始点自身への空の経路では空列になる。
+
+途中の緩和で符号付き 64 ビットを超えると `std::overflow_error`。負閉路上の中間距離もこの制約に含む。
+
+## 計算量
+
+頂点数 $N$、辺数 $M$ として、時間 $O(NM+N)$、領域 $O(N+M)$。経路の復元は辺数 $L$ に対して $O(L)$。
+緩和が止まれば早期終了する。$N$ 回目にも緩和される頂点からの到達範囲で負閉路の影響を判定する。
+
+```cpp
+#include "daily/graph/BellmanFord.hpp"
+int main() {
+    using namespace eez::daily;
+    std::vector<BellmanFordEdge> edges = { {0, 1, 5}, {1, 2, -2}, {0, 2, 4} };
+    auto r = bellman_ford(3, edges, 0);
+    return !(r.distance[2] == 3 && r.edge_path(2).size() == 2);
+}
+```

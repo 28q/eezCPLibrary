@@ -1,0 +1,149 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_classic_graph.cpp
+    title: tests/daily_classic_graph.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
+    \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
+    \ };\n    std::vector<int> order, low, component;\n    std::vector<bool> articulation,\
+    \ is_bridge;\n    std::vector<std::vector<int>> groups;\n    std::vector<Bridge>\
+    \ bridge_forest;\n\n    Lowlink(int n, std::span<const std::pair<int, int>> edges)\
+    \ {\n        if (n < 0) throw std::invalid_argument(\"negative graph size\");\n\
+    \        using Size = std::size_t;\n        const Size no_edge = edges.size();\n\
+    \        std::vector<std::vector<Size>> adj(n);\n        for (Size i = 0; i <\
+    \ edges.size(); ++i) {\n            auto [u, v] = edges[i];\n            if (u\
+    \ < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"lowlink vertex\"\
+    );\n            adj[u].push_back(i); adj[v].push_back(i);\n        }\n       \
+    \ const auto other = [&](int v, Size i) {\n            auto [a, b] = edges[i];\n\
+    \            return v == a ? b : a;\n        };\n        order.assign(n, -1);\
+    \ low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
+    \        struct Frame { int v; Size incoming, next = 0; };\n        std::vector<Frame>\
+    \ dfs;\n        int timer = 0;\n        for (int r = 0; r < n; ++r) {\n      \
+    \      if (order[r] != -1) continue;\n            dfs.push_back({r, no_edge});\n\
+    \            order[r] = low[r] = timer++;\n            int root_children = 0;\n\
+    \            while (!dfs.empty()) {\n                auto& f = dfs.back();\n \
+    \               int v = f.v;\n                if (f.next < adj[v].size()) {\n\
+    \                    Size i = adj[v][f.next++];\n                    if (i ==\
+    \ f.incoming) continue;\n                    int w = other(v, i);\n          \
+    \          if (order[w] == -1) {\n                        if (v == r) ++root_children;\n\
+    \                        order[w] = low[w] = timer++;\n                      \
+    \  dfs.push_back({w, i});\n                    } else low[v] = std::min(low[v],\
+    \ order[w]);\n                } else {\n                    const Size i = f.incoming;\n\
+    \                    dfs.pop_back();\n                    if (i == no_edge) break;\n\
+    \                    int p = dfs.back().v;\n                    low[p] = std::min(low[p],\
+    \ low[v]);\n                    is_bridge[i] = low[v] > order[p];\n          \
+    \          if (p != r && low[v] >= order[p]) articulation[p] = true;\n       \
+    \         }\n            }\n            articulation[r] = root_children > 1;\n\
+    \        }\n        component.assign(n, -1);\n        for (int r = 0; r < n; ++r)\
+    \ {\n            if (component[r] != -1) continue;\n            int c = static_cast<int>(groups.size());\n\
+    \            groups.push_back({r}); component[r] = c;\n            auto& group\
+    \ = groups.back();\n            for (Size j = 0; j < group.size(); ++j) {\n  \
+    \              int v = group[j];\n                for (auto i : adj[v]) {\n  \
+    \                  int w = other(v, i);\n                    if (!is_bridge[i]\
+    \ && component[w] == -1) {\n                        component[w] = c;\n      \
+    \                  group.push_back(w);\n                    }\n              \
+    \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
+    \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
+    \            bridge_forest.push_back({component[u], component[v], i});\n     \
+    \   }\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink {\n\
+    \    struct Bridge { int from_component, to_component; std::size_t edge_id; };\n\
+    \    std::vector<int> order, low, component;\n    std::vector<bool> articulation,\
+    \ is_bridge;\n    std::vector<std::vector<int>> groups;\n    std::vector<Bridge>\
+    \ bridge_forest;\n\n    Lowlink(int n, std::span<const std::pair<int, int>> edges)\
+    \ {\n        if (n < 0) throw std::invalid_argument(\"negative graph size\");\n\
+    \        using Size = std::size_t;\n        const Size no_edge = edges.size();\n\
+    \        std::vector<std::vector<Size>> adj(n);\n        for (Size i = 0; i <\
+    \ edges.size(); ++i) {\n            auto [u, v] = edges[i];\n            if (u\
+    \ < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"lowlink vertex\"\
+    );\n            adj[u].push_back(i); adj[v].push_back(i);\n        }\n       \
+    \ const auto other = [&](int v, Size i) {\n            auto [a, b] = edges[i];\n\
+    \            return v == a ? b : a;\n        };\n        order.assign(n, -1);\
+    \ low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
+    \        struct Frame { int v; Size incoming, next = 0; };\n        std::vector<Frame>\
+    \ dfs;\n        int timer = 0;\n        for (int r = 0; r < n; ++r) {\n      \
+    \      if (order[r] != -1) continue;\n            dfs.push_back({r, no_edge});\n\
+    \            order[r] = low[r] = timer++;\n            int root_children = 0;\n\
+    \            while (!dfs.empty()) {\n                auto& f = dfs.back();\n \
+    \               int v = f.v;\n                if (f.next < adj[v].size()) {\n\
+    \                    Size i = adj[v][f.next++];\n                    if (i ==\
+    \ f.incoming) continue;\n                    int w = other(v, i);\n          \
+    \          if (order[w] == -1) {\n                        if (v == r) ++root_children;\n\
+    \                        order[w] = low[w] = timer++;\n                      \
+    \  dfs.push_back({w, i});\n                    } else low[v] = std::min(low[v],\
+    \ order[w]);\n                } else {\n                    const Size i = f.incoming;\n\
+    \                    dfs.pop_back();\n                    if (i == no_edge) break;\n\
+    \                    int p = dfs.back().v;\n                    low[p] = std::min(low[p],\
+    \ low[v]);\n                    is_bridge[i] = low[v] > order[p];\n          \
+    \          if (p != r && low[v] >= order[p]) articulation[p] = true;\n       \
+    \         }\n            }\n            articulation[r] = root_children > 1;\n\
+    \        }\n        component.assign(n, -1);\n        for (int r = 0; r < n; ++r)\
+    \ {\n            if (component[r] != -1) continue;\n            int c = static_cast<int>(groups.size());\n\
+    \            groups.push_back({r}); component[r] = c;\n            auto& group\
+    \ = groups.back();\n            for (Size j = 0; j < group.size(); ++j) {\n  \
+    \              int v = group[j];\n                for (auto i : adj[v]) {\n  \
+    \                  int w = other(v, i);\n                    if (!is_bridge[i]\
+    \ && component[w] == -1) {\n                        component[w] = c;\n      \
+    \                  group.push_back(w);\n                    }\n              \
+    \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
+    \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
+    \            bridge_forest.push_back({component[u], component[v], i});\n     \
+    \   }\n    }\n};\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/Lowlink.hpp
+  requiredBy:
+  - tests/daily_classic_graph.cpp
+  timestamp: '2026-12-19 00:15:04+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
+documentation_of: daily/graph/Lowlink.hpp
+layout: document
+title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
+---
+
+無向グラフに対し、削除すると連結成分数が増える辺と頂点、および橋をすべて除いたあとの連結成分を求める。
+
+孤立点・非連結グラフ・平行辺・自己ループを扱う。頂点と入力辺の番号は 0 始まり。
+
+## API
+
+`Lowlink(n, edges)` の結果フィールド:
+
+- `is_bridge[i]`、`articulation[v]`: 辺 $i$ が橋か、頂点 $v$ が関節点か。
+- `component[v]`、`groups[c]`: 頂点 $v$ が属する二辺連結成分の番号と、成分 $c$ の頂点列。
+- `bridge_forest`: 橋だけを残し、各成分を縮約した森の辺列。`from_component, to_component, edge_id` をもつ。
+- `order[v]`、`low[v]`: 深さ優先探索の発見順と、部分木内を進んでから後退辺を高々 1 本通って戻れる最小発見順。
+
+成分内の頂点順は任意。橋森の辺は入力順。頂点二重連結成分が必要なら `BlockCutForest` を使う。
+
+## 計算量
+
+頂点数 $N$、辺数 $M$ として、構築時間・領域ともに $O(N+M)$。
+深さ優先探索は再帰せず、直前の頂点ではなく直前の辺を飛ばすので、平行辺があっても判定できる。
+
+```cpp
+#include "daily/graph/Lowlink.hpp"
+int main() {
+    std::vector<std::pair<int,int>> edges = { {0, 1}, {0, 1}, {1, 2} };
+    eez::daily::Lowlink g(3, edges);
+    return !(g.is_bridge[2] && !g.is_bridge[0] && g.articulation[1] && g.groups.size() == 2);
+}
+```
