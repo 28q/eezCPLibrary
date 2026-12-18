@@ -107,14 +107,14 @@ data:
   isVerificationFile: false
   path: daily/graph/DominatorTree.hpp
   requiredBy:
+  - daily/graph/DirectedVertexFailureSCC.hpp
+  - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/DirectedStrongBridges.hpp
+  - verify/custom/directed_vertex_failure_scc.cpp
   - tests/dominator_tree.cpp
   - tests/directed_vertex_failure_scc.cpp
-  - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_directed_strong_bridges.cpp
-  - verify/custom/directed_vertex_failure_scc.cpp
-  - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/ShortestPathCriticality.hpp
-  - daily/graph/DirectedVertexFailureSCC.hpp
+  - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-15 23:05:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

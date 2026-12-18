@@ -47,9 +47,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/ArgumentSort.hpp
   requiredBy:
+  - daily/geometry/PolarSectorIndex.hpp
   - tests/daily_polar_sector_index.cpp
   - tests/daily_spatial_tools.cpp
-  - daily/geometry/PolarSectorIndex.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

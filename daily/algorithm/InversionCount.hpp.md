@@ -83,13 +83,13 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - tests/daily_palindrome_adjacent_swaps.cpp
-  - tests/daily_constrained_adjacent_swaps.cpp
-  - tests/daily_sequence.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
-  - daily/string/AdjacentSwapStringDistance.hpp
   - daily/string/PalindromeAdjacentSwaps.hpp
+  - daily/string/AdjacentSwapStringDistance.hpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
+  - tests/daily_palindrome_adjacent_swaps.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/daily_sequence.cpp
+  - tests/daily_constrained_adjacent_swaps.cpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -108,8 +108,8 @@ title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
 - `inversion_profile(a, less={})`：`total` は同じ総数。
   `greater_before[i]` は $i$ より左で `less(a[i],a[j])` が真となる $j$ の数、
   `smaller_after[i]` は $i$ より右で `less(a[j],a[i])` が真となる $j$ の数。
-- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。比較は狭義弱順序で、総数は `uint64_t` に収まること。
-- 列全体を昇順にする最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する場合は `OfflineRangeInversions` を参照。
+- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。比較は狭義弱順序。正確な総数には `uint64_t` に収まることが必要です。範囲を超えても検査や例外はなく、`total` や `inversion_count` は $2^{64}$ を法とする値になります。
+- 列全体を指定した比較順に整列する最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する場合は `OfflineRangeInversions` を参照。
 
 ~~~cpp
 #include "daily/algorithm/InversionCount.hpp"

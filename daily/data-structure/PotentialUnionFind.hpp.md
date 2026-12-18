@@ -98,10 +98,10 @@ title: "\u91CD\u307F\u4ED8\u304D Union-Find\uFF08\u5DEE\u30FB\u76F8\u5BFE\u95A2\
 
 ## API
 
-- `PotentialUnionFind(n,id,op,inv)`：必要なら最後に等値判定を指定します。
+- `PotentialUnionFind(n,id,op,inv)`：必要なら最後に等値判定を指定します。負の頂点数は `std::invalid_argument`、範囲外の頂点 ID は `std::out_of_range`。
 - `impose(u,v,x)`：両立すれば `true`。すでに同じ関係が分かっている場合も `true`。
 - `relation(u,v)`：$A_v^{-1}A_u$。引数の順を逆にすると逆元になります。
-  加法群であれば $A_u-A_v$。別成分なら `nullopt`。
+  加法群であれば $A_u-A_v$。別成分なら `nullopt`、同じ頂点なら単位元。群要素 $A_v$ 自体は返しません。
 - `same`、`leader`、`size`、`component_count`：関係制約が結んだ成分を照会します。
   `component_count` 以外は探索時に経路を短縮するため、非 `const` です。
 

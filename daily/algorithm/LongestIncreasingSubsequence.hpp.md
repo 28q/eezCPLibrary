@@ -83,12 +83,12 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestIncreasingSubsequence.hpp
   requiredBy:
+  - benchmarks/small_alphabet_range_lis.cpp
+  - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
+  - daily/data-structure/SmallAlphabetRangeLIS.hpp
+  - tests/daily_small_alphabet_range_lis.cpp
   - tests/daily_sequence.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  - tests/daily_small_alphabet_range_lis.cpp
-  - benchmarks/small_alphabet_range_lis.cpp
-  - daily/data-structure/SmallAlphabetRangeLIS.hpp
-  - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -108,7 +108,7 @@ title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3
 
 - `lis_length(a, order=LisOrder::strict, less={})`：最長部分列の長さ $L$ を返す。
 - `longest_increasing_subsequence(a, order, less)`：`indices` は有効な解一つの元の添字（昇順）。`ending_length[i]` は位置 $i$ を**最後に必ず使う**解の最長長。空列なら両方とも空。
-- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら減少方向。最適解が複数ある場合、辞書順最小などは保証しない。比較関数は狭義弱順序で、比較・長さの取得・添字アクセスは定数時間とします。
+- 既定は狭義増加（同値は伸ばさない）。`LisOrder::nondecreasing` は同値を許す。`std::greater<>{}` なら狭義減少・広義非増加。最適解が複数ある場合、辞書順最小などは保証しない。比較関数は狭義弱順序で、比較・長さの取得・添字アクセスは定数時間とします。
 
 ~~~cpp
 #include "daily/algorithm/LongestIncreasingSubsequence.hpp"

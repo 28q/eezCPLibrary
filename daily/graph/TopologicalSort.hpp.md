@@ -117,22 +117,22 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
+  - daily/graph/WeightedDAGPathCover.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/DAGReachability.hpp
+  - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_dag_grundy_game.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGReachability.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -146,9 +146,9 @@ title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589
 
 ## API
 
-- `topological_sort(g, lexicographic=false)`：$0$ 始まりの隣接リストを渡す。
+- `topological_sort(g, lexicographic=false)`：$0$ 始まりの隣接リストを渡す。頂点数は `int` に収まること。自己ループ・平行辺を許し、範囲外の端点は `std::out_of_range`。
   `order` は得られた頂点順序。DAG で `lexicographic=true` なら辞書順最小。
-  閉路があるとき、`order` は処理できた頂点のみを含み、全頂点の順序ではありません。
+  閉路があるとき、`order` は入次数 $0$ の頂点を順に除去できた分だけを含みます。閉路に含まれない頂点でも、閉路から到達できるなら残ります。
 - `acyclic()`：全頂点を並べられたか。`unique` は順序がちょうど一つのときのみ真（空グラフも真）。
 - `cycle`：閉路を順方向に並べた頂点列。末尾から先頭への辺もあり、先頭を末尾に繰り返しません。
   自己ループならその頂点一つ。DAG なら空です。

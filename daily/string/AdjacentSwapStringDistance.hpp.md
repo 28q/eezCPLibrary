@@ -120,9 +120,9 @@ data:
   isVerificationFile: false
   path: daily/string/AdjacentSwapStringDistance.hpp
   requiredBy:
-  - tests/daily_constrained_adjacent_swaps.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
   - daily/string/ConstrainedAdjacentSwaps.hpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/daily_constrained_adjacent_swaps.cpp
   timestamp: '2026-12-19 02:36:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

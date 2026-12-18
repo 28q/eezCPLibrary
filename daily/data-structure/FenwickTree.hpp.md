@@ -217,41 +217,41 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
-  - tests/daily_interval_majority_mo.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_dynamic_tree_radius_count.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_manhattan_distance_pairs.cpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/daily_coverage_and_multisets.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - daily/geometry/RectangleOverlapCount.hpp
-  - daily/geometry/OrthogonalCrossings.hpp
-  - daily/geometry/ManhattanDistancePairs.hpp
-  - daily/data-structure/RankedMultiset.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/OfflineDistinctCount.hpp
-  - daily/data-structure/OfflinePointRectangleSum.hpp
-  - daily/data-structure/OfflineDynamicRangeKth.hpp
-  - daily/data-structure/ProgressionFenwick.hpp
-  - daily/optimization/IntervalPointQuotaCover.hpp
-  - daily/tree/DynamicTreeRadiusCount.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/string/PalindromeRangeCounts.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/SubarraySumIndex.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/OfflinePointRectangleSum.hpp
+  - daily/data-structure/OfflineDynamicRangeKth.hpp
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - daily/data-structure/ProgressionFenwick.hpp
+  - daily/data-structure/RankedMultiset.hpp
+  - daily/optimization/IntervalPointQuotaCover.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - daily/geometry/OrthogonalCrossings.hpp
+  - daily/geometry/ManhattanDistancePairs.hpp
+  - daily/geometry/RectangleOverlapCount.hpp
+  - daily/string/PalindromeRangeCounts.hpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_interval_majority_mo.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_manhattan_distance_pairs.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document
@@ -269,8 +269,8 @@ title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\u
 
 ## 制約（適用条件）
 
-- 添字は $0$ 始まり、区間は半開区間です。空区間の和はゼロです。
-- `T{}` はゼロ。加減算、中間値、区間版の添字変換と乗算が `T` で正確に表せる必要があります。
+- 添字は $0$ 始まり、区間は半開区間です。空区間の和はゼロです。範囲外や逆順の端点は `std::out_of_range`。
+- 加算は結合的かつ可換で、`T{}` はその単位元です。加減算、中間値、区間版の添字変換と乗算が `T` で正確に表せる必要があります。
 - `lower_bound` だけは全要素が非負であることが必要です。
 
 ## API

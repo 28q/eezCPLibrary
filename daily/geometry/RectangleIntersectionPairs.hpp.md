@@ -147,9 +147,9 @@ title: "\u4EA4\u308F\u308B\u9577\u65B9\u5F62\u306E\u7D44\u306E\u5217\u6319"
 
 ## API
 
-- `enumerate_rectangle_intersections(boxes, emit, mode)`：`IntersectionRectangle{xl,xr,yl,yr}` の列を渡す。見つかった組ごとに `emit(i,j)` を1回呼ぶ。 $i<j$、全体の列挙順は未規定。座標は符号付き64ビットの全範囲。
-- 既定の `RectangleIntersectionMode::closed` は辺や頂点だけの接触、線分・点への退化も含む。`positive_area` では除外する。逆転した座標区間は例外。
-- `emit` が `void` なら最後まで列挙する。真偽値を返す場合、偽で中断する。関数の返り値は最後まで列挙したかどうか。
+- `enumerate_rectangle_intersections(boxes, emit, mode)`：`IntersectionRectangle{xl,xr,yl,yr}` の列を渡す。見つかった組ごとに `emit(i,j)` を1回呼ぶ。元の入力の0始まり添字で $i<j$、全体の列挙順は未規定。同じ座標の別長方形も区別する。座標は符号付き64ビットの全範囲。
+- 既定の `RectangleIntersectionMode::closed` は辺や頂点だけの接触、線分・点への退化も含む。`positive_area` では除外する。逆転した座標区間はどのモードでも `std::invalid_argument`。検査はコールバックを呼ぶ前に行う。
+- `emit` が `void` なら最後まで列挙する。真偽値を返す場合、偽で中断する。関数は、偽を返したコールバックで中断した場合に `false`、中断しなければ（報告が0件でも） `true`。同じ二つの長方形を複数回報告しない。
 
 ~~~cpp
 #include "daily/geometry/RectangleIntersectionPairs.hpp"
@@ -168,6 +168,6 @@ int main() {
 ## 計算量
 
 長方形の個数を $N$、実際に報告した組の数を $K$ とする。
-コールバックの処理を除いて、時間 $O((N+K)\log N)$、追加領域 $O(N)$。組全体をメモリに保持しない。
+コールバックの処理を除いて、$N\ge2$ で時間 $O((N+K)\log N)$、追加領域 $O(N)$。組全体をメモリに保持しない。
 
 $x$ 方向に走査し、$y$ 区間の下端で並べたセグメント木に、現在有効な上端の最大値を持つ。上端が交差条件を満たす候補へ境界探索で飛ぶ。

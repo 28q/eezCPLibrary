@@ -80,11 +80,11 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/daily_string.cpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/PalindromeRangeCounts.hpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_string.cpp
+  - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

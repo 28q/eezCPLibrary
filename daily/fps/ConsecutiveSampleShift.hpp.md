@@ -86,14 +86,14 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
-  - tests/daily_exact_structure.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
   - daily/math/PrimeFactorialIndex.hpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/daily_exact_structure.cpp
   timestamp: '2026-12-19 02:13:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
 documentation_of: daily/fps/ConsecutiveSampleShift.hpp
 layout: document
 title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\u52D5"
