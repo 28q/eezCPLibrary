@@ -14,7 +14,7 @@ documentation_of: ../../daily/graph/RequiredEdgeWalk.hpp
 - `minimum_required_edge_walk(s, t, required, distance)`: 各 `RequiredWalkEdge{from,to,cost,reversible}` を通る。`reversible` が真なら同じ費用で逆向きも許す。
 - `distance(u,v)` は非負の通常の最短距離を返し、到達不能なら `nullopt`。指定辺も通常の移動に使ってよい。
 - 到達不能なら `nullopt`、可能なら `cost` と指定辺を通る順序 `service`。各要素は入力順の `index` と逆向きかどうかを表す `reversed`。同じ辺の複数指定は別々の通過を要求する。
-- `service` は全歩道ではない。必要なら隣接する指定辺の間を元の最短経路で補う。指定は最大 16 件、答えが `long long` に収まらなければ例外。
+- `service` は全歩道ではない。必要なら隣接する指定辺の間を元の最短経路で補う。指定が 17 件以上なら `std::length_error`。指定辺や照会した距離が負なら `std::invalid_argument`。歩道が存在しても最小費用が `long long` に収まらない場合は `std::overflow_error`。
 
 ## 計算量
 

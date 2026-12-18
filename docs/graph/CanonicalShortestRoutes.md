@@ -14,7 +14,7 @@ documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 
 ## API
 
-`CanonicalShortestRoutes(n, edges, target)`。辺型は `CanonicalRouteArc{from,to,weight}`。
+`CanonicalShortestRoutes(n, edges, target)`。辺型は `CanonicalRouteArc{from,to,weight}`。重みの型は `uint64_t`。範囲外の頂点 ID は構築・照会ともに `std::out_of_range`。
 - `metric(source)`：距離 `weight` と辺数 `hops`。
 - `route(source)`：上の指標 `metric`、頂点列 `vertices`、入力の辺番号列 `edges`。
 - 符号なし 64 ビットに収まる経路がなければ、どちらも `nullopt`。
@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 
 ## 計算量
 
-構築時間 $O(N+M\log(M+2))$、領域 $O(N+M)$。指標の照会は $O(1)$、路復元は出力長に比例。逆辺で距離・辺数を順に最適化し、値が一致する進行先で辞書順最小のものを選ぶ。
+構築時間 $O(N+M\log(M+2))$、領域 $O(N+M)$。指標の照会は $O(1)$。経路復元は返す頂点数 $L$ に対し $O(L)$、経路がなければ $O(1)$。逆辺で距離・辺数を順に最適化し、値が一致する進行先で辞書順最小のものを選ぶ。
 
 ```cpp
 #include "daily/graph/CanonicalShortestRoutes.hpp"

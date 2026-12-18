@@ -21,6 +21,7 @@ documentation_of: ../../daily/graph/ShortestPathCriticality.hpp
 平行辺は入力番号で区別し、重み $0$ の閉路も許します。始点・終点も必須頂点に含まれます。
 始点自身を終点にすると、その頂点一つ・必須辺なしになります。
 最短距離が `int64_t` に収まらない頂点は到達不能と同じ扱いです。
+範囲外の頂点・辺 ID は、終点が到達不能でも `std::out_of_range`。分割後の頂点数が `INT_MAX` 以上なら `std::length_error`。
 
 ## 計算量
 

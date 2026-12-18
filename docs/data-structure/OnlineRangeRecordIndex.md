@@ -20,7 +20,7 @@ documentation_of: ../../daily/data-structure/OnlineRangeRecordIndex.hpp
 
 区間の先頭要素は必ず記録に含む。区間より左・右にある要素は見ない。
 `std::greater<>` に替えると最小値を更新する位置を扱える。
-比較関数は狭義弱順序。範囲外の添字・区間は例外。
+比較関数は狭義弱順序で `const` で呼び出せること。範囲外の添字や、逆順・範囲外の区間端点は `std::out_of_range`。有効な範囲で順位に対応する要素がない場合は `nullopt`。
 
 [ABC372 D](https://atcoder.jp/contests/abc372/tasks/abc372_d) の右側に見えるビルの個数は、相異なる高さの接尾区間の更新回数に一致する。
 この問題のように点更新なしですべての接尾区間を一度だけ求めるなら、右からの単調スタックが $O(N)$ で速い。
@@ -29,7 +29,7 @@ documentation_of: ../../daily/data-structure/OnlineRangeRecordIndex.hpp
 
 構築・領域 $O(N)$。ブロック幅 $B$ に対し、点更新 $O(B)$、値取得 $O(1)$。
 長さ $L$ の区間の照会は、高々二つの端を走査し、完全ブロックを二分探索する。
-比較回数は $O(\min(L,B)+\lfloor L/B\rfloor\log(B+1))$。既定では $B$ を $\sqrt N$ 程度に取る。
+比較回数は $O(\min(L,B)+\lfloor L/B\rfloor\log(B+1))$。空区間では比較なし・定数時間。既定では $B$ を $\sqrt N$ 程度に取る。
 
 ブロック内で記録となる値は走査順に単調。
 区間外ではなく、直前に処理した部分の記録値を下限として、各完全ブロックのうち実際に更新となる接尾部分だけを使う。

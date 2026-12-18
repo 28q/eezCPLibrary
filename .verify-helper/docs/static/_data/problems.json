@@ -1287,7 +1287,7 @@
   "daily/graph/NearestSourceLabels.hpp": {
     "problem": "自分と違う色の頂点への最短距離を全頂点で求めたい",
     "how": "各始点の初期距離を足した始点→頂点の距離で各ラベルを比較。同じラベルは最小距離のみ、同距離は小さいラベルが先。経路は返さない。",
-    "cost": "初期候補 S、H=S+kM。時間 O(1+N+H log(H+1))、追加領域 O(1+N+H)",
+    "cost": "初期候補 S、H=S+kM。時間 O(1+N+H log(H+1))、追加領域 O(1+N+H)。k=0 は辺も始点列も走査せず時間・領域とも O(N)（N=0 は定数）",
     "tags": "多始点Dijkstra 最近傍 ラベル 色別",
     "statement": "頂点に色が付いた非負重みグラフに対し、各頂点から異なる色の頂点への最短距離を求める。",
     "cost_parts": [
@@ -1302,7 +1302,18 @@
         "text": "、追加領域 "
       },
       {
-        "text": "O(1+N+H)"
+        "text": "O(1+N+H)",
+        "tex": "O(1+N+H)"
+      },
+      {
+        "text": "。k=0 は辺も始点列も走査せず時間・領域とも "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "（N=0 は定数）"
       }
     ]
   },
@@ -1357,6 +1368,10 @@
       {
         "text": "O(N+M)"
       }
+    ],
+    "constraints": [
+      "無向辺の元の重みは正、変更後は非負。全入力辺重みの総和は long long に収まること。",
+      "始点・終点は固定で、変更は一回ごとに独立。入力辺数の上限は INT_MAX。"
     ]
   },
   "daily/graph/SpanningForestSensitivity.hpp": {
@@ -5549,7 +5564,7 @@
       }
     ],
     "constraints": [
-      "区間は 0 始まりの半開区間。結合則と両側単位元が必要。境界探索の述語は単位元に対して真で、窓を広げたとき再び真にならない。"
+      "区間は 0 始まりの半開区間。結合則と両側単位元が必要。境界探索の述語は単位元に対して真で、窓を広げたとき再び真にならない。単位元で偽なら std::invalid_argument。"
     ]
   },
   "daily/data-structure/LazySegmentTree.hpp": {
@@ -6228,6 +6243,9 @@
         "text": "O(log(M+1))",
         "tex": "O(\\log(M+1))"
       }
+    ],
+    "constraints": [
+      "区間は半開で l ≤ r。逆順は assert の対象。空区間の covers は真で、更新は何もしない。"
     ]
   },
   "daily/data-structure/KSmallestSum.hpp": {
@@ -6286,7 +6304,7 @@
       }
     ],
     "constraints": [
-      "入力は int32_t、mex は int64_t。負の値は多重度に含むが mex に影響しない。同じ非負値をすべて削除するまで mex の対象から外れない。"
+      "入力は int32_t、mex は int64_t。負の値は多重度だけに含む。非負値は最後の一つを削除した時点で初めて不在になる。多重度のオーバーフローは検査しない。"
     ]
   },
   "daily/data-structure/OfflineDistinctCount.hpp": {
@@ -7975,6 +7993,9 @@
         "text": "O(log(M+1))",
         "tex": "O(\\log(M+1))"
       }
+    ],
+    "constraints": [
+      "区間は半開で l ≤ r。逆順は assert の対象。Equal は同値関係。get は最後に代入した値そのものではなく、同値な代表値を返すことがある。"
     ]
   },
   "daily/data-structure/MeldableHeap.hpp": {
@@ -9519,7 +9540,7 @@
       "range_chmin_chmax_add_range_sum": "verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp"
     },
     "constraints": [
-      "半開区間。空の集約の和は 0、最大・最小は値なし。差・積・遅延タグなど中間値の long long オーバーフローは検査しない。"
+      "半開区間で、逆順・範囲外は std::out_of_range。空の集約は和 0、最大・最小は値なし。差・積・遅延タグなど中間値の long long オーバーフローは検査しない。"
     ]
   },
   "daily/math/RationalCompare.hpp": {
@@ -10033,7 +10054,8 @@
     ],
     "tags": "Yen k shortest simple paths loopless 単純パス 第K最短 経路",
     "constraints": [
-      "全辺が非負。平行辺は番号で区別。同距離の順序は未規定。64 ビットに収まるパスが足りなければ K 本未満。K=0 でも入力を検査する。"
+      "非負辺。平行辺は番号で区別。同距離の順序は未規定。64 ビットに収まるパスが足りなければ K 本未満。",
+      "K=0 でも頂点・辺を検査する。負の頂点数・負重みは std::invalid_argument、範囲外の頂点は std::out_of_range。"
     ]
   },
   "daily/graph/StrongConnectivityAugmentation.hpp": {
@@ -10129,10 +10151,17 @@
     "problem": "未登録の整数座標への点代入・削除に対して、区間内の値を座標順に畳み込む。",
     "statement": "未登録の整数座標への点代入・削除に対して、区間内の値を座標順に畳み込む。",
     "how": "未登録の座標へ set で代入、erase で削除する。64 ビット最大座標を含む範囲には fold_closed。単位元を set しても座標は削除されない。",
-    "cost": "更新・照会 O(W)、領域 O(1+PW)。",
+    "cost": "新規代入・削除は償却 O(W)、既存更新・区間照会は最悪 O(W)、領域 O(1+PW)",
     "cost_parts": [
       {
-        "text": "更新・照会 "
+        "text": "新規代入・削除は償却 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "、既存更新・区間照会は最悪 "
       },
       {
         "text": "O(W)",
@@ -10144,9 +10173,6 @@
       {
         "text": "O(1+PW)",
         "tex": "O(1+PW)"
-      },
-      {
-        "text": "。"
       }
     ],
     "tags": "sparse implicit segment tree signed 64 fold ordered implicit noncommutative 暗黙 セグメント木 座標 圧縮不要 区間積"
@@ -11920,10 +11946,10 @@
     "problem": "点代入がある格子に対し、指定した長方形の最小値などを求める。",
     "statement": "点代入がある格子に対し、指定した長方形の最小値などを求める。",
     "how": "二重のセグメント木で可換モノイドを持つ。逆元は不要で、点代入と長方形集約を両立する。",
-    "cost": "前計算・領域 O(HW)、点代入・照会 O(log H log W)。",
+    "cost": "H,W>0: 前計算・領域 O(HW)、点代入・照会 O(log(H+1) log(W+1))。幅 0 の入力行列は行長検査 O(H)、空長方形の照会 O(1)",
     "cost_parts": [
       {
-        "text": "前計算・領域 "
+        "text": "H,W>0: 前計算・領域 "
       },
       {
         "text": "O(HW)",
@@ -11933,11 +11959,22 @@
         "text": "、点代入・照会 "
       },
       {
-        "text": "O(log H log W)",
-        "tex": "O(\\log H\\log W)"
+        "text": "O(log(H+1) log(W+1))",
+        "tex": "O(\\log(H+1)\\log(W+1))"
       },
       {
-        "text": "。"
+        "text": "。幅 0 の入力行列は行長検査 "
+      },
+      {
+        "text": "O(H)",
+        "tex": "O(H)"
+      },
+      {
+        "text": "、空長方形の照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
       }
     ],
     "tags": "2d segment tree dense rectangle minimum point set rectangle rmin max gcd monoid 2次元 セグ木 密な格子 更新あり 部分長方形 最小 最大 GCD",
@@ -11980,7 +12017,7 @@
     "problem": "点代入・区間作用と LIFO の巻き戻しに対し、指定区間の集約を求める。",
     "statement": "点代入・区間作用と LIFO の巻き戻しに対し、指定区間の集約を求める。",
     "how": "snapshot の値は現在の枝の履歴件数。rollback でその時点まで戻すが、捨てた枝は復元しない。fold は履歴を増やさない。",
-    "cost": "構築 O(N)、更新・照会 O(log N)、巻き戻しは復元ノード毎 O(1)。",
+    "cost": "構築 O(N)、更新は償却・照会は最悪 O(log N)（N≥2）。巻き戻し・破棄は処理する履歴項目数に比例。履歴領域は最大保持数 H に対し O(H)",
     "cost_parts": [
       {
         "text": "構築 "
@@ -11990,24 +12027,24 @@
         "tex": "O(N)"
       },
       {
-        "text": "、更新・照会 "
+        "text": "、更新は償却・照会は最悪 "
       },
       {
         "text": "O(log N)",
         "tex": "O(\\log N)"
       },
       {
-        "text": "、巻き戻しは復元ノード毎 "
+        "text": "（N≥2）。巻き戻し・破棄は処理する履歴項目数に比例。履歴領域は最大保持数 H に対し "
       },
       {
-        "text": "O(1)",
-        "tex": "O(1)"
-      },
-      {
-        "text": "。"
+        "text": "O(H)",
+        "tex": "O(H)"
       }
     ],
-    "tags": "rollback segment tree lazy propagation affine range undo snapshot time segmentation ロールバック セグ木 遅延伝播 範囲更新 巻き戻す 前の状態に戻す 区間和"
+    "tags": "rollback segment tree lazy propagation affine range undo snapshot time segmentation ロールバック セグ木 遅延伝播 範囲更新 巻き戻す 前の状態に戻す 区間和",
+    "constraints": [
+      "snapshot は履歴件数で版番号ではない。範囲外の添字・端点や、現在の件数を超える rollback は std::out_of_range。"
+    ]
   },
   "daily/linear-algebra/TridiagonalSystem.hpp": {
     "problem": "三重対角行列と右辺に対して、行列式および線形方程式の一意解を求める。",
@@ -14148,7 +14185,7 @@
     "statement": "非負重み付き有向多重グラフと固定した終点に対し、各始点からの最短路のうち、辺数を最小にし、さらに頂点列・辺番号列の辞書順で最小の路を求める。",
     "how": "逆版 Dijkstra で距離と辺数の辞書順最小値を計算し、最適値を保つ辺から辞書順を決める。",
     "search_how": "各駅から一つの目的地へ、料金が最小で乗換回数も最小、同点なら停車駅番号順で最小の経路を求める。",
-    "cost": "構築 O(N+M log(M+2))、指標照会 O(1)",
+    "cost": "構築 O(N+M log(M+2))、指標 O(1)、経路復元 O(L)（経路なしは定数）",
     "cost_parts": [
       {
         "text": "構築 "
@@ -14158,11 +14195,21 @@
         "tex": "O(N+M\\log(M+2))"
       },
       {
-        "text": "、指標照会 "
+        "text": "、指標 "
       },
       {
         "text": "O(1)",
         "tex": "O(1)"
+      },
+      {
+        "text": "、経路復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "（経路なしは定数）"
       }
     ],
     "tags": "固定終点 逆Dijkstra 辞書順最短路 最小辺数 canonical shortest path min hops reverse Dijkstra",
@@ -14785,7 +14832,8 @@
       }
     ],
     "constraints": [
-      "平行辺を区別する。到達不能や距離の型範囲超過なら必須判定は偽。終点が始点自身なら必須辺はない。"
+      "平行辺を区別する。到達不能や距離の型範囲超過なら、範囲内の頂点・辺の必須判定は偽。終点が始点自身なら必須辺はない。",
+      "範囲外の頂点・辺 ID は std::out_of_range。分割後の頂点数は INT_MAX 未満。"
     ]
   },
   "daily/tree/SignedMaximumTreePath.hpp": {
@@ -15063,7 +15111,7 @@
   "daily/data-structure/RankedIntervalSet.hpp": {
     "problem": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
     "how": "add、erase で集合を変更する。rank と count で個数、kth で座標を返す。",
-    "cost": "M 個の被覆成分、探索は期待 O(1+log(M+1))、取り除く成分の解放は更新列に償却",
+    "cost": "M 個の被覆成分に対し、照会は期待 O(1+log(M+1))。K 個の被覆成分が消える更新は期待 O(1+log(M+1)+K)。解放の追加時間は更新列で償却 O(1)",
     "tags": "巨大座標 動的区間被覆 被覆長 集合でk番目 左からk個目 範囲内で覆われた点 順位 選択 rank select interval union coverage covered cells sparse uint64",
     "summary": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
     "given": [
@@ -15078,21 +15126,32 @@
     "statement": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
     "cost_parts": [
       {
-        "text": "M 個の被覆成分、探索は期待 "
+        "text": "M 個の被覆成分に対し、照会は期待 "
       },
       {
         "text": "O(1+log(M+1))",
-        "tex": "\\mathrm{O}(1+\\log(M+1))"
+        "tex": "O(1+\\log(M+1))"
       },
       {
-        "text": "、取り除く成分の解放は更新列に償却"
+        "text": "。K 個の被覆成分が消える更新は期待 "
+      },
+      {
+        "text": "O(1+log(M+1)+K)",
+        "tex": "O(1+\\log(M+1)+K)"
+      },
+      {
+        "text": "。解放の追加時間は更新列で償却 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
       }
     ]
   },
   "daily/data-structure/CyclicGapIndex.hpp": {
     "problem": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
     "how": "insert・erase で点集合を変える。minimum、maximum、kth は長さと両端を返す。",
-    "cost": "各操作の期待時間 O(1+log(M+1))、領域 O(M+1)",
+    "cost": "size O(1)、contains 最悪 O(1+log(M+1))、追加・削除・弧の照会も同じ期待時間、領域 O(M+1)",
     "tags": "円環 円周の点の間隔 一番長い空白 最大隙間 最小距離 全点を覆う最短の弧 座標登録なし 循環 cyclic gaps circular spacing arc witness kth gap",
     "summary": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
     "given": [
@@ -15107,18 +15166,25 @@
     "statement": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
     "cost_parts": [
       {
-        "text": "各操作の期待時間 "
+        "text": "size "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、contains 最悪 "
       },
       {
         "text": "O(1+log(M+1))",
-        "tex": "\\mathrm{O}(1+\\log(M+1))"
+        "tex": "O(1+\\log(M+1))"
       },
       {
-        "text": "、領域 "
+        "text": "、追加・削除・弧の照会も同じ期待時間、領域 "
       },
       {
         "text": "O(M+1)",
-        "tex": "\\mathrm{O}(M+1)"
+        "tex": "O(M+1)"
       }
     ]
   },
@@ -19807,9 +19873,9 @@
   "daily/geometry/MinimumPositiveTriangle.hpp": {
     "problem": "整数座標の点列から作れる正の面積の三角形について、最小面積とその3頂点を求める。",
     "statement": "整数座標の点列から作れる正の面積の三角形について、最小面積とその3頂点を求める。",
-    "how": "射影軸を回転し、同じ値に射影された点をまとめる。隣接ブロックまでの最短の高さと、ブロック内の最短の底辺を調べる。",
+    "how": "方向の異なる点対のイベントを掃引し、同じ射影のブロックで最短の底辺と最寄りの非共線点を組み合わせる。",
     "search_how": "点群から同一直線上にはない3点を選んで、作れる最小面積の三角形を整数演算で求める。",
-    "tags": "最小面積 三角形 正の面積 回転走査 minimum positive area triangle angular sweep line arrangement",
+    "tags": "最小面積 三角形 正の面積 回転走査 minimum positive area triangle angular sweep line arrangement rotation sweep interior points 二乗イベント",
     "cost": "時間 O(N log N + U² log(U+1))、領域 O(N+U²)。",
     "cost_parts": [
       {
@@ -19925,9 +19991,9 @@
   "daily/dp/SparseObstaclePaths.hpp": {
     "problem": "疎な通行禁止点を避ける格子経路数",
     "statement": "通行禁止点の座標に対して、原点から終点まで右・下に進み、禁止点を通らない経路数を求める。",
-    "how": "各禁止点を最初に通る経路数を二項係数 DP で求め、終点の経路数から差し引く。",
+    "how": "座標順に、障害物のない組合せ数から手前の禁止点を最初に踏む経路を引く。",
     "search_how": "sparse_obstacle_paths(goal, blocked, choose) / sparse obstacles / Grid 2",
-    "tags": "格子経路 障害物 二項係数 DP AtCoder DP Y",
+    "tags": "格子経路 障害物 二項係数 DP AtCoder DP Y sparse grid binomial choose monotone 組合せ数",
     "cost": "時間 O(K log K + (B+1)²(1+C))、補助空間 O(B+1)",
     "cost_parts": [
       {
@@ -19980,9 +20046,9 @@
   "daily/linear-algebra/RowHermiteNormalForm.hpp": {
     "problem": "行エルミート標準形",
     "statement": "整数行列に対して、行が張る整数格子を保つ行エルミート標準形と、必要なら変換行列を求める。",
-    "how": "各列を Euclid の行操作で消去し、正の主成分の上を非負剰余にそろえる。",
+    "how": "Euclid の互除法による整数行操作で主成分を正にし、その上の値を剰余にそろえる。",
     "search_how": "row_hermite_normal_form(A, cols, witness) / form / pivot_columns / left / HNF",
-    "tags": "エルミート標準形 整数格子 行基底 ユニモジュラ row lattice",
+    "tags": "エルミート標準形 整数格子 行基底 ユニモジュラ row lattice HNF left unimodular zero rank ユニモジュラ",
     "cost": "時間 O(nm + r(n−1)(m + w·n)(1+E))、追加空間 O(r + w·n²)",
     "cost_parts": [
       {
@@ -20034,9 +20100,9 @@
   "daily/string/LongestBudgetAlignment.hpp": {
     "problem": "2つの列から同じ長さの連続区間を選び、順に対応させた費用の総和が上限以下となる最長の区間対を求める。",
     "statement": "2つの列から同じ長さの連続区間を選び、順に対応させた費用の総和が上限以下となる最長の区間対を求める。",
-    "how": "対応位置の差を固定した対角線ごとに、非負費用の窓を2本の添字で調べる。",
+    "how": "対応位置の差ごとに対角線を作り、費用が上限を超えない窓を伸縮して最長区間を求める。",
     "search_how": "どちらの文字列でも開始位置を自由に選び、不一致数の制限を満たす最長の共通部分文字列の近似を求める。",
-    "tags": "最長共通部分文字列 k不一致 費用上限 対角線 二本ポインタ longest aligned substrings bounded mismatches weighted Hamming",
+    "tags": "最長共通部分文字列 k不一致 費用上限 対角線 二本ポインタ longest aligned substrings bounded mismatches weighted Hamming sliding window diagonal score overflow 同長",
     "cost": "時間 O(NM)、領域 O(1)。",
     "cost_parts": [
       {
@@ -20132,9 +20198,9 @@
   "daily/linear-algebra/FractionFreeSolvePlan.hpp": {
     "problem": "整数行列の分数なし連立方程式",
     "statement": "正方整数行列と複数の右辺に対して、各連立方程式の有理解を分子列と共通分母で求める。",
-    "how": "Bareiss 消去の行交換と整数乗数を保存し、右辺だけに同じ操作を再生する。",
+    "how": "Bareiss 消去の中間値を保存し、右辺を入れ替えて分子列と正の共通分母を計算する。",
     "search_how": "FractionFreeSolvePlan<Int>(A) / determinant() / solve(b) / exact rational linear solve",
-    "tags": "有理数 連立方程式 Bareiss fraction-free 多数右辺 行列式",
+    "tags": "有理数 連立方程式 Bareiss fraction-free 多数右辺 行列式 reusable exact solve common denominator 特異 非約分",
     "cost": "前計算 O(N³)、各右辺 O(N²)、保存 O(N²)",
     "cost_parts": [
       {
@@ -20228,14 +20294,21 @@
     "how": "各頂点を入側と出側に分け、その間の辺の容量を削除費用とする。削除可能な全頂点を取り除いても残る経路があれば、遮断不能の証拠になる。",
     "search_how": "複数の入口から出口へ通じる有向回路が与えられる。保護された中継点を残したまま、最小費用で入口から出口への全経路を遮断する。",
     "tags": "頂点カット 頂点削除 複数始点 複数終点 最小カット vertex separator minimum weighted vertex cut protected vertices split node",
-    "cost": "時間 O(N^2(N+M))、領域 O(N+M)。",
+    "cost": "N≥1: 時間 O(N^2(N+M)+S+T)、遮断不能なら O(N+M+S+T)、領域 O(N+M)（S,T: 重複込みの始点・終点数）",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "N≥1: 時間 "
       },
       {
-        "text": "O(N^2(N+M))",
-        "tex": "O(N^2(N+M))"
+        "text": "O(N^2(N+M)+S+T)",
+        "tex": "O(N^2(N+M)+S+T)"
+      },
+      {
+        "text": "、遮断不能なら "
+      },
+      {
+        "text": "O(N+M+S+T)",
+        "tex": "O(N+M+S+T)"
       },
       {
         "text": "、領域 "
@@ -20245,16 +20318,19 @@
         "tex": "O(N+M)"
       },
       {
-        "text": "。"
+        "text": "（S,T: 重複込みの始点・終点数）"
       }
+    ],
+    "constraints": [
+      "始点・終点は削除禁止。削除禁止の経路があれば遮断不能として先に返し、削除費用合計の検査を行わない。"
     ]
   },
   "daily/geometry/SegmentTriangleSection3D.hpp": {
     "problem": "3次元空間の閉線分と閉三角形に対して、線分上で三角形に含まれる位置の範囲を厳密な分数で求める。",
     "statement": "3次元空間の閉線分と閉三角形に対して、線分上で三角形に含まれる位置の範囲を厳密な分数で求める。",
-    "how": "線分パラメータを面方程式と射影した辺の内側条件で絞る。分数は整数の商と余りで比較する。",
+    "how": "面の条件と辺の内側条件で線分パラメータを切り詰める。共面・共線・点への退化も厳密に処理する。",
     "search_how": "3Dの線分が三角形の板を通る位置を求め、同一平面上で重なる区間や頂点だけの接触も判定する。",
-    "tags": "3次元 線分 三角形 区間 交差 共面 厳密 clipping segment triangle intersection coplanar rational section",
+    "tags": "3次元 線分 三角形 区間 交差 共面 厳密 clipping segment triangle intersection coplanar rational section coplanar degenerate rational parameter 共面",
     "cost": "時間 O(log(B+1))、領域 O(1)。",
     "cost_parts": [
       {
@@ -20301,6 +20377,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "ラベル -1 は未指定、非負整数は端点ラベル。取り除く辺は入力添字で、列は添字順とは限らない。全辺の合計費用が LLONG_MAX 以上なら std::overflow_error。"
     ]
   },
   "daily/data-structure/OnlineRangeRecordIndex.hpp": {
@@ -20316,7 +20395,7 @@
       "指定区間内でそれまでの極値を更新する位置の個数、最後の位置、または第 k 位置。"
     ],
     "constraints": [
-      "B はブロック幅、L は照会区間の長さ。区間の先頭要素は常に更新とみなし、区間外の要素は参照しない。"
+      "比較は狭義弱順序で const から呼び出せること。範囲外・逆順の区間は std::out_of_range、有効な区間の順位が存在しなければ nullopt。"
     ],
     "statement": "点置換が加わる列に対し、区間を左右いずれかから走査して最大値または最小値を更新する位置の個数や第 k 位置を求める。",
     "cost_parts": [
@@ -20339,9 +20418,9 @@
   "daily/dp/ExactSubsetProduct.hpp": {
     "problem": "部分集合の積が指定値になる個数",
     "statement": "非負整数の列と目標値に対して、選んだ要素の積が目標値になる添字の部分集合を数え、存在する場合は一例を求める。",
-    "how": "目標値の約数だけを DP 状態にし、積が大きい順に更新する。",
+    "how": "正の目標は約数になる途中積だけを逆順に遷移させる。目標0はゼロを含む部分集合を補集合で数える。",
     "search_how": "exact_subset_product(values, target) / count / indices / subset product divisor DP",
-    "tags": "部分集合 積 約数DP 復元 subset product nonnegative zero",
+    "tags": "部分集合 積 約数DP 復元 subset product nonnegative zero exact product divisor states 0 1 witness",
     "cost": "時間 O(N·D log(D+1))、空間 O(D+N)",
     "cost_parts": [
       {
@@ -20363,9 +20442,9 @@
   "daily/math/BracketedRoot.hpp": {
     "problem": "符号変化区間から実根を求める",
     "statement": "連続な実数値関数と両端で符号の異なる区間が与えられたとき、少なくとも一つの実根を含む狭い区間を求める。",
-    "how": "二分法で符号変化を保存しつつ、区間内にある Ridder 候補で追加の縮小を試みる。",
+    "how": "有限な符号変化区間を二分し、区間内にある Ridder 補間候補でさらに縮める。残差と区間幅は別に扱う。",
     "search_how": "bracketed_root(f,left,right,abs_tol,rel_tol,max_iterations) / converged / best / evaluations / Ridder root finding",
-    "tags": "実根 ゼロ点 二分法 Ridder 数値計算 sign change bracket",
+    "tags": "実根 ゼロ点 二分法 Ridder 数値計算 sign change bracket Ridder bisection bracket residual 残差",
     "cost": "反復上限 I に対して関数評価 O(I+1)、追加空間 O(1)",
     "cost_parts": [
       {
@@ -20387,9 +20466,9 @@
   "daily/geometry/OfflineRaySegmentHits.hpp": {
     "problem": "固定された閉線分の集合と共通の始点を持つ複数の半直線に対して、最初に当たる線分と正確な交点のパラメータを求める。",
     "statement": "固定された閉線分の集合と共通の始点を持つ複数の半直線に対して、最初に当たる線分と正確な交点のパラメータを求める。",
-    "how": "各線分が当たる角度区間を半回転ずつに分け、区間追加の Li Chao 木で最初の交点を求める。",
+    "how": "角度上で線分が有効な区間を追加し、Li Chao 木と共線の場合の候補から最初の交点のパラメータを求める。",
     "search_how": "一点からさまざまな方向に光線を出し、最初に遮る障害物の線分と交点をまとめて調べる。",
-    "tags": "レイシューティング 半直線 最初の交差 線分 Li Chao 偏角 offline ray shooting segment first hit angular sweep",
+    "tags": "レイシューティング 半直線 最初の交差 線分 Li Chao 偏角 offline ray shooting segment first hit angular sweep ray parameter rational collinear 第一交点",
     "cost": "時間 O(N log(N+1)+Q log(Q+1)+N log²(Q+1))、領域 O(N+Q)。",
     "cost_parts": [
       {
@@ -20436,6 +20515,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "指定は最大 16 件。重複指定は別々の通過。歩道が存在しなければ nullopt、存在して最小費用が long long を超える場合は std::overflow_error。"
     ]
   },
   "daily/algorithm/SubarrayExtremaProfile.hpp": {
@@ -20451,7 +20533,7 @@
       "各長さの全区間の極値に対する総和と、最良の極値およびその区間。"
     ],
     "constraints": [
-      "同じ区間内で極値が複数あれば最左の位置を採用する。途中の差分や総和も指定した型に収まる必要がある。"
+      "比較上の同値は最左の添字を極値の代表とする。owned_count は k=0 でも i を検査し、範囲外なら std::out_of_range。"
     ],
     "statement": "静的な列に対し、各長さの連続区間すべての最小値の総和や、最小値が最大となる区間を求める。最大値の総和や、最大値が最小となる区間も扱う。",
     "cost_parts": [
@@ -20496,14 +20578,17 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "自己ループと重複を正規化した単純グラフ上で編集回数を数える。正規化そのものは編集に含めない。"
     ]
   },
   "daily/math/AdaptiveRK45.hpp": {
     "problem": "常微分方程式の適応刻み数値解",
     "statement": "ベクトル値の常微分方程式と初期状態に対して、指定時刻の状態を Dormand–Prince の埋め込み公式で近似する。",
-    "how": "5 次と 4 次の推定値の差を使い、刻みの受理・棄却と次の刻み幅を決める。",
+    "how": "Dormand–Prince の埋め込み誤差推定で刻み幅と受理を調整し、停止時も最後に受理した状態を返す。大域誤差の保証はない。",
     "search_how": "adaptive_rk45(f,start,end,state,options) / RK45Options / RK45Status / Dormand–Prince / DOPRI5 / ODE",
-    "tags": "常微分方程式 初期値問題 Runge Kutta 数値積分 適応刻み ベクトル",
+    "tags": "常微分方程式 初期値問題 Runge Kutta 数値積分 適応刻み ベクトル ODE local error nonfinite backward 逆積分",
     "cost": "試行 I 回で関数評価 O(I)、付帯処理 O(D+I·D)、空間 O(D)",
     "cost_parts": [
       {
@@ -20532,9 +20617,9 @@
   "daily/math/ExtendedHammingCode.hpp": {
     "problem": "拡張 Hamming 符号",
     "statement": "固定長のビット列を符号化し、受信した符号語から 1 ビット誤りを訂正し、2 ビット誤りを検出する。",
-    "how": "2 の冪の位置に検査ビットを置き、シンドロームと全体パリティを組み合わせる。",
+    "how": "シンドロームと全体の偶奇から、1ビット誤りの訂正と2ビット誤りの検出を区別する。",
     "search_how": "ExtendedHammingCode(data_bits) / encode(data) / decode(word) / corrected_bit / SECDED",
-    "tags": "符号理論 拡張ハミング SECDED 誤り訂正 parity syndrome",
+    "tags": "符号理論 拡張ハミング SECDED 誤り訂正 parity syndrome SECDED parity syndrome 1ビット訂正",
     "cost": "符号化・復号 O(B)、追加空間 O(1)",
     "cost_parts": [
       {
@@ -20556,9 +20641,9 @@
   "daily/string/DistinctPalindromicSubsequences.hpp": {
     "problem": "固定列の指定区間から選んで作れる異なる非空回文の値列を、位置の違いを重複として除き、指定した法で数える。",
     "statement": "固定列の指定区間から選んで作れる異なる非空回文の値列を、位置の違いを重複として除き、指定した法で数える。",
-    "how": "区間の両端と同じ値の次・前の出現を基に、回文を付け足したことで重複する値列を区間 DP で除く。",
+    "how": "区間DPと同値な値の次・前の出現位置を使い、同じ回文の値列の重複を取り除く。",
     "search_how": "位置が飛び飛びでもよい回文の種類数を調べる。別の位置を選んでも同じ値列なら1回だけ数える。",
-    "tags": "回文 部分列 種類数 区間DP 法 distinct palindromic subsequences subsequence words modulo LeetCode 730",
+    "tags": "回文 部分列 種類数 区間DP 法 distinct palindromic subsequences subsequence words modulo LeetCode 730 distinct palindrome interval mod equality 区間DP",
     "cost": "前処理・領域 O(N²)、照会 O(1)。",
     "cost_parts": [
       {
