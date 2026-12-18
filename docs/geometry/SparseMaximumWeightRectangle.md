@@ -9,9 +9,9 @@ documentation_of: ../../daily/geometry/SparseMaximumWeightRectangle.hpp
 
 ## API
 
-- `sparse_maximum_weight_rectangle(points, policy)`：`RectangleWeightPoint{x,y,weight}` の列。結果は `sum,xmin,ymin,xmax,ymax`。同一点の重みはすべて数える。幅または高さが0でもよい。
-- 既定の `RectangleEmptyPolicy::require_point` では点がない入力だけ `nullopt`。`allow_empty` では負の最適値のときも `nullopt`（点を含まない長方形を選び、和は0）。
-- 複数の最適解があればどれか1つを返す。座標は符号付き64ビット全域。全入力の正重みの和と負重みの和がそれぞれ符号付き64ビットに収まらなければ例外。
+- `sparse_maximum_weight_rectangle(points, policy)`：`RectangleWeightPoint{x,y,weight}` の列。結果は `sum,xmin,ymin,xmax,ymax`。同一点の重みはすべて数える。境界も含むため点・線分の形（幅または高さが0）でもよい。返す各境界は、有効な入力座標から選ぶ。
+- 既定の `RectangleEmptyPolicy::require_point` では点がない入力だけ `nullopt`。`allow_empty` では負の最適値のときも `nullopt`（点を含まない長方形を選び、和は0）。非空解の最適値が0なら `allow_empty` でも非空の結果を返す。
+- 複数の最適解があればどれか1つを返す。座標は符号付き64ビット全域。全入力の正重みの和と負重みの和がそれぞれ符号付き64ビットに収まらなければ `std::overflow_error`。同座標で正負の重みが打ち消し合っても、正負の総和は別々に検査する。
 
 ~~~cpp
 #include "daily/geometry/SparseMaximumWeightRectangle.hpp"

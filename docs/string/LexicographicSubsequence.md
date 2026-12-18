@@ -13,9 +13,9 @@ documentation_of: ../../daily/string/LexicographicSubsequence.hpp
 
 名前空間は `eez::daily`。
 
-- `lexicographic_subsequence_indices(s,k,less={})`：列全体から最適な位置を選ぶ。
-- `LexicographicSubsequenceIndex(s,less={})` の `choose(l,r,k)`：前処理した固定列の $[l,r)$ から選ぶ。多数の区間に対して使える。
-- `std::greater<>{}` を渡すと辞書順最大を選ぶ。位置は 0 始まり。個数不足や無効な区間は `nullopt`。$k=0$ は長さ 0 の位置列。
+- `lexicographic_subsequence_indices(s,k,less={})`：列全体から最適な位置を `std::optional<std::vector<std::size_t>>` で返す。
+- `LexicographicSubsequenceIndex(s,less={})` の `choose(l,r,k)`：前処理した固定列の $[l,r)$ から選び、元の列での位置を `std::optional<std::vector<int>>` で返す。多数の区間に対して使える。
+- `std::greater<>{}` を渡すと辞書順最大を選ぶ。`less` は狭義弱順序、位置は 0 始まり。個数不足や無効な区間は `std::nullopt`。$k=0$ は、区間が正しい場合に限り長さ0の位置列。
 
 ~~~cpp
 #include "daily/string/LexicographicSubsequence.hpp"
@@ -33,4 +33,4 @@ int main() {
 ## 計算量
 
 - 単発：単調スタックで時間 $O(N)$、出力を含む空間 $O(k)$。
-- 区間索引：区間最小を前処理し、構築時間・領域 $O(N+(N/64)\log(N/64+1))$、1 回の選択に $O(k)$。
+- 区間索引：区間最小を前処理し、構築時間・領域 $O(N+(N/64)\log(N/64+1))$、1 回の選択に $O(1+k)$。

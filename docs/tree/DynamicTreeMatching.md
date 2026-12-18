@@ -11,13 +11,13 @@ documentation_of: ../../daily/tree/DynamicTreeMatching.hpp
 
 ## API
 
-- `DynamicTreeMatching(n,edges,root=0)`: 固定した無向木を構築する。`DynamicMatchingEdge{u,v,weight}` の重みは負でもよい。
-- `set_edge(id,w)`: 入力順の辺 ID の重みを置き換える。`maximum()` は現在の最大重みで、辺集合そのものは返さない。
-- 空マッチングも許す。全辺の重みの絶対値合計は `LLONG_MAX` 以下で、上限を超える更新は例外になり状態を変えない。
+- `DynamicTreeMatching(n,edges,root=0)`: 固定した無向木を構築する。`DynamicMatchingEdge{u,v,weight}` の重みは負でもよい。$N>0$ は有効な根を持つ一つの木に限る。$N=0$ は辺なし・根 $0$ に限り、最大重みは $0$。
+- `set_edge(id,w)`: 入力順の $0$ 始まり辺 ID の重みを置き換える。範囲外の ID は `std::out_of_range`（空木では全 ID が無効）。`maximum()` は現在の最大重みで、辺集合そのものは返さない。
+- 空マッチングも許す。全辺の重みの絶対値合計は `LLONG_MAX` 以下で、初期重みと更新の両方で検査し、超過は `std::overflow_error`。上限を超える更新では状態を変えない。
 
 ## 計算量
 
-構築 $O(N\log(N+2))$、更新 $O(\log^2(N+2))$、取得 $O(1)$、領域 $O(N)$。
+非空木の構築 $O(N\log(N+2))$、更新 $O(\log^2(N+2))$、取得 $O(1)$、領域 $O(N)$。空木の構築・保持領域は定数。
 $N$ は頂点数。辺の追加・削除は扱いません。 C++20、AVX2 不要です。
 
 子への辺を使わない場合と、使ってもよい場合を DP の二状態とする。軽い子の候補から得られる最大増分を管理し、重い鎖では二状態の遷移を max-plus 行列で合成する。

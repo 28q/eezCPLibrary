@@ -9,10 +9,10 @@ documentation_of: ../../daily/string/PalindromeAnagramIndex.hpp
 
 ## API
 
-- `PalindromeAnagramIndex(s,less={})`：列を渡す。比較の両方向が偽なら同値。異なる値は64種類以下。
-- `odd_count(l,r)`：$[l,r)$ 内で奇数回出現する値の種類数。`minimum_changes(l,r)`：並べ替えで回文にできるようにする最小置換数。
+- `PalindromeAnagramIndex(s,less={})`：列を渡す。`less` は狭義弱順序。比較の両方向が偽なら同値。クラスが65種類以上ある入力は `std::invalid_argument`。
+- `odd_count(l,r)`：$[l,r)$ 内で奇数回出現する値の種類数。`minimum_changes(l,r)`：文字を1個ずつ別の値に置き換えてから並べ替えると回文になる最小置換数。$\lfloor\texttt{odd\_count}(l,r)/2\rfloor$ を返す。両照会とも空区間の結果は $0$、不正範囲は `std::out_of_range`。
 - `rearrangeable()`：回文に並べ替えられる全非空区間の `count,longest`。`all_even()`：すべての値の出現回数が偶数の区間に限った結果。同値の内容でも位置が違えば別に数える。
-- `longest` は半開区間。同じ長さなら左端が最小。候補がなければ `nullopt`。区間数の上界 $N(N+1)/2$ が符号なし64ビットに収まること。
+- `longest` は半開区間。同じ長さなら左端が最小。候補がなければ `nullopt`。区間数の上界 $N(N+1)/2$ が符号なし64ビットに収まらない入力は `std::length_error`。
 
 ~~~cpp
 #include "daily/string/PalindromeAnagramIndex.hpp"

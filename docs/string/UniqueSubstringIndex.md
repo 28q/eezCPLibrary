@@ -12,9 +12,9 @@ documentation_of: ../../daily/string/UniqueSubstringIndex.hpp
 
 名前空間は `eez::daily`。
 
-- `UniqueSubstringIndex(s)`：文字列、または整数列の `span` を前処理する。
-- `shortest_length_at(i)`：位置 $i$ から始まる一意な部分列の最短長。該当なしは `nullopt`。
-- `shortest_cover(l,r)`：非空区間 $[l,r)$ を覆う一意な最短区間の両端を返す。同じ長さなら最左。列全体は必ず候補になる。
+- `UniqueSubstringIndex(s)`：バイト列の `std::string_view` または整数列の `std::span` を前処理する。`size()` は列長。$N$ が `INT_MAX` 以上なら `std::length_error`。
+- `shortest_length_at(i)`：位置 $i$ から始まる一意な部分列の最短長。正しい位置でも該当なしは `std::nullopt`。$i$ が $[0,N)$ の外なら `std::out_of_range`。
+- `shortest_cover(l,r)`：非空区間 $[l,r)$ を覆う一意な最短区間の両端を返す。結果も 0-indexed 半開区間。同じ長さなら最左。列全体は必ず候補になるので、戻り値は optional ではない。空や範囲外の区間は `std::out_of_range`。
 
 ~~~cpp
 #include "daily/string/UniqueSubstringIndex.hpp"
