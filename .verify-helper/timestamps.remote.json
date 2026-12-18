@@ -18,6 +18,7 @@
 "verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp": "2026-12-16 00:50:16 +0900",
 "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp": "2026-12-15 23:30:52 +0900",
 "verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp": "2026-12-16 00:20:46 +0900",
+"verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp": "2026-12-18 18:09:50 +0900",
 "verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp": "2026-12-15 22:53:57 +0900",
 "verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp": "2026-12-18 18:04:05 +0900",
 "verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp": "2026-12-16 04:33:02 +0900",
