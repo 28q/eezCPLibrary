@@ -68,6 +68,10 @@ data:
     title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
       \u65B9\u5F62"
   - icon: ':warning:'
+    path: daily/geometry/MinimumPositiveTriangle.hpp
+    title: "\u6B63\u306E\u9762\u7A4D\u304C\u6700\u5C0F\u3068\u306A\u308B\u4E09\u89D2\
+      \u5F62"
+  - icon: ':warning:'
     path: daily/geometry/MonotonePolygonIndex.hpp
     title: "x\u5358\u8ABF\u306A\u51F9\u591A\u89D2\u5F62\u306E\u70B9\u5305\u542B\u3092\
       \u4E8C\u5206\u63A2\u7D22"
@@ -167,6 +171,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_mesh_and_incidence.cpp
     title: tests/daily_mesh_and_incidence.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_positive_triangle.cpp
+    title: tests/daily_minimum_positive_triangle.cpp
   - icon: ':warning:'
     path: tests/daily_plane_and_rook.cpp
     title: tests/daily_plane_and_rook.cpp
@@ -268,6 +275,7 @@ data:
   - daily/geometry/ConvexEnclosingStrip.hpp
   - daily/geometry/TriangleAngleProfile.hpp
   - daily/geometry/ColoredNearestNeighbors.hpp
+  - daily/geometry/MinimumPositiveTriangle.hpp
   - daily/geometry/GridNeighborhood.hpp
   - daily/geometry/PolygonClosestPair.hpp
   - daily/geometry/SegmentIntersectionSweep.hpp
@@ -300,6 +308,7 @@ data:
   - tests/daily_regions_and_alignment.cpp
   - tests/daily_polygon_algorithms.cpp
   - tests/daily_plane_and_rook.cpp
+  - tests/daily_minimum_positive_triangle.cpp
   - tests/daily_maximum_weight_half_plane.cpp
   - tests/daily_grid_and_lattice.cpp
   - tests/daily_geometry_checks.cpp

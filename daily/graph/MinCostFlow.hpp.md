@@ -7,6 +7,10 @@ data:
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
   - icon: ':warning:'
+    path: daily/graph/MinimumCostDisjointPaths.hpp
+    title: "\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\
+      \u7D20\u30D1\u30B9\u306E\u6700\u5C0F\u8CBB\u7528 (MinimumCostDisjointPaths)"
+  - icon: ':warning:'
     path: daily/graph/WeightedDAGPathCover.hpp
     title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
       \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
@@ -16,6 +20,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_cost_disjoint_paths.cpp
+    title: tests/daily_minimum_cost_disjoint_paths.cpp
   - icon: ':warning:'
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
@@ -162,8 +169,10 @@ data:
   requiredBy:
   - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
   - tests/daily_weighted_dag_path_cover.cpp
   - tests/daily_graph_toolbox.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS

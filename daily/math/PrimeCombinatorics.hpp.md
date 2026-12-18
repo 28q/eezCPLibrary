@@ -11,6 +11,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_math_fundamentals.cpp
     title: tests/daily_math_fundamentals.cpp
+  - icon: ':warning:'
+    path: verify/custom/atcoder-dp-y.cpp
+    title: verify/custom/atcoder-dp-y.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
@@ -83,6 +86,7 @@ data:
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
   - daily/math/BinomialPrefixQueries.hpp
+  - verify/custom/atcoder-dp-y.cpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   timestamp: '2026-12-19 00:12:14+09:00'

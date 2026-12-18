@@ -14,6 +14,10 @@ data:
     title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
       \u8F9E\u66F8\u9806\u9806\u4F4D"
   - icon: ':warning:'
+    path: daily/string/DocumentUniqueSubstrings.hpp
+    title: "\u4ED6\u306E\u6587\u66F8\u306B\u73FE\u308C\u306A\u3044\u6700\u77ED\u306E\
+      \u90E8\u5206\u6587\u5B57\u5217"
+  - icon: ':warning:'
     path: daily/string/FMIndex.hpp
     title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u3068\
       \u51FA\u73FE\u4F4D\u7F6E"
@@ -68,6 +72,9 @@ data:
     path: daily/string/UniqueSubstringIndex.hpp
     title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
       \u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_document_unique_substrings.cpp
+    title: tests/daily_document_unique_substrings.cpp
   - icon: ':warning:'
     path: tests/daily_nonoverlapping_repeat.cpp
     title: tests/daily_nonoverlapping_repeat.cpp
@@ -306,8 +313,10 @@ data:
   - daily/string/LZFactorization.hpp
   - daily/string/ReferenceSubstringCover.hpp
   - daily/string/Runs.hpp
+  - daily/string/DocumentUniqueSubstrings.hpp
   - daily/string/NonOverlappingRepeat.hpp
   - daily/string/FMIndex.hpp
+  - tests/daily_document_unique_substrings.cpp
   - tests/daily_text_arithmetic_and_cyclic.cpp
   - tests/daily_substring_queries.cpp
   - tests/suffix_index.cpp

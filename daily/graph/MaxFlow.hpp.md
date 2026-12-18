@@ -30,6 +30,10 @@ data:
     path: daily/graph/MaximumDensitySubgraph.hpp
     title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
   - icon: ':warning:'
+    path: daily/graph/MinimumCostDisjointPaths.hpp
+    title: "\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\
+      \u7D20\u30D1\u30B9\u306E\u6700\u5C0F\u8CBB\u7528 (MinimumCostDisjointPaths)"
+  - icon: ':warning:'
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
   - icon: ':warning:'
@@ -50,6 +54,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_pareto_and_moments.cpp
     title: tests/daily_graph_pareto_and_moments.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_cost_disjoint_paths.cpp
+    title: tests/daily_minimum_cost_disjoint_paths.cpp
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
@@ -186,7 +193,9 @@ data:
   - daily/graph/DisjointDirectedPaths.hpp
   - daily/graph/DAGMaximumWeightAntichain.hpp
   - daily/graph/BoundedOutdegreeOrientation.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
   - tests/daily_bounded_outdegree_orientation.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_graph_games_and_forests.cpp
   - tests/daily_bipartite_tools.cpp

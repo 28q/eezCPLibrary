@@ -99,6 +99,9 @@ data:
     path: verify/custom/atcoder-dp-m.cpp
     title: verify/custom/atcoder-dp-m.cpp
   - icon: ':warning:'
+    path: verify/custom/atcoder-dp-y.cpp
+    title: verify/custom/atcoder-dp-y.cpp
+  - icon: ':warning:'
     path: verify/custom/cses-counting-tilings.cpp
     title: verify/custom/cses-counting-tilings.cpp
   _extendedVerifiedWith:
@@ -174,6 +177,7 @@ data:
   - daily/math/LinearDiophantineBox.hpp
   - daily/math/ModInt.hpp
   - verify/custom/atcoder-dp-m.cpp
+  - verify/custom/atcoder-dp-y.cpp
   - verify/custom/atcoder-abc362-e.cpp
   - verify/custom/cses-counting-tilings.cpp
   - tests/daily_sparse_and_polynomial.cpp
