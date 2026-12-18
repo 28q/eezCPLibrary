@@ -5943,5 +5943,264 @@
     "examples": {
       "enumerate_palindromes": "verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp"
     }
+  },
+  "daily/data-structure/IntervalSet.hpp": {
+    "problem": "整数区間を追加・削除した結果として、各点の所属と最大の連続区間を求める。",
+    "how": "add/erase で集合を更新し、component で点を含む区間を返す。",
+    "cost": "更新 O(log(M+1)+K)、照会 O(log(M+1))",
+    "tags": "interval set range set union erase 区間集合 和集合 差集合",
+    "statement": "整数区間を追加・削除した結果として、各点の所属と最大の連続区間を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(log(M+1)+K)",
+        "tex": "O(\\log(M+1)+K)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(M+1))",
+        "tex": "O(\\log(M+1))"
+      }
+    ]
+  },
+  "daily/data-structure/KSmallestSum.hpp": {
+    "problem": "数値の挿入と削除がある多重集合に対して、小さい側の k 個の和を求める。",
+    "how": "insert、erase_one、set_k で要素・個数を更新し、sum で現在の和を得る。",
+    "cost": "挿入・削除 O(log(N+1))、和 O(1)",
+    "tags": "k smallest sum multiset 小さい順 k個 和 上位 下位",
+    "statement": "数値の挿入と削除がある多重集合に対して、小さい側の k 個の和を求める。",
+    "cost_parts": [
+      {
+        "text": "挿入・削除 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      },
+      {
+        "text": "、和 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/MexSet.hpp": {
+    "problem": "整数の挿入・削除がある多重集合に対して、含まれない最小の非負整数を求める。",
+    "how": "insert と erase_one は重複を保ち、mex は 0 を含む連続区間の右端から求める。",
+    "cost": "更新 O(log(M+1))、mex O(1)",
+    "tags": "mex minimum excluded value multiset 最小非負整数 動的メックス",
+    "statement": "整数の挿入・削除がある多重集合に対して、含まれない最小の非負整数を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(log(M+1))",
+        "tex": "O(\\log(M+1))"
+      },
+      {
+        "text": "、mex "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/OfflineDistinctCount.hpp": {
+    "problem": "数列と区間の列に対して、各区間に現れる異なる値の個数を求める。",
+    "how": "右端を走査し、各値の最後の位置だけを保持する Fenwick 木で照会に答える。",
+    "cost": "時間 O((N+Q)log(N+2))、領域 O(N+Q)",
+    "tags": "offline distinct range count static range count distinct 種類数 区間 異なる値 オフライン",
+    "statement": "数列と区間の列に対して、各区間に現れる異なる値の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+Q)log(N+2))",
+        "tex": "O((N+Q)\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      }
+    ],
+    "examples": {
+      "static_range_count_distinct": "verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp"
+    }
+  },
+  "daily/data-structure/WaveletMatrix.hpp": {
+    "problem": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
+    "how": "kth は区間順位、count/count_less は度数、predecessor/successor は区間内の前後の値。",
+    "cost": "構築 O(Nlog(N+1))、照会 O(log(σ+2))",
+    "tags": "wavelet matrix static range kth smallest static range frequency ウェーブレット行列 区間順位 度数",
+    "statement": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(Nlog(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(σ+2))",
+        "tex": "O(\\log(\\sigma+2))"
+      }
+    ],
+    "examples": {
+      "range_kth_smallest": "verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp",
+      "static_range_frequency": "verify/verify-yosupo-ds/yosupo-daily-static-range-frequency.test.cpp"
+    }
+  },
+  "daily/dp/HeldKarp.hpp": {
+    "problem": "非負の辺費用を持つ有向グラフと始点が与えられる。全頂点を1回ずつ通る最小費用の路または巡回路と、その頂点列を求める。",
+    "how": "訪問済み頂点の部分集合と末尾頂点を状態とする。",
+    "cost": "時間 O(N² 2^N)、空間 O(N 2^N)。",
+    "tags": "TSP 巡回セールスマン ハミルトン Held-Karp bit DP",
+    "statement": "非負の辺費用を持つ有向グラフと始点が与えられる。全頂点を1回ずつ通る最小費用の路または巡回路と、その頂点列を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N² 2^N)",
+        "tex": "O(N^2 2^N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N 2^N)",
+        "tex": "O(N2^N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/Knapsack.hpp": {
+    "problem": "重さと価値を持つ品物列と容量が与えられる。合計の重さが容量以下となる選び方の最大価値と、各品物の採用個数を求める。",
+    "how": "容量ごとの最大価値を更新し、採用フラグを保存して復元する。",
+    "cost": "時間 O(NW)、追加空間 O(W) 語と O(NW) ビット。",
+    "tags": "ナップサック 個数制限なし 0/1 knapsack 復元",
+    "statement": "重さと価値を持つ品物列と容量が与えられる。合計の重さが容量以下となる選び方の最大価値と、各品物の採用個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NW)",
+        "tex": "O(NW)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": " 語と "
+      },
+      {
+        "text": "O(NW)",
+        "tex": "O(NW)"
+      },
+      {
+        "text": " ビット。"
+      }
+    ]
+  },
+  "daily/dp/MeetInMiddleSubsetSum.hpp": {
+    "problem": "整数列と閉区間が与えられる。要素の添字の部分集合で、要素の和が区間内に入るものの個数を求める。",
+    "how": "列を二分し、左右の部分集合和を列挙して二分探索する。",
+    "cost": "前処理と各照会 O(N 2^ceil(N/2))、空間 O(2^ceil(N/2))。",
+    "tags": "半分全列挙 部分集合和 subset sum meet in the middle 個数 復元",
+    "statement": "整数列と閉区間が与えられる。要素の添字の部分集合で、要素の和が区間内に入るものの個数を求める。",
+    "cost_parts": [
+      {
+        "text": "前処理と各照会 "
+      },
+      {
+        "text": "O(N 2^ceil(N/2))",
+        "tex": "O(N2^{\\lceil N/2\\rceil})"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(2^ceil(N/2))",
+        "tex": "O(2^{\\lceil N/2\\rceil})"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/SubsetZeta.hpp": {
+    "problem": "部分集合を添字とする値の配列が与えられる。各集合について、その部分集合または上位集合の値を合計する。逆変換により元の配列を求められる。",
+    "how": "各ビットについて、含む集合と含まない集合の間で値を加減算する。",
+    "cost": "時間 O(N log N)、追加空間 O(1)。",
+    "tags": "SOS DP 部分集合 上位集合 高速ゼータ変換 メビウス subset zeta mobius",
+    "statement": "部分集合を添字とする値の配列が与えられる。各集合について、その部分集合または上位集合の値を合計する。逆変換により元の配列を求められる。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/DigitDP.hpp": {
+    "problem": "基数と整数の上限、および桁列を受理する有限状態機械が与えられる。0から上限までの範囲で、条件を満たす整数の個数を求める。",
+    "how": "上限との一致、先頭の非ゼロ桁を通過したか、オートマトンの状態でDPする。",
+    "cost": "時間 O(LSB)、追加空間 O(S)。",
+    "tags": "桁 DP digit dp automaton 有限オートマトン 個数 上限",
+    "statement": "基数と整数の上限、および桁列を受理する有限状態機械が与えられる。0から上限までの範囲で、条件を満たす整数の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(LSB)",
+        "tex": "O(LSB)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
