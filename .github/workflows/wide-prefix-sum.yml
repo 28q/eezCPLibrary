@@ -1,0 +1,30 @@
+name: Wide prefix sum
+on:
+  push:
+    paths: ["fast/data-structure/WidePrefixSum.hpp", "docs/data-structure/WidePrefixSum.md", "tests/wide_prefix_sum.cpp", "verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp", "benchmarks/wide_prefix_sum.cpp", "benchmarks/results/wide_prefix_sum_epyc.csv", ".github/workflows/wide-prefix-sum.yml"]
+  pull_request:
+    paths: ["fast/data-structure/WidePrefixSum.hpp", "docs/data-structure/WidePrefixSum.md", "tests/wide_prefix_sum.cpp", "verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp", "benchmarks/wide_prefix_sum.cpp", "benchmarks/results/wide_prefix_sum_epyc.csv", ".github/workflows/wide-prefix-sum.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+        isa: ["-mno-avx", "-mavx2"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test point updates, ranges and example
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror "${{ matrix.isa }}" -I.)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/wide_prefix_sum.cpp -o /tmp/wide-prefix-test
+          /tmp/wide-prefix-test
+          "${{ matrix.cxx }}" "${flags[@]}" verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp -o /tmp/wide-prefix-lc
+          printf '5 5\n1 2 3 4 5\n1 0 5\n1 2 4\n0 3 10\n1 0 5\n1 0 3\n' | /tmp/wide-prefix-lc > /tmp/wide-prefix.actual
+          printf '15\n7\n25\n6\n' | diff -u - /tmp/wide-prefix.actual
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/data-structure/WidePrefixSum.md > /tmp/wide-prefix-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" /tmp/wide-prefix-example.cpp -o /tmp/wide-prefix-example
+          /tmp/wide-prefix-example
