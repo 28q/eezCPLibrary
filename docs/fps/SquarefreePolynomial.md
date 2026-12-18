@@ -3,18 +3,19 @@ title: 有限標数での多項式の平方因子分解
 documentation_of: ../../daily/fps/SquarefreePolynomial.hpp
 ---
 
-正の素標数 $p$ を持つ完全体上の多項式を、互いに素で重根を持たない因子とその重複度に分解する。
+正の素標数を持つ完全体上の非零多項式に対して、重根を持たない因子と、その因子の重複度を求める。
 
 ## API
 
-- `squarefree_polynomial(f,p,zero,one,inv,frobenius_root)`：最高次係数と、モニックな因子・重複度の組を返す。係数は低次順。
-- 同じ重複度の既約因子は1つの多項式にまとめる。既約因子まで分解するわけではない。
-- `inv` は逆元、`frobenius_root(a)` は $b^p=a$ となる元を返す。素体では後者は恒等写像。
-- $f=0$ は例外。非ゼロ定数なら因子は空。
+- `eez::daily::squarefree_polynomial(f,p,zero,one,inv,frobenius_root)`：低次順の係数列を受け取り、`leading` と `factors` を返す。$f=\mathrm{leading}\prod_i g_i^{m_i}$ で、各 `factors` 要素はモニックな因子 $g_i$ の係数列と重複度 $m_i$ の組。
+- 異なる組の因子は互いに素。同じ重複度の既約因子は1つにまとめ、既約因子までは分解しない。組の重複度順は保証しない。
+- `inv` は非零元の逆元。`frobenius_root(a)` は $b^p=a$ となる元を返し、$a=0$ にも対応すること。素体では後者は恒等写像。
+- $p$ が実際の体の素標数であることは呼び出し側の条件。$p<2$ は `invalid_argument` だが、素数判定はしない。
+- 最高次数側の零は無視。$f=0$ は `invalid_argument`。非零定数では `leading` がその定数で、因子列は空。
 
 ## 計算量
 
-導関数との最大公約数を繰り返し取り、導関数が零の残りには Frobenius 逆写像を適用する。次数を $N$ として、単純な長除算による上界は $O((N+1)^3)$ 体演算、$O(N+1)$ 領域。逆写像の呼び出しは $O(N)$ 回。
+導関数との最大公約数を繰り返し取り、導関数が零の残りには Frobenius 逆写像を適用する。最高次数側の零を除いた次数を $N$ として、単純な長除算による上界は $O((N+1)^3)$ 体演算、$O(N+1)$ 領域（入力係数列を正規化する時間・領域は別）。逆 Frobenius の呼び出しは $O(N)$ 回。
 
 ~~~cpp
 #include "daily/fps/SquarefreePolynomial.hpp"

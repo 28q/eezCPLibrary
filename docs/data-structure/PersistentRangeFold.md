@@ -3,9 +3,8 @@ title: 区間作用・履歴間コピー・順序付き集約 (PersistentRangeFo
 documentation_of: ../../daily/data-structure/PersistentRangeFold.hpp
 ---
 
-固定長の列に対し、任意の過去の版から区間更新した版を作れます。
-別の過去の版から、位置をずらさず区間だけをコピーすることもできます。
-問い合わせは過去の版を変更せず、行列積などの非可換な演算も使えます。
+固定長の列と、過去版への区間作用・版の間の同位置コピーに対して、新しい版を作り、指定版で区間の値を左から順に集約する。
+行列積などの非可換な演算も使えます。
 
 ```cpp
 #include "daily/data-structure/PersistentRangeFold.hpp"
@@ -33,7 +32,7 @@ int main() {
 `map(action, aggregate, length)` は長さを渡して集約に作用させます。
 `compose(newer,older)` は古い作用の後に新しい作用を適用する合成です。
 作用は、左右の部分集約への作用とその結合に分配でき、合成どおりに作用する必要があります。
-作用型の等値比較や単位元は渡す必要がありません。
+作用型の等値比較や単位元は渡す必要がありません。集約の照会が `const` なので、三つの演算オブジェクトも `const` から呼び出せる必要があります。
 
 - `initial_version()`: 初期版の ID（0）。
 - `apply(version,l,r,action)`: 半開区間 `[l,r)` へ作用を適用した新しい版。
@@ -43,7 +42,7 @@ int main() {
   空区間なら単位元を返します。新しい版や木のノードは作りません。
 - `size() const`: 固定の列長。 `storage_nodes() const`: 木のノード総数。
 
-空区間の更新・コピーも新しい版 ID を返しますが、木を変更しません。
+空区間の更新・コピーも新しい版 ID を返しますが、木を変更しません。同じ根を持つ二つの版の間でコピーした場合も同様です。
 すべての版 ID は元のインスタンスに属します。
 範囲外の添字、逆向きの区間、存在しない版は `std::out_of_range` です。
 
@@ -56,7 +55,7 @@ int main() {
 各ノードの集約にはそのノードの遅延作用がすでに含まれ、
 未適用の祖先側の作用だけを再帰に引き継ぎます。
 コピーでは移植元と移植先の遅延作用を別々に管理します。
-初期化 O(N)、各操作は O(log N) 時間です（配列確保は償却）。
-更新・コピーは経路上で O(log N) ノードだけを新設します。
+初期化 $O(N)$、照会は $O(\log N)$、更新・コピーは確保を含めて償却 $O(\log N)$（$N\le1$ は定数）。
+更新・コピーは経路上で $O(\log N)$ ノードを新設し、各版の管理に別途 $O(1)$ を使います。
 C++20・SIMD 不要です。
 参考: [Driscoll et al., Making Data Structures Persistent](https://www.cs.cmu.edu/~sleator/papers/making-data-structures-persistent.pdf)。

@@ -5,7 +5,8 @@ documentation_of: ../../daily/tree/TreePathOrderStatistics.hpp
 
 頂点に値を持つ森と二頂点が与えられる。その間のパス上の値について、指定範囲の個数や小さい方から指定順位の値を求める。
 
-頂点番号・順位は 0 始まり。重複する値は出現数分だけ数える。比較上同値の値を選んだときは、その同値類の代表値を返す。別の木の間では個数 0、選択結果なし。
+頂点番号・順位は 0 始まり。重複する値は出現数分だけ数える。比較上同値の値を選んだときは、その同値類の代表値を返します。代表は元の値列全体で最初に現れたものなので、照会パスにその表現があるとは限りません。
+両端を含めて数え、別の木の間では個数 $0$、選択結果なし。
 
 ## 問題例
 
@@ -13,10 +14,12 @@ documentation_of: ../../daily/tree/TreePathOrderStatistics.hpp
 
 ## API
 
-`TreePathOrderStatistics(values, edges, less)` を構築する。値が付くのは頂点で、辺ではない。
+`TreePathOrderStatistics(values, edges, less)` に頂点の値と無向森の辺を渡します。
+  比較は狭義弱順序で、比較上の同値を判定するために使います。
 - `count_less(u,v,bound)`: 比較順で `bound` より前の値の個数。
-- `count_between(u,v,low,high)`: 半開区間 `[low,high)` の個数。
-- `kth(u,v,k)`: $k$ 番目の値を `optional` で返す。
+- `count_between(u,v,low,high)`：比較順で半開区間 $[low,high)$ に入る個数。
+  境界値は未登録でもよく、比較順の逆転は `std::invalid_argument`。
+- `kth(u,v,k)`：比較順で $0$ 始まりの $k$ 番目。$k<0$ やパスの頂点数以上なら `nullopt`。
 
 ## 計算量
 
