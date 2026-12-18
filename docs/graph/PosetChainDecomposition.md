@@ -15,7 +15,8 @@ documentation_of: ../../daily/graph/PosetChainDecomposition.hpp
 - `maximum_antichain`: どちら向きにも到達できない頂点の、最大サイズの集合。
 
 空グラフでは両方空。負の頂点数・閉路は std::invalid_argument、範囲外の端点は std::out_of_range。
-鎖数と反鎖の大きさは一致する（Dilworth の定理）。
+鎖数と反鎖の大きさは一致する（Dilworth の定理）。反鎖の頂点列は昇順。鎖は始点の頂点 ID 昇順で、各鎖の内部は到達する向きに並びます。
+内部の二部マッチングでは、頂点数は `INT_MAX` 未満、到達可能な異頂点の順序付き対の数は `INT_MAX` 以下であることが必要です。
 
 ## 計算量
 

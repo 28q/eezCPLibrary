@@ -11,7 +11,7 @@ documentation_of: ../../daily/graph/WeightedDAGPathCover.hpp
 
 ## API
 
-- `WeightedDAGPathCover(n, arcs, endpoints={})`: `CostedDAGArc{from,to,cost}` と `DAGPathEndpointCost{start,finish}` の頂点別配列。端点費用を省略すると両方 0。
+- `WeightedDAGPathCover(n, arcs, endpoints={})`: `CostedDAGArc{from,to,cost}` と `DAGPathEndpointCost{start,finish}` の頂点別配列。端点費用を省略するか空列を渡せば両方 0。空でない端点費用列の長さは $N$。違えば `std::invalid_argument`。
 - `cost_by_path_count()`: 大きさ $N+1$ の optional 費用列。添字 $k$ にちょうど $k$ 本の最小費用が入り、実現できなければ `nullopt`。非空グラフで添字 0 は nullopt、空グラフで添字 0 は費用 0。
 - `solve(k)`: 実現可能なら最小費用とパス列。不可能な本数は `nullopt`、$k<0$ または $k>N$ は std::out_of_range。
   各パスには `vertices` と入力辺 ID 列 `edges` があり、$i$ 番目の辺は $i$ 番目の頂点から次の頂点へ向かう。
@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/WeightedDAGPathCover.hpp
 ## 計算量
 
 構築 $O(N+M)$、各計算の時間 $O((N+1)(N+M+1)\log(N+M+2))$、領域 $O(N+M+1)$。
-$N,M$ は頂点数・辺数です。全本数の費用は一回のフロー計算で得られます。復元のために `solve` を呼ぶと、その条件でフローを再計算します。 C++20、AVX2 不要です。
+$N,M$ は頂点数・辺数です。全本数の費用は一回のフロー計算で得られます。復元のために `solve` を呼ぶと、その条件でフローを再計算します。単頂点だけに分ける `solve(N)` では流量が $0$ なので、ネットワーク構築とパス復元だけを $O(N+M+1)$ 時間で行います。 C++20、AVX2 不要です。
 
 全頂点を単独パスにした費用を基準とする。辺を選んでパスを接続するたびに、遷移費用を足し、対応する開始・終了費用を引く。頂点の左右コピー間の最小費用マッチングで接続数を制御する。
 

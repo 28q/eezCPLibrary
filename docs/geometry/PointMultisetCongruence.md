@@ -9,9 +9,13 @@ documentation_of: ../../daily/geometry/PointMultisetCongruence.hpp
 
 ## API
 
-- `point_multiset_congruence(source,target,allow_reflection=false)`：`IntPoint` の列を2つ渡す。一致しない場合は `nullopt`。座標は絶対値 $10^9$ 以下。
+- `point_multiset_congruence(source,target,allow_reflection=false)`：`IntPoint` の列を2つ渡す。一致しない場合は `nullopt`。同じ長さの場合、絶対値 $10^9$ を超える座標があれば `std::out_of_range`。長さが異なる場合は座標を検査せず `nullopt`。
 - 結果の `source_anchor,target_anchor` は写り合う基準点、`source_axis,target_axis` は写り合う同じ長さの非零ベクトル。
 - `reflected` が真なら軸と直交する成分の符号を反転する。空同士と1座標しかない場合は軸として $(1,0)$ を返す。
+
+写像を再利用する場合、基準点を $a,b$、軸を $u,v$、$v$ を反時計回りに90度回したベクトルを $v^\perp$ とする。
+点 $p$ の像は $b+\big((u\cdot(p-a))v+\varepsilon\det(u,p-a)v^\perp\big)/(u\cdot u)$。
+$\varepsilon$ は鏡映なしなら $1$、ありなら $-1$。式の分子まで整数で計算するなら、64ビットを超える中間積に注意する。
 
 ~~~cpp
 #include "daily/geometry/PointMultisetCongruence.hpp"

@@ -11,15 +11,15 @@ documentation_of: ../../daily/graph/SpanningForestSensitivity.hpp
 
 - `SpanningForestSensitivity(n,edges)`：`Edge{u,v,weight}` 順に辺IDを付けます。
   重みは符号付き64ビット。初期解は重み・辺ID順の Kruskal 法で選びます。
-- `cost()`、`forest()`：初期解の符号付き128ビット費用と辺IDのビュー。
+- `cost()`、`forest()`：初期解の符号付き 128 ビット費用と入力辺 ID の `std::span<const int>`。ビューの寿命はインスタンスに従います。
 - `forced(e)`、`forbidden(e)`：e を必須または禁止にしたときの最小解。
   元の連結成分を張れなければ `nullopt`。元の橋を禁止して成分を分割する解は許さず、自己ループを必須にはできない。
 - `reweighted(e,w)`：e だけを独立に w へ変更した場合の最小解。
   グラフを更新せず、各照会が初期入力から独立する。自己ループの重みだけを変えても解は変わらない。
-- `strict_second()`：初期値より真に大きな費用の最小解。存在しなければ `nullopt`。
+- `strict_second()`：初期値より真に大きな費用の最小解。存在しなければ `nullopt`。同じ費用の別の森は第 2 解に数えません。
 - 各解の `Change{cost,add,remove}` は初期解との辺交換を表し、
   add を加え、remove を除けば該当する森になる。両 ID が `-1` なら辺集合は初期解と同じ。
-  重み変更の場合は、辺集合が同じでも費用が変わり得る。
+  重み変更の場合は、辺集合が同じでも費用が変わり得る。範囲外の辺 ID は全ての辺照会で `std::out_of_range`。
 
 非採用辺を挿入するとき、木上の経路から最大重みの辺を1本外します。
 採用辺を除く場合は、そのカットを横切る最安の非採用辺で補います。

@@ -935,6 +935,9 @@
         "text": "O(V+M)",
         "tex": "O(V+M)"
       }
+    ],
+    "constraints": [
+      "自己ループではなく左右別々の頂点 ID。平行辺も異なる色を割り当てる。辺なしは色数 0 で、負の頂点数の検査を除き定数時間・領域。"
     ]
   },
   "daily/graph/BipartiteMatchingAnalysis.hpp": {
@@ -960,6 +963,9 @@
       {
         "text": "O(1+N+M)"
       }
+    ],
+    "constraints": [
+      "matching は左端頂点順。左右の頂点数合計は INT_MAX−2 以下、辺数は INT_MAX 以下。"
     ]
   },
   "daily/graph/BipolarOrientation.hpp": {
@@ -1399,6 +1405,9 @@
         "text": "O(1)",
         "tex": "\\mathrm{O}\\left(1\\right)"
       }
+    ],
+    "constraints": [
+      "初期森コストは符号付き128ビット。strict_second は初期値より厳密に大きい費用に限定。辺を強制・禁止した結果の nullopt と、範囲外 ID の例外は別。"
     ]
   },
   "daily/graph/SteinerIndex.hpp": {
@@ -5242,7 +5251,7 @@
     "tags": "クラスカル 最小全域木 最大全域木 MST MSF Kruskal spanning forest",
     "statement": "重み付き無向グラフに対し、最小または最大全域森の入力辺番号と連結成分数を求める。",
     "constraints": [
-      "負の重み・非連結・平行辺に対応。総重みは必要な型で利用側が加算する。"
+      "昇順で最小、降順で最大。比較上の同順位は入力順。通常の重みの大小と異なる比較では最小・最大総和を保証しない。"
     ],
     "cost_parts": [
       {
@@ -6574,7 +6583,10 @@
         "text": "O(N)"
       }
     ],
-    "tags": "complement graph BFS connected components 補グラフ 補集合 連結成分 幅優先探索"
+    "tags": "complement graph BFS connected components 補グラフ 補集合 連結成分 幅優先探索",
+    "constraints": [
+      "自己ループ・重複辺は補グラフの結果に影響しないが、入力端点は検査する。空グラフでは成分列は空で、有効な BFS 始点はない。"
+    ]
   },
   "daily/graph/FloydWarshall.hpp": {
     "problem": "辺長が負でもよい有向グラフに対し、全頂点対の最短距離と経路を求める。到達不能と、負閉路によって距離が下に非有界な場合を区別する。",
@@ -8481,7 +8493,7 @@
     ],
     "tags": "stable marriage stable matching Gale Shapley incomplete preferences 安定マッチング 安定結婚",
     "constraints": [
-      "希望は厳密な順位列。双方が相手を列挙した組だけを使う。最大本数や重み和の最適化とは異なる。"
+      "両者が列挙した組だけマッチ可能。範囲外・重複の希望 ID は std::invalid_argument。各側の人数は INT_MAX 以下。"
     ]
   },
   "daily/math/FiniteDifferenceSum.hpp": {
@@ -9678,7 +9690,7 @@
     "problem": "非負整数に対して、正整数の多重集合として表せる分割の個数を求める。",
     "how": "無制限は五角数定理、部品の値・個数に制限がある場合は動的計画法で数える。",
     "cost": "無制限 O(N√N)、制限付き O(N(1+min(N,K))) 時間。",
-    "tags": "integer partition pentagonal 整数分割 五角数",
+    "tags": "integer partition pentagonal 整数分割 五角数 最大部分 部分個数 zero one SIZE_MAX",
     "statement": "非負整数に対して、正整数の多重集合として表せる分割の個数を求める。",
     "cost_parts": [
       {
@@ -10449,7 +10461,7 @@
     "statement": "符号付き整数列に対して、全区間の和が範囲内に入る所定個数の区間分割を数える。",
     "how": "区間数の DP を、接頭辞和の Fenwick 木と範囲和で高速化する。",
     "cost": "時間 O(KN log(N+1))、空間 O(N)。",
-    "tags": "区間和 接頭辞和 分割 個数 partition count",
+    "tags": "区間和 接頭辞和 分割 個数 partition count overflow_error 接頭辞差 網羅分割 非空",
     "cost_parts": [
       {
         "text": "時間 "
@@ -11526,7 +11538,7 @@
     ],
     "tags": "最小全域木 全域森 個数 同重み Kruskal matrix tree minimum spanning forest count",
     "constraints": [
-      "平行辺は入力辺番号で区別し、自己ループは選ばない。厳密な体演算を使う。法で数えた結果が 0 でも存在しないとは限らない。"
+      "型 Field は厳密な体（例えば素数法）。合成数を法とする一般の剰余環には対応しない。剰余 0 は解がないことを意味しない。"
     ]
   },
   "daily/graph/PosetChainDecomposition.hpp": {
@@ -11550,7 +11562,10 @@
         "tex": "O(N+M+C+N\\lceil N/64\\rceil)"
       }
     ],
-    "tags": "半順序 鎖 分割 反鎖 Dilworth minimum chain cover maximum antichain DAG"
+    "tags": "半順序 鎖 分割 反鎖 Dilworth minimum chain cover maximum antichain DAG",
+    "constraints": [
+      "鎖内の隣接要素は到達可能なら直接辺は不要。元の経路を復元しない。反鎖頂点列は昇順。内部マッチングの辺数は、異なる頂点間で到達可能な順序付き対の数。"
+    ]
   },
   "daily/math/GaussianBinomial.hpp": {
     "problem": "n・k・q に対してガウス二項係数を求める。素数冪 q なら有限体の部分空間数を表す。",
@@ -11807,7 +11822,7 @@
     "statement": "日ごとの価格、取引回数、手数料、待機日数に対して、最大利益と売買日を求める。",
     "how": "完了取引数ごとの現金状態と保有状態を、売却後の待機期間込みで DP する。",
     "cost": "時間 O(N(K′+1))、空間 O(N(K′+1))。",
-    "tags": "売買益 株価 売買 待機 クールダウン 手数料 stock trading cooldown transaction fee",
+    "tags": "売買益 株価 売買 待機 クールダウン 手数料 stock trading cooldown transaction fee 0始まり 同率 最少取引 overflow_error",
     "cost_parts": [
       {
         "text": "時間 "
@@ -13050,7 +13065,7 @@
         "text": "。"
       }
     ],
-    "tags": "三角形 メッシュ 双対グラフ 半辺 面隣接 非多様体 境界 triangle mesh topology manifold half edge dual face adjacency"
+    "tags": "三角形 メッシュ 双対グラフ 半辺 面隣接 非多様体 境界 triangle mesh topology manifold half edge dual face adjacency vertex fan 非多様体 0始まり 共有辺"
   },
   "daily/geometry/LineArrangementRegions.hpp": {
     "problem": "平面上の直線の列に対して、平面がいくつの領域に分割されるかを求める。",
@@ -14962,6 +14977,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "edges は入力添字であり、列は昇順とは限らない。K=0 では辺の順序付けを行わず、全端点を検査して空列を返す。"
     ]
   },
   "daily/tree/TreeMassPartition.hpp": {
@@ -15006,7 +15024,7 @@
     "statement": "符号付き整数列と区間数・長さ・間隔の条件に対して、互いに重ならない選択区間の和を最大化する。",
     "how": "区間数ごとのDPで、左端候補の最大値を単調キューで高速に求める。",
     "cost": "時間 O(KN)、空間 O(KN)。",
-    "tags": "非重複 K区間 部分配列 最大和 長さ制限 隔たり exact disjoint maximum subarray plan gaps",
+    "tags": "非重複 K区間 部分配列 最大和 長さ制限 隔たり exact disjoint maximum subarray plan gaps ちょうどK 負の最大和 半開区間 out_of_range",
     "cost_parts": [
       {
         "text": "時間 "
@@ -15619,7 +15637,7 @@
     "statement": "相異なる平面上の整数点に対して、3点を選ぶ組を鋭角、直角、鈍角、同一直線上の4種類に分類し、それぞれの個数を求める。",
     "how": "各点を中心に方向を偏角順に並べ、外積と内積の符号を用いて90度以上の組を二本のポインタで数える。",
     "search_how": "点群から鋭角三角形、直角三角形、鈍角三角形、共線な3点の組の個数を数える。",
-    "tags": "鋭角 直角 鈍角 三角形 個数 共線 angle sweep acute right obtuse degenerate collinear triangle count ABC033 D",
+    "tags": "鋭角 直角 鈍角 三角形 個数 共線 angle sweep acute right obtuse degenerate collinear triangle count ABC033 D 分類 個数 合計 binomial out_of_range",
     "cost": "時間 O(N² log N)、追加領域 O(N)。",
     "cost_parts": [
       {
@@ -15647,26 +15665,28 @@
     "how": "Gale–Ryser で判定し、実現可能なら 0 始まりの左右端点を返す。片側が空で全次数0なら成功した空辺列、実現不能なら nullopt。",
     "search_how": "各行・各列に置く 1 の個数が指定された 0–1 行列を構成する。",
     "tags": "二部次数列 0-1行列 行和 列和 Gale Ryser bipartite degree sequence row column sums",
-    "cost": "判定 O(1+N+M)、構成 O((1+N+M+E) log(N+M+2))、構成領域 O(1+N+M+E)",
+    "cost": "判定 O(1+N+M)、構成 O(1+N+M+E log(N+M+2))、領域 O(1+N+M+E)",
     "cost_parts": [
       {
         "text": "判定 "
       },
       {
-        "text": "O(1+N+M)"
+        "text": "O(1+N+M)",
+        "tex": "O(1+N+M)"
       },
       {
         "text": "、構成 "
       },
       {
-        "text": "O((1+N+M+E) log(N+M+2))",
-        "tex": "O((1+N+M+E)\\log(N+M+2))"
+        "text": "O(1+N+M+E log(N+M+2))",
+        "tex": "O(1+N+M+E\\log(N+M+2))"
       },
       {
-        "text": "、構成領域 "
+        "text": "、領域 "
       },
       {
-        "text": "O(1+N+M+E)"
+        "text": "O(1+N+M+E)",
+        "tex": "O(1+N+M+E)"
       }
     ]
   },
@@ -15691,6 +15711,9 @@
       {
         "text": "O(N+M+1)"
       }
+    ],
+    "constraints": [
+      "全頂点の重みは非負、総和は LLONG_MAX 未満。辺がない場合も重みを検査する。被覆と独立集合は互いに補集合。"
     ]
   },
   "daily/graph/DulmageMendelsohn.hpp": {
@@ -16140,6 +16163,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "定員を超えて配属しない。定員 0 でも希望列は検査する。定員が応募者数を超えても空席分の領域は確保しない。"
     ]
   },
   "daily/graph/DirectedEulerCircuitCount.hpp": {
@@ -16570,7 +16596,7 @@
     "statement": "各変数の整数区間 [l_i,r_i] と上限 S が与えられる。各 s=0,…,S について Σ_i x_i=s となる変数列を数える。",
     "how": "各変数の下限を原点へ移し、連続した選択肢の寄与を累積和で更新する。",
     "search_how": "品目ごとに最低個数と在庫上限が決まっているとき、合計個数ごとの選び方を数える。",
-    "tags": "bounded compositions stars and bars coefficient DP prefix sum 上下限 和 数え上げ 累積和",
+    "tags": "bounded compositions stars and bars coefficient DP prefix sum 上下限 和 数え上げ 累積和 逆順閉区間 invalid_argument length_error 下限和",
     "cost": "時間 O((N+1)(S+1))、領域 O(S+1)",
     "cost_parts": [
       {
@@ -17255,7 +17281,7 @@
     "statement": "区別できる n 個の要素と大きさごとのブロック重みが与えられる。ちょうど k ブロックに分割したときの重み積の和を求める。",
     "how": "代表元を含むブロックを選ぶ漸化式、または指数型母関数の冪を使う。",
     "search_how": "チームの大きさによってチーム内の構成が変わるとき、グループ数も固定して全体の構成を数える。",
-    "tags": "partial exponential Bell polynomial labelled partitions Stirling exact blocks 集合分割 ブロック 重み付き数え上げ",
+    "tags": "partial exponential Bell polynomial labelled partitions Stirling exact blocks 集合分割 ブロック 重み付き数え上げ out[m][k] ラベル付き 逆元 階乗 空集合",
     "cost": "表は時間 O((N+1)(K+1)(min(N,S)+1))、領域 O((N+1)(K+1))。列は時間 O(M(N)+N)、追加領域 O(N) と畳み込み領域。",
     "cost_parts": [
       {
@@ -17386,7 +17412,7 @@
     "statement": "平面上の2つの整数点列が、順序を無視し、回転と平行移動によって一致するかを判定する。鏡映を許す場合にも対応する。",
     "how": "直径を取る2点を基準に、残りの点を内積・外積・多重度の組へ写し、整列して一致を判定する。",
     "search_how": "点の入力順が違う2つの図形が、回転や移動で重なるかを整数演算だけで判定する。",
-    "tags": "点集合 合同判定 回転 平行移動 鏡映 ABC207 D congruence exact integer rigid point set rotation reflection",
+    "tags": "点集合 合同判定 回転 平行移動 鏡映 ABC207 D congruence exact integer rigid point set rotation reflection 合同写像 det 鏡映 witness anchor 再利用",
     "cost": "時間 O(N log N + U² log(U+1))、領域 O(N)。",
     "cost_parts": [
       {
@@ -17601,7 +17627,7 @@
     "statement": "合計 n と部分の上限が与えられる。整数分割の個数、辞書順の順位、指定順位の整数分割を求める。",
     "how": "残りの合計と使える最大部分を状態にした DP を作り、次の部分を二分探索する。",
     "search_how": "合計が固定された非増加列のうち、最大要素を制限したものを辞書順で飛び飛びに列挙する。",
-    "tags": "integer partition rank unrank restricted distinct lexicographic 分割 順位 復元 異なる部分",
+    "tags": "integer partition rank unrank restricted distinct lexicographic 分割 順位 復元 異なる部分 順位外 nullopt 2^64 value 飽和 空分割",
     "cost": "構築と領域 O((n+1)(M+1))、順位 O(L+1)、復元 O(1+L log(M+1))。",
     "cost_parts": [
       {
@@ -17695,7 +17721,7 @@
     "statement": "2つの点集合の凸包に対して、一方を平行移動した後の接触状態と、接触境界に達するまでの最短の追加移動を求める。",
     "how": "交差する移動ベクトルの領域をミンコフスキー差として作り、凸包の包含判定と境界の辺への射影を行う。",
     "search_how": "2つの凸形状が離れているときは接するまでの移動、重なっているときは境界に達する押し出し距離を求める。",
-    "tags": "凸形状 平行移動 接触 衝突 貫入深度 押し出し ミンコフスキー差 convex translation collision configuration space penetration depth",
+    "tags": "凸形状 平行移動 接触 衝突 貫入深度 押し出し ミンコフスキー差 convex translation collision configuration space penetration depth Minkowski sum collision contact 接触 境界 span 寿命",
     "cost": "構築 O(N log N)、位置判定 O(log(H+1))、最近点 O(H)。",
     "cost_parts": [
       {
@@ -17730,24 +17756,28 @@
     "how": "辺を選んで全頂点を覆う。負重みの入力辺をすべて取り、残る頂点を被覆する最小費用を求める。孤立頂点があれば nullopt。",
     "search_how": "左右の各拠点が少なくとも一本の回線を持つよう、設置費用付きの回線候補から最小費用の組合せを求める。",
     "tags": "二部辺被覆 最小重み辺カバー 全頂点被覆 下限制約 最小費用循環 minimum weighted bipartite edge cover min cost circulation",
-    "cost": "時間 O((N+1)(N+M+1)log(N+M+2))、領域 O(N+M+1)。",
+    "cost": "時間 O((U+1)(N+M+1) log(N+M+2))（U: 負辺で覆われない頂点数、U=0 は O(N+M+1)）、領域 O(N+M+1)",
     "cost_parts": [
       {
         "text": "時間 "
       },
       {
-        "text": "O((N+1)(N+M+1)log(N+M+2))",
-        "tex": "O((N+1)(N+M+1)\\log(N+M+2))"
+        "text": "O((U+1)(N+M+1) log(N+M+2))",
+        "tex": "O((U+1)(N+M+1)\\log(N+M+2))"
       },
       {
-        "text": "、領域 "
+        "text": "（U: 負辺で覆われない頂点数、U=0 は "
       },
       {
         "text": "O(N+M+1)",
         "tex": "O(N+M+1)"
       },
       {
-        "text": "。"
+        "text": "）、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
       }
     ]
   },
@@ -18325,6 +18355,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "端点費用列が空なら全端点で費用 0。solve(N) は各頂点を単独パスにして、フローの増加処理は行わない。"
     ]
   },
   "daily/data-structure/DynamicFrequencySpectrum.hpp": {
@@ -18530,7 +18563,7 @@
     "statement": "符号付き整数列が与えられる。取り出す位置を区別し、各長さの等差部分列の個数を求める。",
     "how": "差が等しい添字対をまとめ、終点と長さで DP を行う。",
     "search_how": "数値の増減幅が一定となる飛び飛びの観測時点の選び方を、長さ別に集計する。",
-    "tags": "arithmetic progression subsequence count by length difference 等差部分列 公差 部分列 長さ別",
+    "tags": "arithmetic progression subsequence count by length difference 等差部分列 公差 部分列 長さ別 64ビット公差 非連続 span adjacency不要",
     "cost": "時間 O(n³)、領域 O(n²)",
     "cost_parts": [
       {
@@ -21431,6 +21464,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "結果は color_count 要素。現れない色には 0 を返し、空の森でもこの長さ。範囲外の色 ID・辺端点は std::out_of_range。"
     ]
   },
   "daily/algorithm/InversionClassPermutations.hpp": {
@@ -21446,7 +21482,7 @@
       "転倒数が K の順列の個数、指定順位の順列、または順列の辞書順順位。"
     ],
     "constraints": [
-      "M は対称な小さい方の転倒数までに必要な DP 表の要素数。個数・順位が uint64_t に収まらなければ nullopt。"
+      "count の nullopt は 2^64 件以上。rank の nullopt は正しい順列で順位が 2^64 以上。誤った順列や転倒数は std::invalid_argument。"
     ],
     "statement": "長さ N と転倒数 K に対し、転倒数がちょうど K になる順列の総数、第 k 順列、または与えられた順列の辞書順順位を求める。",
     "cost_parts": [
@@ -21471,7 +21507,7 @@
     "statement": "非負重みを持つ二変量観測に対して、観測全体を保存せず、重み付き平均と分散・共分散・相関を求める。",
     "how": "平均を引いたモーメントと信頼度補正を群の結合公式で更新する。",
     "search_how": "OnlineWeightedCovariance / add(x,y,w) / merge(other) / mean / population / reliability_unbiased / correlation / Chan Welford",
-    "tags": "統計 共分散 分散 相関 重み付き Welford Chan オンライン 並列集計 covariance",
+    "tags": "統計 共分散 分散 相関 重み付き Welford Chan オンライン 並列集計 covariance ゼロ重み 検査 補正 overflow_error Pearson",
     "cost": "各操作 O(1)、空間 O(1)",
     "cost_parts": [
       {
@@ -21495,7 +21531,7 @@
     "statement": "整数座標の点列に対して、同一直線上にある三点組と正の面積の三角形をなす三点組を全体と点ごとに数える。",
     "how": "基準点からの差分の向きの符号を統一して既約化し、同じ直線に乗る点の多重度を合計する。",
     "search_how": "重複座標があっても共線な三点と面積が正の三角形を、全体と基準点ごとに数えられる。",
-    "tags": "共線 非共線 三点 三角形 数え上げ collinear triple noncollinear point triples triangle count ABC224 C",
+    "tags": "共線 非共線 三点 三角形 数え上げ collinear triple noncollinear point triples triangle count ABC224 C noncollinear_through 範囲外 重複座標",
     "cost": "時間 O(N log(N+1)+U² log(U+1))、領域 O(N+U)。",
     "cost_parts": [
       {
@@ -21556,6 +21592,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "through/costs は閉路なしを nullopt で表す。存在するが最小費用が long long の範囲外なら std::overflow_error。"
     ]
   },
   "daily/string/CommonSubsequenceEmbeddings.hpp": {
@@ -21563,7 +21602,7 @@
     "statement": "2列に対して、同じ部分列になる添字集合の組を数える。全体と右列の各位置で終わる組数を求める。",
     "how": "右列の末尾別に前の行までの寄与を保存し、左列の新しい位置を追加するたびに厳密に左の末尾から拡張する。",
     "search_how": "共通部分列の選び方を数える。同じ値列でも位置の選び方は別々に集計する。",
-    "tags": "共通部分列 添字の組 数え上げ 重み付き 非交差マッチング common subsequence embedding index pairs ABC130 E",
+    "tags": "共通部分列 添字の組 数え上げ 重み付き 非交差マッチング common subsequence embedding index pairs ABC130 E mod 1 部分列 添字の組 空列 extend 加法",
     "cost": "時間 O(NM+M+1)、領域 O(M+1)。",
     "cost_parts": [
       {
@@ -21598,7 +21637,7 @@
       "長さ制約下で指定の幅を持つ区間数や最長区間、または幅順での指定順位の区間。"
     ],
     "constraints": [
-      "幅は最大値から最小値を引いた値で、uint64_t。W は全体の幅に必要なビット数（最低1）。"
+      "長さ帯の最小長 0 または逆順は std::invalid_argument。rank_of の空・逆順・範囲外の座標は std::out_of_range。有効だが長さ帯の外なら nullopt。"
     ],
     "statement": "整数列と長さ制約に対し、最大値と最小値の差が指定範囲に入る連続区間の個数や最長区間、差で並べた辞書順付き順位を求める。",
     "cost_parts": [
@@ -21657,6 +21696,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "空の木は最高長 0 で、有効な頂点照会はない。範囲外の端点は std::out_of_range。ラベルは構築後に参照しない。"
     ]
   },
   "daily/math/FloatingInterval.hpp": {
@@ -21664,7 +21706,7 @@
     "statement": "真値を含む浮動小数点区間に対して、四則演算や平方根の真値を含む区間を求める。",
     "how": "IEEE 演算の結果を nextafter で外側に広げ、演算の最小・最大を覆う。",
     "search_how": "FloatingInterval<F>(lo,hi) / lower / upper / contains / reciprocal / square / square_root / hull / intersection / outward enclosure",
-    "tags": "区間演算 外向き丸め 誤差区間 数値計算 丸め誤差 浮動小数点 interval arithmetic directed rounding",
+    "tags": "区間演算 外向き丸め 誤差区間 数値計算 丸め誤差 浮動小数点 interval arithmetic directed rounding 非有界 点区間 閉区間 intersection nextafter",
     "cost": "各操作 O(1)、空間 O(1)",
     "cost_parts": [
       {
@@ -21688,7 +21730,7 @@
     "statement": "整数座標の点列から3点を選び、その凸包の内側・境界・外側に指定点がある三点組をそれぞれ数える。",
     "how": "指定点からの偏角をソートし、開半円・閉半円に収まる三点組を二ポインタで集計する。",
     "search_how": "指定点を内部に含む三角形を数える。辺上、退化三角形、外側も区別する。",
-    "tags": "三角形 点包含 内外判定 境界 偏角ソート 半円 数え上げ point in triangle triangle containment count convex hull antipodal",
+    "tags": "三角形 点包含 内外判定 境界 偏角ソート 半円 数え上げ point in triangle triangle containment count convex hull antipodal 開半円 閉半円 退化線分 query point",
     "cost": "時間 O(N log(N+1))、領域 O(N)。",
     "cost_parts": [
       {
