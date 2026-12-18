@@ -11,11 +11,11 @@ documentation_of: ../../daily/tree/NearestTreeColor.hpp
 
 ## API
 
-- `NearestTreeColor<Color>(colors, edges)`: 頂点色と無重みの森の辺を受け取る。色型は整合する比較 `<` と等値比較を備える全順序の型で、既定は `int`。頂点番号は色配列の添字。
-- `nearest(v, color, excluded = nullopt)`: `NearestTreeColorMatch{vertex,distance}`。等距離なら頂点 ID 最小。
+- `NearestTreeColor<Color>(colors, edges)`: 頂点色と無重みの森の辺を受け取る。色型は整合する比較 `<` と等値比較を備える全順序の型で、既定は `int`。頂点番号は色配列の添字。頂点数は `INT_MAX` 以下で、超過は `std::length_error`。範囲外の辺端点は `std::out_of_range`。自己ループ・平行辺・閉路は `std::invalid_argument`。
+- `nearest(v, color, excluded = nullopt)`: `NearestTreeColorMatch{vertex,distance}`。距離はパスの辺数。等距離なら頂点 ID 最小。
 - 同じ連結成分だけを対象にする。色が一致すれば照会元自身も候補で距離 0。`excluded` は候補から除く 1 頂点で、照会元に限らない。
 - 候補なしは `nullopt`。照会元と除外頂点は範囲内が必要で、別の連結成分にある除外頂点は有効だが結果に影響しない。
-  範囲外の頂点は std::out_of_range。色と辺は固定。
+  範囲外の頂点は `std::out_of_range`。指定色がどこにもない場合も頂点番号を検査する。色と辺は固定で、空の森には有効な照会がない。
 
 ## 計算量
 
