@@ -22969,5 +22969,321 @@
         "tex": "\\mathrm{O}(1+\\log_{64}(K+1))"
       }
     ]
+  },
+  "daily/math/ComplexPolynomialRoots.hpp": {
+    "problem": "複素係数多項式の全根の数値近似",
+    "statement": "有限な複素係数の1変数多項式から、複素根の数値近似と収束状態を求める。",
+    "how": "変数を2の冪でスケールし、Aberth–Ehrlich の同時補正で複数根を近似する。",
+    "search_how": "complex_polynomial_roots(coefficients,options) / Aberth Ehrlich / all complex polynomial roots / scaled relative residual",
+    "tags": "複素根 多項式 数値計算 Newton Aberth–Ehrlich complex polynomial roots",
+    "cost": "時間 O(N+IN²)、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+IN²)",
+        "tex": "O(N+IN^2)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/string/LocalAffineAlignment.hpp": {
+    "problem": "2つのバイト列と文字対の得点・アフィンギャップ費用に対して、最大得点で対応づけられる連続区間と整列を求める。",
+    "statement": "2つのバイト列と文字対の得点・アフィンギャップ費用に対して、最大得点で対応づけられる連続区間と整列を求める。",
+    "how": "文字対と2種類のギャップを末尾状態とし、どの位置からも開始できる動的計画法で最適な区間を求める。",
+    "search_how": "2列の全体ではなく、ギャップを許してよく似る一部分どうしを探す。得点と使用区間、対応を復元する。",
+    "tags": "局所アラインメント アフィンギャップ 最適整列 local alignment affine gaps Smith Waterman Gotoh",
+    "cost": "時間 O((N+1)(M+1))、復元なしの領域 O(M+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)(M+1))",
+        "tex": "O((N+1)(M+1))"
+      },
+      {
+        "text": "、復元なしの領域 "
+      },
+      {
+        "text": "O(M+1)",
+        "tex": "O(M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "2つのバイト列と文字対の得点・アフィンギャップ費用に対して、最大得点で対応づけられる連続区間と整列を求める。"
+      }
+    ]
+  },
+  "daily/graph/IncrementalShortestPaths.hpp": {
+    "problem": "非負重みの有向グラフに辺を追加しながら、任意の始点・終点間の最短距離を求める。同じ最短距離なら、辺数が最小の経路を復元する。",
+    "statement": "非負重みの有向グラフに辺を追加しながら、任意の始点・終点間の最短距離を求める。同じ最短距離なら、辺数が最小の経路を復元する。",
+    "how": "新しい最短経路は追加辺を高々一度使う。旧距離の始点側の列と終点側の行を保存し、その組を比較して全点対を更新する。距離が同じときは辺数を比較する。",
+    "search_how": "道路を追加するたびに全ての地点間の距離を更新し、その時点の通行経路を問い合わせる。長さ 0 の辺や多重辺も含められる。",
+    "tags": "増分 全点対 最短経路 辺追加 動的 Floyd incremental all pairs shortest paths edge insert APSP zero cycles",
+    "cost": "初期化（辺なし） O(N^2)、初期化（辺あり） O(N^3+M)、追加 O(N^2)、距離取得 O(1)、復元 O(L)、領域 O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "初期化（辺なし） "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、初期化（辺あり） "
+      },
+      {
+        "text": "O(N^3+M)",
+        "tex": "O(N^3+M)"
+      },
+      {
+        "text": "、追加 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、距離取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/PersistentRangeValueOrder.hpp": {
+    "problem": "過去の任意の版から点置換で配列を分岐させ、指定版の区間で昇順第 k 値と最初の出現位置、または値域内個数を求める。",
+    "how": "値域木の各節点で位置の集合を永続管理し、区間内の左側要素数で順位を分岐させる。",
+    "cost": "更新・取得・区間照会 O(L_N L_K)",
+    "tags": "永続配列 区間第k小 分岐版 過去バージョン 順位統計 値域個数 区間kth 永続2次元セグ木 座標圧縮 persistent versioned range kth smallest quantile branch point update earliest position count",
+    "summary": "過去の任意の版から点置換で配列を分岐させ、指定版の区間で昇順第 k 値と最初の出現位置、または値域内個数を求める。",
+    "given": [
+      "初期列、代入値の登録集合、版と位置を指定した更新、版と区間を指定した照会。"
+    ],
+    "find": [
+      "指定版・区間の昇順第 k 値とその最初の位置、または指定値域内の個数。"
+    ],
+    "constraints": [
+      "代入値は登録済み。L_N=log(N+1)、L_K=log(K+1)、K は登録値の数。重複は別要素として数える。"
+    ],
+    "statement": "過去の任意の版から点置換で配列を分岐させ、指定版の区間で昇順第 k 値と最初の出現位置、または値域内個数を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・取得・区間照会 "
+      },
+      {
+        "text": "O(L_N L_K)",
+        "tex": "\\mathrm{O}(L_NL_K)"
+      }
+    ]
+  },
+  "daily/linear-algebra/SymmetricJacobiEigen.hpp": {
+    "problem": "対称実行列の Jacobi 固有値分解",
+    "statement": "密な対称実行列に対して、負の値も含む固有値と対応する正規直交固有ベクトルを近似する。",
+    "how": "直交 Jacobi 回転を左右に掛けて非対角成分を消し、回転を固有ベクトルに蓄積する。",
+    "search_how": "symmetric_jacobi_eigen(A,tolerance,max_sweeps) / eigenvalues / eigenvectors / symmetric real eigendecomposition / orthogonal Jacobi rotations",
+    "tags": "対称実行列 固有値 固有ベクトル 固有値分解 Jacobi PCA symmetric eigen decomposition",
+    "cost": "時間 O(N²+IN³)、空間 O(N²)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N²+IN³)",
+        "tex": "O(N^2+IN^3)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      }
+    ]
+  },
+  "daily/geometry/MaximumCocircularPoints.hpp": {
+    "problem": "整数座標の点列に対して、円周上に乗る入力点数が最大となる円と、円周上に乗る入力番号を求める。",
+    "statement": "整数座標の点列に対して、円周上に乗る入力点数が最大となる円と、円周上に乗る入力番号を求める。",
+    "how": "2点を固定し、第三の点が与える円の中心を、垂直二等分線上の既約な有理数として分類する。",
+    "search_how": "重複座標の点も別々に数えながら、同じ円周上に乗る点の最大集合と円を求める。",
+    "tags": "円周 共円 同一円上 最大点数 垂直二等分線 cocircular concyclic maximum points on circle",
+    "cost": "時間 O(N log(N+1)+U³ log(U+1))、領域 O(N+U)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1)+U³ log(U+1))",
+        "tex": "O(N\\log(N+1)+U^3\\log(U+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+U)",
+        "tex": "O(N+U)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数座標の点列に対して、円周上に乗る入力点数が最大となる円と、円周上に乗る入力番号を求める。"
+      }
+    ]
+  },
+  "daily/graph/MinimumParityOddCycle.hpp": {
+    "problem": "非負重みと 0/1 ラベルが辺に付いた無向グラフが与えられる。辺ラベルの XOR が 1 となる単純閉路のうち、重みの総和が最小のものを求める。",
+    "statement": "非負重みと 0/1 ラベルが辺に付いた無向グラフが与えられる。辺ラベルの XOR が 1 となる単純閉路のうち、重みの総和が最小のものを求める。",
+    "how": "矛盾しない連結成分を色付けで除外する。残りの成分では XOR の累積値で頂点を二層に分け、同じ頂点の異なる層を結ぶ最短歩道を比較する。重みの後に辺数を最小化すると、全体の最適解は単純閉路になる。",
+    "search_how": "辺ごとに「状態を反転するか」が指定されている。出発状態を反転させて戻る最短の閉路を求める。全てのラベルを 1 にすると最短奇閉路になる。",
+    "tags": "奇閉路 パリティ XOR 矛盾 最小重み shortest odd cycle odd girth parity constrained cycle minimum weight multigraph",
+    "cost": "時間 O(N+M+sum_C N_C(N_C+M_C)log(M_C+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+sum_C N_C(N_C+M_C)log(M_C+2))",
+        "tex": "O(N+M+\\sum_C N_C(N_C+M_C)\\log(M_C+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/PatersonStockmeyer.hpp": {
+    "problem": "Paterson–Stockmeyer 法による多項式評価",
+    "statement": "積が高価な代数の元 X に対して、多項式を評価し、同じ X のべきの前計算を複数回の照会で共用する。",
+    "how": "係数をブロックに分け、短いべきを前計算し、長いべきでブロック間だけ Horner 結合する。",
+    "search_how": "PatersonStockmeyer(base,one,max_terms,multiply,block) / evaluate(coefficients,zero,add_scaled) / matrix polynomial / blocked Horner",
+    "tags": "多項式評価 行列 多項式の行列代入 代数 Paterson Stockmeyer ブロック Horner",
+    "cost": "前計算 O(B) 積、各評価 O(N/B) 積と N 回の係数加算、空間 O(B)",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": " 積、各評価 "
+      },
+      {
+        "text": "O(N/B)",
+        "tex": "O(N/B)"
+      },
+      {
+        "text": " 積と N 回の係数加算、空間 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicBoundedSubarraySums.hpp": {
+    "problem": "点置換される整数列に対し、指定区間に含まれる長さ制約付き連続区間の最小・最大の和とその座標を求める。",
+    "how": "セグメント木で長さ上限までの接頭辞和・接尾辞和を保持し、単調キューで境界をまたぐ部分配列の最小・最大を集約する。",
+    "cost": "構築・領域 O(N log(B+1))、更新・照会 O(B log(N+1))",
+    "tags": "点更新 最大部分配列和 最小部分配列和 長さ制約 動的最大区間和 区間に含まれる連続部分列 CSES Maximum Subarray Sum II bounded-length range maximum minimum subarray sum dynamic segment tree point edits witness",
+    "summary": "点置換される整数列に対し、指定区間に含まれる長さ制約付き連続区間の最小・最大の和とその座標を求める。",
+    "given": [
+      "整数列と固定の長さ範囲、位置への代入と照会区間。"
+    ],
+    "find": [
+      "照会区間内の長さ制約付き部分配列の最小和・最大和と元の座標。"
+    ],
+    "constraints": [
+      "B は長さ上限と N の小さい方。入力値は符号付き64ビットで、和は厳密に128ビット相当。"
+    ],
+    "statement": "点置換される整数列に対し、指定区間に含まれる長さ制約付き連続区間の最小・最大の和とその座標を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N log(B+1))",
+        "tex": "\\mathrm{O}(N\\log(B+1))"
+      },
+      {
+        "text": "、更新・照会 "
+      },
+      {
+        "text": "O(B log(N+1))",
+        "tex": "\\mathrm{O}(B\\log(N+1))"
+      }
+    ]
+  },
+  "daily/string/MinimumPatternWindow.hpp": {
+    "problem": "本文と各パターンの必要出現数に対して、重なりも数えて、すべての必要数を満たす最短区間を求める。",
+    "statement": "本文と各パターンの必要出現数に対して、重なりも数えて、すべての必要数を満たす最短区間を求める。",
+    "how": "Aho–Corasick で右端順に出現を処理し、パターンごとに必要な数だけ最近の開始位置を保持する。",
+    "search_how": "複数のパターンをそれぞれ指定回数以上含む最小の部分文字列を探す。各パターン個別にも求められる。",
+    "tags": "最短区間 複数パターン 出現回数 重なり Aho Corasick minimum pattern window substring frequency Codeforces 963D",
+    "cost": "同時照会 O(N+E log(D+1)+D+1)、個別 O(N+E+D+1)。",
+    "cost_parts": [
+      {
+        "text": "同時照会 "
+      },
+      {
+        "text": "O(N+E log(D+1)+D+1)",
+        "tex": "O(N+E\\log(D+1)+D+1)"
+      },
+      {
+        "text": "、個別 "
+      },
+      {
+        "text": "O(N+E+D+1)",
+        "tex": "O(N+E+D+1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "本文と各パターンの必要出現数に対して、重なりも数えて、すべての必要数を満たす最短区間を求める。"
+      }
+    ]
   }
 }

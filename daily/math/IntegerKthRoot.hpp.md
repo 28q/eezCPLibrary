@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/linear-algebra/PatersonStockmeyer.hpp
+    title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
+      \u4FA1"
   - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
@@ -22,6 +26,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
+  - icon: ':warning:'
+    path: tests/daily_paterson_stockmeyer.cpp
+    title: tests/daily_paterson_stockmeyer.cpp
   - icon: ':warning:'
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
@@ -69,6 +76,8 @@ data:
   - daily/math/SquarefreeCount.hpp
   - daily/math/SegmentedMultiplicativeValues.hpp
   - daily/math/PrimeFactorialIndex.hpp
+  - daily/linear-algebra/PatersonStockmeyer.hpp
+  - tests/daily_paterson_stockmeyer.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_interval_counts_and_lattice.cpp

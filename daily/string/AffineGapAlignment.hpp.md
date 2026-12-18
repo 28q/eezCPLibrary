@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/LocalAffineAlignment.hpp
+    title: "\u30D0\u30A4\u30C8\u5217\u306E\u30A2\u30D5\u30A3\u30F3\u30AE\u30E3\u30C3\
+      \u30D7\u5C40\u6240\u30A2\u30E9\u30A4\u30F3\u30E1\u30F3\u30C8"
+  - icon: ':warning:'
+    path: tests/daily_local_affine_alignment.cpp
+    title: tests/daily_local_affine_alignment.cpp
+  - icon: ':warning:'
     path: tests/daily_text_toolbox.cpp
     title: tests/daily_text_toolbox.cpp
   _extendedVerifiedWith: []
@@ -103,7 +110,9 @@ data:
   isVerificationFile: false
   path: daily/string/AffineGapAlignment.hpp
   requiredBy:
+  - daily/string/LocalAffineAlignment.hpp
   - tests/daily_text_toolbox.cpp
+  - tests/daily_local_affine_alignment.cpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

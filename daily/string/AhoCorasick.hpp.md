@@ -15,12 +15,19 @@ data:
     title: "\u6587\u5B57\u30D6\u30ED\u30C3\u30AF\u3092\u6307\u5B9A\u7BC4\u56F2\u306E\
       \u9593\u9694\u3067\u3064\u306A\u3050\u7167\u5408"
   - icon: ':warning:'
+    path: daily/string/MinimumPatternWindow.hpp
+    title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u51FA\u73FE\u500B\u6570\u3092\
+      \u6E80\u305F\u3059\u6700\u77ED\u533A\u9593"
+  - icon: ':warning:'
     path: daily/string/WeightedPatternPacking.hpp
     title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
       \u6700\u5927\u91CD\u307F\u9078\u629E"
   - icon: ':warning:'
     path: daily/string/weighted_aho_corasick.hpp
     title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
+  - icon: ':warning:'
+    path: tests/daily_minimum_pattern_window.cpp
+    title: tests/daily_minimum_pattern_window.cpp
   - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
@@ -160,9 +167,11 @@ data:
   requiredBy:
   - daily/string/WeightedPatternPacking.hpp
   - daily/string/DynamicDictionaryOccurrences.hpp
+  - daily/string/MinimumPatternWindow.hpp
   - daily/string/GappedPattern.hpp
   - daily/string/DictionarySegmentation.hpp
   - daily/string/weighted_aho_corasick.hpp
+  - tests/daily_minimum_pattern_window.cpp
   - tests/daily_string_matching.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/weighted_aho_corasick.cpp

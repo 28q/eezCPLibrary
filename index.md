@@ -287,6 +287,10 @@ data:
       title: "\u633F\u5165\u524A\u9664\u3064\u304D\u30D3\u30C3\u30C8\u5217\u306E rank\u30FB\
         select"
     - icon: ':warning:'
+      path: daily/data-structure/DynamicBoundedSubarraySums.hpp
+      title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u9577\u3055\u5236\u7D04\u90E8\u5206\u914D\
+        \u5217\u548C"
+    - icon: ':warning:'
       path: daily/data-structure/DynamicFrequencySpectrum.hpp
       title: "\u52D5\u7684\u591A\u91CD\u96C6\u5408\u306E\u983B\u5EA6\u5206\u5E03\u3068\
         \u6700\u983B\u5024"
@@ -484,6 +488,10 @@ data:
       path: daily/data-structure/PersistentRangeFold.hpp
       title: "\u533A\u9593\u4F5C\u7528\u30FB\u5C65\u6B74\u9593\u30B3\u30D4\u30FC\u30FB\
         \u9806\u5E8F\u4ED8\u304D\u96C6\u7D04 (PersistentRangeFold)"
+    - icon: ':warning:'
+      path: daily/data-structure/PersistentRangeValueOrder.hpp
+      title: "\u6C38\u7D9A\u914D\u5217\u306E\u533A\u9593\u9806\u4F4D\u30FB\u5024\u57DF\
+        \u5185\u500B\u6570"
     - icon: ':warning:'
       path: daily/data-structure/PersistentRankedMultiset.hpp
       title: "\u904E\u53BB\u7248\u304B\u3089\u5206\u5C90\u3059\u308B\u9806\u4F4D\u4ED8\
@@ -1062,6 +1070,10 @@ data:
       title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u6700\u5927\u9762\u7A4D\u306E\
         \u56DB\u89D2\u5F62"
     - icon: ':warning:'
+      path: daily/geometry/MaximumCocircularPoints.hpp
+      title: "\u540C\u3058\u5186\u5468\u4E0A\u306B\u4E57\u308B\u70B9\u306E\u6700\u5927\
+        \u6570\u3068\u5186\u306E\u5FA9\u5143"
+    - icon: ':warning:'
       path: daily/geometry/MaximumCollinearPoints.hpp
       title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
         \u756A\u53F7"
@@ -1447,6 +1459,10 @@ data:
       path: daily/graph/IncrementalReachability.hpp
       title: "\u6709\u5411\u8FBA\u8FFD\u52A0\u3068\u30AA\u30F3\u30E9\u30A4\u30F3\u5230\
         \u9054\u53EF\u80FD\u6027 (IncrementalReachability)"
+    - icon: ':warning:'
+      path: daily/graph/IncrementalShortestPaths.hpp
+      title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u5168\u70B9\u5BFE\u6700\
+        \u77ED\u7D4C\u8DEF (IncrementalShortestPaths)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IndependentSetIndex.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
@@ -1510,6 +1526,10 @@ data:
     - icon: ':warning:'
       path: daily/graph/MinimumFeedbackArcSet.hpp
       title: "\u6700\u5C0F\u8CBB\u7528\u306E\u6709\u5411\u9589\u8DEF\u89E3\u6D88"
+    - icon: ':warning:'
+      path: daily/graph/MinimumParityOddCycle.hpp
+      title: "\u8FBA\u30E9\u30D9\u30EB\u306E XOR \u304C 1 \u3068\u306A\u308B\u6700\
+        \u77ED\u9589\u8DEF (MinimumParityOddCycle)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/MinimumSpanningForestCount.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
@@ -1724,6 +1744,10 @@ data:
       title: "\u30D3\u30C3\u30C8\u8A70\u3081\u3057\u305F\u4E8C\u5143\u884C\u5217\u306E\
         \u7A4D"
     - icon: ':warning:'
+      path: daily/linear-algebra/PatersonStockmeyer.hpp
+      title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
+        \u4FA1"
+    - icon: ':warning:'
       path: daily/linear-algebra/PolynomialMatrixDeterminant.hpp
       title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u884C\u5217\u5F0F"
     - icon: ':warning:'
@@ -1759,6 +1783,10 @@ data:
       path: daily/linear-algebra/SymmetricInertia.hpp
       title: "\u5BFE\u79F0\u884C\u5217\u306E\u6163\u6027\u3068\u4E8C\u6B21\u5F62\u5F0F\
         \u306E\u5411\u304D"
+    - icon: ':warning:'
+      path: daily/linear-algebra/SymmetricJacobiEigen.hpp
+      title: "\u5BFE\u79F0\u5B9F\u884C\u5217\u306E Jacobi \u56FA\u6709\u5024\u5206\
+        \u89E3"
     - icon: ':warning:'
       path: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
       title: "\u5B9F\u5BFE\u79F0\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u56FA\u6709\
@@ -1840,6 +1868,10 @@ data:
     - icon: ':warning:'
       path: daily/math/ChineseRemainder.hpp
       title: "\u4E2D\u56FD\u5270\u4F59\u5B9A\u7406\u30FB\u4E00\u6B21\u5408\u540C\u5F0F"
+    - icon: ':warning:'
+      path: daily/math/ComplexPolynomialRoots.hpp
+      title: "\u8907\u7D20\u4FC2\u6570\u591A\u9805\u5F0F\u306E\u5168\u6839\u306E\u6570\
+        \u5024\u8FD1\u4F3C"
     - icon: ':heavy_check_mark:'
       path: daily/math/CompositeBinomial.hpp
       title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
@@ -2416,6 +2448,10 @@ data:
       title: "\u96A3\u63A5\u4EA4\u63DB\u56DE\u6570\u3092\u5236\u9650\u3057\u305F\u8F9E\
         \u66F8\u9806\u6700\u5C0F\u5316"
     - icon: ':warning:'
+      path: daily/string/LocalAffineAlignment.hpp
+      title: "\u30D0\u30A4\u30C8\u5217\u306E\u30A2\u30D5\u30A3\u30F3\u30AE\u30E3\u30C3\
+        \u30D7\u5C40\u6240\u30A2\u30E9\u30A4\u30F3\u30E1\u30F3\u30C8"
+    - icon: ':warning:'
       path: daily/string/LongestBudgetAlignment.hpp
       title: "\u4E0D\u4E00\u81F4\u8CBB\u7528\u304C\u4E0A\u9650\u4EE5\u5185\u306E\u6700\
         \u9577\u5BFE\u5FDC\u533A\u9593"
@@ -2442,6 +2478,10 @@ data:
       path: daily/string/MinimumMultisetWindow.hpp
       title: "\u5FC5\u8981\u306A\u91CD\u8907\u500B\u6570\u3092\u6E80\u305F\u3059\u6700\
         \u77ED\u306E\u7A93"
+    - icon: ':warning:'
+      path: daily/string/MinimumPatternWindow.hpp
+      title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u51FA\u73FE\u500B\u6570\u3092\
+        \u6E80\u305F\u3059\u6700\u77ED\u533A\u9593"
     - icon: ':warning:'
       path: daily/string/MinimumSubsequenceWindow.hpp
       title: "\u30D1\u30BF\u30FC\u30F3\u3092\u90E8\u5206\u5217\u3068\u3057\u3066\u542B\
@@ -3523,6 +3563,9 @@ data:
       path: tests/daily_common_subsequence_embeddings.cpp
       title: tests/daily_common_subsequence_embeddings.cpp
     - icon: ':warning:'
+      path: tests/daily_complex_polynomial_roots.cpp
+      title: tests/daily_complex_polynomial_roots.cpp
+    - icon: ':warning:'
       path: tests/daily_constrained_adjacent_swaps.cpp
       title: tests/daily_constrained_adjacent_swaps.cpp
     - icon: ':warning:'
@@ -3606,6 +3649,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dynamic_arithmetic_subarrays.cpp
       title: tests/daily_dynamic_arithmetic_subarrays.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_bounded_subarray_sums.cpp
+      title: tests/daily_dynamic_bounded_subarray_sums.cpp
     - icon: ':warning:'
       path: tests/daily_dynamic_frequency_spectrum.cpp
       title: tests/daily_dynamic_frequency_spectrum.cpp
@@ -3760,6 +3806,9 @@ data:
       path: tests/daily_incremental_reachability.cpp
       title: tests/daily_incremental_reachability.cpp
     - icon: ':warning:'
+      path: tests/daily_incremental_shortest_paths.cpp
+      title: tests/daily_incremental_shortest_paths.cpp
+    - icon: ':warning:'
       path: tests/daily_incremental_weighted_forest.cpp
       title: tests/daily_incremental_weighted_forest.cpp
     - icon: ':warning:'
@@ -3808,6 +3857,9 @@ data:
       path: tests/daily_link_cut_path_fold.cpp
       title: tests/daily_link_cut_path_fold.cpp
     - icon: ':warning:'
+      path: tests/daily_local_affine_alignment.cpp
+      title: tests/daily_local_affine_alignment.cpp
+    - icon: ':warning:'
       path: tests/daily_longest_budget_alignment.cpp
       title: tests/daily_longest_budget_alignment.cpp
     - icon: ':warning:'
@@ -3828,6 +3880,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_maximum_area_quadrilateral.cpp
       title: tests/daily_maximum_area_quadrilateral.cpp
+    - icon: ':warning:'
+      path: tests/daily_maximum_cocircular_points.cpp
+      title: tests/daily_maximum_cocircular_points.cpp
     - icon: ':warning:'
       path: tests/daily_maximum_weight_connected_subtree.cpp
       title: tests/daily_maximum_weight_connected_subtree.cpp
@@ -3852,6 +3907,12 @@ data:
     - icon: ':warning:'
       path: tests/daily_minimum_multiset_window.cpp
       title: tests/daily_minimum_multiset_window.cpp
+    - icon: ':warning:'
+      path: tests/daily_minimum_parity_odd_cycle.cpp
+      title: tests/daily_minimum_parity_odd_cycle.cpp
+    - icon: ':warning:'
+      path: tests/daily_minimum_pattern_window.cpp
+      title: tests/daily_minimum_pattern_window.cpp
     - icon: ':warning:'
       path: tests/daily_minimum_positive_triangle.cpp
       title: tests/daily_minimum_positive_triangle.cpp
@@ -3958,8 +4019,14 @@ data:
       path: tests/daily_partition_and_order.cpp
       title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
+      path: tests/daily_paterson_stockmeyer.cpp
+      title: tests/daily_paterson_stockmeyer.cpp
+    - icon: ':warning:'
       path: tests/daily_periodic_and_radial.cpp
       title: tests/daily_periodic_and_radial.cpp
+    - icon: ':warning:'
+      path: tests/daily_persistent_range_value_order.cpp
+      title: tests/daily_persistent_range_value_order.cpp
     - icon: ':warning:'
       path: tests/daily_plane_and_rook.cpp
       title: tests/daily_plane_and_rook.cpp
@@ -4197,6 +4264,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_sweep_and_contours.cpp
       title: tests/daily_sweep_and_contours.cpp
+    - icon: ':warning:'
+      path: tests/daily_symmetric_jacobi_eigen.cpp
+      title: tests/daily_symmetric_jacobi_eigen.cpp
     - icon: ':warning:'
       path: tests/daily_temporal_and_subarray_order.cpp
       title: tests/daily_temporal_and_subarray_order.cpp

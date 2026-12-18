@@ -72,6 +72,10 @@ data:
     title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u6700\u5927\u9762\u7A4D\u306E\
       \u56DB\u89D2\u5F62"
   - icon: ':warning:'
+    path: daily/geometry/MaximumCocircularPoints.hpp
+    title: "\u540C\u3058\u5186\u5468\u4E0A\u306B\u4E57\u308B\u70B9\u306E\u6700\u5927\
+      \u6570\u3068\u5186\u306E\u5FA9\u5143"
+  - icon: ':warning:'
     path: daily/geometry/MaximumCollinearPoints.hpp
     title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
       \u756A\u53F7"
@@ -221,6 +225,9 @@ data:
     path: tests/daily_maximum_area_quadrilateral.cpp
     title: tests/daily_maximum_area_quadrilateral.cpp
   - icon: ':warning:'
+    path: tests/daily_maximum_cocircular_points.cpp
+    title: tests/daily_maximum_cocircular_points.cpp
+  - icon: ':warning:'
     path: tests/daily_maximum_weight_half_plane.cpp
     title: tests/daily_maximum_weight_half_plane.cpp
   - icon: ':warning:'
@@ -346,6 +353,7 @@ data:
   - daily/geometry/ConvexMaxTriangle.hpp
   - daily/geometry/DiskRangeAddPoints.hpp
   - daily/geometry/ConvexHull.hpp
+  - daily/geometry/MaximumCocircularPoints.hpp
   - daily/geometry/DiscreteFrechet.hpp
   - daily/geometry/PolygonVisibilityPath.hpp
   - daily/geometry/ConvexEnclosingStrip.hpp
@@ -378,6 +386,7 @@ data:
   - tests/daily_triangle_point_containment_counts.cpp
   - tests/daily_offline_ray_segment_hits.cpp
   - tests/daily_lattice_segment_union_count.cpp
+  - tests/daily_maximum_cocircular_points.cpp
   - tests/daily_exact_planar_affine_map.cpp
   - tests/daily_geometric_search.cpp
   - tests/daily_geometry_metrics.cpp
