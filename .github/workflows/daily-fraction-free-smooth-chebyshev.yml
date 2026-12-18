@@ -1,0 +1,39 @@
+name: Daily fraction-free solve, smooth numbers and Chebyshev
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-fraction-free-smooth-chebyshev.yml'
+      - 'daily/linear-algebra/FractionFreeSolvePlan.hpp'
+      - 'daily/math/SmoothNumberIndex.hpp'
+      - 'daily/math/ChebyshevSeries.hpp'
+      - 'docs/linear-algebra/FractionFreeSolvePlan.md'
+      - 'docs/math/SmoothNumberIndex.md'
+      - 'docs/math/ChebyshevSeries.md'
+      - 'tests/daily_fraction_free_smooth_chebyshev.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, standalone headers and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_fraction_free_smooth_chebyshev.cpp -o /tmp/math-oracles
+          /tmp/math-oracles
+          for h in linear-algebra/FractionFreeSolvePlan math/SmoothNumberIndex math/ChebyshevSeries; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/math-example.cpp -o /tmp/math-example
+            /tmp/math-example
+          done

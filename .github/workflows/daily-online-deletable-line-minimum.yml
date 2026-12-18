@@ -1,0 +1,24 @@
+name: Daily online deletable line minimum
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineDeletableLineMinimum.hpp'
+      - 'tests/daily_online_deletable_line_minimum.cpp'
+      - '.github/workflows/daily-online-deletable-line-minimum.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact discrete envelopes and arbitrary line deletion
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_deletable_line_minimum.cpp -o /tmp/daily-line-minimum
+          /tmp/daily-line-minimum

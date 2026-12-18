@@ -19676,5 +19676,411 @@
         "text": "。"
       }
     ]
+  },
+  "daily/geometry/MinimumPositiveTriangle.hpp": {
+    "problem": "整数座標の点列から作れる正の面積の三角形について、最小面積とその3頂点を求める。",
+    "statement": "整数座標の点列から作れる正の面積の三角形について、最小面積とその3頂点を求める。",
+    "how": "射影軸を回転し、同じ値に射影された点をまとめる。隣接ブロックまでの最短の高さと、ブロック内の最短の底辺を調べる。",
+    "search_how": "点群から同一直線上にはない3点を選んで、作れる最小面積の三角形を整数演算で求める。",
+    "tags": "最小面積 三角形 正の面積 回転走査 minimum positive area triangle angular sweep line arrangement",
+    "cost": "時間 O(N log N + U² log(U+1))、領域 O(N+U²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + U² log(U+1))",
+        "tex": "O(N\\log N+U^2\\log(U+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+U²)",
+        "tex": "O(N+U^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineDeletableLineMinimum.hpp": {
+    "problem": "番号付き直線をオンラインで追加・置換・削除し、任意の整数座標で指定番号範囲の最小直線を求める。",
+    "how": "set と erase で直線を管理し、minimum で最優先の番号と係数を返す。表せるときだけ最小値も返す。",
+    "cost": "更新 O(B)、長さ L の番号範囲照会 O(1+B+(1+L/B)log(B+1))",
+    "tags": "削除可能CHT 動的直線最小化 全オンライン 直線追加削除 Li Chao 座標登録なし 傾き任意 ブロック凸包 exact line add erase get min deletable convex hull",
+    "summary": "番号付き直線をオンラインで追加・置換・削除し、任意の整数座標で指定番号範囲の最小直線を求める。",
+    "given": [
+      "番号付きの直線の追加・置換・削除、番号の範囲と照会座標。"
+    ],
+    "find": [
+      "指定範囲で最小値を与える直線番号と係数、表現可能なときは最小値。"
+    ],
+    "constraints": [
+      "整数の傾き・切片・照会点を受け取る。座標の事前登録不要。B はブロック長。"
+    ],
+    "statement": "番号付き直線をオンラインで追加・置換・削除し、任意の整数座標で指定番号範囲の最小直線を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "\\mathrm{O}(B)"
+      },
+      {
+        "text": "、長さ L の番号範囲照会 "
+      },
+      {
+        "text": "O(1+B+(1+L/B)log(B+1))",
+        "tex": "\\mathrm{O}(1+B+(1+L/B)\\log(B+1))"
+      }
+    ]
+  },
+  "daily/graph/VertexDeletionImpact.hpp": {
+    "problem": "頂点に非負の質量を持つ無向多重グラフが与えられる。各頂点を一つだけ削除した場合について、分裂した成分のサイズと質量、残る最大成分、新たに分離する頂点対数を求める。",
+    "statement": "頂点に非負の質量を持つ無向多重グラフが与えられる。各頂点を一つだけ削除した場合について、分裂した成分のサイズと質量、残る最大成分、新たに分離する頂点対数を求める。",
+    "how": "DFS の lowlink で、親頂点を消すと独立する子部分木を見つける。各片の頂点数と質量を積み上げ、残り側と影響を受けない連結成分も加味する。",
+    "search_how": "通信拠点一つが停止する場合をすべて比較し、孤立する地域の規模や、停止前に通信できたのに通信できなくなる端末ペア数を調べる。",
+    "tags": "頂点削除 関節点影響 成分サイズ 分断ペア 点故障 lowlink vertex deletion impact component sizes articulation separated pairs",
+    "cost": "時間・領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/DocumentUniqueSubstrings.hpp": {
+    "problem": "各文書について、他の文書に現れない最短の非空部分文字列を求める。同じ文書内での複数回の出現は許す。",
+    "statement": "各文書について、他の文書に現れない最短の非空部分文字列を求める。同じ文書内での複数回の出現は許す。",
+    "how": "一般化接尾辞配列で各接尾辞の左右に最も近い別文書の接尾辞を調べ、共通接頭辞より1バイト長い部分を候補にする。",
+    "search_how": "複数の記事や文字列を区別するため、他にはない最短のフレーズを文書ごと、または指定位置ごとに求める。",
+    "tags": "文書間 一意部分文字列 最短 識別子 shortest uncommon substring document unique distinguishing suffix array LeetCode 3076",
+    "cost": "構築 O(N log N)、保持領域 O(N)、各照会 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、保持領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、各照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/SparseObstaclePaths.hpp": {
+    "problem": "疎な通行禁止点を避ける格子経路数",
+    "statement": "通行禁止点の座標に対して、原点から終点まで右・下に進み、禁止点を通らない経路数を求める。",
+    "how": "各禁止点を最初に通る経路数を二項係数 DP で求め、終点の経路数から差し引く。",
+    "search_how": "sparse_obstacle_paths(goal, blocked, choose) / sparse obstacles / Grid 2",
+    "tags": "格子経路 障害物 二項係数 DP AtCoder DP Y",
+    "cost": "時間 O(K log K + (B+1)²(1+C))、補助空間 O(B+1)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(K log K + (B+1)²(1+C))",
+        "tex": "O(K\\log K+(B+1)^2(1+C))"
+      },
+      {
+        "text": "、補助空間 "
+      },
+      {
+        "text": "O(B+1)",
+        "tex": "O(B+1)"
+      }
+    ]
+  },
+  "daily/math/GaussLegendreQuadrature.hpp": {
+    "problem": "Gauss–Legendre 求積",
+    "statement": "区間と実数値関数が与えられたとき、指定された点数の Gauss–Legendre 則で定積分を近似する。",
+    "how": "Legendre 多項式の根と重みを前計算して区間に写し、関数値の重み付き和を取る。",
+    "search_how": "GaussLegendreQuadrature(order) / points() / integrate(a,b,f) / Gaussian quadrature",
+    "tags": "数値積分 固定次数 ガウス求積 Legendre",
+    "cost": "前計算 O(Q²)、積分 O(Q) 回の関数評価、空間 O(Q)",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(Q²)",
+        "tex": "O(Q^2)"
+      },
+      {
+        "text": "、積分 "
+      },
+      {
+        "text": "O(Q)",
+        "tex": "O(Q)"
+      },
+      {
+        "text": " 回の関数評価、空間 "
+      },
+      {
+        "text": "O(Q)",
+        "tex": "O(Q)"
+      }
+    ]
+  },
+  "daily/linear-algebra/RowHermiteNormalForm.hpp": {
+    "problem": "行エルミート標準形",
+    "statement": "整数行列に対して、行が張る整数格子を保つ行エルミート標準形と、必要なら変換行列を求める。",
+    "how": "各列を Euclid の行操作で消去し、正の主成分の上を非負剰余にそろえる。",
+    "search_how": "row_hermite_normal_form(A, cols, witness) / form / pivot_columns / left / HNF",
+    "tags": "エルミート標準形 整数格子 行基底 ユニモジュラ row lattice",
+    "cost": "時間 O(nm + r(n−1)(m + w·n)(1+E))、追加空間 O(r + w·n²)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(nm + r(n−1)(m + w·n)(1+E))",
+        "tex": "O(nm+r(n-1)(m+wn)(1+E))"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(r + w·n²)",
+        "tex": "O(r+wn^2)"
+      }
+    ]
+  },
+  "daily/graph/MinimumCostDisjointPaths.hpp": {
+    "problem": "非負費用付きの有向多重グラフと始点・終点・必要本数 $K$ が与えられる。辺または内部頂点を共用しない $K$ 本のパスの最小総費用を求める。",
+    "statement": "非負費用付きの有向多重グラフと始点・終点・必要本数 $K$ が与えられる。辺または内部頂点を共用しない $K$ 本のパスの最小総費用を求める。",
+    "how": "辺容量 1 の最小費用流を必要本数だけ流し、正の流量を持つ入力辺を単純パスへ分解する。内部頂点を共用しないときは、頂点を容量 1 の入出力に分ける。",
+    "search_how": "道路や中継場所が故障しても経路を分けられるよう、互いに共用しない配送ルートを指定本数用意し、総費用を最小にする。",
+    "tags": "最小費用 辺素パス 頂点素パス 経路冗長化 minimum cost disjoint paths fixed number edge disjoint vertex disjoint routes",
+    "cost": "時間 O((K+1)(N+M)log(N+M+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((K+1)(N+M)log(N+M+2))",
+        "tex": "O((K+1)(N+M)\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/LongestBudgetAlignment.hpp": {
+    "problem": "2つの列から同じ長さの連続区間を選び、順に対応させた費用の総和が上限以下となる最長の区間対を求める。",
+    "statement": "2つの列から同じ長さの連続区間を選び、順に対応させた費用の総和が上限以下となる最長の区間対を求める。",
+    "how": "対応位置の差を固定した対角線ごとに、非負費用の窓を2本の添字で調べる。",
+    "search_how": "どちらの文字列でも開始位置を自由に選び、不一致数の制限を満たす最長の共通部分文字列の近似を求める。",
+    "tags": "最長共通部分文字列 k不一致 費用上限 対角線 二本ポインタ longest aligned substrings bounded mismatches weighted Hamming",
+    "cost": "時間 O(NM)、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/RetroactiveQueue.hpp": {
+    "problem": "時系列に並んだ操作枠に対し、キューの追加・取り出しを過去にさかのぼって編集し、指定時点の FIFO キューの要素数・第 k 要素や対応する取り出し時刻を求める。",
+    "how": "時刻をキーにしたセグメント木で操作列の妥当性を判定し、追加操作や取り出し操作の順位を探索する。",
+    "cost": "各編集・履歴照会 O(log(N+1))、領域 O(N)",
+    "tags": "過去操作編集 代入時刻 履歴キュー 時点指定 第k要素 過去の先頭 過去の取り出し 追加取り出し対応 レトロアクティブキュー 遡及データ構造 fully retroactive FIFO queue historical kth match enqueue dequeue undo history rank select",
+    "summary": "時系列に並んだ操作枠に対し、キューの追加・取り出しを過去にさかのぼって編集し、指定時点の FIFO キューの要素数・第 k 要素や対応する取り出し時刻を求める。",
+    "given": [
+      "時系列に並んだ N 個の操作枠、任意の枠への追加・取り出しの登録や削除、時点・枠を指定する照会。"
+    ],
+    "find": [
+      "指定時点の FIFO キューの長さや第 k 要素、または追加と取り出しの対応枠。"
+    ],
+    "constraints": [
+      "各枠に高々一操作。空のキューから取り出す時点が生じる編集は拒否する。"
+    ],
+    "statement": "時系列に並んだ操作枠に対し、キューの追加・取り出しを過去にさかのぼって編集し、指定時点の FIFO キューの要素数・第 k 要素や対応する取り出し時刻を求める。",
+    "cost_parts": [
+      {
+        "text": "各編集・履歴照会 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "\\mathrm{O}(\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/algorithm/BinaryGridRectangles.hpp": {
+    "problem": "使用可能なマスが指定された二値グリッドに対し、使用可能なマスだけからなる長方形・正方形の個数と最大図形の座標を求める。",
+    "how": "各行を下端とする高さの列を単調スタックで集約し、正方形は右下隅から広げられる最大辺長を DP する。",
+    "cost": "時間 O(HW)、領域 O(W)",
+    "tags": "二値行列 最大長方形 最大正方形 長方形数え上げ 正方形数え上げ 全て1 全て0 壁がない長方形 矩形 グリッド 単調スタック ヒストグラム AOJ DPL_3_A DPL_3_B largest rectangle largest square count all ones submatrices binary matrix streaming monotone stack",
+    "summary": "使用可能なマスが指定された二値グリッドに対し、使用可能なマスだけからなる長方形・正方形の個数と最大図形の座標を求める。",
+    "given": [
+      "H×W の二値グリッド。マスごとに使用可能かどうかが与えられる。"
+    ],
+    "find": [
+      "最大長方形と最大正方形の座標、各図形の総数。各行を下端に固定した結果も取得できる。"
+    ],
+    "constraints": [
+      "行は上から追加する。長方形の個数には正方形も含む。グリッド面積は uint64_t に収まり、個数が収まらない場合は該当する個数を nullopt で返す。"
+    ],
+    "statement": "使用可能なマスが指定された二値グリッドに対し、使用可能なマスだけからなる長方形・正方形の個数と最大図形の座標を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(HW)",
+        "tex": "\\mathrm{O}(HW)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "\\mathrm{O}(W)"
+      }
+    ]
+  },
+  "daily/linear-algebra/FractionFreeSolvePlan.hpp": {
+    "problem": "整数行列の分数なし連立方程式",
+    "statement": "正方整数行列と複数の右辺に対して、各連立方程式の有理解を分子列と共通分母で求める。",
+    "how": "Bareiss 消去の行交換と整数乗数を保存し、右辺だけに同じ操作を再生する。",
+    "search_how": "FractionFreeSolvePlan<Int>(A) / determinant() / solve(b) / exact rational linear solve",
+    "tags": "有理数 連立方程式 Bareiss fraction-free 多数右辺 行列式",
+    "cost": "前計算 O(N³)、各右辺 O(N²)、保存 O(N²)",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": "、各右辺 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、保存 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      }
+    ]
+  },
+  "daily/math/SmoothNumberIndex.hpp": {
+    "problem": "指定素因数だけからなる整数の順位・個数",
+    "statement": "利用できる素数の集合と上限に対して、その素数だけを使う正整数の区間個数と k 番目の値を求める。",
+    "how": "素数を二群に分けて各群の積を列挙し、二ポインタで組み合わせを数える。",
+    "search_how": "SmoothNumberIndex(primes, limit, max_products) / count_leq(x) / count_range(a,b) / kth(rank) / prime-smooth numbers",
+    "tags": "smooth number Hamming numbers ハミング数 素因数制約 積 meet in the middle",
+    "cost": "各個数 O(L+R)、順位選択 O((L+R)(1+log U))、保存 O(L+R)",
+    "cost_parts": [
+      {
+        "text": "各個数 "
+      },
+      {
+        "text": "O(L+R)",
+        "tex": "O(L+R)"
+      },
+      {
+        "text": "、順位選択 "
+      },
+      {
+        "text": "O((L+R)(1+log U))",
+        "tex": "O((L+R)(1+\\log U))"
+      },
+      {
+        "text": "、保存 "
+      },
+      {
+        "text": "O(L+R)",
+        "tex": "O(L+R)"
+      }
+    ]
+  },
+  "daily/math/ChebyshevSeries.hpp": {
+    "problem": "Chebyshev 級数の補間・微分",
+    "statement": "有限区間上の実数値関数を指定点数で評価し、Chebyshev 基底で補間した多項式とその微分を求める。",
+    "how": "第一種 Chebyshev 節点で離散余弦射影し、Clenshaw 漸化式で評価する。",
+    "search_how": "ChebyshevSeries(a,b,coefficients) / interpolate(a,b,N,f) / evaluate(x) / derivative() / coefficients() / Clenshaw",
+    "tags": "Chebyshev チェビシェフ 補間 近似 Clenshaw 数値微分",
+    "cost": "補間 O(N²) と N 回の関数評価、評価・微分 O(N)、保存 O(N)",
+    "cost_parts": [
+      {
+        "text": "補間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": " と N 回の関数評価、評価・微分 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、保存 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
   }
 }

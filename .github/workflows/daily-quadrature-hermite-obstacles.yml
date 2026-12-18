@@ -1,0 +1,47 @@
+name: Daily quadrature, Hermite form and paths
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-quadrature-hermite-obstacles.yml'
+      - 'daily/dp/SparseObstaclePaths.hpp'
+      - 'daily/math/GaussLegendreQuadrature.hpp'
+      - 'daily/linear-algebra/RowHermiteNormalForm.hpp'
+      - 'daily/math/PrimeCombinatorics.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/dp/SparseObstaclePaths.md'
+      - 'docs/math/GaussLegendreQuadrature.md'
+      - 'docs/linear-algebra/RowHermiteNormalForm.md'
+      - 'tests/daily_quadrature_hermite_obstacles.cpp'
+      - 'verify/custom/atcoder-dp-y.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, public samples and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_quadrature_hermite_obstacles.cpp -o /tmp/math-oracles
+          /tmp/math-oracles
+          for h in dp/SparseObstaclePaths math/GaussLegendreQuadrature linear-algebra/RowHermiteNormalForm; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/math-example.cpp -o /tmp/math-example
+            /tmp/math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/atcoder-dp-y.cpp -o /tmp/grid2
+          test "$(printf '3 4 2\n2 2\n1 4\n' | /tmp/grid2)" = 3
+          test "$(printf '5 2 2\n2 1\n4 2\n' | /tmp/grid2)" = 0
+          test "$(printf '5 5 4\n3 1\n3 5\n1 3\n5 3\n' | /tmp/grid2)" = 24
+          test "$(printf '100000 100000 1\n50000 50000\n' | /tmp/grid2)" = 123445622
