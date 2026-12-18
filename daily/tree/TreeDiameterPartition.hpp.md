@@ -127,7 +127,8 @@ title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207
 
 非負辺長付きの森と直径上限に対し、残る全ての連結成分の直径が上限以下になる最少本数の切断辺を求める。
 
-辺長は 0 を許す。長さは符号付き64ビット、上限は非負。残す枝同士の距離の判定は、和を作らずに差で比較する。
+辺長・上限は非負の `int64_t` で、$0$ を許します。
+元の森の直径が `INT64_MAX` を超える場合も、枝を残せるかは和を作らず差で判定します。
 
 ## 問題例
 
@@ -135,7 +136,9 @@ title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207
 
 ## API
 
-`partition_tree_diameter(n, edges, max_diameter)` に `TreeLengthEdge` の列を渡す。結果は成分数 `components`、入力順の切断辺番号 `cut_edges`、頂点ごとの成分番号 `component`。
+`partition_tree_diameter(n, edges, max_diameter)` に `TreeLengthEdge` の列を渡す。結果は切断後の成分数 `components`、入力の $0$ 始まりの辺番号を昇順に並べた `cut_edges`、頂点ごとの成分番号 `component`。
+初めから非連結なら各木を独立に分割します。空の森では成分数 $0$、両方の列は空です。
+自己ループ、平行辺、閉路は森でない入力として拒否します。
 
 ## 計算量
 

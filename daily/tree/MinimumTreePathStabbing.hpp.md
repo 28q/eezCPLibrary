@@ -118,13 +118,15 @@ title: "\u68EE\u306E\u6307\u5B9A\u30D1\u30B9\u3092\u8986\u3046\u6700\u5C0F\u9802
 ## API
 
 `minimum_tree_path_stabbing(n, edges, paths)`: 森の辺と各パスの端点を `pair<int,int>` の列で受け取ります。
-`TreePathStabbing{vertices, disjoint_paths}` の `vertices` は最小頂点集合です。
-`disjoint_paths` は同じ本数の互いに頂点素な入力パスの ID 列で、解の最小性を示します。
-端点が同じ一点パスや重複パスを許します。異なる木を結ぶ端点の組は指定できません。
+`TreePathStabbing{vertices, disjoint_paths}` の `vertices` は要素数が最小の頂点集合です。
+`disjoint_paths` は同じ個数の互いに頂点素なパスを、$0$ 始まりの入力番号で返します。
+各 `vertices[i]` は対応する `disjoint_paths[i]` のパス上の頂点です。どちらの列も貪欲法の選択順で、番号順ではありません。
+一点パスや重複パスを許します。指定パスがなければ両方の列が空です。
+範囲外の頂点は `std::out_of_range`、別々の木を結ぶ端点の組は `std::invalid_argument`。
 
 ## 計算量
 
-指定パス数を Q として時間 $O((N+Q)\log(N+2)+Q\log(Q+2))$、領域 $O(N\log(N+2)+Q)$。
+指定パス数を $Q$ として時間 $O((N+Q)\log(N+2)+Q\log(Q+2))$、領域 $O(N\log(N+2)+Q)$。
 頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
 
 ```cpp

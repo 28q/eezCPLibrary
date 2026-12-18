@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/tree/DynamicTreeDistanceMoments.hpp
+    title: "\u9802\u70B9\u91CD\u307F\u306E\u66F4\u65B0\u3068\u68EE\u306E\u8DDD\u96E2\
+      \u30E2\u30FC\u30E1\u30F3\u30C8 (DynamicTreeDistanceMoments)"
+  - icon: ':warning:'
     path: daily/tree/NearestActiveTreeVertex.hpp
     title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
   - icon: ':warning:'
@@ -12,6 +16,9 @@ data:
     path: daily/tree/TreeRadiusCover.hpp
     title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
       \u4E2D\u5FC3"
+  - icon: ':warning:'
+    path: tests/daily_dynamic_tree_distance_moments.cpp
+    title: tests/daily_dynamic_tree_distance_moments.cpp
   - icon: ':warning:'
     path: tests/daily_graph_batch_and_dynamic.cpp
     title: tests/daily_graph_batch_and_dynamic.cpp
@@ -113,9 +120,11 @@ data:
   path: daily/tree/CentroidDecomposition.hpp
   requiredBy:
   - daily/tree/NearestActiveTreeVertex.hpp
+  - daily/tree/DynamicTreeDistanceMoments.hpp
   - daily/tree/TreeRadiusCover.hpp
   - daily/tree/NearestTreeColor.hpp
   - tests/daily_tree_color_and_cardinality.cpp
+  - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/standard_trees_undirected.cpp

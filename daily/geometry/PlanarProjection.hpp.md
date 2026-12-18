@@ -51,6 +51,10 @@ data:
     title: "\u5358\u7D14\u591A\u89D2\u5F62\u3092\u76F4\u7DDA\u3067\u5207\u3063\u305F\
       \u533A\u9593\u5217"
   - icon: ':warning:'
+    path: daily/geometry/PolygonMassProperties.hpp
+    title: "\u7A74\u306E\u3042\u308B\u591A\u89D2\u5F62\u306E\u9762\u7A4D\u30FB\u91CD\
+      \u5FC3\u30FB\u4E8C\u6B21\u30E2\u30FC\u30E1\u30F3\u30C8"
+  - icon: ':warning:'
     path: daily/geometry/PolylineSimplification.hpp
     title: "\u6298\u308C\u7DDA\u306E\u8A31\u5BB9\u8DDD\u96E2\u3064\u304D\u8FD1\u4F3C"
   - icon: ':warning:'
@@ -71,6 +75,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
+  - icon: ':warning:'
+    path: tests/daily_polygon_mass_properties.cpp
+    title: tests/daily_polygon_mass_properties.cpp
   - icon: ':warning:'
     path: tests/daily_regions_and_alignment.cpp
     title: tests/daily_regions_and_alignment.cpp
@@ -128,6 +135,7 @@ data:
   - daily/geometry/GeometricMedian.hpp
   - daily/geometry/MovingPointProximity.hpp
   - daily/geometry/CircleTangents.hpp
+  - daily/geometry/PolygonMassProperties.hpp
   - daily/geometry/PolygonBoundaryIndex.hpp
   - daily/geometry/PlanarRigidAlignment.hpp
   - daily/geometry/PolygonClosestPair.hpp
@@ -145,6 +153,7 @@ data:
   - tests/daily_sweep_and_contours.cpp
   - tests/daily_regions_and_alignment.cpp
   - tests/daily_polygon_algorithms.cpp
+  - tests/daily_polygon_mass_properties.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_geometry_checks.cpp
   timestamp: '2026-12-19 00:34:00+09:00'
@@ -155,16 +164,30 @@ layout: document
 title: "\u76F4\u7DDA\u30FB\u7DDA\u5206\u3078\u306E\u5C04\u5F71\u3068\u8DDD\u96E2"
 ---
 
-点と直線、または点と閉線分に対して、最近点・距離・鏡映点を求める。
+点と無限直線・閉線分に対して最近点と距離を求める。無限直線の場合は、その直線について対称な点も求める。
 
 ## API
 
 名前空間は `eez::daily::planar`。 `Point` は `std::complex<long double>` の別名。
 
 - `project_line(p,a,b)`, `distance_line(p,a,b)`：点 $p$ と $a,b$ を通る無限直線の最近点・距離。
-- `reflect_line(p,a,b)`：同じ直線に関する $p$ の鏡映点。
-- `project_segment(p,a,b)`, `distance_segment(p,a,b)`：閉線分 $[a,b]$ を対象とした最近点・距離。$a=b$ は点として扱う。
-- `dot(a,b)`, `cross(a,b)`, `unit_vector(a)`：内積・外積・単位方向。
+- `reflect_line(p,a,b)`：同じ無限直線に関する $p$ の鏡映点。射影点を $q$ として $2q-p$ を返す。線分に対する鏡映は提供しない。
+- `project_segment(p,a,b)`, `distance_segment(p,a,b)`：閉線分 $[a,b]$ を対象とした最近点・距離。$a=b$ は点として扱う。無限直線上の射影が端点の外側なら、線分では近い方の端点を返す。
+- `dot(a,b)`・`cross(a,b)` はベクトルの内積・符号付き2次元外積。`unit_vector(a)` は長さで割った単位方向。
 
-各操作 $O(1)$。直線や単位方向に長さ $0$ のベクトルを渡すと `std::invalid_argument`。
-有限で、通常の `long double` 演算範囲内の点を対象とする。
+時間・空間は各操作 $O(1)$。直線の端点が一致するか、単位方向に長さ0のベクトルを渡すと `invalid_argument`。
+入力の座標と計算の途中値は `long double` の有限範囲を想定する。非有限値の検査や、厳密な幾何判定は行わない。
+
+## 使用例
+
+~~~cpp
+#include "daily/geometry/PlanarProjection.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily::planar;
+    const Point p(3, 4), a(0, 0), b(1, 0);
+    assert(project_line(p, a, b) == Point(3, 0));
+    assert(project_segment(p, a, b) == b);
+    assert(reflect_line(p, a, b) == Point(3, -4));
+}
+~~~

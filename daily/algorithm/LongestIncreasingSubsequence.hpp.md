@@ -3,12 +3,22 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/small_alphabet_range_lis.cpp
+    title: benchmarks/small_alphabet_range_lis.cpp
+  - icon: ':warning:'
     path: daily/algorithm/LongestMonotoneSubsequenceCount.hpp
     title: "\u6700\u9577\u5358\u8ABF\u90E8\u5206\u5217\u306E\u9577\u3055\u3068\u500B\
       \u6570"
   - icon: ':warning:'
+    path: daily/data-structure/SmallAlphabetRangeLIS.hpp
+    title: "\u5024\u57DF\u304C\u5C0F\u3055\u3044\u5217\u306E\u70B9\u66F4\u65B0\u4ED8\
+      \u304D\u533A\u9593 LIS"
+  - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
+  - icon: ':warning:'
+    path: tests/daily_small_alphabet_range_lis.cpp
+    title: tests/daily_small_alphabet_range_lis.cpp
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
@@ -73,7 +83,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestIncreasingSubsequence.hpp
   requiredBy:
+  - benchmarks/small_alphabet_range_lis.cpp
   - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
+  - daily/data-structure/SmallAlphabetRangeLIS.hpp
+  - tests/daily_small_alphabet_range_lis.cpp
   - tests/daily_sequence.cpp
   - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-18 18:28:52+09:00'

@@ -160,8 +160,10 @@ title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9
 
 `maximum_signed_tree_path(vertex_weight, edges)`: 頂点重み列と `TreeLengthEdge{u,v,length}` を受け取ります。
 重み・長さともに負数を許します。頂点一つだけのパスも候補です。
-`SignedTreePath{weight, vertices, edges}` の `edges` は入力順の辺 ID です。
-空の森は `nullopt`。最大値が `int64_t` の範囲外なら例外を送出します。
+`SignedTreePath{weight, vertices, edges}` は最大重みと、パスをたどる順の頂点列・辺番号列を返します。
+辺番号は入力順についた $0$ 始まりの番号で、出力は番号順ではありません。同点なら一つを返します。
+空の森は `nullopt`。中間計算は幅を拡張し、求めた最大値が `int64_t` に収まらないと `std::overflow_error`。
+頂点一つだけのパスでは辺番号列が空です。
 
 ## 計算量
 

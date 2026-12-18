@@ -21,8 +21,14 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   - icon: ':warning:'
+    path: tests/daily_certificates_and_digits.cpp
+    title: tests/daily_certificates_and_digits.cpp
+  - icon: ':warning:'
     path: tests/daily_counts_and_cg.cpp
     title: tests/daily_counts_and_cg.cpp
+  - icon: ':warning:'
+    path: tests/daily_dynamic_tree_distance_moments.cpp
+    title: tests/daily_dynamic_tree_distance_moments.cpp
   - icon: ':warning:'
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
@@ -149,10 +155,12 @@ data:
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_capacity_and_euler.cpp
   - tests/daily_q_binomial_and_krylov.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_certificates_and_digits.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_exact_structure.cpp
   - tests/daily_periodic_and_radial.cpp

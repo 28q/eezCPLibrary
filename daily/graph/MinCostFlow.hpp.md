@@ -7,11 +7,18 @@ data:
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
   - icon: ':warning:'
+    path: daily/graph/WeightedDAGPathCover.hpp
+    title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
+      \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
+  - icon: ':warning:'
     path: tests/daily_bipartite_minimum_weight_edge_cover.cpp
     title: tests/daily_bipartite_minimum_weight_edge_cover.cpp
   - icon: ':warning:'
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp
+  - icon: ':warning:'
+    path: tests/daily_weighted_dag_path_cover.cpp
+    title: tests/daily_weighted_dag_path_cover.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -153,7 +160,9 @@ data:
   isVerificationFile: false
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
+  - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+  - tests/daily_weighted_dag_path_cover.cpp
   - tests/daily_graph_toolbox.cpp
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   timestamp: '2026-12-19 00:36:16+09:00'

@@ -9,6 +9,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
+  - icon: ':warning:'
+    path: daily/graph/DirectedStrongBridges.hpp
+    title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u6A4B (DirectedStrongBridges)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
@@ -33,6 +36,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
+  - icon: ':warning:'
+    path: tests/daily_directed_strong_bridges.cpp
+    title: tests/daily_directed_strong_bridges.cpp
   - icon: ':warning:'
     path: tests/daily_graph_batch_and_dynamic.cpp
     title: tests/daily_graph_batch_and_dynamic.cpp
@@ -128,8 +134,10 @@ data:
   - daily/graph/DirectedReachabilityBatch.hpp
   - daily/graph/StrongConnectivityAugmentation.hpp
   - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/DirectedStrongBridges.hpp
   - daily/graph/ShortestWalkCount.hpp
   - daily/graph/DulmageMendelsohn.hpp
+  - tests/daily_directed_strong_bridges.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/twosat_assumptions.cpp

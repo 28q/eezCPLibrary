@@ -159,13 +159,27 @@ title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E
   \u5927\u500B\u6570"
 ---
 
-整数座標の点集合と半径が与えられる。その半径の閉円板に含まれる入力点の最大個数と、中心の位置を求める。
+整数座標の点列と固定半径に対して、その閉円板で覆える入力点の最大個数と、それを達成する中心を数値計算で求める。
 
 ## API
 
-- `max_fixed_radius_disk(points,radius)`： `center` と `covered` を返す。空集合は `std::nullopt`。
-- 同じ座標の入力点が複数ある場合も、入力点ごとに数える。半径 $0$ を許し、有限でない値や負の値は例外。
-- 各座標は $[-10^9,10^9]$。角度計算に `long double` を使う。覆う個数は、返した中心について丸め誤差を見込んだ距離判定で再確認する。接するかどうかが誤差域にある場合は厳密な分類を保証しない。
+- `eez::daily::max_fixed_radius_disk(points,radius)`：`IntPoint` の列を受け取り、`RealPoint` の中心 `center` と整数の個数 `covered` を返す。点がなければ `nullopt`。
+- 同じ座標の入力点が複数ある場合も、入力点ごとに数える。半径0を許す。半径が非有限または負なら、点列が空でも `invalid_argument`。
+- 各座標は $[-10^9,10^9]$ を使う。範囲は検査しない。角度と中心は `long double` で計算する。
+返す個数は、その中心に対して丸めを見込んだ許容値つきの距離比較で数え直した値。境界にごく近い点について、厳密な分類や最適個数は保証しない。
 
 円板の境界上に1点を置き、他の点を含む中心の角度区間を列挙して掃引する。
-入力点数 $N\ge2$ に対し時間 $O(N^2\log N)$、追加領域 $O(N)$。
+入力点数 $N\ge2$ で時間 $O(N^2\log N)$、追加領域 $O(N)$。点が0個・1個なら定数時間。半径が $3\cdot10^9$ 以上なら、座標範囲内のどの入力点を中心に選んでも全点が入るため、先頭点を中心として定数時間で返す。
+
+## 使用例
+
+~~~cpp
+#include "daily/geometry/FixedRadiusDisk.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    const std::vector<IntPoint> p{ {0, 0}, {0, 0}, {5, 0}};
+    const auto result = max_fixed_radius_disk(p, 0);
+    assert(result && result->covered == 2);
+}
+~~~

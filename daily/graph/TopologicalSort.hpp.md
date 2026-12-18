@@ -22,6 +22,10 @@ data:
     path: daily/graph/PosetChainDecomposition.hpp
     title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
   - icon: ':warning:'
+    path: daily/graph/WeightedDAGPathCover.hpp
+    title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
+      \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
+  - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
   - icon: ':warning:'
@@ -39,6 +43,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_reduction_and_timetable.cpp
     title: tests/daily_reduction_and_timetable.cpp
+  - icon: ':warning:'
+    path: tests/daily_weighted_dag_path_cover.cpp
+    title: tests/daily_weighted_dag_path_cover.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
@@ -103,6 +110,7 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
+  - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/PosetChainDecomposition.hpp
   - daily/graph/DAGGrundyGame.hpp
   - daily/graph/DAGPathCover.hpp
@@ -111,6 +119,7 @@ data:
   - daily/graph/DAGReachability.hpp
   - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
   - tests/daily_reduction_and_timetable.cpp
   - tests/daily_dag_grundy_game.cpp
   - tests/daily_graph_resilience_and_cover.cpp

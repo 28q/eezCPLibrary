@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/fps/ReedSolomonDecode.hpp
+    title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
+      \u9805\u5F0F\u5FA9\u5143"
   - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
+  - icon: ':warning:'
+    path: tests/daily_certificates_and_digits.cpp
+    title: tests/daily_certificates_and_digits.cpp
   - icon: ':warning:'
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
@@ -94,9 +101,11 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/DenseMatrix.hpp
   requiredBy:
+  - daily/fps/ReedSolomonDecode.hpp
   - daily/linear-algebra/FieldLinearSystem.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_certificates_and_digits.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   timestamp: '2026-12-19 00:29:54+09:00'

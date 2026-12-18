@@ -3,12 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/DirectedStrongBridges.hpp
+    title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u6A4B (DirectedStrongBridges)"
+  - icon: ':warning:'
     path: daily/graph/DirectedVertexFailureSCC.hpp
     title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
       \u6027"
   - icon: ':warning:'
     path: daily/graph/ShortestPathCriticality.hpp
     title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
+  - icon: ':warning:'
+    path: tests/daily_directed_strong_bridges.cpp
+    title: tests/daily_directed_strong_bridges.cpp
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
@@ -103,9 +109,11 @@ data:
   requiredBy:
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/DirectedStrongBridges.hpp
   - verify/custom/directed_vertex_failure_scc.cpp
   - tests/dominator_tree.cpp
   - tests/directed_vertex_failure_scc.cpp
+  - tests/daily_directed_strong_bridges.cpp
   - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-15 23:05:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
@@ -116,8 +124,7 @@ layout: document
 title: "\u652F\u914D\u6728 (DominatorTree)"
 ---
 
-有向グラフで、始点から頂点 v までのどの経路でも通る頂点を v の支配頂点と呼びます。
-支配木は、これらの関係を到達可能な頂点の木として表します。
+有向グラフと始点に対して、各到達可能な頂点へのすべての経路が通る頂点を、支配木として求める。
 
 ## API
 
@@ -125,13 +132,16 @@ title: "\u652F\u914D\u6728 (DominatorTree)"
 各頂点の直接支配頂点を返します。始点の値は自分自身、到達不能な頂点は `-1` です。
 `graph[v]` には v から出る辺の行き先を入れます。
 頂点番号と `root` は 0 以上 N 未満とし、自己ループや平行辺は許します。
-頂点数は `INT_MAX` 未満とします。
+頂点数は `INT_MAX` 未満。有効な始点が必要なので空グラフは対象外です。
+不正な始点・端点を例外で検査する API ではありません。
 
 到達可能な頂点について、u が v を支配することと、
 u が支配木上で v の祖先であることは同値です（自身も含みます）。
 例えば、始点からの到達に必須となる頂点を調べるのに使えます。
 
-単純版 Lengauer–Tarjan 法を使い、頂点数 N、辺数 M について
-O(N + M log N) 時間・O(N+M) 領域です。
+## 計算量
+
+単純版 Lengauer–Tarjan 法を使い、頂点数 $N$、辺数 $M$ について
+時間 $O(N+M\log(N+1))$、領域 $O(N+M)$。
 DFS と補助木のパス圧縮は反復処理で、深い入力でも再帰を使いません。
 C++20 で動作し、AVX2 は不要です。

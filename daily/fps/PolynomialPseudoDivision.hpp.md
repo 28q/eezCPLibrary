@@ -57,17 +57,18 @@ layout: document
 title: "\u591A\u9805\u5F0F\u306E\u64EC\u9664\u7B97"
 ---
 
-可換環上の多項式 $A,B$ に対して、$B$ の最高次係数が可逆でなくても除算に相当する商と余りを求める。
+可換環上の多項式 $A,B$ に対して、除数の最高次係数で割らずに、多項式の擬商・余り・被除数に掛けた係数を求める。
 
 ## API
 
-- `polynomial_pseudo_divide(a,b,zero,one)`：`scale,quotient,remainder` を返す。係数は低次順。
-- $sA=BQ+R$、$\deg R<\deg B$。ここで $s=\mathrm{lc}(B)^{\max(0,\deg A-\deg B+1)}$。
-- ゼロ多項式を空列として返す。ゼロの除数は例外。零因子がある環では $s=0$ になることもある。
+- `eez::daily::polynomial_pseudo_divide(a,b,zero,one)`：係数を低次順の `std::vector` で渡し、`scale`・`quotient`・`remainder` を返す。最高次数側の零は無視する。
+- $sA=BQ+R$ を満たし、余り $R$ は零または $\deg R<\deg B$。$A$ が零または $\deg A<\deg B$ なら $(s,Q,R)=(1,0,A)$。それ以外なら $s=\operatorname{lc}(B)^{\deg A-\deg B+1}$。
+- 戻り値の零多項式は空列。零の除数には `invalid_argument`。零因子がある環では $s=0$ になることもあり、通常の商への変換は保証しない。
 
 ## 計算量
 
-長さを $N,M$、更新回数を $K=\max(0,N-M+1)$ として $O(N+M+KN)$ 環演算、$O(N+M)$ 領域。逆元は不要。
+入力の係数列長を $N_0,M_0$、最高次数側の零を除いた長さを $N,M$ とする。
+更新回数 $K=\max(0,N-M+1)$ として時間 $O(N_0+M_0+KN)$、領域 $O(N_0+M_0)$。逆元や除算は不要。途中値の収まる係数型を使う。
 
 ~~~cpp
 #include "daily/fps/PolynomialPseudoDivision.hpp"
