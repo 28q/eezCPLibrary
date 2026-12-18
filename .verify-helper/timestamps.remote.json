@@ -179,6 +179,7 @@
 "verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp": "2026-12-19 02:23:30 +0900",
 "verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp": "2026-12-19 02:18:32 +0900",
 "verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp": "2026-12-19 02:23:30 +0900",
+"verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp": "2026-12-19 03:44:27 +0900",
 "verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp": "2026-12-19 02:23:30 +0900",
 "verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp": "2026-12-19 01:55:39 +0900",
 "verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp": "2026-12-19 02:03:33 +0900",
