@@ -12,9 +12,9 @@ documentation_of: ../../daily/string/WildcardMatching.hpp
 
 名前空間は `eez::daily`。
 
-- `wildcard_matches(text, pattern, wildcard='?', side=WildcardSide::both)`：各開始位置の判定を `vector<bool>` で返す。
+- `wildcard_matches(text, pattern, wildcard='?', side=WildcardSide::both)`：テキスト・パターンは `std::string_view`。長さ $N-M+1$（$M\le N$）の `std::vector<bool>` を返し、その添字が開始位置。既定では両入力の指定バイトをワイルドカードとみなす。
 - `WildcardSide::pattern_only`：パターンだけでワイルドカードを解釈する。本文に同じバイトがあっても文字として扱う。
-- 空パターンは全 $N+1$ 境界に一致し、本文より長いパターンは空の結果を返す。NUL を含むバイト列も扱える。
+- 空パターンは全 $N+1$ 境界に一致し、本文より長いパターンは空の結果を返す。NUL を含む列には長さを明示したビューを渡す。指定したワイルドカードをリテラルに戻すエスケープはない。
 
 ~~~cpp
 #include "daily/string/WildcardMatching.hpp"
@@ -30,9 +30,9 @@ int main() {
 
 ## 計算量
 
-$N=|S|$、$M=|P|$ とする。時間 $O((N+M)\log(N+M))$、空間 $O(N+M)$。
-NTT の結果長 $N+M-1$ が $2^{23}$ 以下であること。
-比較するパターン長または開始位置数が 8 以下なら直接比較し、この上限を使わない。
+$N=|S|$、$M=|P|$ とする。NTT を使うときの時間は $O((N+M)\log(N+M))$、空間は $O(N+M)$。
+通常の積の長さ $N+M-1$ は $2^{23}$ 以下。違反は `std::length_error`。
+非空パターンで $M\le N$ の場合、$M$ と開始位置数 $A=N-M+1$ の小さい方が8以下なら直接比較し、時間 $O(AM)$ で NTT 上限は使わない。空パターンは出力に $O(N+1)$、$M>N$ は定数時間。
 
 比較対象の両方が通常文字である位置ごとに、符号の差の二乗を加える。
 和が NTT の法未満になるよう、必要なら符号を桁に分ける。それぞれの和が 0 かを判定するため、ハッシュ衝突はない。

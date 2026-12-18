@@ -10,13 +10,14 @@ documentation_of: ../../daily/data-structure/OnlineClosestEqualPair.hpp
 ## API
 
 - `OnlineClosestEqualPair<Key,Less>(a,width,less)`：初期列を渡す。ブロック幅 `width=0` は平方根程度の既定値。
-- `set(i,x)`、`get(i)`：位置の値を代入・参照する。比較上同じラベルへの代入は変更なしで `false`。
+- `set(i,x)`、`get(i)`：位置の値を代入・参照する。同値なラベルへの代入は `false` を返し、`get(i)` が返す元の値も変わりません。
 - `query(l,r)`：`{distance,first,second}`。両端は $0$ 始まりで、区間は半開。
   距離が最小の組が複数なら左の位置が小さいもの。該当しない場合は `nullopt`。
 - `previous_equal(i)`、`next_equal(i)`：同じラベルが前後で最も近くに現れる位置。なければ `nullopt`。
 - `size()`：列の長さ。
 
-距離は値の差ではなく、同じ値を持つ二位置の差。
+同値性は `Less` の両方向で比較が偽になることです。`Less` には狭義弱順序を渡します。
+距離はラベルの値の差ではなく、二つの位置の差です。
 オンラインで更新・照会でき、代入されるラベルを事前に知る必要はない。
 [Codeforces 522D](https://codeforces.com/problemset/problem/522/D) は更新がない場合の例。
 大きな静的入力では、右端の昇順で処理する掃き出しとセグメント木の方が軽い。
@@ -25,7 +26,7 @@ documentation_of: ../../daily/data-structure/OnlineClosestEqualPair.hpp
 
 $N$ 要素、幅 $B$ のブロックについて構築 $O(N\log(N+1))$、領域 $O(N)$。
 点代入 $O(B+1+\log(N+1))$、長さ $L$ の区間照会 $O(B+(1+L/B)\log(B+1))$。
-前後の同値位置の照会は $O(1)$。
+前後の同値位置の照会は $O(1)$。ラベルの比較・コピー・代入を $O(1)$ とした計算量です。
 
 最短距離の候補は、同じラベルの連続する出現だけでよい。
 各ブロックで候補を次の出現位置の順に並べ、接頭辞ごとの最短候補を記録する。

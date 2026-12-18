@@ -16,6 +16,8 @@ documentation_of: ../../daily/graph/ShortestWalkCount.hpp
 - `count[v]`：有限のときの剰余。未到達・無限のときも $0$ なので、この値だけで区別しないでください。
   初期の空ウォークも数え、法 $1$ では有限の答えも常に $0$ です。
 
+法 $0$ や負辺は `std::invalid_argument`、範囲外の始点・辺端点は `std::out_of_range`。始点から到達できない成分の辺も検査します。
+
 ## 計算量
 
 時間 $O((N+M)\log(N+M+2))$、追加領域 $O(N+M)$。Dijkstra の距離を実現する辺だけを残し、強連結成分で閉路を識別して縮約 DAG 上で伝播する。

@@ -7,7 +7,7 @@ documentation_of: ../../daily/graph/DAGPathCover.hpp
 
 頂点と入力辺の番号は 0 始まり。平行辺を許す。長さ 0 のパス（単独の頂点）も使える。
 空グラフの結果はすべて空。自己ループを含む閉路、負の頂点数は std::invalid_argument、
-範囲外の端点は std::out_of_range。
+範囲外の端点は std::out_of_range。頂点数が `INT_MAX` に達するか、辺数が `INT_MAX` を超える入力は、二部マッチング側の上限を超えます。
 二つのパスで同じ頂点を使ったり、元のグラフにない辺を通ったりすることはできない。
 
 ## API

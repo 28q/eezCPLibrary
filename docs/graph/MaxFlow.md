@@ -21,7 +21,7 @@ documentation_of: ../../daily/graph/MaxFlow.hpp
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$ として、`flow` 一回は最悪 $O(N^2 M)$（辺なしなら $O(N)$）、領域は $O(N+M)$。
+頂点数 $N$、辺数 $M$ として、`flow` 一回は最悪 $O(N^2 M+N)$（辺があれば $O(N^2 M)$）、領域は $O(N+M)$。
 `min_cut` は $O(N+M)$。レベルグラフの探索は再帰しない。
 
 ```cpp

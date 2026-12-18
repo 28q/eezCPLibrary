@@ -17,6 +17,8 @@ documentation_of: ../../daily/graph/BipartiteMatching.hpp
 - `left_cover`、`right_cover`: 最小頂点被覆に含まれる左右それぞれの頂点番号。どちらも頂点番号の昇順です。
   被覆の頂点総数は、マッチングの辺数に等しくなります。
 
+負の頂点数は `std::invalid_argument`、範囲外の端点は `std::out_of_range`。左頂点数が `INT_MAX` に達するか、辺数が `INT_MAX` を超える場合は `std::length_error`。
+
 各辺が最大マッチングに使われ得るかまで調べるには `BipartiteMatchingAnalysis` を使う。
 
 ## 計算量
