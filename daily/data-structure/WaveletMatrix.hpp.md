@@ -129,9 +129,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
-  - daily/string/SubstringDocumentFrequency.hpp
-  - tests/daily_range_queries_and_sets.cpp
   - tests/daily_substring_document_frequency.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - daily/string/SubstringDocumentFrequency.hpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

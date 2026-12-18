@@ -229,15 +229,15 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
-  - daily/data-structure/MaxSubarrayTree.hpp
-  - daily/dp/MinDistinctWeightPartition.hpp
-  - daily/dp/MinSumOfSegmentMaxima.hpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
   - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

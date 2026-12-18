@@ -70,11 +70,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/data-structure/OfflineRangeMinGap.hpp
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_allocation_and_retro.cpp
   - tests/daily_partition_and_order.cpp
+  - daily/data-structure/OfflineRangeMinGap.hpp
+  - daily/algorithm/OfflineRangeInversions.hpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

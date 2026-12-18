@@ -178,8 +178,8 @@ data:
   isVerificationFile: false
   path: daily/graph/FunctionalGraphFold.hpp
   requiredBy:
-  - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
+  - verify/custom/functional_graph_fold.cpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -103,12 +103,12 @@ title: "\u5C3A\u53D6\u308A\u6CD5\u306B\u3088\u308B\u53EF\u5909\u9577\u533A\u9593
 
 ## API
 
-- `monotone_max_right(n,state)`：条件を満たす区間の部分区間はすべて条件を満たす。空区間も可として、各左端の最も右の境界を求める。
+- `monotone_max_right(n,state)`：条件を満たす区間の部分区間はすべて条件を満たす。どの空区間も条件を満たすと仮定する。結果 right[l] が l なら有効な非空区間はなく、N なら末尾まで有効。
   - `state.try_push_right(i)` は条件を満たす場合だけ位置 $i$ を追加して `true` を返す。失敗時は状態を変えない。
 - `monotone_min_right(n,state)`：条件を満たす区間を包含する区間はすべて条件を満たす。各左端の最も左の境界を求める。
-  - `state.push_right(i)` は末尾に追加し、`state.accepts(l,r)` は現在の区間 $[l,r)$ を判定する。境界がなければ $N+1$。
+  - `state.push_right(i)` は末尾に追加し、`state.accepts(l,r)` は現在の区間 $[l,r)$ を判定する。境界がなければ $N+1$。空区間から既に条件成立なら境界は l だが、個数や長さには非空区間だけを含める。
 - どちらも `state.pop_left(i)` を使い、開始時・終了時の状態は空。
-- 結果の `right[l]` は各左端の境界。`nonempty_count`、`shortest`、`longest` は非空区間だけを対象とし、同じ長さなら左端が小さいものを返す。
+- 結果の `right[l]` は左端 $0\le l<N$ ごとの排他的な右端。`nonempty_count`、`shortest`、`longest` は非空区間だけを対象とし、同じ長さなら左端が小さいものを返す。非空の解がなければ nonempty_count は0、最短と最長は nullopt。
 
 例えば「異なる値が高々 $K$ 種類」は前者、「指定の色がすべて出現する」は後者。
 非負でない列の区間和など、単調性がない条件には使えない。

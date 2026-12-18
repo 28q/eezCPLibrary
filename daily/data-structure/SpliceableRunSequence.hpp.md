@@ -229,13 +229,13 @@ title: "\u540C\u5024\u306E\u9023\u7D9A\u533A\u9593\u3092\u5727\u7E2E\u3059\u308B
 - `SpliceableRunSequence<T,Equal>()`、`SpliceableRunSequence(count,value,equal)`：空の列または同じ値が続く列。
 - `insert(i,count,value)`、`fill(l,r,value)`、`erase(l,r)`：繰り返しの挿入、区間代入、削除。区間は $[l,r)$。
 - `cut(l,r)`：指定区間を元の列から取り出し、独立した列として返す。
-- `splice(i,other)`：`other` の全体を位置 $i$ の直前に移す。`other` は空になる。両方で同じ等値関係を使う。
+- `splice(i,other)`：`other` の全体を位置 $i$ の直前に移す。末尾への挿入もでき、成功すれば `other` は空になる。同じ等値関係が必要で、その一致は検査しない。自己 splice は空の列でも std::invalid_argument。
 - `at(i)`、`run_at(i)`：位置の値、またはその位置を含む最大の同値区間 `{l,r,value}`。
-- `longest_run(l,r)`：区間内の最長同値連続区間、同じ長さなら左端が小さいもの。空なら `nullopt`。
-- `visit_runs(l,r,emit)`：同値区間を左から `emit(begin,end,value)` に渡す。コールバック内から元の列を変更しない。
+- `longest_run(l,r)`：区間内の最長同値連続区間、列全体の連続区間が照会境界をまたぐ場合は、照会区間との共通部分だけを使う。同じ長さなら左端が小さいもの。空なら `nullopt`。
+- `visit_runs(l,r,emit)`：照会境界で切り詰めた同値区間を左から `emit(begin,end,value)` に渡す。コールバック内から元の列を変更しない。
 - `size()`、`runs()`：要素数と、同値が途切れない連続区間の個数。
 
-座標と長さは `uint64_t`。値の等値関係を独自に指定した場合、同じとみなす値は一つの代表値に統合される。
+座標と長さは `uint64_t`。範囲外の添字・逆順区間は std::out_of_range、挿入後の長さが型の範囲を超える場合は std::length_error。値の等値関係を独自に指定した場合、同じとみなす値は一つの代表値に統合される。
 長い同色区間や繰り返し列を、要素単位に展開せず移動できる。
 
 ## 計算量

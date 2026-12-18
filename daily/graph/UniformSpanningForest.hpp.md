@@ -96,10 +96,10 @@ title: "\u4E00\u69D8\u5168\u57DF\u68EE\u306E\u4E71\u629E\u751F\u6210 (UniformSpa
 
 ## API
 
-- `sample_uniform_spanning_forest(n,edges,rng)`: `edges[i]` は端点の組。呼び出し側の一様乱数生成器 `rng` を参照で渡す。
+- `sample_uniform_spanning_forest(n,edges,rng)`: `edges[i]` は端点の組。呼び出し側の一様乱数生成器 `rng` を参照で渡す。頂点番号は 0 始まり。負の頂点数は std::invalid_argument、不正な端点は std::out_of_range。
 - `roots`: 各連結成分の頂点 ID 最小の根。孤立頂点も根になる。
 - `parent[v]` と `parent_edge[v]`: 根へ向かう親と辺 ID。根ではそれぞれ `-1` と入力辺数。
-- `edges`: 採用された入力辺 ID の列。列の順序は未規定。自己ループは採用せず、平行辺は区別する。
+- `edges`: 採用された入力辺 ID の列。列の順序は未規定。自己ループはランダムウォークの候補からも除く。平行辺は別の辺 ID として等しく扱う。空グラフなら全配列が空。
 - 一様な枝選択を仮定した厳密な一様サンプリング。乱数シードだけで異なる標準ライブラリ間の出力一致は保証しない。
 
 ## 計算量
@@ -109,7 +109,7 @@ $N,M$ は入力の頂点数・辺数、$S$ は実行したランダムウォー�
 
 参考：[Wilson の原論文](https://www.cs.cmu.edu/~15859n/RelatedWork/RandomTrees-Wilson.pdf)。 C++20、AVX2 不要です。
 
-Wilson 法で、すでに張った木に達するまでランダムウォークし、ループを消去した道を木へ加える。木そのものの成分には乱数を使わない。
+Wilson 法で、すでに張った木に達するまでランダムウォークし、ループを消去した道を木へ加える。非ループ辺だけで既に木になっている成分は一意で、乱数を使わない。ループ付きの孤立点でも同じ。
 
 ```cpp
 #include "daily/graph/UniformSpanningForest.hpp"

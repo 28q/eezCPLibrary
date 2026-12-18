@@ -102,18 +102,18 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
-  - daily/tree/SignedMaximumTreePath.hpp
-  - daily/tree/TreeDiameterPartition.hpp
-  - daily/tree/TreeEdgeCutMetrics.hpp
+  - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_tree_edge_cut_metrics.cpp
   - tests/daily_graph_constrained_spanning.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/standard_trees_undirected.cpp
+  - daily/tree/TreeDiameterPartition.hpp
+  - daily/tree/SignedMaximumTreePath.hpp
+  - daily/tree/TreeEdgeCutMetrics.hpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
 documentation_of: daily/tree/TreeDiameter.hpp
 layout: document
 title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\u96E2"

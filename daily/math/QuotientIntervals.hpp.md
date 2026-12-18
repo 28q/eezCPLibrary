@@ -62,13 +62,13 @@ title: "\u6574\u6570\u9664\u7B97\u306E\u5546\u304C\u4E00\u5B9A\u306A\u533A\u9593
 
 ## API
 
-- `for_each_quotient_interval(n,l,r,visit,reverse=false)`：`visit` に `{first,last,quotient}` を渡す。区間の両端を含む。
+- `for_each_quotient_interval(n,l,r,visit,reverse=false)`：`visit` に `QuotientInterval{first,last,quotient}` を1区間ずつ渡し、結果配列は作らない。両端を含み、区間を与えた $[L,R]$ で切り詰める。コールバックの戻り値は使わない。
 - 通常は小さい分母から、`reverse=true` は大きい分母から列挙する。後者は商の昇順。
-- $L>R$ は空。$L=0$ は例外。商が0の区間も含む。64ビット符号なし全域。
+- $L=0$ は `std::invalid_argument`。$L>R$ かつ $L>0$ では何も呼ばない。商が0の区間も含む。`n,l,r` は `std::uint64_t`。
 
 ## 計算量
 
-出力区間数を $K$ として $O(K)$ 時間、$O(1)$ 追加領域。$K=O(\sqrt{N}+1)$。
+出力区間数 $K$ に対し、列挙の処理は $O(K)$ 時間（各コールバックの費用は別）、$O(1)$ 追加領域。非空区間で $N\ge1$ なら $K=O(\sqrt N)$、$N=0$ なら商0の1区間。
 
 ~~~cpp
 #include "daily/math/QuotientIntervals.hpp"

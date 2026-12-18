@@ -148,9 +148,11 @@ title: "\u68EE\u306E\u6307\u5B9A\u8272\u3078\u306E\u6700\u8FD1\u508D (NearestTre
 
 ## API
 
-- `NearestTreeColor<Color>(colors, edges)`: 頂点色と無重みの森の辺を受け取る。色型は全順序を持つ型で、既定は `int`。
+- `NearestTreeColor<Color>(colors, edges)`: 頂点色と無重みの森の辺を受け取る。色型は整合する比較 `<` と等値比較を備える全順序の型で、既定は `int`。頂点番号は色配列の添字。
 - `nearest(v, color, excluded = nullopt)`: `NearestTreeColorMatch{vertex,distance}`。等距離なら頂点 ID 最小。
-- `excluded` に一頂点を指定して候補から除く。到達可能な候補がなければ `nullopt`。色の更新なし。
+- 同じ連結成分だけを対象にする。色が一致すれば照会元自身も候補で距離 0。`excluded` は候補から除く 1 頂点で、照会元に限らない。
+- 候補なしは `nullopt`。照会元と除外頂点は範囲内が必要で、別の連結成分にある除外頂点は有効だが結果に影響しない。
+  範囲外の頂点は std::out_of_range。色と辺は固定。
 
 ## 計算量
 
