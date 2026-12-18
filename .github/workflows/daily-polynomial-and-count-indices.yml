@@ -1,0 +1,47 @@
+name: Daily polynomial and counting indices
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-polynomial-and-count-indices.yml'
+      - 'daily/linear-algebra/PolynomialMatrixDeterminant.hpp'
+      - 'daily/linear-algebra/LowRankFactorization.hpp'
+      - 'daily/math/SquarefreeCount.hpp'
+      - 'daily/math/SternBrocotPath.hpp'
+      - 'daily/algorithm/CombinationIndex.hpp'
+      - 'docs/linear-algebra/PolynomialMatrixDeterminant.md'
+      - 'docs/linear-algebra/LowRankFactorization.md'
+      - 'docs/math/SquarefreeCount.md'
+      - 'docs/math/SternBrocotPath.md'
+      - 'docs/algorithm/CombinationIndex.md'
+      - 'tests/daily_polynomial_and_count_indices.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, documentation examples, and judge adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_polynomial_and_count_indices.cpp -o /tmp/eez-count-indices
+          /tmp/eez-count-indices
+          for h in linear-algebra/PolynomialMatrixDeterminant linear-algebra/LowRankFactorization math/SquarefreeCount math/SternBrocotPath algorithm/CombinationIndex; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-count-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-count-example.cpp -o /tmp/eez-count-example
+            /tmp/eez-count-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp -o /tmp/eez-count-sqf
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp -o /tmp/eez-stern-brocot
+          diff -u <(printf '7\n') <(printf '10\n' | /tmp/eez-count-sqf)
+          diff -u <(printf '1 1\n0 1 1 0\n0\n') <(printf '3\nDECODE_PATH 0\nRANGE 1 1\nENCODE_PATH 1 1\n' | /tmp/eez-stern-brocot)

@@ -1,0 +1,41 @@
+name: Daily sweep and contour geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "daily/geometry/GridRegionBoundary.hpp"
+      - "daily/geometry/PolygonLineSection.hpp"
+      - "daily/geometry/SegmentIntersectionSweep.hpp"
+      - "daily/geometry/SquareCount2D.hpp"
+      - "docs/geometry/GridRegionBoundary.md"
+      - "docs/geometry/PolygonLineSection.md"
+      - "docs/geometry/SegmentIntersectionSweep.md"
+      - "docs/geometry/SquareCount2D.md"
+      - "tests/daily_sweep_and_contours.cpp"
+      - ".github/workflows/daily-sweep-and-contours.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in GridRegionBoundary PolygonLineSection SegmentIntersectionSweep SquareCount2D; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_sweep_and_contours.cpp -o /tmp/daily-sweep-and-contours
+          /tmp/daily-sweep-and-contours

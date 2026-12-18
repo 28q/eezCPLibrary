@@ -11698,5 +11698,646 @@
         "tex": "O(N+K+1)"
       }
     ]
+  },
+  "daily/geometry/SegmentIntersectionSweep.hpp": {
+    "problem": "閉線分集合に対して、交わる任意の2本の入力番号を求める。",
+    "statement": "閉線分集合に対して、交わる任意の2本の入力番号を求める。",
+    "how": "整数で高さを比較する走査線で隣接線分と垂直線分を検査する。",
+    "cost": "O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "線分交差 走査線 存在判定 接触 垂直 segment intersection sweep any crossing Shamos Hoey"
+  },
+  "daily/geometry/GridRegionBoundary.hpp": {
+    "problem": "真偽グリッドに対して、真のマスが作る領域の境界輪郭を求める。",
+    "statement": "真偽グリッドに対して、真のマスが作る領域の境界輪郭を求める。",
+    "how": "単位境界辺を向き付きで結び、斜め接触では4近傍として輪郭をたどる。",
+    "cost": "O(H+HW)。",
+    "cost_parts": [
+      {
+        "text": "O(H+HW)",
+        "tex": "O(H+HW)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "グリッド 輪郭 境界 穴 4近傍 contour raster boundary trace foreground"
+  },
+  "daily/geometry/SquareCount2D.hpp": {
+    "problem": "点集合に対して、任意方向の正方形の個数を求める。",
+    "statement": "点集合に対して、任意方向の正方形の個数を求める。",
+    "how": "辺を90度回して選ぶべき2頂点を求め、代表の辺からだけ数える。",
+    "cost": "O(M log(M+1)+N^2 log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(M log(M+1)+N^2 log(N+1))",
+        "tex": "O(M\\log(M+1)+N^2\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "正方形 個数 90度回転 斜め square count points rotated square"
+  },
+  "daily/geometry/PolygonLineSection.hpp": {
+    "problem": "単純多角形に対して、直線で切った内部・境界の区間を求める。",
+    "statement": "単純多角形に対して、直線で切った内部・境界の区間を求める。",
+    "how": "交点を順序付け、偶奇で内部区間を作り境界の区間と統合する。",
+    "cost": "O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "多角形 直線 切断 区間 交差長 凹 polygon line section intersection length"
+  },
+  "daily/dp/MinSumOfSegmentMaxima.hpp": {
+    "problem": "整数列と分割数・区間長の上下限に対して、各区間の最大値の和が最小の分割を求める。",
+    "statement": "整数列と分割数・区間長の上下限に対して、各区間の最大値の和が最小の分割を求める。",
+    "how": "単調スタックで新区間の最大値が変わる候補をまとめ、遅延セグメント木で範囲加算と最小値を処理する。",
+    "cost": "時間 O(KN log(N+1))、空間 O((K+1)N)。",
+    "tags": "区間分割 最大値の総和 長さ制約 monotone stack bounded segment maxima partition DP",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(KN log(N+1))",
+        "tex": "O(KN\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O((K+1)N)",
+        "tex": "O((K+1)N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "K区間に分けて各区間の最大値の総和を最小化、bounded segment maxima partition。"
+  },
+  "daily/optimization/IdenticalMachineMakespan.hpp": {
+    "problem": "同じ性能の機械と仕事の処理時間に対して、全仕事の割当のうち最短完了時刻を求める。",
+    "statement": "同じ性能の機械と仕事の処理時間に対して、全仕事の割当のうち最短完了時刻を求める。",
+    "how": "部分集合 DP で各機械へのグループを選び、最大負荷を最小化する。",
+    "cost": "時間 O(K 3^N)、空間 O(K 2^N)。",
+    "tags": "同一機械 並列機械 最短完了時刻 最小最大負荷 identical parallel machines makespan",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(K 3^N)",
+        "tex": "O(K3^N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(K 2^N)",
+        "tex": "O(K2^N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "同じ機械に仕事を自由に振り分け、最大負荷を最小化、parallel machine makespan。"
+  },
+  "daily/dp/GridIndependentSets.hpp": {
+    "problem": "選択可能セルを持つグリッドに対して、上下左右に隣接しないセル集合の数を求める。",
+    "statement": "選択可能セルを持つグリッドに対して、上下左右に隣接しないセル集合の数を求める。",
+    "how": "短い方の辺をマスクにし、部分集合ゼータ変換で隣の列からの遷移を集約する。",
+    "cost": "時間 O(HW 2^W)、空間 O(2^W)。",
+    "tags": "グリッド 独立集合 プロファイルDP ゼータ変換 grid independent set counting profile DP",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(HW 2^W)",
+        "tex": "O(HW2^W)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(2^W)",
+        "tex": "O(2^W)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "障害物のある盤面で隣接しない選択を数える、grid independent set count。"
+  },
+  "daily/optimization/ParallelUnitJobSchedule.hpp": {
+    "problem": "単位長の仕事の開始可能時刻・締切と並列機械数に対して、締切内に実施できる最大個数を求める。",
+    "statement": "単位長の仕事の開始可能時刻・締切と並列機械数に対して、締切内に実施できる最大個数を求める。",
+    "how": "空きスロットに開始可能かつ締切が早い仕事を優先して割り当てる。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "単位長 並列機械 締切 解禁時刻 release deadline unit job scheduling",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "単位時間の仕事を複数台に割り振り締切内の個数を最大化、parallel unit job scheduling。"
+  },
+  "daily/string/ApproximateDictionary.hpp": {
+    "problem": "辞書・照会語・編集距離の上限に対して、上限以内の辞書語と距離を求める。",
+    "how": "辞書トライをたどりながら帯状の編集距離DPを更新し、復帰できない枝を打ち切る。",
+    "cost": "照会 O((V+1)B+A)",
+    "tags": "approximate dictionary fuzzy lookup bounded levenshtein trie edit distance 近似照合 辞書 編集距離",
+    "statement": "辞書・照会語・編集距離の上限に対して、上限以内の辞書語と距離を求める。",
+    "cost_parts": [
+      {
+        "text": "照会 "
+      },
+      {
+        "text": "O((V+1)B+A)",
+        "tex": "O((V+1)B+A)"
+      }
+    ]
+  },
+  "daily/string/PackedBinaryHamming.hpp": {
+    "problem": "更新可能なビット列の2区間に対して、不一致数・最初の不一致・全不一致位置を求める。",
+    "how": "64ビット窓を揃えてXORを取り、立っているビットを数えるか列挙する。",
+    "cost": "距離 O(ceil(L/64)+1)",
+    "tags": "packed binary hamming mismatch popcount editable bit strings ビット列 区間 ハミング距離 不一致",
+    "statement": "更新可能なビット列の2区間に対して、不一致数・最初の不一致・全不一致位置を求める。",
+    "cost_parts": [
+      {
+        "text": "距離 "
+      },
+      {
+        "text": "O(ceil(L/64)+1)",
+        "tex": "O(\\lceil L/64\\rceil+1)"
+      }
+    ]
+  },
+  "daily/string/PrefixCoverIndex.hpp": {
+    "problem": "固定列に対して、完全な出現を重ねて列全体を覆える接頭辞の長さをすべて求める。",
+    "how": "Z値から有効な開始位置を長さ順に削除し、隣り合う位置の最大間隔を維持する。",
+    "cost": "構築 O(N+1)",
+    "tags": "prefix cover shortest cover string quasiperiodicity 接頭辞 カバー 準周期 覆う",
+    "statement": "固定列に対して、完全な出現を重ねて列全体を覆える接頭辞の長さをすべて求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
+      }
+    ]
+  },
+  "daily/string/PrefixSuffixPairs.hpp": {
+    "problem": "入力順の語の列に対して、各語の接頭辞でも接尾辞でもある以前の語の個数と最初の位置を求める。",
+    "how": "先頭と末尾からの文字を対にしてトライを作り、経路上の登録済み語を集計する。",
+    "cost": "期待 O(L+W+1)",
+    "tags": "prefix suffix pair count border trie 接頭辞 接尾辞 両方 組 個数",
+    "statement": "入力順の語の列に対して、各語の接頭辞でも接尾辞でもある以前の語の個数と最初の位置を求める。",
+    "cost_parts": [
+      {
+        "text": "期待 "
+      },
+      {
+        "text": "O(L+W+1)",
+        "tex": "O(L+W+1)"
+      }
+    ]
+  },
+  "daily/string/RepeatedSubstringProfile.hpp": {
+    "problem": "固定列と出現数の下限に対して、下限以上に出現する最長連続部分列を求める。",
+    "how": "接尾辞配列の隣接LCPを大きい順に連結し、連結成分の大きさで候補を更新する。",
+    "cost": "構築 O(N log(N+1)+1)、照会 O(1)",
+    "tags": "longest repeated substring profile k occurrences suffix LCP 繰り返し 最長部分文字列 出現数",
+    "statement": "固定列と出現数の下限に対して、下限以上に出現する最長連続部分列を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(N+1)+1)",
+        "tex": "O(N\\log(N+1)+1)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/linear-algebra/PolynomialMatrixDeterminant.hpp": {
+    "problem": "多項式を要素とする正方行列に対して、行列式を多項式として求める。",
+    "how": "次数上限を見積もり、行列式の点ごとの評価を有限差分で補間する。",
+    "cost": "時間 O((D+1)(N³+S)+D²)、領域 O(N²+D)。",
+    "tags": "polynomial matrix determinant interpolation transfer matrix 多項式行列 行列式 補間",
+    "statement": "多項式を要素とする正方行列に対して、行列式を多項式として求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((D+1)(N³+S)+D²)",
+        "tex": "O((D+1)(N^3+S)+D^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N²+D)",
+        "tex": "O(N^2+D)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/LowRankFactorization.hpp": {
+    "problem": "行列の独立な元の列を選び、それらを用いて各列を表す低ランク分解を求める。",
+    "how": "列を順に消去し、独立な列の番号と既存列による表現を記録する。",
+    "cost": "時間 O(NM(r+1)+N+M)、領域 O((N+M)(r+1))。",
+    "tags": "low rank factorization rank profile pivot columns rank revealing 低ランク分解 列空間 独立列",
+    "statement": "行列の独立な元の列を選び、それらを用いて各列を表す低ランク分解を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM(r+1)+N+M)",
+        "tex": "O(NM(r+1)+N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((N+M)(r+1))",
+        "tex": "O((N+M)(r+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/SquarefreeCount.hpp": {
+    "problem": "非負整数の上限に対して、平方因子を持たない正整数の個数を求める。",
+    "how": "メビウス変換を小さい約数と大きい約数に分け、Mertens和で後者をまとめる。",
+    "cost": "時間・領域 O(N^(2/5)+1)。",
+    "tags": "count squarefree square-free integer Mobius Mertens 平方因子 平方自由 メビウス",
+    "statement": "非負整数の上限に対して、平方因子を持たない正整数の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N^(2/5)+1)",
+        "tex": "O(N^{2/5}+1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "counting_squarefrees": "verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp"
+    }
+  },
+  "daily/math/SternBrocotPath.hpp": {
+    "problem": "正の分数からStern–Brocot木の圧縮パスを得て、逆変換、祖先、部分木の範囲を求める。",
+    "how": "ユークリッド除法で同じ方向の連続移動をまとめる。辺を逐一展開しない。",
+    "cost": "符号化 O(log(1+min(a,b)))。その他は入力圧縮列の長さに対して線形。",
+    "tags": "Stern-Brocot continued fraction LCA ancestor rational range スターンブロコット木 分数 祖先",
+    "statement": "正の分数からStern–Brocot木の圧縮パスを得て、逆変換、祖先、部分木の範囲を求める。",
+    "cost_parts": [
+      {
+        "text": "符号化 "
+      },
+      {
+        "text": "O(log(1+min(a,b)))",
+        "tex": "O(\\log(1+\\min(a,b)))"
+      },
+      {
+        "text": "。その他は入力圧縮列の長さに対して線形。"
+      }
+    ],
+    "examples": {
+      "stern_brocot_tree": "verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp"
+    }
+  },
+  "daily/algorithm/CombinationIndex.hpp": {
+    "problem": "固定個数の部分集合に対して、最大の異なる要素を優先する順位と逆引きを求める。",
+    "how": "二項係数による組合せ数体系を使い、加算と積の前に上限を確認する。",
+    "cost": "順位 K 回、逆引き O(K log(N+1)) 回の二項係数計算。",
+    "tags": "combinadic colex rank unrank binomial capped subset 組合せ 順位 逆引き 二項係数",
+    "statement": "固定個数の部分集合に対して、最大の異なる要素を優先する順位と逆引きを求める。",
+    "cost_parts": [
+      {
+        "text": "順位 K 回、逆引き "
+      },
+      {
+        "text": "O(K log(N+1))",
+        "tex": "O(K\\log(N+1))"
+      },
+      {
+        "text": " 回の二項係数計算。"
+      }
+    ]
+  },
+  "daily/data-structure/PersistentLiChao.hpp": {
+    "problem": "過去の任意の版に直線や線分を追加し、指定版の指定座標で最小・最大の値と直線IDを求める。",
+    "statement": "過去の任意の版に直線や線分を追加し、指定版の指定座標で最小・最大の値と直線IDを求める。",
+    "how": "座標を登録し、Li Chao 木の変更経路だけを複製する。他の分岐の版は変更しない。",
+    "cost": "直線追加・照会 O(log N)、線分追加 O(log² N)。",
+    "cost_parts": [
+      {
+        "text": "直線追加・照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、線分追加 "
+      },
+      {
+        "text": "O(log² N)",
+        "tex": "O(\\log^2 N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "persistent li chao line segment add min max branch versions cht 永続 Li Chao 直線追加 線分追加 最小値 過去の版から分岐 線のID",
+    "examples": {
+      "line_add_get_min": "verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp"
+    }
+  },
+  "daily/data-structure/DynamicBitVector.hpp": {
+    "problem": "挿入・削除・区間反転のあるビット列に対して、順位・選択を求める。",
+    "statement": "挿入・削除・区間反転のあるビット列に対して、順位・選択を求める。",
+    "how": "暗黙 Treap に各部分列の長さと 1 の数を持つ。削除したノードは再利用する。",
+    "cost": "各照会・更新 期待 O(log N)、領域 O(P)。",
+    "cost_parts": [
+      {
+        "text": "各照会・更新 期待 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(P)",
+        "tex": "O(P)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "dynamic bitvector insert delete flip rank select mutable binary sequence treap 動的 ビット列 rank select 挿入 削除 反転 k番目の1 k番目の0"
+  },
+  "daily/data-structure/MaxSubarrayTree.hpp": {
+    "problem": "点代入と区間符号反転に対して、区間内の最大・最小部分列和とその端点を求める。",
+    "statement": "点代入と区間符号反転に対して、区間内の最大・最小部分列和とその端点を求める。",
+    "how": "最大と最小の前半・後半・部分区間を持つ。符号反転は最大と最小を交換して作用させる。",
+    "cost": "構築・領域 O(N)、更新・照会 O(log N)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新・照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "maximum minimum subarray sum max subarray segtree witness range negate point set 最大部分列和 セグ木 区間符号反転 連続部分区間 端点 復元"
+  },
+  "daily/data-structure/IntervalOverlapIndex.hpp": {
+    "problem": "未登録座標の区間が増減するとき、指定区間と交わる要素を元のID付きで求める。",
+    "statement": "未登録座標の区間が増減するとき、指定区間と交わる要素を元のID付きで求める。",
+    "how": "開始位置順の Treap に部分木の最大右端を持ち、交差しない部分木を枝刈りする。",
+    "cost": "追加・削除 期待 O(log N)、K件の報告 期待 O((K+1) log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "追加・削除 期待 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、K件の報告 期待 "
+      },
+      {
+        "text": "O((K+1) log N)",
+        "tex": "O((K+1)\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "interval overlap index dynamic interval tree report stabbing witness range interval enumeration 区間 交差 重複 予約 衝突 列挙 ID 動的 未登録"
+  },
+  "daily/data-structure/DeletableIndexSet.hpp": {
+    "problem": "削除だけがある添字集合に対して、残っている前後の位置と範囲内の削除対象を求める。",
+    "statement": "削除だけがある添字集合に対して、残っている前後の位置と範囲内の削除対象を求める。",
+    "how": "削除済みの連続区間を Union-Find でつなぎ、既に消えた位置をまとめて飛ばす。",
+    "cost": "構築・領域 O(N)、単点 償却 O(α(N))、K件追加削除の範囲 償却 O((K+1)α(N))。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、単点 償却 "
+      },
+      {
+        "text": "O(α(N))",
+        "tex": "O(\\alpha(N))"
+      },
+      {
+        "text": "、K件追加削除の範囲 償却 "
+      },
+      {
+        "text": "O((K+1)α(N))",
+        "tex": "O((K+1)\\alpha(N))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "delete only successor predecessor disjoint set skip removed range erase next unprocessed 単調削除 連続スキップ 次の未処理位置 前後添字 範囲を一度だけ処理"
+  },
+  "daily/graph/DisjointDirectedPaths.hpp": {
+    "problem": "有向多重グラフと異なる二つの端点に対し、始点から終点への互いに辺素または内部頂点素なパスを最大本数求める。",
+    "statement": "有向多重グラフと異なる二つの端点に対し、始点から終点への互いに辺素または内部頂点素なパスを最大本数求める。",
+    "how": "単位容量の最大流と、内部頂点容量に必要な頂点分割で最大パス数を得て、流量から実際の経路を復元する。",
+    "search_how": "同じ道路や中継地点を共用しない配送経路を最大本数求め、全経路を止める最小資源の集合も求める。",
+    "cost": "時間 O(N^2(N+M))、領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^2(N+M))",
+        "tex": "O(N^2(N+M))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "tags": "辺素パス 頂点素パス 経路復元 頂点分割 edge-disjoint paths vertex-disjoint paths"
+  },
+  "daily/graph/GraphGameRetrograde.hpp": {
+    "problem": "有向グラフ上で交互に現在頂点を行き先へ移すゲームに対し、各開始頂点から手番側が勝ち・負け・引き分けのいずれかを求める。",
+    "statement": "有向グラフ上で交互に現在頂点を行き先へ移すゲームに対し、各開始頂点から手番側が勝ち・負け・引き分けのいずれかを求める。",
+    "how": "終局の負けを起点に、勝ちと負けを逆辺で伝播する。未確定の頂点は引き分け。",
+    "search_how": "手を往復できるボードゲームで、開始マスごとに先手が勝てるか、最短で何手か、引き分けなら維持する手を求める。",
+    "cost": "時間 O(N+M)、領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "tags": "後退解析 勝敗 引き分け 手数 retrograde analysis graph game remoteness"
+  },
+  "daily/tree/OfflineTreePathMo.hpp": {
+    "problem": "無向の森と頂点対の質問列に対し、二頂点を結ぶパスの頂点集合を一括処理し、色の種類数などの集計を求める。",
+    "statement": "無向の森と頂点対の質問列に対し、二頂点を結ぶパスの頂点集合を一括処理し、色の種類数などの集計を求める。",
+    "how": "入場・退場の二重オイラー列の区間を Mo 順序で移動し、奇数回だけ出現する頂点をパス集合として保つ。",
+    "search_how": "木に色が付いている。二地点の道に何種類の色が現れるか、または各色の出現回数から得られる得点を一括で求める。",
+    "cost": "時間 O(N log(N+2)+Q log(N+Q+2)+(N+Q) sqrt(N+1))、領域 O(N log(N+2)+Q)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+2)+Q log(N+Q+2)+(N+Q) sqrt(N+1))",
+        "tex": "O(N\\log(N+2)+Q\\log(N+Q+2)+(N+Q)\\sqrt{N+1})"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N log(N+2)+Q)",
+        "tex": "O(N\\log(N+2)+Q)"
+      }
+    ],
+    "tags": "木上Mo パス異色数 オイラー巡回 tree Mo path distinct offline toggle"
+  },
+  "daily/tree/AncestorClosedKnapsack.hpp": {
+    "problem": "親のある品物はその親を同時に選ぶという制約の下で、指定の総重さに対する最大価値と選んだ品物を求める。",
+    "statement": "親のある品物はその親を同時に選ぶという制約の下で、指定の総重さに対する最大価値と選んだ品物を求める。",
+    "how": "前順走査の位置と残容量で DP を行い、親を選ばないときは部分木全体を飛ばす。",
+    "search_how": "機能には親となる前提機能がある。開発工数予算の下で価値を最大にする機能集合を求める。",
+    "cost": "構築 O((N+1)(W+1))、復元 O(N)",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O((N+1)(W+1))",
+        "tex": "O((N+1)(W+1))"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "tags": "依存ナップサック 祖先閉包 木DP prerequisite knapsack tree knapsack head-tail DP"
+  },
+  "daily/graph/TournamentHamiltonian.hpp": {
+    "problem": "異なる各二頂点間にちょうど一方向の辺を持つトーナメントに対し、全頂点を一度ずつ通る有向路や閉路を求める。",
+    "statement": "異なる各二頂点間にちょうど一方向の辺を持つトーナメントに対し、全頂点を一度ずつ通る有向路や閉路を求める。",
+    "how": "向きの照会を二分探索に使って路を作り、トーナメントの性質を利用して閉路を延長する。",
+    "search_how": "総当たり戦の勝敗表に対し、隣同士で前の選手が後ろの選手に勝つ並びと、最後の選手も最初に勝つ環状順序を求める。",
+    "cost": "路 O(N^2)、閉路 O(N^3)",
+    "cost_parts": [
+      {
+        "text": "路 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、閉路 "
+      },
+      {
+        "text": "O(N^3)",
+        "tex": "O(N^3)"
+      }
+    ],
+    "tags": "トーナメント 全頂点路 全頂点閉路 tournament Hamiltonian path Hamiltonian cycle"
   }
 }

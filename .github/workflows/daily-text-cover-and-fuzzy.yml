@@ -1,0 +1,46 @@
+name: Daily covers and fuzzy text lookup
+on:
+  pull_request:
+    paths:
+      - "daily/string/ApproximateDictionary.hpp"
+      - "daily/string/PackedBinaryHamming.hpp"
+      - "daily/string/PrefixCoverIndex.hpp"
+      - "daily/string/PrefixSuffixPairs.hpp"
+      - "daily/string/RepeatedSubstringProfile.hpp"
+      - "daily/string/SuffixIndex.hpp"
+      - "daily/string/ZAlgorithm.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "docs/string/ApproximateDictionary.md"
+      - "docs/string/PackedBinaryHamming.md"
+      - "docs/string/PrefixCoverIndex.md"
+      - "docs/string/PrefixSuffixPairs.md"
+      - "docs/string/RepeatedSubstringProfile.md"
+      - "tests/daily_text_cover_and_fuzzy.cpp"
+      - ".github/workflows/daily-text-cover-and-fuzzy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_text_cover_and_fuzzy.cpp -o /tmp/daily-text-cover-and-fuzzy
+          /tmp/daily-text-cover-and-fuzzy
+          for h in ApproximateDictionary PackedBinaryHamming PrefixCoverIndex PrefixSuffixPairs RepeatedSubstringProfile; do
+            printf '#include "daily/string/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/string/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done

@@ -1,0 +1,25 @@
+name: Daily profiles and bounded partitions
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-profiles-and-bounded-partitions.yml'
+      - 'daily/dp/GridIndependentSets.hpp'
+      - 'daily/dp/MinSumOfSegmentMaxima.hpp'
+      - 'daily/data-structure/LazySegmentTree.hpp'
+      - 'daily/optimization/IdenticalMachineMakespan.hpp'
+      - 'daily/optimization/ParallelUnitJobSchedule.hpp'
+      - 'tests/daily_profiles_and_bounded_partitions.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_profiles_and_bounded_partitions.cpp -o /tmp/profiles-bounded-partitions
+          /tmp/profiles-bounded-partitions
