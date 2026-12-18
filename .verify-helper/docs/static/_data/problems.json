@@ -18054,5 +18054,318 @@
         "text": "。"
       }
     ]
+  },
+  "daily/data-structure/DynamicFrequencySpectrum.hpp": {
+    "problem": "多重集合の出現数が変化したとき、最頻値や、指定した頻度以上の異なる値の個数・頻度順位を求める。",
+    "how": "set_frequency、add、erase で個数を変更する。mode、count_at_least、kth_frequency、h_index で分布を照会する。",
+    "cost": "更新 O(1+log(C+1)+log(D+1))、最頻値 O(1)",
+    "tags": "頻度の分布 頻度の頻度 出現回数がk以上の種類数 動的最頻値 同値ペア 頻度二乗和 H-index Mo frequency of frequencies dynamic mode histogram distinct threshold",
+    "summary": "多重集合の出現数が変化したとき、最頻値や、指定した頻度以上の異なる値の個数・頻度順位を求める。",
+    "given": [
+      "値の追加・削除・出現数変更を受ける多重集合と、総出現数の上限。"
+    ],
+    "find": [
+      "最頻値、閾値別の種類数、頻度順位、同値ペアや H-index。"
+    ],
+    "constraints": [
+      "頻度 0 の値は数えない。C は上限、D は現在の値の種類数。"
+    ],
+    "statement": "多重集合の出現数が変化したとき、最頻値や、指定した頻度以上の異なる値の個数・頻度順位を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(1+log(C+1)+log(D+1))",
+        "tex": "\\mathrm{O}(1+\\log(C+1)+\\log(D+1))"
+      },
+      {
+        "text": "、最頻値 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/geometry/ManhattanDistancePairs.hpp": {
+    "problem": "固定した平面上の整数点に対して、マンハッタン距離が指定値以下の点対数、または距離の指定順位の値を求める。",
+    "statement": "固定した平面上の整数点に対して、マンハッタン距離が指定値以下の点対数、または距離の指定順位の値を求める。",
+    "how": "45度回転に相当する座標変換で最大座標差に直し、走査と Fenwick 木で数える。第 K 距離は二分探索する。",
+    "search_how": "2地点間の L1 距離が一定以下の組をすべて列挙せずに数え、距離の中央値や K 番目を求める。",
+    "tags": "マンハッタン距離 点対数 K番目 距離 順位 L1 Manhattan distance pair counting kth order statistic",
+    "cost": "閾値照会 O(N log N)、順位選択 O((B+1)N log N)。",
+    "cost_parts": [
+      {
+        "text": "閾値照会 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、順位選択 "
+      },
+      {
+        "text": "O((B+1)N log N)",
+        "tex": "O((B+1)N\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/DynamicTreeRadiusCount.hpp": {
+    "problem": "単位長の森上で頂点の有効・無効が切り替わる。指定頂点からある距離範囲にある有効頂点数、または距離順で指定順位の距離を求める。",
+    "statement": "単位長の森上で頂点の有効・無効が切り替わる。指定頂点からある距離範囲にある有効頂点数、または距離順で指定順位の距離を求める。",
+    "how": "重心とその枝ごとに距離ヒストグラムを Fenwick 木で持ち、問い合わせ元と同じ枝の個数を引く。距離に対する個数の単調性を使って順位を二分探索する。",
+    "search_how": "開閉する施設がある木状の道路網で、一定距離内で営業中の施設数と、近い方から指定番目の施設までの距離を求める。",
+    "tags": "木の半径 有効頂点数 距離区間 第k近傍 動的重心分解 tree radius count active nodes distance range kth nearest tree centroid Fenwick",
+    "cost": "構築・領域 O(Nlog(N+2))、状態更新・個数 O(log^2(N+2))、順位 O(log^3(N+2))。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "、状態更新・個数 "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "、順位 "
+      },
+      {
+        "text": "O(log^3(N+2))",
+        "tex": "O(\\log^3(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/CircularMaximinSpacing.hpp": {
+    "problem": "円周上の候補点から K 個を選び、最後から最初までを含む隣接間隔の最小値を最大化する。",
+    "statement": "円周上の候補点から K 個を選び、最後から最初までを含む隣接間隔の最小値を最大化する。",
+    "how": "最小間隔を二分探索し、貪欲な次点への辺の逆向き木で全始点の固定深さ祖先を求める。",
+    "search_how": "円形のトラック上に拠点を K 個設け、最も近い拠点同士の円周方向の間隔を広げる。",
+    "tags": "円周 最大最小距離 間隔 最大化 circular maximin spacing aggressive cows circle greedy fixed ancestor",
+    "cost": "構築 O(N log N)、照会 O((B+1)N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O((B+1)N)",
+        "tex": "O((B+1)N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/ClampedWalkIndex.hpp": {
+    "problem": "上下限付きの加減算操作列を点更新しながら、区間の操作後の状態や、出力条件を満たす初期状態の範囲を求める。",
+    "how": "set で操作を変え、query で区間の写像を取り出す。apply で最終値、preimage で許容初期値の閉区間を取得する。",
+    "cost": "区間取得・更新 O(1+log(N+1))、写像の適用・逆像 O(1)",
+    "tags": "飽和加減算 上下限付き合成 クランプ 電池残量 在庫 容量 フィルター 逆像 最終状態 ABC196 E clamped walk bounded shift add subtract clamp range composition preimage",
+    "summary": "上下限付きの加減算操作列を点更新しながら、区間の操作後の状態や、出力条件を満たす初期状態の範囲を求める。",
+    "given": [
+      "状態の全体容量、増減と上下限による操作列、点変更・区間照会。"
+    ],
+    "find": [
+      "適用後の状態、出力範囲、または目標範囲を得る初期状態の閉区間。"
+    ],
+    "constraints": [
+      "状態は 0 以上、容量は uint64_t。操作順は左から右。"
+    ],
+    "statement": "上下限付きの加減算操作列を点更新しながら、区間の操作後の状態や、出力条件を満たす初期状態の範囲を求める。",
+    "cost_parts": [
+      {
+        "text": "区間取得・更新 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "\\mathrm{O}(1+\\log(N+1))"
+      },
+      {
+        "text": "、写像の適用・逆像 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/math/SegmentedMultiplicativeValues.hpp": {
+    "problem": "正整数の区間 [L,R] と素数冪での関数値が与えられる。区間内の各整数に対する素因数分解や乗法的関数の値を求める。",
+    "statement": "正整数の区間 [L,R] と素数冪での関数値が与えられる。区間内の各整数に対する素因数分解や乗法的関数の値を求める。",
+    "how": "小さな素数の倍数を区間内だけ走査し、残った素因数を最後に取り出す。",
+    "search_how": "大きな整数から始まる短い区間の Euler φ や Möbius μ を、先頭の整数から全て列挙せずに求める。",
+    "tags": "segmented factor sieve multiplicative function totient mobius divisor count interval 区間篩 素因数分解 乗法的関数",
+    "cost": "前処理 O(B log log(B+3))、照会 O(W+π(sqrt R)+F)、照会の追加領域 O(W)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(B log log(B+3))",
+        "tex": "O(B\\log\\log(B+3))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(W+π(sqrt R)+F)",
+        "tex": "O(W+\\pi(\\sqrt R)+F)"
+      },
+      {
+        "text": "、照会の追加領域 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/ArithmeticSubsequenceCounts.hpp": {
+    "problem": "符号付き整数列が与えられる。取り出す位置を区別し、各長さの等差部分列の個数を求める。",
+    "statement": "符号付き整数列が与えられる。取り出す位置を区別し、各長さの等差部分列の個数を求める。",
+    "how": "差が等しい添字対をまとめ、終点と長さで DP を行う。",
+    "search_how": "数値の増減幅が一定となる飛び飛びの観測時点の選び方を、長さ別に集計する。",
+    "tags": "arithmetic progression subsequence count by length difference 等差部分列 公差 部分列 長さ別",
+    "cost": "時間 O(n³)、領域 O(n²)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n³)",
+        "tex": "O(n^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      }
+    ]
+  },
+  "daily/dp/WeightedNoncrossingMatching.hpp": {
+    "problem": "順序付きの点列と許された組の重みが与えられる。弧が交差しないマッチングで重み和を最適化する。",
+    "statement": "順序付きの点列と許された組の重みが与えられる。弧が交差しないマッチングで重み和を最適化する。",
+    "how": "区間の左端を取り除くか、相手との弧で内側と右側の区間に分ける。",
+    "search_how": "列から隣接する二要素を順次取り除くとき、取り除く組のコストの合計を最小にする。",
+    "tags": "noncrossing matching RNA interval DP weighted planar perfect matching 非交差 区間DP マッチング 復元",
+    "cost": "時間 O(n³)、領域 O(n²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n³)",
+        "tex": "O(n^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/GaussLattice2D.hpp": {
+    "problem": "一次独立な二つの整数ベクトルで生成される格子が与えられる。非零の最短ベクトル、または指定点から最も近い格子点を求める。",
+    "statement": "一次独立な二つの整数ベクトルで生成される格子が与えられる。非零の最短ベクトル、または指定点から最も近い格子点を求める。",
+    "how": "Gauss 簡約で短い基底を作り、最近点の第二係数を射影の両隣に絞る。",
+    "search_how": "斜めの周期格子を最短の方向で表し直し、入力座標を最も近い格子点へ丸める。",
+    "tags": "Gauss Lagrange lattice basis reduction CVP SVP closest vector shortest vector 格子基底 簡約 最近点",
+    "cost": "構築は各 Gauss 簡約ステップで定数回、最近点照会も定数回の整数算術。",
+    "cost_parts": [
+      {
+        "text": "構築は各 Gauss 簡約ステップで定数回、最近点照会も定数回の整数算術。"
+      }
+    ]
+  },
+  "daily/graph/MinimumCycleBasis.hpp": {
+    "problem": "非負重み付き無向多重グラフが与えられる。辺集合の排他的論理和で全閉路を表せる独立な単純閉路の組のうち、重みの総和が最小のものを求める。",
+    "statement": "非負重み付き無向多重グラフが与えられる。辺集合の排他的論理和で全閉路を表せる独立な単純閉路の組のうち、重みの総和が最小のものを求める。",
+    "how": "全域森外の辺を閉路空間の座標として、選択済み閉路と直交する支持ベクトルを管理する。支持との内積が奇数になる最短閉路を、偶奇で頂点を二層に分けた最短路から求める。",
+    "search_how": "配線網の任意の閉ループを、合計長さの短い独立ループの組から合成できるようにする。",
+    "tags": "最小サイクル基底 閉路空間 偶部分グラフ de Pina minimum cycle basis cycle space shortest odd cycle support vector",
+    "cost": "時間 O(N+M+RN(N+M)log(N+M+2)+R^2 B)、領域 O(N+M+RB+RN)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+RN(N+M)log(N+M+2)+R^2 B)",
+        "tex": "O(N+M+RN(N+M)\\log(N+M+2)+R^2 B)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+RB+RN)",
+        "tex": "O(N+M+RB+RN)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/PalindromeRangeCounts.hpp": {
+    "problem": "固定列と複数の区間に対して、各区間内に完全に収まる非空の回文連続部分列を位置ごとに数える。",
+    "statement": "固定列と複数の区間に対して、各区間内に完全に収まる非空の回文連続部分列を位置ごとに数える。",
+    "how": "Manacher の完全な半径和から、左右境界で切り落とされる分を Fenwick 木とバケット走査で引く。",
+    "search_how": "文字列中の指定範囲にある回文を、同じ内容や重なる出現も含めて区間ごとに数える。",
+    "tags": "回文 区間照会 部分文字列 個数 Manacher palindrome occurrence count range queries CF245H",
+    "cost": "時間 O((N+Q) log(N+2))、領域 O(N+Q)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+Q) log(N+2))",
+        "tex": "O((N+Q)\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

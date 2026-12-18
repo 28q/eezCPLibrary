@@ -1,0 +1,32 @@
+name: Daily dynamic tree radius count
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/DynamicTreeRadiusCount.hpp'
+      - 'daily/tree/CentroidDecomposition.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'docs/tree/DynamicTreeRadiusCount.md'
+      - 'tests/daily_dynamic_tree_radius_count.cpp'
+      - '.github/workflows/daily-dynamic-tree-radius-count.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_dynamic_tree_radius_count.cpp -o /tmp/tree-radius-count
+          /tmp/tree-radius-count
+          printf '#include "daily/tree/DynamicTreeRadiusCount.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/DynamicTreeRadiusCount.md >/tmp/tree-radius-count-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-radius-count-example.cpp -o /tmp/tree-radius-count-example
+          /tmp/tree-radius-count-example
