@@ -1,0 +1,44 @@
+name: Daily solid and visibility geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/CircleIntersection.hpp"
+      - "daily/geometry/SimplePolygon.hpp"
+      - "daily/geometry/Geometry3D.hpp"
+      - "daily/geometry/DiskUnionMeasure.hpp"
+      - "daily/geometry/SphereIntersections.hpp"
+      - "daily/geometry/PolygonVisibilityPath.hpp"
+      - "daily/geometry/SphericalPolygonMeasure.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "docs/geometry/DiskUnionMeasure.md"
+      - "docs/geometry/SphereIntersections.md"
+      - "docs/geometry/PolygonVisibilityPath.md"
+      - "docs/geometry/SphericalPolygonMeasure.md"
+      - "tests/daily_solid_and_visibility.cpp"
+      - ".github/workflows/daily-solid-and-visibility.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in DiskUnionMeasure SphereIntersections PolygonVisibilityPath SphericalPolygonMeasure; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_solid_and_visibility.cpp -o /tmp/daily-solid-and-visibility
+          /tmp/daily-solid-and-visibility

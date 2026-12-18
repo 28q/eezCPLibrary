@@ -1,0 +1,43 @@
+name: Daily grammar and bounded pattern packing
+on:
+  pull_request:
+    paths:
+      - "daily/string/GappedPattern.hpp"
+      - "daily/string/GrammarPatternOccurrences.hpp"
+      - "daily/string/PeriodicWordComparison.hpp"
+      - "daily/string/WeightedPatternPacking.hpp"
+      - "daily/string/AhoCorasick.hpp"
+      - "daily/string/PrefixFunction.hpp"
+      - "docs/string/GappedPattern.md"
+      - "docs/string/GrammarPatternOccurrences.md"
+      - "docs/string/PeriodicWordComparison.md"
+      - "docs/string/WeightedPatternPacking.md"
+      - "tests/daily_text_grammar_and_packing.cpp"
+      - ".github/workflows/daily-text-grammar-and-packing.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_text_grammar_and_packing.cpp -o /tmp/daily-text-grammar-and-packing
+          /tmp/daily-text-grammar-and-packing
+          for h in GappedPattern GrammarPatternOccurrences PeriodicWordComparison WeightedPatternPacking; do
+            printf '#include "daily/string/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/string/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done

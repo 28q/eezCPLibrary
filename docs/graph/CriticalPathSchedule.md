@@ -1,0 +1,33 @@
+---
+title: 先行制約の工程計画とクリティカルパス
+documentation_of: ../../daily/graph/CriticalPathSchedule.hpp
+---
+
+作業時間・解禁時刻のある作業と先行制約に対し、最短完了時刻、各作業を開始できる最早・最遅時刻、およびクリティカルパスを求める。
+
+作業員数などの同時実行制限はない。各先行制約は前の作業が終わってから次の作業までに必要な待ち時間を指定する。時刻は非負の符号なし64ビット。先行制約の閉路は入力エラー。
+
+## 問題例
+
+各工程に所要時間と依存関係がある。プロジェクトの最短納期、遅れると納期が遅れる工程、および各工程の余裕を調べる。
+
+## API
+
+`critical_path_schedule(tasks, edges)`。作業は `PrecedenceTask{duration,release}`、制約は `PrecedenceLag{before,after,lag}`。
+- `makespan`: 全作業を終える最短時刻。
+- `earliest,latest,slack`: 最早開始、同じ完了時刻を守る最遅開始、その差。
+- `critical_path`: 最短完了時刻を決めている解禁・先行制約を辿った作業列。
+
+## 計算量
+
+時間・領域 $O(N+M)$。トポロジカル順に最早開始を、逆順に最遅開始を計算する。前を選んだ情報から一つのクリティカルパスを復元できる。
+
+```cpp
+#include "daily/graph/CriticalPathSchedule.hpp"
+int main() {
+    std::vector<eez::daily::PrecedenceTask> t={ {4,2},{5,0} };
+    std::vector<eez::daily::PrecedenceLag> e={ {0,1,1} };
+    auto a=eez::daily::critical_path_schedule(t,e);
+    return !(a.makespan==12 && a.earliest[1]==7 && a.slack[0]==0);
+}
+```

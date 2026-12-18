@@ -1,0 +1,28 @@
+name: Daily distinct queries and immutable snapshots
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OfflineDynamicDistinctCount.hpp'
+      - 'daily/data-structure/PersistentArray.hpp'
+      - 'daily/data-structure/RangeModuloSum.hpp'
+      - 'daily/data-structure/RegisteredFenwick2D.hpp'
+      - 'daily/data-structure/StaticRangeXorBasis.hpp'
+      - 'tests/daily_distinct_modulo_snapshots.cpp'
+      - '.github/workflows/daily-distinct-modulo-snapshots.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test mutable counts, range XOR and snapshots
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_distinct_modulo_snapshots.cpp -o /tmp/daily-distinct
+          /tmp/daily-distinct
