@@ -16675,5 +16675,365 @@
         "text": "。"
       }
     ]
+  },
+  "daily/tree/WeightedForestDomination.hpp": {
+    "problem": "各頂点の選択費用と、被覆が必要な頂点、選択を強制・禁止する頂点が与えられる。指定頂点が選択済みかその隣にあるようにし、総費用を最小化する。",
+    "statement": "各頂点の選択費用と、被覆が必要な頂点、選択を強制・禁止する頂点が与えられる。指定頂点が選択済みかその隣にあるようにし、総費用を最小化する。",
+    "how": "根を選ぶ状態、根の条件を部分木の中で満たす状態、根の被覆を親に委ねる状態を比較する。対応する子の状態から選んだ頂点を復元する。",
+    "search_how": "拠点の設置費用と設置可否が異なる木状の道路網で、各指定集落の場所か隣に拠点を置く最小費用を求める。",
+    "tags": "木の重み付き支配集合 最小費用 拠点設置 強制選択 forbidden vertices weighted dominating set forest partial domination",
+    "cost": "時間 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/EulerianNumbers.hpp": {
+    "problem": "順列の長さ n が与えられる。隣接する値が減少する位置の個数がちょうど k の順列を、すべての k について数える。",
+    "statement": "順列の長さ n が与えられる。隣接する値が減少する位置の個数がちょうど k の順列を、すべての k について数える。",
+    "how": "最大要素の挿入による漸化式、または交代符号の二項係数と累乗列の畳み込みを使う。",
+    "search_how": "位置までは指定せず、上がり下がりのうち下降が指定の回数起きる並び替えの方法を数える。",
+    "tags": "Eulerian number permutation descent count descents distribution 順列 下降数 オイラー数",
+    "cost": "漸化式版は時間 O(n²)、畳み込み版は O(n log n+M(n))。追加領域 O(n) と畳み込みの領域。",
+    "cost_parts": [
+      {
+        "text": "漸化式版は時間 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "、畳み込み版は "
+      },
+      {
+        "text": "O(n log n+M(n))",
+        "tex": "O(n\\log n+M(n))"
+      },
+      {
+        "text": "。追加領域 "
+      },
+      {
+        "text": "O(n)",
+        "tex": "O(n)"
+      },
+      {
+        "text": " と畳み込みの領域。"
+      }
+    ]
+  },
+  "daily/math/PartialBellPolynomials.hpp": {
+    "problem": "区別できる n 個の要素と大きさごとのブロック重みが与えられる。ちょうど k ブロックに分割したときの重み積の和を求める。",
+    "statement": "区別できる n 個の要素と大きさごとのブロック重みが与えられる。ちょうど k ブロックに分割したときの重み積の和を求める。",
+    "how": "代表元を含むブロックを選ぶ漸化式、または指数型母関数の冪を使う。",
+    "search_how": "チームの大きさによってチーム内の構成が変わるとき、グループ数も固定して全体の構成を数える。",
+    "tags": "partial exponential Bell polynomial labelled partitions Stirling exact blocks 集合分割 ブロック 重み付き数え上げ",
+    "cost": "表は時間 O((N+1)(K+1)(min(N,S)+1))、領域 O((N+1)(K+1))。列は時間 O(M(N)+N)、追加領域 O(N) と畳み込み領域。",
+    "cost_parts": [
+      {
+        "text": "表は時間 "
+      },
+      {
+        "text": "O((N+1)(K+1)(min(N,S)+1))",
+        "tex": "O((N+1)(K+1)(\\min(N,S)+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((N+1)(K+1))",
+        "tex": "O((N+1)(K+1))"
+      },
+      {
+        "text": "。列は時間 "
+      },
+      {
+        "text": "O(M(N)+N)",
+        "tex": "O(M(N)+N)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " と畳み込み領域。"
+      }
+    ],
+    "examples": {
+      "stirling_number_of_the_second_kind_fixed_k": "verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp"
+    }
+  },
+  "daily/linear-algebra/SemiringPowerSums.hpp": {
+    "problem": "半環の要素 A と非負整数 n が与えられる。A^n、Σ(i<n) A^i、Σ(i<n) i A^i を求める。",
+    "statement": "半環の要素 A と非負整数 n が与えられる。A^n、Σ(i<n) A^i、Σ(i<n) i A^i を求める。",
+    "how": "二進累乗のブロックを連結し、後半の添字をずらした分も加える。",
+    "search_how": "遷移行列から、長さが一定未満の歩道の総数と、その長さの総和を同時に求める。",
+    "tags": "semiring matrix power sum geometric series walk count length moment 半環 行列累乗 等比和 長さ付き",
+    "cost": "半環の乗算 O(log(n+2)) 回。scale を省略したときは加算 O(log²(n+2)) 回。領域は半環要素の定数個。",
+    "cost_parts": [
+      {
+        "text": "半環の乗算 "
+      },
+      {
+        "text": "O(log(n+2))",
+        "tex": "O(\\log(n+2))"
+      },
+      {
+        "text": " 回。scale を省略したときは加算 "
+      },
+      {
+        "text": "O(log²(n+2))",
+        "tex": "O(\\log^2(n+2))"
+      },
+      {
+        "text": " 回。領域は半環要素の定数個。"
+      }
+    ]
+  },
+  "daily/linear-algebra/PreconditionedConjugateGradient.hpp": {
+    "problem": "実対称正定値行列のベクトル積と右辺 b が与えられる。連立一次方程式 Ax=b の近似解を求める。",
+    "statement": "実対称正定値行列のベクトル積と右辺 b が与えられる。連立一次方程式 Ax=b の近似解を求める。",
+    "how": "前処理した残差から共役方向を作り、行列を陽に構築せず反復する。",
+    "search_how": "隣接頂点だけと相互作用する大規模な対称系を、疎行列積や関数呼び出しだけで解く。",
+    "tags": "preconditioned conjugate gradient matrix free SPD iterative solve residual 疎連立方程式 共役勾配 前処理",
+    "cost": "時間 O((I+1)(N+C+P))、追加領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((I+1)(N+C+P))",
+        "tex": "O((I+1)(N+C+P))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/RetroactivePriorityQueue.hpp": {
+    "problem": "優先度付きキューの過去の追加や最小削除を書き換え、すべての操作の後に残る個数と最優先の要素を求める。",
+    "how": "insert_push、insert_pop、erase で固定時刻の履歴を編集し、top、size、survives で最後の状態を照会する。",
+    "cost": "各履歴編集 O(1+log(N+1))、最後の状態の照会 O(1)",
+    "tags": "部分遡及 優先度付きキュー 過去のヒープを編集 過去の削除取り消し 最小値 取り出し 時系列 partially retroactive priority queue delete-min editable history bridge",
+    "summary": "優先度付きキューの過去の追加や最小削除を書き換え、すべての操作の後に残る個数と最優先の要素を求める。",
+    "given": [
+      "固定した時刻枠と、値の push・最優先値の pop を追加・削除する編集。"
+    ],
+    "find": [
+      "最後に残る要素数と先頭の値、または指定した push が最後まで残るか。"
+    ],
+    "constraints": [
+      "過去の任意時点の中身は照会しない。空に対する pop が発生する編集は変更なし。"
+    ],
+    "statement": "優先度付きキューの過去の追加や最小削除を書き換え、すべての操作の後に残る個数と最優先の要素を求める。",
+    "cost_parts": [
+      {
+        "text": "各履歴編集 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "\\mathrm{O}(1+\\log(N+1))"
+      },
+      {
+        "text": "、最後の状態の照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/geometry/PointMultisetCongruence.hpp": {
+    "problem": "平面上の2つの整数点列が、順序を無視し、回転と平行移動によって一致するかを判定する。鏡映を許す場合にも対応する。",
+    "statement": "平面上の2つの整数点列が、順序を無視し、回転と平行移動によって一致するかを判定する。鏡映を許す場合にも対応する。",
+    "how": "直径を取る2点を基準に、残りの点を内積・外積・多重度の組へ写し、整列して一致を判定する。",
+    "search_how": "点の入力順が違う2つの図形が、回転や移動で重なるかを整数演算だけで判定する。",
+    "tags": "点集合 合同判定 回転 平行移動 鏡映 ABC207 D congruence exact integer rigid point set rotation reflection",
+    "cost": "時間 O(N log N + U² log(U+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + U² log(U+1))",
+        "tex": "O(N\\log N+U^2\\log(U+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/ForestListEdgeColoring.hpp": {
+    "problem": "無向森と各辺で使える色のリストが与えられる。同じ頂点に接する辺の色がすべて異なるように、各辺の色を求める。",
+    "statement": "無向森と各辺で使える色のリストが与えられる。同じ頂点に接する辺の色がすべて異なるように、各辺の色を求める。",
+    "how": "各頂点で子辺を色へ割り当てる二部マッチングを解く。未使用色からの交互路で、親辺に譲れる色を一度の走査で求める。",
+    "search_how": "木状の配線で各区間が使える周波数が異なるとき、同じ中継点に集まる配線の周波数が重ならないように割り当てる。",
+    "tags": "木 辺リスト彩色 候補色 周波数割当 二部マッチング 交互路 tree list edge coloring allowed colors forest constrained edge coloring",
+    "cost": "時間 O((N+L)(log(L+2)+sqrt(D+1)))、領域 O(N+L)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+L)(log(L+2)+sqrt(D+1)))",
+        "tex": "O((N+L)(\\log(L+2)+\\sqrt{D+1}))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+L)",
+        "tex": "O(N+L)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/ReferenceSubstringCover.hpp": {
+    "problem": "参照列の任意の連続部分列を使って、対象列を表す最小個数の分割を求める。各部分を逆順で使用できる場合にも対応する。",
+    "statement": "参照列の任意の連続部分列を使って、対象列を表す最小個数の分割を求める。各部分を逆順で使用できる場合にも対応する。",
+    "how": "接尾辞配列上の一致区間を1バイトずつ狭め、使える最長の参照片を貪欲に選んで分割を復元する。",
+    "search_how": "何度でもコピーできる参照文書から連続した区間を切り出し、最少の断片で新しい文字列を組み立てる。",
+    "tags": "部分文字列 最小分割 逆順 連結 接尾辞配列 CF615C running track reference substring cover greedy segmentation",
+    "cost": "構築 O(D log D)、対象の照会 O(M log D)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(D log D)",
+        "tex": "O(D\\log D)"
+      },
+      {
+        "text": "、対象の照会 "
+      },
+      {
+        "text": "O(M log D)",
+        "tex": "O(M\\log D)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicArithmeticSubarrays.hpp": {
+    "problem": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
+    "how": "set で点代入、query は等差部分配列の個数と最長の半開区間を返す。隣接差が等しいランを管理する。",
+    "cost": "更新・区間照会 O(1+log(N+1))、領域 O(N)",
+    "tags": "等差部分配列 等差数列の個数 最長の等差区間 点更新 連続部分列 隣接差 ABC369 C count arithmetic subarrays dynamic arithmetic progression contiguous longest difference runs",
+    "summary": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
+    "given": [
+      "符号付き64ビット整数列、点代入と区間照会。"
+    ],
+    "find": [
+      "照会範囲内の等差部分配列の総数と、同じ長さなら最左の最長区間。"
+    ],
+    "constraints": [
+      "非空の連続部分配列を数える。長さ1と2も対象。符号付き64ビットを超える差も正確に比較する。"
+    ],
+    "statement": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・区間照会 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "\\mathrm{O}(1+\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/graph/UniformSpanningForest.hpp": {
+    "problem": "無向多重グラフが与えられる。各連結成分の辺 ID 付き全域木を、それぞれ一様に選んで全域森を求める。",
+    "statement": "無向多重グラフが与えられる。各連結成分の辺 ID 付き全域木を、それぞれ一様に選んで全域森を求める。",
+    "how": "Wilson 法で、すでに張った木に達するまでランダムウォークし、ループを消去した道を木へ加える。木そのものの成分には乱数を使わない。",
+    "search_how": "平行辺を区別したネットワークから、全域木を偏りなくサンプリングする。連結でなければ各連結成分を別に処理する。",
+    "tags": "一様全域木 無向多重グラフ 乱択 サンプリング Wilson loop erased random walk uniform spanning tree random spanning forest",
+    "cost": "時間 O(N+M+S)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+S)",
+        "tex": "O(N+M+S)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/PalindromeAdjacentSwaps.hpp": {
+    "problem": "バイト列または整数列に対して、隣接する要素の交換で回文にするための最小回数と、その回文を求める。",
+    "statement": "バイト列または整数列に対して、隣接する要素の交換で回文にするための最小回数と、その回文を求める。",
+    "how": "同じ値の両端から対を作り、左の元添字が小さい対から外側に配置する。結果の元添字の転倒数が交換の最小回数となる。",
+    "search_how": "並びを隣同士の入れ替えだけで左右対称にする最小の操作回数と完成形を求める。",
+    "tags": "回文化 隣接交換 最小交換 転倒数 palindrome minimum adjacent swaps inversion LeetCode 2193",
+    "cost": "時間 O(N log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

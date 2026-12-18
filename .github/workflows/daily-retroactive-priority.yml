@@ -1,0 +1,25 @@
+name: Daily retroactive priority queue
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/RetroactivePriorityQueue.hpp'
+      - 'daily/data-structure/SegmentTree.hpp'
+      - 'tests/daily_retroactive_priority.cpp'
+      - '.github/workflows/daily-retroactive-priority.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test edited histories against full priority-queue replay
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_retroactive_priority.cpp -o /tmp/daily-retro-priority
+          /tmp/daily-retro-priority
