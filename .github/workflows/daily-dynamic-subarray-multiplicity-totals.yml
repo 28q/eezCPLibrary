@@ -1,0 +1,24 @@
+name: Daily dynamic all-subarray multiplicity totals
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp'
+      - 'tests/daily_dynamic_subarray_multiplicity_totals.cpp'
+      - '.github/workflows/daily-dynamic-subarray-multiplicity-totals.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all-window occurrence totals under replacements
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_subarray_multiplicity_totals.cpp -o /tmp/daily-dynamic-subarray-multiplicity-totals
+          /tmp/daily-dynamic-subarray-multiplicity-totals

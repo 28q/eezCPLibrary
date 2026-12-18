@@ -1,0 +1,34 @@
+name: Daily exact Rational64 arithmetic
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-rational64.yml'
+      - 'daily/math/Rational64.hpp'
+      - 'daily/fps/PadeApproximant.hpp'
+      - 'docs/math/Rational64.md'
+      - 'tests/daily_rational64.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native arithmetic oracle, generic field sample and standalone header
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_rational64.cpp -o /tmp/rational-oracle
+          /tmp/rational-oracle
+          printf '#include "daily/math/Rational64.hpp"\nint main(){}\n' >/tmp/rational-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/rational-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/Rational64.md | sed '1d;$d' > /tmp/rational-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/rational-example.cpp -o /tmp/rational-example
+          /tmp/rational-example

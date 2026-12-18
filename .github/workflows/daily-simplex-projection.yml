@@ -1,0 +1,33 @@
+name: Daily simplex and L1-ball projection
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-simplex-projection.yml'
+      - 'daily/optimization/SimplexProjection.hpp'
+      - 'docs/optimization/SimplexProjection.md'
+      - 'tests/daily_simplex_projection.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Active-set and KKT oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_simplex_projection.cpp -o /tmp/projection-oracle
+          /tmp/projection-oracle
+          printf '#include "daily/optimization/SimplexProjection.hpp"\nint main(){}\n' >/tmp/projection-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/projection-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/optimization/SimplexProjection.md | sed '1d;$d' > /tmp/projection-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/projection-example.cpp -o /tmp/projection-example
+          /tmp/projection-example
