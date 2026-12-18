@@ -153,11 +153,13 @@ title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F
 - `cover_cost`・`left_cover`・`right_cover`: 最小重みと、その解の頂点 ID。
 - `independent_weight`・`left_independent`・`right_independent`: 最大重みと、その解の頂点 ID。
 - `edge_packing[i]`: 辺に配った非負整数。各頂点の割当合計はその重み以下で、全辺の割当合計は `cover_cost` と一致する。
-- 平行辺、重み $0$、空の側を許します。頂点重みの総和は `LLONG_MAX` 未満とします。
+  したがって任意の頂点被覆はこの割当総額以上の重みを持つ。平行辺にも入力 ID ごとに割り当てる。
+- 平行辺、重み $0$、空の側を許します。頂点重みの総和は `LLONG_MAX` 未満（等しい場合も std::overflow_error）。最小カットに入力辺用の容量「総和+1」を使うため。
+負の重みは std::invalid_argument、範囲外の端点は std::out_of_range。最適な集合の大きさや辞書順での優先はない。
 
 ## 計算量
 
-時間 $O(N^2(N+M+1))$、、領域 $O(N+M+1)$。
+時間 $O(N^2(N+M+1))$、領域 $O(N+M+1)$。
 $N$ は左右の頂点数の和に 2 を足した値、$M$ は入力辺数です。 C++20、AVX2 不要です。
 
 頂点重みを容量として最小カットに帰着する。被覆の補集合が最大重み独立集合になる。

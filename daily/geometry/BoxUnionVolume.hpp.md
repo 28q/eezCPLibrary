@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/BoxUnionSurfaceArea.hpp
+    title: "\u8EF8\u5E73\u884C\u306A3\u6B21\u5143\u76F4\u65B9\u4F53\u306E\u548C\u96C6\
+      \u5408\u306E\u8868\u9762\u7A4D"
+  - icon: ':warning:'
+    path: tests/daily_box_union_surface_area.cpp
+    title: tests/daily_box_union_surface_area.cpp
+  - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
   _extendedVerifiedWith: []
@@ -85,7 +92,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/BoxUnionVolume.hpp
   requiredBy:
+  - daily/geometry/BoxUnionSurfaceArea.hpp
   - tests/daily_curve_and_box.cpp
+  - tests/daily_box_union_surface_area.cpp
   timestamp: '2026-12-19 02:36:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

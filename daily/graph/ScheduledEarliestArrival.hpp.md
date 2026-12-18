@@ -129,9 +129,12 @@ title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9
 
 - `ScheduledEarliestArrival(n,trips)`: `ScheduledTrip{from,to,departure,arrival}` の列を前処理する。
 - `earliest_from(source,start_time)`: 各地点への最早到着を表す `Paths` を返す。時刻は符号付き 64 ビット、`departure <= arrival`。
-- `arrival(v)` は到着時刻、`arrivals()` は全地点の到着時刻列。`itinerary(v)` は一つの最早経路の便 ID 列。
-- 待機および到着時刻と同時刻の乗継を許す。乗継の最低時間は $0$。到達不能なら `nullopt`。
+- `arrival(v)` は最早到着の optional。`arrivals()` は全地点の optional 時刻列への const 参照。`itinerary(v)` は一つの最早経路を、時系列の入力便 ID の列で返す。
+  Paths は結果と復元情報を所有する。前計算オブジェクトの破棄後も使えるが、arrivals の参照自体は Paths に従う。
+- 待機および到着時刻と同時刻の乗継を許す。乗継の最低時間は $0$。到達不能な地点については時刻・便列とも `nullopt`。符号付き64ビットの最小・最大時刻も有効で、時刻に番兵値は使わない。
 - 出発地点の最早到着は開始時刻で、便列は空。最早の旅程が複数あるとき、そのどれを返すかは未規定。
+
+地点は 0 始まり。範囲外の頂点は std::out_of_range、地点数が負または到着が出発より早い便は std::invalid_argument。
 
 ## 計算量
 

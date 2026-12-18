@@ -126,8 +126,8 @@ title: "DAG \u306E\u63A8\u79FB\u7C21\u7D04 (DAGTransitiveReduction)"
 ## API
 
 - `dag_transitive_reduction(n,edges)`: 頂点数と有向辺の端点列を渡す。
-- 閉路があれば `nullopt`。DAG なら残す入力辺 ID を昇順で返す。
-- 平行辺は同じ到達可能性を持つため、残すなら元の ID が最小の一辺。重みは対象外。
+- 自己ループを含む閉路があれば `nullopt`。DAG なら残す入力辺 ID を昇順で返す。辺がなければ成功した空列であり、失敗とは異なる。
+- 平行辺は同じ到達可能性を持つため、残すなら元の ID が最小の一辺。重みは対象外。負の頂点数は std::invalid_argument、範囲外の端点は std::out_of_range。推移簡約は照会用の到達行列や経路を返さない。
 
 ## 計算量
 

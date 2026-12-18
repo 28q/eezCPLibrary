@@ -2,13 +2,23 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/CoprimeRectangleCounter.hpp
+    title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
+      \u306A\u7D44\u6570"
+  - icon: ':warning:'
+    path: tests/daily_factorial_coprime_and_chain.cpp
+    title: tests/daily_factorial_coprime_and_chain.cpp
   - icon: ':warning:'
     path: tests/daily_math_fundamentals.cpp
     title: tests/daily_math_fundamentals.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/math/PrimeSieve.hpp\"\n\n#include <cassert>\n#include\
@@ -78,10 +88,13 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeSieve.hpp
   requiredBy:
+  - daily/math/CoprimeRectangleCounter.hpp
   - tests/daily_math_fundamentals.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   timestamp: '2026-12-19 00:12:14+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
 documentation_of: daily/math/PrimeSieve.hpp
 layout: document
 title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"

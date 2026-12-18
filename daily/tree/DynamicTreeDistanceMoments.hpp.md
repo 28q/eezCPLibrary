@@ -144,11 +144,13 @@ title: "\u9802\u70B9\u91CD\u307F\u306E\u66F4\u65B0\u3068\u68EE\u306E\u8DDD\u96E2
 
 ## API
 
-- `DynamicTreeDistanceMoments<T>(n,edges,initial={})`: 固定された単位長の辺を持つ森。初期重みを省略するとすべて 0。
+- `DynamicTreeDistanceMoments<T>(n,edges,initial={})`: 固定された単位長の辺を持つ森。初期重み列が空なら全て 0、空でなければ頂点数と同じ長さが必要。
 - `add_weight(v,delta)`・`set_weight(v,value)`: 頂点重みへの加算・代入。`weight(v)` は現在値。
-- `query(v)` は同じ連結成分について、`weight`（重み総和）、`distance`（重み付き距離和）、`squared_distance`（重み付き二乗距離和）を返す。
+- `query(v)` は同じ連結成分について、`weight`（重み総和）、`distance`（重み付き距離和）、`squared_distance`（重み付き二乗距離和）を返す。中心自身の重みは weight にだけ寄与し、他成分の重みは含めない。
 - `T` は整数から構築でき、加減乗算できる環の値型。負の重みや素数法の `ModInt` も使える。
-- 固定幅整数では中間値も含めて型に収まること。辺の追加・削除や、単位長でない辺は対象外。
+- 固定幅整数では中間値を含め、型に収まること。例えば set_weight が先に求める「新値−旧値」も範囲内でなければならない。検査なし。辺の追加・削除や、単位長でない辺は対象外。
+
+空の森は構築できるが、有効な頂点はない。範囲外の頂点は std::out_of_range、不正な森や初期重み列の長さは std::invalid_argument。
 
 ## 計算量
 

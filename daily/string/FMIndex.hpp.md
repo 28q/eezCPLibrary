@@ -247,9 +247,9 @@ title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u30
 
 ## API
 
-- `eez::daily::FMIndex(s,period=32)`：接尾辞位置を $R=\mathrm{period}>0$ ごとにサンプリングする。全バイトを使える。
-- `interval(p)`：一致する接尾辞の辞書順の半開区間。順位 $0$ は空接尾辞。見つからない場合は空区間（挿入位置は保証しない）。
-- `count(p)`：出現数。 `locate(row)`：指定順位の接尾辞の開始位置。 `occurrences(p)`：出現開始位置を接尾辞の辞書順で返す。空パターンは全境界に一致する。
+- `eez::daily::FMIndex(s,period=32)`：文字列中の開始位置が $R=\mathrm{period}$ の倍数である接尾辞をサンプリングする。順位の倍数ではない。$R=0$ は `std::invalid_argument`。入力・パターンともに `std::string_view` で、NUL を含む全バイトを使える。
+- `interval(p)`：一致する接尾辞の辞書順の半開区間。順位は0始まりで、順位0は空接尾辞。見つからない場合は空区間（挿入位置は保証しない）。
+- `count(p)`：出現数。 `locate(row)`：順位 $[0,N]$ に対して開始位置を返す。順位0は位置 $N$ に対応し、範囲外は `std::out_of_range`。 `occurrences(p)`：出現開始位置を接尾辞の辞書順で返す。空パターンは全境界に一致するので `count("") == size()+1`。位置は数値順ではない。
 
 ~~~cpp
 #include "daily/string/FMIndex.hpp"
@@ -264,5 +264,6 @@ int main() {
 
 ## 計算量
 
-長さ $N$ に対し構築 $O(N\log N+N)$。構築後の空間は $O(10\lceil(N+1)/64\rceil+N/R+1)$ ワード。
-パターン長 $M$ に対し照会 $O(9M+1)$。1順位の位置復元は $O(9\min(R,N+1)+1)$。
+長さ $N\ge2$ で構築時間 $O(N\log N)$。構築後の空間は $O(10\lceil(N+1)/64\rceil+\lfloor N/R\rfloor+1)$ ワード（固定長のバイト頻度表を除く）。
+長さ $M>0$ の `interval`・`count` は $O(M)$（各バイトで9段の rank）、空パターンは定数時間。
+`locate` の LF 遷移は高々 $\min(R-1,N)$ 回。`occurrences` は一致数を $K$ として $O(M+1+K\min(R,N+1))$ 時間。

@@ -25,6 +25,9 @@ data:
     path: daily/math/PowerTower.hpp
     title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
   - icon: ':heavy_check_mark:'
+    path: daily/math/PrimeFactorialIndex.hpp
+    title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeKthRootCosets.hpp
     title: "\u7D20\u6570\u6CD5\u306E k \u4E57\u6839\u96C6\u5408"
   - icon: ':heavy_check_mark:'
@@ -36,6 +39,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_exact_math.cpp
     title: tests/daily_exact_math.cpp
+  - icon: ':warning:'
+    path: tests/daily_factorial_coprime_and_chain.cpp
+    title: tests/daily_factorial_coprime_and_chain.cpp
   - icon: ':warning:'
     path: tests/daily_formal_and_tensor.cpp
     title: tests/daily_formal_and_tensor.cpp
@@ -82,6 +88,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/kth_root_mod.test.cpp
     title: verify/verify-yosupo-math/kth_root_mod.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
@@ -222,6 +231,7 @@ data:
   - daily/math/PowerTower.hpp
   - daily/math/ModularSquareRoots.hpp
   - daily/math/SumTwoSquares.hpp
+  - daily/math/PrimeFactorialIndex.hpp
   - daily/math/PrimeKthRootCosets.hpp
   - daily/math/CompositeBinomial.hpp
   - daily/math/PerfectPowerPairs.hpp
@@ -230,6 +240,7 @@ data:
   - tests/daily_exact_math.cpp
   - tests/prime_kth_root_cosets.cpp
   - tests/sum_two_squares.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/divisor_convolution.cpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/modular_square_roots.cpp
@@ -247,6 +258,7 @@ data:
   - verify/verify-yosupo-math/kth_root_mod.test.cpp
   - verify/verify-yosupo-math/binomial_coefficient.test.cpp
   - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp

@@ -31,6 +31,9 @@ data:
     path: tests/daily_exact_walk_and_ring.cpp
     title: tests/daily_exact_walk_and_ring.cpp
   - icon: ':warning:'
+    path: tests/daily_factorial_coprime_and_chain.cpp
+    title: tests/daily_factorial_coprime_and_chain.cpp
+  - icon: ':warning:'
     path: tests/daily_formal_and_tensor.cpp
     title: tests/daily_formal_and_tensor.cpp
   - icon: ':warning:'
@@ -54,6 +57,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
+  - icon: ':warning:'
+    path: tests/daily_poset_codes_and_cholesky.cpp
+    title: tests/daily_poset_codes_and_cholesky.cpp
   - icon: ':warning:'
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
@@ -103,6 +109,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
@@ -208,6 +217,7 @@ data:
   - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_capacity_and_euler.cpp
   - tests/daily_q_binomial_and_krylov.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
@@ -217,6 +227,7 @@ data:
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp
+  - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp
@@ -233,6 +244,7 @@ data:
   - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
 documentation_of: daily/math/ModInt.hpp
 layout: document
@@ -244,11 +256,11 @@ title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
 
 ## API
 
-- `ModInt<P>`：整数から変換できる。法 $2\le P<2^{32}$ はコンパイル時定数で、合成数も可。
-- `value()`・`modulus()`：$[0,P)$ の剰余・法を返す。入力ストリームは符号付き64ビット整数を読む。
+- `ModInt<P>`：既定構築は0。符号付き・符号なしの標準整数型から変換できる（最大64ビット）。法 $2\le P<2^{32}$ はコンパイル時定数で、合成数も可。
+- `value()`・`modulus()`：$[0,P)$ の剰余・法を返す。出力ストリームには正規化済みの値を出す。入力は符号付き64ビット整数として読める範囲に限る。入力失敗時は値を更新しない。
 - `+`・`-`・`*`・`/`、各複合代入、等値比較、単項マイナス、ストリーム入出力。
-- `pow(k)`：符号なし64ビット指数で累乗。$k=0$ は $1$。
-- `inv()`：逆元。逆元なしのとき、`/` と同様に `std::domain_error`。
+- `pow(k)`：指数の型は `std::uint64_t`。負の累乗を計算する API ではない。$k=0$ は $1$。
+- `inv()`：逆元。合成数を法にするときも含め、$\gcd(a,P)=1$ の要素だけが可逆。逆元なしのときは `/`、`/=` も含めて `std::domain_error`。
 
 ## 計算量
 

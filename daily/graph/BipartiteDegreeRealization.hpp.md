@@ -87,13 +87,14 @@ title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u6B21\u6570\u5217\u5B9F\u73FE (Bipa
 ## API
 
 - `bipartite_degrees_feasible(left,right)`: 実現可能なら `true`。負の次数や相手側頂点数を超える次数は実現不可。
-- `realize_bipartite_degrees(left,right)`: 一つの辺集合または `nullopt`。頂点 ID は左右とも入力順。
+- `realize_bipartite_degrees(left,right)`: 一つの辺集合または `nullopt`。頂点 ID は左右とも入力順で 0 始まり。実現可能なら空の辺列も成功であり、`nullopt` とは異なる。片側が空の場合、反対側の次数がすべて 0 なら成功。
 - 同じ左右端点を持つ辺は一度しか現れません。辺集合の順序は未規定です。
 
 ## 計算量
 
-判定 $O(N+M)$、、構成 $O((N+M+E)\log(N+M+2))$、、構成の領域 $O(N+M+E)$。
-左右の頂点数を $N,M$、出力辺数を $E$ とします。 C++20、AVX2 不要です。
+判定 $O(1+N+M)$、構成 $O((1+N+M+E)\log(N+M+2))$、構成の領域 $O(1+N+M+E)$。
+左右の頂点数を $N,M$、実現できる場合の出力辺数を $E$ とする。
+判定だけなら領域 $O(1+N+M)$。一方の頂点数が int の上限を超える入力は std::length_error。 C++20、AVX2 不要です。
 
 Gale–Ryser の不等式で実現可能性を判定し、残り次数が大きい右頂点から辺を張る。
 

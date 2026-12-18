@@ -36,6 +36,9 @@ data:
     path: tests/daily_exact_walk_and_ring.cpp
     title: tests/daily_exact_walk_and_ring.cpp
   - icon: ':warning:'
+    path: tests/daily_factorial_coprime_and_chain.cpp
+    title: tests/daily_factorial_coprime_and_chain.cpp
+  - icon: ':warning:'
     path: tests/daily_formal_and_tensor.cpp
     title: tests/daily_formal_and_tensor.cpp
   - icon: ':warning:'
@@ -59,6 +62,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
+  - icon: ':warning:'
+    path: tests/daily_poset_codes_and_cholesky.cpp
+    title: tests/daily_poset_codes_and_cholesky.cpp
   - icon: ':warning:'
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
@@ -108,6 +114,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
@@ -169,6 +178,7 @@ data:
   - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_capacity_and_euler.cpp
   - tests/daily_q_binomial_and_krylov.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
@@ -178,6 +188,7 @@ data:
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp
+  - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp
@@ -194,6 +205,7 @@ data:
   - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
 documentation_of: daily/math/ExtendedGcd.hpp
 layout: document

@@ -2,13 +2,22 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/PrimeFactorialIndex.hpp
+    title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
+  - icon: ':warning:'
+    path: tests/daily_factorial_coprime_and_chain.cpp
+    title: tests/daily_factorial_coprime_and_chain.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -77,10 +86,13 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
+  - daily/math/PrimeFactorialIndex.hpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_exact_structure.cpp
   timestamp: '2026-12-19 02:13:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
 documentation_of: daily/fps/ConsecutiveSampleShift.hpp
 layout: document

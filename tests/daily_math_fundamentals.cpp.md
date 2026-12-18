@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeSieve.hpp
     title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
   _extendedRequiredBy: []

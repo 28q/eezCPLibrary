@@ -90,11 +90,11 @@ title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u5F69\u8272 (IntervalGr
 
 ## API
 
-- `color_interval_graph(intervals, mode)`: 各区間は `ColorInterval{left,right}`。符号付き 64 ビット座標で `left <= right`。
+- `color_interval_graph(intervals, mode)`: 各区間は `ColorInterval{left,right}`。符号付き 64 ビット座標で `left <= right`。逆順の端点は std::invalid_argument。
 - `mode` は既定の `IntervalOverlap::HalfOpen`（右端を含まない）か `Closed`（両端を含む）。
-- `color_count` は最小色数、`color[i]` は区間 $i$ の色番号、`clique` は色数と同じ大きさの互いに重なる区間 ID 列。
-- `overlap_point` は `clique` の各区間が含む一点。入力が空のとき、または半開区間がすべて空のときは `nullopt`。
-- 半開の空区間は孤立頂点とし、ほかのどの区間とも色を共有できる。空区間だけが与えられた場合の色数は 1。
+- `color_count` は最小色数、`color[i]` は区間 $i$ の0 始まりの色番号、`clique` は色数と同じサイズのグラフ上のクリークの入力 ID 列。
+- `overlap_point` は `clique` の各区間が含む一点。入力が空、または全区間が半開の空区間なら `nullopt`。後者はグラフ上の1頂点クリークを返すが、共通する座標があるわけではない。
+- 半開の空区間は孤立頂点とし、ほかのどの区間とも色を共有できる。非空の入力が空区間のみなら色数は 1。入力自体が空なら色数 0。閉区間 `[x,x]` は空ではなく、点 x を含む。
 
 ## 計算量
 

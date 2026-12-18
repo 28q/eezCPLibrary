@@ -122,9 +122,9 @@ title: "\u30A2\u30D5\u30A3\u30F3\u30AE\u30E3\u30C3\u30D7\u8CBB\u7528\u3067\u306E
 
 名前空間は `eez::daily`。
 
-- `affine_gap_alignment(a,b,{mismatch,open,extend},traceback=true)`：一致は費用 $0$、長さ $L\geq 1$ の同じ側のギャップは $\mathrm{open}+(L-1)\mathrm{extend}$。ギャップの側が変わると新しく開く。
-- 結果の `cost` は最小費用。 `columns` の `pair`・`first_only`・`second_only` は、それぞれ消費する入力を表す。 `traceback=false` なら `columns` は空。
-- 費用は `uint64_t`。$(|a|+|b|)\max(\mathrm{mismatch},\mathrm{open},\mathrm{extend})<2^{64}-1$ が必要。
+- `affine_gap_alignment(a,b,{mismatch,open,extend},traceback=true)`：一致は費用 $0$、長さ $L\geq 1$ の同じ側のギャップは $\mathrm{open}+(L-1)\mathrm{extend}$。両入力は `std::string_view`（バイト単位）。`pair` の不一致は `mismatch`。ギャップの側が変わると新しく開く。不一致を置く代わりに、反対側のギャップを直に続けることもできる。
+- 結果の `cost` は最小費用。 `columns` の `pair`・`first_only`・`second_only` は、それぞれ消費する入力を表す。 列は先頭からの順序で、`pair` は両方、`first_only` は a のみ、`second_only` は b のみから各1バイトを消費する。`traceback=false` なら `columns` は空で、最小費用は同じ。
+- 費用は `uint64_t`。$(|a|+|b|)\max(\mathrm{mismatch},\mathrm{open},\mathrm{extend})<2^{64}-1$ を満たさない長さ・費用の組は `std::length_error`。片方だけが空なら、空でない側すべてが連続した1つのギャップになる。
 
 ~~~cpp
 #include "daily/string/AffineGapAlignment.hpp"
@@ -138,4 +138,4 @@ int main() {
 ## 計算量
 
 長さを $N,M$ として、時間 $O((N+1)(M+1))$。
-追加空間は復元ありで $O((N+1)(M+1))$、復元なしで $O(M+1)$。
+両方が非空なら $O(NM)$、片方だけが空なら長い側に対して線形。追加空間は復元ありで DP 状態数に比例し、復元なしでは第2入力に対し $O(M+1)$。

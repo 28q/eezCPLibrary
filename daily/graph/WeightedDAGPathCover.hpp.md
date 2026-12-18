@@ -234,8 +234,10 @@ title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
 ## API
 
 - `WeightedDAGPathCover(n, arcs, endpoints={})`: `CostedDAGArc{from,to,cost}` と `DAGPathEndpointCost{start,finish}` の頂点別配列。端点費用を省略すると両方 0。
-- `cost_by_path_count()[k]`: ちょうど $k$ 本で全頂点を覆う最小費用。不可能なら `nullopt`。
-- `solve(k)`: 指定本数の最小費用・頂点列・入力辺 ID 列を返す。`solve()` は最小本数を第一に、総費用を第二に最小化する。
+- `cost_by_path_count()`: 大きさ $N+1$ の optional 費用列。添字 $k$ にちょうど $k$ 本の最小費用が入り、実現できなければ `nullopt`。非空グラフで添字 0 は nullopt、空グラフで添字 0 は費用 0。
+- `solve(k)`: 実現可能なら最小費用とパス列。不可能な本数は `nullopt`、$k<0$ または $k>N$ は std::out_of_range。
+  各パスには `vertices` と入力辺 ID 列 `edges` があり、$i$ 番目の辺は $i$ 番目の頂点から次の頂点へ向かう。
+  `solve()` は本数を第一に、費用を第二に最小化する。たとえ別の本数の方が安くても、それを選ぶ API ではない。
 - 平行辺、単頂点パス、負費用を許す。入力は DAG。辺費用と全開始・終了費用の絶対値の総和は `INT64_MAX / 16` 以下。
 - 元の辺を使って頂点を分割する。経路があるだけで隣接を許す鎖分割とは異なる。
 

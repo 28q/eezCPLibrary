@@ -11,6 +11,10 @@ data:
     title: "\u4E0A\u4E0B\u9650\u5236\u7D04\u4ED8\u304D\u30D5\u30ED\u30FC\u306E\u5B9F\
       \u884C\u53EF\u80FD\u6027"
   - icon: ':warning:'
+    path: daily/graph/BoundedOutdegreeOrientation.hpp
+    title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D\
+      \u4ED8\u3051 (BoundedOutdegreeOrientation)"
+  - icon: ':warning:'
     path: daily/graph/DisjointDirectedPaths.hpp
     title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
       \u30B9\u306E\u6700\u5927\u96C6\u5408"
@@ -24,6 +28,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
+  - icon: ':warning:'
+    path: tests/daily_bounded_outdegree_orientation.cpp
+    title: tests/daily_bounded_outdegree_orientation.cpp
   - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
@@ -170,6 +177,8 @@ data:
   - daily/graph/BipartiteWeightedVertexCover.hpp
   - daily/graph/MaximumDensitySubgraph.hpp
   - daily/graph/DisjointDirectedPaths.hpp
+  - daily/graph/BoundedOutdegreeOrientation.hpp
+  - tests/daily_bounded_outdegree_orientation.cpp
   - tests/daily_graph_games_and_forests.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp

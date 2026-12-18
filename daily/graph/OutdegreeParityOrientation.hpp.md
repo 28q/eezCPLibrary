@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/BoundedOutdegreeOrientation.hpp
+    title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D\
+      \u4ED8\u3051 (BoundedOutdegreeOrientation)"
+  - icon: ':warning:'
+    path: tests/daily_bounded_outdegree_orientation.cpp
+    title: tests/daily_bounded_outdegree_orientation.cpp
+  - icon: ':warning:'
     path: tests/daily_outdegree_parity_orientation.cpp
     title: tests/daily_outdegree_parity_orientation.cpp
   _extendedVerifiedWith: []
@@ -88,7 +95,9 @@ data:
   isVerificationFile: false
   path: daily/graph/OutdegreeParityOrientation.hpp
   requiredBy:
+  - daily/graph/BoundedOutdegreeOrientation.hpp
   - tests/daily_outdegree_parity_orientation.cpp
+  - tests/daily_bounded_outdegree_orientation.cpp
   timestamp: '2026-12-19 03:30:21+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -109,8 +118,10 @@ title: "\u51FA\u6B21\u6570\u306E\u5076\u5947\u3092\u6307\u5B9A\u3059\u308B\u8FBA
 - `orient_outdegree_parity(desired,edges)`: `desired[v]` は `unsigned char` の 0（偶数）か 1（奇数）。
 - `ParityOrientationEdge{u,v,fixed}` の `fixed` は既定 `EdgeOrientation::Free` または `Forward`（u から v）、`Backward`（v から u）。
 - `orient_even_outdegree(n,edges)`: 全頂点の出次数を偶数とする版。
-- `feasible` が真なら `reversed[i]` が辺 $i$ を v から u に向けるかを返す。自己ループも出次数に 1 を寄与する。
-- 偽なら `obstruction` が、自由な辺だけで作る無向グラフの連結成分一つ。成分内の辺数と、成分外へ出る固定辺の本数の和の偶奇が、指定された出次数の和の偶奇と異なる。
+- `feasible` が真なら `reversed[i]` が辺 $i$ を v から u に向けるかを返す。自己ループも出次数に 1 を寄与し、向きを変えても偶奇は変わらない。成功時の obstruction は空。
+- 実現不能なら reversed は空。`obstruction` は、自由な辺だけで作る無向グラフの連結成分一つの頂点 ID。
+  その成分の内部辺数（固定辺と自己ループも含む）に、成分から外へ向く固定辺の本数を足した偶奇が、指定された出次数の和の偶奇と異なる。
+  外から成分へ入る固定辺は数えない。範囲外端点は std::out_of_range、0/1 以外の指定は std::invalid_argument。
 
 ## 計算量
 

@@ -170,8 +170,8 @@ title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
 
 名前空間は `eez::daily`。
 
-- `burrows_wheeler_transform(s)`：番兵を除いた末尾列 `last` と、除く前の番兵の添字 `primary` を返す。入力に任意のバイト（NUL を含む）を使える。
-- `inverse_burrows_wheeler({last,primary})`：元の列を返す。範囲外の番兵位置や、復元経路が1周で全行を通らないデータは例外。
+- `burrows_wheeler_transform(s)`：番兵を除いた末尾列 `last` と、除く前の番兵の添字 `primary` を返す。`last` の長さは入力長 $N$。0始まりの `primary` は番兵を削除する前の位置なので $0\le\mathrm{primary}\le N$（空列では `{"",0}`）。明示的な長さの `std::string_view` を渡せば NUL も通常のバイトとして使える。
+- `inverse_burrows_wheeler({last,primary})`：元の列を返す。範囲外の番兵位置や、復元経路が1周で全行を通らないデータには `std::invalid_argument`。
 - バイトの大小は符号なしとして扱う。番兵なしの巡回版とは形式が異なる。
 
 ~~~cpp
@@ -186,5 +186,5 @@ int main() {
 
 ## 計算量
 
-長さ $N$ に対し、変換は時間 $O(N\log N)$、空間 $O(N+(N/64)\log(N/64+1))$。
-逆変換は時間・空間ともに $O(N+256)$。
+長さ $N\ge2$ に対し変換は時間 $O(N\log N)$。構築時の空間は内部の接尾辞索引分を含めて $O(N+B\log(B+1))$、$B=\lceil(N-1)/64\rceil$。
+逆変換は時間・空間ともに $O(N+256)$。256 はバイト値ごとの配列を指す。

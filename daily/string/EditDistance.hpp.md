@@ -127,8 +127,8 @@ title: "\u7DE8\u96C6\u8DDD\u96E2\u3068\u7DE8\u96C6\u624B\u9806"
 名前空間は `eez::daily`。
 
 - `edit_distance(a, b)`：最小回数（Levenshtein 距離）。
-- `edit_distance_at_most(a, b, d)`：距離が d 以下なら正確な距離を返す。超える場合は `nullopt`。上限が小さいときは差が大きい状態を計算しない。
-- `edit_alignment(a, b)`：`distance` と `operations` を返す。`Match` / `Replace` は両方を 1 要素、`Erase` は a だけ、`Insert` は b だけを 1 要素ずつ左から消費する。
+- `edit_distance_at_most(a, b, d)`：非負の上限 `std::size_t d` を渡す。距離が $d$ 以下なら正確な値を `std::optional<std::size_t>` で返し、超える場合は `std::nullopt`。小さい上限では、添字差が $d$ を超える DP 状態を計算しない。
+- `edit_alignment(a, b)`：`distance` と `operations` を返す。`Match` / `Replace` は両方を 1 要素、`Erase` は a だけ、`Insert` は b だけを 1 要素ずつ左から消費する。操作列は一致の `Match` も含むため、`operations.size()` は編集距離ではない。
 - 入力は `size()` と添字アクセスを備える。要素比較は `==`、空列も可。
 
 ~~~cpp
@@ -150,5 +150,5 @@ int main() {
 $N=|A|$、$M=|B|$、許容距離を $D$ とする。
 
 - 距離のみ：時間 $O(NM)$、空間 $O(M)$。空列は定数時間。
-- 上限付き：$|N-M|>D$ なら定数時間。それ以外では、時間 $O(N\min(M+1,D+1))$、空間 $O(\min(M+1,D+1))$。
-- 復元あり：時間・空間 $O((N+1)(M+1))$。距離のみでよければ表全体は不要。
+- 上限付き：$|N-M|>D$ または片方が空なら定数時間。それ以外は、時間 $O(N\min(M,D+1))$、空間 $O(\min(M,D+1))$。この式の $D+1$ は $D=0$ の対角状態も含める。
+- 復元あり：時間・空間 $O((N+1)(M+1))$。片方が空の場合も残りの挿入・削除列を出力するので、長い側の長さに比例する。距離のみでよければ表全体は不要。
