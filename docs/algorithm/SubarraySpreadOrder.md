@@ -19,7 +19,7 @@ documentation_of: ../../daily/algorithm/SubarraySpreadOrder.hpp
 - `rank_of(l,r,min_len,max_len)`：指定区間の $0$ 始まり幅順位。区間長が指定範囲に入らなければ `nullopt`。
 
 長さ制約は閉区間。既定はすべての非空区間。
-最小長 $0$、最小長が最大長より大きい場合、無効な座標を `rank_of` に指定した場合は例外。
+最小長 $0$ や逆順の長さ帯は `std::invalid_argument`。`rank_of` に空区間・逆順・範囲外の座標を渡すと `std::out_of_range`。有効な区間で長さ帯の外なら `nullopt`。
 
 列長は $N\le 2^{32}-1$。区間数と幅は `uint64_t`。
 例えば `INT64_MIN` と `INT64_MAX` を含む区間の幅は $2^{64}-1$ になる。
@@ -27,7 +27,7 @@ documentation_of: ../../daily/algorithm/SubarraySpreadOrder.hpp
 ## 計算量
 
 構築・領域は $O(N)$。
-個数・最長区間・指定区間の順位は $O(N)$。
+個数・最長区間・指定区間の順位は最悪 $O(N)$。幅の上限が列全体の幅以上なら、`count_at_most`・`longest_at_most` は列を走査せず $O(1)$。
 第 $k$ 区間は $O(NW)$。 $W$ は全体の幅の有効ビット数（最低 $1$、最大 $64$）。
 
 二つの単調キューで、各左端に対して幅の条件を満たす最も遠い右端を求める。

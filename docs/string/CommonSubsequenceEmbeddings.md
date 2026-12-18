@@ -11,10 +11,10 @@ documentation_of: ../../daily/string/CommonSubsequenceEmbeddings.hpp
 
 ## API
 
-- `eez::daily::common_subsequence_embedding_counts(a,b,mod,eq=std::equal_to<>{})`：添字で参照できる2列、非零の `uint64_t` の法と一致判定を渡す。法が0なら `invalid_argument`。
-- 返値の `total` は空列どうしの1組を含む。`ending_at[j]` は右列の位置 $j$ で終わる空でない組の数。
+- `eez::daily::common_subsequence_embedding_counts(a,b,mod,eq=std::equal_to<>{})`：添字で参照できる2列、非零の `uint64_t` の法と一致判定を渡す。法が0なら `invalid_argument`。法は素数でなくてよく、1なら全結果が0になる。
+- 返値の `total` は空列どうしの1組を含む。`ending_at[j]` は右列の位置 $j$ で終わる空でない組の数。どちらか一方の列が空なら空どうしの1組だけが残り、`ending_at` は長さ $|B|$ のゼロ配列になる。
 - `fold_common_subsequence_embeddings(n,m,zero,empty,add,extend)`：重み付き版。`add` は単位元 `zero` の可換モノイド、`empty` は空の組の寄与。
-- 各 `extend(x,i,j)` は、末尾に組 $(i,j)$ を足したときの寄与。加法と零元を保つ写像を渡す。例えば許可する組には `x * w(i,j)`、禁止する組には `zero`。積は可換でなくてよい。
+- 各 `extend(x,i,j)` は、末尾に組 $(i,j)$ を足したときの寄与。重み付き版は元の列を受け取らないので、記号の一致条件を含む許可・禁止は `extend` 側で判定する。加法と零元を保つ写像を渡す。例えば許可する組には `x * w(i,j)`、禁止する組には `zero`。積は可換でなくてよい。
 
 ~~~cpp
 #include "daily/string/CommonSubsequenceEmbeddings.hpp"

@@ -11,9 +11,9 @@ documentation_of: ../../daily/tree/TreePathPalindromeSubsequence.hpp
 
 ## API
 
-- `TreePathPalindromeSubsequence(labels,edges)`: 頂点順のラベルを渡す。ラベルは等値比較できればよい。連結な無向木を受け取る。
-- `length(u,v)` は両端を含むパス上の最長回文部分列長。`subsequence(u,v)` は実際に選んだ頂点を `u` から `v` への順で返す。連続部分列とは異なる。
-- `maximum_length()` は全パス中の最長値（空の木では 0）。頂点数は 65535 以下だが、二乗メモリを使うため実用上の上限は利用可能メモリによる。
+- `TreePathPalindromeSubsequence(labels,edges)`: 頂点順のラベルを渡す。ラベルは等値比較できればよい。連結な無向木を受け取る。構築後はラベルを参照しません。空の木は作れますが、有効な頂点照会はありません。
+- `length(u,v)` は両端を含むパス上の最長回文部分列長。`subsequence(u,v)` は実際に選んだ頂点を `u` から `v` への順で返す。連続部分列とは異なる。どちらも範囲外の端点は `std::out_of_range`。
+- `maximum_length()` は全パス中の最長値（空の木では 0）。頂点数は 65535 以下だが、実用上の上限は利用可能メモリによる。前処理表だけで $N^2+N(N+1)/2$ 個の 16 ビット要素を保持します。
 
 ## 計算量
 
