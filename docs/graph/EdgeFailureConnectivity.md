@@ -10,9 +10,12 @@ documentation_of: ../../daily/graph/EdgeFailureConnectivity.hpp
 ## API
 
 `EdgeFailureConnectivity(n, edges)` に無向辺の頂点対を渡す。
-- `connected_without(u,v,edge)`: 辺除去後の連結性。
-- `components_without(edge)`: 辺除去後の連結成分数。
-- `is_bridge(edge), components()`: 辺が橋かどうか、元の連結成分数。
+- `connected_without(u,v,edge)`：指定辺を除いた後に $u,v$ が連結か。
+  元から別成分なら偽。指定辺が別成分にある場合は元の連結性を返します。
+- `components_without(edge)`：辺除去後の全グラフでの成分数。橋を除いた場合だけ元より $1$ 増えます。
+- `is_bridge(edge)` / `components()`：辺が橋かどうか / 元の連結成分数。
+
+範囲外の頂点・辺番号は `std::out_of_range`。辺がないグラフでも元の成分数は照会できます。
 
 ## 計算量
 

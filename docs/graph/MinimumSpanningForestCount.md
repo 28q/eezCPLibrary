@@ -10,12 +10,13 @@ documentation_of: ../../daily/graph/MinimumSpanningForestCount.hpp
 ## API
 
 `count_minimum_spanning_forests<Field>(n, edges)` に `KruskalEdge{u,v,weight}` の列を渡す。
-- `count`: 正確な体 `Field` 上での個数。素数を法とする `ModInt` を使える。
+- `count`：体 `Field` 上での個数。体演算は厳密なものを指定します。
+  素数を法とする `ModInt` なら、返るのはその法での剰余です。剰余が $0$ でも全域森が存在しないことを意味しません。
 - `components`: 入力の連結成分数。グラフが連結なら `count` は最小全域木の個数になる。
 
 ## 計算量
 
-同じ重みの辺群を処理する直前に、より軽い辺でできた成分を縮約する。各辺群の縮約グラフの連結成分ごとに、行列木定理で得た個数を掛ける。各行列の辺長を $k_i$ として時間 $O(M\log(M+2)+N+\sum_i k_i^3)$、領域 $O(N+M+\max_i k_i^2)$。
+同じ重みの辺群を処理する直前に、より軽い辺でできた成分を縮約する。各辺群の縮約グラフの連結成分ごとに、行列木定理で得た個数を掛ける。行列木定理で使う各正方行列の次数を $k_i$ として時間 $O(M\log(M+2)+N+\sum_i k_i^3)$、領域 $O(N+M+\max_i k_i^2)$。
 
 ```cpp
 #include "daily/graph/MinimumSpanningForestCount.hpp"

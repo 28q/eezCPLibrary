@@ -4,18 +4,18 @@ documentation_of: ../../daily/math/ExtendedGcd.hpp
 ---
 
 整数 $a,b$ に対して、最大公約数 $g$ と $ax+by=g$ を満たす整数 $x,y$ を求める。
-法 $m$ における逆元の存在判定にも使える。
+また、整数 $a$ と正の法 $m$ に対して、逆元が存在すればその代表元を求める。
 
 ## API
 
-- `extended_gcd(a,b)`：`{gcd,x,y}` を返す。$g\geq 0$。入力には符号付き64ビットの最小値を使えない。
+- `eez::daily::extended_gcd(a,b)`：`{gcd,x,y}` を返す。$g\geq 0$。入力は `int64_t`。`INT64_MIN` を渡すと `invalid_argument`。
   $(a,b)=(0,0)$ のときは $(g,x,y)=(0,1,0)$。
-- `modular_inverse(a,m)`：逆元の $[0,m)$ の代表元。存在しなければ `std::nullopt`。
-  $m$ は正で、$a$ は符号付き64ビット全域。$m=1$ の結果は $0$。
+- `eez::daily::modular_inverse(a,m)`：$ax\equiv1\pmod m$ を満たす $[0,m)$ の代表元。$\gcd(a,m)\ne1$ なら `std::nullopt`。
+  法 $m$ は正の `int64_t`。0以下は `invalid_argument`。$a$ は法で正規化してから計算するので `INT64_MIN` も使える。$m=1$ の結果は $0$。
 
 ## 計算量
 
-反復回数は入力の桁数に比例し、追加領域は $O(1)$。
+拡張互除法は最大絶対値を $A$ として $O(\log(A+1))$ 時間（$A=0$ は定数）、逆元は $O(\log(m+1))$ 時間。追加領域はいずれも $O(1)$。
 
 ~~~cpp
 #include <cassert>

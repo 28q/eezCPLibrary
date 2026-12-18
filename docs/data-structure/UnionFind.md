@@ -12,6 +12,7 @@ documentation_of: ../../daily/data-structure/UnionFind.hpp
 ## 制約（適用条件）
 
 - 辺の削除は扱いません。頂点は初めにすべて孤立しています。
+- 追加を巻き戻す場合は `RollbackUnionFind`、旧版から枝分かれさせる場合は `PersistentUnionFind` を使います。
 - $0\le N\le 2^{31}-1$。頂点の範囲検査は行いません。
 
 ## API
@@ -25,7 +26,7 @@ documentation_of: ../../daily/data-structure/UnionFind.hpp
 | `groups()` | 全成分の頂点列。各列は頂点昇順、列同士は最小頂点の昇順 |
 
 型名は従来どおり `::UnionFind` です。`eez::daily::UnionFind` でも名前を参照できます。
-代表元は併合によって変わります。探索時に経路を短縮します。
+代表元は併合によって変わります。経路を短縮するため、代表元・サイズ・連結性や、成分一覧の取得は非 `const` です。
 
 ```cpp
 #include "daily/data-structure/UnionFind.hpp"

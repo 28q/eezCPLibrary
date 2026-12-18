@@ -7,34 +7,30 @@ documentation_of: ../../fast/io/fastio_unsafe.hpp
 
 速度優先・入力検査なしの、32/64/128-bit整数入出力である。
 
-## ブロック設定
-
-`FASTIO_UNSAFE_BLOCK_LOG`の既定値は`14`である。
-必要に応じて`13`～`15`の整数へ変更可能であり、ヘッダーを読み込む前に定義する。
-
-```cpp
-#define FASTIO_UNSAFE_BLOCK_LOG 13
-#include "fast/io/fastio_unsafe.hpp"
-```
+現在の `FASTIO_UNSAFE_BLOCK_LOG` は互換用のマクロで、定義を変えても入出力のバッファ容量は変わらない。
 
 ## 基本的な使い方
 
 ```cpp
-fastio_unsafe io;
+#include "fast/io/fastio_unsafe.hpp"
 
-char* in = io.input_cursor();
-char* out = io.output_cursor();
-char* const out_end = io.output_end();
+int main() {
+    fastio_unsafe io;
 
-fastio_unsafe::i32 a = io.read_i32(in);
-fastio_unsafe::i64 b = io.read_i64(in);
-fastio_unsafe::i128 c = io.read_i128(in);
+    char* in = io.input_cursor();
+    char* out = io.output_cursor();
+    char* const out_end = io.output_end();
 
-io.write_i32(out, out_end, a);
-io.write_i64(out, out_end, b);
-io.write_i128(out, out_end, c);
+    fastio_unsafe::i32 a = io.read_i32(in);
+    fastio_unsafe::i64 b = io.read_i64(in);
+    fastio_unsafe::i128 c = io.read_i128(in);
 
-io.finish(out);
+    io.write_i32(out, out_end, a);
+    io.write_i64(out, out_end, b);
+    io.write_i128(out, out_end, c);
+
+    io.finish(out);
+}
 ```
 
 ## 入力関数
@@ -45,7 +41,7 @@ read_u64 / read_i64
 read_u128 / read_i128
 ```
 
-引数のカーソルは、読み取った整数の直後にある1文字の区切りまで進む。
+引数のカーソルは、整数の直後にある1文字の区切りを飛ばして次の整数の先頭まで進む。
 符号付き関数だけが先頭の`-`に対応する。
 
 ## 出力関数
@@ -81,8 +77,8 @@ fastio_unsafe::u128 / i128
 - 出力値は空白区切りで、`finish`時にだけ改行する
 - スレッドセーフではなく、通常は1プロセスにつき1個だけ作る
 - 入力用メモリは終了時まで解放しない
-- Linuxの通常ファイル`stdin`では`mmap`を使用する
-- パイプやWindowsでは入力をすべて読み終えてから処理を開始する
+- Linuxの空でない通常ファイル `stdin` では、可能なら `mmap` を使用する
+- パイプやWindows、`mmap` が失敗した場合は入力をすべて読み終えてから処理を開始する。対話型の入出力には使わない
 
 これらの前提に違反した場合の動作は保証されない。
 
@@ -95,4 +91,4 @@ g++ -std=gnu++23 -O3 -mavx2 -mbmi -mbmi2 -mlzcnt -mpopcnt main.cpp
 ## 計算量
 
 固定幅整数の入出力は、読み書きしたバイト数を L とすると合計 O(L) 時間です。
-バッファの容量は入力全体の長さに依存しません。
+出力バッファは固定長。入力全体を先に読む経路では入力バイト数に比例するヒープ領域を使い、`mmap` 経路ではファイルの大きさに比例する仮想アドレス領域を使う。
