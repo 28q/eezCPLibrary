@@ -1,0 +1,33 @@
+name: Daily greedy optimization
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-greedy-optimization.yml'
+      - 'daily/optimization/DeadlineScheduling.hpp'
+      - 'daily/optimization/HuffmanTree.hpp'
+      - 'daily/optimization/KSmallestSubsetSums.hpp'
+      - 'daily/optimization/WeightedIntervalScheduling.hpp'
+      - 'tests/daily_greedy_optimization.cpp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-greedy-optimization.yml'
+      - 'daily/optimization/DeadlineScheduling.hpp'
+      - 'daily/optimization/HuffmanTree.hpp'
+      - 'daily/optimization/KSmallestSubsetSums.hpp'
+      - 'daily/optimization/WeightedIntervalScheduling.hpp'
+      - 'tests/daily_greedy_optimization.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_greedy_optimization.cpp -o /tmp/daily-greedy-optimization
+          /tmp/daily-greedy-optimization

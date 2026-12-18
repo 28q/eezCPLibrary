@@ -8321,5 +8321,271 @@
         "tex": "O(\\log N)"
       }
     ]
+  },
+  "daily/optimization/WeightedIntervalScheduling.hpp": {
+    "problem": "開始時刻・終了時刻・価値を持つ区間列に対して、互いに重ならない区間の合計価値の最大値と、その区間列を求める。",
+    "statement": "開始時刻・終了時刻・価値を持つ区間列に対して、互いに重ならない区間の合計価値の最大値と、その区間列を求める。",
+    "how": "終了時刻順に、今の区間を選ぶ場合と選ばない場合の最適値を比較する。",
+    "cost": "時間 O(N log N)、空間 O(N)。",
+    "tags": "重み付き 区間 スケジューリング weighted interval scheduling 復元",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/DeadlineScheduling.hpp": {
+    "problem": "処理時間と締切を持つ仕事列に対して、同時に一つだけ処理できるとき、締切に間に合う仕事の最大個数と実施順を求める。",
+    "statement": "処理時間と締切を持つ仕事列に対して、同時に一つだけ処理できるとき、締切に間に合う仕事の最大個数と実施順を求める。",
+    "how": "締切順に処理し、間に合わない場合に最も長い仕事を除く。",
+    "cost": "時間 O(N log N)、空間 O(N)。",
+    "tags": "締切 順序 貪欲 スケジューリング Moore-Hodgson job scheduling",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/KSmallestSubsetSums.hpp": {
+    "problem": "符号付き整数列と個数Kに対して、添字の部分集合の和を小さい順にK個求める。",
+    "statement": "符号付き整数列と個数Kに対して、添字の部分集合の和を小さい順にK個求める。",
+    "how": "負の要素を全て選んだ状態を基準にし、選択変更の費用をヒープで列挙する。",
+    "cost": "時間 O(N log N + H log H)、空間 O(N+H)。",
+    "tags": "部分集合和 小さい方から k個 priority queue heap subset sums",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + H log H)",
+        "tex": "O(N\\log N+H\\log H)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+H)",
+        "tex": "O(N+H)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/HuffmanTree.hpp": {
+    "problem": "非負の重み列に対して、各内部節点の重みを子の重みの和としたとき、内部節点の重み和が最小となる二分木を求める。",
+    "statement": "非負の重み列に対して、各内部節点の重みを子の重みの和としたとき、内部節点の重み和が最小となる二分木を求める。",
+    "how": "重みが最小の2節点を繰り返し結合する。各葉の深さは二進ハフマン符号の符号長になる。",
+    "cost": "時間 O(N log N)、空間 O(N)。",
+    "tags": "ハフマン Huffman optimal merge 優先度付きキュー 符号長 二分木",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/PointKdTree.hpp": {
+    "problem": "点集合と問い合わせ点や閉長方形に対して、近い点や長方形内の点を求める。",
+    "statement": "点集合と問い合わせ点や閉長方形に対して、近い点や長方形内の点を求める。",
+    "how": "k-d 木の外接箱で近傍や矩形に交わらない部分木を除外する。",
+    "cost": "前処理は平均 O(N log N)、k近傍は最悪 O(N log(k+1))。",
+    "cost_parts": [
+      {
+        "text": "前処理は平均 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、k近傍は最悪 "
+      },
+      {
+        "text": "O(N log(k+1))",
+        "tex": "O(N\\log(k+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "近傍 最近点 k近傍 矩形検索 kd tree k nearest neighbor range reporting"
+  },
+  "daily/geometry/FixedRadiusDisk.hpp": {
+    "problem": "整数点集合と固定半径に対して、その閉円板に含まれる入力点の最大個数と中心を求める。",
+    "statement": "整数点集合と固定半径に対して、その閉円板に含まれる入力点の最大個数と中心を求める。",
+    "how": "境界上の点を固定し、他の点を覆う角度区間の重なりを走査する。",
+    "cost": "O(N^2 log N) 時間、O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "O(N^2 log N)",
+        "tex": "O(N^2\\log N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "最大点数 円板 半径 固定 angular sweep fixed radius disk coverage"
+  },
+  "daily/data-structure/IntervalCoverage.hpp": {
+    "problem": "整数の半開区間が増減する集合に対して、被覆の長さ、最大の重なり数、点の被覆数を求める。",
+    "how": "境界を登録し、insert・erase_one で区間を一つずつ更新。union_length、max_overlap、coverage で照会する。",
+    "cost": "更新 O(log(C+1)+log(I+1))、点 O(log(C+1))、全体 O(1)",
+    "tags": "interval coverage dynamic counted overlaps segment tree union length 区間被覆 最大重なり 和集合長",
+    "statement": "整数の半開区間が増減する集合に対して、被覆の長さ、最大の重なり数、点の被覆数を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(log(C+1)+log(I+1))",
+        "tex": "O(\\log(C+1)+\\log(I+1))"
+      },
+      {
+        "text": "、点 "
+      },
+      {
+        "text": "O(log(C+1))",
+        "tex": "O(\\log(C+1))"
+      },
+      {
+        "text": "、全体 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/BinaryXorMultiset.hpp": {
+    "problem": "非負整数キーの挿入・削除がある多重集合に対し、指定値との XOR を最小・最大にするキーを求める。",
+    "how": "min_xor_key と max_xor_key が元のキーを返す。削除した枝のノードは再利用する。",
+    "cost": "各操作 O(W)、領域 O(1+PW)",
+    "tags": "mutable binary trie xor minimum maximum set xor min recyclable multiset 二進トライ 最小XOR 最大XOR",
+    "statement": "非負整数キーの挿入・削除がある多重集合に対し、指定値との XOR を最小・最大にするキーを求める。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1+PW)",
+        "tex": "O(1+PW)"
+      }
+    ],
+    "examples": {
+      "set_xor_min": "verify/verify-yosupo-ds/yosupo-daily-mutable-set-xor-min.test.cpp"
+    }
+  },
+  "daily/data-structure/RankedMultiset.hpp": {
+    "problem": "候補値が既知の多重集合に対して、挿入・削除後の順位や指定順位の値を求める。",
+    "how": "order_of_key は未満の個数、kth は順位から値を取得。predecessor/successor で直前・以降の値を求める。",
+    "cost": "構築 O(Ulog(U+1))、各操作 O(log(U+1))",
+    "tags": "order statistic multiset registered keys ordered multiset Fenwick rank kth predecessor successor 順位 多重集合",
+    "statement": "候補値が既知の多重集合に対して、挿入・削除後の順位や指定順位の値を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(Ulog(U+1))",
+        "tex": "O(U\\log(U+1))"
+      },
+      {
+        "text": "、各操作 "
+      },
+      {
+        "text": "O(log(U+1))",
+        "tex": "O(\\log(U+1))"
+      }
+    ]
+  },
+  "daily/dp/BerlekampMassey.hpp": {
+    "problem": "体の要素列へ値を追加し、現在の接頭辞と整合する最短の線形漸化式を求める。",
+    "how": "逐次 Berlekamp–Massey で差分を調べ、次数と係数を更新する。",
+    "cost": "次数 D で追加1回 O(D+1) 体演算（償却）。",
+    "tags": "ベルレカンプマッシー 線形漸化式 推定 Berlekamp Massey recurrence inference minimal",
+    "statement": "体の要素列へ値を追加し、現在の接頭辞と整合する最短の線形漸化式を求める。",
+    "statement_parts": [
+      {
+        "text": "体の要素列へ値を追加し、現在の接頭辞と整合する最短の線形漸化式を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "次数 "
+      },
+      {
+        "text": "D",
+        "tex": "D"
+      },
+      {
+        "text": " で追加1回 "
+      },
+      {
+        "text": "O(D+1)",
+        "tex": "O(D+1)"
+      },
+      {
+        "text": " 体演算（償却）。"
+      }
+    ],
+    "examples": {
+      "find_linear_recurrence": "verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp"
+    }
   }
 }

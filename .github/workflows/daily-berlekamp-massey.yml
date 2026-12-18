@@ -1,0 +1,36 @@
+name: Daily Berlekamp-Massey
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-berlekamp-massey.yml'
+      - 'daily/dp/BerlekampMassey.hpp'
+      - 'docs/dp/BerlekampMassey.md'
+      - 'tests/daily_berlekamp_massey.cpp'
+      - 'verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, docs, and Library Checker driver
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_berlekamp_massey.cpp -o /tmp/eez-berlekamp-massey
+          /tmp/eez-berlekamp-massey
+          for h in dp/BerlekampMassey; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-berlekamp-massey-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-berlekamp-massey-example.cpp -o /tmp/eez-berlekamp-massey-example
+            /tmp/eez-berlekamp-massey-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp -o /tmp/eez-find-recurrence
+          diff -u <(printf '2\n1 1\n') <(printf '7\n0 1 1 2 3 5 8\n' | /tmp/eez-find-recurrence)

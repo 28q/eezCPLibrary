@@ -1,0 +1,37 @@
+name: Daily geometric search
+on:
+  pull_request: &search
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/CircleIntersection.hpp"
+      - "daily/geometry/PointKdTree.hpp"
+      - "daily/geometry/FixedRadiusDisk.hpp"
+      - "docs/geometry/PointKdTree.md"
+      - "docs/geometry/FixedRadiusDisk.md"
+      - "tests/daily_geometric_search.cpp"
+      - ".github/workflows/daily-geometric-search.yml"
+  push: *search
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile headers and check geometric queries against brute force
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in PointKdTree FixedRadiusDisk; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_geometric_search.cpp -o /tmp/geometric-search
+          /tmp/geometric-search
