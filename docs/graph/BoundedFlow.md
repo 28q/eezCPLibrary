@@ -10,11 +10,12 @@ documentation_of: ../../daily/graph/BoundedFlow.hpp
 
 ## API
 
-- `bounded_circulation(n,edges,net_out)`: `BoundedFlowEdge{from,to,lower,upper}` の列を渡す。`net_out[v]` は頂点 $v$ の流出量から流入量を引いたもの。省略すると全頂点で 0。
-- `bounded_flow(n,edges,s,t,value)`: $s$ から $t$ に非負の値 `value` を**ちょうど**流す条件。ほかの頂点の流出超過量は 0。
+- `bounded_circulation(n,edges,net_out)`: `BoundedFlowEdge{from,to,lower,upper}` の列を渡す。`net_out[v]` は頂点 $v$ の流出量から流入量を引いたもの。空の列または省略時は全頂点で $0$。非空なら長さを $N$ とします。
+- `bounded_flow(n,edges,s,t,value)`: $s$ から $t$ に非負の値 `value` を**ちょうど**流す条件。ほかの頂点の流出超過量は $0$。同じ始点・終点は指定できません。最大流量を探索する API ではありません。
 
-どちらも条件を満たす各辺の流量を入力順に返す。不可能なら `std::nullopt`。
-下限を差し引いた収支の計算や、正負それぞれの不足流量の合計が 64 ビットに収まらない場合は `std::overflow_error`。
+どちらも各辺の流量を入力順に返し、不可能なら `std::nullopt`。
+  流出超過量の総和が $0$ でなければ実現できません。自己ループの流量は頂点収支に寄与せず、復元では下限値になります。
+下限を差し引く各段階の収支や、正負それぞれの不足流量の絶対値合計が `long long` に収まらない場合は `std::overflow_error`。
 
 ## 計算量
 

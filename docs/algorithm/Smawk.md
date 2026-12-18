@@ -1,9 +1,9 @@
 ---
 title: SMAWK による全単調行列の行最適化
-documentation_of: //daily/algorithm/Smawk.hpp
+documentation_of: ../../daily/algorithm/Smawk.hpp
 ---
 
-値の比較だけで、全単調な暗黙行列の全行の最左最適列を求めます。行列を実体化する必要はありません。
+全単調な暗黙行列に対して、各行で最適値を取る最左の列を求める。行列の値は比較関数を通して参照し、実体化しない。
 
 ## API
 
@@ -11,12 +11,13 @@ documentation_of: //daily/algorithm/Smawk.hpp
 `better(row, candidate, incumbent)` は candidate が incumbent より真に良いときだけ true を返します。
 同率なら左の列を返すため、比較関数には同率の方向付けを追加しないでください。
 
-行ごとに一貫した全前順序を定め、全ての `i<j` と `a<b` について
-`better(i,b,a) => better(j,b,a)` が必要です。行全体で最適列が単調に並ぶだけでは足りません。
-最小化なら小さい値が真に良い比較を渡します。性質を満たすかは検査しません。
+行ごとに比較が一貫していることに加え、任意の行 $i<j$ と列 $a<b$ に対し、
+上の行 $i$ で右列 $b$ が左列 $a$ より真に良ければ、下の行 $j$ でも真に良いことが必要です。
+行全体で最適列が単調なだけでは足りません。最小化では `a[row][candidate] < a[row][incumbent]` を渡します。
+全単調性を検証する機能はありません。不正な比較が必ず検出されるとは限りません。
 
 行数0なら空、行があって列数0なら `std::invalid_argument` です。
-比較回数と作業メモリは O(rows+cols)、再帰は行数に対し対数段です。
+行数 $R$、列数 $C$ に対し、比較回数・作業メモリは $O(R+C)$。再帰の深さは $O(\log R)$（$R=1$ は定数）。
 
 ```cpp
 #include "daily/algorithm/Smawk.hpp"

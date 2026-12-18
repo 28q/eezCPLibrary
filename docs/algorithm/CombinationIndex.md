@@ -7,9 +7,12 @@ $0,\dots,N-1$ から $K$ 個を重複なく選ぶ組合せに対して、同じ�
 
 ## API
 
-- `bounded_binomial_count(n,k,cap)`：$\binom nk$ が `cap` 以下ならその値、超過なら `std::nullopt`。$k>n$ は0。
-- `colex_combination_rank(n,a)`：組合せ $a$ を昇順の配列で受け取る。最大の異なる要素で比較する colex 順の0始まり順位を返す。64ビット超過は `std::nullopt`。
-- `colex_combination_unrank(n,k,rank)`：指定順位の組合せを返す。組合せの総数が64ビットを超えても順位が収まればよい。
+- `bounded_binomial_count(n,k,cap)`：$\binom nk$ が `cap` 以下ならその値、超過なら `nullopt`。
+  $k>n$ では $0$、`cap` を省略した場合は `UINT64_MAX`。
+- `colex_combination_rank(n,a)`：組合せ $a$ を昇順の配列で受け取る。最大の異なる要素が小さい方を先にする colex 順の $0$ 始まり順位を返します。
+  重複、逆順、または範囲外の要素は `std::invalid_argument`。順位が `UINT64_MAX` を超えれば `nullopt`。
+- `colex_combination_unrank(n,k,rank)`：指定順位の組合せを昇順で返します。範囲外の順位や $k>n$ は `nullopt`。
+  全組合せ数が `UINT64_MAX` を超えても、指定順位が実在し表現できれば復元できます。空組合せの順位は $0$。
 
 ## 計算量
 
