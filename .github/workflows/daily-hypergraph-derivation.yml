@@ -1,0 +1,30 @@
+name: Daily hypergraph derivation
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/HypergraphDerivation.hpp'
+      - 'docs/graph/HypergraphDerivation.md'
+      - 'tests/daily_hypergraph_derivation.cpp'
+      - '.github/workflows/daily-hypergraph-derivation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_hypergraph_derivation.cpp -o /tmp/hypergraph-derivation
+          /tmp/hypergraph-derivation
+          printf '#include "daily/graph/HypergraphDerivation.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/HypergraphDerivation.md >/tmp/hypergraph-derivation-example.cpp
+          $CXX $FLAGS -I. /tmp/hypergraph-derivation-example.cpp -o /tmp/hypergraph-derivation-example
+          /tmp/hypergraph-derivation-example

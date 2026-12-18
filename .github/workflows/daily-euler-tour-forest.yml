@@ -1,0 +1,30 @@
+name: Daily euler tour forest
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/EulerTourForest.hpp'
+      - 'docs/tree/EulerTourForest.md'
+      - 'tests/daily_euler_tour_forest.cpp'
+      - '.github/workflows/daily-euler-tour-forest.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_euler_tour_forest.cpp -o /tmp/euler-tour-forest
+          /tmp/euler-tour-forest
+          printf '#include "daily/tree/EulerTourForest.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/EulerTourForest.md >/tmp/euler-tour-forest-example.cpp
+          $CXX $FLAGS -I. /tmp/euler-tour-forest-example.cpp -o /tmp/euler-tour-forest-example
+          /tmp/euler-tour-forest-example

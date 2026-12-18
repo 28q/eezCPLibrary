@@ -22858,5 +22858,319 @@
         "tex": "\\mathrm{O}(N+S+(B+Q)\\log(B+Q+N+1))"
       }
     ]
+  },
+  "daily/tree/EulerTourForest.hpp": {
+    "problem": "頂点に値を持つ無向森が与えられる。辺の追加・削除の間に、連結成分全体や指定辺の片側の連結部分について、一括加算と総和の取得を行う。",
+    "statement": "頂点に値を持つ無向森が与えられる。辺の追加・削除の間に、連結成分全体や指定辺の片側の連結部分について、一括加算と総和の取得を行う。",
+    "how": "森をオイラーツアー列の集合として持つ。各辺の二つの向きを表す位置の間に片側の成分が並ぶため、列の分割・結合と遅延加算で処理できる。",
+    "search_how": "木の辺を付け替えながら、親に向かう辺を一つ指定し、その辺から離れる側の全頂点に値を足したり、その総和を求めたりする。[Library Checker: Dynamic Tree Subtree Add Subtree Sum](https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum) の形式。",
+    "tags": "オイラーツアー木 動的森 部分木 加算 総和 連結成分 Euler tour tree subtree add subtree sum dynamic forest component aggregate",
+    "cost": "初期化 O(N)、各操作の期待時間 O(log(N+2))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "初期化 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、各操作の期待時間 "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/BivariateSeriesInverse.hpp": {
+    "problem": "2 変数形式的冪級数の逆元",
+    "statement": "2変数形式的冪級数の長方形係数表に対して、逆元の同じ範囲の係数を求める。",
+    "how": "長い辺方向に Newton 法を行い、短い辺の係数を桁上がりしない間隔でパックする。",
+    "search_how": "bivariate_series_inverse<Field>(f,N,M,convolution) / inverse of bivariate FPS / inverse of formal power series 2d / Kronecker substitution",
+    "tags": "2変数 形式的冪級数 FPS 逆元 二次元 畳み込み Newton Kronecker Library Checker bivariate",
+    "cost": "NTT 使用時 O(NM log(NM))、空間 O(NM)",
+    "cost_parts": [
+      {
+        "text": "NTT 使用時 "
+      },
+      {
+        "text": "O(NM log(NM))",
+        "tex": "O(NM\\log(NM))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      }
+    ],
+    "examples": {
+      "inv_of_formal_power_series_2d": "verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp"
+    }
+  },
+  "daily/string/LexicographicWithinAdjacentSwaps.hpp": {
+    "problem": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。",
+    "statement": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。",
+    "how": "残りの交換予算で先頭へ移せる範囲を残存数で探し、その範囲で最小の要素をセグメント木で選ぶ。",
+    "search_how": "少ない隣接スワップで列を辞書順最小にする。重複があっても元の添字と使用回数を復元する。",
+    "tags": "隣接交換 辞書順最小 貪欲 セグメント木 交換予算 lexicographically smallest adjacent swaps budget LeetCode 1505",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "列と隣接交換の上限Kに対して、高々K回の交換で得られる辞書順最小の列を求める。"
+      }
+    ]
+  },
+  "daily/tree/IncrementalWeightedForest.hpp": {
+    "problem": "初めは辺がない無向グラフに、非負長の辺を追加する操作が与えられる。異なる成分を結ぶ辺だけを追加しながら、頂点間距離や各成分の直径を求める。",
+    "statement": "初めは辺がない無向グラフに、非負長の辺を追加する操作が与えられる。異なる成分を結ぶ辺だけを追加しながら、頂点間距離や各成分の直径を求める。",
+    "how": "成分を結合するとき、小さい側だけを付け直して二分累乗の表を更新する。新しい直径は旧直径二つと、追加した辺を通る最長パスの最大値。",
+    "search_how": "道路を一本ずつ建設する。建設済みの道路では閉路ができないとき、同じ成分の二地点間の距離や、成分内で最も離れた二地点を問い合わせる。",
+    "tags": "増分 森 辺追加 直径 最遠点 パス順位 incremental weighted forest link only diameter distance kth dynamic tree merge small to large",
+    "cost": "初期化と全追加の合計 O(Nlog^2(N+2)+Qlog(N+2))、各クエリ O(log(N+2))、領域 O(Nlog(N+2))。",
+    "cost_parts": [
+      {
+        "text": "初期化と全追加の合計 "
+      },
+      {
+        "text": "O(Nlog^2(N+2)+Qlog(N+2))",
+        "tex": "O(N\\log^2(N+2)+Q\\log(N+2))"
+      },
+      {
+        "text": "、各クエリ "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/StaticRangeDistinctValueIndex.hpp": {
+    "problem": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "how": "各値の最初の区間内出現を直前出現位置で判定する。値で分ける木の各節点に圧縮順位表を持つ。",
+    "cost": "順位・値域内の種類数 O(L_N L_σ)、全種類数 O(L_N)",
+    "tags": "区間の異なる第k値 重複除去 区間の種類数 値域ごとの種類数 値の順位 初出位置 distinct kth smallest unique value range distinct rank distinct rectangle sparse wavelet rank Static Range Count Distinct",
+    "summary": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "given": [
+      "静的な符号付き整数列、照会範囲、必要なら順位または値域。"
+    ],
+    "find": [
+      "区間内の値の種類数、値域に限った種類数、または第 k 値と区間内の最初の添字。"
+    ],
+    "constraints": [
+      "L_N=log(N+1)、L_σ=log(σ+1)、σ は列全体の異なる値の数。順位は重複を数えない。"
+    ],
+    "statement": "静的な列の区間に対し、重複を除いて昇順に並べた第 k 値と区間内の最初の出現位置、または指定値域の種類数を求める。",
+    "cost_parts": [
+      {
+        "text": "順位・値域内の種類数 "
+      },
+      {
+        "text": "O(L_N L_σ)",
+        "tex": "\\mathrm{O}(L_NL_\\sigma)"
+      },
+      {
+        "text": "、全種類数 "
+      },
+      {
+        "text": "O(L_N)",
+        "tex": "\\mathrm{O}(L_N)"
+      }
+    ]
+  },
+  "daily/math/SmallPrimeStirling.hpp": {
+    "problem": "小さい素数を法とする大きな Stirling 数",
+    "statement": "固定の小さな素数 p と非常に大きい n,k に対して、符号付き・符号なし第1種または第2種 Stirling 数の剰余を求める。",
+    "how": "標数 p の周期ブロックで生成関数を分け、小さな係数表と Lucas の定理を使う。",
+    "search_how": "SmallPrimeStirling(p,tables,max_cells) / signed_first(n,k) / unsigned_first(n,k) / second(n,k) / small p large n Stirling / Lucas theorem",
+    "tags": "Stirling スターリング数 第1種 第2種 小素数 大きい n Lucas 下降階乗",
+    "cost": "前計算・空間 O(p²)、各クエリ O(1+log_p(n+1))",
+    "cost_parts": [
+      {
+        "text": "前計算・空間 "
+      },
+      {
+        "text": "O(p²)",
+        "tex": "O(p^2)"
+      },
+      {
+        "text": "、各クエリ "
+      },
+      {
+        "text": "O(1+log_p(n+1))",
+        "tex": "O(1+\\log_p(n+1))"
+      }
+    ],
+    "examples": {
+      "stirling_number_of_the_first_kind_small_p_large_n": "verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp",
+      "stirling_number_of_the_second_kind_small_p_large_n": "verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp"
+    }
+  },
+  "daily/graph/KDistinctWalkDistances.hpp": {
+    "problem": "非負長の有向辺を持つグラフ、始点、整数 $K$ が与えられる。各頂点へ到達する歩道の長さを重複なしで並べ、小さい方から高々 $K$ 個求める。",
+    "statement": "非負長の有向辺を持つグラフ、始点、整数 $K$ が与えられる。各頂点へ到達する歩道の長さを重複なしで並べ、小さい方から高々 $K$ 個求める。",
+    "how": "Dijkstra 法を拡張し、各頂点で異なる距離を高々 $K$ 個確定する。ある接頭歩道に異なる短い長さが既に $K$ 個あれば、同じ接尾歩道を付けた結果も順位の対象外になる。",
+    "search_how": "最短距離と、それより厳密に長い次の距離を求める。最短経路が複数あっても、同じ距離は一度だけ数える。長さ 0 の閉路があっても、距離の順位は変わらない。",
+    "tags": "第2最短距離 相異なる長さ ゼロ閉路 distinct walk lengths second shortest strict distance distinct k shortest values",
+    "cost": "時間 O(N+M+KMlog(KM+2))、構築領域 O(N+M+KN+KM)、保持領域 O(N+KN)、復元 O(L)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+KMlog(KM+2))",
+        "tex": "O(N+M+KM\\log(KM+2))"
+      },
+      {
+        "text": "、構築領域 "
+      },
+      {
+        "text": "O(N+M+KN+KM)",
+        "tex": "O(N+M+KN+KM)"
+      },
+      {
+        "text": "、保持領域 "
+      },
+      {
+        "text": "O(N+KN)",
+        "tex": "O(N+KN)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/DiskPolygonMoments.hpp": {
+    "problem": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。",
+    "statement": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。",
+    "how": "多角形の辺を円周との交点で分け、円盤中心を軸にした符号付き三角形・扇形の積分を合計する。",
+    "search_how": "円で切り抜いた多角形の面積だけでなく重心や二次モーメントを求める。",
+    "tags": "円盤 多角形 共通部分 重心 面積モーメント 円クリップ disk polygon intersection centroid second moment",
+    "cost": "時間 O(N)、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "円盤と単純多角形に対して、共通部分の面積・面積重心・円盤中心まわりの二次面積モーメントを求める。"
+      }
+    ]
+  },
+  "daily/graph/HypergraphDerivation.hpp": {
+    "problem": "各規則の出力頂点、必要な前提頂点の列、非負の規則費用が与えられる。全ての前提を満たして規則を適用するとき、各頂点を得る最小費用を求める。",
+    "statement": "各規則の出力頂点、必要な前提頂点の列、非負の規則費用が与えられる。全ての前提を満たして規則を適用するとき、各頂点を得る最小費用を求める。",
+    "how": "最小費用が確定した頂点から、その頂点を前提とする規則の未確定数を減らす。全ての前提が確定した規則だけを優先キューに追加する。",
+    "search_how": "素材を全て用意して製品を作る。素材調達や作り方には選択肢があり、規則の依存関係に閉路があっても、有限の手順で作れる製品とその最小費用を求める。前提を並行処理した場合の完了時刻も扱う。",
+    "tags": "依存関係 AND OR 超辺 ハイパーグラフ レシピ 導出 Knuth Dijkstra hypergraph derivation crafting AND OR shortest path",
+    "cost": "時間 O(N+P+Mlog(M+2))、領域 O(N+P+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+P+Mlog(M+2))",
+        "tex": "O(N+P+M\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+P+M)",
+        "tex": "O(N+P+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineSubarrayMultisetRelations.hpp": {
+    "problem": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "how": "四次元 Mo で二つの区間を動かし、値ごとの個数を維持して、最初の相違を階層ビット集合で取得する。",
+    "cost": "Mo の各端点移動・差の取得 O(1+log₆₄(K+1))",
+    "tags": "二つの区間比較 部分配列の並べ替え 同じ多重集合 ハッシュなし 集合の等価 包含 共通部分 対称差 相違位置 ABC367 F Rearrange Query exact subarray multiset equality count intersection union subset difference four dimensional Mo",
+    "summary": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "given": [
+      "二つの静的な整数列と、各列から区間を一つ指定するオフライン照会。"
+    ],
+    "find": [
+      "集合・多重集合の共通部分と和集合の大きさ、包含・等価、個数や存在が異なる最小の値。"
+    ],
+    "constraints": [
+      "範囲は半開区間。K は異なる値の数。二列の長さが異なってもよい。"
+    ],
+    "statement": "二つの静的な整数列から区間を一つずつ指定し、各区間の集合・多重集合について共通部分、和集合、包含関係、等価、最初の相違を厳密に求める。",
+    "cost_parts": [
+      {
+        "text": "Mo の各端点移動・差の取得 "
+      },
+      {
+        "text": "O(1+log₆₄(K+1))",
+        "tex": "\\mathrm{O}(1+\\log_{64}(K+1))"
+      }
+    ]
   }
 }

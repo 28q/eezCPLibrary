@@ -1,0 +1,40 @@
+name: Daily Stirling queries modulo a small prime
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-small-prime-stirling.yml'
+      - 'daily/math/SmallPrimeStirling.hpp'
+      - 'daily/math/PrimeCombinatorics.hpp'
+      - 'docs/math/SmallPrimeStirling.md'
+      - 'tests/daily_small_prime_stirling.cpp'
+      - 'verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recurrence and large-exponent oracles, examples and judge adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_small_prime_stirling.cpp -o /tmp/stirling-prime-oracle
+          /tmp/stirling-prime-oracle
+          printf '#include "daily/math/SmallPrimeStirling.hpp"\nint main(){}\n' >/tmp/stirling-prime-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/stirling-prime-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/SmallPrimeStirling.md | sed '1d;$d' > /tmp/stirling-prime-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/stirling-prime-example.cpp -o /tmp/stirling-prime-example
+          /tmp/stirling-prime-example
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp -o /tmp/stirling-first
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp -o /tmp/stirling-second
+          test "$(printf '2 5\n3 2\n0 0\n' | /tmp/stirling-first)" = "$(printf '2\n1\n')"
+          test "$(printf '2 5\n5 2\n0 0\n' | /tmp/stirling-second)" = "$(printf '0\n1\n')"
