@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const {makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
+const {catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
   require(path.resolve(process.argv[2]));
 const fixtures = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
 
@@ -75,3 +75,41 @@ for (const [id, childId, expected] of branches) {
   assert.ok(narrow.every(record => record.card.dataset.kind === "library"), id);
 }
 console.log(`${rankings.length} top-result checks and ${branches.length} topic drill-down checks over ${records.length} cards`);
+
+const categories = [
+  ["daily/string/Manacher.hpp", "daily/string/palindrome"],
+  ["daily/string/KMP.hpp", "daily/string/string-match"],
+  ["fast/string/PalindromeDeque.hpp", "fast/string/palindrome"],
+  ["daily/graph/StronglyConnectedComponents.hpp", "daily/graph/connectivity"],
+  ["daily/graph/ShortestPath.hpp", "daily/graph/shortest-path"],
+  ["fast/graph/NegativeEdgeSSSP.hpp", "fast/graph/shortest-path"],
+  ["daily/graph/MaxFlow.hpp", "daily/flow-matching/flow"],
+  ["daily/graph/BipartiteMatching.hpp", "daily/flow-matching/matching"],
+  ["daily/tree/HeavyLightDecomposition.hpp", "daily/tree/tree-path"],
+  ["daily/data-structure/SegmentTree.hpp", "daily/data-structure/segment-tree"],
+  ["daily/data-structure/FenwickTree2D.hpp", "daily/two-dimensional"],
+  ["daily/geometry/ConvexSurdLatticeIndex.hpp", "daily/geometry/lattice"],
+  ["daily/dp/LinearRecurrence.hpp", "daily/polynomial/recurrence"],
+  ["fast/convolution/Convolution64.hpp", "fast/polynomial/convolution"],
+  ["daily/fps998.hpp", "daily/internal"],
+  ["daily/graph/detail/WideGraphSum.hpp", "daily/internal"],
+  ["geometry/lattice.hpp", "reference-files/compatibility"],
+  ["tests/manacher.cpp", "reference-files/verification"]
+];
+for (const [file, category] of categories) {
+  assert.equal(catalogCategory(file), category, file);
+}
+assert.equal(catalogLabel("daily/string/palindrome"), "daily / 文字列 / 回文");
+for (const {card, path: file} of records) {
+  if (card.dataset.kind !== "library") continue;
+  const [tier, dir] = file.split("/");
+  const category = catalogCategory(file);
+  if (/^(?:daily|fast)\/string\/(?!detail\/).+\.hpp$/u.test(file)) {
+    assert.equal(category.split("/").slice(0, 2).join("/"), tier + "/string", file);
+  }
+  if ((tier === "daily" || tier === "fast") && file.endsWith(".hpp")) {
+    assert.ok(category.startsWith(tier + "/"), file);
+    assert.ok(category.split("/").length <= 3, category);
+  }
+}
+console.log(`${categories.length} catalog checks and whole-catalog tier/strings invariants`);
