@@ -9093,5 +9093,437 @@
     "examples": {
       "range_chmin_chmax_add_range_sum": "verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp"
     }
+  },
+  "daily/math/RationalCompare.hpp": {
+    "problem": "符号付き整数で表した2つの分数に対して、その大小関係を求める。",
+    "how": "整数部分を比較し、等しい間は余りの逆数へ進む。交差積や浮動小数点演算は使わない。",
+    "cost": "比較 O(log U) 時間、O(1) 領域。",
+    "tags": "fraction rational continued fraction 比較 分数 連分数",
+    "statement": "符号付き整数で表した2つの分数に対して、その大小関係を求める。",
+    "cost_parts": [
+      {
+        "text": "比較 "
+      },
+      {
+        "text": "O(log U)",
+        "tex": "O(\\log U)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/linear-algebra/RingCharacteristicPolynomial.hpp": {
+    "problem": "可換環上の正方行列に対して、特性多項式の係数を求める。",
+    "how": "末尾主小行列を順に拡張し、行ベクトルと行列冪と列ベクトルの積から更新する。除算は不要。",
+    "cost": "計算 O(n⁴) 環演算、追加領域 O(n)。",
+    "tags": "characteristic polynomial Berkowitz commutative ring 特性多項式 除算不要",
+    "statement": "可換環上の正方行列に対して、特性多項式の係数を求める。",
+    "cost_parts": [
+      {
+        "text": "計算 "
+      },
+      {
+        "text": "O(n⁴)",
+        "tex": "O(n^4)"
+      },
+      {
+        "text": " 環演算、追加領域 "
+      },
+      {
+        "text": "O(n)",
+        "tex": "O(n)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/TaylorShift.hpp": {
+    "problem": "多項式 f(x) と定数 c に対して、f(x+c) の係数を求める。",
+    "how": "階乗で重み付きの係数列を作り、1回の畳み込みで全係数を求める。",
+    "cost": "時間 O(M(N)+N) と逆元1回、畳み込みを除く領域 O(N)。",
+    "tags": "Taylor shift polynomial translation テイラーシフト 多項式 平行移動",
+    "statement": "多項式 f(x) と定数 c に対して、f(x+c) の係数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M(N)+N)",
+        "tex": "O(M(N)+N)"
+      },
+      {
+        "text": " と逆元1回、畳み込みを除く領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "polynomial_taylor_shift": "verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp"
+    }
+  },
+  "daily/math/IntegerPartitions.hpp": {
+    "problem": "非負整数に対して、正整数の多重集合として表せる分割の個数を求める。",
+    "how": "無制限は五角数定理、部品の値・個数に制限がある場合は動的計画法で数える。",
+    "cost": "無制限 O(N√N)、制限付き O(N(1+min(N,K))) 時間。",
+    "tags": "integer partition pentagonal 整数分割 五角数",
+    "statement": "非負整数に対して、正整数の多重集合として表せる分割の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "無制限 "
+      },
+      {
+        "text": "O(N√N)",
+        "tex": "O(N\\sqrt N)"
+      },
+      {
+        "text": "、制限付き "
+      },
+      {
+        "text": "O(N(1+min(N,K)))",
+        "tex": "O(N(1+\\min(N,K)))"
+      },
+      {
+        "text": " 時間。"
+      }
+    ],
+    "examples": {
+      "partition_function": "verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp"
+    }
+  },
+  "daily/math/StirlingNumbers.hpp": {
+    "problem": "要素数に対して、順列の巡回数別、または集合分割のブロック数別の個数を求める。",
+    "how": "1行の漸化式を降順の添字で更新する。符号あり・なしの第1種と第2種。",
+    "cost": "時間 O(n(1+K))、領域 O(1+K)（K は照会する添字の上限）。",
+    "tags": "Stirling numbers cycles blocks スターリング数 順列 巡回 集合分割",
+    "statement": "要素数に対して、順列の巡回数別、または集合分割のブロック数別の個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n(1+K))",
+        "tex": "O(n(1+K))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1+K)",
+        "tex": "O(1+K)"
+      },
+      {
+        "text": "（K は照会する添字の上限）。"
+      }
+    ]
+  },
+  "daily/string/AffineGapAlignment.hpp": {
+    "problem": "2つの文字列に対して、ギャップの長さで費用が変わる大域アラインメントの最小費用と整列を求める。",
+    "how": "一致・削除・挿入の3状態を使う。復元が不要なら直前の行だけを持つ。",
+    "cost": "O((N+1)(M+1))",
+    "tags": "affine gap alignment gotoh global alignment ギャップ 動的計画法 整列",
+    "statement": "2つの文字列に対して、ギャップの長さで費用が変わる大域アラインメントの最小費用と整列を求める。",
+    "cost_parts": [
+      {
+        "text": "O((N+1)(M+1))",
+        "tex": "O((N+1)(M+1))"
+      }
+    ]
+  },
+  "daily/string/BurrowsWheelerTransform.hpp": {
+    "problem": "バイト列に番兵を付けた巡回シフトの末尾列と番兵位置を求め、逆変換も行う。",
+    "how": "接尾辞配列の順に末尾列を作り、逆変換では同じ記号の出現順を辿る。",
+    "cost": "変換 O(N log N)、逆変換 O(N+256)",
+    "tags": "BWT burrows wheeler transform compression 圧縮 変換 逆変換 番兵",
+    "statement": "バイト列に番兵を付けた巡回シフトの末尾列と番兵位置を求め、逆変換も行う。",
+    "cost_parts": [
+      {
+        "text": "変換 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、逆変換 "
+      },
+      {
+        "text": "O(N+256)",
+        "tex": "O(N+256)"
+      }
+    ]
+  },
+  "daily/string/ParameterizedMatching.hpp": {
+    "problem": "列とパターンに対して、記号の一対一置換で一致する部分列の開始位置を求める。",
+    "how": "現在の窓より前の出現を初出扱いにし、前回の出現との距離でKMP照合する。",
+    "cost": "バイト列 O(N+M+256)",
+    "tags": "parameterized matching equality pattern renaming bijection 記号 置換 一対一 パターン照合",
+    "statement": "列とパターンに対して、記号の一対一置換で一致する部分列の開始位置を求める。",
+    "cost_parts": [
+      {
+        "text": "バイト列 "
+      },
+      {
+        "text": "O(N+M+256)",
+        "tex": "O(N+M+256)"
+      }
+    ]
+  },
+  "daily/string/ShortestCommonSuperstring.hpp": {
+    "problem": "文字列の集合に対して、すべてを連続部分文字列として含む最短の文字列を1つ求める。",
+    "how": "包含される文字列を除き、末尾と先頭の重なりで部分集合DPを行う。",
+    "cost": "O(W(L+1)+K² 2^K)",
+    "tags": "shortest common superstring scs overlap bitmask dp 共通超文字列 重なり 最短",
+    "statement": "文字列の集合に対して、すべてを連続部分文字列として含む最短の文字列を1つ求める。",
+    "cost_parts": [
+      {
+        "text": "O(W(L+1)+K² 2^K)",
+        "tex": "O(W(L+1)+K^2 2^K)"
+      }
+    ]
+  },
+  "daily/string/SubstringConcatenation.hpp": {
+    "problem": "固定列の区間を並べた2つのリストに対して、連結した仮想列の共通接頭辞長と辞書順を求める。",
+    "how": "接尾辞索引を使い、区間境界まで一致するときは次の区間へ進む。連結列は生成しない。",
+    "cost": "前処理 O(N log N)、照会 O(K+1)",
+    "tags": "substring concatenation virtual strings lcp lexicographic comparison 部分列連結 仮想列 辞書順 共通接頭辞",
+    "statement": "固定列の区間を並べた2つのリストに対して、連結した仮想列の共通接頭辞長と辞書順を求める。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(K+1)",
+        "tex": "O(K+1)"
+      }
+    ]
+  },
+  "daily/math/RationalReconstruction.hpp": {
+    "problem": "剰余と分子・分母の上限に対して、範囲内の既約分数を復元する。",
+    "how": "ユークリッド互除法を打ち切り、分母上限と既約性を確認する。",
+    "cost": "復元 O(log(m+1)) 時間、O(1) 領域。",
+    "tags": "rational reconstruction modular residue 有理数復元 剰余 既約分数",
+    "statement": "剰余と分子・分母の上限に対して、範囲内の既約分数を復元する。",
+    "cost_parts": [
+      {
+        "text": "復元 "
+      },
+      {
+        "text": "O(log(m+1))",
+        "tex": "O(\\log(m+1))"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/math/QuotientIntervals.hpp": {
+    "problem": "整数と分母の範囲に対して、切り捨て商が変化しない最大区間を列挙する。",
+    "how": "商からブロックのもう一方の端点を直接求める。逆順や商0も扱う。",
+    "cost": "区間数 K に対して O(K) 時間、O(1) 領域。",
+    "tags": "enumerate quotients quotient block floor 除算 商 区間 列挙",
+    "statement": "整数と分母の範囲に対して、切り捨て商が変化しない最大区間を列挙する。",
+    "cost_parts": [
+      {
+        "text": "区間数 K に対して "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ],
+    "examples": {
+      "enumerate_quotients": "verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp"
+    }
+  },
+  "daily/linear-algebra/SparseMatrix.hpp": {
+    "problem": "座標と値で表した疎行列に対して、行へのアクセス、転置、ベクトルとの積を求める。",
+    "how": "CSRに圧縮し、明示成分だけをたどる。同座標は入力順にまとめる。",
+    "cost": "右積 O(N+K)、転置と左積 O(N+M+K)。",
+    "tags": "sparse matrix CSR semiring matvec 疎行列 行列ベクトル積",
+    "statement": "座標と値で表した疎行列に対して、行へのアクセス、転置、ベクトルとの積を求める。",
+    "cost_parts": [
+      {
+        "text": "右積 "
+      },
+      {
+        "text": "O(N+K)",
+        "tex": "O(N+K)"
+      },
+      {
+        "text": "、転置と左積 "
+      },
+      {
+        "text": "O(N+M+K)",
+        "tex": "O(N+M+K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/PolynomialPseudoDivision.hpp": {
+    "problem": "可換環の多項式から、最高次係数での除算をせずに擬商と擬余りを求める。",
+    "how": "最高次係数を順に掛けて相殺し、元の被除数に掛けた係数も返す。",
+    "cost": "計算 O(N+M+KN) 時間、O(N+M) 領域。",
+    "tags": "polynomial pseudo division subresultant 多項式 擬除算 非可逆",
+    "statement": "可換環の多項式から、最高次係数での除算をせずに擬商と擬余りを求める。",
+    "cost_parts": [
+      {
+        "text": "計算 "
+      },
+      {
+        "text": "O(N+M+KN)",
+        "tex": "O(N+M+KN)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/fps/PolynomialResultant.hpp": {
+    "problem": "体上の2つの多項式に対して、Sylvester終結式を求める。",
+    "how": "互除法の余りへの置き換えに伴う符号と最高次係数の冪を追跡する。",
+    "cost": "計算 O((N+M+1)²) 体演算、O(N+M+1) 領域。",
+    "tags": "resultant Sylvester polynomial gcd 共通根 終結式",
+    "statement": "体上の2つの多項式に対して、Sylvester終結式を求める。",
+    "cost_parts": [
+      {
+        "text": "計算 "
+      },
+      {
+        "text": "O((N+M+1)²)",
+        "tex": "O((N+M+1)^2)"
+      },
+      {
+        "text": " 体演算、"
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
+  },
+  "daily/string/DamerauLevenshtein.hpp": {
+    "problem": "2つのバイト列に対して、挿入・削除・置換・隣接交換で変換する最小回数を求める。",
+    "how": "反対順の2文字が最後に現れた位置を保持し、交換を挟む遷移を考える。",
+    "cost": "O(NM)",
+    "tags": "damerau levenshtein edit distance OSA 編集距離 隣接交換",
+    "statement": "2つのバイト列に対して、挿入・削除・置換・隣接交換で変換する最小回数を求める。",
+    "cost_parts": [
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      }
+    ]
+  },
+  "daily/string/LongestPalindromicSubsequence.hpp": {
+    "problem": "列に対して、回文になる最長の部分列と、選んだ添字の一例を求める。",
+    "how": "区間の両端を選ぶ遷移と、片方を見送る遷移を使う。",
+    "cost": "O(N²)",
+    "tags": "longest palindromic subsequence 回文 部分列 復元",
+    "statement": "列に対して、回文になる最長の部分列と、選んだ添字の一例を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      }
+    ]
+  },
+  "daily/string/PrefixBorderIndex.hpp": {
+    "problem": "固定列の接頭辞に対して、ボーダー長の順位選択、2接頭辞の最大共通ボーダー、出現回数を求める。",
+    "how": "失敗リンクを木とみなし、二分累乗で祖先・最小共通祖先を求める。",
+    "cost": "前処理 O(N log(N+1))、順位選択・共通ボーダー O(log(N+1))",
+    "tags": "prefix border index failure tree occurrence LCA ボーダー 接頭辞 出現回数",
+    "statement": "固定列の接頭辞に対して、ボーダー長の順位選択、2接頭辞の最大共通ボーダー、出現回数を求める。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、順位選択・共通ボーダー "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      }
+    ]
+  },
+  "daily/string/PrefixFunctionReconstruction.hpp": {
+    "problem": "接頭辞関数の候補と記号数に対して、実現の可否と辞書順最小の実現列を求める。",
+    "how": "失敗リンク上の次の記号をビット集合で管理し、制約を満たす最小の記号を選ぶ。",
+    "cost": "O(N)",
+    "tags": "prefix function reconstruction KMP inversion 接頭辞関数 復元 辞書順最小",
+    "statement": "接頭辞関数の候補と記号数に対して、実現の可否と辞書順最小の実現列を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/string/RunLengthPatternMatching.hpp": {
+    "problem": "ランレングス符号化したテキストとパターンに対して、展開時に一致する開始位置を区間で求める。",
+    "how": "複数ランのパターンは内部ランにKMPを適用し、両端の長さを確認する。",
+    "cost": "O(R+P+1)",
+    "tags": "run length encoding matching RLE compressed search ランレングス ラン長 圧縮 パターン照合",
+    "statement": "ランレングス符号化したテキストとパターンに対して、展開時に一致する開始位置を区間で求める。",
+    "cost_parts": [
+      {
+        "text": "O(R+P+1)",
+        "tex": "O(R+P+1)"
+      }
+    ]
   }
 }

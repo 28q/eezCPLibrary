@@ -1,0 +1,47 @@
+name: Daily ring and combinatorics
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-ring-and-combinatorics.yml'
+      - 'daily/math/RationalCompare.hpp'
+      - 'daily/linear-algebra/RingCharacteristicPolynomial.hpp'
+      - 'daily/fps/TaylorShift.hpp'
+      - 'daily/math/IntegerPartitions.hpp'
+      - 'daily/math/StirlingNumbers.hpp'
+      - 'docs/math/RationalCompare.md'
+      - 'docs/linear-algebra/RingCharacteristicPolynomial.md'
+      - 'docs/fps/TaylorShift.md'
+      - 'docs/math/IntegerPartitions.md'
+      - 'docs/math/StirlingNumbers.md'
+      - 'tests/daily_ring_and_combinatorics.cpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, documentation examples and judge adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_ring_and_combinatorics.cpp -o /tmp/eez-ring-test
+          /tmp/eez-ring-test
+          for h in math/RationalCompare linear-algebra/RingCharacteristicPolynomial fps/TaylorShift math/IntegerPartitions math/StirlingNumbers; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-ring-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-ring-example.cpp -o /tmp/eez-ring-example
+            /tmp/eez-ring-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp -o /tmp/eez-taylor
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp -o /tmp/eez-partitions
+          diff -u <(printf '17 14 3\n') <(printf '3 2\n1 2 3\n' | /tmp/eez-taylor)
+          diff -u <(printf '1 1 2 3 5 7\n') <(printf '5\n' | /tmp/eez-partitions)

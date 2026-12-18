@@ -1,0 +1,44 @@
+name: Daily sparse and polynomial tools
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-sparse-and-polynomial.yml'
+      - 'daily/math/RationalReconstruction.hpp'
+      - 'daily/math/QuotientIntervals.hpp'
+      - 'daily/linear-algebra/SparseMatrix.hpp'
+      - 'daily/fps/PolynomialPseudoDivision.hpp'
+      - 'daily/fps/PolynomialResultant.hpp'
+      - 'docs/math/RationalReconstruction.md'
+      - 'docs/math/QuotientIntervals.md'
+      - 'docs/linear-algebra/SparseMatrix.md'
+      - 'docs/fps/PolynomialPseudoDivision.md'
+      - 'docs/fps/PolynomialResultant.md'
+      - 'tests/daily_sparse_and_polynomial.cpp'
+      - 'verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check oracles, documentation examples and judge adapter
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_sparse_and_polynomial.cpp -o /tmp/eez-sparse-test
+          /tmp/eez-sparse-test
+          for h in math/RationalReconstruction math/QuotientIntervals linear-algebra/SparseMatrix fps/PolynomialPseudoDivision fps/PolynomialResultant; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-sparse-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-sparse-example.cpp -o /tmp/eez-sparse-example
+            /tmp/eez-sparse-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp -o /tmp/eez-quotient
+          diff -u <(printf '4\n1 2 3 7\n') <(printf '7\n' | /tmp/eez-quotient)
