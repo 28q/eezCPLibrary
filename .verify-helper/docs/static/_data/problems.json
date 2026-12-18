@@ -5685,5 +5685,112 @@
         "tex": "O(\\min(N,M))"
       }
     ]
+  },
+  "daily/math/PrimeSieve.hpp": {
+    "problem": "上限 N に対して、N 以下の素数と各整数の最小素因数を求める。",
+    "how": "線形篩で最小素因数を保存する。同じ表から素因数分解や φ・μ の配列を求められる。",
+    "cost": "篩 O(N)、判定・最小素因数 O(1)、因数分解 O(log x)。",
+    "tags": "素数篩 線形篩 最小素因数 SPF 素因数分解 トーシェント メビウス linear sieve euler phi mobius number theory",
+    "statement": "整数 N に対して、N 以下の素数と各整数の最小素因数を求める。",
+    "statement_parts": [
+      {
+        "text": "整数 "
+      },
+      {
+        "text": "N",
+        "tex": "N"
+      },
+      {
+        "text": " に対して、"
+      },
+      {
+        "text": "N",
+        "tex": "N"
+      },
+      {
+        "text": " 以下の素数と各整数の最小素因数を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "篩 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、判定・最小素因数 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、因数分解 "
+      },
+      {
+        "text": "O(log x)",
+        "tex": "O(\\log x)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/PrimeCombinatorics.hpp": {
+    "problem": "素数 p と上限 N < p に対して、二項係数・順列数・重複組合せ数を p で割った剰余を求める。",
+    "how": "階乗と逆階乗を前計算し、少数回の剰余積で照会を処理する。",
+    "cost": "前計算 O(N + √p)、照会 O(1)。",
+    "tags": "組合せ 二項係数 順列 重複組合せ 素数法 階乗 逆階乗 binomial nCr nPr combinations factorial prime mod",
+    "statement": "素数 p と上限 N < p に対して、二項係数・順列数・重複組合せ数を p で割った剰余を求める。",
+    "statement_parts": [
+      {
+        "text": "素数 "
+      },
+      {
+        "text": "p",
+        "tex": "p"
+      },
+      {
+        "text": " と上限 "
+      },
+      {
+        "text": "N < p",
+        "tex": "N < p"
+      },
+      {
+        "text": " に対して、二項係数・順列数・重複組合せ数を "
+      },
+      {
+        "text": "p",
+        "tex": "p"
+      },
+      {
+        "text": " で割った剰余を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N + √p)",
+        "tex": "O(N+\\sqrt{p})"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "binomial_coefficient_prime_mod": "verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp"
+    }
   }
 }
