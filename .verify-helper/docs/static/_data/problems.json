@@ -5792,5 +5792,81 @@
     "examples": {
       "binomial_coefficient_prime_mod": "verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp"
     }
+  },
+  "daily/graph/MaxFlow.hpp": {
+    "statement": "各辺に非負の容量をもつ有向グラフに対し、始点から終点まで流せる量の最大値を求める。",
+    "how": "MaxFlow に辺を追加し flow で最大流を求める。各辺の流量は edge、最小カットの始点側は min_cut で取り出す。",
+    "cost": "最大流 O(N^2 M)、残余到達 O(N + M)、領域 O(N + M)",
+    "tags": "dinic max flow min cut 最大流 最小カット 残余グラフ",
+    "problem": "各辺に非負の容量をもつ有向グラフに対し、始点から終点まで流せる量の最大値を求める。",
+    "cost_parts": [
+      {
+        "text": "最大流 "
+      },
+      {
+        "text": "O(N^2 M)",
+        "tex": "\\mathrm{O}(N^2 M)"
+      },
+      {
+        "text": "、残余到達 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ]
+  },
+  "daily/graph/Lowlink.hpp": {
+    "statement": "無向グラフに対し、削除すると連結成分数が増える辺と頂点、および橋をすべて除いたあとの連結成分を求める。",
+    "how": "Lowlink に辺の列を渡す。is_bridge と articulation が削除判定、groups と bridge_forest が縮約に対応する。",
+    "cost": "構築・領域 O(N + M)",
+    "tags": "lowlink bridge articulation two edge connected components ローリンク 橋 関節点 二辺連結 橋森",
+    "problem": "無向グラフに対し、削除すると連結成分数が増える辺と頂点、および橋をすべて除いたあとの連結成分を求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ]
+  },
+  "daily/graph/BellmanFord.hpp": {
+    "statement": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
+    "how": "bellman_ford に辺の列と始点を渡す。state で到達不能・有限・負の無限大を区別し、有限なら距離と経路を取得できる。",
+    "cost": "時間 O(NM + N)、領域 O(N + M)、経路復元 O(L)",
+    "tags": "Bellman Ford negative cycle 負辺 負閉路 ベルマンフォード 最短路",
+    "problem": "負の辺長を許す有向グラフに対し、始点から各頂点までの最短距離を求める。到達不能と負閉路を経由して距離をいくらでも小さくできる場合を区別する。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM + N)",
+        "tex": "\\mathrm{O}(NM + N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      },
+      {
+        "text": "、経路復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "\\mathrm{O}(L)"
+      }
+    ]
   }
 }
