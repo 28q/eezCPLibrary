@@ -3,7 +3,7 @@ title: 重み順の上位 K 全域木 (KBestSpanningTrees)
 documentation_of: ../../daily/graph/KBestSpanningTrees.hpp
 ---
 
-重み付き無向グラフと整数 $K$ が与えられる。全域木を重みの昇順で高々 $K$ 個求める。
+重み付き無向グラフと整数 $K$ が与えられる。異なる入力辺集合を持つ全域木を、重みの非減少順で先頭から高々 $K$ 個求める。
 
 ## 問題例
 
@@ -16,8 +16,9 @@ documentation_of: ../../daily/graph/KBestSpanningTrees.hpp
 `k_best_spanning_trees(n, edges, k)`: `KruskalEdge{u,v,weight}` を受け取ります。
 `RankedSpanningTree{weight, edges}` の `edges` は入力順の辺 ID です。
 同じ重みの順序は未規定。平行辺は別の辺で、自己ループは採用されません。
-非連結なら空。頂点数 $0$ の全域木は重み $0$ の空集合一つとします。
-負重みを許します。出力する重みが `int64_t` の範囲外なら例外です。少数の代替木を列挙する用途を想定します。
+非連結または $K=0$ なら空。$K>0$ で頂点数 $0$ または $1$ の場合、重み $0$ の空集合を一つ返す。
+端点は 0 始まりで、$K=0$ でも入力端点を検査する。
+負重みを許します。列挙順の比較では広い整数で総和を保持するが、返す総和が一つでも `int64_t` の範囲外なら `std::overflow_error`。少数の代替木を列挙する用途を想定します。
 
 ## 計算量
 

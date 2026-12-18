@@ -3,8 +3,8 @@ title: 座標を事前登録する疎な2次元 Fenwick 木 (RegisteredFenwick2D
 documentation_of: ../../daily/data-structure/RegisteredFenwick2D.hpp
 ---
 
-更新する点の座標だけが先に分かっているときに、点の重みの加算と
-長方形内の総和を扱います。問い合わせの境界座標は登録不要です。
+更新に使う座標対の一覧に対し、登録点の重みの加算と、任意の半開長方形内の重みの総和を求める。
+照会境界の事前登録は不要。
 
 ```cpp
 #include "daily/data-structure/RegisteredFenwick2D.hpp"
@@ -30,7 +30,8 @@ int main() {
   更新できる座標を登録します。重複は一つにまとめ、初期値はすべて `T{}` です。
 - `bool add(Coord x, Coord y, const T& delta)`:
   登録済みの点に `delta` を加算して `true` を返します。
-  座標の組が未登録なら、状態を変えず `false` を返します。
+  座標対そのものが未登録なら、状態を変えず `false` を返す。
+  $x$ と $y$ が別々の登録点に含まれるだけでは更新できない。
 - `T prefix(Coord x, Coord y) const`:
   横座標が `x` 未満、縦座標が `y` 未満の点の重みの総和です。
 - `T rectangle(Coord l, Coord r, Coord d, Coord u) const`:
@@ -38,9 +39,8 @@ int main() {
   幅または高さが正でなければ `T{}` を返します。
 
 入力座標数を N、重複を除いた点数を K とします。
-構築は O(N log N) 時間・O(N+K log K) 一時領域、
-構築後は O(K log K) 領域です。
-更新と問い合わせは O(log² K) 時間です（K = 0 では定数時間）。
+構築は $O(1+N\log(N+1))$ 時間、ピーク領域は $O(1+N+K\log(K+1))$。
+構築後は $O(1+K\log(K+1))$ 領域、更新・照会は $O(1+\log^2(K+1))$ 時間。
 座標同士の加減算はせず、大小比較だけで処理します。
 ただし右端・上端は排他的で、`LLONG_MAX` を超える境界は指定できません。
 

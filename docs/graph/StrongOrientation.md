@@ -10,6 +10,7 @@ documentation_of: ../../daily/graph/StrongOrientation.hpp
 ## API
 
 `strong_orientation(n, edges)` は辺入力順の有向辺列を `optional` で返す。非連結、または橋がある場合は `nullopt`。
+空グラフは成功を表す空の辺列を返す（nullopt とは異なる）。自己ループは向き付け後も自己ループ。辺の順序や重複は保存する。
 
 ## 計算量
 

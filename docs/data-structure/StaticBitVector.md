@@ -12,10 +12,11 @@ documentation_of: ../../daily/data-structure/StaticBitVector.hpp
 - `select(k, bit=true)`：$0$ 始まりで $k$ 番目の `bit` の添字。足りなければ `size()`。
 - `next(i, bit=true)`：$i$ 以上で最初に `bit` と一致する添字。なければ `size()`。
 
-`rank` と `next` は $0\leq i\leq N$ の境界を受け付けます。
+`rank` と `next` は境界 0 と $N$ を含めて指定できる。`rank(N,bit)` は全体の個数、`next(N,bit)` は $N$。
+`get(i)` は $0\le i<N$ のみ有効。添字範囲は assert で検査し、例外による検査はしない。
 `false` でゼロの照会に切り替えます。最終ワードの未使用ビットは列に含めません。
 
 ## 計算量
 
 長さ $N$ として、構築 $O(N)$、領域 $O(1+N/64)$ 語。
-点・rank は $O(1)$、select・next はワードを二分探索してから位置を得るため $O(\log(2+N/64))$。
+点・rank は $O(1)$。select・next はワードを二分探索した後、そのワードの高々 63 個の下位ビットを落として位置を求めるため $O(\log(2+N/64))$。

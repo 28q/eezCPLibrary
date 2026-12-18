@@ -7,9 +7,10 @@ documentation_of: ../../daily/data-structure/CartesianTree.hpp
 
 ## API
 
-- `cartesian_tree(a,less)`：添字付きの数列から `CartesianTree` を構築する。既定比較は昇順。
-- `root`、`parent[i]`、`left[i]`、`right[i]` はそれぞれ根・親・左の子・右の子の添字。存在しない頂点は $N$。
-- 逆順の比較関数を渡すと最大値を根にする。同値では常に小さい添字を優先する。
+- `cartesian_tree(a,less)`：添字付きの数列から `CartesianTree` を構築する。既定は `std::less<>`。比較は狭義弱順序、数列は `size()` と添字アクセスを備えること。
+- `root`、`parent[i]`、`left[i]`、`right[i]` はそれぞれ根・親・左の子・右の子の添字。存在しない頂点は $N$（`std::size_t`）。空列では根も 0（$N$）で、3 種類の配列は空。
+- 逆順の比較関数を渡すと最大値を根にする。ここでの同値は、比較をどちら向きに適用しても偽となること。
+同値なら小さい添字が優先され、任意の非空区間の最優先要素は両端（右端を含む）の最小共通祖先になる。
 
 ## 計算量
 
