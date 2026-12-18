@@ -1,0 +1,33 @@
+name: Daily multiplicative partition index
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-multiplicative-partition-index.yml'
+      - 'daily/math/MultiplicativePartitionIndex.hpp'
+      - 'docs/math/MultiplicativePartitionIndex.md'
+      - 'tests/daily_multiplicative_partition_index.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact factor-list and combinatorial oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_multiplicative_partition_index.cpp -o /tmp/fact-partition-oracle
+          /tmp/fact-partition-oracle
+          printf '#include "daily/math/MultiplicativePartitionIndex.hpp"\nint main(){}\n' >/tmp/fact-partition-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/fact-partition-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/MultiplicativePartitionIndex.md | sed '1d;$d' > /tmp/fact-partition-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/fact-partition-example.cpp -o /tmp/fact-partition-example
+          /tmp/fact-partition-example
