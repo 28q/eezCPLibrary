@@ -112,7 +112,7 @@ title: "\u7D2F\u7A4D\u548C\uFF081 \u6B21\u5143\u30FB2 \u6B21\u5143\uFF09"
 
 - `PrefixSum(a)`：数列から構築。`prefix_sum(r)` で $[0,r)$、`sum(l,r)` で $[l,r)$ の和。`size()` は要素数。
 - `PrefixSum2D(a)`：長方形の `vector<vector<U>>` から構築。`prefix_sum(y,x)` で左上から、`sum(y0,x0,y1,x1)` で任意の長方形の和。`height()`、`width()` は行数、列数。
-- `PrefixSum<long long>(a)` など、入力と別の累積型も指定できます。明示しなければ入力の要素型です。
+- `PrefixSum<long long>(a)` / `PrefixSum2D<long long>(a)`：入力と別の累積型を指定。明示しなければ入力の要素型です。
 
 ## 制約
 
@@ -123,5 +123,5 @@ title: "\u7D2F\u7A4D\u548C\uFF081 \u6B21\u5143\u30FB2 \u6B21\u5143\uFF09"
 ## 計算量
 
 - 1 次元：構築と領域 $O(N)$、照会 $O(1)$。
-- 2 次元：構築と領域 $O((H+1)(W+1))$、照会 $O(1)$。
-  $H,W>0$ なら構築・領域は $O(HW)$ です。
+- 2 次元：構築・領域 $O(HW)$、照会 $O(1)$。
+  幅が $0$ の場合も各行に番兵を保持するため、構築・領域は $O(H+1)$。
