@@ -1,0 +1,24 @@
+name: Daily closest value pair
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicClosestValuePair.hpp'
+      - 'tests/daily_dynamic_closest_value_pair.cpp'
+      - '.github/workflows/daily-dynamic-closest-value-pair.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pair minima and witnesses against all pairs
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_closest_value_pair.cpp -o /tmp/daily-dynamic-closest-value-pair
+          /tmp/daily-dynamic-closest-value-pair

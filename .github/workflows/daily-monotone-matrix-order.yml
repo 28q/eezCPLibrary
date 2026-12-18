@@ -1,0 +1,24 @@
+name: Daily monotone matrix order
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/MonotoneMatrixOrder.hpp'
+      - 'tests/daily_monotone_matrix_order.cpp'
+      - '.github/workflows/daily-monotone-matrix-order.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check implicit matrix ranks and comparison-only selection
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_monotone_matrix_order.cpp -o /tmp/daily-monotone-matrix-order
+          /tmp/daily-monotone-matrix-order

@@ -1,0 +1,32 @@
+name: Daily tree path subpath extrema
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreePathSubpathExtrema.hpp'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'daily/data-structure/LazySegmentTree.hpp'
+      - 'docs/tree/TreePathSubpathExtrema.md'
+      - 'tests/daily_tree_path_subpath_extrema.cpp'
+      - '.github/workflows/daily-tree-path-subpath-extrema.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_path_subpath_extrema.cpp -o /tmp/tree-path-subpath-extrema
+          /tmp/tree-path-subpath-extrema
+          printf '#include "daily/tree/TreePathSubpathExtrema.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/TreePathSubpathExtrema.md >/tmp/tree-path-subpath-extrema-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-path-subpath-extrema-example.cpp -o /tmp/tree-path-subpath-extrema-example
+          /tmp/tree-path-subpath-extrema-example
