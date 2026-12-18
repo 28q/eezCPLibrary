@@ -5868,5 +5868,80 @@
         "tex": "\\mathrm{O}(L)"
       }
     ]
+  },
+  "daily/string/PrefixFunction.hpp": {
+    "problem": "列の各接頭辞に対して、自身より短い接頭部と接尾部が一致する最長の長さを求める。本文とパターンからは、重なりも含めて出現位置をすべて求める。",
+    "how": "prefix_function で接頭辞・接尾辞の一致長、kmp_occurrences で完全一致の開始位置を求める。",
+    "cost": "接頭辞関数 O(N)、文字列検索 O(N+M)",
+    "tags": "KMP prefix function 接頭辞関数 border failure 文字列検索 Knuth Morris Pratt",
+    "statement": "列の各接頭辞に対して、自身より短い接頭部と接尾部が一致する最長の長さを求める。本文とパターンからは、重なりも含めて出現位置をすべて求める。",
+    "cost_parts": [
+      {
+        "text": "接頭辞関数 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、文字列検索 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ]
+  },
+  "daily/string/ZAlgorithm.hpp": {
+    "problem": "列に対して、各位置から始まる接尾辞と列全体の最長共通接頭辞長を求める。",
+    "how": "z_algorithm に列を渡す。先頭位置の値は列の長さ。",
+    "cost": "時間・空間 O(N)",
+    "tags": "Z algorithm Z-algorithm Z-array Z配列 最長共通接頭辞 LCP 文字列",
+    "statement": "列に対して、各位置から始まる接尾辞と列全体の最長共通接頭辞長を求める。",
+    "cost_parts": [
+      {
+        "text": "時間・空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "examples": {
+      "zalgorithm": "verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp"
+    }
+  },
+  "daily/string/Manacher.hpp": {
+    "problem": "列に対して、各要素または要素間を中心とする最長回文を求める。得られた半径から任意の区間が回文か判定する。",
+    "how": "Manacher の odd と even が半径を返す。is_palindrome で区間判定、longest で最長区間を求める。",
+    "cost": "構築 O(N)、区間判定 O(1)、最長区間 O(N)",
+    "tags": "Manacher palindrome 回文 回文半径 最長回文 奇数長 偶数長",
+    "statement": "列に対して、各要素または要素間を中心とする最長回文を求める。得られた半径から任意の区間が回文か判定する。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、区間判定 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、最長区間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "examples": {
+      "enumerate_palindromes": "verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp"
+    }
   }
 }

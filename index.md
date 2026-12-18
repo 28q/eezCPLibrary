@@ -512,10 +512,16 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/string/Eertree.hpp
       title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
+    - icon: ':heavy_check_mark:'
+      path: daily/string/Manacher.hpp
+      title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
     - icon: ':warning:'
       path: daily/string/PeriodicSubstringQueries.hpp
       title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
         \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
+    - icon: ':warning:'
+      path: daily/string/PrefixFunction.hpp
+      title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
     - icon: ':heavy_check_mark:'
       path: daily/string/Runs.hpp
       title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
@@ -524,6 +530,10 @@ data:
       path: daily/string/SuffixIndex.hpp
       title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
         \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
+    - icon: ':heavy_check_mark:'
+      path: daily/string/ZAlgorithm.hpp
+      title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\
+        \uFF08Z \u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF09"
     - icon: ':warning:'
       path: daily/string/substring_occurrences.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u306E\u7A93\u5185\u51FA\u73FE\u691C\u7D22"
@@ -1135,6 +1145,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
+    - icon: ':warning:'
+      path: tests/daily_string.cpp
+      title: tests/daily_string.cpp
     - icon: ':warning:'
       path: tests/delaunay2.cpp
       title: tests/delaunay2.cpp
@@ -2146,6 +2159,9 @@ data:
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
+      title: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
       title: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
     - icon: ':heavy_check_mark:'
@@ -2163,6 +2179,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
       title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
+      title: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
     - icon: ':heavy_check_mark:'
