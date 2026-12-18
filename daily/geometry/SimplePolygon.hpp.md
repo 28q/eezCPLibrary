@@ -6,8 +6,15 @@ data:
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/LatticePolygon.hpp
+    title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
+      \u70B9\u306E\u500B\u6570"
+  - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
+  - icon: ':warning:'
+    path: tests/daily_grid_and_lattice.cpp
+    title: tests/daily_grid_and_lattice.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -74,7 +81,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
+  - daily/geometry/LatticePolygon.hpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

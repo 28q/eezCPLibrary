@@ -2,13 +2,22 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/algorithm/OfflineRangeInversions.hpp
+    title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
-  _extendedVerifiedWith: []
+  - icon: ':warning:'
+    path: tests/daily_partition_and_order.cpp
+    title: tests/daily_partition_and_order.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include\
@@ -54,10 +63,13 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
+  - daily/algorithm/OfflineRangeInversions.hpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/daily_partition_and_order.cpp
   timestamp: '2026-12-19 00:38:28+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 documentation_of: daily/algorithm/MoOrder.hpp
 layout: document
 title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\

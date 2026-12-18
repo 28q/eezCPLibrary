@@ -42,7 +42,7 @@ data:
       path: daily/algorithm/LongestIncreasingSubsequence.hpp
       title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\
         \u3055\u3068\u5FA9\u5143"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/MoOrder.hpp
       title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\
         \u8FFD\u52A0\u30FB\u524A\u9664\uFF09"
@@ -61,6 +61,9 @@ data:
       path: daily/algorithm/OfflineLifetimes.hpp
       title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
         \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
+    - icon: ':heavy_check_mark:'
+      path: daily/algorithm/OfflineRangeInversions.hpp
+      title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
     - icon: ':warning:'
       path: daily/algorithm/ParallelBinarySearch.hpp
       title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
@@ -290,6 +293,16 @@ data:
       path: daily/dp/MeetInMiddleSubsetSum.hpp
       title: "\u90E8\u5206\u96C6\u5408\u548C\u306E\u500B\u6570\u3068\u5FA9\u5143"
     - icon: ':warning:'
+      path: daily/dp/MinimaxSequencePartition.hpp
+      title: "\u533A\u9593\u548C\u306E\u6700\u5927\u5024\u3092\u6700\u5C0F\u5316\u3059\
+        \u308B\u5206\u5272"
+    - icon: ':warning:'
+      path: daily/dp/MonotoneSubsequenceOpt.hpp
+      title: "\u6700\u5927\u91CD\u307F\u306E\u5358\u8ABF\u90E8\u5206\u5217"
+    - icon: ':warning:'
+      path: daily/dp/SubsetPartition.hpp
+      title: "\u90E8\u5206\u96C6\u5408\u306E\u6700\u5C0F\u8CBB\u7528\u5206\u5272"
+    - icon: ':warning:'
       path: daily/dp/SubsetZeta.hpp
       title: "\u90E8\u5206\u96C6\u5408\u30FB\u4E0A\u4F4D\u96C6\u5408\u306E\u30BC\u30FC\
         \u30BF\u5909\u63DB"
@@ -331,6 +344,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/geometry/ArgumentSort.hpp
       title: "\u6574\u6570\u70B9\u306E\u504F\u89D2\u30BD\u30FC\u30C8"
+    - icon: ':warning:'
+      path: daily/geometry/BinaryGridRectangles.hpp
+      title: "\u3059\u3079\u3066\u771F\u306E\u9577\u65B9\u5F62\u306E\u500B\u6570\u3068\
+        \u6700\u5927\u9762\u7A4D"
     - icon: ':warning:'
       path: daily/geometry/BoundedLinearProgram2.hpp
       title: "\u9589\u533A\u9593\u306E\u7BB1\u3068\u534A\u5E73\u9762\u4E0A\u306E2\u5909\
@@ -378,6 +395,10 @@ data:
       title: "3\u6B21\u5143\u306E\u5916\u7A4D\u30FB\u4F53\u7A4D\u3068\u5E73\u9762\u306E\
         \u4EA4\u5DEE"
     - icon: ':warning:'
+      path: daily/geometry/GridDistanceTransform.hpp
+      title: "\u30B0\u30EA\u30C3\u30C9\u306E\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u8DDD\
+        \u96E2\u5909\u63DB"
+    - icon: ':warning:'
       path: daily/geometry/GridMetricDiameter.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u30FB\u30C1\u30A7\u30D3\u30B7\u30A7\
         \u30D5\u8DDD\u96E2\u306E\u76F4\u5F84"
@@ -387,10 +408,18 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/geometry/IntegerGeometry.hpp
       title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
+    - icon: ':warning:'
+      path: daily/geometry/LatticePolygon.hpp
+      title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
+        \u70B9\u306E\u500B\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/ManhattanMST.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
         \u57DF\u6728"
+    - icon: ':warning:'
+      path: daily/geometry/ManhattanNearest.hpp
+      title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u4E00\u62EC\u6700\
+        \u8FD1\u70B9"
     - icon: ':heavy_check_mark:'
       path: daily/geometry/MinimumEnclosingCircle.hpp
       title: "\u6574\u6570\u5EA7\u6A19\u306E\u6700\u5C0F\u5305\u542B\u5186"
@@ -791,6 +820,10 @@ data:
     - icon: ':warning:'
       path: daily/optimization/SubsetParetoIndex.hpp
       title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
+    - icon: ':warning:'
+      path: daily/optimization/TwoMachineFlowShop.hpp
+      title: "2\u6A5F\u68B0\u30D5\u30ED\u30FC\u30B7\u30E7\u30C3\u30D7\u306E\u6700\u77ED\
+        \u5B8C\u4E86\u6642\u523B"
     - icon: ':warning:'
       path: daily/optimization/WeightedIntervalScheduling.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\
@@ -1522,6 +1555,9 @@ data:
       path: tests/daily_greedy_optimization.cpp
       title: tests/daily_greedy_optimization.cpp
     - icon: ':warning:'
+      path: tests/daily_grid_and_lattice.cpp
+      title: tests/daily_grid_and_lattice.cpp
+    - icon: ':warning:'
       path: tests/daily_interval_majority_mo.cpp
       title: tests/daily_interval_majority_mo.cpp
     - icon: ':warning:'
@@ -1536,6 +1572,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_offline_toolkit.cpp
       title: tests/daily_offline_toolkit.cpp
+    - icon: ':warning:'
+      path: tests/daily_partition_and_order.cpp
+      title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
       path: tests/daily_prefix_and_imos.cpp
       title: tests/daily_prefix_and_imos.cpp
@@ -2199,6 +2238,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
       title: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp

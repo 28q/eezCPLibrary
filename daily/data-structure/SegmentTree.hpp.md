@@ -11,6 +11,12 @@ data:
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   - icon: ':warning:'
+    path: daily/dp/MonotoneSubsequenceOpt.hpp
+    title: "\u6700\u5927\u91CD\u307F\u306E\u5358\u8ABF\u90E8\u5206\u5217"
+  - icon: ':warning:'
+    path: tests/daily_partition_and_order.cpp
+    title: tests/daily_partition_and_order.cpp
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
   _extendedVerifiedWith:
@@ -126,6 +132,8 @@ data:
   requiredBy:
   - daily/data-structure/LazySegmentTree.hpp
   - daily/data-structure/DualSegmentTree.hpp
+  - daily/dp/MonotoneSubsequenceOpt.hpp
+  - tests/daily_partition_and_order.cpp
   - tests/daily_standard_structures.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC

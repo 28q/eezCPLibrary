@@ -21,6 +21,14 @@ data:
     path: daily/geometry/GridNeighborhood.hpp
     title: "\u52D5\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u5217\u6319"
   - icon: ':warning:'
+    path: daily/geometry/LatticePolygon.hpp
+    title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
+      \u70B9\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/geometry/ManhattanNearest.hpp
+    title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u4E00\u62EC\u6700\
+      \u8FD1\u70B9"
+  - icon: ':warning:'
     path: daily/geometry/PointKdTree.hpp
     title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
       \u5F62\u691C\u7D22"
@@ -44,6 +52,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_geometry_metrics.cpp
     title: tests/daily_geometry_metrics.cpp
+  - icon: ':warning:'
+    path: tests/daily_grid_and_lattice.cpp
+    title: tests/daily_grid_and_lattice.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
@@ -102,9 +113,11 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
+  - daily/geometry/LatticePolygon.hpp
   - daily/geometry/SegmentBoxClip.hpp
   - daily/geometry/PointKdTree.hpp
   - daily/geometry/GridMetricDiameter.hpp
+  - daily/geometry/ManhattanNearest.hpp
   - daily/geometry/ConvexHull.hpp
   - daily/geometry/ConvexEnclosingStrip.hpp
   - daily/geometry/GridNeighborhood.hpp
@@ -114,6 +127,7 @@ data:
   - tests/daily_geometric_search.cpp
   - tests/daily_geometry_metrics.cpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

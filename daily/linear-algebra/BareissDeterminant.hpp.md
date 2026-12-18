@@ -73,7 +73,7 @@ $N$ 次行列に対して $O(N^3)$ 回の整数演算、$O(N^2)$ 領域。
 #include <cassert>
 #include "daily/linear-algebra/BareissDeterminant.hpp"
 int main() {
-    std::vector<std::vector<long long>> a{{0,2},{3,5}};
+    std::vector<std::vector<long long>> a{ {0,2}, {3,5} };
     assert(eez::daily::bareiss_determinant(a) == -6);
 }
 ~~~

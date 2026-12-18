@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/BinaryGridRectangles.hpp
+    title: "\u3059\u3079\u3066\u771F\u306E\u9577\u65B9\u5F62\u306E\u500B\u6570\u3068\
+      \u6700\u5927\u9762\u7A4D"
+  - icon: ':warning:'
+    path: tests/daily_grid_and_lattice.cpp
+    title: tests/daily_grid_and_lattice.cpp
+  - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
   _extendedVerifiedWith: []
@@ -73,7 +80,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MonotoneNeighbors.hpp
   requiredBy:
+  - daily/geometry/BinaryGridRectangles.hpp
   - tests/daily_sequence.cpp
+  - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

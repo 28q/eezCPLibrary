@@ -98,7 +98,7 @@ title: "3\u6B21\u5143\u306E\u7D2F\u7A4D\u91CD\u307F"
 
 ## API
 
-- `offline_dominance_3d(points,queries)`：重み付き点を `{{x,y,z},weight}`、照会を `{x,y,z}` で指定する。
+- `offline_dominance_3d(points,queries)`：重み付き点を `{ {x,y,z}, weight }`、照会を `{x,y,z}` で指定する。
 - 照会 $(X,Y,Z)$ には $x\leq X,\ y\leq Y,\ z\leq Z$ をすべて満たす点の重みを合計する。同じ座標に複数の点を置ける。負の重みも扱う。
 - 元の照会順で回答を返す。
 
