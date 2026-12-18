@@ -60,6 +60,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/BlockedStaticFold.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04"
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/DualSegmentTree.hpp
+      title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
+        \u304D\u533A\u9593\u4F5C\u7528\u3068\u4E00\u70B9\u53D6\u5F97\uFF09"
     - icon: ':warning:'
       path: daily/data-structure/DynamicAntichain.hpp
       title: "\u6839\u4ED8\u304D\u68EE\u306E\u52D5\u7684\u6700\u5927\u91CD\u307F\u53CD\
@@ -73,6 +77,14 @@ data:
       title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
         \u30FB\u4F5C\u7528\u30FB\u53CD\u8EE2 (DynamicSequenceFold)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/FenwickTree.hpp
+      title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
+        \u9593\u548C\uFF09"
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/LazySegmentTree.hpp
+      title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
+        \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/PersistentFoldDeque.hpp
       title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04\u304C\u3067\u304D\u308B\u5B8C\u5168\
         \u6C38\u7D9A deque (PersistentFoldDeque)"
@@ -84,6 +96,10 @@ data:
       path: daily/data-structure/PersistentXorTrie.hpp
       title: "\u5168\u8981\u7D20 XOR \u3068\u9806\u4F4D\u691C\u7D22\u304C\u3067\u304D\
         \u308B\u5B8C\u5168\u6C38\u7D9A\u30C8\u30E9\u30A4"
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/PotentialUnionFind.hpp
+      title: "\u91CD\u307F\u4ED8\u304D Union-Find\uFF08\u5DEE\u30FB\u76F8\u5BFE\u95A2\
+        \u4FC2\u3068\u77DB\u76FE\u5224\u5B9A\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/RangeExtremumIndex.hpp
       title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
@@ -99,13 +115,25 @@ data:
       path: daily/data-structure/RollbackPotentialDSU.hpp
       title: "\u975E\u53EF\u63DB\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u5236\u7D04\u306E\
         \u30ED\u30FC\u30EB\u30D0\u30C3\u30AF Union-Find (RollbackPotentialDSU)"
+    - icon: ':warning:'
+      path: daily/data-structure/RollbackUnionFind.hpp
+      title: "\u5DFB\u304D\u623B\u3057\u4ED8\u304D Union-Find"
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/SegmentTree.hpp
+      title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
+        \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/SeparableRectangleSum.hpp
       title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
         \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/SlidingFoldQueue.hpp
+      title: "\u30B9\u30E9\u30A4\u30C9\u533A\u9593\u306E\u9806\u5E8F\u4ED8\u304D\u96C6\
+        \u7D04\uFF08SWAG\uFF09"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
-      title: UnionFind
+      title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
+        \u6210\u5206\u4E00\u89A7\uFF09"
     - icon: ':warning:'
       path: daily/data-structure/UnionHistory.hpp
       title: "\u8FBA\u3092\u8FFD\u52A0\u3057\u305F\u5C65\u6B74\u306E\u9023\u7D50\u6210\
@@ -1028,6 +1056,9 @@ data:
       path: tests/daily.cpp
       title: tests/daily.cpp
     - icon: ':warning:'
+      path: tests/daily_standard_structures.cpp
+      title: tests/daily_standard_structures.cpp
+    - icon: ':warning:'
       path: tests/delaunay2.cpp
       title: tests/delaunay2.cpp
     - icon: ':warning:'
@@ -1576,6 +1607,24 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/static_rmq.test.cpp
       title: verify/verify-yosupo-ds/static_rmq.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-queue-operate-all-composite.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-queue-operate-all-composite.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp

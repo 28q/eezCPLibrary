@@ -13,6 +13,9 @@ data:
     path: tests/daily.cpp
     title: tests/daily.cpp
   - icon: ':warning:'
+    path: tests/daily_standard_structures.cpp
+    title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
@@ -26,108 +29,113 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "Traceback (most recent call last):\n  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
-    , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
-    \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
-    \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
-    , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
-    , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
-    \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/data-structure/UnionFind.hpp: line 2: #pragma once found in a non-first\
-    \ line\n"
-  code: "// eez CP Library: https://github.com/28q/eezCPLibrary\n#pragma once\n\n\
-    #include<cstdint>\n#include<vector>\nusing namespace std;\n\nstruct UnionFind{\n\
-    \tprivate:\n\tvector<int32_t> p;\n\tpublic:\n\texplicit UnionFind(uint32_t n)\
-    \ : p(n,-1){}\n\t[[gnu::always_inline]]\n\tinline bool same(int32_t x,int32_t\
-    \ y) noexcept{\n\t\tint32_t* const __restrict__ p=this->p.data();\n\t\twhile(p[x]>=0){\n\
-    \t\t\tconst int32_t px=p[x];\n\t\t\tif(p[px]>=0) p[x]=p[px];\n\t\t\tx=px;\n\t\t\
-    }\n\t\twhile(p[y]>=0){\n\t\t\tconst int32_t py=p[y];\n\t\t\tif(p[py]>=0) p[y]=p[py];\n\
-    \t\t\ty=py;\n\t\t}\n\t\treturn x==y;\n\t}\n\t[[gnu::always_inline]]\n\tinline\
-    \ bool merge(int32_t x,int32_t y) noexcept{\n\t\tint32_t* const __restrict__ p=this->p.data();\n\
-    \t\tfor(;;){\n\t\t\tconst int32_t px=p[x];\n\t\t\tif(px<0) break;\n\t\t\tconst\
-    \ int32_t ppx=p[px];\n\t\t\tif(ppx<0){\n\t\t\t\tx=px;\n\t\t\t\tbreak;\n\t\t\t\
-    }\n\t\t\tp[x]=ppx;\n\t\t\tx=ppx;\n\t\t}\n\t\tfor(;;){\n\t\t\tconst int32_t py=p[y];\n\
-    \t\t\tif(py<0) break;\n\t\t\tconst int32_t ppy=p[py];\n\t\t\tif(ppy<0){\n\t\t\t\
-    \ty=py;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tp[y]=ppy;\n\t\t\ty=ppy;\n\t\t}\n\t\tif(x==y)\
-    \ return false;\n\t\tif(p[x]>p[y]){\n\t\t\tconst int32_t t=x;\n\t\t\tx=y;\n\t\t\
-    \ty=t;\n\t\t}\n\t\tp[x]+=p[y];\n\t\tp[y]=x;\n\t\treturn true;\n\t}\n};\n"
+    links: []
+  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
+    \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
+    \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
+    \         x = p;\n        }\n        return x;\n    }\n    bool same(std::int32_t\
+    \ x, std::int32_t y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
+    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
+    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
+    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
+    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
+    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
+    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
+    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
+    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
+    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
+    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
+    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
+    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
+    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
+    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
+    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
+    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
+    namespace eez::daily { using ::UnionFind; }\n"
+  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nstruct UnionFind\
+    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
+    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - data-structure/UnionFind.hpp
   - daily/graph/KruskalForest.hpp
   - tests/daily.cpp
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-14 19:41:11+09:00'
+  - tests/daily_standard_structures.cpp
+  - data-structure/UnionFind.hpp
+  timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document
-title: UnionFind
+title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\u6210\
+  \u5206\u4E00\u89A7\uFF09"
 ---
 
-## 概要
+<!-- eez:problem-statement -->
 
-互いに素な集合を管理するデータ構造である。
-要素は$0$以上`size`未満の整数で表す。
+## 問題
 
-## 基本的な使い方
+頂点 $0,\ldots,N-1$ の無向グラフに対して、辺を追加しながら、二頂点の連結性や連結成分の大きさを求めます。
+
+## 制約（適用条件）
+
+- 辺の削除は扱いません。頂点は初めにすべて孤立しています。
+- $0\le N\le 2^{31}-1$。頂点の範囲検査は行いません。
+
+## API
+
+| 操作 | 返すもの |
+| --- | --- |
+| `UnionFind(n)` | 頂点 `n` 個の構造 |
+| `merge(u,v)` | 二成分を併合。新しく併合したときだけ `true` |
+| `same(u,v)` / `leader(v)` | 連結判定 / 現時点の代表元 |
+| `size(v)` / `component_count()` | 頂点 `v` の成分サイズ / 現在の成分数 |
+| `groups()` | 全成分の頂点列。各列は頂点昇順、列同士は最小頂点の昇順 |
+
+型名は従来どおり `::UnionFind` です。`eez::daily::UnionFind` でも名前を参照できます。
+代表元は併合によって変わります。探索時に経路を短縮します。
 
 ```cpp
-#include <cstdint>
-#include <vector>
-using namespace std;
-
 #include "daily/data-structure/UnionFind.hpp"
-
-UnionFind uf(5);
-uf.merge(0, 1);
-uf.merge(1, 2);
-
-bool connected = uf.same(0, 2);
+#include <cassert>
+int main() {
+    UnionFind uf(4);
+    assert(uf.merge(0, 1));
+    assert(!uf.merge(1, 0));
+    assert(uf.size(1) == 2 && uf.component_count() == 3);
+}
 ```
-
-このヘッダーは`vector`を修飾なしで用いるため、読み込み前に`<vector>`、`<cstdint>`、
-`using namespace std;`が必要である。
-
-## コンストラクタ
-
-```cpp
-explicit UnionFind(int n);
-```
-
-`n`個の要素を、それぞれ独立した集合として初期化する。
-
-## merge
-
-```cpp
-bool merge(int32_t x, int32_t y) noexcept;
-```
-
-`x`を含む集合と`y`を含む集合をサイズの大きい側へ併合する。
-新たに併合した場合は`true`、すでに同じ集合であった場合は`false`を返す。
-
-## same
-
-```cpp
-bool same(int32_t x, int32_t y) noexcept;
-```
-
-`x`と`y`が同じ集合に属する場合に`true`を返す。
-探索中に経路圧縮を行うため、オブジェクトの内部状態を変更する。
 
 ## 計算量
 
-- 構築：$O(N)$
-- `merge` / `same`：償却$O(\alpha(N))$
-- メモリ：$O(N)$
-
-$\alpha$は逆Ackermann関数である。
-添字の範囲検査は行わない。`0 <= x, y < N`が前提となる。
+- 構築・使用領域：$O(N)$。
+- `leader`・`same`・`merge`・`size`：償却 $O(\alpha(N))$。
+- `component_count`：$O(1)$。`groups`：償却 $O(N\alpha(N))$、出力 $O(N)$。

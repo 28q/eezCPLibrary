@@ -98,18 +98,18 @@ data:
   path: daily/algorithm/Smawk.hpp
   requiredBy:
   - daily/dp/CausalMongeDP.hpp
-  - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
-  - verify/custom/causal_monge_dp.cpp
-  - tests/convex_kernel_min.cpp
-  - tests/smawk_convex_farthest.cpp
+  - daily/geometry/ConvexFarthest.hpp
   - tests/causal_monge_dp.cpp
+  - tests/smawk_convex_farthest.cpp
+  - tests/convex_kernel_min.cpp
+  - verify/custom/causal_monge_dp.cpp
   timestamp: '2026-12-16 02:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
-  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
+  - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
 documentation_of: daily/algorithm/Smawk.hpp
 layout: document
 title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\

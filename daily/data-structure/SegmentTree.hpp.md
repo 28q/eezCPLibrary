@@ -1,0 +1,180 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/DualSegmentTree.hpp
+    title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
+      \u304D\u533A\u9593\u4F5C\u7528\u3068\u4E00\u70B9\u53D6\u5F97\uFF09"
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/LazySegmentTree.hpp
+    title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
+      \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
+  - icon: ':warning:'
+    path: tests/daily_standard_structures.cpp
+    title: tests/daily_standard_structures.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
+    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
+    \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
+    \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
+    \    S identity_;\n    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\
+    \n    void pull(I k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n   \
+    \ void check(I l, I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"\
+    segment tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op\
+    \ op)\n        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
+    \          op_(std::move(op)), tree_(2 * base_, identity_) {}\n    SegmentTree(std::vector<S>\
+    \ a, S identity, Op op)\n        : SegmentTree(a.size(), std::move(identity),\
+    \ std::move(op)) {\n        for (I i = 0; i < n_; ++i) tree_[base_ + i] = std::move(a[i]);\n\
+    \        for (I k = base_; --k;) pull(k);\n    }\n\n    I size() const noexcept\
+    \ { return n_; }\n    S get(I i) const {\n        if (i >= n_) throw std::out_of_range(\"\
+    segment tree index\");\n        return tree_[base_ + i];\n    }\n    void set(I\
+    \ i, S value) {\n        if (i >= n_) throw std::out_of_range(\"segment tree index\"\
+    );\n        tree_[i += base_] = std::move(value);\n        while (i >>= 1) pull(i);\n\
+    \    }\n    S fold(I l, I r) const {\n        check(l, r);\n        S left = identity_,\
+    \ right = identity_;\n        for (l += base_, r += base_; l < r; l >>= 1, r >>=\
+    \ 1) {\n            if (l & 1) left = op_(left, tree_[l++]);\n            if (r\
+    \ & 1) right = op_(tree_[--r], right);\n        }\n        return op_(left, right);\n\
+    \    }\n    S all_fold() const { return tree_[1]; }\n\n    // The predicate accepts\
+    \ the identity and is monotone as the range grows.\n    template<class Pred>\n\
+    \    I max_right(I l, Pred ok) const {\n        check(l, n_);\n        if (!ok(identity_))\
+    \ throw std::invalid_argument(\"segment tree predicate\");\n        if (l == n_)\
+    \ return n_;\n        S acc = identity_;\n        l += base_;\n        do {\n\
+    \            while (!(l & 1)) l >>= 1;\n            S value = op_(acc, tree_[l]);\n\
+    \            if (!ok(value)) {\n                while (l < base_) {\n        \
+    \            l *= 2;\n                    value = op_(acc, tree_[l]);\n      \
+    \              if (ok(value)) { acc = std::move(value); ++l; }\n             \
+    \   }\n                return l - base_;\n            }\n            acc = std::move(value);\n\
+    \            ++l;\n        } while (!std::has_single_bit(l));\n        return\
+    \ n_;\n    }\n    template<class Pred>\n    I min_left(I r, Pred ok) const {\n\
+    \        check(0, r);\n        if (!ok(identity_)) throw std::invalid_argument(\"\
+    segment tree predicate\");\n        if (!r) return 0;\n        S acc = identity_;\n\
+    \        r += base_;\n        do {\n            --r;\n            while (r > 1\
+    \ && (r & 1)) r >>= 1;\n            S value = op_(tree_[r], acc);\n          \
+    \  if (!ok(value)) {\n                while (r < base_) {\n                  \
+    \  r = 2 * r + 1;\n                    value = op_(tree_[r], acc);\n         \
+    \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
+    \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
+    \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
+    } // namespace eez::daily\n"
+  code: "#pragma once\n#include <bit>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    namespace segment_tree_detail {\ninline std::size_t leaves(std::size_t n) {\n\
+    \    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
+    \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
+    \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
+    \    S identity_;\n    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\
+    \n    void pull(I k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n   \
+    \ void check(I l, I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"\
+    segment tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op\
+    \ op)\n        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
+    \          op_(std::move(op)), tree_(2 * base_, identity_) {}\n    SegmentTree(std::vector<S>\
+    \ a, S identity, Op op)\n        : SegmentTree(a.size(), std::move(identity),\
+    \ std::move(op)) {\n        for (I i = 0; i < n_; ++i) tree_[base_ + i] = std::move(a[i]);\n\
+    \        for (I k = base_; --k;) pull(k);\n    }\n\n    I size() const noexcept\
+    \ { return n_; }\n    S get(I i) const {\n        if (i >= n_) throw std::out_of_range(\"\
+    segment tree index\");\n        return tree_[base_ + i];\n    }\n    void set(I\
+    \ i, S value) {\n        if (i >= n_) throw std::out_of_range(\"segment tree index\"\
+    );\n        tree_[i += base_] = std::move(value);\n        while (i >>= 1) pull(i);\n\
+    \    }\n    S fold(I l, I r) const {\n        check(l, r);\n        S left = identity_,\
+    \ right = identity_;\n        for (l += base_, r += base_; l < r; l >>= 1, r >>=\
+    \ 1) {\n            if (l & 1) left = op_(left, tree_[l++]);\n            if (r\
+    \ & 1) right = op_(tree_[--r], right);\n        }\n        return op_(left, right);\n\
+    \    }\n    S all_fold() const { return tree_[1]; }\n\n    // The predicate accepts\
+    \ the identity and is monotone as the range grows.\n    template<class Pred>\n\
+    \    I max_right(I l, Pred ok) const {\n        check(l, n_);\n        if (!ok(identity_))\
+    \ throw std::invalid_argument(\"segment tree predicate\");\n        if (l == n_)\
+    \ return n_;\n        S acc = identity_;\n        l += base_;\n        do {\n\
+    \            while (!(l & 1)) l >>= 1;\n            S value = op_(acc, tree_[l]);\n\
+    \            if (!ok(value)) {\n                while (l < base_) {\n        \
+    \            l *= 2;\n                    value = op_(acc, tree_[l]);\n      \
+    \              if (ok(value)) { acc = std::move(value); ++l; }\n             \
+    \   }\n                return l - base_;\n            }\n            acc = std::move(value);\n\
+    \            ++l;\n        } while (!std::has_single_bit(l));\n        return\
+    \ n_;\n    }\n    template<class Pred>\n    I min_left(I r, Pred ok) const {\n\
+    \        check(0, r);\n        if (!ok(identity_)) throw std::invalid_argument(\"\
+    segment tree predicate\");\n        if (!r) return 0;\n        S acc = identity_;\n\
+    \        r += base_;\n        do {\n            --r;\n            while (r > 1\
+    \ && (r & 1)) r >>= 1;\n            S value = op_(tree_[r], acc);\n          \
+    \  if (!ok(value)) {\n                while (r < base_) {\n                  \
+    \  r = 2 * r + 1;\n                    value = op_(tree_[r], acc);\n         \
+    \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
+    \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
+    \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
+    } // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/data-structure/SegmentTree.hpp
+  requiredBy:
+  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/LazySegmentTree.hpp
+  - tests/daily_standard_structures.cpp
+  timestamp: '2026-12-18 18:18:44+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+documentation_of: daily/data-structure/SegmentTree.hpp
+layout: document
+title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\
+  \u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
+---
+
+## 与えられるもの
+
+長さ $N$ の列、単位元付きの結合演算、点代入と区間照会が与えられます。
+
+## 求めるもの
+
+指定区間 $[l,r)$ の値を左から順に結合します。条件を満たす区間の右端・左端も探索できます。
+
+## 制約（適用条件）
+
+- 結合則と両側単位元が必要です。可換である必要はありません。
+- 境界探索の述語は単位元に対して真。区間を片側に広げ、一度偽になったら再び真にならないことが必要です。
+- 区間は $0$ 始まりの半開区間です。
+
+## API
+
+- `SegmentTree(a, identity, op)`：列から構築。`SegmentTree(n, identity, op)` なら単位元で初期化。
+- `set(i,x)` / `get(i)`：点代入 / 点取得。
+- `fold(l,r)` / `all_fold()`：区間積 / 全体積。空区間は単位元です。
+- `max_right(l,pred)`：`pred(fold(l,r))` が真になる最大の $r$。
+- `min_left(r,pred)`：`pred(fold(l,r))` が真になる最小の $l$。
+
+```cpp
+#include "daily/data-structure/SegmentTree.hpp"
+#include <cassert>
+#include <functional>
+int main() {
+    eez::daily::SegmentTree a(std::vector<int>{2,3,1,6},0,std::plus<>{});
+    assert(a.max_right(0, [](int sum){ return sum <= 5; }) == 2);
+    a.set(2, 4);
+    assert(a.fold(1,3) == 7);
+}
+```
+
+## 計算量
+
+- 構築・領域：$O(N)$。
+- `set`・`fold`・境界探索：$O(\log N)$ 回の演算・述語評価。
+- `get`・`all_fold`：$O(1)$（値のコピー費用を除く）。

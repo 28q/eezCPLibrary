@@ -6,7 +6,8 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
-    title: UnionFind
+    title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
+      \u6210\u5206\u4E00\u89A7\uFF09"
   - icon: ':warning:'
     path: daily/fastio.hpp
     title: daily/fastio.hpp
@@ -44,8 +45,7 @@ data:
     \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
     \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ daily/data-structure/UnionFind.hpp: line 2: #pragma once found in a non-first\
-    \ line\n"
+    \ daily/io/fastio.hpp: line 2: #pragma once found in a non-first line\n"
   code: "#include <cassert>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
     // Check that the categorized headers and former include paths coexist.\n#include\
     \ \"../daily/convolution/ntt998.hpp\"\n#include \"../daily/data-structure/UnionFind.hpp\"\
@@ -105,7 +105,7 @@ data:
   isVerificationFile: false
   path: tests/daily.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:15:55+09:00'
+  timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily.cpp
