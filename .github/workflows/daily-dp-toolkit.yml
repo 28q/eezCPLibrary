@@ -1,0 +1,30 @@
+name: Daily DP toolkit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-dp-toolkit.yml'
+      - 'daily/dp/**'
+      - 'docs/dp/**'
+      - 'tests/daily_dp_toolkit.cpp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-dp-toolkit.yml'
+      - 'daily/dp/**'
+      - 'docs/dp/**'
+      - 'tests/daily_dp_toolkit.cpp'
+
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent differential tests
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_dp_toolkit.cpp -o /tmp/daily-dp-toolkit
+          /tmp/daily-dp-toolkit
