@@ -1,0 +1,31 @@
+name: Daily rooted tree pattern embedding
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/RootedTreePatternEmbedding.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'docs/tree/RootedTreePatternEmbedding.md'
+      - 'tests/daily_rooted_tree_pattern_embedding.cpp'
+      - '.github/workflows/daily-rooted-tree-pattern-embedding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_rooted_tree_pattern_embedding.cpp -o /tmp/tree-pattern
+          /tmp/tree-pattern
+          printf '#include "daily/tree/RootedTreePatternEmbedding.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/RootedTreePatternEmbedding.md >/tmp/tree-pattern-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-pattern-example.cpp -o /tmp/tree-pattern-example
+          /tmp/tree-pattern-example

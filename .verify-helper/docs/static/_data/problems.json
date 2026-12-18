@@ -15857,5 +15857,435 @@
         "text": "。"
       }
     ]
+  },
+  "daily/tree/RootedTreePatternEmbedding.hpp": {
+    "problem": "根付きのパターン木と探索先の根付き森が与えられる。すべての親子辺を保つ、パターンから探索先への頂点の単射を求める。",
+    "statement": "根付きのパターン木と探索先の根付き森が与えられる。すべての親子辺を保つ、パターンから探索先への頂点の単射を求める。",
+    "how": "部分木の組ごとに、パターン側の各子を互いに異なる探索先側の子へ割り当てられるかを二部マッチングで判定する。異なる子の部分木は互いに交わらないため、局所的な割当を連結できる。",
+    "search_how": "部署の階層図に、指定した役割と直属関係を満たす小さなパターンを見つけ、対応する部署を列挙する。",
+    "tags": "木パターン 部分木埋め込み 根付き森 部分木マッチング rooted tree pattern subtree embedding unordered labelled tree matching",
+    "cost": "時間 O(P+H+PHsqrt(P+H+1))、領域 O(P+H+PH)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(P+H+PHsqrt(P+H+1))",
+        "tex": "O(P+H+PH\\sqrt{P+H+1})"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(P+H+PH)",
+        "tex": "O(P+H+PH)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/AxisAlignedSquareCoverage.hpp": {
+    "problem": "平面上の整数点に対して、指定した辺長の正方形に含められる点の最大個数、または K 点以上を含む正方形の最小辺長を求める。",
+    "statement": "平面上の整数点に対して、指定した辺長の正方形に含められる点の最大個数、または K 点以上を含む正方形の最小辺長を求める。",
+    "how": "横方向の窓を動かし、縦方向の下端候補ごとの被覆点数を遅延セグメント木で保つ。最小辺長は二分探索する。",
+    "search_how": "限られた高さと幅が同じ区域に最も多くの観測点を収める、または K 個を覆う最小の区域の大きさを求める。",
+    "tags": "軸平行正方形 被覆 最大点数 最小辺長 スイープ square coverage maximum points minimum side axis aligned",
+    "cost": "固定サイズ O(N log N)、最小サイズ O((B+1)N log N)。",
+    "cost_parts": [
+      {
+        "text": "固定サイズ "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、最小サイズ "
+      },
+      {
+        "text": "O((B+1)N log N)",
+        "tex": "O((B+1)N\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/SimplexLinearProgram.hpp": {
+    "problem": "実行列 A、ベクトル b,c が与えられる。Ax≤b、x≥0 を満たす点で c^T x を最大化する。",
+    "statement": "実行列 A、ベクトル b,c が与えられる。Ax≤b、x≥0 を満たす点で c^T x を最大化する。",
+    "how": "補助変数で実行可能点を探し、その後に元の目的関数をシンプレックス法で改善する。",
+    "search_how": "材料の制約下で作れる製品の数量を連続変数として扱い、利益を最大にする。",
+    "tags": "linear programming two phase simplex Bland primal unbounded ray feasible LP 線形計画 最大化 非有界",
+    "cost": "時間 O((P+1)(m+1)(n+1))、領域 O((m+1)(n+1))",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((P+1)(m+1)(n+1))",
+        "tex": "O((P+1)(m+1)(n+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((m+1)(n+1))",
+        "tex": "O((m+1)(n+1))"
+      }
+    ]
+  },
+  "daily/optimization/IsotonicL2.hpp": {
+    "problem": "観測列 y_i と正の重み w_i が与えられる。単調な列 x_i のうち Σ_i w_i(x_i−y_i)^2 を最小にするものを求める。",
+    "statement": "観測列 y_i と正の重み w_i が与えられる。単調な列 x_i のうち Σ_i w_i(x_i−y_i)^2 を最小にするものを求める。",
+    "how": "隣接ブロックの平均が順序を破るたびに、その二つを重み付き平均へ併合する。",
+    "search_how": "計測値の細かな上下をならし、単調であるはずの曲線を二乗誤差が小さくなるように復元する。",
+    "tags": "isotonic regression least squares weighted PAVA monotone 二乗誤差 単調回帰 併合",
+    "cost": "時間・領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/math/BoundedCompositionCounts.hpp": {
+    "problem": "各変数の整数区間 [l_i,r_i] と上限 S が与えられる。各 s=0,…,S について Σ_i x_i=s となる変数列を数える。",
+    "statement": "各変数の整数区間 [l_i,r_i] と上限 S が与えられる。各 s=0,…,S について Σ_i x_i=s となる変数列を数える。",
+    "how": "各変数の下限を原点へ移し、連続した選択肢の寄与を累積和で更新する。",
+    "search_how": "品目ごとに最低個数と在庫上限が決まっているとき、合計個数ごとの選び方を数える。",
+    "tags": "bounded compositions stars and bars coefficient DP prefix sum 上下限 和 数え上げ 累積和",
+    "cost": "時間 O((N+1)(S+1))、領域 O(S+1)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)(S+1))",
+        "tex": "O((N+1)(S+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(S+1)",
+        "tex": "O(S+1)"
+      }
+    ]
+  },
+  "daily/math/EisensteinEuclid.hpp": {
+    "problem": "二つの Eisenstein 整数 a+bω が与えられる。余り付き除算、最大公約数、Bézout 係数を求める。",
+    "statement": "二つの Eisenstein 整数 a+bω が与えられる。余り付き除算、最大公約数、Bézout 係数を求める。",
+    "how": "三角格子上で商の近傍を調べ、ノルムが減少する余りを選ぶ。",
+    "search_how": "三角格子の回転を含む整数計算で、二つの複素整数の共通因子や線形結合を求める。",
+    "tags": "Eisenstein integer Euclidean gcd Bezout triangular lattice omega 除算 最大公約数 三角格子",
+    "cost": "余り付き除算は定数回、互除法 O(log(Q+2)) 回の整数算術。追加領域は定数個の整数。",
+    "cost_parts": [
+      {
+        "text": "余り付き除算は定数回、互除法 "
+      },
+      {
+        "text": "O(log(Q+2))",
+        "tex": "O(\\log(Q+2))"
+      },
+      {
+        "text": " 回の整数算術。追加領域は定数個の整数。"
+      }
+    ]
+  },
+  "daily/data-structure/SpliceableRunSequence.hpp": {
+    "problem": "繰り返しを含む列に区間の切り出し・挿入・代入を行い、指定範囲の同値連続区間を求める。",
+    "how": "cut と splice で列の部分を切り貼りする。longest_run、run_at、visit_runs で同値区間を取得する。",
+    "cost": "木操作は期待 O(1+log(R+1))、列挙は出力件数を加える",
+    "tags": "ランレングス圧縮 動的列 切り貼り 切り出し 挿入 移動 連続同色区間 区間代入 連続ブロック run-length sequence splice cut rope longest equal run treap",
+    "summary": "繰り返しを含む列に区間の切り出し・挿入・代入を行い、指定範囲の同値連続区間を求める。",
+    "given": [
+      "値の繰り返しからなる列と、部分列の切り出し・挿入・代入・削除。"
+    ],
+    "find": [
+      "値、連続区間の最長のもの、同値連続区間の列。"
+    ],
+    "constraints": [
+      "長さは uint64_t。連続区間ごとに一つのノードを持つ。R は連続区間数。"
+    ],
+    "statement": "繰り返しを含む列に区間の切り出し・挿入・代入を行い、指定範囲の同値連続区間を求める。",
+    "cost_parts": [
+      {
+        "text": "木操作は期待 "
+      },
+      {
+        "text": "O(1+log(R+1))",
+        "tex": "\\mathrm{O}(1+\\log(R+1))"
+      },
+      {
+        "text": "、列挙は出力件数を加える"
+      }
+    ]
+  },
+  "daily/algorithm/SubarraySumThreshold.hpp": {
+    "problem": "符号付き整数列について、和が閾値以上または以下となる非空部分配列の最短・最長区間を求める。",
+    "how": "subarray_sum_threshold に閾値と比較の向きを渡す。shortest と longest が半開区間の端点を返す。",
+    "cost": "時間・領域 O(N)",
+    "tags": "部分配列和がK以上 最短区間 最長区間 和が閾値以下 負数あり 単調キュー 累積和 shortest subarray at least longest subarray sum at most signed threshold endpoints",
+    "summary": "符号付き整数列について、和が閾値以上または以下となる非空部分配列の最短・最長区間を求める。",
+    "given": [
+      "符号付き整数列と閾値、以上・以下の指定。"
+    ],
+    "find": [
+      "条件を満たす最短区間と最長区間の端点。"
+    ],
+    "constraints": [
+      "累積和が int64_t に収まること。部分配列の和そのものは出力しない。"
+    ],
+    "statement": "符号付き整数列について、和が閾値以上または以下となる非空部分配列の最短・最長区間を求める。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/geometry/RectangleIntersectionPairs.hpp": {
+    "problem": "軸平行長方形の列に対して、共通部分を持つ組、または正の面積で重なる組を列挙する。",
+    "statement": "軸平行長方形の列に対して、共通部分を持つ組、または正の面積で重なる組を列挙する。",
+    "how": "横方向に走査し、縦の上端を持つセグメント木の境界探索で、交わる長方形だけを報告する。",
+    "search_how": "衝突する箱の組を実際に列挙する。辺や点で接する場合も含めるか、面積のある重複だけを拾うか選べる。",
+    "tags": "長方形 交差列挙 接触 コールバック 衝突グラフ output sensitive rectangle intersection reporting sweep line",
+    "cost": "報告した組数 K に対し、時間 O((N+K) log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "報告した組数 K に対し、時間 "
+      },
+      {
+        "text": "O((N+K) log N)",
+        "tex": "O((N+K)\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/NearestTreeColor.hpp": {
+    "problem": "頂点に色が付いた無向森が与えられる。各クエリの頂点から、指定色を持つ最も近い頂点と距離を求める。",
+    "statement": "頂点に色が付いた無向森が与えられる。各クエリの頂点から、指定色を持つ最も近い頂点と距離を求める。",
+    "how": "重心ごとに、色別に距離・頂点 ID が小さい候補を二つ残す。始点の重心祖先をたどり、除外頂点を飛ばして各候補への距離を比較する。",
+    "search_how": "指定カテゴリに属する最寄りの施設を探す。自分と同じ色なら、自分を除いた最寄りの施設も求められる。",
+    "tags": "最近傍 同色距離 頂点除外 重心分解 nearest colored vertex tree color distance centroid nearest label",
+    "cost": "構築 O(Nlog^2(N+2))、クエリ O(log^2(N+2))、領域 O(Nlog(N+2))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(Nlog^2(N+2))",
+        "tex": "O(N\\log^2(N+2))"
+      },
+      {
+        "text": "、クエリ "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/TreeCardinalityCut.hpp": {
+    "problem": "重み付き無向森と整数 $K$ が与えられる。ちょうど $K$ 頂点を選び、選んだ頂点と残りの間を結ぶ辺の重みの和を最小化または最大化する。",
+    "statement": "重み付き無向森と整数 $K$ が与えられる。ちょうど $K$ 頂点を選び、選んだ頂点と残りの間を結ぶ辺の重みの和を最小化または最大化する。",
+    "how": "各部分木について根を選ぶかどうかと選択数を状態にして、子を一つずつ結合する木ナップサック DP。",
+    "search_how": "人数を指定して木状のネットワークを二組に分け、組をまたぐリンクの重みを最適化する。各組の連結性は要求しない。",
+    "tags": "木の二分割 個数制約付きカット 木ナップサック 最小二等分 tree bisection fixed cardinality cut signed forest cut",
+    "cost": "時間 O(N(S+1)^2)、領域 O(N(S+1))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N(S+1)^2)",
+        "tex": "O(N(S+1)^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N(S+1))",
+        "tex": "O(N(S+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/StreamingClassMatcher.hpp": {
+    "problem": "許容バイト集合を位置ごとに持つパターンに対して、逐次入力の末尾で終わる照合が不一致数の上限以内かを求める。",
+    "statement": "許容バイト集合を位置ごとに持つパターンに対して、逐次入力の末尾で終わる照合が不一致数の上限以内かを求める。",
+    "how": "バイトと不一致数ごとのビットマスクを使う多倍長 Shift-And で、追加した1バイトに対して状態を更新する。",
+    "search_how": "数字・英字などの文字種を位置ごとに指定する固定長パターンを、間違いを何箇所か許してストリーム中で探す。",
+    "tags": "文字クラス バイト集合 オンライン パターン照合 不一致 Hamming distance approximate streaming bitap shift-and character class",
+    "cost": "各バイト O((E+1)W)、領域 O((256+E)W) ワード。",
+    "cost_parts": [
+      {
+        "text": "各バイト "
+      },
+      {
+        "text": "O((E+1)W)",
+        "tex": "O((E+1)W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((256+E)W)",
+        "tex": "O((256+E)W)"
+      },
+      {
+        "text": " ワード。"
+      }
+    ]
+  },
+  "daily/algorithm/MonotoneWindowFrontiers.hpp": {
+    "problem": "条件が包含に対して単調な区間問題について、各左端の右端境界と、非空の適格区間の総数・最短・最長を求める。",
+    "how": "部分区間に条件が保たれるなら monotone_max_right、包含する区間に保たれるなら monotone_min_right を使う。",
+    "cost": "状態操作 O(N) 回、結果の領域 O(N)",
+    "tags": "尺取り法 しゃくとり法 可変長スライディングウィンドウ 全左端の右端境界 適格区間数 最短条件区間 two pointers monotone windows inclusion frontier",
+    "summary": "条件が包含に対して単調な区間問題について、各左端の右端境界と、非空の適格区間の総数・最短・最長を求める。",
+    "given": [
+      "列と包含に対して単調な区間判定、端を追加・削除する状態。"
+    ],
+    "find": [
+      "各左端から可能な最右端または最左端、非空区間の個数と長さの極値を達成する端点。"
+    ],
+    "constraints": [
+      "区間に関する二種類の単調条件を区別して使う。"
+    ],
+    "statement": "条件が包含に対して単調な区間問題について、各左端の右端境界と、非空の適格区間の総数・最短・最長を求める。",
+    "cost_parts": [
+      {
+        "text": "状態操作 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": " 回、結果の領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/algorithm/SortedMergeView.hpp": {
+    "problem": "整列済み二列の安定マージ後に指定した位置の値・出所や、先頭区間の二列への分割点を求める。",
+    "how": "split で先頭 k 個の分割、location と at で順位の出所・値、visit で部分範囲を列挙する。",
+    "cost": "順位・分割 O(1+log(1+min(N,M)))、追加領域 O(1)",
+    "tags": "二列をマージしたときk番目 2配列の中央値 マージ後の添字 マージ列を作らない 安定マージ 分割点 co-ranking stable merge view kth item sorted arrays",
+    "summary": "整列済み二列の安定マージ後に指定した位置の値・出所や、先頭区間の二列への分割点を求める。",
+    "given": [
+      "同じ比較規則でソート済みの二列、マージ後の位置または区間。"
+    ],
+    "find": [
+      "順位の値・前後の整列区間の出所、元の二列を何個ずつ使うか。"
+    ],
+    "constraints": [
+      "同じ値では一列目が先。元の二列を保持する必要がある。"
+    ],
+    "statement": "整列済み二列の安定マージ後に指定した位置の値・出所や、先頭区間の二列への分割点を求める。",
+    "cost_parts": [
+      {
+        "text": "順位・分割 "
+      },
+      {
+        "text": "O(1+log(1+min(N,M)))",
+        "tex": "\\mathrm{O}(1+\\log(1+\\min(N,M)))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/graph/IncrementalReachability.hpp": {
+    "problem": "初期有向グラフと有向辺の追加列が与えられる。追加のたびに、任意の頂点対の到達可能性や、新しく到達可能になった頂点対の数を求める。",
+    "statement": "初期有向グラフと有向辺の追加列が与えられる。追加のたびに、任意の頂点対の到達可能性や、新しく到達可能になった頂点対の数を求める。",
+    "how": "追加辺の始点に既に到達できた頂点のビット列に、追加辺の終点が既に到達できた頂点のビット列を OR する。新しい単純路は追加辺を高々一度通る。",
+    "search_how": "依存関係を一つずつ追加するとき、新たに間接依存へ入った組の数を求めながら、任意の二点間の到達を判定する。",
+    "tags": "増分到達可能性 推移閉包 辺追加 オンライン 有向グラフ incremental reachability incremental transitive closure directed insertion online reachability",
+    "cost": "空からの構築 O(NB)、初期辺付き構築 O(M+N^2 B)、追加 O(N+PB)、到達・個数クエリ O(1)、列挙 O(B+L)、領域 O(NB)。",
+    "cost_parts": [
+      {
+        "text": "空からの構築 "
+      },
+      {
+        "text": "O(NB)",
+        "tex": "O(NB)"
+      },
+      {
+        "text": "、初期辺付き構築 "
+      },
+      {
+        "text": "O(M+N^2 B)",
+        "tex": "O(M+N^2 B)"
+      },
+      {
+        "text": "、追加 "
+      },
+      {
+        "text": "O(N+PB)",
+        "tex": "O(N+PB)"
+      },
+      {
+        "text": "、到達・個数クエリ "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、列挙 "
+      },
+      {
+        "text": "O(B+L)",
+        "tex": "O(B+L)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(NB)",
+        "tex": "O(NB)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
