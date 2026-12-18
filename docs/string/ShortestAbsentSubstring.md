@@ -9,8 +9,8 @@ documentation_of: ../../daily/string/ShortestAbsentSubstring.hpp
 
 ## API
 
-- `eez::daily::shortest_absent_substring(text,alphabet)`：答えを返す。 `alphabet` の重複・順序は無視し、空集合なら `nullopt`。
-- 辞書順は符号なしバイト順。連続区間だけを数えるので、要素を飛ばして現れるかどうかは関係しない。
+- `eez::daily::shortest_absent_substring(text,alphabet)`：`std::optional<std::string>` で答えを返す。`alphabet` の重複・順序は無視し、空集合なら `std::nullopt`。テキストが空なら、空でないアルファベットの最小バイト1個を返す。
+- テキストにアルファベット外のバイトがあってもよい。辞書順は符号なしバイト順で、NUL も通常の1バイト。連続区間だけを数えるので、要素を飛ばして現れるかどうかは関係しない。
 
 ~~~cpp
 #include "daily/string/ShortestAbsentSubstring.hpp"
@@ -24,4 +24,5 @@ int main() {
 ## 計算量
 
 テキスト長 $N$、記号集合の入力長 $A$ に対して時間 $O(N\log(N+1)+A+256)$。
-記号が1種類なら時間 $O(N+A+256)$。複数種類では接尾辞木上を辞書順の幅優先で探索する。
+記号が0種類ならテキストを走査しない。1種類なら時間 $O(N+A+256)$ で、そのバイトの最長連続長に1を足す。
+2種類以上では接尾辞木上を辞書順の幅優先で探索し、テキスト長が $\lfloor\mathrm{INT\_MAX}/2\rfloor-1$ を超えると `std::length_error`。
