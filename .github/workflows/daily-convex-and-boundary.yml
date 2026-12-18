@@ -1,0 +1,43 @@
+name: Daily convex and boundary geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/ConvexHull.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "daily/geometry/Geometry3D.hpp"
+      - "daily/geometry/ConvexMinkowski.hpp"
+      - "daily/geometry/CirclePolygonArea.hpp"
+      - "daily/geometry/PolygonBoundaryIndex.hpp"
+      - "daily/geometry/SphericalArcs.hpp"
+      - "docs/geometry/ConvexMinkowski.md"
+      - "docs/geometry/CirclePolygonArea.md"
+      - "docs/geometry/PolygonBoundaryIndex.md"
+      - "docs/geometry/SphericalArcs.md"
+      - "tests/daily_convex_and_boundary.cpp"
+      - ".github/workflows/daily-convex-and-boundary.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in ConvexMinkowski CirclePolygonArea PolygonBoundaryIndex SphericalArcs; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_convex_and_boundary.cpp -o /tmp/daily-convex-and-boundary
+          /tmp/daily-convex-and-boundary

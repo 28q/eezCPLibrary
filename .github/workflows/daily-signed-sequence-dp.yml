@@ -1,0 +1,26 @@
+name: Daily signed sequence DP
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-signed-sequence-dp.yml'
+      - 'daily/algorithm/SubarraySumIndex.hpp'
+      - 'daily/algorithm/detail/SignedPrefixSum.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/dp/IntervalSumPartitionCount.hpp'
+      - 'daily/dp/RollbackSubsetSum.hpp'
+      - 'daily/optimization/BoundedLengthMaxSubarray.hpp'
+      - 'tests/daily_signed_sequence_dp.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent brute-force references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_signed_sequence_dp.cpp -o /tmp/signed-sequence-dp
+          /tmp/signed-sequence-dp
