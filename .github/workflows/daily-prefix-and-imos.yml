@@ -1,0 +1,28 @@
+name: Daily prefix sums and difference arrays
+on:
+  push:
+    paths:
+      - 'daily/data-structure/PrefixSum.hpp'
+      - 'daily/data-structure/DifferenceArray.hpp'
+      - 'tests/daily_prefix_and_imos.cpp'
+      - '.github/workflows/daily-prefix-and-imos.yml'
+  pull_request:
+    paths:
+      - 'daily/data-structure/PrefixSum.hpp'
+      - 'daily/data-structure/DifferenceArray.hpp'
+      - 'tests/daily_prefix_and_imos.cpp'
+      - '.github/workflows/daily-prefix-and-imos.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile portable headers and check against direct summation
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_prefix_and_imos.cpp -o /tmp/daily-prefix
+          /tmp/daily-prefix
