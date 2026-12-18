@@ -14,7 +14,8 @@ documentation_of: ../../daily/tree/DegreeBoundedTreeSubgraph.hpp
 - `degree_bounded_tree_subgraph(bounds,edges,objective)`: 各頂点の `TreeDegreeBounds{lower,upper}` と `TreeDegreeEdge{u,v,weight}` を渡す。
 - `TreeDegreeObjective::Maximize` が既定。`Minimize` も指定できる。
 - `DegreeBoundedTreeSubgraph{weight,edges,degree}` は最適値、選んだ入力辺 ID の昇順列、各頂点の選択次数。
-- 実現できなければ `nullopt`。次数は非負、重みは符号付きで絶対値総和が `int64_t` 以下。非連結の森も扱う。
+- 妥当な森と次数上下限に解がなければ `nullopt`。例えば孤立頂点の下限が正なら実現不能。孤立頂点の上限は 0 を超えてもよい。
+  負の下限、上限が下限未満、森でない入力は std::invalid_argument。重みの絶対値総和は `int64_t` 以下。空の森なら費用 0、選択辺と次数列は空。
 - 頂点ごとの上限だけで総重みを最大化する場合は [ABC259 F](https://atcoder.jp/contests/abc259/tasks/abc259_f) に対応。
 
 ## 計算量

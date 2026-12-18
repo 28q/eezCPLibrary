@@ -16,6 +16,7 @@ documentation_of: ../../daily/data-structure/WaveletMatrix.hpp
 
 区間は $0\le l\le r\le |a|$。値域は $hi<lo$ でないことが必要で、同値なら答えは $0$ です。
 度数と前後の値は、空区間にも照会できます。
+不正な区間、逆順の値域、範囲外の順位は前提違反。assert で検査し、例外や nullopt で返す API ではない。
 順位は重複を含みます。比較同値だが別の表現を持つ要素は、同値類の代表が返ります。
 
 ## 計算量

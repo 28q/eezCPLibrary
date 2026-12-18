@@ -15,8 +15,9 @@ $0,\dots,\sigma-1$ の値を持つ整数列に、点代入と区間照会が与�
 - `all(previous)`：全体の同じ照会。`previous` は両照会で省略可能。
 - `size()`、`matrix_entries()`：配列長と、内部行列に割り当てられた `int` の個数。
 
-$sigma\le 32$。照会と点代入に使う値は、はじめに同じ比較順で $0$ 始まりのランクに直す。
-復元や範囲更新には対応しない。更新がない場合や値域が大きい場合は [静的 RangeLIS](https://github.com/28q/eezCPLibrary/blob/main/docs/dp/range_lis.md) と使い分ける。
+$0\le \sigma\le 32$。値域サイズが 0 なら配列も空でなければならない。ブロック長 0 と範囲外の値域サイズは std::invalid_argument。照会と点代入に使う値は、はじめに同じ比較順で $0$ 始まりのランクに直す。
+範囲外のランク（previous も含む）、添字、区間は std::out_of_range。範囲内の空区間は 0。
+previous と同じランクの要素は広義増加なら選べるが、狭義増加では選べない。復元や範囲更新には対応しない。更新がない場合や値域が大きい場合は [静的 RangeLIS](https://github.com/28q/eezCPLibrary/blob/main/docs/dp/range_lis.md) と使い分ける。
 
 ## 計算量
 
@@ -25,12 +26,12 @@ $S=\sigma+1$、ブロック長を $B$、ブロック数を $M=\lceil N/B\rceil$ 
 
 | 操作 | 時間 |
 |---|---|
-| 構築 | $O(NS^2+MS^3)$ |
+| 構築 | $O(NS^2+MS^3+S^2)$ |
 | 点代入 | $O(BS^2+S^3\log(M+1))$ |
 | 区間照会 | $O(BS+S^2\log(M+1))$ |
 | 全区間の照会 | $O(S)$ |
 
-領域は $O(N+MS^2)$。$P$ を $\max(1,M)$ 以上の最小の 2 冪とすると、
+$P$ を $\max(1,M)$ 以上の最小の 2 冪とすると、領域は $O(N+PS^2)$。空配列でも $P=1$。
 行列領域は $PS(S+1)$ 個の `int`。別に入力を $N$ 個保存する。
 
 ## ローカル実測

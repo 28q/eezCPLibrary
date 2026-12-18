@@ -17,6 +17,7 @@ documentation_of: ../../daily/graph/BellmanFord.hpp
   始点以外の有限頂点では最短路の直前頂点と入力辺番号も参照できます。
 - `edge_path(v)`: 始点から頂点 $v$ までの最短路を入力辺番号の列で返す。有限でない場合と、始点自身への空の経路では空列になる。
 
+負の頂点数や存在しない始点は std::invalid_argument。辺端点と edge_path の復元先が範囲外なら std::out_of_range。
 試した緩和の候補値が `long long` の範囲外なら `std::overflow_error`。
   実際に距離を改善しない候補や、負閉路の影響を受ける中間値にもこの条件が適用されます。
 

@@ -13,12 +13,13 @@ documentation_of: ../../daily/data-structure/IndexedLinkedList.hpp
 - `erase(i)`：指定ハンドルを取り除く。取り除いたハンドルは再挿入できる。
 - `move_before(pos,i)`、`move_after(pos,i)`：リスト内の一要素を指定要素の前後へ移す。
 - `reverse()`：全体の見かけの順を反転する。`rotate_to(i)`：循環順は変えずに指定ハンドルを先頭にする。
-- `first()`、`last()`、`next(i)`、`previous(i)`：端と隣接ハンドル。該当する要素がなければ `nullopt`。
+- `first()`、`last()`、`next(i)`、`previous(i)`：端と隣接ハンドル。端から反対側には循環しない。有効だが未挿入のハンドルや端で隣接がなければ `nullopt`。
 - `size()`、`empty()`、`contains(i)`、`capacity()`、`materialize()`：長さ、空判定、存在判定、容量、現在の順序の復元。
 
 操作の引数は位置の順位ではなく、移動や再挿入で変わらないハンドル。
-挿入済みハンドルの再挿入や、取り除かれたハンドルの移動・削除などは変更なしで `false`。
-自己への移動や、すでに目的位置にある移動も変更しない。
+挿入・削除・move・rotate_to は順序や所属が変われば真。挿入済みハンドルの再挿入や、挿入位置を指定するハンドル自体が列にない場合などは変更なしで `false`。
+自己への移動、すでに目的位置にある移動、先頭への rotate_to も変更なしで false。
+範囲外の番号は不在ではなく std::out_of_range。初期列に同じハンドルを複数置くと std::invalid_argument。
 [ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e) のように要素の実値が疎な場合、別に値から整数ハンドルへの対応を持つ。
 
 ## 計算量
