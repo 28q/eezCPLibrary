@@ -5228,6 +5228,66 @@
       }
     ]
   },
+  "daily/data-structure/DifferenceArray.hpp": {
+    "problem": "初期値がゼロの数列または格子に対して、区間または長方形への加算をすべて適用した後の各要素を求める。",
+    "how": "加算は add に記録し、必要な時点で materialize により全要素を復元する。",
+    "cost": "加算 O(1)、復元 1D O(N)・2D O(H(W+1))",
+    "tags": "difference array imos range add rectangle add いもす法 差分配列 区間加算 長方形加算",
+    "statement": "初期値がゼロの数列または格子に対して、区間または長方形への加算をすべて適用した後の各要素を求める。",
+    "cost_parts": [
+      {
+        "text": "加算 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
+      },
+      {
+        "text": "、復元 1D "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "・2D "
+      },
+      {
+        "text": "O(H(W+1))",
+        "tex": "\\mathrm{O}\\left(H(W+1)\\right)"
+      }
+    ]
+  },
+  "daily/data-structure/PrefixSum.hpp": {
+    "problem": "更新のない数列または格子に対して、半開区間または長方形に含まれる要素の和を求める。",
+    "how": "累積和を構築し、1 次元・2 次元とも sum で指定範囲を照会する。",
+    "cost": "1D 構築 O(N)、2D 構築 O((H+1)(W+1))、照会 O(1)",
+    "tags": "prefix sum summed area table integral image static range sum 静的区間和 累積和 長方形和",
+    "statement": "更新のない数列または格子に対して、半開区間または長方形に含まれる要素の和を求める。",
+    "cost_parts": [
+      {
+        "text": "1D 構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}\\left(N\\right)"
+      },
+      {
+        "text": "、2D 構築 "
+      },
+      {
+        "text": "O((H+1)(W+1))",
+        "tex": "\\mathrm{O}\\left((H+1)(W+1)\\right)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}\\left(1\\right)"
+      }
+    ]
+  },
   "daily/data-structure/FenwickTree.hpp": {
     "problem": "数列に点加算または区間加算を適用し、指定区間の和を求める。",
     "how": "FenwickTree は add(i,x)、RangeFenwickTree は add(l,r,x)。sum(l,r) で照会し、点が非負なら FenwickTree の lower_bound で累積和を探索する。",
