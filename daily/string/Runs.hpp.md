@@ -197,8 +197,7 @@ title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577 L
   \ \u63A5\u982D\u8F9E"
 ---
 
-周期の繰り返しが 2 回以上あり、その周期を保ったまま左右どちらにも
-一文字延ばせない区間を列挙します。
+列 $S$ に対して、区間の最小周期を $p$ としたとき、長さが $2p$ 以上で、その周期を保ったまま左右どちらにも1要素延ばせない区間を列挙する。区間長が $p$ の倍数である必要はない。
 例えば列全体が同じ文字だけで長さ 2 以上なら、その全体が周期 1 の
 一つの run になります。
 
@@ -217,14 +216,14 @@ int main() {
 - `eez::daily::enumerate_runs(text)`: `std::string_view` または
   整数型を要素とする `std::span` を受け取ります。`Run` のフィールドは
   `period, left, right` で、周期は最小周期、区間は半開 `[left,right)` です。
-  結果は重複なしで `(period,left,right)` の順に整列しています。
+  結果は重複なしで `(period,left,right)` の順に整列した `std::vector<Run>`。`left` と `right` は0始まりの境界。列長が `INT_MAX` 以上なら `std::length_error`。
   空の列や一要素の列には run がありません。
 - `eez::daily::lyndon_prefix_lengths(const SuffixIndex& index)`:
   各位置から始まる最長 Lyndon 語の長さを返します。
   Lyndon 語は非空で、自身の任意の真の非空接尾辞より辞書順で小さい語です。
   文字順は渡した `SuffixIndex` の順序に従います。
 
-文字列は符号なしバイト列として扱い、NUL も有効です。
+文字列は符号なしバイト列。NUL があれば、長さを明示した `std::string_view` を渡す。
 整数列の比較は値の順序に従います。二つの文字順を使いますが、
 列挙される周期区間そのものは順序に依存しません。
 
@@ -238,4 +237,4 @@ int main() {
 
 `lyndon_prefix_lengths` は単調スタックで O(N) 時間・領域です。
 `enumerate_runs` は `SuffixIndex` を用いて O(N log N) 時間、
-O(N + (N/64) log(N/64+1)) 領域です。C++20・SIMD 不要です。
+O(N + (N/64) log(N/64+1)) 領域です。空列・1要素の runs の列挙は定数時間。C++20・SIMD 不要です。

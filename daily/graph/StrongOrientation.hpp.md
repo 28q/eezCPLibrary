@@ -112,7 +112,7 @@ title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u306A\u5411\u304D
 
 ## API
 
-`strong_orientation(n, edges)` は辺入力順の有向辺列を `optional` で返す。非連結、または橋がある場合は `nullopt`。
+`strong_orientation(n, edges)` は辺入力順の有向辺列を `optional` で返す。非連結、または橋がある場合は `nullopt`。負の頂点数や範囲外の辺端点は `nullopt` ではなく、それぞれ `std::invalid_argument`・`std::out_of_range`。
 空グラフは成功を表す空の辺列を返す（nullopt とは異なる）。自己ループは向き付け後も自己ループ。辺の順序や重複は保存する。
 
 ## 計算量

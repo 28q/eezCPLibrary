@@ -153,9 +153,12 @@ title: "\u56DE\u6587\u534A\u5F84\u304B\u3089\u306E\u6574\u6570\u5217\u306E\u5FA9
 
 ## API
 
-- `eez::daily::reconstruct_palindrome_radii(odd, even)`：`size_t` の半径配列2つを渡す。実現できなければ `nullopt`、できれば0始まりの整数ラベル列を返す。
+- `eez::daily::reconstruct_palindrome_radii(odd, even)`：同じ長さの `span<const size_t>` を2つ渡す。
+  実現できなければ `nullopt`、できれば0始まりのラベル列 `vector<int32_t>` を返す。
+  回文であることだけでなく、指定半径を超える回文がないことも要求する。
 - `odd[i]` は位置 $i$ を中心とし、中心を含む半径。最大長は $2\,odd[i]-1$。
-- `even[i]` は位置 $i-1$ と $i$ の間を中心とし、片側の長さ。最大長は $2\,even[i]$。半径の定義は `Manacher` と同じ。
+- `even[i]` は位置 $i-1$ と $i$ の間を中心とし、片側の長さ。最大長は $2\,even[i]$。`even` も長さ $N$ で、先頭の `even[0]` は $N>0$ なら必ず0。
+  `Manacher::odd()` と `Manacher::even()` の結果はそのまま渡せる。
 - 長さ不一致や不正な半径では `nullopt`。空配列2つは空の列を返す。ラベル数の最小化は行わない。長さが `INT32_MAX` を超えると `length_error`。
 
 ~~~cpp

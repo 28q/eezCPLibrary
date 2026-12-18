@@ -91,7 +91,9 @@ title: "\u5927\u5C0F\u95A2\u4FC2\u3092\u4FDD\u3064\u90E8\u5206\u5217\u306E\u7167
 ## API
 
 - `eez::daily::order_preserving_occurrences(text,pattern,cmp=std::less<>{})`：一致する開始位置を0始まり昇順で返す。空パターンは全境界に一致する。
-- 添字でアクセスできる列を渡す。比較は両方の列それぞれの型上で厳密弱順序とし、同値な値は同順位とみなす。
+- `size()` と添字アクセスができる列を渡す。比較は列ごとにのみ行い、列をまたぐ比較は不要。
+  `cmp` は、それぞれの列の要素型上で厳密弱順序を定める関数とする。両方向が偽の値は同順位。
+  同じ記号の出現位置だけを比べ、大小を保つ必要がない場合は `ParameterizedMatching` を使う。
 
 ~~~cpp
 #include "daily/string/OrderPreservingMatching.hpp"

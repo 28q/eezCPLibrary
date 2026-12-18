@@ -109,10 +109,10 @@ title: "Stern\u2013Brocot \u6728\u306E\u5727\u7E2E\u30D1\u30B9"
 
 ## API
 
-- `stern_brocot_encode(a,b)`：正の分数を `{right,count}` の列へ変換する。既約でない分数も許す。
-- `stern_brocot_decode(path)`：既約分数に戻す。`stern_brocot_bounds(path)`：部分木の開区間の両端。$0$ は $0/1$、無限大は $1/0$。
-- `stern_brocot_common_prefix(a,b)`：最小共通祖先へのパス。`stern_brocot_ancestor_path(path,depth)`：根を深さ0とする指定深さの祖先。存在しなければ `std::nullopt`。
-- 分子・分母・連続移動数は符号なし64ビット。復元値が収まらない場合は例外。
+- `stern_brocot_encode(a,b)`：正の分数を `{right,count}` の列へ変換する。既約でない分数も許す。分子・分母が0なら `std::invalid_argument`。分数1のパスは空。
+- `stern_brocot_decode(path)`：既約分数に戻す。`stern_brocot_bounds(path)`：部分木の開区間の両端（下端・上端の順）。対象ノード自身はその内側に含まれる。$0$ は $0/1$、無限大は $1/0$。
+- `stern_brocot_common_prefix(a,b)`：最小共通祖先へのパス。`stern_brocot_ancestor_path(path,depth)`：圧縮後の組数でなく元の1歩ずつを数え、根を深さ0とする指定深さの祖先。存在しなければ `std::nullopt`。
+- 分子・分母・連続移動数は符号なし64ビット。パスを渡すときは連続移動数が正で、隣の組の方向が交互であること（違反は `std::invalid_argument`）。`decode` と `bounds` は復元する分子・分母が収まらなければ `std::overflow_error`。共通接頭辞と祖先の切り出しは座標を復元せず、パスだけを返す。
 
 ## 計算量
 

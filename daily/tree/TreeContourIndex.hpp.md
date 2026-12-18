@@ -225,8 +225,8 @@ int main() {
 
 - `TreeContourIndex(int n, std::span<const std::pair<int,int>> edges)`:
   無向の単位辺を渡します。空の木も構築できます。
-  頂点番号や木の構造が正しくなければ `std::invalid_argument` を送出します。
-- `slots() const`: 添字ごとに対応する元の頂点番号を返します。
+  頂点番号や木の構造が正しくなければ `std::invalid_argument`、内部の頂点数・スロット数が上限を超えれば `std::length_error`。
+- `slots() const`: 添字ごとに対応する元の頂点番号の `std::span<const int>`。参照先の寿命はインデックスに従います。
   呼び出し側の配列は各添字に対応する頂点の値で初期化します。
 - `for_each_position(v, emit) const`: v の値を保持する全添字を
   `emit(i)` で列挙します。v を更新するときはこれらすべてを更新します。

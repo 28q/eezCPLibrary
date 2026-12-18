@@ -113,7 +113,7 @@ title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
 
 ## API
 
-`augment_bridges(n, edges)` は追加する無向辺の頂点対を返す。非空で非連結の場合は `std::invalid_argument`。
+`augment_bridges(n, edges)` は追加する無向辺の頂点対を返す。非空で非連結、または頂点数が負なら `std::invalid_argument`。範囲外の辺端点は `std::out_of_range`。追加辺だけを返し、元の辺は結果に含めません。
 
 ## 計算量
 
