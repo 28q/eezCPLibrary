@@ -1,0 +1,47 @@
+name: Daily structured exact algebra
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-exact-structure.yml'
+      - 'daily/linear-algebra/TridiagonalSystem.hpp'
+      - 'daily/linear-algebra/SmithNormalForm.hpp'
+      - 'daily/fps/ConsecutiveSampleShift.hpp'
+      - 'daily/fps/DividedPowerSeries.hpp'
+      - 'daily/fps/PrimeFieldPolynomialRoots.hpp'
+      - 'docs/linear-algebra/TridiagonalSystem.md'
+      - 'docs/linear-algebra/SmithNormalForm.md'
+      - 'docs/fps/ConsecutiveSampleShift.md'
+      - 'docs/fps/DividedPowerSeries.md'
+      - 'docs/fps/PrimeFieldPolynomialRoots.md'
+      - 'tests/daily_exact_structure.cpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check numerical identities, documentation, and official adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_exact_structure.cpp -o /tmp/eez-exact-test
+          /tmp/eez-exact-test
+          for h in linear-algebra/TridiagonalSystem linear-algebra/SmithNormalForm fps/ConsecutiveSampleShift fps/DividedPowerSeries fps/PrimeFieldPolynomialRoots; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-exact-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-exact-example.cpp -o /tmp/eez-exact-example
+            /tmp/eez-exact-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp -o /tmp/eez-daily-sample-shift
+          "$CXX" "${flags[@]}" verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp -o /tmp/eez-daily-prime-roots
+          diff -u <(printf '9 16 25\n') <(printf '3 3 3\n0 1 4\n' | /tmp/eez-daily-sample-shift)
+          diff -u <(printf '2\n1 998244352\n') <(printf '2\n998244352 0 1\n' | /tmp/eez-daily-prime-roots)
