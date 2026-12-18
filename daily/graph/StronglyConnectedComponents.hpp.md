@@ -9,6 +9,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/DulmageMendelsohn.hpp
+    title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
+      \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
   - icon: ':warning:'
     path: daily/graph/ShortestWalkCount.hpp
     title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
@@ -23,6 +27,9 @@ data:
   - icon: ':warning:'
     path: daily/logic/twosat_assumptions.hpp
     title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
+  - icon: ':warning:'
+    path: tests/daily_bipartite_tools.cpp
+    title: tests/daily_bipartite_tools.cpp
   - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
@@ -39,6 +46,9 @@ data:
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
+    title: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
@@ -119,6 +129,8 @@ data:
   - daily/graph/StrongConnectivityAugmentation.hpp
   - daily/graph/DirectedSimpleCycles.hpp
   - daily/graph/ShortestWalkCount.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/twosat_assumptions.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
@@ -130,6 +142,7 @@ data:
   - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
+  - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

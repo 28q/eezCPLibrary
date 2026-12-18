@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/BipartiteWeightedVertexCover.hpp
+    title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
+      \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
   - icon: ':warning:'
     path: daily/graph/BoundedFlow.hpp
     title: "\u4E0A\u4E0B\u9650\u5236\u7D04\u4ED8\u304D\u30D5\u30ED\u30FC\u306E\u5B9F\
@@ -18,6 +22,9 @@ data:
     path: daily/graph/MaximumDensitySubgraph.hpp
     title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
   - icon: ':warning:'
+    path: tests/daily_bipartite_tools.cpp
+    title: tests/daily_bipartite_tools.cpp
+  - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
   - icon: ':warning:'
@@ -32,10 +39,13 @@ data:
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
+    title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -157,16 +167,19 @@ data:
   requiredBy:
   - daily/graph/BoundedFlow.hpp
   - daily/graph/GomoryHuTree.hpp
+  - daily/graph/BipartiteWeightedVertexCover.hpp
   - daily/graph/MaximumDensitySubgraph.hpp
   - daily/graph/DisjointDirectedPaths.hpp
   - tests/daily_graph_games_and_forests.cpp
+  - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_structured_graph.cpp
   - tests/daily_graph_pareto_and_moments.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 documentation_of: daily/graph/MaxFlow.hpp
 layout: document
 title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"

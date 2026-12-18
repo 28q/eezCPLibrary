@@ -29,6 +29,10 @@ data:
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
+    path: daily/string/NonOverlappingRepeat.hpp
+    title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
+      \u90E8\u5206\u5217"
+  - icon: ':warning:'
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
       \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
@@ -56,6 +60,9 @@ data:
     path: daily/string/UniqueSubstringIndex.hpp
     title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
       \u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_nonoverlapping_repeat.cpp
+    title: tests/daily_nonoverlapping_repeat.cpp
   - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
@@ -283,10 +290,12 @@ data:
   - daily/string/UniqueSubstringIndex.hpp
   - daily/string/LZFactorization.hpp
   - daily/string/Runs.hpp
+  - daily/string/NonOverlappingRepeat.hpp
   - daily/string/FMIndex.hpp
   - tests/daily_text_arithmetic_and_cyclic.cpp
   - tests/daily_substring_queries.cpp
   - tests/suffix_index.cpp
+  - tests/daily_nonoverlapping_repeat.cpp
   - tests/daily_string_matching.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/daily_text_cover_and_fuzzy.cpp

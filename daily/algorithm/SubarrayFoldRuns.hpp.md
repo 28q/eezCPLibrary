@@ -1,0 +1,94 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_temporal_and_subarray_order.cpp
+    title: tests/daily_temporal_and_subarray_order.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// eez CP Library:\
+    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Each Run covers consecutive\
+    \ starting indices of suffixes ending at\n// the current right boundary. Op is\
+    \ applied in left-to-right order.\ntemplate<class T,class Op,class Equal=std::equal_to<T>>\n\
+    class SubarrayFoldRuns {\npublic:\n    struct Run { std::size_t first,last; T\
+    \ value; };\nprivate:\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]]\
+    \ Equal equal_;\n    std::size_t n_=0;\n    std::vector<Run> runs_,scratch_;\n\
+    public:\n    explicit SubarrayFoldRuns(Op op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal))\
+    \ {}\n    std::size_t size() const { return n_; }\n    std::span<const Run> runs()\
+    \ const & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n\
+    \    void append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"subarray fold length\");\n        scratch_.clear();\n\
+    \        auto push=[&](std::size_t l,std::size_t r,T x) {\n            if (!scratch_.empty()\
+    \ && equal_(scratch_.back().value,x)) scratch_.back().last=r;\n            else\
+    \ scratch_.push_back({l,r,std::move(x)});\n        };\n        for (const auto&\
+    \ run:runs_) push(run.first,run.last,op_(run.value,value));\n        push(n_,n_+1,std::move(value));\n\
+    \        runs_.swap(scratch_);\n        ++n_;\n    }\n    void clear() {\n   \
+    \     n_=0;\n        runs_.clear();\n        scratch_.clear();\n    }\n};\n\n\
+    } // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Each Run covers consecutive starting indices of suffixes ending at\n// the\
+    \ current right boundary. Op is applied in left-to-right order.\ntemplate<class\
+    \ T,class Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n\
+    \    struct Run { std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n  \
+    \  std::vector<Run> runs_,scratch_;\npublic:\n    explicit SubarrayFoldRuns(Op\
+    \ op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal)) {}\n   \
+    \ std::size_t size() const { return n_; }\n    std::span<const Run> runs() const\
+    \ & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n    void\
+    \ append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"subarray fold length\");\n        scratch_.clear();\n\
+    \        auto push=[&](std::size_t l,std::size_t r,T x) {\n            if (!scratch_.empty()\
+    \ && equal_(scratch_.back().value,x)) scratch_.back().last=r;\n            else\
+    \ scratch_.push_back({l,r,std::move(x)});\n        };\n        for (const auto&\
+    \ run:runs_) push(run.first,run.last,op_(run.value,value));\n        push(n_,n_+1,std::move(value));\n\
+    \        runs_.swap(scratch_);\n        ++n_;\n    }\n    void clear() {\n   \
+    \     n_=0;\n        runs_.clear();\n        scratch_.clear();\n    }\n};\n\n\
+    } // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/SubarrayFoldRuns.hpp
+  requiredBy:
+  - tests/daily_temporal_and_subarray_order.cpp
+  timestamp: '2026-12-19 03:12:55+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/SubarrayFoldRuns.hpp
+layout: document
+title: "\u90E8\u5206\u914D\u5217\u306E GCD\u30FB\u30D3\u30C3\u30C8\u6F14\u7B97\u306A\
+  \u3069\u3092\u7B49\u5024\u533A\u9593\u306B\u5727\u7E2E"
+---
+
+列の要素が左から一つずつ与えられる。
+現在の末尾で終わる各非空部分配列に結合的な演算を適用し、
+集約結果が同じになる連続した左端をまとめて求める。
+
+## API
+
+- `SubarrayFoldRuns<T,Op,Equal>(op,equal)`：空の列から開始する。等値比較の既定値は `std::equal_to<T>`。
+- `append(x)`：右端に要素を追加する。
+- `runs()`：集約結果が等しい左端の半開区間を昇順のビューで返す。`{first,last,value}` は左端 $l\in[first,last)$ の区間 $[l,n)$ がすべて `value` になることを表す。
+- `size()`、`clear()`：現在の列の長さ、空への初期化。
+
+演算順は左から右。可換性や単位元は不要。
+独自の等値比較を使う場合、等しい二値に同じ値を右から演算しても等しいことが必要。
+ビューは `append`、`clear`、代入または本体の移動・破棄で使えなくなる。
+
+例えば各末尾の GCD を求め、ランの長さを足すと、同じ GCD を取る部分配列の個数を集計できる。
+符号なし整数のビット AND・OR にも使える。
+
+## 計算量
+
+追加直前に $C$ 個のランがあるとき、追加は $O(C+1)$ 回の演算と比較。
+二つの作業配列を再利用し、領域はこれまでの最大ラン数に比例する。
+非負整数の GCD または $W$ ビットの AND・OR では、各末尾のラン数は $O(W+1)$。
+一般の演算ではラン数が列の長さに達することがあり、全追加の最悪時間は $O(N^2)$。

@@ -3,6 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/convolution/EvenModXorConvolution.hpp
+    title: "2 \u306E\u51AA\u3092\u6CD5\u3068\u3059\u308B XOR \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: tests/daily_dyadic_field_and_cover.cpp
+    title: tests/daily_dyadic_field_and_cover.cpp
+  - icon: ':warning:'
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
   _extendedVerifiedWith:
@@ -57,6 +63,8 @@ data:
   isVerificationFile: false
   path: daily/convolution/WalshHadamard.hpp
   requiredBy:
+  - daily/convolution/EvenModXorConvolution.hpp
+  - tests/daily_dyadic_field_and_cover.cpp
   - tests/daily_math_complements.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_ALL_AC

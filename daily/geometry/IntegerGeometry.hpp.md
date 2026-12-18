@@ -22,6 +22,10 @@ data:
     title: "\u6298\u308C\u7DDA\u306E\u96E2\u6563\u30D5\u30EC\u30B7\u30A7\u8DDD\u96E2\
       \u3068\u5BFE\u5FDC"
   - icon: ':warning:'
+    path: daily/geometry/DiskRangeAddPoints.hpp
+    title: "\u56FA\u5B9A\u70B9\u96C6\u5408\u3078\u306E\u5186\u677F\u4E00\u62EC\u52A0\
+      \u7B97"
+  - icon: ':warning:'
     path: daily/geometry/FixedRadiusDisk.hpp
     title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E\
       \u6700\u5927\u500B\u6570"
@@ -99,11 +103,18 @@ data:
     title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u5168\u65B9\u5411\u306E\u6B63\
       \u65B9\u5F62\u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/geometry/TriangleAngleProfile.hpp
+    title: "\u92ED\u89D2\u30FB\u76F4\u89D2\u30FB\u920D\u89D2\u4E09\u89D2\u5F62\u306E\
+      \u500B\u6570"
+  - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
   - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
+  - icon: ':warning:'
+    path: tests/daily_disk_range_add_points.cpp
+    title: tests/daily_disk_range_add_points.cpp
   - icon: ':warning:'
     path: tests/daily_geometric_search.cpp
     title: tests/daily_geometric_search.cpp
@@ -137,6 +148,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_sweep_and_contours.cpp
     title: tests/daily_sweep_and_contours.cpp
+  - icon: ':warning:'
+    path: tests/daily_triangle_angle_profile.cpp
+    title: tests/daily_triangle_angle_profile.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
@@ -205,10 +219,12 @@ data:
   - daily/geometry/MonotonePolygonIndex.hpp
   - daily/geometry/ManhattanNearest.hpp
   - daily/geometry/ConvexMaxTriangle.hpp
+  - daily/geometry/DiskRangeAddPoints.hpp
   - daily/geometry/ConvexHull.hpp
   - daily/geometry/DiscreteFrechet.hpp
   - daily/geometry/PolygonVisibilityPath.hpp
   - daily/geometry/ConvexEnclosingStrip.hpp
+  - daily/geometry/TriangleAngleProfile.hpp
   - daily/geometry/GridNeighborhood.hpp
   - daily/geometry/PolygonClosestPair.hpp
   - daily/geometry/SegmentIntersectionSweep.hpp
@@ -225,7 +241,9 @@ data:
   - tests/daily_geometry_basics.cpp
   - tests/daily_mesh_and_incidence.cpp
   - tests/daily_curve_and_box.cpp
+  - tests/daily_disk_range_add_points.cpp
   - tests/daily_convex_and_boundary.cpp
+  - tests/daily_triangle_angle_profile.cpp
   - tests/daily_sweep_and_contours.cpp
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_regions_and_alignment.cpp

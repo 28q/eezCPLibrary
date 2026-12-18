@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/LongestMonotoneSubsequenceCount.hpp
+    title: "\u6700\u9577\u5358\u8ABF\u90E8\u5206\u5217\u306E\u9577\u3055\u3068\u500B\
+      \u6570"
+  - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
+  - icon: ':warning:'
+    path: tests/daily_temporal_and_subarray_order.cpp
+    title: tests/daily_temporal_and_subarray_order.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
@@ -66,7 +73,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestIncreasingSubsequence.hpp
   requiredBy:
+  - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   - tests/daily_sequence.cpp
+  - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

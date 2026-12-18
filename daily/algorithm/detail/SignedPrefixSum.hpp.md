@@ -7,6 +7,10 @@ data:
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
   - icon: ':warning:'
+    path: daily/algorithm/TopKSubarraySums.hpp
+    title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\u914D\
+      \u5217\u3068\u7AEF\u70B9"
+  - icon: ':warning:'
     path: daily/dp/IntervalSumPartitionCount.hpp
     title: "\u5404\u533A\u9593\u306E\u548C\u306B\u7BC4\u56F2\u6761\u4EF6\u304C\u3042\
       \u308B\u5206\u5272\u306E\u6570"
@@ -17,6 +21,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_signed_sequence_dp.cpp
     title: tests/daily_signed_sequence_dp.cpp
+  - icon: ':warning:'
+    path: tests/daily_temporal_and_subarray_order.cpp
+    title: tests/daily_temporal_and_subarray_order.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -59,9 +66,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
+  - daily/algorithm/TopKSubarraySums.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/optimization/BoundedLengthMaxSubarray.hpp
   - daily/dp/IntervalSumPartitionCount.hpp
+  - tests/daily_temporal_and_subarray_order.cpp
   - tests/daily_signed_sequence_dp.cpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS

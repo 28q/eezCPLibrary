@@ -15,7 +15,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/KCoreDecomposition.hpp
     title: "k-core \u3068\u9000\u5316\u9806\u5E8F"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':heavy_check_mark:'
