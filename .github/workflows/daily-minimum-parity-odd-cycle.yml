@@ -1,0 +1,30 @@
+name: Daily minimum parity odd cycle
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/MinimumParityOddCycle.hpp'
+      - 'docs/graph/MinimumParityOddCycle.md'
+      - 'tests/daily_minimum_parity_odd_cycle.cpp'
+      - '.github/workflows/daily-minimum-parity-odd-cycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_minimum_parity_odd_cycle.cpp -o /tmp/minimum-parity-odd-cycle
+          /tmp/minimum-parity-odd-cycle
+          printf '#include "daily/graph/MinimumParityOddCycle.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/MinimumParityOddCycle.md >/tmp/minimum-parity-odd-cycle-example.cpp
+          $CXX $FLAGS -I. /tmp/minimum-parity-odd-cycle-example.cpp -o /tmp/minimum-parity-odd-cycle-example
+          /tmp/minimum-parity-odd-cycle-example

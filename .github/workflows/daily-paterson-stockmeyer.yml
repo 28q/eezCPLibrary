@@ -1,0 +1,34 @@
+name: Daily Paterson–Stockmeyer evaluation
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-paterson-stockmeyer.yml'
+      - 'daily/linear-algebra/PatersonStockmeyer.hpp'
+      - 'daily/math/IntegerKthRoot.hpp'
+      - 'docs/linear-algebra/PatersonStockmeyer.md'
+      - 'tests/daily_paterson_stockmeyer.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Matrix Horner oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_paterson_stockmeyer.cpp -o /tmp/paterson-oracle
+          /tmp/paterson-oracle
+          printf '#include "daily/linear-algebra/PatersonStockmeyer.hpp"\nint main(){}\n' >/tmp/paterson-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/paterson-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/linear-algebra/PatersonStockmeyer.md | sed '1d;$d' > /tmp/paterson-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/paterson-example.cpp -o /tmp/paterson-example
+          /tmp/paterson-example
