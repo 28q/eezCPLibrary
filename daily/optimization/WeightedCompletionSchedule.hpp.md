@@ -91,12 +91,14 @@ title: "\u91CD\u307F\u4ED8\u304D\u5B8C\u4E86\u6642\u523B\u306E\u7DCF\u548C\u3092
 ## API
 
 - `weighted_completion_schedule(jobs)`：各仕事は `WeightedCompletionJob{duration,weight}`。
-- `cost` は最小値、`order` は実施順の元の仕事番号、`completion[i]` は元の仕事 $i$ の完了時刻。
+- `cost` は最小値、`order` は実施順の元の0始まりの仕事番号、`completion[i]` は元の仕事 $i$ の完了時刻。
 - 時刻 $0$ から全仕事が開始可能。仕事の中断なし。処理時間・重みは非負。
 
 ## 制約（適用条件）
 
-- 処理時間と重みは符号付き64ビット、完了時刻と最小値は符号なし64ビットに収まること。
-- 処理時間と重みの比で順序を決め、浮動小数点は使わない。仕事数 $N$ と倍率上限 $C$ で時間 $O(N\log(N+1)\log(C+2))$、空間 $O(N)$。
+- 処理時間と重みは `int64_t` で、負なら `std::invalid_argument`。
+  完了時刻や最小目的値が `uint64_t` を超える場合は `std::overflow_error`。重みがすべて0でも、完了時刻の範囲検査は行う。
+- 正の重みの仕事を処理時間÷重みの昇順に並べ、重み0の仕事は後ろに置く。同率の仕事は元の入力順。
+  比を整数演算だけで比較する。仕事数 $N$ と入力された処理時間・重みの最大値 $C$ で時間 $O(N\log(N+1)\log(C+2))$、空間 $O(N)$。
 
 検索例：重み付き平均完了時刻の最小化、Smith則、weighted sum of completion times.

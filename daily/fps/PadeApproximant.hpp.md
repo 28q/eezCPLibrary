@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_pade_approximant.cpp
     title: tests/daily_pade_approximant.cpp
+  - icon: ':warning:'
+    path: tests/daily_rational64.cpp
+    title: tests/daily_rational64.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -67,6 +70,7 @@ data:
   isVerificationFile: false
   path: daily/fps/PadeApproximant.hpp
   requiredBy:
+  - tests/daily_rational64.cpp
   - tests/daily_pade_approximant.cpp
   timestamp: '2026-12-19 04:31:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS

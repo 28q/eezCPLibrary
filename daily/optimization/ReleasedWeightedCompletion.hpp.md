@@ -96,11 +96,13 @@ title: "\u958B\u59CB\u53EF\u80FD\u6642\u523B\u4ED8\u304D\u306E\u91CD\u307F\u4ED8
 ## API
 
 - `released_weighted_completion(jobs)`：各仕事は `ReleasedCompletionJob{release,duration,weight}` で指定する。
-- `cost` は最小値、`order` は実施順の元の仕事番号、`completion[i]` は元の仕事 $i$ の完了時刻。決まった順序の仕事は開始可能になり次第行うが、最適解では後から解禁される仕事を待つ場合もある。
+- `cost` は最小値、`order` は実施順の元の0始まりの仕事番号、`completion[i]` は元の仕事 $i$ の完了時刻。決まった順序の仕事は開始可能になり次第行うが、最適解では後から解禁される仕事を待つ場合もある。
 
 ## 制約（適用条件）
 
-- $N\leq14$。全時刻と重みは符号なし64ビット。最大解禁時刻と処理時間総和の和、および最小目的値が範囲内であること。
+- $N>14$ は `std::length_error`。全時刻と重みは `uint64_t`。
+  最大解禁時刻と処理時間総和の和が範囲外なら、実際の最適順で各時刻が収まる場合でも `std::overflow_error`。
+  この時刻検査を通れば、目的値が範囲外になる候補順は除外する。最適目的値も範囲外なら `std::overflow_error`。
 - 処理済み集合ごとに完了時刻と費用の非劣状態を保持する。試した遷移数 $T$ で時間 $O(2^N+T\log(T+2))$、空間 $O(2^N+T)$。最悪では順列数規模になる。
 
 検索例：リリース時刻付き単一機械の重み付き完了時刻、順列DP、released single machine weighted completion time.

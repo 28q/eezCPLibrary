@@ -134,11 +134,11 @@ title: "\u90E8\u5206\u6728\u306E\u8272\u306E\u51FA\u73FE\u983B\u5EA6\u3092\u4E00
 ## API
 
 `offline_subtree_color_statistics(parent, colors, queries, less)`。質問型は `SubtreeColorQuery{vertex,threshold}`。結果は入力順で、`at_least_threshold`（しきい値以上の色数）、`distinct`（全色数）、`max_frequency`（最頻出回数。色自体は返しません）。
-しきい値が部分木の大きさを超えても有効で、`at_least_threshold` だけが $0$ になります。
+しきい値が部分木の大きさを超えても有効で、`at_least_threshold` だけが $0$ になる。循環する親配列や色との長さ不一致は `std::invalid_argument`、範囲外の親・照会頂点や正でないしきい値は `std::out_of_range`。
 
 ## 計算量
 
-時間 $O(N\log(N+2)+Q)$、領域 $O(N+Q)$。DSU on tree で重い子の頻度表を残す。色の頻度を 1 増減しても変化するしきい値は一つだけなので、更新と回答は定数時間。
+頂点数を $N$、照会数を $Q$ とすると、非空の森では時間 $O(N\log(N+1)+Q)$、領域 $O(N+Q)$。照会がなくても森と色を前処理する。空の森には有効な照会がなく、照会も空なら定数時間。DSU on tree で重い子の頻度表を残す。色の頻度を 1 増減しても変化するしきい値は一つだけなので、更新と回答は定数時間。
 
 ```cpp
 #include "daily/tree/OfflineSubtreeColorStatistics.hpp"

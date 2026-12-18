@@ -52,9 +52,9 @@ data:
   isVerificationFile: false
   path: daily/dp/DivideConquerDP.hpp
   requiredBy:
+  - daily/optimization/WeightedLineKMedian.hpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_dp_optimization.cpp
-  - daily/optimization/WeightedLineKMedian.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

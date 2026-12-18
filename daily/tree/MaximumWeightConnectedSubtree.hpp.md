@@ -160,8 +160,8 @@ title: "\u91CD\u307F\u4ED8\u304D\u68EE\u306E\u6700\u5927\u9023\u7D50\u90E8\u5206
 
 - `MaximumWeightConnectedSubtree(vertex_scores,edges)`: 無向森を入力する。`ConnectedSubtreeEdge{u,v,score}` は辺の得点。
 - `maximum()` は空でない連結部分木の最大得点（空の森なら `nullopt`）。`through_vertex(v)`、`through_edge(id)` は指定要素を必須とした最大得点。
-- `recover_maximum()`、`recover_vertex(v)`、`recover_edge(id)` は対応する頂点集合と入力順の辺 ID を復元する。得点 0 の任意の枝は復元では省く。
-- 負の得点も使える。頂点・辺すべての得点の絶対値の合計は `LLONG_MAX` 以下。
+- `recover_maximum()`、`recover_vertex(v)`、`recover_edge(id)` は対応する `score,vertices,edge_ids` を返す。辺 ID は $0$ 始まりの入力番号で、結果の並びは昇順とは限らない。累積寄与が 0 の任意の枝は省くが、必須指定した辺は得点に関係なく含む。空の森の `recover_maximum()` は `nullopt`。
+- 負の得点も使える。頂点・辺すべての得点の絶対値の合計は `LLONG_MAX` 以下（超過は `std::overflow_error`）。閉路を持つ入力（自己ループ・平行辺を含む）、範囲外の頂点や辺 ID は例外。
 
 ## 計算量
 

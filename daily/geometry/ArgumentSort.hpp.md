@@ -54,11 +54,11 @@ data:
   isVerificationFile: false
   path: daily/geometry/ArgumentSort.hpp
   requiredBy:
-  - tests/daily_polar_sector_index.cpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_triangle_point_containment_counts.cpp
   - daily/geometry/TrianglePointContainmentCounts.hpp
   - daily/geometry/PolarSectorIndex.hpp
+  - tests/daily_polar_sector_index.cpp
+  - tests/daily_triangle_point_containment_counts.cpp
+  - tests/daily_spatial_tools.cpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -68,8 +68,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/IntervalSet.hpp
   requiredBy:
-  - tests/daily_range_queries_and_sets.cpp
   - daily/data-structure/MexSet.hpp
+  - tests/daily_range_queries_and_sets.cpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -105,12 +105,15 @@ title: "K\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5927\u88AB\u8986"
 
 ## API
 
-- `max_coverage_by_intervals(weights, intervals, k)`：候補は半開区間 `{l,r}`。 `weight` が最適値、`indices` が選んだ元の候補番号。
-- 重なる位置の重みは一度だけ足す。空区間は無視する。
+- `max_coverage_by_intervals(weights, intervals, k)`：候補は半開区間 `{l,r}`。 `weight` が最適値、`indices` が選んだ元の0始まりの候補番号。
+- 重なる位置の重みは一度だけ足す。空区間は無視するが、各候補について $0\le l\le r\le N$ を検査し、違反すると `std::out_of_range`。
+  高々 $K$ 個なので、最大被覆重みが0なら空選択を返す。
 
 ## 制約（適用条件）
 
-- 全位置の重みの合計は符号なし64ビットに収まること。重みが負では包含区間を除外できないため適用不可。
-- 列長 $N$、候補数 $M$、$K'=\min(K,M)$ として時間 $O(N+M\log(M+1)+K'M)$、空間 $O(N+M+K'M)$。
+- 重みは `uint64_t`。候補が残っていて $K>0$ の場合は、全位置の重みの合計が `uint64_t` を超えると `std::overflow_error`。
+  $K=0$ でも候補は検査するが、重みの和は計算しない。重みが負では包含区間を除外できないため適用不可。
+- 列長 $N$、候補数 $M$、空区間と他の区間に含まれる候補を除いた後の件数 $R$、$K'=\min(K,R)$ として、
+  時間 $O(N+M\log(M+1)+K'R)$、空間 $O(N+M+K'R)$。
 
 検索例：重なってもよい区間をK個選ぶ、和集合の重みを最大化、maximum weighted interval coverage.

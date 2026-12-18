@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/OfflineSubarrayAggregateBands.hpp
+    title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
+      \u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: tests/daily_offline_subarray_aggregate_bands.cpp
+    title: tests/daily_offline_subarray_aggregate_bands.cpp
+  - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
   _extendedVerifiedWith: []
@@ -58,6 +65,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubarrayFoldRuns.hpp
   requiredBy:
+  - daily/algorithm/OfflineSubarrayAggregateBands.hpp
+  - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-19 03:12:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -89,12 +89,13 @@ title: "\u91CD\u307F\u306E\u5927\u304D\u3044\u9806\u306B\u5217\u6319\u3059\u308B
 
 ## API
 
-- `k_best_interval_schedules(intervals,k)`：各区間は `RankedScheduleInterval{start,end,weight}`。結果は総重み `weight` と実施順の元の区間番号 `indices`。
-- 区間は非空半開区間。接点だけを共有してもよい。空の選択も候補に含め、入力番号の集合が違えば別に数える。同点の順序は問わない。
+- `k_best_interval_schedules(intervals,k)`：各区間は `RankedScheduleInterval{start,end,weight}`。結果は総重み `weight` と実施順の元の0始まりの区間番号 `indices`。
+- 区間は非空半開区間。接点だけを共有してもよい。空の選択も候補に含め、入力番号の集合が違えば別に数える。同点の順序は未規定。入力が空で $K>0$ なら、総重み0の空スケジュール1件だけを返す。
 
 ## 制約（適用条件）
 
-- 時刻・重みは符号付き64ビット。探索中の総重みが範囲外なら例外。
+- 時刻・重みは `int64_t`。$K=0$ なら区間を検査せず空の結果を返す。$K>0$ で端点が $l\ge r$ なら `std::invalid_argument`。
+  上位を選ぶ比較中に計算した総重みが範囲外なら `std::overflow_error`。実際に返る解の重みだけが範囲内でも十分とは限らない。
 - 区間数 $N$、出力される添字数の総和 $L$ として、時間 $O(N\log(N+1)+KN+L)$、出力以外の空間 $O((K+1)N)$。
 
 検索例：重ならない区間の上位Kスケジュール、次善の区間選択、k-best weighted interval schedules.

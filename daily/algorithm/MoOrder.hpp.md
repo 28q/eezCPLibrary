@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
+    title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u5168\u30DA\u30A2\u7D76\
+      \u5BFE\u5DEE\u30FB\u4E2D\u592E\u5024"
+  - icon: ':warning:'
     path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
     title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
       \u5206\u5E03"
@@ -19,6 +23,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
+  - icon: ':warning:'
+    path: tests/daily_offline_range_absolute_differences.cpp
+    title: tests/daily_offline_range_absolute_differences.cpp
   - icon: ':warning:'
     path: tests/daily_offline_range_frequency_profile.cpp
     title: tests/daily_offline_range_frequency_profile.cpp
@@ -77,13 +84,15 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
+  - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  - daily/data-structure/OfflineRangeMinGap.hpp
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_allocation_and_retro.cpp
+  - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_partition_and_order.cpp
-  - daily/data-structure/OfflineRangeMinGap.hpp
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

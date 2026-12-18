@@ -168,7 +168,9 @@ title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A
   \u5F0F\u88DC\u9593"
 ---
 
-多項式を `a, a*r, a*r^2, ...` の点列で評価し、逆にその点列での値から係数を復元します。
+## 問題
+
+多項式と等比数列 $a,ar,ar^2,\ldots$ に対して各点の値を求める。逆に、各点での値に対して多項式の係数を復元する。
 係数は定数項から始まる昇順です。一般の多点評価と異なり、点列の等比性を使って畳み込みだけに帰着します。
 
 ## API
@@ -182,11 +184,13 @@ title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A
 - `geometric_evaluate<T>(coefficients, a, r, count, zero, one, convolve, inverse)`：
   点の順に count 個の評価値を返します。空の係数列はゼロ多項式です。
   r は原則として単元ですが、r=0・r=1・a=0・評価点が高々1個・定数多項式の場合は逆元不要です。
+  r=0 では、最初は `a`、それ以降は0で評価します。評価では点の重複は問題ありません。
 - `geometric_interpolate<T>(values, a, r, zero, one, convolve, inverse)`：
   n 個の評価値から次数 n 未満の多項式を復元し、n 個の係数を返します。
   n≥2 では a が単元であり、通常は r と全ての `1-r^j`（`1 <= j < n`）も単元である必要があります。
   例外として r=0、n=2 は有効です。n=0,1 では逆元は不要です。
-  必要な逆元が存在しない場合や畳み込みの戻り長が違う場合は `std::invalid_argument` を送出します。
+  どちらの関数も、逆元のコールバックが必要な値に `nullopt` を返すか、畳み込みの戻り長が違えば `std::invalid_argument`。
+  畳み込みサイズの計算が表現範囲を超えると `std::length_error`。
 
 ```cpp
 #include "daily/convolution/ntt998.hpp"

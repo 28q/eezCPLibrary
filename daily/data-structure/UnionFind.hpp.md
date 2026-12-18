@@ -41,11 +41,18 @@ data:
     title: "\u8F9E\u66F8\u306E\u5404\u8A9E\u3068\u306E\u6700\u9577\u63A5\u5C3E\u8F9E\
       \u30FB\u63A5\u982D\u8F9E\u91CD\u306A\u308A"
   - icon: ':warning:'
+    path: daily/tree/EqualDistanceTreeVertices.hpp
+    title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042\
+      \u308B\u9802\u70B9 (EqualDistanceTreeVertices)"
+  - icon: ':warning:'
     path: data-structure/UnionFind.hpp
     title: data-structure/UnionFind.hpp
   - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
+  - icon: ':warning:'
+    path: tests/daily_equal_distance_tree_vertices.cpp
+    title: tests/daily_equal_distance_tree_vertices.cpp
   - icon: ':warning:'
     path: tests/daily_exact_color_spanning_forest.cpp
     title: tests/daily_exact_color_spanning_forest.cpp
@@ -153,37 +160,39 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - tests/daily_small_terminal_steiner_forest.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_minimum_cycle_basis.cpp
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_text_cover_and_fuzzy.cpp
-  - tests/daily_suffix_prefix_overlap_index.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_exact_color_spanning_forest.cpp
-  - tests/daily_graph_constrained_spanning.cpp
-  - tests/daily_palindrome_radii_reconstruction.cpp
-  - tests/daily.cpp
   - data-structure/UnionFind.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/DiskUnionMeasure.hpp
-  - daily/graph/KBestSpanningTrees.hpp
   - daily/graph/ExactColorSpanningForest.hpp
-  - daily/graph/KruskalForest.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   - daily/graph/SmallTerminalSteinerForest.hpp
   - daily/graph/MinimumCycleBasis.hpp
-  - daily/string/PalindromeRadiiReconstruction.hpp
-  - daily/string/SuffixPrefixOverlapIndex.hpp
+  - daily/graph/KruskalForest.hpp
+  - daily/graph/KBestSpanningTrees.hpp
   - daily/string/RepeatedSubstringProfile.hpp
+  - daily/string/SuffixPrefixOverlapIndex.hpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/daily_minimum_cycle_basis.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/daily_small_terminal_steiner_forest.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/daily_suffix_prefix_overlap_index.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_exact_color_spanning_forest.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
+  - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document
 title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\u6210\

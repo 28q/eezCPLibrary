@@ -161,10 +161,10 @@ title: "\u958B\u59CB\u4F4D\u7F6E\u306B\u8CBB\u7528\u304C\u3042\u308B\u56DE\u6587
 
 ## API
 
-- `eez::daily::weighted_palindrome_partition(text,start_cost)`：文字列と、同じ長さの `span<const optional<int64_t>>` を渡す。
+- `eez::daily::weighted_palindrome_partition(text,start_cost)`：ASCIIの `a` から `z` だけの `string_view` と、同じ長さの `span<const optional<int64_t>>` を渡す。
 - `start_cost[i]` は区間の左端が $i$ のときの費用。`nullopt` はその位置からの区間開始を禁止する。先頭0も費用に含み、末尾 $N$ は費用を持たない。
 - 解があれば `WeightedPalindromePartition{cost,boundaries}`。境界列は0と $N$ を含む昇順で、隣り合う境界から半開区間を得る。解がなければ `nullopt`。空列は費用0、境界は0のみ。
-- 費用は $[-10^{12},10^{12}]$。文字種・費用・配列長が不正なら `invalid_argument`、文字列長が $9\times10^6$ を超えると `length_error`。
+- 負の費用も許す。先頭の開始を禁止すると、空でない文字列に解はない。費用は $[-10^{12},10^{12}]$。文字種・費用・配列長が不正なら `invalid_argument`、文字列長が $9\times10^6$ を超えると `length_error`。
 
 ~~~cpp
 #include "daily/string/WeightedPalindromePartition.hpp"

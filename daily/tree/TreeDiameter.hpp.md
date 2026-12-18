@@ -11,6 +11,14 @@ data:
     title: "\u6709\u52B9\u306A\u9802\u70B9\u96C6\u5408\u306E\u6728\u4E0A\u76F4\u5F84\
       \ (ActiveTreeDiameter)"
   - icon: ':warning:'
+    path: daily/tree/DynamicTreeTransport.hpp
+    title: "\u4F9B\u7D66\u91CF\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\
+      \u5C0F\u8F38\u9001\u8CBB (DynamicTreeTransport)"
+  - icon: ':warning:'
+    path: daily/tree/EqualDistanceTreeVertices.hpp
+    title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042\
+      \u308B\u9802\u70B9 (EqualDistanceTreeVertices)"
+  - icon: ':warning:'
     path: daily/tree/SignedMaximumTreePath.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
       \ (SignedMaximumTreePath)"
@@ -25,6 +33,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_active_tree_diameter.cpp
     title: tests/daily_active_tree_diameter.cpp
+  - icon: ':warning:'
+    path: tests/daily_dynamic_tree_transport.cpp
+    title: tests/daily_dynamic_tree_transport.cpp
+  - icon: ':warning:'
+    path: tests/daily_equal_distance_tree_vertices.cpp
+    title: tests/daily_equal_distance_tree_vertices.cpp
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
@@ -116,22 +130,26 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_unicyclic_graph_diameter.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_tree_edge_cut_metrics.cpp
-  - tests/daily_graph_constrained_spanning.cpp
-  - tests/daily_active_tree_diameter.cpp
-  - daily/tree/TreeDiameterPartition.hpp
   - daily/tree/SignedMaximumTreePath.hpp
-  - daily/tree/ActiveTreeDiameter.hpp
+  - daily/tree/TreeDiameterPartition.hpp
+  - daily/tree/DynamicTreeTransport.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/tree/TreeEdgeCutMetrics.hpp
+  - daily/tree/ActiveTreeDiameter.hpp
   - daily/graph/UnicyclicGraphDiameter.hpp
+  - tests/daily_unicyclic_graph_diameter.cpp
+  - tests/daily_tree_edge_cut_metrics.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/daily_dynamic_tree_transport.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_active_tree_diameter.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
   - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
+  - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
 documentation_of: daily/tree/TreeDiameter.hpp
 layout: document
 title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\u96E2"

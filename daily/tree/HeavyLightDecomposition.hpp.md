@@ -25,9 +25,21 @@ data:
     title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
       \u307F\u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
   - icon: ':warning:'
+    path: daily/tree/DynamicTreeTransport.hpp
+    title: "\u4F9B\u7D66\u91CF\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\
+      \u5C0F\u8F38\u9001\u8CBB (DynamicTreeTransport)"
+  - icon: ':warning:'
+    path: daily/tree/EqualDistanceTreeVertices.hpp
+    title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042\
+      \u308B\u9802\u70B9 (EqualDistanceTreeVertices)"
+  - icon: ':warning:'
     path: daily/tree/IncreasingTreeLabelings.hpp
     title: "\u5168\u3066\u306E\u6839\u3067\u306E\u5358\u8ABF\u5897\u52A0\u30E9\u30D9\
       \u30EB\u4ED8\u3051\u6570 (IncreasingTreeLabelings)"
+  - icon: ':warning:'
+    path: daily/tree/OfflineDynamicTreePathKth.hpp
+    title: "\u9802\u70B9\u5024\u306E\u66F4\u65B0\u3092\u542B\u3080\u6728\u30D1\u30B9\
+      \u306E\u7B2C K \u8981\u7D20 (OfflineDynamicTreePathKth)"
   - icon: ':warning:'
     path: daily/tree/StaticTreePathXorBasis.hpp
     title: "\u6728\u306E\u30D1\u30B9\u4E0A\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\
@@ -56,8 +68,17 @@ data:
     path: tests/daily_dynamic_tree_median.cpp
     title: tests/daily_dynamic_tree_median.cpp
   - icon: ':warning:'
+    path: tests/daily_dynamic_tree_transport.cpp
+    title: tests/daily_dynamic_tree_transport.cpp
+  - icon: ':warning:'
+    path: tests/daily_equal_distance_tree_vertices.cpp
+    title: tests/daily_equal_distance_tree_vertices.cpp
+  - icon: ':warning:'
     path: tests/daily_increasing_tree_labelings.cpp
     title: tests/daily_increasing_tree_labelings.cpp
+  - icon: ':warning:'
+    path: tests/daily_offline_dynamic_tree_path_kth.cpp
+    title: tests/daily_offline_dynamic_tree_path_kth.cpp
   - icon: ':warning:'
     path: tests/daily_static_tree_path_xor_basis.cpp
     title: tests/daily_static_tree_path_xor_basis.cpp
@@ -241,33 +262,39 @@ data:
   isVerificationFile: false
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
-  - tests/daily_dynamic_tree_median.cpp
-  - tests/spanning_forest_sensitivity.cpp
-  - tests/virtual_forest.cpp
-  - tests/directed_vertex_failure_scc.cpp
-  - tests/heavy_light_decomposition.cpp
-  - tests/cactus_path_fold.cpp
-  - tests/daily_dynamic_tree_independent_set.cpp
-  - tests/daily_active_tree_diameter.cpp
-  - tests/daily_increasing_tree_labelings.cpp
-  - tests/tree_path_coverage_index.cpp
-  - tests/daily_structured_graph.cpp
-  - tests/daily_static_tree_path_xor_basis.cpp
-  - verify/custom/virtual_forest.cpp
-  - verify/custom/directed_vertex_failure_scc.cpp
-  - verify/custom/cactus_path_fold.cpp
-  - verify/custom/tree_path_coverage_index.cpp
+  - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/VirtualForest.hpp
-  - daily/tree/DynamicTreeIndependentSet.hpp
-  - daily/tree/ActiveTreeDiameter.hpp
-  - daily/tree/TreePathCoverageIndex.hpp
-  - daily/tree/IncreasingTreeLabelings.hpp
   - daily/tree/TreePathDifference.hpp
   - daily/tree/StaticTreePathXorBasis.hpp
-  - daily/tree/DynamicTreeMedian.hpp
-  - daily/graph/CactusPathFold.hpp
+  - daily/tree/DynamicTreeIndependentSet.hpp
+  - daily/tree/IncreasingTreeLabelings.hpp
+  - daily/tree/TreePathCoverageIndex.hpp
+  - daily/tree/DynamicTreeTransport.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/tree/ActiveTreeDiameter.hpp
+  - daily/tree/OfflineDynamicTreePathKth.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
+  - daily/graph/CactusPathFold.hpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/virtual_forest.cpp
+  - tests/heavy_light_decomposition.cpp
+  - tests/daily_dynamic_tree_median.cpp
+  - tests/directed_vertex_failure_scc.cpp
+  - tests/daily_offline_dynamic_tree_path_kth.cpp
+  - tests/tree_path_coverage_index.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/daily_dynamic_tree_transport.cpp
+  - tests/daily_increasing_tree_labelings.cpp
+  - tests/virtual_forest.cpp
+  - tests/daily_dynamic_tree_independent_set.cpp
+  - tests/daily_static_tree_path_xor_basis.cpp
+  - tests/spanning_forest_sensitivity.cpp
+  - tests/daily_active_tree_diameter.cpp
+  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

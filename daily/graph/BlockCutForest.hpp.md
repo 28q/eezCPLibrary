@@ -177,13 +177,13 @@ data:
   isVerificationFile: false
   path: daily/graph/BlockCutForest.hpp
   requiredBy:
-  - tests/block_cut_forest.cpp
-  - tests/cactus_path_fold.cpp
-  - tests/cactus_convex_flow.cpp
-  - verify/custom/cactus_path_fold.cpp
-  - verify/custom/cactus_convex_flow.cpp
   - daily/graph/CactusPathFold.hpp
   - daily/graph/CactusConvexFlow.hpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/cactus_convex_flow.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/block_cut_forest.cpp
+  - tests/cactus_convex_flow.cpp
   timestamp: '2026-12-16 01:29:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -204,15 +204,15 @@ title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u980
 辺数は `int` に収まる必要があります。末端の頂点番号が範囲外なら `std::out_of_range`、
 負の頂点数や自己ループは `std::invalid_argument` です。
 
-- `blocks()`：二重連結成分ごとの頂点列。列の順は未規定です。
-- `edge_blocks()`：入力した各辺に対して、その辺が含まれる成分の添字を返します。
+- `blocks()`：二重連結成分ごとの頂点列。頂点列の順や成分の並びは未規定。内部の列への読み取り専用参照を返す。
+- `edge_blocks()`：入力した各辺に対して、その辺が含まれる `blocks()` の添字を返す。辺の入力順に対応する内部配列への読み取り専用参照。
 - `incidence_edges()`：元の頂点 $v$ と、それを含む成分 $i$ を `(v,n+i)` で結んだ森の辺列です。
   関節点だけでなく、元グラフのすべての頂点を含む形式です。
 - `components()`：構築したグラフ全体の連結成分数。
 - `is_articulation(v)`：頂点 v の削除で連結成分数が増えるかを返します。
 - `components_without(v)`：頂点 v と接続辺を除いた残りのグラフ全体の連結成分数。
 - `connected_without(u, v, removed)`：指定の1頂点を除いた場合の u と v の連結性。
-  照会は毎回元のグラフから独立に行います。u または v が削除点なら false です。
+  照会は毎回元のグラフから独立に行います。u または v が削除点なら `false`。$u=v$ で削除対象でなければ `true`。三つの頂点を事前に検査するため範囲外は `std::out_of_range`。
 
 ```cpp
 #include "daily/graph/BlockCutForest.hpp"
@@ -235,7 +235,7 @@ int main() {
 
 前処理時間・領域は $O(N+M)$。DFS は再帰を使いません。
 `components()`、`is_articulation`、`components_without` は $O(1)$。`incidence_edges()` は $O(N+M)$。
-`connected_without` は削除点 $x$ の次数を $d_x$ として $O(\log(d_x+2))$。
+`connected_without` は削除点 $x$ の切断される DFS 子部分木の数を $S_x$ として $O(1+\log(S_x+1))$。異なる元成分の頂点対、端点自体の削除、削除点が別成分の場合は定数時間。
 `low[child] >= tin[x]` を満たす子の DFS 部分木は、x の削除でそれぞれ別の成分になります。
 部分木の区間を二分探索し、区間外の頂点は同じ残り側として判定します。
 

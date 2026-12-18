@@ -109,9 +109,9 @@ title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
 
 ## API
 
-- `binomial_prefix_queries(queries,p)`：クエリは `pair<uint32_t,uint32_t>` の配列。元の順序で答えを返す。
-- $p$ は32ビット素数、すべての $n$ は $p$ 未満。$k\ge n$ も許す。$p=2$ にも対応する。
-- すべての照会を先に渡すオフライン処理。
+- `binomial_prefix_queries(queries,p)`：クエリは `span<const pair<uint32_t,uint32_t>>`。答えは元の順序の `vector<uint32_t>`。
+- $p$ は32ビット素数、すべての $n$ は $p$ 未満。$k\ge n$ も許す。$p=2$ にも対応する。素数でない法や $n\ge p$ は `std::invalid_argument`。空のクエリ列でも法を検査する。
+- すべての照会を先に渡すオフライン処理。階乗と逆階乗の表を最大の $n$ まで確保するので、32ビットの法でも大きい $n$ ではメモリに注意。
 
 ## 計算量
 
