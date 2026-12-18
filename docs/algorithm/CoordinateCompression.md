@@ -1,0 +1,36 @@
+---
+title: 座標圧縮と境界の検索
+documentation_of: ../../daily/algorithm/CoordinateCompression.hpp
+---
+
+## API
+
+名前空間は `eez::daily`。
+
+- `CoordinateCompression<T,Less> c(keys, less={})`：登録値を比較関数の順に整列し、比較上同値なら一つにまとめる。元の列は変更しない。
+- `c.size()` は異なる値の数 $K$。`c.values()[i]` は順位 $i$ の代表値。添字は $0\le i<K$。
+- `c.lower(x)` / `c.upper(x)` は $x$ と同値な登録値の範囲 $[l,r)$ の両端。未登録なら $l=r$。たとえば閉区間 $[a,b]$ の座標は昇順辞書で $[c.lower(a),c.upper(b))$ に対応する。
+- `c.contains(x)` は登録の有無。`c.rank(x)` は登録値の順位、`c.encode(a)` は順位の列。未登録値を変換すると `std::out_of_range`。
+- 比較は狭義弱順序。比較上同値な複数の異なるオブジェクトがあれば、どれが代表になるかは未規定。座標間の実距離は保存しない。
+
+~~~cpp
+#include "daily/algorithm/CoordinateCompression.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+int main() {
+    using namespace eez::daily;
+    std::vector<int> a{40,10,40,20};
+    CoordinateCompression c(a);
+    assert((c.encode(a)==std::vector<std::size_t>{2,0,2,1}));
+    assert(c.lower(15)==1 && c.upper(40)==3 && c.values()[1]==20);
+}
+~~~
+
+## 計算量
+
+入力数 $N$、異なる値の数 $K$。構築はソートと重複除去で $O(N\log N)$。順位・境界・存在判定は二分探索で $O(\log K)$（空辞書は定数時間）。長さ $M$ の列の変換は $O(M\log K)$、逆引きは $O(1)$。辞書は構築時に確保した $O(N)$ の領域を保持しうる。
+
+## 検証
+
+3 種類の値からなる長さ 0〜8 の全列について、昇順・降順の集合との順位・境界・逆引きを照合した。
