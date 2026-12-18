@@ -7565,5 +7565,345 @@
         "tex": "O(K+1)"
       }
     ]
+  },
+  "daily/data-structure/IntervalAssignMap.hpp": {
+    "problem": "整数座標の区間に値を代入し、点の値や隣接位置で値が変わる座標を求める。",
+    "how": "assign(l,r,value) で上書きし、get と changes で点の値や変化点を取得する。",
+    "cost": "更新 O(log(M+1)+K)、照会 O(log(M+1))",
+    "tags": "interval map assign range piecewise constant change points 区間代入 区間マップ 変化点",
+    "statement": "整数座標の区間に値を代入し、点の値や隣接位置で値が変わる座標を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(log(M+1)+K)",
+        "tex": "O(\\log(M+1)+K)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(M+1))",
+        "tex": "O(\\log(M+1))"
+      }
+    ]
+  },
+  "daily/data-structure/MeldableHeap.hpp": {
+    "problem": "複数の優先度付きキューの追加・取り出し・併合後に、各キューの先頭を求める。",
+    "how": "meld で他のキューの全要素を移す。push/top/pop の比較順はキュー同士で揃える。",
+    "cost": "追加・併合・取り出し O(log(N+1))、先頭 O(1)",
+    "tags": "meldable heap leftist heap merge priority queue 左偏木 ヒープ 併合",
+    "statement": "複数の優先度付きキューの追加・取り出し・併合後に、各キューの先頭を求める。",
+    "cost_parts": [
+      {
+        "text": "追加・併合・取り出し "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      },
+      {
+        "text": "、先頭 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/RangeMajorityIndex.hpp": {
+    "problem": "静的な列で各区間の半数を厳密に超えて出現する値を求める。",
+    "how": "majority は対消去の候補を位置リストで検証し、count は指定値の出現数を返す。",
+    "cost": "構築 O(Nlog(N+1))、照会 O(log(N+1))",
+    "tags": "range majority static Boyer Moore 過半数要素 区間多数決 区間出現数",
+    "statement": "静的な列で各区間の半数を厳密に超えて出現する値を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(Nlog(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      }
+    ]
+  },
+  "daily/algorithm/MoOrder.hpp": {
+    "problem": "更新のない列の区間照会を、窓の左端・右端の追加と削除で処理する順に並べる。",
+    "how": "mo_order で順序を得るか、run_mo に状態と4方向の端の更新、answer を渡す。",
+    "cost": "整列 O(Qlog(Q+1))、窓の移動 O(N√Q)",
+    "tags": "Mo algorithm offline queries SQRT decomposition Moのアルゴリズム オフライン区間照会 スライディング窓",
+    "statement": "更新のない列の区間照会を、窓の左端・右端の追加と削除で処理する順に並べる。",
+    "cost_parts": [
+      {
+        "text": "整列 "
+      },
+      {
+        "text": "O(Qlog(Q+1))",
+        "tex": "O(Q\\log(Q+1))"
+      },
+      {
+        "text": "、窓の移動 "
+      },
+      {
+        "text": "O(N√Q)",
+        "tex": "O(N\\sqrt Q)"
+      }
+    ]
+  },
+  "daily/data-structure/OfflinePointRectangleSum.hpp": {
+    "problem": "固定された重み付き点集合に対して、各半開長方形内の点の重みの和を求める。",
+    "how": "x 軸で走査し、出現座標だけを圧縮した Fenwick 木で y 方向を集計する。",
+    "cost": "時間 O((N+Q)log(N+Q+1))、領域 O(N+Q)",
+    "tags": "rectangle sum static weighted points offline sweep orthogonal range query 長方形和 平面走査 二次元静的クエリ",
+    "statement": "固定された重み付き点集合に対して、各半開長方形内の点の重みの和を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+Q)log(N+Q+1))",
+        "tex": "O((N+Q)\\log(N+Q+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      }
+    ],
+    "examples": {
+      "rectangle_sum": "verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp"
+    }
+  },
+  "daily/optimization/MaskSetCover.hpp": {
+    "problem": "各部分集合と費用に対して、すべての要素を被覆する最小費用と、選んだ部分集合の番号を求める。",
+    "statement": "各部分集合と費用に対して、すべての要素を被覆する最小費用と、選んだ部分集合の番号を求める。",
+    "how": "まだ被覆が必要な要素の集合を状態とし、各部分集合を採用するか決める。",
+    "cost": "時間 O(M 2^N)、空間 O(2^N) 語と O(M 2^N) ビット。",
+    "tags": "集合被覆 復元 set cover bitmask 最小費用",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M 2^N)",
+        "tex": "O(M2^N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(2^N)",
+        "tex": "O(2^N)"
+      },
+      {
+        "text": " 語と "
+      },
+      {
+        "text": "O(M 2^N)",
+        "tex": "O(M2^N)"
+      },
+      {
+        "text": " ビット。"
+      }
+    ]
+  },
+  "daily/algorithm/ParallelBinarySearch.hpp": {
+    "problem": "更新列と、更新の接頭辞に対する単調な条件列が与えられる。各条件が初めて真になるまでに必要な更新数を求める。",
+    "statement": "更新列と、更新の接頭辞に対する単調な条件列が与えられる。各条件が初めて真になるまでに必要な更新数を求める。",
+    "how": "二分探索の中点を時刻でまとめ、各ラウンドで状態をリセットして更新を一方向に再生する。",
+    "cost": "O(log(U+2)) ラウンド、各ラウンドに O(U+Q) 回の更新・判定と中点のソート。",
+    "tags": "並列二分探索 parallel binary search 接頭辞 更新 初回 連結",
+    "cost_parts": [
+      {
+        "text": "O(log(U+2))",
+        "tex": "O(\\log(U+2))"
+      },
+      {
+        "text": " ラウンド、各ラウンドに "
+      },
+      {
+        "text": "O(U+Q)",
+        "tex": "O(U+Q)"
+      },
+      {
+        "text": " 回の更新・判定と中点のソート。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineDominance3D.hpp": {
+    "problem": "重み付き点と照会点に対して、各座標が対応する照会座標以下である点の重みの和を求める。",
+    "statement": "重み付き点と照会点に対して、各座標が対応する照会座標以下である点の重みの和を求める。",
+    "how": "第1座標でイベントを並べて分割統治し、第2座標で走査しながら第3座標をFenwick木で集計する。",
+    "cost": "時間 O(T log² T)、空間 O(T)。",
+    "tags": "3次元 支配カウント dominance CDQ Fenwick 累積和 重複",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(T log² T)",
+        "tex": "O(T\\log^2 T)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(T)",
+        "tex": "O(T)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/KWayMerge.hpp": {
+    "problem": "整列済みの複数列に対して、全要素を整列順に先頭から取り出す。各要素の元の列番号と添字も求める。",
+    "statement": "整列済みの複数列に対して、全要素を整列順に先頭から取り出す。各要素の元の列番号と添字も求める。",
+    "how": "各列の先頭候補だけをヒープに置き、取り出した列から次の候補を追加する。",
+    "cost": "構築 O(K)、取り出し O(log K)（K ≥ 2）、追加空間 O(K)。",
+    "tags": "多路 マージ k-way merge ヒープ 整列 順次",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "、取り出し "
+      },
+      {
+        "text": "O(log K)",
+        "tex": "O(\\log K)"
+      },
+      {
+        "text": "（K ≥ 2）、追加空間 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/GridMetricDiameter.hpp": {
+    "problem": "整数座標の点集合に対して、マンハッタン距離またはチェビシェフ距離を最大にする入力番号の組を求める。",
+    "statement": "整数座標の点集合に対して、マンハッタン距離またはチェビシェフ距離を最大にする入力番号の組を求める。",
+    "how": "マンハッタンでは x+y と x-y、チェビシェフでは x と y の最小・最大を調べる。",
+    "cost": "O(N) 時間、O(1) 追加空間。",
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 追加空間。"
+      }
+    ],
+    "tags": "マンハッタン チェビシェフ 最遠 点対 linf l1 manhattan chebyshev diameter"
+  },
+  "daily/geometry/ConvexEnclosingStrip.hpp": {
+    "problem": "凸多角形に対して、全頂点を挟む2本の平行な直線の最小間隔と、その支持点を求める。",
+    "statement": "凸多角形に対して、全頂点を挟む2本の平行な直線の最小間隔と、その支持点を求める。",
+    "how": "回転キャリパーで各辺の対向支持頂点を探し、辺と平行な帯の幅を比べる。",
+    "cost": "O(N) 時間、O(1) 追加空間。",
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 追加空間。"
+      }
+    ],
+    "tags": "最小幅 幅 凸多角形 支持線 rotating calipers minimum width strip"
+  },
+  "daily/geometry/SegmentBoxClip.hpp": {
+    "problem": "整数座標で与えられた直線・半直線・線分と閉長方形に対して、長方形内に入るパラメータ区間を厳密に求める。",
+    "statement": "整数座標で与えられた直線・半直線・線分と閉長方形に対して、長方形内に入るパラメータ区間を厳密に求める。",
+    "how": "二つの軸から得られる有理数の区間を交差させる。",
+    "cost": "O(1)。",
+    "cost_parts": [
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "直線 半直線 線分 長方形 clipping Liang Barsky rational"
+  },
+  "daily/geometry/Geometry3D.hpp": {
+    "problem": "3次元の点・ベクトル・直線・平面に対して、向きと体積、または平面との交差を求める。",
+    "statement": "3次元の点・ベクトル・直線・平面に対して、向きと体積、または平面との交差を求める。",
+    "how": "外積・内積で向きと位置関係を決め、法線方向の方程式から交点・交線を復元する。",
+    "cost": "各操作 O(1)。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "3次元 平面 交線 外積 体積 geometry 3d plane volume"
+  },
+  "daily/geometry/GridNeighborhood.hpp": {
+    "problem": "追加・削除される整数点集合に対して、問い合わせ点から指定半径以内の入力IDを求める。",
+    "statement": "追加・削除される整数点集合に対して、問い合わせ点から指定半径以内の入力IDを求める。",
+    "how": "点を格子のセルに割り当て、問い合わせの外接正方形にかかるセルだけを走査する。",
+    "cost": "更新は平均償却 O(1)、照会は平均 O(K+1)。",
+    "cost_parts": [
+      {
+        "text": "更新は平均償却 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、照会は平均 "
+      },
+      {
+        "text": "O(K+1)",
+        "tex": "O(K+1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "動的 点集合 近傍 距離 列挙 spatial hash grid range reporting"
   }
 }
