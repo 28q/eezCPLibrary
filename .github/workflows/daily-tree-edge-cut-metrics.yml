@@ -1,0 +1,34 @@
+name: Daily tree edge cut metrics
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreeEdgeCutMetrics.hpp'
+      - 'daily/tree/TreeDiameter.hpp'
+      - 'docs/tree/TreeEdgeCutMetrics.md'
+      - 'tests/daily_tree_edge_cut_metrics.cpp'
+      - 'verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp'
+      - '.github/workflows/daily-tree-edge-cut-metrics.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_edge_cut_metrics.cpp -o /tmp/tree-cuts
+          /tmp/tree-cuts
+          printf '#include "daily/tree/TreeEdgeCutMetrics.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/TreeEdgeCutMetrics.md >/tmp/tree-cuts-example.cpp
+          $CXX $FLAGS -I. /tmp/tree-cuts-example.cpp -o /tmp/tree-cuts-example
+          /tmp/tree-cuts-example
+          $CXX $FLAGS verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp -o /tmp/tree-cuts-projection
+          printf '3\n0 1 2\n1 2 3\n' | /tmp/tree-cuts-projection | grep -qx '5 3'

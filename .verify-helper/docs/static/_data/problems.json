@@ -18359,5 +18359,332 @@
         "text": "。"
       }
     ]
+  },
+  "daily/string/MinimumMultisetWindow.hpp": {
+    "problem": "必要な要素の多重集合に対して、逐次入力される列から、順序を問わず必要な要素を個数分含む最短の連続区間を求める。",
+    "statement": "必要な要素の多重集合に対して、逐次入力される列から、順序を問わず必要な要素を個数分含む最短の連続区間を求める。",
+    "how": "各値の直近の必要個数の位置を保持し、それらの最古時点のうち最小のものを窓の左端とする。",
+    "search_how": "指定の文字を重複も含めて全て持つ最短部分文字列を、本文を保持せずストリーミングで求める。",
+    "tags": "最短窓 多重集合 文字数 条件 順不同 minimum window substring multiset coverage streaming LeetCode 76",
+    "cost": "各追加 O(log(σ+1))、領域 O(R)。",
+    "cost_parts": [
+      {
+        "text": "各追加 "
+      },
+      {
+        "text": "O(log(σ+1))",
+        "tex": "O(\\log(\\sigma+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(R)",
+        "tex": "O(R)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineIntervalThresholdIndex.hpp": {
+    "problem": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
+    "how": "insert と erase で同じ両端の区間を数える。query と first_at_least・first_below で重なり、kth_covered で被覆位置を取得。",
+    "cost": "挿入・削除 O(1+W+log(M+1))、範囲照会・探索 O(1+W)",
+    "tags": "オンライン区間被覆 端点登録なし 区間を1件撤回 重なり閾値 最小重複 最大重複 被覆しているk番目 最左予約枠 interval multiset coverage overlap threshold dynamic unregistered rank",
+    "summary": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
+    "given": [
+      "座標の全範囲と区間多重集合への追加・削除、範囲照会。"
+    ],
+    "find": [
+      "被覆長と重なりの極値、および閾値や順位で指定された位置。"
+    ],
+    "constraints": [
+      "削除は同じ両端の区間に対してだけ行う。W は座標のビット幅、M は現在の区間の種類数。"
+    ],
+    "statement": "未知の端点を持つ区間を複数追加・削除しながら、範囲内の被覆長、重なりの極値、閾値を満たす最左位置を求める。",
+    "cost_parts": [
+      {
+        "text": "挿入・削除 "
+      },
+      {
+        "text": "O(1+W+log(M+1))",
+        "tex": "\\mathrm{O}(1+W+\\log(M+1))"
+      },
+      {
+        "text": "、範囲照会・探索 "
+      },
+      {
+        "text": "O(1+W)",
+        "tex": "\\mathrm{O}(1+W)"
+      }
+    ]
+  },
+  "daily/graph/SmallTerminalSteinerForest.hpp": {
+    "problem": "非負重み付き無向グラフと、互いに連結にする必要のある頂点対の列が与えられる。すべての対を連結にする最小重みの辺部分集合を求める。",
+    "statement": "非負重み付き無向グラフと、互いに連結にする必要のある頂点対の列が与えられる。すべての対を連結にする最小重みの辺部分集合を求める。",
+    "how": "連結を要求する頂点対をグループ化する。端点部分集合ごとの最小シュタイナー木を前処理し、どのグループを同じ木にまとめるかを部分集合 DP で決める。",
+    "search_how": "複数の通信ペアを回線で結ぶ。ペアごとに別の木にするか、一部のペアで回線を共用するかも選び、全体の設置費用を最小にする。",
+    "tags": "シュタイナー森 ペア連結 端点グループ ネットワーク設計 minimum Steiner forest pair demands terminal groups small terminals",
+    "cost": "時間 O(N3^K+2^K(N+M)log(N+M+2)+3^G+Palpha(N))、領域 O(N2^K+M+2^G)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N3^K+2^K(N+M)log(N+M+2)+3^G+Palpha(N))",
+        "tex": "O(N3^K+2^K(N+M)\\log(N+M+2)+3^G+P\\alpha(N))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N2^K+M+2^G)",
+        "tex": "O(N2^K+M+2^G)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/BinaryQuadraticSpectrum.hpp": {
+    "problem": "二元体上の二次多項式と周波数マスクが与えられる。線形項を加えた式の 0・1 の個数、または対応する Walsh 値を求める。",
+    "statement": "二元体上の二次多項式と周波数マスクが与えられる。線形項を加えた式の 0・1 の個数、または対応する Walsh 値を求める。",
+    "how": "二次項で結ばれた変数を二つずつ消去し、線形項だけが残ったあとの符号と指数を求める。",
+    "search_how": "64 個までのビット変数を持つ二次パリティ式に対し、線形条件を足したときの出力偏りを全割当てなしで評価する。",
+    "tags": "binary quadratic Boolean function Walsh spectrum quadratic bias Arf GF2 二元体 二次形式 パリティ 偏り",
+    "cost": "構築 O(d²)、照会と領域 O(d)",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(d²)",
+        "tex": "O(d^2)"
+      },
+      {
+        "text": "、照会と領域 "
+      },
+      {
+        "text": "O(d)",
+        "tex": "O(d)"
+      }
+    ]
+  },
+  "daily/dp/DigitSumIndex.hpp": {
+    "problem": "整数の上限 U、基数 b、桁和 S が与えられる。[0,U] のうち桁和が S の整数の個数、順位、指定順位の値を求める。",
+    "statement": "整数の上限 U、基数 b、桁和 S が与えられる。[0,U] のうち桁和が S の整数の個数、順位、指定順位の値を求める。",
+    "how": "上限に一致する状態と既に小さい状態の桁 DP を作り、上位桁から順位を復元する。",
+    "search_how": "条件を満たす数を順に生成せずに、例えば十進法で桁和 10 の K 番目の整数を得る。",
+    "tags": "digit sum rank select bounded digit DP radix kth 桁和 順位 K番目 数え上げ",
+    "cost": "前処理 O(Db(S+1))、領域 O(D(S+1))、照会 O(Db)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(Db(S+1))",
+        "tex": "O(Db(S+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(D(S+1))",
+        "tex": "O(D(S+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(Db)",
+        "tex": "O(Db)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/convolution/SubsetIntersectionHistogram.hpp": {
+    "problem": "すべての部分集合に対する二つの重み列が与えられる。共通部分または和集合のサイズごとに、集合対の重み積を足し合わせる。",
+    "statement": "すべての部分集合に対する二つの重み列が与えられる。共通部分または和集合のサイズごとに、集合対の重み積を足し合わせる。",
+    "how": "Zeta 変換後の積を要素数で圧縮し、その小さい列だけを二項反転する。",
+    "search_how": "すべての集合対について、共通要素数がちょうど K になる重みの総和を調べる。",
+    "tags": "subset intersection union size histogram popcount weighted pairs zeta binomial inversion 共通部分 和集合 要素数 分布",
+    "cost": "時間 O(d2^d+d²)、領域 O(2^d)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(d2^d+d²)",
+        "tex": "O(d2^d+d^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(2^d)",
+        "tex": "O(2^d)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/SymmetricPolynomialIdentities.hpp": {
+    "problem": "基本対称式の係数または累乗和が与えられる。Newton の恒等式を使い、累乗和・基本対称式・完全対称式に変換する。",
+    "statement": "基本対称式の係数または累乗和が与えられる。Newton の恒等式を使い、累乗和・基本対称式・完全対称式に変換する。",
+    "how": "基本対称式を係数に持つ積の形式微分と逆元から、長さを切った漸化式を計算する。",
+    "search_how": "積 Π(1+x_i t) の係数だけから、根の累乗和や重複選択を許した積の総和を得る。",
+    "tags": "Newton identities elementary complete homogeneous symmetric polynomials power sums ニュートン恒等式 基本対称式 累乗和 完全対称式",
+    "cost": "前二者 O(n min(n+1,E))、逆方向 O(n²)、領域 O(n+1)。",
+    "cost_parts": [
+      {
+        "text": "前二者 "
+      },
+      {
+        "text": "O(n min(n+1,E))",
+        "tex": "O(n\\min(n+1,E))"
+      },
+      {
+        "text": "、逆方向 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n+1)",
+        "tex": "O(n+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/LatticeSegmentUnionCount.hpp": {
+    "problem": "整数座標を端点とする閉線分の集合に対して、少なくとも1本の線分上にある格子点の個数を重複なく求める。",
+    "statement": "整数座標を端点とする閉線分の集合に対して、少なくとも1本の線分上にある格子点の個数を重複なく求める。",
+    "how": "同一直線上で重なる区間を統合し、線分ごとに最大公約数で格子点を数え、既出の格子交点を引く。",
+    "search_how": "重なったり交差したりする線分を重ねたとき、整数座標の点を合計いくつ通るかを求める。",
+    "tags": "格子点 線分 和集合 交点 最大公約数 共線 lattice points union integer segments covered points CF1036E",
+    "cost": "時間 O(N² log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N² log(N+1))",
+        "tex": "O(N^2\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/TreeEdgeCutMetrics.hpp": {
+    "problem": "非負長さ付きの無向森が与えられる。各辺を一つだけ切ったとき、その両側の連結成分のサイズ・直径と、元の辺の端点からの最遠距離を求める。",
+    "statement": "非負長さ付きの無向森が与えられる。各辺を一つだけ切ったとき、その両側の連結成分のサイズ・直径と、元の辺の端点からの最遠距離を求める。",
+    "how": "各頂点の隣接方向ごとの部分木の最長の枝と直径を集約する。前後の累積値で切る辺だけを除くため、全辺の両側を線形時間で調べられる。",
+    "search_how": "木状の道路網で各道路が通れない場合について、両側の地区数と、各地区側で最も遠い二地点を列挙する。",
+    "tags": "辺切断 木の両側 部分木直径 遠心距離 二つの頂点素パス edge cut forest diameters tree side metrics diameter after edge deletion",
+    "cost": "時間 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineRangeMatchingPairs.hpp": {
+    "problem": "二つの列の区間から同じ値を一つずつ選ぶ位置組について、組数または重みの積和を求める。",
+    "how": "offline_range_matching_pairs に二つの配列と区間の組を渡す。二つの接頭辞の頻度の内積を Mo の順序で更新する。",
+    "cost": "端の増減 O(N+QB+M(1+N/B)) 回と並べ替え、領域 O(N+M+Q)",
+    "tags": "二つの区間で同じ値のペア 区間の組 区間ヒストグラム内積 クロス頻度 2変数Mo weighted equality range matching pairs frequency dot product prefix rectangle",
+    "summary": "二つの列の区間から同じ値を一つずつ選ぶ位置組について、組数または重みの積和を求める。",
+    "given": [
+      "二つの配列、対応する重み（省略可能）、区間の組。"
+    ],
+    "find": [
+      "等しい値を選ぶ直積の組数または順序付き重み積の総和。"
+    ],
+    "constraints": [
+      "点更新なし。同じ配列で重なる二範囲も可。B はブロック幅。"
+    ],
+    "statement": "二つの列の区間から同じ値を一つずつ選ぶ位置組について、組数または重みの積和を求める。",
+    "cost_parts": [
+      {
+        "text": "端の増減 "
+      },
+      {
+        "text": "O(N+QB+M(1+N/B))",
+        "tex": "\\mathrm{O}(N+QB+M(1+N/B))"
+      },
+      {
+        "text": " 回と並べ替え、領域 "
+      },
+      {
+        "text": "O(N+M+Q)",
+        "tex": "\\mathrm{O}(N+M+Q)"
+      }
+    ]
+  },
+  "daily/string/RunLengthIndex.hpp": {
+    "problem": "ランレングス圧縮列を展開せずに、指定区間にある値の個数と第 K 出現位置を求める。",
+    "statement": "ランレングス圧縮列を展開せずに、指定区間にある値の個数と第 K 出現位置を求める。",
+    "how": "値別のラン位置と累積個数の索引を二分探索する。区間内の順位は先頭までの個数を足して求める。",
+    "search_how": "長い繰り返し列を展開せず、指定の文字がある区間に何個含まれるか、K 番目がどこにあるかを調べる。",
+    "tags": "ランレングス圧縮 区間出現個数 順位選択 RLE run length rank select range frequency",
+    "cost": "構築 O(R log(σ+1))、照会 O(log(R+1))、領域 O(R)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(R log(σ+1))",
+        "tex": "O(R\\log(\\sigma+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(log(R+1))",
+        "tex": "O(\\log(R+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(R)",
+        "tex": "O(R)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
