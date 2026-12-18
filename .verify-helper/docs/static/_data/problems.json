@@ -7905,5 +7905,421 @@
       }
     ],
     "tags": "動的 点集合 近傍 距離 列挙 spatial hash grid range reporting"
+  },
+  "daily/graph/DAGPathCover.hpp": {
+    "problem": "有向非巡回グラフに対し、各頂点がちょうど一つのパスに含まれるような、有向パスの最小本数とそのパス列を求める。",
+    "statement": "有向非巡回グラフに対し、各頂点がちょうど一つのパスに含まれるような、有向パスの最小本数とそのパス列を求める。",
+    "how": "minimum_dag_path_cover は頂点の左右コピーで二部マッチングを解き、選んだ辺を辿ってパスを復元する。",
+    "cost": "時間 O((N + M) sqrt(N))、領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N + M) sqrt(N))",
+        "tex": "\\mathrm{O}((N + M) \\sqrt{N})"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ],
+    "tags": "DAG minimum vertex disjoint path cover directed acyclic graph マッチング パス被覆 頂点素"
+  },
+  "daily/graph/DAGReachability.hpp": {
+    "problem": "有向非巡回グラフに対し、指定した頂点対にパスが存在するか判定し、すべての到達関係を保つ最小の辺集合を構成する。",
+    "statement": "有向非巡回グラフに対し、指定した頂点対にパスが存在するか判定し、すべての到達関係を保つ最小の辺集合を構成する。",
+    "how": "DAGReachability は到達集合を64ビット単位で保持する。reachable は定数時間、reduction_edges は推移簡約の辺を返す。",
+    "cost": "構築 O(N + M log(2 + N) + (N + R) W)、領域 O(NW + M)、到達判定 O(1)",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N + M log(2 + N) + (N + R) W)",
+        "tex": "\\mathrm{O}(N + M \\log(2 + N) + (N + R) W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(NW + M)",
+        "tex": "\\mathrm{O}(NW + M)"
+      },
+      {
+        "text": "、到達判定 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ],
+    "tags": "DAG reachability transitive reduction bitset 到達可能性 推移閉包 推移簡約 ビットセット"
+  },
+  "daily/graph/FundamentalCycles.hpp": {
+    "problem": "無向グラフに対し、辺集合の排他的論理和で全閉路を表す基底を求める。指定した基底要素を元の辺番号列に復元する。",
+    "statement": "無向グラフに対し、辺集合の排他的論理和で全閉路を表す基底を求める。指定した基底要素を元の辺番号列に復元する。",
+    "how": "FundamentalCycles は全域森を作り、非木辺それぞれを基底要素にする。cycle が必要な閉路だけを復元する。",
+    "cost": "構築・領域 O(N + M)、復元 O(L)",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "\\mathrm{O}(L)"
+      }
+    ],
+    "tags": "fundamental cycles cycle space basis spanning forest 閉路空間 基本閉路 全域森 XOR"
+  },
+  "daily/graph/GraphDegreeRealization.hpp": {
+    "problem": "各頂点の次数を指定した整数列に対し、指定通りの次数を持つ単純無向グラフが存在するか判定し、一つ構成する。",
+    "statement": "各頂点の次数を指定した整数列に対し、指定通りの次数を持つ単純無向グラフが存在するか判定し、一つ構成する。",
+    "how": "realize_graph_degrees は Havel–Hakimi 法で単純グラフの辺を一組返す。不可能なら nullopt。",
+    "cost": "時間 O((N + S) log(2 + N))、領域 O(N + S)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N + S) log(2 + N))",
+        "tex": "\\mathrm{O}((N + S) \\log(2 + N))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + S)",
+        "tex": "\\mathrm{O}(N + S)"
+      }
+    ],
+    "tags": "degree sequence graphical Havel Hakimi simple graph realization 次数列 グラフ構成 単純無向"
+  },
+  "daily/graph/StableMatching.hpp": {
+    "problem": "左右の各参加者の希望順位に対し、マッチしていない二人が互いに現在の相手より好むことがない組合せを求める。",
+    "statement": "左右の各参加者の希望順位に対し、マッチしていない二人が互いに現在の相手より好むことがない組合せを求める。",
+    "how": "stable_matching は左側がプロポーズする Gale–Shapley 法で、左側の各参加者にとって最善の安定マッチングを返す。",
+    "cost": "時間 O(N + P log(2 + N))、領域 O(N + P)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N + P log(2 + N))",
+        "tex": "\\mathrm{O}(N + P \\log(2 + N))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + P)",
+        "tex": "\\mathrm{O}(N + P)"
+      }
+    ],
+    "tags": "stable marriage stable matching Gale Shapley incomplete preferences 安定マッチング 安定結婚"
+  },
+  "daily/math/FiniteDifferenceSum.hpp": {
+    "problem": "連続した多項式の標本値に対し、整数区間 [l,r) での値の総和を求める。",
+    "how": "有限差分から二項係数基底に移し、その基底ごとの前置和を使う。",
+    "cost": "前計算 O(N²)、区間和 O(N)。",
+    "tags": "有限差分 多項式区間和 前置和 べき乗和 finite differences polynomial prefix sum",
+    "statement": "連続した多項式の標本値に対し、整数区間 [l,r) での値の総和を求める。",
+    "statement_parts": [
+      {
+        "text": "連続した多項式の標本値に対し、"
+      },
+      {
+        "text": "整数区間 "
+      },
+      {
+        "text": "[l,r)",
+        "tex": "[l,r)"
+      },
+      {
+        "text": " での値の総和を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、区間和 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/QuadraticSymbol.hpp": {
+    "problem": "整数 a,n に対し、ヤコビ記号またはクロネッカー記号を求める。",
+    "how": "二次相互法則で分母を縮める。因数分解は不要。",
+    "cost": "O(log |n|) 回の整数演算（|n| ≥ 2）。",
+    "tags": "ヤコビ記号 クロネッカー記号 ルジャンドル記号 二次相互法則 Jacobi Kronecker Legendre residue",
+    "statement": "整数 a,n に対し、ヤコビ記号またはクロネッカー記号を求める。",
+    "statement_parts": [
+      {
+        "text": "整数 "
+      },
+      {
+        "text": "a,n",
+        "tex": "a,n"
+      },
+      {
+        "text": " に対し、ヤコビ記号またはクロネッカー記号を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "O(log |n|)",
+        "tex": "O(\\log |n|)"
+      },
+      {
+        "text": " 回の整数演算（"
+      },
+      {
+        "text": "|n| ≥ 2",
+        "tex": "|n|\\ge 2"
+      },
+      {
+        "text": "）。"
+      }
+    ]
+  },
+  "daily/math/ModularOrder.hpp": {
+    "problem": "法 M と単元 a に対し、乗法位数を求める。",
+    "how": "オイラーのトーシェントの素因数で位数を絞る。巡回群なら最小の原始根も求める。",
+    "cost": "K = Ω(φ(M)) で位数は O((K+1) log M) 回の剰余乗算。",
+    "tags": "乗法位数 原始根 単元群 multiplicative order primitive root generator",
+    "statement": "法 M と単元 a に対し、乗法位数を求める。",
+    "statement_parts": [
+      {
+        "text": "法 "
+      },
+      {
+        "text": "M",
+        "tex": "M"
+      },
+      {
+        "text": " と単元 "
+      },
+      {
+        "text": "a",
+        "tex": "a"
+      },
+      {
+        "text": " に対し、乗法位数を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "K = Ω(φ(M))",
+        "tex": "K=\\Omega(\\varphi(M))"
+      },
+      {
+        "text": " で位数は "
+      },
+      {
+        "text": "O((K+1) log M)",
+        "tex": "O((K+1)\\log M)"
+      },
+      {
+        "text": " 回の剰余乗算。"
+      }
+    ],
+    "examples": {
+      "primitive_root": "verify/verify-yosupo-math/yosupo-primitive-root.test.cpp"
+    }
+  },
+  "daily/linear-algebra/BareissDeterminant.hpp": {
+    "problem": "整数正方行列 A に対し、分数を使わずに行列式を求める。",
+    "how": "整数で割り切れる Bareiss 法の掃き出し。多倍長整数型も渡せる。",
+    "cost": "O(N³) 回の整数演算。",
+    "tags": "整数行列式 fraction free Bareiss determinant exact linear algebra",
+    "statement": "整数正方行列 A に対し、分数を使わずに行列式を求める。",
+    "statement_parts": [
+      {
+        "text": "整数正方行列 "
+      },
+      {
+        "text": "A",
+        "tex": "A"
+      },
+      {
+        "text": " に対し、分数を使わずに行列式を求める。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": " 回の整数演算。"
+      }
+    ]
+  },
+  "daily/dp/BitsetSubsetSum.hpp": {
+    "problem": "非負の品物が順に追加されるとき、指定した合計を作れるか判定する。",
+    "how": "到達集合をワード単位でシフトする。必要なら選んだ品物も復元できる。",
+    "cost": "上限 S の追加1回 O(1 + S/64) ワード演算（復元情報を除く）。",
+    "tags": "部分和 ビットDP 0-1 subset sum knapsack bitset witness",
+    "statement": "非負の品物が順に追加されるとき、指定した合計を作れるか判定する。",
+    "statement_parts": [
+      {
+        "text": "非負の品物が順に追加されるとき、指定した合計を作れるか判定する。"
+      }
+    ],
+    "cost_parts": [
+      {
+        "text": "上限 "
+      },
+      {
+        "text": "S",
+        "tex": "S"
+      },
+      {
+        "text": " の追加1回 "
+      },
+      {
+        "text": "O(1 + S/64)",
+        "tex": "O(1+S/64)"
+      },
+      {
+        "text": " ワード演算（復元情報を除く）。"
+      }
+    ]
+  },
+  "daily/string/LZFactorization.hpp": {
+    "problem": "列の各開始位置に対して、それより前に始まる最長の既出因子を求める。左から因子を選んで LZ77 型の分解を得る。",
+    "how": "previous は既出長と参照元を返す。phrases は重なりを許す場合・許さない場合の両方の貪欲分解を返す。",
+    "cost": "前処理 O(N log N)、重なりありの因子 O(1)、重なりなし O(log² N)",
+    "tags": "LZ LZ77 Lempel Ziv longest previous factor LPF 既出因子 圧縮 貪欲 文字列",
+    "statement": "列の各開始位置に対して、それより前に始まる最長の既出因子を求める。左から因子を選んで LZ77 型の分解を得る。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、重なりありの因子 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、重なりなし "
+      },
+      {
+        "text": "O(log² N)",
+        "tex": "O(\\log^2 N)"
+      }
+    ]
+  },
+  "daily/string/UniqueSubstringIndex.hpp": {
+    "problem": "固定列と非空区間に対して、その区間を覆い、全体にただ 1 度しか現れない最短の部分文字列を求める。",
+    "how": "shortest_cover は最短・最左の区間を返す。shortest_length_at は指定位置から始まるものだけを調べる。",
+    "cost": "前処理 O(N log N)、区間を覆う照会 O(log N)",
+    "tags": "unique substring shortest unique substring MUS SUS 一意部分文字列 最短 区間を覆う LCP",
+    "statement": "固定列と非空区間に対して、その区間を覆い、全体にただ 1 度しか現れない最短の部分文字列を求める。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、区間を覆う照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      }
+    ]
+  },
+  "daily/string/DistinctSubstringIndex.hpp": {
+    "problem": "固定列の異なる非空連続部分列に対して、総数・長さごとの個数と辞書順順位を求める。",
+    "how": "rank は指定区間の内容の順位、kth は指定順位の内容を表す代表区間を返す。",
+    "cost": "前処理 O(N log N)、順位・選択 O(log N)",
+    "tags": "distinct substrings kth substring substring rank 辞書順 部分文字列 種類数 個数 長さ別",
+    "statement": "固定列の異なる非空連続部分列に対して、総数・長さごとの個数と辞書順順位を求める。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、順位・選択 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      }
+    ],
+    "examples": {
+      "number_of_substrings": "verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp"
+    }
+  },
+  "daily/string/MultiStringCommonSubstring.hpp": {
+    "problem": "複数の文字列に対して、異なる入力 ID のうち少なくとも K 本に共通する最長の連続部分列を求める。",
+    "how": "longest_shared_substring は代表となる文字列 ID、開始位置と長さを返す。",
+    "cost": "合計長を T として時間 O(T log T)",
+    "tags": "longest common substring generalized suffix array gsa 複数文字列 共通部分文字列 LCS K本",
+    "statement": "複数の文字列に対して、異なる入力 ID のうち少なくとも K 本に共通する最長の連続部分列を求める。",
+    "cost_parts": [
+      {
+        "text": "合計長を T として時間 "
+      },
+      {
+        "text": "O(T log T)",
+        "tex": "O(T\\log T)"
+      }
+    ],
+    "examples": {
+      "longest_common_substring": "verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp"
+    }
+  },
+  "daily/string/PalindromeRangeIndex.hpp": {
+    "problem": "固定列と区間に対して、その区間からはみ出さない最長の回文を求める。同じ長さなら最左を選ぶ。",
+    "how": "longest で最長の区間、longest_odd と longest_even で長さの偶奇を指定した最長区間を返す。",
+    "cost": "照会 O(log N)",
+    "tags": "palindrome range query Manacher 回文 区間内 最長回文 奇数 偶数 RMQ",
+    "statement": "固定列と区間に対して、その区間からはみ出さない最長の回文を求める。同じ長さなら最左を選ぶ。",
+    "cost_parts": [
+      {
+        "text": "照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      }
+    ]
   }
 }

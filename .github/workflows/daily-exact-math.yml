@@ -1,0 +1,44 @@
+name: Daily exact math
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-exact-math.yml'
+      - 'daily/math/FiniteDifferenceSum.hpp'
+      - 'daily/math/QuadraticSymbol.hpp'
+      - 'daily/math/ModularOrder.hpp'
+      - 'daily/linear-algebra/BareissDeterminant.hpp'
+      - 'daily/dp/BitsetSubsetSum.hpp'
+      - 'docs/math/FiniteDifferenceSum.md'
+      - 'docs/math/QuadraticSymbol.md'
+      - 'docs/math/ModularOrder.md'
+      - 'docs/linear-algebra/BareissDeterminant.md'
+      - 'docs/dp/BitsetSubsetSum.md'
+      - 'tests/daily_exact_math.cpp'
+      - 'verify/verify-yosupo-math/yosupo-primitive-root.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, examples, and Library Checker entry point
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_exact_math.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in math/FiniteDifferenceSum math/QuadraticSymbol math/ModularOrder linear-algebra/BareissDeterminant dp/BitsetSubsetSum; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-primitive-root.test.cpp -o /tmp/eez-primitive-root
+          diff -u <(printf '1\n2\n3\n') <(printf '3\n2\n3\n7\n' | /tmp/eez-primitive-root)
