@@ -105,10 +105,24 @@ data:
       path: daily/data-structure/FenwickTree.hpp
       title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
         \u9593\u548C\uFF09"
+    - icon: ':warning:'
+      path: daily/data-structure/IntervalSet.hpp
+      title: "\u533A\u9593\u96C6\u5408\uFF08\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u9023\
+        \u7D50\u6210\u5206\uFF09"
+    - icon: ':warning:'
+      path: daily/data-structure/KSmallestSum.hpp
+      title: "\u5C0F\u3055\u3044 k \u500B\u306E\u548C\uFF08\u52D5\u7684\u591A\u91CD\
+        \u96C6\u5408\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/LazySegmentTree.hpp
       title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
         \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
+    - icon: ':warning:'
+      path: daily/data-structure/MexSet.hpp
+      title: "\u591A\u91CD\u96C6\u5408\u306E mex"
+    - icon: ':heavy_check_mark:'
+      path: daily/data-structure/OfflineDistinctCount.hpp
+      title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/PersistentFoldDeque.hpp
       title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04\u304C\u3067\u304D\u308B\u5B8C\u5168\
@@ -167,6 +181,10 @@ data:
       title: "\u8FBA\u3092\u8FFD\u52A0\u3057\u305F\u5C65\u6B74\u306E\u9023\u7D50\u6210\
         \u5206\u3092\u8ABF\u3079\u308B (UnionHistory)"
     - icon: ':heavy_check_mark:'
+      path: daily/data-structure/WaveletMatrix.hpp
+      title: "\u9759\u7684 Wavelet Matrix\uFF08\u533A\u9593\u9806\u4F4D\u30FB\u5EA6\
+        \u6570\uFF09"
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/range_parallel_union.hpp
       title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
   - name: daily/dp
@@ -174,6 +192,24 @@ data:
     - icon: ':warning:'
       path: daily/dp/CausalMongeDP.hpp
       title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
+    - icon: ':warning:'
+      path: daily/dp/DigitDP.hpp
+      title: "\u6841\u5217\u6761\u4EF6\u3092\u6E80\u305F\u3059\u6574\u6570\u306E\u500B\
+        \u6570"
+    - icon: ':warning:'
+      path: daily/dp/HeldKarp.hpp
+      title: "\u30CF\u30DF\u30EB\u30C8\u30F3\u8DEF\u30FB\u5DE1\u56DE\u8DEF\u306E\u6700\
+        \u5C0F\u8CBB\u7528"
+    - icon: ':warning:'
+      path: daily/dp/Knapsack.hpp
+      title: "\u5BB9\u91CF\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
+    - icon: ':warning:'
+      path: daily/dp/MeetInMiddleSubsetSum.hpp
+      title: "\u90E8\u5206\u96C6\u5408\u548C\u306E\u500B\u6570\u3068\u5FA9\u5143"
+    - icon: ':warning:'
+      path: daily/dp/SubsetZeta.hpp
+      title: "\u90E8\u5206\u96C6\u5408\u30FB\u4E0A\u4F4D\u96C6\u5408\u306E\u30BC\u30FC\
+        \u30BF\u5909\u63DB"
     - icon: ':warning:'
       path: daily/dp/staircase_monge_envelope.hpp
       title: "\u968E\u6BB5\u578B Monge \u4E0B\u5074\u5305\u7D61"
@@ -1134,11 +1170,17 @@ data:
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
     - icon: ':warning:'
+      path: tests/daily_dp_toolkit.cpp
+      title: tests/daily_dp_toolkit.cpp
+    - icon: ':warning:'
       path: tests/daily_math_fundamentals.cpp
       title: tests/daily_math_fundamentals.cpp
     - icon: ':warning:'
       path: tests/daily_prefix_and_imos.cpp
       title: tests/daily_prefix_and_imos.cpp
+    - icon: ':warning:'
+      path: tests/daily_range_queries_and_sets.cpp
+      title: tests/daily_range_queries_and_sets.cpp
     - icon: ':warning:'
       path: tests/daily_sequence.cpp
       title: tests/daily_sequence.cpp
@@ -1712,6 +1754,15 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-daily-static-range-frequency.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-daily-static-range-frequency.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
       title: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp

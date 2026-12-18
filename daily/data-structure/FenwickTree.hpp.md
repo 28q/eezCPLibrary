@@ -2,6 +2,12 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/OfflineDistinctCount.hpp
+    title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_range_queries_and_sets.cpp
+    title: tests/daily_range_queries_and_sets.cpp
   - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
@@ -9,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -114,10 +123,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - tests/daily_range_queries_and_sets.cpp
   - tests/daily_standard_structures.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document
