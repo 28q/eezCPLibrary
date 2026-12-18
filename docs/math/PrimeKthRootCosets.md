@@ -3,8 +3,9 @@ title: 素数法の k 乗根集合
 documentation_of: ../../daily/math/PrimeKthRootCosets.hpp
 ---
 
-`daily/math/PrimeKthRootCosets.hpp` は、素数 p に対し
-`x^k = a (mod p)` の全解を、列挙せずに表します。入力と出力は符号なし64ビットです。
+## 問題
+
+素数 $p$、非負整数 $k,a$ に対して、$x^k\equiv a\pmod p$ を満たす全剰余を列挙せずに表す。入力と剰余は符号なし64ビット。
 
 ## API
 
@@ -16,14 +17,14 @@ documentation_of: ../../daily/math/PrimeKthRootCosets.hpp
   通常は `representative() * step()^i mod p` の順で、値の昇順ではありません。
 - `0^0=1` とします。k=0 かつ a=1 の全剰余解なら
   `all_residues()` が真で、`at(i)=i` です。この場合に乗法ステップは使いません。
-  k>0 かつ a=0 では0だけが解です。
+  $k>0$ かつ $a\equiv0$ では0だけが解。$a\not\equiv0$ なら非零解は存在する場合にちょうど $\gcd(k,p-1)$ 個。
 
 p−1 の互いに素な素数冪ごとに解を求めて合成します。
 指数 k と互いに素な成分はべき乗だけで解けます。そうでない成分で
 `1 < gcd(k,ℓ^e) < ℓ^e` のときだけ Pohlig–Hellman 法で ℓ 進の桁を求めます。
-1桁あたり O(√ℓ log ℓ+log p) 回の演算、作業領域 O(√ℓ) です。
+桁探索表の構築を含む上界は1桁あたり $O(\sqrt{\ell}\log\ell+\log p)$ 回の演算、作業領域 $O(\sqrt{\ell})$。
 混合する成分は ℓ²≤p−1 なので、各桁で共有する探索表は高々65,536件です。
-その他の成分はそれぞれ O(log p)、`at(i)` は O(log i) 回の演算です。
+その他の成分はそれぞれ O(log p)、`at(i)` は通常 $O(1+\log(i+1))$ 回の演算、範囲外や全剰余の場合は定数時間。
 前処理時間は `Factor64` の素因数分解と、原始根の探索で試した候補数にも依存します。
 解の個数に比例する割り当てはありません。
 

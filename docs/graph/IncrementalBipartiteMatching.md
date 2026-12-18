@@ -11,14 +11,14 @@ documentation_of: ../../daily/graph/IncrementalBipartiteMatching.hpp
 
 ## API
 
-- `IncrementalBipartiteMatching(left,right)`: 左右の頂点数を指定する。それぞれ 0 始まり。辺は最初はない。
-- `insert(u,v)`: 左 `u` と右 `v` を結ぶ辺を追加する。`edge_id` は追加順の ID、`grew` は最大サイズが 1 増えたか。多重辺を許す。
-- `size()` は最大マッチングの辺数。`mate_left(u)` と `mate_right(v)` は相手頂点（未対応なら -1）、`matched_edge(u)` は選ばれた元の辺 ID（未対応なら `nullopt`）。
-- `minimum_vertex_cover()` は左右の最小頂点被覆を返す。辺の削除・重み付けは扱わない。
+- `IncrementalBipartiteMatching(left,right)`: 左右の頂点数を指定する。それぞれ 0 始まり。辺は最初はない。負の頂点数は `std::invalid_argument`、照会・挿入で頂点が範囲外なら `std::out_of_range`。
+- `insert(u,v)`: 左 `u` と右 `v` を結ぶ辺を追加する。`edge_id` は追加順の $0$ 始まり ID。マッチングが増えない場合も辺は追加され、ID が割り当てられる。`grew` は最大サイズが 1 増えたか。多重辺を許す。
+- `size()` は最大マッチングの辺数。`mate_left(u)` と `mate_right(v)` は相手頂点（未対応なら -1）、`matched_edge(u)` は選ばれた元の辺 ID（未対応なら `nullopt`）。`matched_edge` の引数は左頂点。平行辺も ID で区別する。
+- `minimum_vertex_cover()` は最小頂点被覆を `left`・`right` の頂点番号列として返す。各列は昇順で、要素数の和は `size()` に等しい。過去の証拠は後続挿入で有効とは限らない。辺の削除・重み付けは扱わない。
 
 ## 計算量
 
-全追加の時間 $O((N+M)(F+1))$、最小被覆 $O(N)$、領域 $O(N+M)$。
+全追加の時間 $O((N+M)(F+1))$、最小被覆 $O(N+1)$、領域 $O(1+N+M)$。左右とも頂点がない場合の初期化・空被覆の取得は定数時間。
 $N$ は左右あわせた頂点数、$M$ は辺追加数、$F$ は最終的な最大マッチングの辺数。サイズ・マッチ相手の取得は定数時間。 C++20、AVX2 不要です。
 
 未マッチの左頂点から、交互パスで到達できる頂点を記憶する。辺を追加しても増加パスが見つからなければ探索結果を使い回し、見つかれば一度だけ反転して探索状態を作り直す。

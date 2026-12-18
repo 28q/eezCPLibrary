@@ -9,10 +9,11 @@ documentation_of: ../../daily/geometry/DiskRangeAddPoints.hpp
 
 ## API
 
-- `DiskRangeAddPoints(points, identity, op)`：`IntPoint` の列と可換モノイドを渡す。点の ID は入力順。同座標の点も別 ID。
+- `DiskRangeAddPoints(points, identity, op)`：`IntPoint` の列と可換モノイドを渡す。点の ID は 0-indexed の入力順。
+  `op` は const で呼べる結合的・可換な演算、`identity` はその単位元。時間順に依存する更新には使えない。同座標の点も別 ID。
 - `add_disk(center, radius_squared, weight)`：中心と**半径の二乗** $R^2$ を渡す。距離の二乗が $R^2$ 以下の点すべてに重みを加える。 $R^2$ は非負の符号付き64ビット整数。
-- `value(id)`：1点の累積値。`values()`：全点の累積値を入力順に返す。
-- 点・中心の各座標は絶対値 $10^9$ 以下。座標判定は整数のみ。重みの演算・桁あふれの条件は `op` に従う。
+- `value(id)`：1点の累積値。範囲外のIDは `std::out_of_range`。`values()`：全点の累積値を入力順に返す。初期値は全点で `identity`、点がなければ空。
+- 点・中心の各座標は絶対値 $10^9$ 以下。座標判定は整数のみ。座標範囲外は `std::out_of_range`、負の半径二乗は `std::invalid_argument`。点集合が空でも更新引数を検査する。重みの演算・桁あふれの条件は `op` に従う。
 
 ~~~cpp
 #include "daily/geometry/DiskRangeAddPoints.hpp"

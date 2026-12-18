@@ -11,9 +11,9 @@ documentation_of: ../../daily/geometry/TriangleBoxSection3D.hpp
 ## API
 
 - `eez::daily::geo3d::triangle_box_section_3d(a,b,c,low,high)`：三角形の3頂点と直方体の座標下限・上限を `IntegerPoint3D` で渡す。
-- `vertices` は共通部分の極点。空・点・線分なら0・1・2点、面積のある多角形なら周回順（向き・先頭位置は未規定）。各座標は `numerator` の整数成分を共通の正の `denominator` で割った値。
-- `meets_box_interior` は直方体の厳密な3次元内部と交わる場合に真。直方体が退化している場合は偽。
-- 各座標は $[-500000,500000]$。範囲外または上下限が逆なら `invalid_argument`。
+- `vertices` は共通部分の極点。空・点・線分なら0・1・2点、面積のある多角形なら周回順（向き・先頭位置は未規定）。各頂点の `numerator` は3成分の符号付き64ビット整数、`denominator` は正の共通分母。3分子と分母の最大公約数は1。
+- `meets_box_interior` は直方体の厳密な3次元内部と交わる場合に真。共通部分が空の場合や、直方体が退化している場合は偽。三角形が点や線分でも、その点や線分が箱の内部に入れば真。
+- 各座標は $[-500000,500000]$。範囲外または上下限が逆なら `std::invalid_argument`。座標・接触判定は整数演算なので、浮動小数の許容誤差を指定する必要はない。
 
 ~~~cpp
 #include "daily/geometry/TriangleBoxSection3D.hpp"

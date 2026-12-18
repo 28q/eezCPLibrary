@@ -11,9 +11,9 @@ documentation_of: ../../daily/graph/DegreeTwoKernel.hpp
 
 ## API
 
-- `degree_two_kernel(n,edges,protected_vertices={})`: 無向多重グラフを圧縮する。自己ループは次数に 2 を加える。保護された頂点、次数 2 でない頂点は必ず残す。
-- `kernel_to_original` と `original_to_kernel` は頂点番号の対応。圧縮された頂点は後者では -1、`suppressed_vertex` で鎖番号と鎖内の頂点位置が得られる。
-- `chains` は圧縮辺。`from,to` は圧縮後の頂点番号、`vertices,edges` は走査順の元頂点・辺 ID。`edge_location` は各元辺の鎖番号と鎖内位置。
+- `degree_two_kernel(n,edges,protected_vertices={})`: 無向多重グラフを圧縮する。自己ループは次数に 2 を加える。保護された頂点、次数 2 でない頂点は必ず残す。保護頂点の重複指定は可。負の頂点数は `std::invalid_argument`、辺端点・保護頂点が範囲外なら `std::out_of_range`。
+- `kernel_to_original` と `original_to_kernel` は頂点番号の対応。圧縮された頂点は後者では -1、`suppressed_vertex` の `{chain,offset}` で鎖番号と `chains[chain].vertices` における $0$ 始まりの位置が得られる。残った頂点の `suppressed_vertex` は `nullopt`。
+- `chains` は圧縮辺。`from,to` は圧縮後の頂点番号、`vertices,edges` は走査順の元頂点・辺 ID。`edge_location` は各元辺の鎖番号と `chains[chain].edges` 内の $0$ 始まりの位置。元辺は必ずどれかの鎖に一度だけ現れ、閉じた鎖では両端の元頂点が同じ。
 - 全頂点が保護されていない次数 2 の連結成分では、最小番号の頂点を残して圧縮辺を一つの自己ループにする。重みの合成は利用側で行う。
 
 ## 計算量
