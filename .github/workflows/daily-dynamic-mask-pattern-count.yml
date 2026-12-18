@@ -1,0 +1,24 @@
+name: Daily dynamic mask pattern count
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicMaskPatternCount.hpp'
+      - 'tests/daily_dynamic_mask_pattern_count.cpp'
+      - '.github/workflows/daily-dynamic-mask-pattern-count.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check dynamic masked zeta queries against explicit enumeration
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_mask_pattern_count.cpp -o /tmp/daily-dynamic-mask-pattern-count
+          /tmp/daily-dynamic-mask-pattern-count

@@ -24362,5 +24362,332 @@
         "text": "軸平行な枠と閉矩形の障害物に対して、内部を障害物と交わらせずに置ける固定縦横比の最大整数倍率と配置を求める。"
       }
     ]
+  },
+  "daily/data-structure/DynamicSubarrayBudget.hpp": {
+    "problem": "非負コスト列を点置換しながら、指定範囲に完全に含まれる予算内の非空部分区間の個数と最長区間を求める。",
+    "how": "各予算で接頭・接尾部分区間数と最長記録を作り、組をセグメント木の境界で合成する。Bは最大予算+1。",
+    "cost": "構築 O(NB+(M+1)B²)、更新・照会 O(SB+B² log(M+2))",
+    "tags": "動的部分区間 非負コスト 予算内 最長区間 個数 点更新 連続置換 例外k個 2ポインタ ABC229 D Longest X dynamic subarray count longest under budget nonnegative cost interval point updates bounded errors",
+    "summary": "非負コスト列を点置換しながら、指定範囲に完全に含まれる予算内の非空部分区間の個数と最長区間を求める。",
+    "given": [
+      "非負コスト列、点置換、半開添字区間と照会予算。"
+    ],
+    "find": [
+      "予算内の非空部分区間数、最長かつ左端最小の区間。"
+    ],
+    "constraints": [
+      "最大予算64、各コストuint64_t、列長は2^32-1以下。"
+    ],
+    "statement": "非負コスト列を点置換しながら、指定範囲に完全に含まれる予算内の非空部分区間の個数と最長区間を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(NB+(M+1)B²)",
+        "tex": "\\mathrm{O}(NB+(M+1)B^2)"
+      },
+      {
+        "text": "、更新・照会 "
+      },
+      {
+        "text": "O(SB+B² log(M+2))",
+        "tex": "\\mathrm{O}(SB+B^2\\log(M+2))"
+      }
+    ]
+  },
+  "daily/graph/OnlineIncrementalSCC.hpp": {
+    "problem": "辺がない有向グラフから始めて、辺を一本ずつ追加する。追加後の強連結成分の個数、各頂点の所属や、成分同士を結ぶ縮約グラフを求める。",
+    "statement": "辺がない有向グラフから始めて、辺を一本ずつ追加する。追加後の強連結成分の個数、各頂点の所属や、成分同士を結ぶ縮約グラフを求める。",
+    "how": "強連結成分のトポロジカル順を保持する。逆向きの辺を追加したときだけ探索し、閉路ができれば終点から到達でき、かつ始点に到達できる成分を全て縮約する。",
+    "search_how": "依存関係が一件ずつ追加される。互いに到達可能になった項目は一グループにまとめ、現在のグループの一覧と、その間の依存関係を確認する。",
+    "tags": "強連結成分 オンライン 辺追加 縮約 DAG incremental online SCC condensation dynamic graph strongly connected components",
+    "cost": "前向き追加 O(1)、逆向き・併合なし O(E_A+Alog(A+2))、併合 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "前向き追加 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、逆向き・併合なし "
+      },
+      {
+        "text": "O(E_A+Alog(A+2))",
+        "tex": "O(E_A+A\\log(A+2))"
+      },
+      {
+        "text": "、併合 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/PolygonCycleIsometries.hpp": {
+    "problem": "整数頂点の単純多角形に対して、印を付けた頂点の集合を変えないすべての回転と鏡映を求める。",
+    "statement": "整数頂点の単純多角形に対して、印を付けた頂点の集合を変えないすべての回転と鏡映を求める。",
+    "how": "辺長の二乗と隣接する辺どうしの内積・外積からなる巡回列を作り、回転・鏡映候補をKMPで照合する。",
+    "search_how": "多角形の回転対称性と線対称性を全列挙し、頂点対応や鏡映軸を求める。",
+    "tags": "多角形 対称性 回転 鏡映 鏡映軸 巡回列 polygon symmetry rotation reflection marked polygon isometries KMP",
+    "cost": "時間・領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数頂点の単純多角形に対して、印を付けた頂点の集合を変えないすべての回転と鏡映を求める。"
+      }
+    ]
+  },
+  "daily/optimization/LimitedMemoryBFGS.hpp": {
+    "problem": "無制約の局所最小化 L-BFGS",
+    "statement": "滑らかな多変数実関数と初期点に対して、限られた履歴と目的関数・勾配だけで局所的に小さい点を求める。",
+    "how": "L-BFGS の二ループ再帰で方向を計算し、Armijo バックトラックで減少する更新を選ぶ。",
+    "search_how": "limited_memory_bfgs(evaluate,initial,options) / LBFGSEvaluation / LBFGSOptions / gradient / Armijo backtracking / unconstrained quasi-Newton",
+    "tags": "L-BFGS 準Newton 最適化 勾配 局所最小化 Armijo 無制約 準ニュートン",
+    "cost": "一更新 O(N(M+B+1))、空間 O(N(M+1))",
+    "cost_parts": [
+      {
+        "text": "一更新 "
+      },
+      {
+        "text": "O(N(M+B+1))",
+        "tex": "O(N(M+B+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N(M+1))",
+        "tex": "O(N(M+1))"
+      }
+    ]
+  },
+  "daily/algorithm/OfflineRangeModeByValue.hpp": {
+    "problem": "一点置換履歴の任意時点と添字区間・値域に対し、最頻出現回数、同率の値の種類数、比較順の第 k 値を求める。",
+    "how": "時刻つきMoで出現数を増減し、値順セグメント木で最大頻度とそのキー数を合成して順位を求める。",
+    "cost": "Mo 順の移動・照会ごと O(log(D+1))、領域 O(P+Q)",
+    "tags": "区間最頻値 モード mode 動的最頻値 値域制限 時刻付きMo 更新ありMo 最頻出現回数 同率 順位 過去クエリ Library Checker Static Range Mode Query offline range mode by value dynamic frequency band temporal point assignment tie kth",
+    "summary": "一点置換履歴の任意時点と添字区間・値域に対し、最頻出現回数、同率の値の種類数、比較順の第 k 値を求める。",
+    "given": [
+      "初期列と一点置換の列、時刻・添字区間・値域と順位を指定する照会群。"
+    ],
+    "find": [
+      "最大出現回数、同率最頻キーの数、比較順の先頭・末尾・第kキー。"
+    ],
+    "constraints": [
+      "オフライン処理。添字区間は半開、値域は閉。空の対象からは最頻値を返さない。"
+    ],
+    "statement": "一点置換履歴の任意時点と添字区間・値域に対し、最頻出現回数、同率の値の種類数、比較順の第 k 値を求める。",
+    "cost_parts": [
+      {
+        "text": "Mo 順の移動・照会ごと "
+      },
+      {
+        "text": "O(log(D+1))",
+        "tex": "\\mathrm{O}(\\log(D+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(P+Q)",
+        "tex": "\\mathrm{O}(P+Q)"
+      }
+    ]
+  },
+  "daily/graph/UndirectedShortestCycles.hpp": {
+    "problem": "非負重み付き無向グラフと頂点が与えられる。その頂点を通る単純閉路のうち、重みの総和が最小の閉路を求める。",
+    "statement": "非負重み付き無向グラフと頂点が与えられる。その頂点を通る単純閉路のうち、重みの総和が最小の閉路を求める。",
+    "how": "指定頂点を取り除く。元の各接続辺を異なる色の出発点として多始点 Dijkstra 法を実行し、異なる色の領域をつなぐ辺から最短閉路を復元する。",
+    "search_how": "ある地点から出発し、同じ道路や途中の地点を繰り返さずに出発点へ戻る最短の経路を求める。平行二辺は別々の道路として扱える。",
+    "tags": "無向 最短閉路 頂点指定 多始点 単純閉路 shortest undirected cycle through vertex girth multi source Voronoi",
+    "cost": "構築 O(N+M)、一頂点のクエリ O((N+M)log(M+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、一頂点のクエリ "
+      },
+      {
+        "text": "O((N+M)log(M+2))",
+        "tex": "O((N+M)\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/FornbergStencil.hpp": {
+    "problem": "不等間隔節点の有限差分重み",
+    "statement": "相異なる任意間隔の節点と評価点に対して、標本値から補間多項式の値・各階微分を求める重みを前計算する。",
+    "how": "Fornberg の漸化式で節点を順に加え、微分階数ごとの重みを求める。",
+    "search_how": "FornbergStencil<Field>(nodes,point,order) / weights(k) / apply(samples,k) / finite difference stencil / irregular nodes / differentiation weights",
+    "tags": "有限差分 数値微分 不等間隔 節点 補間 Fornberg stencil arbitrary grid derivatives",
+    "cost": "前計算 O(N²(D+1))、適用 O(N)、空間 O(N(D+1))",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N²(D+1))",
+        "tex": "O(N^2(D+1))"
+      },
+      {
+        "text": "、適用 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N(D+1))",
+        "tex": "O(N(D+1))"
+      }
+    ]
+  },
+  "daily/geometry/CircleBoundaryConnectivity.hpp": {
+    "problem": "整数座標と非負整数半径の円の集合に対して、円周の和集合の連結成分と、指定点間を円周上だけ通る経路を求める。",
+    "statement": "整数座標と非負整数半径の円の集合に対して、円周の和集合の連結成分と、指定点間を円周上だけ通る経路を求める。",
+    "how": "円のx射影の重なりを掃引し、円周の交差を整数の二乗比較で判定して全域森を作る。",
+    "search_how": "円盤の内部ではなく円周だけをたどって移動できるか判定し、接する円の列を復元する。",
+    "tags": "円周 連結成分 経路 接触 円グラフ circumference connectivity circle boundary path union find ABC259 D",
+    "cost": "構築 O(N log(N+1)+K α(N))、円番号での判定 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(N+1)+K α(N))",
+        "tex": "O(N\\log(N+1)+K\\alpha(N))"
+      },
+      {
+        "text": "、円番号での判定 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数座標と非負整数半径の円の集合に対して、円周の和集合の連結成分と、指定点間を円周上だけ通る経路を求める。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicMaskPatternCount.hpp": {
+    "problem": "ビットマスク多重集合を更新しながら、必須ビット・禁止ビット・自由ビットの条件を満たす要素の個数や昇順第k値を求める。",
+    "how": "上下にビットを分けて部分・上位マスクの集計を別に保持し、照会の条件に応じて包除または直接列挙を選ぶ。",
+    "cost": "更新 O(2^ceil(W/2))、個数 O(2^floor(W/2))、領域 O(2^W)",
+    "tags": "動的ビット集合 サイズ22 部分マスク 上位マスク SOS DP 半分全列挙 ビット包含 AND 条件付き個数 順位 オンライン ゼータ変換 CSES SOS Bit Problem dynamic bitmask pattern count submask supermask subset superset inclusion exclusion weighted multiplicity",
+    "summary": "ビットマスク多重集合を更新しながら、必須ビット・禁止ビット・自由ビットの条件を満たす要素の個数や昇順第k値を求める。",
+    "given": [
+      "小ビット幅の非負整数多重集合への追加・削除。照会に必要な必須・許容マスクまたはAND条件と順位。"
+    ],
+    "find": [
+      "条件を満たす要素数、または重複を含む昇順第k値。"
+    ],
+    "constraints": [
+      "ビット幅は0から22、マスクは幅以内。総要素数はuint64_t以下。"
+    ],
+    "statement": "ビットマスク多重集合を更新しながら、必須ビット・禁止ビット・自由ビットの条件を満たす要素の個数や昇順第k値を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(2^ceil(W/2))",
+        "tex": "\\mathrm{O}(2^{\\lceil W/2\\rceil})"
+      },
+      {
+        "text": "、個数 "
+      },
+      {
+        "text": "O(2^floor(W/2))",
+        "tex": "\\mathrm{O}(2^{\\lfloor W/2\\rfloor})"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(2^W)",
+        "tex": "\\mathrm{O}(2^W)"
+      }
+    ]
+  },
+  "daily/graph/DirectedWalkPeriod.hpp": {
+    "problem": "非負整数の辺長を持つ有向グラフが与えられる。各強連結成分で閉歩道の長さの最大公約数を求め、同じ成分の二頂点間で歩道長が持ちうる剰余を求める。",
+    "statement": "非負整数の辺長を持つ有向グラフが与えられる。各強連結成分で閉歩道の長さの最大公約数を求め、同じ成分の二頂点間で歩道長が持ちうる剰余を求める。",
+    "how": "成分内の根から任意の経路で到達した長さを各頂点に持たせる。各辺を使った場合の到達長の差を集め、その絶対値の最大公約数を取る。",
+    "search_how": "有向グラフの中で、頂点間の移動にちょうど $K$ ステップ使えるかを大きな $K$ について調べる。成分の周期と移動先までの剰余が合わなければ、その長さの歩道はない。",
+    "tags": "有向グラフ 周期 強連結 歩道長 剰余 閉路 gcd directed walk period cyclic classes SCC gcd cycle length eventual reachability",
+    "cost": "時間 O(N+Mlog(W+2))、取得 O(1)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+Mlog(W+2))",
+        "tex": "O(N+M\\log(W+2))"
+      },
+      {
+        "text": "、取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

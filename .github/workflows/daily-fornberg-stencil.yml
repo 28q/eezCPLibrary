@@ -1,0 +1,34 @@
+name: Daily arbitrary-node derivative stencils
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-fornberg-stencil.yml'
+      - 'daily/math/FornbergStencil.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/math/FornbergStencil.md'
+      - 'tests/daily_fornberg_stencil.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact field and numerical polynomial identities, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_fornberg_stencil.cpp -o /tmp/fornberg-oracle
+          /tmp/fornberg-oracle
+          printf '#include "daily/math/FornbergStencil.hpp"\nint main(){}\n' >/tmp/fornberg-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/fornberg-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/FornbergStencil.md | sed '1d;$d' > /tmp/fornberg-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/fornberg-example.cpp -o /tmp/fornberg-example
+          /tmp/fornberg-example
