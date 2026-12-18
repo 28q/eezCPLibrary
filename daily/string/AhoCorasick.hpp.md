@@ -158,16 +158,16 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
+  - daily/string/WeightedPatternPacking.hpp
+  - daily/string/DynamicDictionaryOccurrences.hpp
+  - daily/string/GappedPattern.hpp
+  - daily/string/DictionarySegmentation.hpp
+  - daily/string/weighted_aho_corasick.hpp
   - tests/daily_string_matching.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/daily_text_grammar_and_packing.cpp
-  - tests/daily_text_selection.cpp
   - tests/weighted_aho_corasick.cpp
-  - daily/string/DynamicDictionaryOccurrences.hpp
-  - daily/string/weighted_aho_corasick.hpp
-  - daily/string/DictionarySegmentation.hpp
-  - daily/string/WeightedPatternPacking.hpp
-  - daily/string/GappedPattern.hpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_text_grammar_and_packing.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

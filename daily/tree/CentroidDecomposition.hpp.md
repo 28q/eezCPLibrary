@@ -106,11 +106,11 @@ data:
   isVerificationFile: false
   path: daily/tree/CentroidDecomposition.hpp
   requiredBy:
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - daily/tree/TreeRadiusCover.hpp
   - daily/tree/NearestActiveTreeVertex.hpp
+  - daily/tree/TreeRadiusCover.hpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

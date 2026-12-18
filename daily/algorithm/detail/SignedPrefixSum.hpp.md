@@ -59,10 +59,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
-  - tests/daily_signed_sequence_dp.cpp
+  - daily/algorithm/SubarraySumIndex.hpp
   - daily/optimization/BoundedLengthMaxSubarray.hpp
   - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
+  - tests/daily_signed_sequence_dp.cpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

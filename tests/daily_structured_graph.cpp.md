@@ -26,7 +26,7 @@ data:
     path: daily/tree/TreePathDifference.hpp
     title: "\u6728\u306E\u30D1\u30B9\u4E00\u62EC\u52A0\u7B97\uFF08\u6728\u30A4\u30E2\
       \u30B9\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"

@@ -145,7 +145,7 @@ data:
       path: daily/data-structure/BucketMultiset.hpp
       title: "\u672A\u767B\u9332\u306E\u30AD\u30FC\u3092\u6271\u3046\u9806\u4F4D\u4ED8\
         \u304D\u591A\u91CD\u96C6\u5408"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/CartesianTree.hpp
       title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
     - icon: ':warning:'
@@ -1820,18 +1820,18 @@ data:
     - icon: ':warning:'
       path: daily/tree/NearestActiveTreeVertex.hpp
       title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/OfflineLCA.hpp
       title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
     - icon: ':warning:'
       path: daily/tree/OfflineSubtreeColorStatistics.hpp
       title: "\u90E8\u5206\u6728\u306E\u8272\u306E\u51FA\u73FE\u983B\u5EA6\u3092\u4E00\
         \u62EC\u96C6\u8A08"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/OfflineTreePathMo.hpp
       title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
         \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/OfflineTreePathPositions.hpp
       title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\
         \u62EC\u53D6\u5F97"
@@ -1888,11 +1888,11 @@ data:
     - icon: ':warning:'
       path: daily/tree/TreePathIntersection.hpp
       title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/TreePathLift.hpp
       title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
         \u30C0\u30D6\u30EA\u30F3\u30B0"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/TreePathOrderStatistics.hpp
       title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
     - icon: ':warning:'
@@ -3930,7 +3930,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
     - icon: ':heavy_check_mark:'
@@ -3948,10 +3948,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
       title: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
       title: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
       title: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
     - icon: ':heavy_check_mark:'
@@ -3960,7 +3960,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
       title: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
     - icon: ':heavy_check_mark:'
@@ -3969,7 +3969,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
       title: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
       title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
     - icon: ':heavy_check_mark:'

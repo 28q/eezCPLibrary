@@ -35,7 +35,7 @@ data:
     path: daily/tree/TreeDiameterPartition.hpp
     title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207\
       \u65AD"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"

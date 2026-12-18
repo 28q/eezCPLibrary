@@ -20,13 +20,13 @@ data:
   - icon: ':warning:'
     path: daily/tree/BinaryTreeReconstruction.hpp
     title: "\u8D70\u67FB\u9806\u304B\u3089\u4E8C\u5206\u6728\u3092\u5FA9\u5143"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   - icon: ':warning:'
     path: daily/tree/TreePathIntersection.hpp
     title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"

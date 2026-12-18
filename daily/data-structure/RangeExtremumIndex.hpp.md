@@ -146,14 +146,14 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RangeExtremumIndex.hpp
   requiredBy:
-  - tests/daily_string_matching.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/range_extremum_index.cpp
   - daily/string/PalindromeRangeIndex.hpp
-  - daily/string/StringSetLCP.hpp
   - daily/string/LexicographicSubsequence.hpp
-  - daily/string/LZFactorization.hpp
   - daily/string/UniqueSubstringIndex.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/StringSetLCP.hpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_string_matching.cpp
+  - tests/range_extremum_index.cpp
   timestamp: '2026-12-16 03:37:51+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

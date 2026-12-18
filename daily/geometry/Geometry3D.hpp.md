@@ -117,12 +117,12 @@ data:
   isVerificationFile: false
   path: daily/geometry/Geometry3D.hpp
   requiredBy:
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_solid_and_visibility.cpp
+  - daily/geometry/SphericalPolygonMeasure.hpp
   - daily/geometry/SphericalArcs.hpp
   - daily/geometry/SphereIntersections.hpp
-  - daily/geometry/SphericalPolygonMeasure.hpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_solid_and_visibility.cpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

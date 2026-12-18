@@ -50,14 +50,14 @@ data:
   isVerificationFile: false
   path: daily/math/IntegerKthRoot.hpp
   requiredBy:
-  - tests/daily_number_algebra.cpp
-  - tests/daily_polynomial_and_count_indices.cpp
   - daily/math/SquarefreeCount.hpp
+  - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_number_algebra.cpp
   timestamp: '2026-12-19 00:29:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
+  - verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
 documentation_of: daily/math/IntegerKthRoot.hpp
 layout: document
 title: "\u6574\u6570 k \u4E57\u6839"

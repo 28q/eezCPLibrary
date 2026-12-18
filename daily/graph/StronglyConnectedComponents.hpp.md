@@ -113,23 +113,23 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/twosat_assumptions.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
   - daily/graph/DirectedReachabilityBatch.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
   - daily/graph/DirectedSimpleCycles.hpp
   - daily/graph/ShortestWalkCount.hpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_directed_core.cpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

@@ -52,9 +52,9 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_ranked_schedules_and_matroids.cpp
   - daily/optimization/WeightedCompletionSchedule.hpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/daily_ring_and_combinatorics.cpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

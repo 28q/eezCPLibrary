@@ -126,12 +126,12 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_classic_graph.cpp
-  - daily/graph/StrongOrientation.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
+  - daily/graph/StrongOrientation.hpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
