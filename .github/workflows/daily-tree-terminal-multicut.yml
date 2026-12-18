@@ -1,0 +1,30 @@
+name: Daily tree terminal multicut
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/TreeTerminalMulticut.hpp'
+      - 'docs/tree/TreeTerminalMulticut.md'
+      - 'tests/daily_tree_terminal_multicut.cpp'
+      - '.github/workflows/daily-tree-terminal-multicut.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_tree_terminal_multicut.cpp -o /tmp/terminal-multicut
+          /tmp/terminal-multicut
+          printf '#include "daily/tree/TreeTerminalMulticut.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/TreeTerminalMulticut.md >/tmp/terminal-multicut-example.cpp
+          $CXX $FLAGS -I. /tmp/terminal-multicut-example.cpp -o /tmp/terminal-multicut-example
+          /tmp/terminal-multicut-example

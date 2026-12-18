@@ -1,0 +1,24 @@
+name: Daily all-length subarray extrema
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SubarrayExtremaProfile.hpp'
+      - 'tests/daily_subarray_extrema_profile.cpp'
+      - '.github/workflows/daily-subarray-extrema-profile.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all window lengths and extremum ownership
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_subarray_extrema_profile.cpp -o /tmp/daily-subarray-extrema-profile
+          /tmp/daily-subarray-extrema-profile

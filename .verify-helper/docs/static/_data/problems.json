@@ -20154,5 +20154,363 @@
         "tex": "O(N)"
       }
     ]
+  },
+  "daily/graph/MinimumWeightVertexSeparator.hpp": {
+    "problem": "有向グラフ、各頂点の削除費用、削除できない頂点、始点集合と終点集合が与えられる。全ての始点から全ての終点への経路を遮断する、削除費用の総和が最小の頂点集合を求める。",
+    "statement": "有向グラフ、各頂点の削除費用、削除できない頂点、始点集合と終点集合が与えられる。全ての始点から全ての終点への経路を遮断する、削除費用の総和が最小の頂点集合を求める。",
+    "how": "各頂点を入側と出側に分け、その間の辺の容量を削除費用とする。削除可能な全頂点を取り除いても残る経路があれば、遮断不能の証拠になる。",
+    "search_how": "複数の入口から出口へ通じる有向回路が与えられる。保護された中継点を残したまま、最小費用で入口から出口への全経路を遮断する。",
+    "tags": "頂点カット 頂点削除 複数始点 複数終点 最小カット vertex separator minimum weighted vertex cut protected vertices split node",
+    "cost": "時間 O(N^2(N+M))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^2(N+M))",
+        "tex": "O(N^2(N+M))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/SegmentTriangleSection3D.hpp": {
+    "problem": "3次元空間の閉線分と閉三角形に対して、線分上で三角形に含まれる位置の範囲を厳密な分数で求める。",
+    "statement": "3次元空間の閉線分と閉三角形に対して、線分上で三角形に含まれる位置の範囲を厳密な分数で求める。",
+    "how": "線分パラメータを面方程式と射影した辺の内側条件で絞る。分数は整数の商と余りで比較する。",
+    "search_how": "3Dの線分が三角形の板を通る位置を求め、同一平面上で重なる区間や頂点だけの接触も判定する。",
+    "tags": "3次元 線分 三角形 区間 交差 共面 厳密 clipping segment triangle intersection coplanar rational section",
+    "cost": "時間 O(log(B+1))、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(log(B+1))",
+        "tex": "O(\\log(B+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/TreeTerminalMulticut.hpp": {
+    "problem": "森、各辺の削除費用、一部の頂点のラベルが与えられる。異なるラベルの頂点が同じ連結成分に残らないように、削除費用の総和が最小の辺集合を求める。",
+    "statement": "森、各辺の削除費用、一部の頂点のラベルが与えられる。異なるラベルの頂点が同じ連結成分に残らないように、削除費用の総和が最小の辺集合を求める。",
+    "how": "各部分木で根を含む成分のラベルごとの最小費用を求める。子ごとに、根のラベルを揃えて辺を残すか、辺を切って子側のラベルを自由に選ぶかを比較する。",
+    "search_how": "色付きと未着色の頂点が混在する木から辺を取り除き、各連結成分に高々 1 種類の色が残るようにする。同じ色の頂点は分かれてもよい。",
+    "tags": "木 多端点 多端子分離 異色分離 多重カット tree terminal multicut multiway cut same-label Potts forest partition",
+    "cost": "時間 O(NK)、領域 O(NK)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NK)",
+        "tex": "O(NK)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(NK)",
+        "tex": "O(NK)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineRangeRecordIndex.hpp": {
+    "problem": "点置換が加わる列に対し、区間を左右いずれかから走査して最大値または最小値を更新する位置の個数や第 k 位置を求める。",
+    "how": "ブロック内のレコード位置を両方向・同値条件別に保持し、直前の最大値を上回る単調な接尾部分を二分探索する。",
+    "cost": "更新 O(B)、長さ L の照会 O(min(L,B)+⌊L/B⌋ log(B+1))",
+    "tags": "区間最大値更新回数 最小値更新 見える建物 ビル 左右走査 レコード値 高値更新 第k位置 点更新 平方分割 ABC372 D online range record highs lows prefix maxima suffix maxima record count rank point replacement",
+    "summary": "点置換が加わる列に対し、区間を左右いずれかから走査して最大値または最小値を更新する位置の個数や第 k 位置を求める。",
+    "given": [
+      "長さ N の列、位置を指定した値の置換、区間・走査方向・同値条件の指定。"
+    ],
+    "find": [
+      "指定区間内でそれまでの極値を更新する位置の個数、最後の位置、または第 k 位置。"
+    ],
+    "constraints": [
+      "B はブロック幅、L は照会区間の長さ。区間の先頭要素は常に更新とみなし、区間外の要素は参照しない。"
+    ],
+    "statement": "点置換が加わる列に対し、区間を左右いずれかから走査して最大値または最小値を更新する位置の個数や第 k 位置を求める。",
+    "cost_parts": [
+      {
+        "text": "更新 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "\\mathrm{O}(B)"
+      },
+      {
+        "text": "、長さ L の照会 "
+      },
+      {
+        "text": "O(min(L,B)+⌊L/B⌋ log(B+1))",
+        "tex": "\\mathrm{O}(\\min(L,B)+\\lfloor L/B\\rfloor\\log(B+1))"
+      }
+    ]
+  },
+  "daily/dp/ExactSubsetProduct.hpp": {
+    "problem": "部分集合の積が指定値になる個数",
+    "statement": "非負整数の列と目標値に対して、選んだ要素の積が目標値になる添字の部分集合を数え、存在する場合は一例を求める。",
+    "how": "目標値の約数だけを DP 状態にし、積が大きい順に更新する。",
+    "search_how": "exact_subset_product(values, target) / count / indices / subset product divisor DP",
+    "tags": "部分集合 積 約数DP 復元 subset product nonnegative zero",
+    "cost": "時間 O(N·D log(D+1))、空間 O(D+N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N·D log(D+1))",
+        "tex": "O(ND\\log(D+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(D+N)",
+        "tex": "O(D+N)"
+      }
+    ]
+  },
+  "daily/math/BracketedRoot.hpp": {
+    "problem": "符号変化区間から実根を求める",
+    "statement": "連続な実数値関数と両端で符号の異なる区間が与えられたとき、少なくとも一つの実根を含む狭い区間を求める。",
+    "how": "二分法で符号変化を保存しつつ、区間内にある Ridder 候補で追加の縮小を試みる。",
+    "search_how": "bracketed_root(f,left,right,abs_tol,rel_tol,max_iterations) / converged / best / evaluations / Ridder root finding",
+    "tags": "実根 ゼロ点 二分法 Ridder 数値計算 sign change bracket",
+    "cost": "反復上限 I に対して関数評価 O(I+1)、追加空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "反復上限 I に対して関数評価 "
+      },
+      {
+        "text": "O(I+1)",
+        "tex": "O(I+1)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/geometry/OfflineRaySegmentHits.hpp": {
+    "problem": "固定された閉線分の集合と共通の始点を持つ複数の半直線に対して、最初に当たる線分と正確な交点のパラメータを求める。",
+    "statement": "固定された閉線分の集合と共通の始点を持つ複数の半直線に対して、最初に当たる線分と正確な交点のパラメータを求める。",
+    "how": "各線分が当たる角度区間を半回転ずつに分け、区間追加の Li Chao 木で最初の交点を求める。",
+    "search_how": "一点からさまざまな方向に光線を出し、最初に遮る障害物の線分と交点をまとめて調べる。",
+    "tags": "レイシューティング 半直線 最初の交差 線分 Li Chao 偏角 offline ray shooting segment first hit angular sweep",
+    "cost": "時間 O(N log(N+1)+Q log(Q+1)+N log²(Q+1))、領域 O(N+Q)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1)+Q log(Q+1)+N log²(Q+1))",
+        "tex": "O(N\\log(N+1)+Q\\log(Q+1)+N\\log^2(Q+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/RequiredEdgeWalk.hpp": {
+    "problem": "非負重み付きグラフ、始点と終点、通過が必須の辺が与えられる。全ての指定辺を通る始点から終点への歩道の最小費用を求める。",
+    "statement": "非負重み付きグラフ、始点と終点、通過が必須の辺が与えられる。全ての指定辺を通る始点から終点への歩道の最小費用を求める。",
+    "how": "指定辺を通過する順序と向きを部分集合 DP で求める。連続する指定辺の間は、通常の最短歩道で結ぶ。",
+    "search_how": "複数の橋をすべて渡る移動について、順序と各橋を渡る向きを自由にして最小費用を求める。[ABC369 E](https://atcoder.jp/contests/abc369/tasks/abc369_e) のように指定辺だけがクエリごとに変わる場合、通常の最短距離を使い回せる。",
+    "tags": "指定辺 必須辺 橋 部分集合DP route required edges sightseeing tour rural postman point to point",
+    "cost": "時間 O(2^K K^2)、領域 O(2^K K)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(2^K K^2)",
+        "tex": "O(2^K K^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(2^K K)",
+        "tex": "O(2^K K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/SubarrayExtremaProfile.hpp": {
+    "problem": "静的な列に対し、各長さの連続区間すべての最小値の総和や、最小値が最大となる区間を求める。最大値の総和や、最大値が最小となる区間も扱う。",
+    "how": "単調スタックで最小値を採用する範囲を求め、長さ別の担当区間数の二階差分を使って総和を集約する。",
+    "cost": "構築・全長さの集計・領域 O(N)、担当区間数の一点照会 O(1)",
+    "tags": "全窓幅 任意の窓幅 区間長ごと 最小値の総和 部分配列の最小値の総和 最大値最小化 最小値最大化 最大値の総和 最小値と最大値の差 単調スタック 二階差分 Min Max Riddle all window lengths sum of subarray minimums maximums max of min min of max extrema",
+    "summary": "静的な列に対し、各長さの連続区間すべての最小値の総和や、最小値が最大となる区間を求める。最大値の総和や、最大値が最小となる区間も扱う。",
+    "given": [
+      "長さ N の静的な列。"
+    ],
+    "find": [
+      "各長さの全区間の極値に対する総和と、最良の極値およびその区間。"
+    ],
+    "constraints": [
+      "同じ区間内で極値が複数あれば最左の位置を採用する。途中の差分や総和も指定した型に収まる必要がある。"
+    ],
+    "statement": "静的な列に対し、各長さの連続区間すべての最小値の総和や、最小値が最大となる区間を求める。最大値の総和や、最大値が最小となる区間も扱う。",
+    "cost_parts": [
+      {
+        "text": "構築・全長さの集計・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、担当区間数の一点照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/graph/SplitGraphEditing.hpp": {
+    "problem": "無向グラフが与えられる。頂点をクリークと独立集合に分けられるようにするための、辺追加・削除の合計回数の最小値と、その頂点分割を求める。",
+    "statement": "無向グラフが与えられる。頂点をクリークと独立集合に分けられるようにするための、辺追加・削除の合計回数の最小値と、その頂点分割を求める。",
+    "how": "[Hammer–Simeone の定理](https://doi.org/10.1007/BF02579333) により、次数降順の頂点列のうち、第 $i$ 位の次数が $i-1$ 以上である最大の位置までをクリーク側にすると最小になる。",
+    "search_how": "クリーク側では欠けた辺を追加し、独立集合側では存在する辺を削除する。二つの集合をまたぐ辺は変更しない。",
+    "tags": "分割グラフ スプリットグラフ クリーク 独立集合 辺編集 split graph splittance clique independent set Hammer Simeone",
+    "cost": "時間 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/AdaptiveRK45.hpp": {
+    "problem": "常微分方程式の適応刻み数値解",
+    "statement": "ベクトル値の常微分方程式と初期状態に対して、指定時刻の状態を Dormand–Prince の埋め込み公式で近似する。",
+    "how": "5 次と 4 次の推定値の差を使い、刻みの受理・棄却と次の刻み幅を決める。",
+    "search_how": "adaptive_rk45(f,start,end,state,options) / RK45Options / RK45Status / Dormand–Prince / DOPRI5 / ODE",
+    "tags": "常微分方程式 初期値問題 Runge Kutta 数値積分 適応刻み ベクトル",
+    "cost": "試行 I 回で関数評価 O(I)、付帯処理 O(D+I·D)、空間 O(D)",
+    "cost_parts": [
+      {
+        "text": "試行 I 回で関数評価 "
+      },
+      {
+        "text": "O(I)",
+        "tex": "O(I)"
+      },
+      {
+        "text": "、付帯処理 "
+      },
+      {
+        "text": "O(D+I·D)",
+        "tex": "O(D+ID)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(D)",
+        "tex": "O(D)"
+      }
+    ]
+  },
+  "daily/math/ExtendedHammingCode.hpp": {
+    "problem": "拡張 Hamming 符号",
+    "statement": "固定長のビット列を符号化し、受信した符号語から 1 ビット誤りを訂正し、2 ビット誤りを検出する。",
+    "how": "2 の冪の位置に検査ビットを置き、シンドロームと全体パリティを組み合わせる。",
+    "search_how": "ExtendedHammingCode(data_bits) / encode(data) / decode(word) / corrected_bit / SECDED",
+    "tags": "符号理論 拡張ハミング SECDED 誤り訂正 parity syndrome",
+    "cost": "符号化・復号 O(B)、追加空間 O(1)",
+    "cost_parts": [
+      {
+        "text": "符号化・復号 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/string/DistinctPalindromicSubsequences.hpp": {
+    "problem": "固定列の指定区間から選んで作れる異なる非空回文の値列を、位置の違いを重複として除き、指定した法で数える。",
+    "statement": "固定列の指定区間から選んで作れる異なる非空回文の値列を、位置の違いを重複として除き、指定した法で数える。",
+    "how": "区間の両端と同じ値の次・前の出現を基に、回文を付け足したことで重複する値列を区間 DP で除く。",
+    "search_how": "位置が飛び飛びでもよい回文の種類数を調べる。別の位置を選んでも同じ値列なら1回だけ数える。",
+    "tags": "回文 部分列 種類数 区間DP 法 distinct palindromic subsequences subsequence words modulo LeetCode 730",
+    "cost": "前処理・領域 O(N²)、照会 O(1)。",
+    "cost_parts": [
+      {
+        "text": "前処理・領域 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
