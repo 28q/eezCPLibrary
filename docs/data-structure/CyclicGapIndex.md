@@ -8,10 +8,12 @@ documentation_of: ../../daily/data-structure/CyclicGapIndex.hpp
 
 ## API
 
-- `CyclicGapIndex(period,seed)`：空の円環。点は $0\le x<P$。
-- `insert(x)`、`erase(x)`、`contains(x)`：点の追加、削除、存在判定。追加・削除が行われた場合だけ `true`。
+- `CyclicGapIndex(period,seed)`：正の周期 $P$ を持つ空の円環。周期・座標は `uint64_t`。
+  点は $0\le x<P$。座標は自動で剰余化せず、範囲外なら `std::out_of_range`。
+- `insert(x)`、`erase(x)`、`contains(x)`：点の追加・削除・存在判定。
+  すでに存在する点の追加、存在しない点の削除は偽で、重複を持たない集合です。
 - `size()`：点の個数。
-- `kth(k)`：$(\mathrm{length},\mathrm{from},\mathrm{to})$ の辞書順で $0$ 始まりの $k$ 番目の弧。
+- `kth(k)`：$(\mathrm{length},\mathrm{from},\mathrm{to})$ の辞書順で $0$ 始まりの $k$ 番目の弧。範囲外は `nullopt`。
 - `minimum()`、`maximum()`：同じ順序の最初、最後の弧。
 - `count_shorter(len)`：長さが `len` 未満の弧の個数。
 

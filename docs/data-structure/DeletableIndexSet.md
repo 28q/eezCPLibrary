@@ -8,10 +8,12 @@ documentation_of: ../../daily/data-structure/DeletableIndexSet.hpp
 ## API
 
 - `DeletableIndexSet(n)`：添字 $0,\ldots,N-1$ がすべて存在する状態を作る。
-- `erase(i)`：削除。`contains(i)`：現在存在するか。`remaining()`：残っている個数。
-- `next(i)`：$i$ 以上の最初の生存添字。なければ $N$。`previous(r)`：$r$ より前の最後の生存添字。なければ `nullopt`。
+- `erase(i)`：新たに削除したときのみ真。二重削除は偽、範囲外なら `std::out_of_range`。
+  `contains(i)` は存在判定で、範囲外なら偽。`size()` は当初の長さ、`remaining()` は残存数。
+- `next(i)`：$i$ 以上の最初の生存添字。なければ $N$。`previous(r)`：$r$ より前の最後の生存添字。なければ `nullopt`。境界として `next(N)` や `previous(0)` を指定できます。
 - `erase_range(l,r)` / `erase_each(l,r,visit)`：$[l,r)$ 内の残存添字を削除し、新たな削除数を返す。
-  `visit` は削除された位置に昇順で呼ばれる。コールバック中にこの集合を更新しないこと。
+  `visit` は各位置を削除した直後に昇順で呼ばれます。コールバック中にこの集合を更新しないこと。
+  コールバックが例外を送出しても、それまでに済ませた削除は元に戻りません。
 
 一度削除した位置は戻せない。前後探索は経路圧縮を行うので非 `const`。
 

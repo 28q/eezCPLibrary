@@ -10,10 +10,12 @@ documentation_of: ../../daily/data-structure/OfflineDynamicRangeKth.hpp
 たとえば、成績が更新される列のうち、指定された学籍番号区間の中央値を各時点で求める。
 
 - `RangeKthSet<T>{i,key}`：位置への代入。`RangeKthQuery{l,r,k}`：区間 $[l,r)$ の $0$ 始まりの第 $k$ 要素。
-- `offline_dynamic_range_kth(a,operations,less)`：最初の値列と、上記二種類からなる `vector<RangeKthOperation<T>>` を渡す。
-- 比較上同じ値は重複込みで数え、同じ比較クラス内の代表を返す。答えの順序は照会入力順。
+- `offline_dynamic_range_kth(a,operations,less)`：初期列は `vector<T>`、操作列は二種類の型を持つ `RangeKthOperation<T>` の `span`。
+  比較関数を省略すれば既定の昇順。指定する比較は狭義弱順序であること。
+- 比較上同値な要素は出現数分だけ数え、答えには同値類の代表を返します。代表は初期値と全代入値から選ぶので、その時点の照会区間にある表現とは限りません。答えの順序は照会入力順。
 
-全操作が先に必要。区間は非空で、$k<r-l$ とする。
+全操作が先に必要で、前の答えを見てから後の操作を組み立てる用途には使えません。
+区間は非空で、$k<r-l$。不正な代入位置・区間・順位があれば `std::out_of_range`。
 
 ## 計算量
 

@@ -18,8 +18,10 @@ documentation_of: ../../daily/data-structure/FirstFitIntervals.hpp
 
 座席やメモリを小さい位置から連続して割り当てる問題に使える。
 `reserve`、`release` は条件に反すると変更せず `false`。
-予約 ID は管理せず、使用中の一部分だけを解放してもよい。
-添字は `uint64_t`、`first_fit` と `allocate` の長さは正。
+予約 ID は管理しません。複数回の予約をまたぐ区間や、予約の一部だけでも、全体が使用中なら解放できます。
+空区間の `reserve` / `release` は成功して状態を変えません。逆順・範囲外の端点は例外です。
+添字・長さは `uint64_t`。`first_fit` と `allocate` で長さ $0$ は `std::invalid_argument`。
+開始位置の下限として $l=N$ も有効ですが、正の長さを確保できないため `nullopt` になります。
 
 ## 計算量
 

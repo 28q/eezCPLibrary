@@ -3,7 +3,7 @@ title: 頂点1つを除いた後の強連結性
 documentation_of: ../../daily/graph/DirectedVertexFailureSCC.hpp
 ---
 
-固定された有向グラフで、ある頂点1つを除いたときの強連結性を問い合わせます。
+固定された有向グラフと除去する一頂点、照会する二頂点に対して、除去後に二頂点が同じ強連結成分に属するかを求める。
 問い合わせ同士は独立で、削除は蓄積しません。平行辺と自己ループを許します。
 
 ## API
@@ -11,18 +11,20 @@ documentation_of: ../../daily/graph/DirectedVertexFailureSCC.hpp
 - `DirectedVertexFailureSCC(n,edges)`：頂点は `[0,n)`。
   範囲外の辺端点や問い合わせは例外です。
 - `label_without(v,failed)`：削除後の強連結成分を表すラベル。
-  同じ failed に対してのみ比較できます。v=failed なら −1 です。
+  同じ `failed` に対してしか比較できません。ラベルは連番の成分番号や、除去後の成分サイズではありません。
+  `v=failed` なら $-1$。その場合は同じ頂点同士を比較しても `same_without` は偽です。
 - `same_without(u,v,failed)`：削除後も同じ強連結成分にあるか。
   u または v が削除される場合は false。
-- `component_root(v)`：元の強連結成分で選ばれた根。
+- `size()`：元の頂点数。
+- `component_root(v)`：元の強連結成分で選ばれた根。削除後の根ではありません。
   `loop_parent(v,reversed=false)`：元の成分内でのループ入れ子木の親。
   reversed=true は全辺を反転した向きです。根の親は自身です。
 
 強連結成分ごとに、正向き・逆向きの支配木とループ入れ子木を作ります。
 ループ入れ子木は DFS の部分木を下から処理し、最小共通祖先で有効にした辺で
 連結成分を後ろ向きに併合して構成します。
-前処理は O((n+m)log n)、領域は O(m+n log n)、
-削除付きの各問い合わせは O(log n) です。
+頂点数 $N$、辺数 $M$ について、前処理は $O((N+M)\log(N+1))$、領域は $O(M+N\log(N+1))$。
+削除付きの照会は $O(\log(N+1))$、`component_root` と `loop_parent` は $O(1)$。
 
 ```cpp
 #include <cassert>

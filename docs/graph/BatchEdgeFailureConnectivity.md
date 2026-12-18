@@ -13,7 +13,9 @@ documentation_of: ../../daily/graph/BatchEdgeFailureConnectivity.hpp
 
 ## API
 
-`batch_edge_failure_connectivity(n, edges, queries)`。質問型は `BatchEdgeFailureQuery{a,b,removed_edges}`。結果の `connected, components, size_a, size_b` は入力順。
+`batch_edge_failure_connectivity(n, edges, queries)`。質問型は `BatchEdgeFailureQuery{a,b,removed_edges}`。結果は照会の入力順で、`connected` は二頂点の連結性、`components` はグラフ全体の成分数、
+`size_a` と `size_b` は指定した各頂点が属する成分の大きさです。
+除去する辺がない照会も使えます。辺番号や頂点番号が範囲外なら `std::out_of_range`。
 
 ## 計算量
 
