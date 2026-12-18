@@ -157,8 +157,8 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeMatchingProfile.hpp
   requiredBy:
-  - tests/tree_matching_profile.cpp
   - verify/custom/tree_matching_profile.cpp
+  - tests/tree_matching_profile.cpp
   timestamp: '2026-12-16 22:43:35+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -168,10 +168,7 @@ title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F
   \u30C3\u30C1\u30F3\u30B0"
 ---
 
-# 森の個数別最小・最大重みマッチング
-
-森の辺から端点が重ならないように k 本選ぶとき、
-全ての可能な k について最良の重み合計を求めます。
+辺に重みのある森に対して、端点が重ならないように辺を選ぶとき、可能なすべての本数 $k$ の最小または最大の重み合計を求める。
 重みが負でも、指定本数を減らさずに比較します。
 
 ## API
@@ -180,16 +177,17 @@ title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F
   `TreeMatchingEdge{u,v,weight}` の重みは符号付き64ビット。
   最小化は `TreeMatchingObjective::minimum` を指定します。
   頂点は `[0,n)`、自己ループ・平行辺・閉路は例外です。
-- 返値の第 k 要素がちょうど k 本選んだ最適値（符号付き128ビット）。
-  第0要素は常に0。選んだ辺自体は返しません。
+- 戻り値の添字 $k$ は、ちょうど $k$ 本選んだ最適値。最大マッチングの本数を $R$ とすると、結果は $R+1$ 要素です。
+  先頭は常に $0$。選んだ辺番号は返しません。合計に符号付き 128 ビット整数（コンパイラの `__int128_t`）を使います。
 
 重軽分解した鎖を分割し、軽い部分木を頂点でまとめます。
 境界頂点が使用禁止かどうかごとに、個数別の値を保持します。
 最大化のプロファイルは区間ごとの増分が非増加なので、
 結合は増分をマージするだけで行えます。凹性は、k−1 本と k+1 本の最適解の
 対称差にある交互道を1本交換して、合計重みを保った2つの k 本解を作れることから従います。
-部分木の大きさで分割を平衡化するため、構築は O(n log(n+1))。
-作業領域は入力を含め O(n log(n+1)) 以下です。
+## 計算量
+
+部分木の大きさを使って分割を平衡化します。頂点数 $N$ に対し、時間・作業領域は $O(N\log N)$（$N\le1$ では定数）。
 
 ```cpp
 #include <cassert>

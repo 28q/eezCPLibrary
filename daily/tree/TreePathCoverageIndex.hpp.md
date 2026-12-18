@@ -314,8 +314,8 @@ data:
   isVerificationFile: false
   path: daily/tree/TreePathCoverageIndex.hpp
   requiredBy:
-  - tests/tree_path_coverage_index.cpp
   - verify/custom/tree_path_coverage_index.cpp
+  - tests/tree_path_coverage_index.cpp
   timestamp: '2026-12-16 22:32:53+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -325,19 +325,18 @@ title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B
   \u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
 ---
 
-# 複数の木上パスに覆われる頂点・辺の順位
-
-いくつかのパスに利用回数があるとき、合計利用回数がしきい値以上の頂点や辺を集め、
-ラベルの範囲別件数や第 k 小を求めます。条件を満たした頂点・辺は一度だけ数えます。
+ラベル付きの根付き森と利用回数付きのパス列に対して、合計利用回数がしきい値以上の頂点または辺のラベルを集め、範囲別の件数や第 $k$ 小を求める。
+各頂点・辺は一度だけ数えますが、異なる対象の同じラベルは重複して数えます。
 
 ## API
 
 - `TreePathCoverageIndex(parent,labels,mode=Mode::vertex)`：固定された根付き森。
   `parent[v]=-1` は成分の根です。`Mode::edge` では v のラベルが
-  親と v を結ぶ辺に対応し、根のラベルは使いません。ラベルは符号付き64ビットです。
+  親と v を結ぶ辺に対応し、根のラベルは使いません。ただし `labels` の長さは親配列と同じにします。
+  ラベルは符号付き 64 ビット。内部ではコンパイラの `__int128_t` を使います。
 - `prepare(paths,threshold=1)`：`Path{u,v,multiplicity}` の列と正のしきい値。
   利用回数は符号なし64ビットで、既定は1、0は集計しません。
-  端点は常に同じ成分内でなければなりません。自己パスは頂点モードだけに寄与します。
+  利用回数が $0$ でも、端点は有効で、同じ成分内でなければなりません。自己パスは頂点モードだけに寄与します。
 - 結果の `size()` は対象数、`count_below(x)` は x 未満、
   `count_range(lo,hi)` は半開区間のラベル数、
   `kth(k)` は0始まりの第 k 小です（範囲外なら `nullopt`）。
@@ -345,9 +344,12 @@ title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B
 
 根から各頂点までのラベルの度数表を永続化します。
 問い合わせではパスの端点と LCA で差分を取り、仮想森上で集約します。
-k 本のパスの準備は O(k log(k+1)+k log(n+1))、追加領域は O(k)。
-準備後の検索は異なるラベル数 σ に対し O(k log(σ+1)) です。
-前処理・保持領域はそれぞれ O(n log(σ+1)+n log n)、O(n log(σ+1)+n)。
+## 計算量
+
+頂点数 $N$、異なるラベル数 $\sigma$、パス数 $K$ とします。
+前処理時間は $O(N\log N)$、保持領域は $O(N\log(\sigma+2))$（空の森は定数）。
+準備は時間 $O(K\log(K+1)+K\log(N+1))$、追加領域 $O(K)$。$K=0$ の準備は定数時間です。
+準備後の範囲件数・順位照会は時間 $O((K+1)\log(\sigma+2))$。`size()` は $O(1)$。
 
 ```cpp
 #include <cassert>

@@ -49,6 +49,10 @@ data:
     title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
       \u756A\u53F7"
   - icon: ':warning:'
+    path: daily/geometry/MaximumWeightHalfPlane.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u70B9\u96C6\u5408\u3092\u8986\u3046\u6700\u5927\
+      \u548C\u534A\u5E73\u9762"
+  - icon: ':warning:'
     path: daily/geometry/MinimumAreaEnclosingRectangle.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
       \u65B9\u5F62"
@@ -131,6 +135,9 @@ data:
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp
   - icon: ':warning:'
+    path: tests/daily_maximum_weight_half_plane.cpp
+    title: tests/daily_maximum_weight_half_plane.cpp
+  - icon: ':warning:'
     path: tests/daily_mesh_and_incidence.cpp
     title: tests/daily_mesh_and_incidence.cpp
   - icon: ':warning:'
@@ -209,48 +216,50 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
-  - tests/daily_triangle_angle_profile.cpp
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_geometry_checks.cpp
-  - tests/daily_disk_range_add_points.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_regions_and_alignment.cpp
-  - tests/daily_grid_and_lattice.cpp
-  - tests/daily_mesh_and_incidence.cpp
-  - tests/daily_sweep_and_contours.cpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_geometric_search.cpp
-  - tests/daily_curve_and_box.cpp
-  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/MaximumCollinearPoints.hpp
+  - daily/geometry/ParallelogramCount.hpp
+  - daily/geometry/MaximumWeightHalfPlane.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/SegmentBoxClip.hpp
+  - daily/geometry/PointKdTree.hpp
+  - daily/geometry/ConvexMinkowski.hpp
+  - daily/geometry/GridMetricDiameter.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/ManhattanNearest.hpp
+  - daily/geometry/ConvexMaxTriangle.hpp
+  - daily/geometry/DiskRangeAddPoints.hpp
+  - daily/geometry/ConvexHull.hpp
+  - daily/geometry/DiscreteFrechet.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/ConvexEnclosingStrip.hpp
+  - daily/geometry/TriangleAngleProfile.hpp
+  - daily/geometry/GridNeighborhood.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/SegmentIntersectionSweep.hpp
+  - daily/geometry/FixedRadiusDisk.hpp
   - daily/geometry/SimplePolygon.hpp
   - daily/geometry/SquareCount2D.hpp
-  - daily/geometry/DiskRangeAddPoints.hpp
-  - daily/geometry/PolygonSimplicity.hpp
-  - daily/geometry/SegmentBoxClip.hpp
-  - daily/geometry/TriangleAngleProfile.hpp
-  - daily/geometry/ConvexHull.hpp
-  - daily/geometry/PolygonClosestPair.hpp
-  - daily/geometry/GridMetricDiameter.hpp
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/PointKdTree.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
-  - daily/geometry/MaximumCollinearPoints.hpp
   - daily/geometry/OrthogonalPolygonBoolean.hpp
-  - daily/geometry/ConvexEnclosingStrip.hpp
-  - daily/geometry/MonotonePolygonIndex.hpp
-  - daily/geometry/ParallelogramCount.hpp
-  - daily/geometry/PolygonTriangulation.hpp
-  - daily/geometry/FixedRadiusDisk.hpp
-  - daily/geometry/SegmentIntersectionSweep.hpp
-  - daily/geometry/ConvexMaxTriangle.hpp
-  - daily/geometry/DiscreteFrechet.hpp
   - daily/geometry/PointSetDiameter.hpp
-  - daily/geometry/GridNeighborhood.hpp
-  - daily/geometry/ConvexMinkowski.hpp
-  - daily/geometry/ManhattanNearest.hpp
+  - daily/geometry/PolygonSimplicity.hpp
+  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/PolygonTriangulation.hpp
+  - tests/daily_geometric_search.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_mesh_and_incidence.cpp
+  - tests/daily_curve_and_box.cpp
+  - tests/daily_disk_range_add_points.cpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_triangle_angle_profile.cpp
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_maximum_weight_half_plane.cpp
+  - tests/daily_grid_and_lattice.cpp
+  - tests/daily_geometry_checks.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

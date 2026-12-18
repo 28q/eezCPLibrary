@@ -36,7 +36,7 @@ data:
   - icon: ':warning:'
     path: daily/tree/TreeMassPartition.hpp
     title: "\u68EE\u306E\u6210\u5206\u91CD\u91CF\u5236\u7D04\u4ED8\u304D\u6700\u5C0F\
-      \u5207\u65AD (TreeMassPartition)"
+      \u5207\u65AD"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

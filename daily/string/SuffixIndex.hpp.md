@@ -53,6 +53,10 @@ data:
     title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
       \u5217\u306E\u6BD4\u8F03"
   - icon: ':warning:'
+    path: daily/string/SubstringDocumentFrequency.hpp
+    title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
+      \u7167\u4F1A"
+  - icon: ':warning:'
     path: daily/string/SuffixTree.hpp
     title: "\u5727\u7E2E\u63A5\u5C3E\u8F9E\u6728\u306E\u8FBA\u3068\u63A5\u5C3E\u8F9E\
       \u7BC4\u56F2"
@@ -66,6 +70,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/daily_substring_document_frequency.cpp
+    title: tests/daily_substring_document_frequency.cpp
   - icon: ':warning:'
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
@@ -277,40 +284,42 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
-  - tests/daily_string_matching.cpp
-  - tests/daily_text_toolbox.cpp
-  - tests/periodic_substring_queries_example.cpp
-  - tests/daily_text_arithmetic_and_cyclic.cpp
-  - tests/daily_text_indices.cpp
-  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/daily_nonoverlapping_repeat.cpp
-  - tests/daily_text_cover_and_fuzzy.cpp
-  - tests/suffix_index.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/periodic_substring_queries.cpp
-  - tests/runs.cpp
-  - daily/string/DistinctSubstringIndex.hpp
-  - daily/string/FMIndex.hpp
-  - daily/string/PeriodicSubstringQueries.hpp
-  - daily/string/SuffixTree.hpp
-  - daily/string/NonOverlappingRepeat.hpp
   - daily/string/SubstringConcatenation.hpp
-  - daily/string/CyclicSubstringIndex.hpp
-  - daily/string/MultiStringCommonSubstring.hpp
-  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/SuffixTree.hpp
   - daily/string/RepeatedSubstringProfile.hpp
-  - daily/string/HammingMatching.hpp
+  - daily/string/DistinctSubstringIndex.hpp
   - daily/string/BurrowsWheelerTransform.hpp
+  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/HammingMatching.hpp
+  - daily/string/SubstringDocumentFrequency.hpp
+  - daily/string/CyclicSubstringIndex.hpp
+  - daily/string/PeriodicSubstringQueries.hpp
+  - daily/string/MultiStringCommonSubstring.hpp
+  - daily/string/UniqueSubstringIndex.hpp
   - daily/string/LZFactorization.hpp
   - daily/string/Runs.hpp
-  - daily/string/UniqueSubstringIndex.hpp
+  - daily/string/NonOverlappingRepeat.hpp
+  - daily/string/FMIndex.hpp
+  - tests/daily_text_arithmetic_and_cyclic.cpp
+  - tests/daily_substring_queries.cpp
+  - tests/suffix_index.cpp
+  - tests/daily_nonoverlapping_repeat.cpp
+  - tests/daily_string_matching.cpp
+  - tests/daily_substring_document_frequency.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/periodic_substring_queries_example.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/periodic_substring_queries.cpp
+  - tests/runs.cpp
+  - tests/daily_text_indices.cpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
+  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
-  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
 title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\u8F9E\

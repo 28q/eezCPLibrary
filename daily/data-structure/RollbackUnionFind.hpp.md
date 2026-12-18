@@ -66,9 +66,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RollbackUnionFind.hpp
   requiredBy:
+  - daily/graph/BatchEdgeFailureConnectivity.hpp
   - tests/daily_standard_structures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
-  - daily/graph/BatchEdgeFailureConnectivity.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

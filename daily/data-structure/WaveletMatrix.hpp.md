@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/SubstringDocumentFrequency.hpp
+    title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
+      \u7167\u4F1A"
+  - icon: ':warning:'
     path: tests/daily_range_queries_and_sets.cpp
     title: tests/daily_range_queries_and_sets.cpp
+  - icon: ':warning:'
+    path: tests/daily_substring_document_frequency.cpp
+    title: tests/daily_substring_document_frequency.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
@@ -122,7 +129,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
+  - daily/string/SubstringDocumentFrequency.hpp
   - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_substring_document_frequency.cpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

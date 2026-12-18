@@ -151,6 +151,9 @@ data:
     - icon: ':warning:'
       path: daily/convolution/EvenModXorConvolution.hpp
       title: "2 \u306E\u51AA\u3092\u6CD5\u3068\u3059\u308B XOR \u7573\u307F\u8FBC\u307F"
+    - icon: ':warning:'
+      path: daily/convolution/FourierTransform.hpp
+      title: "\u4EFB\u610F\u9577\u306E\u8907\u7D20\u96E2\u6563 Fourier \u5909\u63DB"
     - icon: ':heavy_check_mark:'
       path: daily/convolution/RelaxedConvolution.hpp
       title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
@@ -228,6 +231,10 @@ data:
       path: daily/data-structure/DynamicSequenceFold.hpp
       title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
         \u30FB\u4F5C\u7528\u30FB\u53CD\u8EE2 (DynamicSequenceFold)"
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicSubsetSumMex.hpp
+      title: "\u52D5\u7684\u306A\u6B63\u6574\u6570\u591A\u91CD\u96C6\u5408\u306E\u90E8\
+        \u5206\u548C MEX"
     - icon: ':warning:'
       path: daily/data-structure/EliasFano.hpp
       title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
@@ -645,6 +652,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
+    - icon: ':heavy_check_mark:'
+      path: daily/fps/PolynomialProductMany.hpp
+      title: "\u591A\u9805\u5F0F\u5217\u306E\u4E00\u62EC\u7A4D"
     - icon: ':warning:'
       path: daily/fps/PolynomialPseudoDivision.hpp
       title: "\u591A\u9805\u5F0F\u306E\u64EC\u9664\u7B97"
@@ -657,6 +667,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/fps/RationalFunctionCoefficient.hpp
       title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
+    - icon: ':heavy_check_mark:'
+      path: daily/fps/SparseFormalPowerSeries.hpp
+      title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
+        \u6570\u306E\u6F14\u7B97"
     - icon: ':warning:'
       path: daily/fps/SparsePolynomial.hpp
       title: "\u5DE8\u5927\u6307\u6570\u3092\u542B\u3080\u758E\u591A\u9805\u5F0F"
@@ -706,6 +720,10 @@ data:
       path: daily/geometry/ClosestPair2D.hpp
       title: "\u5E73\u9762\u30FB\u5186\u7B52\u30FB\u30C8\u30FC\u30E9\u30B9\u306E\u6700\
         \u8FD1\u70B9\u5BFE"
+    - icon: ':warning:'
+      path: daily/geometry/ClosestPoints3D.hpp
+      title: "3\u6B21\u5143\u306E\u7DDA\u5206\u540C\u58EB\u30FB\u70B9\u3068\u4E09\u89D2\
+        \u5F62\u306E\u6700\u8FD1\u70B9"
     - icon: ':warning:'
       path: daily/geometry/ConvexEnclosingStrip.hpp
       title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
@@ -811,6 +829,10 @@ data:
       path: daily/geometry/MaximumCollinearPoints.hpp
       title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
         \u756A\u53F7"
+    - icon: ':warning:'
+      path: daily/geometry/MaximumWeightHalfPlane.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u70B9\u96C6\u5408\u3092\u8986\u3046\u6700\u5927\
+        \u548C\u534A\u5E73\u9762"
     - icon: ':warning:'
       path: daily/geometry/MinimumAreaEnclosingRectangle.hpp
       title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
@@ -1110,6 +1132,9 @@ data:
       title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
         \u70B9\u5236\u7D04"
     - icon: ':warning:'
+      path: daily/graph/IntervalGraphColoring.hpp
+      title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u5F69\u8272 (IntervalGraphColoring)"
+    - icon: ':warning:'
       path: daily/graph/JohnsonShortestPaths.hpp
       title: "\u758E\u306A\u6709\u5411\u30B0\u30E9\u30D5\u306E\u8CA0\u8FBA\u3064\u304D\
         \u6700\u77ED\u8DEF"
@@ -1163,6 +1188,10 @@ data:
       path: daily/graph/OfflineDynamicBipartite.hpp
       title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224\
         \u5B9A"
+    - icon: ':warning:'
+      path: daily/graph/OutdegreeParityOrientation.hpp
+      title: "\u51FA\u6B21\u6570\u306E\u5076\u5947\u3092\u6307\u5B9A\u3059\u308B\u8FBA\
+        \u306E\u5411\u304D\u4ED8\u3051 (OutdegreeParityOrientation)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/ParetoShortestPaths.hpp
       title: "\u8CC7\u6E90\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u30D1\u30EC\u30FC\
@@ -1314,6 +1343,10 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/SparseMatrix.hpp
       title: "\u758E\u884C\u5217\u306E\u5727\u7E2E\u3068\u30D9\u30AF\u30C8\u30EB\u7A4D"
+    - icon: ':warning:'
+      path: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
+      title: "\u5B9F\u5BFE\u79F0\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u56FA\u6709\
+        \u5024"
     - icon: ':warning:'
       path: daily/linear-algebra/TridiagonalSystem.hpp
       title: "\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u7DDA\u5F62\u65B9\u7A0B\u5F0F"
@@ -1918,6 +1951,10 @@ data:
       path: daily/string/SubstringConcatenation.hpp
       title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
         \u5217\u306E\u6BD4\u8F03"
+    - icon: ':warning:'
+      path: daily/string/SubstringDocumentFrequency.hpp
+      title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
+        \u7167\u4F1A"
     - icon: ':heavy_check_mark:'
       path: daily/string/SuffixIndex.hpp
       title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
@@ -2043,7 +2080,7 @@ data:
     - icon: ':warning:'
       path: daily/tree/TreeMassPartition.hpp
       title: "\u68EE\u306E\u6210\u5206\u91CD\u91CF\u5236\u7D04\u4ED8\u304D\u6700\u5C0F\
-        \u5207\u65AD (TreeMassPartition)"
+        \u5207\u65AD"
     - icon: ':warning:'
       path: daily/tree/TreeMatchingProfile.hpp
       title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F\
@@ -2661,6 +2698,9 @@ data:
       path: tests/daily_classic_graph.cpp
       title: tests/daily_classic_graph.cpp
     - icon: ':warning:'
+      path: tests/daily_closest_points_3d.cpp
+      title: tests/daily_closest_points_3d.cpp
+    - icon: ':warning:'
       path: tests/daily_cluster_and_ranked_assignment.cpp
       title: tests/daily_cluster_and_ranked_assignment.cpp
     - icon: ':warning:'
@@ -2702,6 +2742,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dyadic_field_and_cover.cpp
       title: tests/daily_dyadic_field_and_cover.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_subset_sum_mex.cpp
+      title: tests/daily_dynamic_subset_sum_mex.cpp
     - icon: ':warning:'
       path: tests/daily_edit_distance_to_automaton.cpp
       title: tests/daily_edit_distance_to_automaton.cpp
@@ -2775,6 +2818,9 @@ data:
       path: tests/daily_integer_and_sparse_tools.cpp
       title: tests/daily_integer_and_sparse_tools.cpp
     - icon: ':warning:'
+      path: tests/daily_interval_graph_coloring.cpp
+      title: tests/daily_interval_graph_coloring.cpp
+    - icon: ':warning:'
       path: tests/daily_interval_majority_mo.cpp
       title: tests/daily_interval_majority_mo.cpp
     - icon: ':warning:'
@@ -2789,6 +2835,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_math_fundamentals.cpp
       title: tests/daily_math_fundamentals.cpp
+    - icon: ':warning:'
+      path: tests/daily_maximum_weight_half_plane.cpp
+      title: tests/daily_maximum_weight_half_plane.cpp
     - icon: ':warning:'
       path: tests/daily_mesh_and_incidence.cpp
       title: tests/daily_mesh_and_incidence.cpp
@@ -2807,6 +2856,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_ordered_query_structures.cpp
       title: tests/daily_ordered_query_structures.cpp
+    - icon: ':warning:'
+      path: tests/daily_outdegree_parity_orientation.cpp
+      title: tests/daily_outdegree_parity_orientation.cpp
     - icon: ':warning:'
       path: tests/daily_pair_ranks_and_dynamic_gcd.cpp
       title: tests/daily_pair_ranks_and_dynamic_gcd.cpp
@@ -2886,6 +2938,9 @@ data:
       path: tests/daily_sparse_and_polynomial.cpp
       title: tests/daily_sparse_and_polynomial.cpp
     - icon: ':warning:'
+      path: tests/daily_sparse_and_spectrum.cpp
+      title: tests/daily_sparse_and_spectrum.cpp
+    - icon: ':warning:'
       path: tests/daily_sparse_maximum_weight_rectangle.cpp
       title: tests/daily_sparse_maximum_weight_rectangle.cpp
     - icon: ':warning:'
@@ -2918,6 +2973,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_subsequence_universality_index.cpp
       title: tests/daily_subsequence_universality_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_substring_document_frequency.cpp
+      title: tests/daily_substring_document_frequency.cpp
     - icon: ':warning:'
       path: tests/daily_substring_queries.cpp
       title: tests/daily_substring_queries.cpp
@@ -3701,6 +3759,9 @@ data:
       path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
     - icon: ':heavy_check_mark:'
@@ -3709,6 +3770,21 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
+      title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp

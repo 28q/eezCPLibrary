@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/ClosestPoints3D.hpp
+    title: "3\u6B21\u5143\u306E\u7DDA\u5206\u540C\u58EB\u30FB\u70B9\u3068\u4E09\u89D2\
+      \u5F62\u306E\u6700\u8FD1\u70B9"
+  - icon: ':warning:'
     path: daily/geometry/SphereIntersections.hpp
     title: "\u7403\u9762\u3068\u76F4\u7DDA\u30FB\u5E73\u9762\u30FB\u5225\u306E\u7403\
       \u9762\u306E\u4EA4\u5DEE"
@@ -14,6 +18,9 @@ data:
     path: daily/geometry/SphericalPolygonMeasure.hpp
     title: "\u7403\u9762\u591A\u89D2\u5F62\u306E\u7B26\u53F7\u4ED8\u304D\u9762\u7A4D\
       \u3068\u5468\u9577"
+  - icon: ':warning:'
+    path: tests/daily_closest_points_3d.cpp
+    title: tests/daily_closest_points_3d.cpp
   - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
@@ -117,12 +124,14 @@ data:
   isVerificationFile: false
   path: daily/geometry/Geometry3D.hpp
   requiredBy:
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - daily/geometry/SphericalArcs.hpp
-  - daily/geometry/SphereIntersections.hpp
   - daily/geometry/SphericalPolygonMeasure.hpp
+  - daily/geometry/SphericalArcs.hpp
+  - daily/geometry/ClosestPoints3D.hpp
+  - daily/geometry/SphereIntersections.hpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_closest_points_3d.cpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

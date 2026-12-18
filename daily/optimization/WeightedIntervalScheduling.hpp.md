@@ -76,15 +76,27 @@ title: "\u91CD\u307F\u4ED8\u304D\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA
   \u30B0"
 ---
 
-開始時刻・終了時刻・価値を持つ区間列に対して、互いに重ならない区間の合計価値の最大値と、その区間列を求める。
+開始時刻・終了時刻・価値を持つ半開区間の列に対して、互いに重ならない区間の合計価値の最大値と、その選び方を求める。
 
 ## API
 
-- `weighted_interval_scheduling(intervals)`：各区間を `{start,end,value}` で指定する。
-- 結果の `value` は最大価値、`indices` は選んだ元の区間番号を実施順に並べた列。空の選択も可能。
-- 区間は半開区間 $[l,r)$。一つの終了時刻と次の開始時刻が一致してもよい。
+- `eez::daily::weighted_interval_scheduling(intervals)`：`WeightedInterval{start,end,value}` の `std::vector` を渡す。
+- 結果の `value` は最大価値、`indices` は選んだ元の0始まり添字を実施順に並べた列。
+- 端点は負でもよい。一つの終了時刻と次の開始時刻が一致しても重ならない。$l\ge r$ の区間には `invalid_argument`。
+- 価値は負でもよい。値が0以下の区間は選ばないため、空の選択では価値0になる。最適値が `long long` に収まらなければ `overflow_error`。
 
-## 制約（適用条件）
+## 計算量
 
-- 各区間は $l<r$。負の価値も指定できる。最適値が符号付き64ビットに収まらなければ `std::overflow_error`。
-- $N\geq2$ で時間 $O(N\log N)$、空間 $O(N)$。
+区間数 $N\ge2$ で時間 $O(N\log N)$、空間 $O(N)$。$N\le1$ は定数時間・空間。
+終了時刻順に、各区間と両立する直前の区間を二分探索する。
+
+~~~cpp
+#include "daily/optimization/WeightedIntervalScheduling.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    const auto schedule = weighted_interval_scheduling({ {-5, 0, 4}, {0, 3, 6}, {-1, 4, 9}});
+    assert(schedule.value == 10);
+    assert((schedule.indices == std::vector<std::size_t>{0, 1}));
+}
+~~~

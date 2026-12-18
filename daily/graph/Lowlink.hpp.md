@@ -126,12 +126,12 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_classic_graph.cpp
-  - daily/graph/StrongOrientation.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
+  - daily/graph/StrongOrientation.hpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -151,10 +151,12 @@ title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206
 
 - `is_bridge[i]`、`articulation[v]`: 辺 $i$ が橋か、頂点 $v$ が関節点か。
 - `component[v]`、`groups[c]`: 頂点 $v$ が属する二辺連結成分の番号と、成分 $c$ の頂点列。
-- `bridge_forest`: 橋だけを残し、各成分を縮約した森の辺列。`from_component, to_component, edge_id` をもつ。
+- `bridge_forest`：橋でない辺でつながる成分を縮約した森の辺列。
+  `from_component` と `to_component` は成分番号で、その並びは入力辺の端点順です。ただし森の辺は無向です。`edge_id` は元の入力辺番号。
 - `order[v]`、`low[v]`: 深さ優先探索の発見順と、部分木内を進んでから後退辺を高々 1 本通って戻れる最小発見順。
 
-成分内の頂点順は任意。橋森の辺は入力順。頂点二重連結成分が必要なら `BlockCutForest` を使う。
+成分内の頂点順は任意。橋森の辺は入力順。並行辺が二本以上ある端点対を結ぶ辺や、自己ループは橋になりません。
+頂点二重連結成分が必要なら `BlockCutForest`、指定した一辺の除去後の連結性なら `EdgeFailureConnectivity` を使います。
 
 ## 計算量
 

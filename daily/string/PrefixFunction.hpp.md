@@ -72,14 +72,14 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
-  - tests/daily_text_toolbox.cpp
-  - tests/daily_text_grammar_and_packing.cpp
-  - tests/daily_text_structure.cpp
-  - tests/daily_string.cpp
   - daily/string/GrammarPatternOccurrences.hpp
   - daily/string/RunLengthPatternMatching.hpp
-  - daily/string/PrefixBorderIndex.hpp
   - daily/string/ShortestCommonSuperstring.hpp
+  - daily/string/PrefixBorderIndex.hpp
+  - tests/daily_text_structure.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/daily_string.cpp
+  - tests/daily_text_grammar_and_packing.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

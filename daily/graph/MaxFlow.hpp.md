@@ -165,17 +165,17 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
+  - daily/graph/BoundedFlow.hpp
+  - daily/graph/GomoryHuTree.hpp
+  - daily/graph/BipartiteWeightedVertexCover.hpp
+  - daily/graph/MaximumDensitySubgraph.hpp
+  - daily/graph/DisjointDirectedPaths.hpp
+  - tests/daily_graph_games_and_forests.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
-  - tests/daily_graph_games_and_forests.cpp
-  - tests/daily_graph_pareto_and_moments.cpp
   - tests/daily_structured_graph.cpp
-  - daily/graph/BipartiteWeightedVertexCover.hpp
-  - daily/graph/DisjointDirectedPaths.hpp
-  - daily/graph/GomoryHuTree.hpp
-  - daily/graph/MaximumDensitySubgraph.hpp
-  - daily/graph/BoundedFlow.hpp
+  - tests/daily_graph_pareto_and_moments.cpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -193,16 +193,17 @@ title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
 ## API
 
 - `MaxFlow(n)`、`add_edge(u,v,c)`: 容量 $c$ の有向辺を追加し、追加順の辺番号を返す。
-- `flow(s,t,limit)`: 現在の残余グラフ上で、上限 `limit` まで流量を追加し、その増分を返す。省略時の上限は `LLONG_MAX`。$s=t$ は不可。
+- `flow(s,t,limit)`：現在の残余グラフに流量を追加し、この呼び出しの増分だけを返します。
+  `limit` は非負で、省略時は `LLONG_MAX`。始点と終点は異なること。
 - `edge(i)`: 入力辺の `from, to, capacity, flow`。 `edge_count()` は入力辺数。
-- `min_cut(s)`: 現在の残余グラフで $s$ から到達できる頂点のフラグ列。$t$ に到達できない状態まで流すと、最小 $s$-$t$ カットの始点側になる。
+- `min_cut(s)`：現在の残余グラフで $s$ から到達できる頂点のフラグ列。
+  同じ $s,t$ で最大流まで流した後なら、最小カットの始点側になります。上限まで流しただけでは $t$ に到達できることがあります。
 
-同じ始点・終点で何度でも追加できる。総流量が `LLONG_MAX` を超える場合は分割して流し、総和を呼び出し側のより広い型で管理する。
-上限に達しても残余パスがないとは限らない。
+残余グラフは呼び出し間で保持されます。別の始点・終点の問題を独立に解くには、新しく構築します。総流量が `LLONG_MAX` を超える場合は分割して流し、総和を呼び出し側のより広い型で管理する。
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$ として、Dinic 法の時間は最悪 $O(N^2 M)$、領域は $O(N+M)$。
+頂点数 $N$、辺数 $M$ として、`flow` 一回は最悪 $O(N^2 M)$（辺なしなら $O(N)$）、領域は $O(N+M)$。
 `min_cut` は $O(N+M)$。レベルグラフの探索は再帰しない。
 
 ```cpp

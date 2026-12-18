@@ -82,9 +82,9 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
+  - daily/math/BinomialPrefixQueries.hpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_integer_and_sparse_tools.cpp
-  - daily/math/BinomialPrefixQueries.hpp
   timestamp: '2026-12-19 00:12:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

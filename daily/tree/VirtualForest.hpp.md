@@ -207,11 +207,11 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
-  - tests/virtual_forest.cpp
-  - tests/tree_path_coverage_index.cpp
-  - verify/custom/virtual_forest.cpp
-  - verify/custom/tree_path_coverage_index.cpp
   - daily/tree/TreePathCoverageIndex.hpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - verify/custom/virtual_forest.cpp
+  - tests/tree_path_coverage_index.cpp
+  - tests/virtual_forest.cpp
   timestamp: '2026-12-16 22:04:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -220,9 +220,7 @@ layout: document
 title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
 ---
 
-# 指定頂点から作る仮想森
-
-元の森で、指定頂点を結ぶ経路を少数の頂点と圧縮辺で表します。
+森と指定頂点の列に対して、各成分で指定頂点同士を結ぶ経路を、補助頂点と圧縮辺で表す仮想森を求める。
 仮想辺は元の森のパスに対応し、元の辺は異なる仮想辺に重複して現れません。
 
 ## API
@@ -231,17 +229,19 @@ title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
 - `make_virtual_forest(n,terminals,anchors,component,preorder,subtree_end,lca)`：
   一般の森用。成分IDと、各成分内で一貫した DFS 前順・半開部分木区間を返す
   コールバックを渡します。LCA は同じ成分にだけ問い合わせます。
-- `anchors` は追加で含める頂点です。成分ごとに高々1種類の頂点を指定でき、
+- `anchors` は追加で含める頂点です。成分ごとに異なる頂点を二つ以上指定することはできず、
   その頂点を仮想木の根にします。端点がない成分でも、指定すれば1頂点が残ります。
 - `vertices` は圧縮ID順の元頂点、`parent` は圧縮親ID（根は −1）。
   `terminal_index` は入力位置から圧縮IDへの写像で、重複入力も保存します。
-  `order` は親が子より先に現れる走査順です。
+  `order` は親が子より先に現れる走査順です。根を変えると圧縮 ID の大小と親子の順序は一致しないことがあります。
 - `for_each_edge(emit)` は `emit(parent_id,child_id,original_from,original_to)` を
   根から子に向かう順で呼びます。経路上の非可換な集約には元の端点をこの順で使います。
 
-前順で隣接する頂点の LCA を追加して、スタックで最も近い祖先を結びます。
-入力件数を k とすると O(k log(k+1)) と最大 max(0,k−1) 回の LCA、領域 O(k)。
-問い合わせごとに元の頂点数 n に比例する領域は初期化しません。
+## 計算量
+
+前順で隣接する頂点の LCA を追加し、最も近い祖先と結びます。
+端点と根指定を重複込みで $K$ 件とすると、LCA 以外は時間 $O(K\log K)$（$K\le1$ は定数時間）、領域 $O(K)$。
+LCA の呼び出しは最大 $\max(0,K-1)$ 回です。照会ごとに元の頂点数に比例した領域は確保しません。
 
 ```cpp
 #include <cassert>

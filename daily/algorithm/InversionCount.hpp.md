@@ -69,9 +69,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - tests/daily_sequence.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
   - daily/string/AdjacentSwapStringDistance.hpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/daily_sequence.cpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
