@@ -3,13 +3,15 @@ title: 固定幅の全区間の最小・最大位置
 documentation_of: ../../daily/algorithm/SlidingWindowExtrema.hpp
 ---
 
+数列と正の幅 $W$ に対して、長さ $W$ の各連続区間で最小値または最大値を取る添字を求める。
+
 ## API
 
 名前空間は `eez::daily`。
 
 - `sliding_argbest(a, width, better={}, tie=WindowTie::first)`：出力の $l$ 番目は窓 $[l,l+W)$ を代表する**元の列の添字**。
 - 既定は最小値かつ同値なら最左。`std::greater<>{}` で最大値、`WindowTie::last` で同値の最右を選ぶ。
-- 幅が列長を超える場合は空。幅 $0$ は `std::invalid_argument`。値そのものは戻った添字で入力を引く。
+- 幅が列長を超える場合は空。幅 $0$ は `std::invalid_argument`。値そのものは戻った添字で入力を引きます。比較関数は狭義弱順序であることが必要です。
 
 ~~~cpp
 #include "daily/algorithm/SlidingWindowExtrema.hpp"
@@ -27,7 +29,7 @@ int main() {
 
 ## 計算量
 
-候補を単調な deque で管理し、期限切れの先頭と、後続要素に負ける末尾を除く。各要素は一度ずつ挿入・削除される。時間 $O(N)$、出力を除く作業領域 $O(W)$。
+候補を単調な deque で管理し、期限切れの先頭と、後続要素に負ける末尾を除く。各要素は一度ずつ挿入・削除される。時間 $O(N)$、出力を除く作業領域 $O(W)$。$W>N$ のときは列を走査せず定数時間です。
 
 ## 検証
 

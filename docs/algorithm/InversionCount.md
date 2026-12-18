@@ -3,14 +3,18 @@ title: 転倒数と各位置の寄与
 documentation_of: ../../daily/algorithm/InversionCount.hpp
 ---
 
+数列 $a$ に対して、$i<j$ かつ $a_i>a_j$ となる添字対の総数と、各位置を左右の端とする対の個数を求める。
+
 ## API
 
 名前空間は `eez::daily`。
 
 - `inversion_count(a, less={})`：$i<j$ かつ `less(a[j],a[i])` を満たす対の総数を `std::uint64_t` で返す。同値の組は数えない。
-- `inversion_profile(a, less={})`：`total` は同じ総数。`greater_before[i]` は $i$ を右端とする対、`smaller_after[i]` は $i$ を左端とする対の個数。
-- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。総数は `uint64_t` に収まること。
-- 列全体を昇順にする最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する索引ではない。
+- `inversion_profile(a, less={})`：`total` は同じ総数。
+  `greater_before[i]` は $i$ より左で `less(a[i],a[j])` が真となる $j$ の数、
+  `smaller_after[i]` は $i$ より右で `less(a[j],a[i])` が真となる $j$ の数。
+- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。比較は狭義弱順序で、総数は `uint64_t` に収まること。
+- 列全体を昇順にする最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する場合は `OfflineRangeInversions` を参照。
 
 ~~~cpp
 #include "daily/algorithm/InversionCount.hpp"
