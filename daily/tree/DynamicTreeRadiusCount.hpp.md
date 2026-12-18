@@ -1,0 +1,228 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/FenwickTree.hpp
+    title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
+      \u9593\u548C\uFF09"
+  - icon: ':warning:'
+    path: daily/tree/CentroidDecomposition.hpp
+    title: "\u91CD\u5FC3\u5206\u89E3\uFF08\u91CD\u5FC3\u6728\u30FB\u91CD\u5FC3\u7956\
+      \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_dynamic_tree_radius_count.cpp
+    title: tests/daily_dynamic_tree_radius_count.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/tree/CentroidDecomposition.hpp\"\n#include <algorithm>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i] is the original-tree\
+    \ distance to the\n// centroid ancestor at depth i (if distances were requested).\n\
+    struct CentroidDecomposition {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>>\
+    \ dist;\n\n    CentroidDecomposition(int n, std::span<const std::pair<int,int>>\
+    \ edges,\n                          bool store_distances = false) {\n        if\
+    \ (n < 0 || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
+    expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
+    \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
+    \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
+    \ adj[v].push_back(u);\n        }\n        parent.assign(n, -1); level.assign(n,\
+    \ -1);\n        if (store_distances) dist.resize(n);\n        std::vector<int>\
+    \ tree_parent(n), sub(n), seen(n, -1), order;\n        std::vector<std::pair<int,int>>\
+    \ todo;\n        int epoch = 0;\n        for (int root = 0; root < n; ++root)\
+    \ if (level[root] < 0) {\n            todo.emplace_back(root, -1);\n         \
+    \   while (!todo.empty()) {\n                auto [s, p] = todo.back(); todo.pop_back();\n\
+    \                order.assign(1, s); tree_parent[s] = -1; seen[s] = epoch;\n \
+    \               for (std::size_t k = 0; k < order.size(); ++k) {\n           \
+    \         int u = order[k]; sub[u] = 1;\n                    for (int v : adj[u])\
+    \ if (level[v] < 0 && v != tree_parent[u]) {\n                        if (seen[v]\
+    \ == epoch) throw std::invalid_argument(\"forest has a cycle\");\n           \
+    \             seen[v] = epoch; tree_parent[v] = u; order.push_back(v);\n     \
+    \               }\n                }\n                ++epoch;\n             \
+    \   const int count = int(order.size());\n                // Follow the only child\
+    \ whose subtree exceeds half, if it exists.\n                int c = s;\n    \
+    \            for (auto it = order.rbegin(); it != order.rend(); ++it) {\n    \
+    \                int u = *it;\n                    if (tree_parent[u] >= 0) sub[tree_parent[u]]\
+    \ += sub[u];\n                    if (sub[u] > count / 2 && c == s) c = u;\n \
+    \               }\n                parent[c] = p; level[c] = p == -1 ? 0 : level[p]\
+    \ + 1;\n                if (store_distances) {\n                    order.assign(1,\
+    \ c); tree_parent[c] = -1; dist[c].push_back(0);\n                    for (std::size_t\
+    \ k = 0; k < order.size(); ++k) {\n                        int u = order[k];\n\
+    \                        for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
+    \ {\n                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
+    \ + 1);\n                            order.push_back(v);\n                   \
+    \     }\n                    }\n                }\n                for (int v\
+    \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
+    \n#include <bit>\n#include <cstddef>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
+    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
+    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
+    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
+    \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
+    \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
+    \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
+    \ tree_.size(); }\n    void add(size_type i, const T& value) {\n        if (i\
+    \ >= size()) throw std::out_of_range(\"Fenwick index\");\n        for (++i;;)\
+    \ {\n            tree_[i - 1] += value;\n            const auto step = lowbit(i);\n\
+    \            if (step > size() - i) break;\n            i += step;\n        }\n\
+    \    }\n    T prefix_sum(size_type r) const {\n        if (r > size()) throw std::out_of_range(\"\
+    Fenwick prefix\");\n        T result{};\n        for (; r; r -= lowbit(r)) result\
+    \ += tree_[r - 1];\n        return result;\n    }\n    T sum(size_type l, size_type\
+    \ r) const {\n        if (l > r) throw std::out_of_range(\"Fenwick range\");\n\
+    \        return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i)\
+    \ const {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
+    );\n        return sum(i, i + 1);\n    }\n    void set(size_type i, const T& value)\
+    \ { add(i, value - get(i)); }\n\n    // First i with prefix_sum(i+1) >= target;\
+    \ size() if none.\n    // Point values must all be nonnegative and prefix sums\
+    \ must not overflow.\n    size_type lower_bound(const T& target) const {\n   \
+    \     if (!(T{} < target)) return 0;\n        size_type i = 0;\n        T sum{};\n\
+    \        for (auto step = std::bit_floor(size()); step; step >>= 1) {\n      \
+    \      if (step > size() - i) continue;\n            T next = sum + tree_[i +\
+    \ step - 1];\n            if (next < target) {\n                i += step;\n \
+    \               sum = std::move(next);\n            }\n        }\n        return\
+    \ i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree {\n    static std::vector<T>\
+    \ differences(const std::vector<T>& a, bool weighted) {\n        std::vector<T>\
+    \ d = a;\n        for (std::size_t i = a.size(); i > 1; --i) d[i - 1] = a[i -\
+    \ 1] - a[i - 2];\n        if (weighted)\n            for (std::size_t i = 0; i\
+    \ < d.size(); ++i) d[i] = d[i] * T(i);\n        return d;\n    }\n    FenwickTree<T>\
+    \ diff_, weighted_;\n    void endpoint(std::size_t i, const T& value) {\n    \
+    \    if (i == size()) return;\n        diff_.add(i, value);\n        weighted_.add(i,\
+    \ value * T(i));\n    }\n\npublic:\n    using size_type = std::size_t;\n    explicit\
+    \ RangeFenwickTree(size_type n) : diff_(n), weighted_(n) {}\n    explicit RangeFenwickTree(const\
+    \ std::vector<T>& a)\n        : diff_(differences(a, false)), weighted_(differences(a,\
+    \ true)) {}\n    size_type size() const noexcept { return diff_.size(); }\n  \
+    \  void add(size_type l, size_type r, const T& value) {\n        if (l > r ||\
+    \ r > size()) throw std::out_of_range(\"RangeFenwick range\");\n        if (l\
+    \ == r) return;\n        endpoint(l, value);\n        if (r != size()) endpoint(r,\
+    \ T{} - value);\n    }\n    T prefix_sum(size_type r) const { return diff_.prefix_sum(r)\
+    \ * T(r) - weighted_.prefix_sum(r); }\n    T sum(size_type l, size_type r) const\
+    \ {\n        if (l > r) throw std::out_of_range(\"RangeFenwick range\");\n   \
+    \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
+    \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
+    \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
+    \ 6 \"daily/tree/DynamicTreeRadiusCount.hpp\"\n#include <optional>\n#line 11 \"\
+    daily/tree/DynamicTreeRadiusCount.hpp\"\n\nnamespace eez::daily {\n\nclass DynamicTreeRadiusCount\
+    \ {\n    using Id=std::size_t;\n    CentroidDecomposition tree_;\n    std::vector<bool>\
+    \ active_;\n    std::vector<FenwickTree<int>> all_,branch_;\n\n    void check(int\
+    \ v) const {\n        if(v<0 || static_cast<Id>(v)>=active_.size()) throw std::out_of_range(\"\
+    tree radius vertex\");\n    }\n    static int prefix(const FenwickTree<int>& tree,int\
+    \ radius) {\n        return tree.prefix_sum(std::min(tree.size(),static_cast<Id>(radius)+1));\n\
+    \    }\n    int count_checked(int v,int radius) const {\n        if(radius<0)\
+    \ return 0;\n        int answer=0;\n        for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c])\
+    \ {\n            const int need=radius-tree_.dist[v][tree_.level[c]];\n      \
+    \      if(need>=0)\n                answer+=prefix(all_[c],need)-(child<0?0:prefix(branch_[child],need));\n\
+    \        }\n        return answer;\n    }\n\npublic:\n    DynamicTreeRadiusCount(int\
+    \ n,std::span<const std::pair<int,int>> edges)\n        :tree_(n,edges,true),active_(n)\
+    \ {\n        std::vector<int> max_all(n),max_branch(n,-1);\n        for(int v=0;v<n;++v)\
+    \ for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c]) {\n            const int\
+    \ d=tree_.dist[v][tree_.level[c]];\n            max_all[c]=std::max(max_all[c],d);\n\
+    \            if(child>=0) max_branch[child]=std::max(max_branch[child],d);\n \
+    \       }\n        all_.reserve(n);branch_.reserve(n);\n        for(int c=0;c<n;++c)\
+    \ {\n            all_.emplace_back(static_cast<Id>(max_all[c])+1);\n         \
+    \   branch_.emplace_back(static_cast<Id>(max_branch[c]+1));\n        }\n    }\n\
+    \n    bool active(int v) const {check(v);return active_[v];}\n    bool set_active(int\
+    \ v,bool on=true) {\n        check(v);\n        if(active_[v]==on) return false;\n\
+    \        active_[v]=on;\n        const int delta=on?1:-1;\n        for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c])\
+    \ {\n            const int d=tree_.dist[v][tree_.level[c]];\n            all_[c].add(d,delta);\n\
+    \            // This branch's histogram is measured from its parent centroid c.\n\
+    \            if(child>=0) branch_[child].add(d,delta);\n        }\n        return\
+    \ true;\n    }\n\n    int count_within(int v,int radius) const {check(v);return\
+    \ count_checked(v,radius);}\n    int count_between(int v,int low,int high) const\
+    \ {\n        check(v);\n        if(low>high) return 0;\n        return count_checked(v,high)-(low<=0?0:count_checked(v,low-1));\n\
+    \    }\n\n    std::optional<int> kth_distance(int v,Id k) const {\n        check(v);\n\
+    \        int lo=0,hi=static_cast<int>(active_.size())-1;\n        if(k>=static_cast<Id>(count_checked(v,hi)))\
+    \ return std::nullopt;\n        while(lo<hi) {\n            const int mid=lo+(hi-lo)/2;\n\
+    \            if(k<static_cast<Id>(count_checked(v,mid))) hi=mid;\n           \
+    \ else lo=mid+1;\n        }\n        return lo;\n    }\n};\n\n}  // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include \"CentroidDecomposition.hpp\"\n#include \"../data-structure/FenwickTree.hpp\"\
+    \n#include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass DynamicTreeRadiusCount {\n    using Id=std::size_t;\n    CentroidDecomposition\
+    \ tree_;\n    std::vector<bool> active_;\n    std::vector<FenwickTree<int>> all_,branch_;\n\
+    \n    void check(int v) const {\n        if(v<0 || static_cast<Id>(v)>=active_.size())\
+    \ throw std::out_of_range(\"tree radius vertex\");\n    }\n    static int prefix(const\
+    \ FenwickTree<int>& tree,int radius) {\n        return tree.prefix_sum(std::min(tree.size(),static_cast<Id>(radius)+1));\n\
+    \    }\n    int count_checked(int v,int radius) const {\n        if(radius<0)\
+    \ return 0;\n        int answer=0;\n        for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c])\
+    \ {\n            const int need=radius-tree_.dist[v][tree_.level[c]];\n      \
+    \      if(need>=0)\n                answer+=prefix(all_[c],need)-(child<0?0:prefix(branch_[child],need));\n\
+    \        }\n        return answer;\n    }\n\npublic:\n    DynamicTreeRadiusCount(int\
+    \ n,std::span<const std::pair<int,int>> edges)\n        :tree_(n,edges,true),active_(n)\
+    \ {\n        std::vector<int> max_all(n),max_branch(n,-1);\n        for(int v=0;v<n;++v)\
+    \ for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c]) {\n            const int\
+    \ d=tree_.dist[v][tree_.level[c]];\n            max_all[c]=std::max(max_all[c],d);\n\
+    \            if(child>=0) max_branch[child]=std::max(max_branch[child],d);\n \
+    \       }\n        all_.reserve(n);branch_.reserve(n);\n        for(int c=0;c<n;++c)\
+    \ {\n            all_.emplace_back(static_cast<Id>(max_all[c])+1);\n         \
+    \   branch_.emplace_back(static_cast<Id>(max_branch[c]+1));\n        }\n    }\n\
+    \n    bool active(int v) const {check(v);return active_[v];}\n    bool set_active(int\
+    \ v,bool on=true) {\n        check(v);\n        if(active_[v]==on) return false;\n\
+    \        active_[v]=on;\n        const int delta=on?1:-1;\n        for(int c=v,child=-1;c>=0;child=c,c=tree_.parent[c])\
+    \ {\n            const int d=tree_.dist[v][tree_.level[c]];\n            all_[c].add(d,delta);\n\
+    \            // This branch's histogram is measured from its parent centroid c.\n\
+    \            if(child>=0) branch_[child].add(d,delta);\n        }\n        return\
+    \ true;\n    }\n\n    int count_within(int v,int radius) const {check(v);return\
+    \ count_checked(v,radius);}\n    int count_between(int v,int low,int high) const\
+    \ {\n        check(v);\n        if(low>high) return 0;\n        return count_checked(v,high)-(low<=0?0:count_checked(v,low-1));\n\
+    \    }\n\n    std::optional<int> kth_distance(int v,Id k) const {\n        check(v);\n\
+    \        int lo=0,hi=static_cast<int>(active_.size())-1;\n        if(k>=static_cast<Id>(count_checked(v,hi)))\
+    \ return std::nullopt;\n        while(lo<hi) {\n            const int mid=lo+(hi-lo)/2;\n\
+    \            if(k<static_cast<Id>(count_checked(v,mid))) hi=mid;\n           \
+    \ else lo=mid+1;\n        }\n        return lo;\n    }\n};\n\n}  // namespace\
+    \ eez::daily\n"
+  dependsOn:
+  - daily/tree/CentroidDecomposition.hpp
+  - daily/data-structure/FenwickTree.hpp
+  isVerificationFile: false
+  path: daily/tree/DynamicTreeRadiusCount.hpp
+  requiredBy:
+  - tests/daily_dynamic_tree_radius_count.cpp
+  timestamp: '2026-12-19 03:51:07+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/tree/DynamicTreeRadiusCount.hpp
+layout: document
+title: "\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u8DDD\u96E2\u7BC4\u56F2\u30FB\u9806\
+  \u4F4D\u554F\u3044\u5408\u308F\u305B (DynamicTreeRadiusCount)"
+---
+
+単位長の森上で頂点の有効・無効が切り替わる。指定頂点からある距離範囲にある有効頂点数、または距離順で指定順位の距離を求める。
+
+## 問題例
+
+開閉する施設がある木状の道路網で、一定距離内で営業中の施設数と、近い方から指定番目の施設までの距離を求める。
+
+## API
+
+- `DynamicTreeRadiusCount(n,edges)`: 単位長の無向森を渡す。初期状態では全頂点が無効。
+- `set_active(v,on=true)`: 状態を設定し、変化したときに真。状態は `active(v)` で取得できる。
+- `count_within(v,r)`: 距離 $r$ 以下の有効頂点数。`count_between(v,lo,hi)`: 両端を含む距離帯の有効頂点数。
+- `kth_distance(v,k)`: 有効頂点までの距離を昇順に並べた 0 始まりの $k$ 番目。同距離の頂点は別々に数え、不足時は `nullopt`。
+- 同じ連結成分だけを対象にする。自分が有効なら距離 0 に含む。負の上限や空の距離帯では個数 0。
+
+## 計算量
+
+構築・領域 $O(N\log(N+2))$、状態更新・個数 $O(\log^2(N+2))$、順位 $O(\log^3(N+2))$。
+$N$ は頂点数です。一般の可換モノイドを距離帯で集約する場合は `TreeContourIndex` と任意の集約構造を組み合わせます。 C++20、AVX2 不要です。
+
+重心とその枝ごとに距離ヒストグラムを Fenwick 木で持ち、問い合わせ元と同じ枝の個数を引く。距離に対する個数の単調性を使って順位を二分探索する。
+
+```cpp
+#include "daily/tree/DynamicTreeRadiusCount.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<std::pair<int,int>> edges{ {0, 1}, {1, 2}, {2, 3} };
+    DynamicTreeRadiusCount index(4, edges);
+    index.set_active(1);
+    index.set_active(3);
+    assert(index.count_within(0, 2) == 1 && index.kth_distance(0, 1) == 3);
+}
+```

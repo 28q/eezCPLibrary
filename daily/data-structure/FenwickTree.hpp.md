@@ -34,6 +34,10 @@ data:
     title: "\u5404\u533A\u9593\u306E\u548C\u306B\u7BC4\u56F2\u6761\u4EF6\u304C\u3042\
       \u308B\u5206\u5272\u306E\u6570"
   - icon: ':warning:'
+    path: daily/geometry/ManhattanDistancePairs.hpp
+    title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u304C\u95BE\u5024\u4EE5\
+      \u4E0B\u306E\u70B9\u5BFE\u6570\u3068\u9806\u4F4D\u9078\u629E"
+  - icon: ':warning:'
     path: daily/geometry/OrthogonalCrossings.hpp
     title: "\u6C34\u5E73\u7DDA\u5206\u3068\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\
       \u6570"
@@ -46,14 +50,31 @@ data:
     title: "\u533A\u9593\u3054\u3068\u306E\u6700\u4F4E\u70B9\u6570\u3092\u6E80\u305F\
       \u3059\u6700\u5C0F\u6574\u6570\u70B9\u96C6\u5408"
   - icon: ':warning:'
+    path: daily/string/PalindromeRangeCounts.hpp
+    title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
+      \u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/tree/DynamicTreeRadiusCount.hpp
+    title: "\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u8DDD\u96E2\u7BC4\u56F2\u30FB\
+      \u9806\u4F4D\u554F\u3044\u5408\u308F\u305B (DynamicTreeRadiusCount)"
+  - icon: ':warning:'
     path: tests/daily_coverage_and_multisets.cpp
     title: tests/daily_coverage_and_multisets.cpp
   - icon: ':warning:'
     path: tests/daily_cyclic_and_interval_dp.cpp
     title: tests/daily_cyclic_and_interval_dp.cpp
   - icon: ':warning:'
+    path: tests/daily_dynamic_tree_radius_count.cpp
+    title: tests/daily_dynamic_tree_radius_count.cpp
+  - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
+  - icon: ':warning:'
+    path: tests/daily_manhattan_distance_pairs.cpp
+    title: tests/daily_manhattan_distance_pairs.cpp
+  - icon: ':warning:'
+    path: tests/daily_palindrome_range_counts.cpp
+    title: tests/daily_palindrome_range_counts.cpp
   - icon: ':warning:'
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
@@ -198,6 +219,7 @@ data:
   requiredBy:
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/SubarraySumIndex.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
   - daily/data-structure/RangeAddGcd.hpp
   - daily/data-structure/OfflinePointRectangleSum.hpp
   - daily/data-structure/OfflineDynamicRangeKth.hpp
@@ -207,17 +229,22 @@ data:
   - daily/optimization/IntervalPointQuotaCover.hpp
   - daily/dp/IntervalSumPartitionCount.hpp
   - daily/geometry/OrthogonalCrossings.hpp
+  - daily/geometry/ManhattanDistancePairs.hpp
   - daily/geometry/RectangleOverlapCount.hpp
+  - daily/string/PalindromeRangeCounts.hpp
   - tests/daily_range_queries_and_sets.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_partition_and_order.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
   - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_manhattan_distance_pairs.cpp
   - tests/daily_standard_structures.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_signed_sequence_dp.cpp
   - tests/daily_temporal_rank_ranges.cpp
+  - tests/daily_palindrome_range_counts.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC

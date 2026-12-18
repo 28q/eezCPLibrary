@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/PalindromeRangeCounts.hpp
+    title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
+      \u306E\u500B\u6570"
+  - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
+  - icon: ':warning:'
+    path: tests/daily_palindrome_range_counts.cpp
+    title: tests/daily_palindrome_range_counts.cpp
   - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
@@ -74,8 +81,10 @@ data:
   path: daily/string/Manacher.hpp
   requiredBy:
   - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/PalindromeRangeCounts.hpp
   - tests/daily_substring_queries.cpp
   - tests/daily_string.cpp
+  - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -87,8 +96,7 @@ title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
 
 ## 問題
 
-列 $S$ に対して、各要素または要素間を中心とする最長の回文区間を求める。
-得られた半径から、任意の区間 $[l,r)$ が回文か判定する。
+列に対して、各要素および要素間を中心とする最長回文の半径を求める。半径を使って指定区間が回文か判定する。
 
 ## API
 
@@ -97,8 +105,8 @@ title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
 - `Manacher(s)`：`size()` と添字アクセスを備える列を、要素の `==` で比較して前処理する。元の列は保持しない。
 - `odd()[i] = k`：位置 $i$ を中心とする最長回文は $[i-k+1,i+k)$。$k$ は中心を含む半径。
 - `even()[i] = k`：位置 $i$ の直前を中心とする最長回文は $[i-k,i+k)$。末尾の直後を中心とする長さ $0$ の区間は格納しない。
-- `is_palindrome(l, r)`：$0\le l\le r\le |S|$ に対して、$[l,r)$ が回文なら真。空区間は回文とする。
-- `longest()`：最長回文の両端 `{l,r}` を返す。長さが同じなら最左、空列では `{0,0}`。
+- `is_palindrome(l, r)`：$0\le l\le r\le |S|$ に対して、$[l,r)$ が回文なら真。空区間は回文とする。添字の範囲はデバッグ時の `assert` で検査するが、範囲外の例外や戻り値は保証しない。
+- `longest()`：最長回文を表す0始まり半開区間の両端 `{l,r}` を返す。同長なら最左、空列では `{0,0}`。
 
 ~~~cpp
 #include "daily/string/Manacher.hpp"
@@ -116,7 +124,8 @@ int main() {
 
 ## 計算量
 
-構築は時間・空間 $O(|S|)$。半径配列の参照と区間判定は $O(1)$、最長区間の取得は $O(|S|)$。
+非空の入力で、要素比較が定数時間なら構築は時間・空間 $O(|S|)$。半径配列の参照と区間判定は $O(1)$。
+`longest()` は半径を毎回走査するため $O(|S|)$。空入力での構築と最長区間の取得は定数時間。
 
 ## 検証
 

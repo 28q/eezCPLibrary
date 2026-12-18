@@ -2,10 +2,17 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/math/SegmentedMultiplicativeValues.hpp
+    title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
+      \u6CD5\u7684\u95A2\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/math/SquarefreeCount.hpp
     title: "\u5E73\u65B9\u56E0\u5B50\u3092\u6301\u305F\u306A\u3044\u6574\u6570\u306E\
       \u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_interval_counts_and_lattice.cpp
+    title: tests/daily_interval_counts_and_lattice.cpp
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
@@ -51,7 +58,9 @@ data:
   path: daily/math/IntegerKthRoot.hpp
   requiredBy:
   - daily/math/SquarefreeCount.hpp
+  - daily/math/SegmentedMultiplicativeValues.hpp
   - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_number_algebra.cpp
   timestamp: '2026-12-19 00:29:54+09:00'
   verificationStatus: LIBRARY_ALL_AC

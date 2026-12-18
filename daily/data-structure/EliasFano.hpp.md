@@ -138,12 +138,12 @@ title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\u
 
 ## API
 
-- `EliasFano(values)`：非減少な `uint64_t` 列を構築する。符号なし64ビットの全域・空列・重複に対応。
-- `at(i)`：$0$ 始まりの添字の値。`lower_bound(x)` / `upper_bound(x)`：位置を返す。該当しなければ列長。
+- `EliasFano(values)`：非減少な `uint64_t` 列を構築する。符号なし64ビットの全域・空列・重複に対応。非減少でない入力は `std::invalid_argument`。
+- `at(i)`：0 始まりの添字の値。範囲外は `std::out_of_range`。`lower_bound(x)` / `upper_bound(x)`：$x$ 以上の最初の位置 / $x$ より大きい最初の位置。該当しなければ `size()`。
 - `count(x)`：$x$ と同じ値の個数。`predecessor(x)` / `successor(x)`：それぞれ $x$ 以下の最大／$x$ 以上の最小。なければ `nullopt`。
-- `packed_low_bits()` / `unary_high_bits()`：ディレクトリ・丸めを除いた下位・上位のビット数。
+- `packed_low_bits()` / `unary_high_bits()`：ディレクトリ・ワードへの丸めを除く論理ビット数の内訳。実メモリ量とは異なる。空列では両方 0。
 
 ## 計算量
 
-要素数 $N>0$、値幅 $U=\max A-\min A$。構築 $O(N)$、取得・照会 $O(\log N)$（$N\ge 2$）。
+要素数 $N>0$、値幅 $U=\max A-\min A$。構築 $O(N)$、取得・照会 $O(\log(N+1))$。上位バケットの境界を select で求め、そのバケット内の下位ビットを二分探索する。
 ビット列とディレクトリの合計は $O(N(1+\log(1+U/N)))$ ビット（固定64ビット環境）。

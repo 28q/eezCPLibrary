@@ -40,6 +40,9 @@ data:
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   - icon: ':warning:'
+    path: tests/daily_interval_counts_and_lattice.cpp
+    title: tests/daily_interval_counts_and_lattice.cpp
+  - icon: ':warning:'
     path: tests/daily_lp_and_euclid.cpp
     title: tests/daily_lp_and_euclid.cpp
   - icon: ':warning:'
@@ -72,6 +75,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
+  - icon: ':warning:'
+    path: verify/custom/atcoder-abc362-e.cpp
+    title: verify/custom/atcoder-abc362-e.cpp
   - icon: ':warning:'
     path: verify/custom/atcoder-dp-m.cpp
     title: verify/custom/atcoder-dp-m.cpp
@@ -189,6 +195,7 @@ data:
   requiredBy:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - verify/custom/atcoder-dp-m.cpp
+  - verify/custom/atcoder-abc362-e.cpp
   - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_exact_walk_and_ring.cpp
   - tests/daily_formal_and_tensor.cpp
@@ -199,6 +206,7 @@ data:
   - tests/daily_q_binomial_and_krylov.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_certificates_and_digits.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_exact_structure.cpp

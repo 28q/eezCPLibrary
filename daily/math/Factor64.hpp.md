@@ -40,6 +40,9 @@ data:
     path: tests/daily_formal_and_tensor.cpp
     title: tests/daily_formal_and_tensor.cpp
   - icon: ':warning:'
+    path: tests/daily_interval_counts_and_lattice.cpp
+    title: tests/daily_interval_counts_and_lattice.cpp
+  - icon: ':warning:'
     path: tests/daily_rank_carry_and_convex.cpp
     title: tests/daily_rank_carry_and_convex.cpp
   - icon: ':warning:'
@@ -228,6 +231,7 @@ data:
   - tests/prime_kth_root_cosets.cpp
   - tests/sum_two_squares.cpp
   - tests/divisor_convolution.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
   - tests/modular_square_roots.cpp
   - tests/composite_binomial.cpp
   - tests/daily_rank_carry_and_convex.cpp
@@ -255,7 +259,7 @@ title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u52
   \u89E3\u30FB\u7D04\u6570\u5217\u6319"
 ---
 
-符号なし64ビット整数を対象に、素数判定・素因数分解・約数列挙を行います。
+符号なし64ビット整数に対して素数かを判定する。正の整数なら素因数分解と正の約数の列挙も行う。
 C++20 と GCC / Clang の符号なし128ビット整数拡張を使います。SIMD は不要です。
 
 ## API
@@ -263,11 +267,11 @@ C++20 と GCC / Clang の符号なし128ビット整数拡張を使います。S
 `eez::daily` 名前空間にあります。
 
 - `is_prime_64(n)`：素数なら true。0 と 1 は false。判定は決定的で、乱数は使いません。
-- `factorize_64(n, seed)`：素因数を重複込みで昇順に返します。1 の結果は空です。
-- `divisors_64(n, seed)`：正の約数を昇順に返します。1 の結果は `{1}` です。
+- `factorize_64(n, seed)`：素因数を `vector<uint64_t>` で昇順に返す。例えば $60$ は `{2,2,3,5}`。素因数を指数の組にまとめるAPIではない。1の結果は空。
+- `divisors_64(n, seed)`：正の約数を重複なく昇順に返す。1と $n$ を含む（$n=1$ では `{1}` のみ）。
 
 `n` / `seed` は `uint64_t` です。分解・列挙は `n=0` で `std::invalid_argument` を送出します。
-`seed` は省略でき、分解の探索経路だけを変えます。結果はどの seed でも同じです。
+`seed` の既定値は固定で、変えると分解時の探索経路が変わる。素因数や約数の内容が近似になるわけではなく、結果は昇順で同じ。
 
 ```cpp
 #include "daily/math/Factor64.hpp"
@@ -288,11 +292,11 @@ int main() {
 
 小さい素数で試し割りした後、Miller–Rabin 法を最初の12素数を底として実行します。
 この12底すべてに対する最小の強擬素数は2の64乗を超えます。
-判定の剰余演算回数は O(log n) です。
+素数判定は 64 ビット全域で決定的。$n\ge2$ で $O(\log n)$ 回の剰余演算、0・1は定数時間。
 
 合成数は Brent 法による Pollard の ρ 法で分割します。
 複数歩分の差を掛けてから GCD を取り、GCD が合成数自体になったときは直前の区間を1歩ずつ調べます。
-失敗した探索はパラメータを変えてやり直すため、分解の最悪実行時間は保証しません。
+失敗した探索はパラメータを変えてやり直すため、分解の最悪実行時間や一定回数での打ち切りは保証しない。
 約数列挙は分解に加え、約数の個数を d として O(d log d) 時間・O(d) メモリです。
 
 参考：[Sorenson・Webster](https://arxiv.org/abs/1509.00864)、

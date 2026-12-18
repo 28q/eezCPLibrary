@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/data-structure/ClampedWalkIndex.hpp
+    title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
+      \u6210\u3068\u9006\u50CF"
+  - icon: ':warning:'
     path: daily/data-structure/DenseSegmentTree2D.hpp
     title: "\u70B9\u4EE3\u5165\u4ED8\u304D\u306E\u5BC6\u306A\u9577\u65B9\u5F62\u96C6\
       \u7D04"
@@ -69,6 +73,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_axis_aligned_square_coverage.cpp
     title: tests/daily_axis_aligned_square_coverage.cpp
+  - icon: ':warning:'
+    path: tests/daily_clamped_walk.cpp
+    title: tests/daily_clamped_walk.cpp
   - icon: ':warning:'
     path: tests/daily_cyclic_and_interval_dp.cpp
     title: tests/daily_cyclic_and_interval_dp.cpp
@@ -224,6 +231,7 @@ data:
   - daily/data-structure/RangeAddGcd.hpp
   - daily/data-structure/DualSegmentTree.hpp
   - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/ClampedWalkIndex.hpp
   - daily/data-structure/RetroactivePriorityQueue.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
@@ -233,6 +241,7 @@ data:
   - daily/string/DynamicStringHash.hpp
   - daily/string/DynamicParentheses.hpp
   - tests/daily_text_edits_and_ladders.cpp
+  - tests/daily_clamped_walk.cpp
   - tests/daily_advanced_range_maps.cpp
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp

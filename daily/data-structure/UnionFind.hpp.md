@@ -13,6 +13,10 @@ data:
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
+  - icon: ':warning:'
+    path: daily/graph/MinimumCycleBasis.hpp
+    title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u91CD\u307F\u30B5\u30A4\
+      \u30AF\u30EB\u57FA\u5E95 (MinimumCycleBasis)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
@@ -32,6 +36,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_cycle_basis.cpp
+    title: tests/daily_minimum_cycle_basis.cpp
   - icon: ':warning:'
     path: tests/daily_solid_and_visibility.cpp
     title: tests/daily_solid_and_visibility.cpp
@@ -118,11 +125,13 @@ data:
   - data-structure/UnionFind.hpp
   - daily/geometry/DiskUnionMeasure.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/graph/MinimumCycleBasis.hpp
   - daily/graph/KruskalForest.hpp
   - daily/graph/KBestSpanningTrees.hpp
   - daily/string/RepeatedSubstringProfile.hpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily.cpp
+  - tests/daily_minimum_cycle_basis.cpp
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_standard_structures.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
