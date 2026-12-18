@@ -7,13 +7,13 @@ documentation_of: ../../daily/data-structure/MinMaxHeap.hpp
 
 ## API
 
-- `MinMaxHeap<T,Less>(less)`：空の構造。`MinMaxHeap(values,less)`：配列からまとめて構築。比較は狭義弱順序です。
+- `MinMaxHeap<T,Less>(less)`：空の構造。`MinMaxHeap(values,less)`：配列からまとめて構築。比較は狭義弱順序で、`const` で呼び出せることが必要です。
 - `push(x)`：追加。`min()` / `max()`：比較順で最初・最後の値を参照で取得（`bool` では値）。
 - `pop_min()` / `pop_max()`：最小・最大の要素を一つ取り除き、その値を返す。
 - `size()`、`empty()`：現在の要素数と空判定。
 
 重複を許す。空の状態で両端の取得・削除をすると `std::out_of_range`。
-比較順で同値の要素を取り出す順番は不定。取得で得た参照は次の更新をまたいで保持しない。
+比較順で同値の要素を取り出す順番は不定。取得で得た参照は次の更新をまたいで保持しない。値を保持するときは参照ではなくコピーを取ります（`bool` の取得は値）。
 
 ## 計算量
 

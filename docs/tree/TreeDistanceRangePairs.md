@@ -12,8 +12,8 @@ documentation_of: ../../daily/tree/TreeDistanceRangePairs.hpp
 ## API
 
 - `tree_distance_range_pairs(n,edges,lo,hi)`: 両端を含む区間 `[lo,hi]` 内に距離がある、順序を区別しない異なる頂点対の数を返す。
-- 無向森を渡す。異なる連結成分の組は数えない。距離 0 の組は含まず、区間が空なら 0。
-- 自己ループ、多重辺、閉路を含む入力は例外。すべての距離の個数が必要な場合は `TreeDistanceConvolution` を使う。
+- 無向森を渡す。異なる連結成分の組は数えない。距離 0 の組は含まず、下限が上限より大きい区間は、森を検査してから 0 を返す。下限が負でも、正の距離だけを数える。
+- 自己ループ、多重辺、閉路を含む入力は `std::invalid_argument`。範囲外の辺端点は `std::out_of_range`。すべての距離の個数が必要な場合は `TreeDistanceConvolution` を使う。
 
 ## 計算量
 
