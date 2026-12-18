@@ -11,6 +11,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
+  - icon: ':warning:'
+    path: tests/daily_periodic_and_radial.cpp
+    title: tests/daily_periodic_and_radial.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp
@@ -65,6 +68,7 @@ data:
   requiredBy:
   - daily/convolution/EvenModXorConvolution.hpp
   - tests/daily_dyadic_field_and_cover.cpp
+  - tests/daily_periodic_and_radial.cpp
   - tests/daily_math_complements.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_ALL_AC

@@ -45,6 +45,9 @@ data:
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
   - icon: ':warning:'
+    path: tests/daily_periodic_and_radial.cpp
+    title: tests/daily_periodic_and_radial.cpp
+  - icon: ':warning:'
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
   - icon: ':warning:'
@@ -152,6 +155,7 @@ data:
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_periodic_and_radial.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_sparse_and_spectrum.cpp

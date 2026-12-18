@@ -211,10 +211,12 @@ title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (Shor
 ## API
 
 `ShortestPathCriticality(n, arcs, source)`: 非負の `int64_t` 重みを持つ `CriticalShortestArc{from,to,cost}` を受け取ります。
-`distance(t)`: 最短距離。到達不能なら `nullopt`。
-`vertex_required(t,v)` / `edge_required(t,i)`: 終点に到達でき、すべての最短経路が指定の頂点・辺を通るか。
+`distance(t)`：符号付き 64 ビットで表せる最短距離。なければ `nullopt`。
+`vertex_required(t,v)` / `edge_required(t,i)`：表現可能な最短距離があり、すべての最短経路が指定の頂点・辺を通るか。
+到達不能ならどちらも偽で、辺 ID は元の入力順の $0$ 始まりです。
 `requirements(t)`: 必須頂点と必須辺 ID を、それぞれ始点側から並べたリスト。到達不能なら `nullopt`。
-平行辺と重み $0$ の閉路を許します。始点・終点も必須頂点に含まれます。
+平行辺は入力番号で区別し、重み $0$ の閉路も許します。始点・終点も必須頂点に含まれます。
+始点自身を終点にすると、その頂点一つ・必須辺なしになります。
 最短距離が `int64_t` に収まらない頂点は到達不能と同じ扱いです。
 
 ## 計算量

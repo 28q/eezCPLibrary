@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+    title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
+      \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
+  - icon: ':warning:'
+    path: tests/daily_bipartite_minimum_weight_edge_cover.cpp
+    title: tests/daily_bipartite_minimum_weight_edge_cover.cpp
+  - icon: ':warning:'
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp
   _extendedVerifiedWith: []
@@ -146,7 +153,9 @@ data:
   isVerificationFile: false
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
+  - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
   - tests/daily_graph_toolbox.cpp
+  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

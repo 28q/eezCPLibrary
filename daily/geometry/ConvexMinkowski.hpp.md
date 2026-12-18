@@ -6,8 +6,15 @@ data:
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/ConvexTranslationContact.hpp
+    title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
+      \u884C\u79FB\u52D5"
+  - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
+    path: tests/daily_convex_translation_contact.cpp
+    title: tests/daily_convex_translation_contact.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -98,6 +105,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexMinkowski.hpp
   requiredBy:
+  - daily/geometry/ConvexTranslationContact.hpp
+  - tests/daily_convex_translation_contact.cpp
   - tests/daily_convex_and_boundary.cpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
@@ -107,13 +116,29 @@ layout: document
 title: "\u51F8\u591A\u89D2\u5F62\u306E\u30DF\u30F3\u30B3\u30D5\u30B9\u30AD\u30FC\u548C"
 ---
 
-2つの凸集合に対して、一方から選んだ点と他方から選んだ点のベクトル和すべてが作る凸集合を求める。
+2つの凸集合に対して、各集合から1点ずつ選んだときのベクトル和全体が作る凸集合の頂点を求める。
 
 ## API
 
-- `convex_minkowski_sum(a,b)`：結果の頂点を最下点（同じ高さなら左端）から反時計回りに返す。途中の共線点や閉じるための始点の繰り返しは含めない。
-- 入力は空、1点、異なる2点、または厳密凸な反時計回りの周回順。始点は任意。空集合との和は空。
+- `eez::daily::convex_minkowski_sum(a,b)`：結果の頂点を最下点（同じ高さなら左端）から反時計回りに返す。途中の共線点や閉じるための始点の繰り返しは含めない。
+- 入力は`IntPoint` 列。各集合は空・点・相異なる2点を端点とする線分・厳密凸多角形のいずれか。多角形は反時計回りの頂点列で、始点を繰り返さない。始点は任意。片方が空なら、入力検査をせず空を返す。
 
-`IntPoint` 座標は $[-5\cdot10^8,5\cdot10^8]$。結果は $[-10^9,10^9]$。
-辺方向の順序を使ったマージで、頂点数 $N,M$ に対し時間 $O(N+M)$、出力以外の追加領域 $O(1)$。
-凸性と周回順は前提であり、自己交差の検査はしない。
+両方が非空なら、座標の絶対値が $5\cdot10^8$ を超えると `out_of_range`。線分の端点が同じか、多角形の連続する3頂点が厳密に左折しなければ `invalid_argument`。
+自己交差は検査しないため、単純な厳密凸多角形であることは呼び出し側が保証する。出力座標の絶対値は $10^9$ 以下。
+
+## 計算量
+
+辺方向の順序を使ったマージで、頂点数 $N,M$ に対し時間 $O(N+M)$、出力以外の追加領域 $O(1)$。片方が空なら定数時間。
+
+## 使用例
+
+~~~cpp
+#include "daily/geometry/ConvexMinkowski.hpp"
+#include <cassert>
+int main() {
+    using namespace eez::daily;
+    const std::vector<IntPoint> a{ {2, 0}, {0, 0}}, b{ {0, 0}, {0, 1}};
+    const std::vector<IntPoint> want{ {0, 0}, {2, 0}, {2, 1}, {0, 1}};
+    assert(convex_minkowski_sum(a, b) == want);
+}
+~~~

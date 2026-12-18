@@ -18,6 +18,10 @@ data:
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u30DF\u30F3\u30B3\u30D5\u30B9\u30AD\u30FC\
       \u548C"
   - icon: ':warning:'
+    path: daily/geometry/ConvexTranslationContact.hpp
+    title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
+      \u884C\u79FB\u52D5"
+  - icon: ':warning:'
     path: daily/geometry/DiscreteFrechet.hpp
     title: "\u6298\u308C\u7DDA\u306E\u96E2\u6563\u30D5\u30EC\u30B7\u30A7\u8DDD\u96E2\
       \u3068\u5BFE\u5FDC"
@@ -116,6 +120,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
+    path: tests/daily_convex_translation_contact.cpp
+    title: tests/daily_convex_translation_contact.cpp
   - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
@@ -248,6 +255,7 @@ data:
   - daily/geometry/SquareCount2D.hpp
   - daily/geometry/OrthogonalPolygonBoolean.hpp
   - daily/geometry/PointSetDiameter.hpp
+  - daily/geometry/ConvexTranslationContact.hpp
   - daily/geometry/PolygonSimplicity.hpp
   - daily/geometry/MinimumAreaEnclosingRectangle.hpp
   - daily/geometry/PolygonTriangulation.hpp
@@ -257,6 +265,7 @@ data:
   - tests/daily_mesh_and_incidence.cpp
   - tests/daily_curve_and_box.cpp
   - tests/daily_point_multiset_congruence.cpp
+  - tests/daily_convex_translation_contact.cpp
   - tests/daily_disk_range_add_points.cpp
   - tests/daily_convex_and_boundary.cpp
   - tests/daily_triangle_angle_profile.cpp

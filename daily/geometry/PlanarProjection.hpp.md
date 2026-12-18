@@ -15,6 +15,10 @@ data:
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u534A\u5E73\u9762\u5207\u65AD\u3068\u5171\
       \u901A\u9818\u57DF"
   - icon: ':warning:'
+    path: daily/geometry/ConvexTranslationContact.hpp
+    title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
+      \u884C\u79FB\u52D5"
+  - icon: ':warning:'
     path: daily/geometry/GeometricMedian.hpp
     title: "\u5E73\u9762\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u5E7E\u4F55\u4E2D\u592E\
       \u5024"
@@ -52,6 +56,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
+    path: tests/daily_convex_translation_contact.cpp
+    title: tests/daily_convex_translation_contact.cpp
   - icon: ':warning:'
     path: tests/daily_curve_and_box.cpp
     title: tests/daily_curve_and_box.cpp
@@ -129,9 +136,11 @@ data:
   - daily/geometry/ConvexPolygonClip.hpp
   - daily/geometry/PolylineSimplification.hpp
   - daily/geometry/LargestInscribedDisk.hpp
+  - daily/geometry/ConvexTranslationContact.hpp
   - daily/geometry/MinimumAreaEnclosingRectangle.hpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_curve_and_box.cpp
+  - tests/daily_convex_translation_contact.cpp
   - tests/daily_convex_and_boundary.cpp
   - tests/daily_sweep_and_contours.cpp
   - tests/daily_regions_and_alignment.cpp

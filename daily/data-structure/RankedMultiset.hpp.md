@@ -133,11 +133,16 @@ title: "\u9806\u4F4D\u7167\u4F1A\u3064\u304D\u591A\u91CD\u96C6\u5408"
 
 ## API
 
-- `RankedMultiset(universe)`：候補の `vector<T>` を渡す。集合自体は空で始まる。
-- `insert(x)`、`erase_one(x)`、`count(x)`：１個を挿入／削除、現在の個数。登録のない挿入はエラーで、削除は存在しなければ `false`。
+- `RankedMultiset(universe)`：候補の `vector<T>` を渡します。候補の重複を除いて登録し、集合自体は空で始まります。
+- `insert(x)`、`erase_one(x)`、`count(x)`：1 個を挿入／削除、現在の個数。未登録の挿入は `std::out_of_range`、未登録や個数 $0$ の削除は `false`。
 - `order_of_key(x)`：$x$ より小さい値の個数。`kth(k)`：重複込みで昇順の $0$ 始まりの $k$ 番目。範囲外なら `nullopt`。
 - `predecessor(x)` / `successor(x)`：$x$ 未満の最大と、$x$ 以上の最小。なければ `nullopt`。
 - `size()`：重複込みの要素数。照会に用いる値は登録不要です。
 
-値は `<` により比較し、順序上同じキーは同一と扱います。
-候補数を $U$ として構築 $O(U\log(U+1))$、各更新・照会 $O(\log(U+1))$、領域 $O(U)$。
+比較 `<` は狭義弱順序です。等値を順序上の同値とし、順位照会では登録候補から選んだ代表値を返します。
+個数の型は `uint64_t`。挿入で全体が上限を超える場合は `std::overflow_error`。
+
+## 計算量
+
+候補数を $U$、異なる候補数を $D$ として、構築 $O(U\log U)$、更新・順位・個数照会 $O(\log D)$、`size()` は $O(1)$。
+$U\le1$ の構築と $D\le1$ の操作は定数時間。保持領域は $O(U)$。

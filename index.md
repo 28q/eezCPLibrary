@@ -154,6 +154,9 @@ data:
     - icon: ':warning:'
       path: daily/convolution/FourierTransform.hpp
       title: "\u4EFB\u610F\u9577\u306E\u8907\u7D20\u96E2\u6563 Fourier \u5909\u63DB"
+    - icon: ':warning:'
+      path: daily/convolution/KrawtchoukTransform.hpp
+      title: "Hamming \u91CD\u307F\u3067\u5727\u7E2E\u3057\u305F Walsh \u5909\u63DB"
     - icon: ':heavy_check_mark:'
       path: daily/convolution/RelaxedConvolution.hpp
       title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
@@ -239,6 +242,10 @@ data:
       path: daily/data-structure/DynamicSubsetSumMex.hpp
       title: "\u52D5\u7684\u306A\u6B63\u6574\u6570\u591A\u91CD\u96C6\u5408\u306E\u90E8\
         \u5206\u548C MEX"
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicWeightedQuantile.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u9806\u4F4D\u30FB\u4E2D\u592E\u5024\u3068\u7D76\
+        \u5BFE\u504F\u5DEE\u306E\u52D5\u7684\u7BA1\u7406"
     - icon: ':warning:'
       path: daily/data-structure/EliasFano.hpp
       title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
@@ -616,6 +623,10 @@ data:
       title: "\u90E8\u5206\u96C6\u5408\u30FB\u4E0A\u4F4D\u96C6\u5408\u306E\u30BC\u30FC\
         \u30BF\u5909\u63DB"
     - icon: ':warning:'
+      path: daily/dp/SubtractionGameGrundy.hpp
+      title: "\u77F3\u53D6\u308A\u30B2\u30FC\u30E0\u306E Grundy \u6570\u3068\u5468\
+        \u671F"
+    - icon: ':warning:'
       path: daily/dp/staircase_monge_envelope.hpp
       title: "\u968E\u6BB5\u578B Monge \u4E0B\u5074\u5305\u7D61"
   - name: daily
@@ -763,6 +774,10 @@ data:
       path: daily/geometry/ConvexSurdLatticeIndex.hpp
       title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u51F8\u591A\u89D2\u5F62\u3092\u683C\
         \u5B50\u70B9\u3067\u6570\u3048\u4E0A\u3052\u30FB\u9806\u4F4D\u4ED8\u3051"
+    - icon: ':warning:'
+      path: daily/geometry/ConvexTranslationContact.hpp
+      title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
+        \u884C\u79FB\u52D5"
     - icon: ':warning:'
       path: daily/geometry/DiscreteFrechet.hpp
       title: "\u6298\u308C\u7DDA\u306E\u96E2\u6563\u30D5\u30EC\u30B7\u30A7\u8DDD\u96E2\
@@ -998,6 +1013,10 @@ data:
       path: daily/graph/BipartiteMatchingAnalysis.hpp
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
         \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
+    - icon: ':warning:'
+      path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+      title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
+        \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteWeightedVertexCover.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
@@ -1045,6 +1064,9 @@ data:
       path: daily/graph/CriticalPathSchedule.hpp
       title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
         \u30C6\u30A3\u30AB\u30EB\u30D1\u30B9"
+    - icon: ':warning:'
+      path: daily/graph/DAGGrundyGame.hpp
+      title: "DAG \u4E0A\u306E Grundy \u6570\u3068\u5FC5\u52DD\u624B (DAGGrundyGame)"
     - icon: ':warning:'
       path: daily/graph/DAGPathCover.hpp
       title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
@@ -1365,6 +1387,10 @@ data:
       path: daily/linear-algebra/SparseMatrix.hpp
       title: "\u758E\u884C\u5217\u306E\u5727\u7E2E\u3068\u30D9\u30AF\u30C8\u30EB\u7A4D"
     - icon: ':warning:'
+      path: daily/linear-algebra/SymmetricInertia.hpp
+      title: "\u5BFE\u79F0\u884C\u5217\u306E\u6163\u6027\u3068\u4E8C\u6B21\u5F62\u5F0F\
+        \u306E\u5411\u304D"
+    - icon: ':warning:'
       path: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
       title: "\u5B9F\u5BFE\u79F0\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u56FA\u6709\
         \u5024"
@@ -1387,6 +1413,10 @@ data:
   - name: daily/math
     pages:
     - icon: ':warning:'
+      path: daily/math/AbsorbingMarkovChain.hpp
+      title: "Markov \u9023\u9396\u306E\u5230\u9054\u78BA\u7387\u3068\u6761\u4EF6\u4ED8\
+        \u304D\u5230\u9054\u6642\u9593"
+    - icon: ':warning:'
       path: daily/math/AdaptiveSimpson.hpp
       title: "\u9069\u5FDC Simpson \u6CD5\u306B\u3088\u308B\u6570\u5024\u7A4D\u5206"
     - icon: ':heavy_check_mark:'
@@ -1408,6 +1438,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/BinomialPrefixQueries.hpp
       title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
+    - icon: ':warning:'
+      path: daily/math/BinomialValuationHistogram.hpp
+      title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
     - icon: ':warning:'
       path: daily/math/BoundedAffineCongruences.hpp
       title: "\u6709\u754C\u6574\u6570\u533A\u9593\u306E\u4E00\u6B21\u5408\u540C\u5F0F\
@@ -1467,6 +1500,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/IntegerKthRoot.hpp
       title: "\u6574\u6570 k \u4E57\u6839"
+    - icon: ':warning:'
+      path: daily/math/IntegerPartitionIndex.hpp
+      title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570\u30FB\u9806\u4F4D\u30FB\u5FA9\
+        \u5143"
     - icon: ':heavy_check_mark:'
       path: daily/math/IntegerPartitions.hpp
       title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570"
@@ -1522,6 +1559,9 @@ data:
       path: daily/math/PerfectPowerPairs.hpp
       title: "\u7A4D\u304C\u5B8C\u5168\u51AA\u306B\u306A\u308B\u7B26\u53F7\u4ED8\u304D\
         \u6574\u6570\u306E\u7D44\u6570"
+    - icon: ':warning:'
+      path: daily/math/PermutationKthRoot.hpp
+      title: "\u9806\u5217\u306E K \u4E57\u6839\u306E\u69CB\u6210"
     - icon: ':heavy_check_mark:'
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
@@ -1625,6 +1665,9 @@ data:
       path: daily/optimization/DeadlineScheduling.hpp
       title: "\u7DE0\u5207\u5185\u306B\u5B9F\u65BD\u3067\u304D\u308B\u4ED5\u4E8B\u306E\
         \u6700\u5927\u500B\u6570"
+    - icon: ':warning:'
+      path: daily/optimization/DiscreteConvexMinimum.hpp
+      title: "\u6574\u6570\u533A\u9593\u4E0A\u306E\u96E2\u6563\u51F8\u6700\u5C0F\u5024"
     - icon: ':warning:'
       path: daily/optimization/ExactCoverDLX.hpp
       title: "\u5B8C\u5168\u88AB\u8986\u306E\u5FA9\u5143\u3068\u5217\u6319"
@@ -2012,6 +2055,10 @@ data:
       path: daily/string/WeightedPatternPacking.hpp
       title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
         \u6700\u5927\u91CD\u307F\u9078\u629E"
+    - icon: ':warning:'
+      path: daily/string/WeightedRegularSubsequence.hpp
+      title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u306B\u53D7\u7406\u3055\u308C\u308B\
+        \u6700\u5927\u91CD\u307F\u90E8\u5206\u5217"
     - icon: ':heavy_check_mark:'
       path: daily/string/WildcardMatching.hpp
       title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u4ED8\u304D\u306E\u5B8C\u5168\
@@ -2727,6 +2774,9 @@ data:
       path: tests/daily_berlekamp_massey.cpp
       title: tests/daily_berlekamp_massey.cpp
     - icon: ':warning:'
+      path: tests/daily_bipartite_minimum_weight_edge_cover.cpp
+      title: tests/daily_bipartite_minimum_weight_edge_cover.cpp
+    - icon: ':warning:'
       path: tests/daily_bipartite_tools.cpp
       title: tests/daily_bipartite_tools.cpp
     - icon: ':warning:'
@@ -2754,6 +2804,9 @@ data:
       path: tests/daily_convex_and_boundary.cpp
       title: tests/daily_convex_and_boundary.cpp
     - icon: ':warning:'
+      path: tests/daily_convex_translation_contact.cpp
+      title: tests/daily_convex_translation_contact.cpp
+    - icon: ':warning:'
       path: tests/daily_counts_and_cg.cpp
       title: tests/daily_counts_and_cg.cpp
     - icon: ':warning:'
@@ -2765,6 +2818,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_cyclic_and_interval_dp.cpp
       title: tests/daily_cyclic_and_interval_dp.cpp
+    - icon: ':warning:'
+      path: tests/daily_dag_grundy_game.cpp
+      title: tests/daily_dag_grundy_game.cpp
     - icon: ':warning:'
       path: tests/daily_density_and_scheduling.cpp
       title: tests/daily_density_and_scheduling.cpp
@@ -2795,6 +2851,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dynamic_subset_sum_mex.cpp
       title: tests/daily_dynamic_subset_sum_mex.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_weighted_quantile.cpp
+      title: tests/daily_dynamic_weighted_quantile.cpp
     - icon: ':warning:'
       path: tests/daily_edit_distance_to_automaton.cpp
       title: tests/daily_edit_distance_to_automaton.cpp
@@ -2922,6 +2981,9 @@ data:
       path: tests/daily_partition_and_order.cpp
       title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
+      path: tests/daily_periodic_and_radial.cpp
+      title: tests/daily_periodic_and_radial.cpp
+    - icon: ':warning:'
       path: tests/daily_plane_and_rook.cpp
       title: tests/daily_plane_and_rook.cpp
     - icon: ':warning:'
@@ -2948,6 +3010,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_range_queries_and_sets.cpp
       title: tests/daily_range_queries_and_sets.cpp
+    - icon: ':warning:'
+      path: tests/daily_rank_carry_and_convex.cpp
+      title: tests/daily_rank_carry_and_convex.cpp
     - icon: ':warning:'
       path: tests/daily_rank_inversion_rectangle.cpp
       title: tests/daily_rank_inversion_rectangle.cpp
@@ -3101,6 +3166,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_weighted_manhattan_median.cpp
       title: tests/daily_weighted_manhattan_median.cpp
+    - icon: ':warning:'
+      path: tests/daily_weighted_regular_subsequence.cpp
+      title: tests/daily_weighted_regular_subsequence.cpp
     - icon: ':warning:'
       path: tests/daily_window_frontiers_and_co_ranks.cpp
       title: tests/daily_window_frontiers_and_co_ranks.cpp
@@ -3539,6 +3607,9 @@ data:
   - name: verify/custom
     pages:
     - icon: ':warning:'
+      path: verify/custom/atcoder-dp-k.cpp
+      title: verify/custom/atcoder-dp-k.cpp
+    - icon: ':warning:'
       path: verify/custom/atcoder-dp-m.cpp
       title: verify/custom/atcoder-dp-m.cpp
     - icon: ':warning:'
@@ -3562,6 +3633,9 @@ data:
     - icon: ':warning:'
       path: verify/custom/certified_minimum_mean_cycle.cpp
       title: verify/custom/certified_minimum_mean_cycle.cpp
+    - icon: ':warning:'
+      path: verify/custom/codeforces-612e.cpp
+      title: verify/custom/codeforces-612e.cpp
     - icon: ':warning:'
       path: verify/custom/convex_surd_lattice_index.cpp
       title: verify/custom/convex_surd_lattice_index.cpp

@@ -116,13 +116,14 @@ title: "\u7248\u7BA1\u7406\u30FB\u533A\u9593\u30B3\u30D4\u30FC\u304C\u3067\u304D
 ## API
 
 - `PersistentArray<T>(n, initial)`：全体が `initial` の版を作る。
-- `get(i)`：要素を値で返す。
+- `get(i)`：要素を値で返します。`size()` は長さ。
 - `set(i,x)`、`fill(l,r,x)`：値を変更した新しい版を返す。元の版は変わらない。
-- `copy(l,r,source)`：同じ長さの `source` の $[l,r)$ を同じ位置にコピーした新しい版を返す。
+- `copy(l,r,source)`：`source` の $[l,r)$ を同じ位置にコピーした新しい版を返します。別の添字への移動や長さの変更はできません。
 - `differences(l,r,other,emit)`：値が異なる位置を、互いに素な半開区間にして左から `emit(begin,end)` に渡す。隣接する区間を一つにまとめる保証はない。
 
-添字は `std::uint64_t`。長さ $0$ に対応する。値はコピー可能とし、
-`differences` を使う場合のみ等値比較が必要。版の結合は同じ添字のみ。
+添字は `std::uint64_t`。長さ $0$ に対応し、範囲外や逆順の端点は `std::out_of_range`。
+`copy` と `differences` では、空区間でも版の長さが同じでなければ `std::invalid_argument`。
+値はコピー可能とし、`differences` を使う場合のみ等値比較が必要です。
 領域がほぼ同じ二つのスナップショットから変更箇所を抜き出す場合に使える。
 
 ## 計算量

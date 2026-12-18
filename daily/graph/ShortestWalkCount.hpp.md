@@ -163,9 +163,11 @@ title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650
 ## API
 
 `count_shortest_walks(graph, source, modulus)` に `WeightedDigraph` と正の符号なし64ビット法を渡す。
-- `paths.dist[v]`: 最短距離の `optional`。
+- `paths.dist[v]`：最短距離の `optional<int64_t>`。到達不能または距離が型の上限を超える場合は `nullopt`。
+  `paths.path(v)` で最短路を一つ復元できます。個数が無限でも最短距離が有限なら復元できます。
 - `infinite[v]`: 最短ウォークが無限個なら真。
-- `count[v]`: 有限のときの剰余。未到達・無限のときは 0。
+- `count[v]`：有限のときの剰余。未到達・無限のときも $0$ なので、この値だけで区別しないでください。
+  初期の空ウォークも数え、法 $1$ では有限の答えも常に $0$ です。
 
 ## 計算量
 

@@ -5,6 +5,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/convolution/DivisorConvolution.hpp
     title: "\u7D04\u6570\u5909\u63DB\u30FBGCD / LCM \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: daily/math/BinomialValuationHistogram.hpp
+    title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
   - icon: ':heavy_check_mark:'
     path: daily/math/CompositeBinomial.hpp
     title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
@@ -36,6 +39,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_formal_and_tensor.cpp
     title: tests/daily_formal_and_tensor.cpp
+  - icon: ':warning:'
+    path: tests/daily_rank_carry_and_convex.cpp
+    title: tests/daily_rank_carry_and_convex.cpp
   - icon: ':warning:'
     path: tests/divisor_convolution.cpp
     title: tests/divisor_convolution.cpp
@@ -208,6 +214,7 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
+  - daily/math/BinomialValuationHistogram.hpp
   - daily/math/ModularPowerOrbit.hpp
   - daily/math/PowerTower.hpp
   - daily/math/ModularSquareRoots.hpp
@@ -223,6 +230,7 @@ data:
   - tests/divisor_convolution.cpp
   - tests/modular_square_roots.cpp
   - tests/composite_binomial.cpp
+  - tests/daily_rank_carry_and_convex.cpp
   - tests/factor64.cpp
   - tests/modular_power_orbit.cpp
   timestamp: '2026-12-16 01:10:17+09:00'
