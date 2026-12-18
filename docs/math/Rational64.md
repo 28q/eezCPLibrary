@@ -12,11 +12,12 @@ documentation_of: ../../daily/math/Rational64.hpp
 ## API
 
 - `Rational64(numerator,denominator=1)`: 64 ビット以下の整数型から構築する。
-  分母が負なら符号を分子に移す。分母ゼロは std::invalid_argument。
+  分母が負なら符号を分子に移して約分する。分母ゼロは `std::invalid_argument`。
+  約分後の分子が `int64_t` に収まらない場合は構築でも `std::overflow_error`。
   デフォルト構築は \\(0/1\\)。
 - `numerator()` / `denominator()`: 約分後の int64_t の分子と正の uint64_t の分母。
 - `+` / `-` / `*` / `/`: 四則演算。単項の符号反転・複合代入・比較にも対応する。
-  約分後に型の範囲を超えた場合は std::overflow_error、ゼロ除算は std::domain_error。
+  約分後に型の範囲を超えた場合は std::overflow_error、ゼロ除算は `std::domain_error`。たとえば `INT64_MIN/1` は保持できるが、その単項符号反転は保持できない。
 
 任意精度型ではない。各演算後の値が保持範囲を超える場合、後続の演算で小さくなる予定でも例外を投げる。
 ゼロは \\(0/1\\) に正規化する。

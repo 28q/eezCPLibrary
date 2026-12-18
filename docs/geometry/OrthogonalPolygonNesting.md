@@ -11,8 +11,9 @@ documentation_of: ../../daily/geometry/OrthogonalPolygonNesting.hpp
 ## API
 
 - `eez::daily::orthogonal_polygon_nesting(rings)`：輪郭の列を `span<const vector<IntPoint>>` で渡す。
-- 返値の `rings[i]` は元の入力順。`parent` は0始まりの番号または `nullopt`、外側の根の `depth` は0。
-- `area_twice` は輪郭の面積の2倍、`exclusive_area_twice` は直接の子の面積を除いた値。全体の偶奇塗りつぶしの面積の2倍は `odd_even_area_twice`。
+- 返値の `rings[i]` は元の入力順。空入力の結果は空の輪郭列と面積0。`parent` は0始まりの番号または `nullopt`、外側の根の `depth` は0。
+- `area_twice` は輪郭の面積の2倍、`exclusive_area_twice` は直接の子の面積を除いた値。全体の偶奇塗りつぶしの面積の2倍は `odd_even_area_twice`。面積の各値は `uint64_t`。
+  深さ0の外側輪郭を塗り、深さ1を穴にし、深さ2の島を再び塗る（以後も交互）。
 - 輪郭は任意の向きで、終端に始点を重ねない。輪郭同士の境界は接触・交差しないこと。単純性と境界の非接触は呼び出し側の前提で、検査しない。
 - 各座標は $[-10^9,10^9]$。頂点4個未満、斜辺、長さ0の辺、面積0、範囲外の座標は `invalid_argument`。
 

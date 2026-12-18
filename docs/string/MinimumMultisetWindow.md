@@ -9,11 +9,11 @@ documentation_of: ../../daily/string/MinimumMultisetWindow.hpp
 
 ## API
 
-- `MinimumMultisetWindow(requirements,less={})`：必要な要素を出現個数だけ渡す。比較 `less` の両方向が偽なら同じ要素とみなす。
-- `push(x)`：1要素を追加し、その位置で終わる最短の有効な半開区間を返す。なければ `nullopt`。
+- `MinimumMultisetWindow(requirements,less={})`：必要な要素を出現個数だけ渡す。比較 `less` は厳密弱順序とし、両方向が偽なら同じ要素とみなす。入力列の参照は保持しない。
+- `push(x)`：1要素を追加し、現在の入力長を右端とする、0始まりの最短有効半開区間を返す。追加した要素が要求外でも、有効ならその右端の区間を返す。なければ `nullopt`。
 - `best()`：入力済みの全体で最短の区間。同じ長さなら左端が最小のものを返す。
 - `processed()`：入力済みの要素数。`reset()`：必要な多重集合を保ったまま本文を空に戻す。
-- 必要な多重集合が空なら、各末尾で空区間が最短。全体の最短区間は $[0,0)$。
+- 必要な多重集合が空なら、$i$ 回の追加後の `push` は空区間 $[i,i)$ を返す。全体の最短区間は $[0,0)$。
 
 ~~~cpp
 #include "daily/string/MinimumMultisetWindow.hpp"

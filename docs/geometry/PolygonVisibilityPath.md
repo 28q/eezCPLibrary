@@ -7,8 +7,9 @@ documentation_of: ../../daily/geometry/PolygonVisibilityPath.hpp
 
 ## API
 
-- `shortest_path_in_simple_polygon(polygon,start,goal)`：`length` に経路長、`points` に始点・曲がる頂点・終点の列を返す。端点が外部なら `nullopt`。
-- 多角形は向きがどちらでもよい周回順。閉じるために始点を繰り返さない。単純性は前提。
+- `shortest_path_in_simple_polygon(polygon,start,goal)`：`length` に経路長、`points` に始点・曲がる頂点・終点の列を返す。端点が外部なら `nullopt`。始点と終点が多角形内または境界上で同じなら、長さ0とその点1個を返す。
+- 多角形は向きがどちらでもよい周回順。閉じるために始点を繰り返さない。単純性と座標範囲は呼び出し側の前提で、検査しない。
+  頂点数3未満と符号付き面積0は `std::invalid_argument`。通常の探索に進む場合は長さ0の辺も拒否する。
 
 入力の `IntPoint` 座標は $[-10^9,10^9]$。靴紐和の途中値は符号付き64ビットに収まること。
 可視性は整数で判定するが、経路長の比較・出力は `long double`。

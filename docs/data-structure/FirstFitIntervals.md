@@ -9,7 +9,7 @@ documentation_of: ../../daily/data-structure/FirstFitIntervals.hpp
 
 ## API
 
-- `FirstFitIntervals(n,seed)`：初期状態はすべて空き。`seed` は省略可。
+- `FirstFitIntervals(n,seed)`：初期状態はすべて空き。$N=0$ も可。`seed` は省略可。
 - `first_fit(l,k)`：位置 $l$ 以上で必要な長さを確保できる最小の開始位置。なければ `nullopt`。状態は変更しない。
 - `allocate(l,k)`：同じ照会を行い、成功時はその区間を使用中にする。
 - `reserve(l,r)`：全体が空きのときだけ、指定区間 $[l,r)$ を使用中にする。
@@ -21,10 +21,10 @@ documentation_of: ../../daily/data-structure/FirstFitIntervals.hpp
 予約 ID は管理しません。複数回の予約をまたぐ区間や、予約の一部だけでも、全体が使用中なら解放できます。
 空区間の `reserve` / `release` は成功して状態を変えません。逆順・範囲外の端点は例外です。
 添字・長さは `uint64_t`。`first_fit` と `allocate` で長さ $0$ は `std::invalid_argument`。
-開始位置の下限として $l=N$ も有効ですが、正の長さを確保できないため `nullopt` になります。
+開始位置の下限として $l=N$ も有効だが、正の長さを確保できないため `nullopt`。照会は空き区間の端から始める必要はなく、既存の空き区間が $l$ をまたぎ長さが足りれば $l$ を返す。
 
 ## 計算量
 
 空きの連結成分数を $M$ とすると記憶域 $O(M+1)$。
 Treap の期待時間計算量は初期化・最長取得 $O(1)$、
-その他の操作は $O(1+\log(M+1))$（最悪 $O(M+1)$）。
+その他の操作はランダムな優先度のモデルで期待 $O(1+\log(M+1))$（最悪 $O(M+1)$）。空区間の確保・解放は定数時間。固定 seed を知る相手に対して木の均衡は保証しない。

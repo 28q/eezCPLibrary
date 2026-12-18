@@ -11,9 +11,11 @@ documentation_of: ../../daily/math/MultipleUnionCounter.hpp
 
 `MultipleUnionCounter<T>(divisors,max_query[,state_budget]), count_leq(x), sum_leq(x)`
 
-区間は \([1,x]\)。約数候補は正で、照会上限は符号なし 64 ビット。
+区間は $[1,x]$。$x=0$ なら個数・和とも0。照会上限を超える $x$ は `std::out_of_range`。
+約数候補は `vector<uint64_t>`。候補0、または `state_budget=0` は `std::invalid_argument`。空の候補列は有効で、結果は常に0。
 同値・冗長な約数を落としてから構築する。最小公倍数を作る際に上限を検査する。
-係数と中間積は \(T\) に従う。固定幅整数では全中間値を収めるか剰余型を使う。\(S\) は最大の非零状態数で、予算超過時は例外。\(D\) は入力候補数。
+係数と中間積は \(T\) に従う。固定幅整数では全中間値を収めるか剰余型を使う。\(S\) は最大の非零状態数で、各候補を処理した後の非零係数の件数が予算を超えると `std::length_error`。
+`states()` は最終的に残った係数の件数。予算は一時的なメモリ使用量のバイト上限ではない。\(D\) は入力候補数。
 
 ## 計算量
 

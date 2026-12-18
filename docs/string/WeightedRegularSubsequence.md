@@ -9,10 +9,11 @@ documentation_of: ../../daily/string/WeightedRegularSubsequence.hpp
 
 ## API
 
-- `maximum_weight_regular_subsequence(weights, states, start, accepting, next, reconstruct=true)`。状態は0始まり。 `accepting` は受理状態の列。
-- `next(q,i)` は位置 $i$ を採用する場合の遷移先（採用できなければ `nullopt`）。入力の値はコールバック内で参照する。位置を飛ばすと状態は変わらない。
+- `maximum_weight_regular_subsequence(weights, states, start, accepting, next, reconstruct=true)`。状態は0始まり。重みは `span<const int64_t>`、`accepting` は受理状態の列。開始・受理状態が範囲外なら `std::invalid_argument`。
+- `next(q,i)` は位置 $i$ を採用する場合の遷移先の番号（採用できなければ `nullopt`）。範囲外の遷移先を返すと `std::out_of_range`。到達不能な状態の遷移は呼ばない。入力の値はコールバック内で参照する。位置を飛ばすと状態は変わらない。
 - 結果は `weight,final_state,positions`。開始状態が受理状態なら空の部分列も候補。受理される部分列がなければ `nullopt`。
-- `reconstruct=false` では位置列を復元しない。比較した候補の和が符号付き64ビットの範囲を超えると例外。
+- `positions` は0始まり昇順。同じ最大重みの受理状態が複数なら状態番号の最小のものを返す。
+  `reconstruct=false` では位置列は空。比較中の候補の和が符号付き64ビットの範囲を超えると `std::overflow_error`。
 
 ~~~cpp
 #include "daily/string/WeightedRegularSubsequence.hpp"
