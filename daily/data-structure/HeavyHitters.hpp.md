@@ -100,13 +100,15 @@ title: "\u91CD\u307F\u4ED8\u304D\u983B\u51FA\u5019\u88DC\u3068\u983B\u5EA6\u306E
 
 - `HeavyHitters<Key>(K,less)`：$K\ge 1$ 個までカウンターを持つ空の要約。
 - `add(key,w)`：キーに重み $w$ を追加（既定 $1$）。符号なし64ビットで合計を保持する。
-- `bounds(key)`：真の重みを挟む `{lower,upper}`。`candidates()`：候補と下限の列。
-- `total_weight()`、`additive_error_bound()`：全重み $M$ と上界の誤差。
-- `merge(other)`：同じ容量と比較規則を使う別のストリーム要約を加える。
+- `bounds(key)`：真の重みを挟む `{lower,upper}`。未追跡のキーでも呼べます。この場合の下限は $0$。
+  `candidates()` は追跡中のキーと下限を比較順に返します。
+- `total_weight()` / `additive_error_bound()`：全重み $M$ / 各キーに共通する加法誤差上界。`capacity()` は $K$。
+- `merge(other)`：同じ容量と比較上の同値関係を使う要約を加えます。
+  要約元の要素が重複していれば重複分も足します。自己併合は同じ入力を二度加えた状態になります。
 
 真の重みが $M/(K+1)$ を厳密に上回るキーは必ず候補に含まれる。
 報告した候補が必ずその閾値を超えるわけではない。必要なら元の入力をもう一度読み、正確な頻度を数える。
-全キーに対する誤差上界は $\lfloor M/(K+1)\rfloor$ 以下。重みの総和が `uint64_t` を超えると例外。
+全キーに対する誤差上界は $\lfloor M/(K+1)\rfloor$ 以下。重みの総和が `uint64_t` を超える場合は、追加・併合のどちらでも `std::overflow_error`。
 
 ## 計算量
 

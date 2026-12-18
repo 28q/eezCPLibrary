@@ -166,13 +166,14 @@ title: "\u8F9E\u66F8\u8A9E\u3078\u306E\u533A\u5207\u308A\u65B9\u306E\u6700\u5C0F
 
 ## 問題
 
-辞書とテキストに対して、各接頭辞を辞書語の連結として表せるか判定し、最小語数、その区切り方、可能な区切り方の総数を求める。
+辞書とテキストに対して、各接頭辞を辞書語で区切る方法の個数・最小語数・最小語数を達成する区切り方を求める。
 
 ## API
 
-- `eez::daily::DictionarySegmentation<>(words)`：小文字英字の辞書。全バイトを使う場合は `ByteDictionarySegmentation`。辞書は `span<const string_view>` で渡し、空語は許さない。重複語には最初のIDを使う。
-- `analyze(text,mod=1000000007)`：各接頭辞の `min_words` と法 `mod>0` での `ways` を返す。不可能な接頭辞の最小語数は `unreachable`。
-- 結果の `decomposition(prefix)`：最小語数を達成する `{word,begin,end}` の列。 `word` は入力辞書の0始まりID。区間は半開。不可能なら `nullopt`。
+- `eez::daily::DictionarySegmentation<>(words)`：小文字英字の辞書。全バイトを使う場合は `ByteDictionarySegmentation`。辞書は `span<const string_view>` で渡す。空語は `invalid_argument`。同じ語の登録は1語として数え、復元に最初のIDを使う。
+- `analyze(text,mod=1000000007)`：長さ $N+1$ の `min_words` と `ways` を返し、添字は接頭辞の長さ。`ways` は最小語数に限らない全区切り方の個数を正の法 `mod` で割った剰余。法0は `invalid_argument`。
+- 結果の `decomposition(prefix)`：最小語数を達成する `{word,begin,end}` の列。 `word` は入力辞書の0始まりID。区間は0始まりの半開区間。不可能なら `nullopt`、空接頭辞なら空列、長さが $N$ を超えると `out_of_range`。
+- 分割可能性は `min_words[prefix] != unreachable` で判定する。`ways[prefix]==0` でも分割可能な場合がある。長さ0の最小語数は0、個数は $1\bmod\mathrm{mod}$。
 
 ~~~cpp
 #include "daily/string/DictionarySegmentation.hpp"
@@ -189,5 +190,6 @@ int main() {
 
 ## 計算量
 
-構築は辞書の総長 $D$、オートマトンの状態数 $S$、文字種数 $\Sigma$ に対して時間 $O(D+S\Sigma)$、空間 $O(D+S\Sigma+1)$。
-テキスト長 $N$、重複IDも含む全一致数 $E$ に対して照会時間 $O(N+E+1)$、追加空間 $O(N+1)$。復元は使う語数に比例する。
+構築は辞書の総長 $D$、オートマトンの状態数 $S$、文字種数 $\Sigma$ に対して時間 $O(D+S\Sigma)$、空間 $O(D+S\Sigma)$。
+テキスト長 $N>0$ に対して解析時間 $O(N+E)$、追加空間 $O(N)$。$E$ は内部で列挙する一致イベント数で、結果の個数では重複語を数えないが、時間には重複IDの分も含まれる。
+復元は返す語数に比例する。空のテキストの解析や空接頭辞の復元は定数時間。

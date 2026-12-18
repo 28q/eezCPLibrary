@@ -124,11 +124,12 @@ title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027\u3092
 
 ## API
 
-`directed_reachability_batch(graph, queries)` の入力は有向隣接リストと `(from,to)` の列。返り値は入力順の真偽値。
+`directed_reachability_batch(graph, queries)` の入力は有向隣接リストと `(from,to)` の列。返り値は `vector<bool>` で照会の入力順。範囲外の端点は `std::out_of_range`。照会が空でも辺端点は検査します。
 
 ## 計算量
 
-二頂点が異なる強連結成分にある有効な照会に対し、異なる始点成分数と終点成分数の小さい方を $U$ とする。時間 $O(N+M+Q+(N+M)\lceil U/64\rceil)$、領域 $O(N+M+Q)$。縮約 DAG 上で片側を最大 64 個ずつビットで表し、必要な方向に伝播する。全組の到達可能性行列は持たない。
+縮約 DAG の位相順で、始点の成分が終点の成分より前にある照会だけを集めます。
+その異なる始点成分数と終点成分数の小さい方を $U$ とします。同じ成分なら真、逆の順なら偽と判定済みです。時間 $O(N+M+Q+(N+M)\lceil U/64\rceil)$、領域 $O(N+M+Q)$。縮約 DAG 上で片側を最大 64 個ずつビットで表し、必要な方向に伝播する。全組の到達可能性行列は持たない。
 
 ```cpp
 #include "daily/graph/DirectedReachabilityBatch.hpp"

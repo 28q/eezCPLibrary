@@ -111,10 +111,12 @@ title: "\u8907\u6570\u306E\u6574\u5217\u6E08\u307F\u5217\u3067\u540C\u3058\u5024
 
 ## API
 
-- `FractionalCascade(catalogs,less)`：各列は同じ比較順で非減少とする。重複・空列可。
+- `FractionalCascade(catalogs,less)`：各列は同じ狭義弱順序で整列済みであること。未整列なら `std::invalid_argument`。
+  重複・空列は可。構築後に元の列を保持する必要はありません。
 - `lower_bounds(l,r,key)`：列 $l,\ldots,r-1$ ごとに、比較順で `key` より前にない最初の添字。
 - `upper_bounds(l,r,key)`：同じ列範囲で、`key` より後にある最初の添字。
-- `catalogs()`：列数。見つからない列の値はその列の長さ。照会列範囲が空なら空配列。
+- `catalogs()`：列数。回答はどちらも列ごとの $0$ 始まりの添字で、該当位置がなければその列の長さ。
+  $l,r$ は個々の要素ではなく列の番号です。$[l,r)$ が空なら空配列。逆順や範囲外は `std::out_of_range`。
 
 ## 計算量
 
