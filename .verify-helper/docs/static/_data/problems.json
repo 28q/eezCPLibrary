@@ -10993,5 +10993,220 @@
         "text": "。"
       }
     ]
+  },
+  "daily/geometry/GeometricMedian.hpp": {
+    "problem": "重み付き点集合に対して、距離の重み付き総和を最小化する位置を近似する。",
+    "statement": "重み付き点集合に対して、距離の重み付き総和を最小化する位置を近似する。",
+    "how": "修正 Weiszfeld 法で更新し、外接箱上の劣勾配不等式から目的値の誤差を推定する。",
+    "cost": "O(N(T+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N(T+1))",
+        "tex": "O(N(T+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "幾何中央値 フェルマー点 Weiszfeld geometric median Fermat Weber 施設配置 距離総和 最小 facility location minimum weighted distance sum"
+  },
+  "daily/geometry/PolylineSimplification.hpp": {
+    "problem": "折れ線と許容距離に対して、残す頂点と近似の距離上限を求める。",
+    "statement": "折れ線と許容距離に対して、残す頂点と近似の距離上限を求める。",
+    "how": "線分から最も離れた頂点を使って、許容距離を超える区間を分割する。",
+    "cost": "O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "折れ線 簡略化 Douglas Peucker polyline simplification 移動軌跡 点間引き 許容誤差 trajectory approximation error bound"
+  },
+  "daily/geometry/ParallelogramCount.hpp": {
+    "problem": "点集合に対して、面積が正の平行四辺形の4頂点集合を数える。",
+    "statement": "点集合に対して、面積が正の平行四辺形の4頂点集合を数える。",
+    "how": "対角線の中点を2倍した値で分類し、方向が異なる組を集計する。",
+    "cost": "O(M log(M+1)+N^2 log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(M log(M+1)+N^2 log(N+1))",
+        "tex": "O(M\\log(M+1)+N^2\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "平行四辺形 個数 対角線 中点 面積0除外 parallelogram count diagonal midpoint lattice"
+  },
+  "daily/geometry/RectangleOverlapCount.hpp": {
+    "problem": "軸平行長方形の列に対して、正面積で重なる組の数と各長方形の相手数を求める。",
+    "statement": "軸平行長方形の列に対して、正面積で重なる組の数と各長方形の相手数を求める。",
+    "how": "走査線で開閉イベントを処理し、区間端点の累積数から重なりを求める。",
+    "cost": "O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "長方形 衝突 重なり 組数 次数 rectangle overlap intersection pairs sweep"
+  },
+  "daily/geometry/RookGridShortestPaths.hpp": {
+    "problem": "障害物つきグリッドに対して、飛車移動の最小回数と経路を求める。",
+    "statement": "障害物つきグリッドに対して、飛車移動の最小回数と経路を求める。",
+    "how": "行・列で未発見のマスを次要素索引で飛ばして幅優先探索を行う。",
+    "cost": "O(S log(S+1))。",
+    "cost_parts": [
+      {
+        "text": "O(S log(S+1))",
+        "tex": "O(S\\log(S+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "飛車 迷路 障害物 最短路 最小手数 rook grid shortest path obstacle castle on grid"
+  },
+  "daily/optimization/MaximumDensitySegment.hpp": {
+    "problem": "整数列と最小長に対して、指定長以上で平均値が最大の連続区間を求める。",
+    "statement": "整数列と最小長に対して、指定長以上で平均値が最大の連続区間を求める。",
+    "how": "接頭辞和を点とみなして下側凸包を維持し、最大傾きを二分探索する。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "平均最大 最大平均区間 長さ下限 maximum density segment maximum average subarray",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "平均が最大の区間、長さ下限つき平均最大、maximum density segment を求める場面。"
+  },
+  "daily/optimization/MaxCoverageByIntervals.hpp": {
+    "problem": "位置の重みと候補区間に対して、高々K区間の和集合の重みを最大化する。",
+    "statement": "位置の重みと候補区間に対して、高々K区間の和集合の重みを最大化する。",
+    "how": "包含される候補を落とし、右端順に重なりの有無を分けて DP する。",
+    "cost": "時間 O(N+M log(M+1)+K′M)、空間 O(N+M+K′M)。",
+    "tags": "被覆 K区間 重なり 和集合 区間DP weighted interval coverage max union",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M log(M+1)+K′M)",
+        "tex": "O(N+M\\log(M+1)+K\\prime M)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N+M+K′M)",
+        "tex": "O(N+M+K\\prime M)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "重なってもよい区間をK個選ぶ、和集合の重みを最大化、maximum weighted interval coverage。"
+  },
+  "daily/optimization/PreemptiveDeadlineSchedule.hpp": {
+    "problem": "開始可能時刻・処理時間・締切がある仕事を中断可能な1台で処理し、最大遅れを最小化する。",
+    "statement": "開始可能時刻・処理時間・締切がある仕事を中断可能な1台で処理し、最大遅れを最小化する。",
+    "how": "開始可能な仕事のうち締切最小のものをヒープで選ぶ。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "リリース時刻 最大遅れ 中断可能 先着ではない EDF preemptive earliest deadline first maximum lateness",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "リリース時刻のある中断可能スケジューリング、最大遅れ、preemptive earliest deadline first。"
+  },
+  "daily/optimization/BottleneckAssignment.hpp": {
+    "problem": "割当可能な辺と費用に対し、相異なる列を全行へ割り当てるときの最大辺費用を最小化する。",
+    "statement": "割当可能な辺と費用に対し、相異なる列を全行へ割り当てるときの最大辺費用を最小化する。",
+    "how": "費用閾値を二分探索し、許された辺で二部マッチングを構成する。",
+    "cost": "時間 O((V+E)√(V+1) log(E+2))、空間 O(V+E)。",
+    "tags": "ボトルネック割当 最大費用最小 最小最大 二部マッチング bottleneck assignment minmax matching",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((V+E)√(V+1) log(E+2))",
+        "tex": "O((V+E)\\sqrt{V+1}\\log(E+2))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(V+E)",
+        "tex": "O(V+E)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "割当で最も悪い費用を下げる、最小最大マッチング、bottleneck assignment。"
+  },
+  "daily/dp/StockTradePlan.hpp": {
+    "problem": "日ごとの価格、取引回数、手数料、待機日数に対して、最大利益と売買日を求める。",
+    "statement": "日ごとの価格、取引回数、手数料、待機日数に対して、最大利益と売買日を求める。",
+    "how": "完了取引数ごとの現金状態と保有状態を、売却後の待機期間込みで DP する。",
+    "cost": "時間 O(N(K′+1))、空間 O(N(K′+1))。",
+    "tags": "売買益 株価 売買 待機 クールダウン 手数料 stock trading cooldown transaction fee",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N(K′+1))",
+        "tex": "O(N(K\\prime+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N(K′+1))",
+        "tex": "O(N(K\\prime+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "最大売買益、売却後クールダウン、売買手数料、stock trading dynamic programming。"
   }
 }

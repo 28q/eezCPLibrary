@@ -1,0 +1,44 @@
+name: Daily plane and rook geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "daily/geometry/GeometricMedian.hpp"
+      - "daily/geometry/PolylineSimplification.hpp"
+      - "daily/geometry/ParallelogramCount.hpp"
+      - "daily/geometry/RectangleOverlapCount.hpp"
+      - "daily/geometry/RookGridShortestPaths.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "docs/geometry/GeometricMedian.md"
+      - "docs/geometry/PolylineSimplification.md"
+      - "docs/geometry/ParallelogramCount.md"
+      - "docs/geometry/RectangleOverlapCount.md"
+      - "docs/geometry/RookGridShortestPaths.md"
+      - "tests/daily_plane_and_rook.cpp"
+      - ".github/workflows/daily-plane-and-rook.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in GeometricMedian PolylineSimplification ParallelogramCount RectangleOverlapCount RookGridShortestPaths; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_plane_and_rook.cpp -o /tmp/daily-plane-and-rook
+          /tmp/daily-plane-and-rook
