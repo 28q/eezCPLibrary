@@ -1,0 +1,34 @@
+name: Daily range painting and ordered maps
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DenseSegmentTree2D.hpp'
+      - 'daily/data-structure/OrderedFoldMap.hpp'
+      - 'daily/data-structure/PersistentDistinctRange.hpp'
+      - 'daily/data-structure/RollbackLazySegmentTree.hpp'
+      - 'daily/data-structure/SparseBitPaint.hpp'
+      - 'daily/data-structure/SegmentTree.hpp'
+      - 'tests/daily_advanced_range_maps.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp'
+      - '.github/workflows/daily-advanced-range-maps.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test large coordinates, ordered folds and revertible range actions
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_advanced_range_maps.cpp -o /tmp/ranges
+          /tmp/ranges
+          for name in yosupo-online-persistent-distinct yosupo-ordered-map-composition; do
+            "$CXX" "${flags[@]}" -DNDEBUG "verify/verify-yosupo-ds/$name.test.cpp" -o "/tmp/$name"
+          done
