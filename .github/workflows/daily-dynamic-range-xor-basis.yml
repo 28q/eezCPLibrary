@@ -1,0 +1,24 @@
+name: Daily dynamic range xor basis
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicRangeXorBasis.hpp'
+      - 'tests/daily_dynamic_range_xor_basis.cpp'
+      - '.github/workflows/daily-dynamic-range-xor-basis.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check mutable range subset XOR against independent enumeration
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_range_xor_basis.cpp -o /tmp/daily-dynamic-range-xor-basis
+          /tmp/daily-dynamic-range-xor-basis

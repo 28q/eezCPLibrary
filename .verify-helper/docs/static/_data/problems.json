@@ -23521,5 +23521,348 @@
         "tex": "O(N+1)"
       }
     ]
+  },
+  "daily/graph/IncrementalBipartiteMatching.hpp": {
+    "problem": "辺のない二部グラフに左頂点と右頂点を結ぶ辺を順に追加する。各追加の後、最大マッチングと最小頂点被覆を求める。",
+    "statement": "辺のない二部グラフに左頂点と右頂点を結ぶ辺を順に追加する。各追加の後、最大マッチングと最小頂点被覆を求める。",
+    "how": "未マッチの左頂点から、交互パスで到達できる頂点を記憶する。辺を追加しても増加パスが見つからなければ探索結果を使い回し、見つかれば一度だけ反転して探索状態を作り直す。",
+    "search_how": "作業と担当者の割り当て候補が順に増える。現在の候補で同時に割り当てられる作業数の最大値と、その割り当てを確認する。",
+    "tags": "二部マッチング 増分 辺追加 割当 最小頂点被覆 online incremental bipartite matching augmenting path vertex cover edge insertion",
+    "cost": "全追加の時間 O((N+M)(F+1))、最小被覆 O(N)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "全追加の時間 "
+      },
+      {
+        "text": "O((N+M)(F+1))",
+        "tex": "O((N+M)(F+1))"
+      },
+      {
+        "text": "、最小被覆 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicDigitArithmetic.hpp": {
+    "problem": "同じ基数・桁数の二数に対し、一桁を置換しながら、和・差の各桁と桁範囲の桁和、非零桁、繰り上がり・借りを求める。",
+    "how": "加算時の繰り上がりと減算時の借りを二状態の区間遷移として保持し、下位から上位へ合成する。",
+    "cost": "構築・領域 O(N)、更新・範囲照会 O(log(N+1))",
+    "tags": "多倍長整数桁更新 繰り上がり 借り 動的加算 動的減算 基数 桁和 動的二進数 非零桁 順位 HackerRank Changing Bits dynamic radix digit arithmetic binary addition carry borrow point updates",
+    "summary": "同じ基数・桁数の二数に対し、一桁を置換しながら、和・差の各桁と桁範囲の桁和、非零桁、繰り上がり・借りを求める。",
+    "given": [
+      "同じ基数・桁数の二数の下位桁からの列、桁置換と照会範囲。"
+    ],
+    "find": [
+      "加算・減算の結果の桁、桁和、非零桁数・第k非零桁、繰り上がりや借り。"
+    ],
+    "constraints": [
+      "基数は2以上 uint64_t 上限以下。桁数は固定で、指定区間は半開。"
+    ],
+    "statement": "同じ基数・桁数の二数に対し、一桁を置換しながら、和・差の各桁と桁範囲の桁和、非零桁、繰り上がり・借りを求める。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、更新・範囲照会 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "\\mathrm{O}(\\log(N+1))"
+      }
+    ]
+  },
+  "daily/dp/RookPolynomial.hpp": {
+    "problem": "Rook 多項式",
+    "statement": "重み付き盤面に対して、行・列の重複がないルーク配置の重みを置く個数ごとに合計する。Ferrers盤面は多項式時間で数える。",
+    "how": "一般盤面は使用列の部分集合 DP、Ferrers 盤面は行長順で使用列数だけを管理する。",
+    "search_how": "rook_polynomial(board,rows,cols,max_states) / ferrers_rook_polynomial(row_lengths) / all cardinalities weighted matchings / nonattacking rooks",
+    "tags": "ルーク 多項式 配置 数え上げ 部分単射 重み 二部マッチング Ferrers rook polynomial",
+    "cost": "一般 O(HW·2^W)、Ferrers O(N log(N+1)+NK)",
+    "cost_parts": [
+      {
+        "text": "一般 "
+      },
+      {
+        "text": "O(HW·2^W)",
+        "tex": "O(HW2^W)"
+      },
+      {
+        "text": "、Ferrers "
+      },
+      {
+        "text": "O(N log(N+1)+NK)",
+        "tex": "O(N\\log(N+1)+NK)"
+      }
+    ]
+  },
+  "daily/geometry/TriangleBoxSection3D.hpp": {
+    "problem": "整数座標の閉三角形と軸平行な閉直方体に対して、共通部分の極点と、直方体の厳密な内部に入るかを求める。",
+    "statement": "整数座標の閉三角形と軸平行な閉直方体に対して、共通部分の極点と、直方体の厳密な内部に入るかを求める。",
+    "how": "三角形の重心座標上で6面と3辺の制約を立て、許される境界交点を列挙してつなぐ。",
+    "search_how": "3次元の三角形をボックスで切り抜き、有理数の多角形・線分・点として交わりを取得する。",
+    "tags": "三角形 直方体 クリッピング 共通部分 有理数 3次元 triangle AABB box section intersection clipping barycentric",
+    "cost": "時間・領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間・領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数座標の閉三角形と軸平行な閉直方体に対して、共通部分の極点と、直方体の厳密な内部に入るかを求める。"
+      }
+    ]
+  },
+  "daily/graph/DegreeTwoKernel.hpp": {
+    "problem": "無向グラフと、残すことが指定された頂点が与えられる。残す指定のない次数 2 の頂点を通る最大の鎖を一本の辺に縮め、元の頂点・辺への対応を求める。",
+    "statement": "無向グラフと、残すことが指定された頂点が与えられる。残す指定のない次数 2 の頂点を通る最大の鎖を一本の辺に縮め、元の頂点・辺への対応を求める。",
+    "how": "残す頂点から未使用の辺を出発し、次の残す頂点まで次数 2 の鎖をたどる。残す頂点を含まない連結成分は閉路なので、代表頂点を一つ残す。",
+    "search_how": "分岐点と一部の観測点だけを残して道路網を小さくする。圧縮辺について、元の道路をたどる順序や観測点の間にあった頂点を取り出せる。",
+    "tags": "次数2 鎖圧縮 無向多重グラフ パス縮約 degree two kernel suppress vertices path compression multigraph series reduction",
+    "cost": "時間 O(N+M+P)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+P)",
+        "tex": "O(N+M+P)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/MixedRadixGrayCode.hpp": {
+    "problem": "混合基数の Gray 順列挙・順位",
+    "statement": "各座標の範囲の直積を、隣り合うタプルが一つの座標だけ1違う順に列挙し、順位との相互変換も行う。",
+    "how": "反射順のブロック構造で順位を変換し、カーソルは次の変化座標をポインタで更新する。",
+    "search_how": "MixedRadixGrayCode(radices) / cursor() / next() / digits() / kth(k) / rank_of(digits) / loopless Cartesian product reflected Gray code",
+    "tags": "混合基数 Gray code グレイコード 直積 列挙 rank unrank 一点変更 loopless",
+    "cost": "カーソル移動 O(1)、順位変換 O(N)、空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "カーソル移動 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、順位変換 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicRangeXorBasis.hpp": {
+    "problem": "非負整数列を点置換しながら、指定区間の部分集合 XOR の最小・最大、昇順の第 k 値、値域での種類数、指定値を作る部分集合数を求める。",
+    "how": "ブロック境界は直接掃き出し、完全なブロックはセグメント木で XOR 基底を合成する。ピボットを上位ビットから見て順序統計を求める。",
+    "cost": "構築 O(NW+MW²)、更新・区間基底 O(SW+W² log(M+1))",
+    "tags": "動的 xor 基底 排他的論理和 部分集合 点更新 区間 xor 最大化 昇順 k 番目 xor ガウス消去 線形基底 せぐき linear basis dynamic range xor basis subset xor order statistics point update binary matroid",
+    "summary": "非負整数列を点置換しながら、指定区間の部分集合 XOR の最小・最大、昇順の第 k 値、値域での種類数、指定値を作る部分集合数を求める。",
+    "given": [
+      "非負整数列、点置換、半開区間、必要に応じて XOR の初期値や順位。"
+    ],
+    "find": [
+      "区間内の添字部分集合が作る XOR の最小・最大、順位、種類数、指定値を作る部分集合の個数の指数。"
+    ],
+    "constraints": [
+      "符号なし整数型。ブロック幅 S は正、既定で型ビット幅 W。列の長さは固定。"
+    ],
+    "statement": "非負整数列を点置換しながら、指定区間の部分集合 XOR の最小・最大、昇順の第 k 値、値域での種類数、指定値を作る部分集合数を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(NW+MW²)",
+        "tex": "\\mathrm{O}(NW+MW^2)"
+      },
+      {
+        "text": "、更新・区間基底 "
+      },
+      {
+        "text": "O(SW+W² log(M+1))",
+        "tex": "\\mathrm{O}(SW+W^2\\log(M+1))"
+      }
+    ]
+  },
+  "daily/graph/IncrementalXorWalks.hpp": {
+    "problem": "無向グラフに XOR ラベル付きの辺を順に追加する。二頂点を結ぶ歩道で辺ラベルの XOR として取り得る値を求める。頂点や辺を繰り返し通ってよい。",
+    "statement": "無向グラフに XOR ラベル付きの辺を順に追加する。二頂点を結ぶ歩道で辺ラベルの XOR として取り得る値を求める。頂点や辺を繰り返し通ってよい。",
+    "how": "連結成分ごとに代表点への XOR ポテンシャルを持つ。既に連結な頂点を結ぶ辺を加えると、木上の経路との XOR の差が新たな閉路基底の候補になる。",
+    "search_how": "辺を追加した時点ごとに、指定した二頂点間の歩道で作れる XOR の最小値・最大値や、異なる値の順位を求める。閉路を回って余分な XOR を加えられる。",
+    "tags": "XOR 経路 歩道 閉路基底 増分 xor walk path affine cycle basis incremental potential union find kth xor",
+    "cost": "追加 O(B^2+log N)、空間取得 O(B+log N)、空間内の検索 O(B)、領域 O(N+R)。",
+    "cost_parts": [
+      {
+        "text": "追加 "
+      },
+      {
+        "text": "O(B^2+log N)",
+        "tex": "O(B^2+\\log N)"
+      },
+      {
+        "text": "、空間取得 "
+      },
+      {
+        "text": "O(B+log N)",
+        "tex": "O(B+\\log N)"
+      },
+      {
+        "text": "、空間内の検索 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+R)",
+        "tex": "O(N+R)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/AlphabeticPrefixTree.hpp": {
+    "problem": "記号順に並んだ非負重みに対して、符号語順が記号順と一致し、重みと符号長の積の総和が最小になる接頭辞木を求める。",
+    "statement": "記号順に並んだ非負重みに対して、符号語順が記号順と一致し、重みと符号長の積の総和が最小になる接頭辞木を求める。",
+    "how": "Garsia–Wachs 法で最適な葉の深さを求め、入力順の葉を同じ深さで組み直す。",
+    "search_how": "記号の順序を変えずに最適な接頭辞符号を作る。隣接区間の最小合体費用にも使える。",
+    "tags": "接頭辞符号 符号木 順序保存 最適合体 ガルシアワックス alphabetic prefix code binary tree Garsia Wachs Slimes",
+    "cost": "構築 O(N²)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "記号順に並んだ非負重みに対して、符号語順が記号順と一致し、重みと符号長の積の総和が最小になる接頭辞木を求める。"
+      }
+    ]
+  },
+  "daily/data-structure/RangeAddValueOrder.hpp": {
+    "problem": "符号付き整数列に区間加算を行いながら、指定添字区間で値域内の個数、重複込みの第 k 値、条件を満たす最小添字を求める。",
+    "how": "平方分割し、各ブロックの整列済み値列と遅延加算を保持する。全体加算では順番を変えず、不完全なブロックだけ並べ直す。",
+    "cost": "加算 O(M+S log(S+1))、個数・最初の位置 O(M log(S+1)+S)、第k値は個数照会を最大64回",
+    "tags": "区間加算 値域個数 区間順位 kth 平方分割 ブロック分割 √分割 遅延加算 接尾加算 動的累積和 分割位置 range add range kth value order statistics threshold frequency signed sqrt decomposition",
+    "summary": "符号付き整数列に区間加算を行いながら、指定添字区間で値域内の個数、重複込みの第 k 値、条件を満たす最小添字を求める。",
+    "given": [
+      "符号付き64ビット整数列、区間加算、添字区間と値域または順位。"
+    ],
+    "find": [
+      "指定値域の個数と最初の添字、または区間内の昇順第k値。"
+    ],
+    "constraints": [
+      "配列長固定。添字区間は半開、値域は閉。加算がint64_tを超える場合は更新なし。"
+    ],
+    "statement": "符号付き整数列に区間加算を行いながら、指定添字区間で値域内の個数、重複込みの第 k 値、条件を満たす最小添字を求める。",
+    "cost_parts": [
+      {
+        "text": "加算 "
+      },
+      {
+        "text": "O(M+S log(S+1))",
+        "tex": "\\mathrm{O}(M+S\\log(S+1))"
+      },
+      {
+        "text": "、個数・最初の位置 "
+      },
+      {
+        "text": "O(M log(S+1)+S)",
+        "tex": "\\mathrm{O}(M\\log(S+1)+S)"
+      },
+      {
+        "text": "、第k値は個数照会を最大64回"
+      }
+    ]
+  },
+  "daily/tree/AllRootTreeInversions.hpp": {
+    "problem": "頂点に比較可能な値が書かれた木が与えられる。各頂点を根としたとき、祖先の値が子孫の値より大きい、異なる二頂点の組数を求める。",
+    "statement": "頂点に比較可能な値が書かれた木が与えられる。各頂点を根としたとき、祖先の値が子孫の値より大きい、異なる二頂点の組数を求める。",
+    "how": "部分木を DFS 順の区間とし、値順に頂点を追加して必要な個数を Fenwick 木で求める。根を隣接頂点に移すと、消える組の祖先は元の根、増える組の祖先は新しい根に限られる。",
+    "search_how": "根の選び方ごとに、根から下へ進む途中で値が逆順になる祖先・子孫の組を数える。[ABC337 G](https://atcoder.jp/contests/abc337/tasks/abc337_g) は頂点番号を値とした場合の例。",
+    "tags": "木 祖先 子孫 転倒数 全方位 根変更 tree inversion count ancestor descendant all roots reroot Fenwick",
+    "cost": "時間 O(Nlog(N+2))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

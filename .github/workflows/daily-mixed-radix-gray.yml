@@ -1,0 +1,33 @@
+name: Daily mixed-radix Gray enumeration
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-mixed-radix-gray.yml'
+      - 'daily/math/MixedRadixGrayCode.hpp'
+      - 'docs/math/MixedRadixGrayCode.md'
+      - 'tests/daily_mixed_radix_gray.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reflected Cartesian-list oracle, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_mixed_radix_gray.cpp -o /tmp/mixed-gray-oracle
+          /tmp/mixed-gray-oracle
+          printf '#include "daily/math/MixedRadixGrayCode.hpp"\nint main(){}\n' >/tmp/mixed-gray-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/mixed-gray-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/math/MixedRadixGrayCode.md | sed '1d;$d' > /tmp/mixed-gray-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/mixed-gray-example.cpp -o /tmp/mixed-gray-example
+          /tmp/mixed-gray-example
