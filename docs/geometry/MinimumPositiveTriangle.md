@@ -9,8 +9,8 @@ documentation_of: ../../daily/geometry/MinimumPositiveTriangle.hpp
 
 ## API
 
-- `minimum_positive_triangle(points)`：`IntPoint` の列。各座標の絶対値は $10^9$ 以下。同一座標の点はどれか1つを代表にする。
-- `twice_area` は最小面積の2倍、`vertices` は3点の入力番号。正の面積を持つ候補がなければ `nullopt`。
+- `minimum_positive_triangle(points)`：`std::span<const IntPoint>` を渡す。各座標成分の絶対値は $10^9$ 以下（超過は `std::out_of_range`）。同一座標では入力番号が最小のものを代表にする。凸包の頂点に限らず、内部の点も候補になる。
+- 結果は `std::optional<MinimumPositiveTriangle>`。`twice_area` は最小面積の2倍を符号付き64ビットで返し、`vertices` は3点の元の0始まり番号（昇順・向きは保証しない）。正の面積を持つ候補がなければ `std::nullopt`。
 
 ~~~cpp
 #include "daily/geometry/MinimumPositiveTriangle.hpp"
@@ -24,7 +24,7 @@ int main() {
 
 ## 計算量
 
-点数を $N$、異なる点数を $U$ として、時間 $O(N\log N+U^2\log(U+1))$、追加領域 $O(N+U^2)$。
+入力点数を $N$、異なる点数を $U$ とする。$U<3$ なら点の検査・整列だけを行う。$U\ge3$ の時間は $O(N\log N+U^2\log U)$、追加領域は $O(N+U^2)$。異なる点の対ごとにイベント1件を保持する。イベント数がベクトルの上限を超えると `std::length_error`。
 
 射影軸を半回転させ、同じ射影値になる点のブロックを直線の向きごとに見つける。底辺はブロック内の最短の隣接点対、高さは射影順で直前または直後の別ブロックの点で最小になる。浮動小数点は使わない。
 

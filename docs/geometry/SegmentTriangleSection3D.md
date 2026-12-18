@@ -9,10 +9,10 @@ documentation_of: ../../daily/geometry/SegmentTriangleSection3D.hpp
 
 ## API
 
-- `eez::daily::geo3d::segment_triangle_section_3d(p,q,a,b,c)`：座標は `IntegerPoint3D{x,y,z}`、各成分の絶対値は $500000$ 以下。
-- 共通部分がなければ `nullopt`。あれば $[0,1]$ 内の閉区間 `first,last` を返す。各端点は `numerator/denominator` の既約分数。
+- `eez::daily::geo3d::segment_triangle_section_3d(p,q,a,b,c)`：座標は `IntegerPoint3D{x,y,z}`、5点の各成分の絶対値は $500000$ 以下。いずれかが超過すれば `std::out_of_range`。
+- 共通部分がなければ `std::nullopt`。あれば `std::optional<SegmentTriangleInterval3D>` の `first,last` が $[0,1]$ 内の閉区間を表す。有限端点は非負の分子・正の分母の既約分数。`first=last` なら接点のみで、空の結果とは違う。
 - 同一平面上で重なる場合、辺や頂点での接触、三角形が線分・点に退化する場合にも対応。
-- 入力線分が点なら、その点が含まれる場合のパラメータ区間は $[0,1]$。座標・端点判定は整数のみ。
+- 入力線分が点なら、その点が含まれる場合のパラメータ区間は $[0,1]$。入力の線分を逆向きにするとパラメータ区間が $[1-\mathrm{last},1-\mathrm{first}]$ になる。交点座標は返さない。判定は整数のみ。
 
 ~~~cpp
 #include "daily/geometry/SegmentTriangleSection3D.hpp"
