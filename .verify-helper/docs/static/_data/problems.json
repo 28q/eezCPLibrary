@@ -23897,5 +23897,398 @@
         "text": "。"
       }
     ]
+  },
+  "daily/linear-algebra/MatrixFreeLSQR.hpp": {
+    "problem": "行列を保存しない最小二乗法 LSQR",
+    "statement": "長方形行列とその転置の行列ベクトル積・右辺に対して、不整合でも使える最小二乗解を反復で近似する。",
+    "how": "Golub–Kahan 双対角化と Givens 回転で更新し、残差と正規方程式残差を実際に再計算して判定する。",
+    "search_how": "matrix_free_lsqr(apply,transpose,b,columns,options,initial) / LSQROptions / LSQRResult / matrix-free rectangular least squares / Golub Kahan",
+    "tags": "最小二乗 長方形 疎行列 不整合 LSQR 双対角化 反復法 Golub Kahan",
+    "cost": "行列ベクトル積を除く O((I+1)(M+N))、空間 O(M+N)",
+    "cost_parts": [
+      {
+        "text": "行列ベクトル積を除く "
+      },
+      {
+        "text": "O((I+1)(M+N))",
+        "tex": "O((I+1)(M+N))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(M+N)",
+        "tex": "O(M+N)"
+      }
+    ]
+  },
+  "daily/geometry/MinimumCostPolygonTriangulation.hpp": {
+    "problem": "整数頂点の単純多角形と対角線ごとの費用・可否に対して、使用する対角線の総費用が最小となる三角形分割を求める。",
+    "statement": "整数頂点の単純多角形と対角線ごとの費用・可否に対して、使用する対角線の総費用が最小となる三角形分割を求める。",
+    "how": "境界と交差しない内部対角線を確かめ、頂点区間の両端を含む三角形を選ぶ区間DPで最適化する。",
+    "search_how": "凹形も含む多角形に、禁止された対角線を避けて最小費用の三角形分割を作る。",
+    "tags": "多角形 三角形分割 対角線 最小費用 区間DP minimum cost polygon triangulation weighted nonconvex diagonals",
+    "cost": "時間 O(N³)、領域 O(N²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "整数頂点の単純多角形と対角線ごとの費用・可否に対して、使用する対角線の総費用が最小となる三角形分割を求める。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicClosestValuePair.hpp": {
+    "problem": "非負整数の多重集合を更新しながら、全体または閉値域内の異なる二出現について、最小 XOR と最小絶対差、それぞれを達成する値の組を求める。",
+    "how": "AVL木で昇順の隣接ペアだけを候補にし、最良の組と両端の値を値域から合成する。",
+    "cost": "更新・値域照会 O(log(D+1))、全体照会 O(1)",
+    "tags": "最小 xor ペア 動的多重集合 最近接ペア 最小差 隣接値 閉値域 ペア復元 順序付き集合 ABC308 G Minimum Xor Pair Query minimum xor pair dynamic closest pair values nearest gap AVL multiset",
+    "summary": "非負整数の多重集合を更新しながら、全体または閉値域内の異なる二出現について、最小 XOR と最小絶対差、それぞれを達成する値の組を求める。",
+    "given": [
+      "非負整数の追加・削除、全体または閉値域。"
+    ],
+    "find": [
+      "最小 XOR ペア、最小絶対差ペア、対象の要素数。"
+    ],
+    "constraints": [
+      "値と出現数は符号なし64ビット。異なる出現なら同値の組も可。"
+    ],
+    "statement": "非負整数の多重集合を更新しながら、全体または閉値域内の異なる二出現について、最小 XOR と最小絶対差、それぞれを達成する値の組を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・値域照会 "
+      },
+      {
+        "text": "O(log(D+1))",
+        "tex": "\\mathrm{O}(\\log(D+1))"
+      },
+      {
+        "text": "、全体照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/tree/SignedActiveTreeExtrema.hpp": {
+    "problem": "辺に正負の重みが付いた森が与えられる。頂点の有効・無効を切り替えながら、指定頂点から有効頂点までの単純パスの重みの最小値と最大値を求める。",
+    "statement": "辺に正負の重みが付いた森が与えられる。頂点の有効・無効を切り替えながら、指定頂点から有効頂点までの単純パスの重みの最小値と最大値を求める。",
+    "how": "重心分解の重心ごとに、枝別の有効頂点までの最小・最大重みを持つ。照会点と同じ枝は除外し、その重心を必ず通るパスだけを比較するので、負辺があっても正確に求められる。",
+    "search_how": "経路に費用となる辺と割引となる辺がある。出発点から利用可能な目的地までの最小費用・最大費用と、その目的地を求める。途中は無効頂点も通ってよい。",
+    "tags": "重心分解 有効頂点 符号付き 辺重み 最寄り 最遠 signed weighted forest nearest farthest active vertices centroid branch exclusion extrema",
+    "cost": "構築 O(Nlog(N+2))、更新 O(log^2(N+2))、取得 O(log(N+2))、領域 O(Nlog(N+2))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "、更新 "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "、取得 "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/SignedLogNumber.hpp": {
+    "problem": "符号付き対数スケールの数",
+    "statement": "極端な桁の符号付き重みに対して、対数スケールで四則演算を行い、非負重みを確率として正規化する。",
+    "how": "符号と絶対値の対数を保持し、log1p・expm1 による加減算と最大値を引く正規化を行う。",
+    "search_how": "SignedLogNumber / from_log(sign,log_abs) / sign / log_abs / value / power / normalize_log_weights / logsumexp signed",
+    "tags": "対数空間 数値計算 確率 ログ和 指数差 相殺 logsumexp log1p expm1 signed log number",
+    "cost": "各値の演算 O(1)、列の正規化 O(N)、出力空間 O(N)",
+    "cost_parts": [
+      {
+        "text": "各値の演算 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、列の正規化 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、出力空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/data-structure/SmallAlphabetRangePairs.hpp": {
+    "problem": "小さい値域の列について、指定区間のラベルを一括置換しながら、任意区間で指定ラベルの順序付き添字ペアや転倒数を求める。",
+    "how": "ブロック毎のヒストグラムと順序付きペア表をセグメント木で結合し、値域上の写像を遅延合成する。",
+    "cost": "構築 O(NK+(M+1)K²)、更新・集計取得 O(SK+K² log(M+2))",
+    "tags": "小さい値域 転倒数 区間反転 ラベル置換 区間代入 マージ 順序付きペア 01列 二値 遅延せぐき AtCoder Practice2 L lazy segment tree small alphabet range label map relabel ordered pair inversion count",
+    "summary": "小さい値域の列について、指定区間のラベルを一括置換しながら、任意区間で指定ラベルの順序付き添字ペアや転倒数を求める。",
+    "given": [
+      "小さいラベル集合の列と、部分区間のラベル写像または集計区間。"
+    ],
+    "find": [
+      "各ラベルの個数、指定ラベル順序の添字ペア数、通常の転倒数。"
+    ],
+    "constraints": [
+      "ラベル数は1から64、配列長は固定で2^32-1以下。ラベル写像は多対一可。"
+    ],
+    "statement": "小さい値域の列について、指定区間のラベルを一括置換しながら、任意区間で指定ラベルの順序付き添字ペアや転倒数を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(NK+(M+1)K²)",
+        "tex": "\\mathrm{O}(NK+(M+1)K^2)"
+      },
+      {
+        "text": "、更新・集計取得 "
+      },
+      {
+        "text": "O(SK+K² log(M+2))",
+        "tex": "\\mathrm{O}(SK+K^2\\log(M+2))"
+      }
+    ]
+  },
+  "daily/string/QuadraticWordWrap.hpp": {
+    "problem": "語の幅、語間の空き幅、行幅上限に対して、各行の余り幅の二乗和を最小にする改行を求める。",
+    "statement": "語の幅、語間の空き幅、行幅上限に対して、各行の余り幅の二乗和を最小にする改行を求める。",
+    "how": "行の開始位置ごとに、収まる行末の区間でだけ有効な二次費用を Li Chao 木に登録する。",
+    "search_how": "語を途中で切らずに段落を折り返し、行末の空きの二乗和を最小化する。最終行の費用は任意。",
+    "tags": "改行 折り返し 余り幅 二乗費用 word wrap text layout quadratic raggedness Li Chao",
+    "cost": "時間 O(N log²(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log²(N+1))",
+        "tex": "O(N\\log^2(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "語の幅、語間の空き幅、行幅上限に対して、各行の余り幅の二乗和を最小にする改行を求める。"
+      }
+    ]
+  },
+  "daily/tree/TreePathSubpathExtrema.hpp": {
+    "problem": "頂点に値を持つ木が与えられる。パス上の値を一括代入または符号反転しながら、指定パスに含まれる空でない連続部分パスの和の最大値・最小値を求める。",
+    "statement": "頂点に値を持つ木が与えられる。パス上の値を一括代入または符号反転しながら、指定パスに含まれる空でない連続部分パスの和の最大値・最小値を求める。",
+    "how": "heavy-light 分解でパスを順序付きの区間に分ける。セグメント木に最大・最小の接頭区間、接尾区間、内部区間を持たせ、逆向きに読む区間は端点を反転して結合する。",
+    "search_how": "経路上の得点を区間ごとに更新し、指定された始点から終点までの中で、途中の連続区間だけを選んだときの最大・最小得点と区間の両端を求める。",
+    "tags": "木 パス 最大部分列和 最小部分列和 区間代入 符号反転 tree maximum subpath sum min subpath range assign negate HLD",
+    "cost": "構築 O(N)、更新・取得 O(log^2(N+2))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、更新・取得 "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/ScaledPivotLU.hpp": {
+    "problem": "行スケール付き部分ピボット LU 分解",
+    "statement": "実正方行列と複数の右辺に対して、通常・転置の連立方程式の近似解と行列式の符号・対数を求める。",
+    "how": "元の行ごとにスケールをそろえ、部分ピボット付き LU 分解を使い回す。",
+    "search_how": "ScaledPivotLU(A,pivot_tolerance) / solve(rhs) / solve_transposed(rhs) / determinant_log() / scaled partial pivoting / real LU",
+    "tags": "LU 分解 部分ピボット 行スケール 連立方程式 転置右辺 対数行列式 scaled LU log determinant",
+    "cost": "前計算 O(N³)、各求解 O(N²)、空間 O(N²)",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": "、各求解 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      }
+    ]
+  },
+  "daily/graph/PeriodicTimetableRoutes.hpp": {
+    "problem": "辺ごとの始発時刻、運行間隔、所要時間、任意の終発上限が与えられる。待ち時間を許して、指定時刻以降に出発する最早到着経路、または指定時刻までに到着する最遅出発経路を求める。",
+    "statement": "辺ごとの始発時刻、運行間隔、所要時間、任意の終発上限が与えられる。待ち時間を許して、指定時刻以降に出発する最早到着経路、または指定時刻までに到着する最遅出発経路を求める。",
+    "how": "辺ごとに次の発車時刻を定数時間で求めて前向きに Dijkstra 法を適用する。最遅出発では辺を逆に見て、到着期限を満たす最後の発車時刻を使う。",
+    "search_how": "同じ間隔で発車する電車を乗り継ぐ。今から最も早く到着する時刻と、到着期限に間に合う最も遅い出発時刻の両方を求める。[ABC192 E](https://atcoder.jp/contests/abc192/tasks/abc192_e) は最早到着のみの例。",
+    "tags": "時刻表 電車 周期 最早到着 最遅出発 periodic timetable earliest arrival latest departure FIFO train route",
+    "cost": "構築 O(N+M)、一回の経路計算 O((N+M)log(M+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、一回の経路計算 "
+      },
+      {
+        "text": "O((N+M)log(M+2))",
+        "tex": "O((N+M)\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/algorithm/MonotoneMatrixOrder.hpp": {
+    "problem": "全行・全列が単調な暗黙行列に対し、値の順位・閉値域のセル数、第 k 値、および最初の同値セルを比較のみで求める。",
+    "how": "階段状の単調境界を求め、残った行の中点から重み付き中央値を試して比較だけで選択する。長辺が非常に長い場合は各行で二分探索する。",
+    "cost": "順位 O(min(H+W,H log(W+1)))、第k値は順位と行候補ソートを O(log(P+1)) 回",
+    "tags": "行列 第k小 行列順位 ソート済み行列 単調行列 矩形 暗黙行列 値域個数 比較のみ 二分探索 重み付き中央値 sorted monotone matrix kth smallest element implicit matrix order statistics comparison selection rectangular LeetCode378",
+    "summary": "全行・全列が単調な暗黙行列に対し、値の順位・閉値域のセル数、第 k 値、および最初の同値セルを比較のみで求める。",
+    "given": [
+      "全行・列が同じ比較順で単調な行列へのセル参照、比較器、順位または境界値。"
+    ],
+    "find": [
+      "値の前・同値・指定値域の個数、第k値と最初の同値セル。"
+    ],
+    "constraints": [
+      "全セル数はuint64_t以下。単調性と純粋な参照は呼び出し側が保証する。"
+    ],
+    "statement": "全行・全列が単調な暗黙行列に対し、値の順位・閉値域のセル数、第 k 値、および最初の同値セルを比較のみで求める。",
+    "cost_parts": [
+      {
+        "text": "順位 "
+      },
+      {
+        "text": "O(min(H+W,H log(W+1)))",
+        "tex": "\\mathrm{O}(\\min(H+W,H\\log(W+1)))"
+      },
+      {
+        "text": "、第k値は順位と行候補ソートを "
+      },
+      {
+        "text": "O(log(P+1))",
+        "tex": "\\mathrm{O}(\\log(P+1))"
+      },
+      {
+        "text": " 回"
+      }
+    ]
+  },
+  "daily/geometry/LargestClearScaledRectangle.hpp": {
+    "problem": "軸平行な枠と閉矩形の障害物に対して、内部を障害物と交わらせずに置ける固定縦横比の最大整数倍率と配置を求める。",
+    "statement": "軸平行な枠と閉矩形の障害物に対して、内部を障害物と交わらせずに置ける固定縦横比の最大整数倍率と配置を求める。",
+    "how": "候補サイズに対し、禁止される左下隅の矩形を掃引して被覆外の整数点を探す。サイズは二分探索で決める。",
+    "search_how": "長方形・線分・点を避け、整数座標に置ける最大の正方形や固定アスペクト比の矩形を求める。",
+    "tags": "空正方形 固定縦横比 矩形障害物 配置 スイープ largest empty square scaled rectangle obstacle placement",
+    "cost": "判定 O((N+1) log(N+2))、探索 O((N+1) log(N+2) log(C+2))。",
+    "cost_parts": [
+      {
+        "text": "判定 "
+      },
+      {
+        "text": "O((N+1) log(N+2))",
+        "tex": "O((N+1)\\log(N+2))"
+      },
+      {
+        "text": "、探索 "
+      },
+      {
+        "text": "O((N+1) log(N+2) log(C+2))",
+        "tex": "O((N+1)\\log(N+2)\\log(C+2))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "statement_parts": [
+      {
+        "text": "軸平行な枠と閉矩形の障害物に対して、内部を障害物と交わらせずに置ける固定縦横比の最大整数倍率と配置を求める。"
+      }
+    ]
   }
 }

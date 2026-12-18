@@ -1,0 +1,33 @@
+name: Daily matrix-free least squares LSQR
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-matrix-free-lsqr.yml'
+      - 'daily/linear-algebra/MatrixFreeLSQR.hpp'
+      - 'docs/linear-algebra/MatrixFreeLSQR.md'
+      - 'tests/daily_matrix_free_lsqr.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Planted residual oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_matrix_free_lsqr.cpp -o /tmp/lsqr-oracle
+          /tmp/lsqr-oracle
+          printf '#include "daily/linear-algebra/MatrixFreeLSQR.hpp"\nint main(){}\n' >/tmp/lsqr-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/lsqr-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/linear-algebra/MatrixFreeLSQR.md | sed '1d;$d' > /tmp/lsqr-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/lsqr-example.cpp -o /tmp/lsqr-example
+          /tmp/lsqr-example

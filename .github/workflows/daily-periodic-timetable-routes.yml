@@ -1,0 +1,30 @@
+name: Daily periodic timetable routes
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/PeriodicTimetableRoutes.hpp'
+      - 'docs/graph/PeriodicTimetableRoutes.md'
+      - 'tests/daily_periodic_timetable_routes.cpp'
+      - '.github/workflows/daily-periodic-timetable-routes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_periodic_timetable_routes.cpp -o /tmp/periodic-timetable-routes
+          /tmp/periodic-timetable-routes
+          printf '#include "daily/graph/PeriodicTimetableRoutes.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/PeriodicTimetableRoutes.md >/tmp/periodic-timetable-routes-example.cpp
+          $CXX $FLAGS -I. /tmp/periodic-timetable-routes-example.cpp -o /tmp/periodic-timetable-routes-example
+          /tmp/periodic-timetable-routes-example
