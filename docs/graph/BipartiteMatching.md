@@ -1,0 +1,32 @@
+---
+title: 二部最大マッチング・最小頂点被覆
+documentation_of: ../../daily/graph/BipartiteMatching.hpp
+---
+
+左右の頂点集合と辺の列に対し、辺数が最大のマッチングと、全辺の少なくとも一端を含む最小の頂点集合を求める。
+
+左右それぞれ 0 始まり。平行辺を許し、辺番号は入力の添字とする。
+
+## API
+
+`bipartite_matching(nl,nr,edges)` に `(左,右)` の辺を渡す。返り値:
+
+- `edge_ids`: 最大マッチングを構成する入力辺の番号。
+- `left_edge[u]`、`right_edge[v]`: マッチした辺の番号。対応する辺がない場合は `-1`。
+- `left_cover`、`right_cover`: 最小頂点被覆に含まれる左右それぞれの頂点番号。
+
+各辺が最大マッチングに使われ得るかまで調べるには `BipartiteMatchingAnalysis` を使う。
+
+## 計算量
+
+左右の総頂点数を $N$、辺数を $M$ とする。
+Hopcroft–Karp 法で時間 $O((N+M)\sqrt{N})$、領域 $O(N+M)$。最大マッチング後の交互パス探索から、最小頂点被覆を得る。
+
+```cpp
+#include "daily/graph/BipartiteMatching.hpp"
+int main() {
+    std::vector<std::pair<int,int>> e = { {0,0}, {0,1}, {1,0} };
+    auto r = eez::daily::bipartite_matching(2,2,e);
+    return !(r.edge_ids.size()==2 && r.left_cover.size()+r.right_cover.size()==2);
+}
+```

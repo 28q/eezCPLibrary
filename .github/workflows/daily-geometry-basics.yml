@@ -1,0 +1,44 @@
+name: Daily geometry basics
+on:
+  pull_request:
+    paths:
+      - "daily/geometry/*.hpp"
+      - "docs/geometry/*.md"
+      - "tests/daily_geometry_basics.cpp"
+      - "verify/verify-yosupo-geometry/*-daily.test.cpp"
+      - ".github/workflows/daily-geometry-basics.yml"
+  push:
+    branches: [main]
+    paths:
+      - "daily/geometry/*.hpp"
+      - "tests/daily_geometry_basics.cpp"
+      - "verify/verify-yosupo-geometry/*-daily.test.cpp"
+      - ".github/workflows/daily-geometry-basics.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile each header and run independent test cases
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in IntegerGeometry ConvexHull SimplePolygon PointSetDiameter CircleIntersection; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_geometry_basics.cpp -o /tmp/daily-geometry
+          /tmp/daily-geometry
+          "$CXX" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp -o /tmp/hull
+          "$CXX" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp -o /tmp/far
+          diff -u <(printf '0\n2\n0 0\n2 2\n') <(printf '2\n0\n4\n2 2\n1 1\n0 0\n2 2\n' | /tmp/hull)
+          test "$(printf '1\n4\n0 0\n1 1\n2 2\n1 1\n' | /tmp/far)" = "0 2"
