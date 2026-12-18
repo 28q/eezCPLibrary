@@ -1,0 +1,31 @@
+name: Daily forest list edge coloring
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/ForestListEdgeColoring.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'docs/tree/ForestListEdgeColoring.md'
+      - 'tests/daily_forest_list_edge_coloring.cpp'
+      - '.github/workflows/daily-forest-list-edge-coloring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_forest_list_edge_coloring.cpp -o /tmp/forest-list-coloring
+          /tmp/forest-list-coloring
+          printf '#include "daily/tree/ForestListEdgeColoring.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/ForestListEdgeColoring.md >/tmp/forest-list-coloring-example.cpp
+          $CXX $FLAGS -I. /tmp/forest-list-coloring-example.cpp -o /tmp/forest-list-coloring-example
+          /tmp/forest-list-coloring-example

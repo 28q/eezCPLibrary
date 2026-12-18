@@ -1,0 +1,47 @@
+name: Daily counting and conjugate gradient
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-counts-and-cg.yml'
+      - 'daily/math/EulerianNumbers.hpp'
+      - 'daily/math/PartialBellPolynomials.hpp'
+      - 'daily/linear-algebra/SemiringPowerSums.hpp'
+      - 'daily/linear-algebra/PreconditionedConjugateGradient.hpp'
+      - 'docs/math/EulerianNumbers.md'
+      - 'docs/math/PartialBellPolynomials.md'
+      - 'docs/linear-algebra/SemiringPowerSums.md'
+      - 'docs/linear-algebra/PreconditionedConjugateGradient.md'
+      - 'tests/daily_counts_and_cg.cpp'
+      - 'daily/convolution/ntt998.hpp'
+      - 'daily/fps/FormalPowerSeries.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_counts_and_cg.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in math/EulerianNumbers math/PartialBellPolynomials linear-algebra/SemiringPowerSums linear-algebra/PreconditionedConjugateGradient; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp -o /tmp/bell-column
+          diff -u <(printf '1 3 7 15\n') <(printf '5 2\n' | /tmp/bell-column)
