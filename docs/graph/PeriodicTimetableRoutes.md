@@ -11,15 +11,15 @@ documentation_of: ../../daily/graph/PeriodicTimetableRoutes.hpp
 
 ## API
 
-- `PeriodicTimetableRoutes(n,arcs)`: 有向辺 `PeriodicTripArc{from,to,first,period,duration,last}` を構築する。`last` は発車時刻の上限（含む）で省略可能。`period==0` は一便のみ。
+- `PeriodicTimetableRoutes(n,arcs)`: 有向辺 `PeriodicTripArc{from,to,first,period,duration,last}` を構築する。`last` は発車時刻の上限（含む）で省略可能。周期に一致する発車時刻だけが候補なので、上限自体が発車時刻とは限らない。`period==0` は `first` の一便のみ。
 - `earliest(u,v,ready)`: `ready` 以降に乗車する最早到着。`latest(u,v,deadline)`: `deadline` までに到着する最遅出発。
-- 可能なら実際の出発・到着時刻と、元の辺 ID・乗車時刻・降車時刻を順に返す。乗換時間は 0。該当経路がなければ `nullopt`。始点と終点が同じなら指定時刻の空経路。
-- 時刻と所要時間は `uint64_t`。計算範囲外に到着する便は利用できない。
+- 可能なら実際の出発・到着時刻と、元の辺 ID・乗車時刻・降車時刻を `rides` に順番に返す。最早到着の出発時刻が `ready` と、最遅出発の到着時刻が `deadline` と一致するとは限らない。同じ最適時刻の旅程の選び方は未規定。乗換時間は 0。該当経路がなければ `nullopt`。始点と終点が同じなら指定時刻の空経路。
+- 時刻と所要時間は `uint64_t`。計算範囲外に発車・到着する便は利用できない。上限ちょうどの時刻は有効。`last<first` と負の頂点数は `std::invalid_argument`、範囲外の辺端点・照会頂点は `std::out_of_range`。
 
 ## 計算量
 
 構築 $O(N+M)$、一回の経路計算 $O((N+M)\log(M+2))$、領域 $O(N+M)$。
-$N$ は頂点数、$M$ は運行パターン数。周期ごとの便を展開しません。 C++20、AVX2 不要です。
+$N$ は頂点数、$M$ は運行パターン数。周期ごとの便は展開しない。始点と終点が同じ照会は端点を検査した後、探索せず定数時間で返す。 C++20、AVX2 不要です。
 
 辺ごとに次の発車時刻を定数時間で求めて前向きに Dijkstra 法を適用する。最遅出発では辺を逆に見て、到着期限を満たす最後の発車時刻を使う。
 

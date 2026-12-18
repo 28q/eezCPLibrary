@@ -12,8 +12,8 @@ documentation_of: ../../daily/linear-algebra/BinaryQuadraticSpectrum.hpp
 `BinaryQuadraticSpectrum(upper,linear,constant), walsh(frequency), counts(frequency)`
 
 \(d\) 行を渡し、各行のビット \(j>i\) を二次項 \(x_ix_j\) の係数とする。\(d\le64\)。
-`linear` は一次項、`constant` は定数項。照会時のマスクで一次項に内積を加える。
-`walsh` は 0 または符号と 2 の指数で表した値。`counts` は 0 と 1 の個数で、個数が \(2^{64}\) のときは `two_to_64=true`。それ以外は `value` に個数を返す。
+`linear` は一次項、`constant` は定数項。幅を超えたビットや、各行の対角・下三角に立ったビットは `std::invalid_argument`。照会では $q(x)$ に $\langle\texttt{frequency},x\rangle$ を加え、範囲外の周波数ビットは `std::out_of_range`。
+`walsh` は `BinaryQuadraticBias{sign,exponent}`。値は `sign==0` なら0、それ以外は $\texttt{sign}\cdot2^{\texttt{exponent}}$。`counts` は 0 と 1 の個数で、個数が \(2^{64}\) のときは `two_to_64=true`。結果の添字は真理値 $0,1$。$2^{64}$ の場合の `value` は0なので、フラグを先に見る。それ以外は `value` に個数を返す。
 
 ## 計算量
 

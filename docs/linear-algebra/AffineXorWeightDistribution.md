@@ -12,11 +12,11 @@ documentation_of: ../../daily/linear-algebra/AffineXorWeightDistribution.hpp
 ## API
 
 `affine_xor_weight_distribution(width, generators, offset=0, max_enumeration_bits=22)`:
-ビット幅は 0〜64。生成元とオフセットは uint64_t で、上位の範囲外ビットはゼロであること。
+ビット幅は 0〜64。生成元とオフセットは uint64_t で、上位の範囲外ビットはゼロであること。幅0では、すべて0なら空ビット列の重み0を1個数え、結果は `{1}`。
 結果の添字 \\(k\\) は重み \\(k\\) の厳密な個数で、結果は幅 + 1 要素。
 全空間では総数が \\(2^{64}\\) になるが、個々の重みの個数は uint64_t に収まる。
 
-階数を \\(r\\)、余次元を \\(c\\) として、\\(\min(r,c)\\) が予算を超えると std::length_error。
+階数を \\(r\\)、余次元を \\(c\\) として、\\(\min(r,c)\\) が予算を超えると `std::length_error`。予算は列挙したベクトル数ではなく、列挙側の空間の次元。予算0でも階数0または余次元0なら実行できる。
 不正な幅や上位ビットがあれば std::invalid_argument。
 
 ## 計算量

@@ -9,10 +9,10 @@ documentation_of: ../../daily/string/RepeatedSubsequenceCounter.hpp
 
 ## API
 
-- `RepeatedSubsequenceCounter(base,pattern)`：$A$ と非空の $B$ を渡す。空の $A$ は可。
-- `count(n)`：作れる $B$ の連続コピーの最大個数。取り出した列の内部での連結を指し、元の列では位置が連続している必要はない。
+- `RepeatedSubsequenceCounter(base,pattern)`：$A$ と非空の $B$ を渡す。空の $A$ は可。空の $B$ は `std::invalid_argument`。
+- `count(n)`：作れる $B$ の連続コピーの最大個数。$n=0$ や空の $A$ では0。ここで連続とは取り出した列の内部での連結を指し、元の列では位置が連続している必要はない。
 - `Count.value` は符号なし64ビット。真の値が型の上限を超える場合だけ `overflow=true` で飽和する。
-- `minimum_base_copies(k)`：目標 $K$ を満たす最小の $N$。不可能、または必要回数が符号なし64ビットに収まらなければ `nullopt`。 $K=0$ なら0。
+- `minimum_base_copies(k)`：目標 $K$ を満たす最小の $N$。同じ比較を満たす回数のうち最小値を返す。不可能、または必要回数が符号なし64ビットに収まらなければ `std::nullopt`。回数の数え上げが飽和しても、必要な反復回数が範囲内なら返せる。 $K=0$ なら0。
 
 ~~~cpp
 #include "daily/string/RepeatedSubsequenceCounter.hpp"

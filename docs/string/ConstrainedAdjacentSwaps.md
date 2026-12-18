@@ -10,8 +10,8 @@ documentation_of: ../../daily/string/ConstrainedAdjacentSwaps.hpp
 ## API
 
 - `constrained_adjacent_swaps(source,target,forbidden)`：符号付き64ビット整数の2列と禁止組を渡す。禁止組 $(a,b)$ は左右いずれの順序でも交換禁止。
-- 変換不能なら `nullopt`。可能なら `swaps` と `source_indices` を返す。後者の第 $j$ 要素は目標の位置 $j$ に対応する入力位置。
-- 同値同士の禁止、入力列にない値、同じ禁止組の重複は結果に影響しない。交換数の上界 $N(N-1)/2$ が符号なし64ビットに収まること。
+- 長さまたは値の多重集合が異なる場合や、禁止組の相対順を変えなければ到達できない場合は `std::nullopt`。可能なら `swaps` と `source_indices` を返す。後者の第 $j$ 要素は目標の位置 $j$ に対応する0-indexed 入力位置。空列から空列への変換は交換0回で、空の対応列を返す。
+- 同値同士の禁止、入力列にない値、同じ禁止組の重複は結果に影響しない。交換数の上界 $N(N-1)/2$ が符号なし64ビットに収まらない場合は `std::length_error`（長さが一致する場合の上限検査）。
 
 ~~~cpp
 #include "daily/string/ConstrainedAdjacentSwaps.hpp"
