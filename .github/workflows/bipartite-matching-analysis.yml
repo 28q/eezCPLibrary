@@ -1,9 +1,9 @@
 name: Bipartite Matching Analysis
 on:
   push:
-    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
+    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "daily/graph/BipartiteMatching.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
   pull_request:
-    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
+    paths: ["daily/graph/BipartiteMatchingAnalysis.hpp", "daily/graph/BipartiteMatching.hpp", "docs/graph/BipartiteMatchingAnalysis.md", "tests/bipartite_matching_analysis.cpp", "verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp", ".github/workflows/bipartite-matching-analysis.yml"]
 
 permissions:
   contents: read

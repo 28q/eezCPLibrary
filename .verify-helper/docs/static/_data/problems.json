@@ -6202,5 +6202,265 @@
         "text": "。"
       }
     ]
+  },
+  "daily/graph/BipartiteMatching.hpp": {
+    "problem": "左右の頂点集合と辺の列に対し、辺数が最大のマッチングと、全辺の少なくとも一端を含む最小の頂点集合を求める。",
+    "statement": "左右の頂点集合と辺の列に対し、辺数が最大のマッチングと、全辺の少なくとも一端を含む最小の頂点集合を求める。",
+    "how": "bipartite_matching に左右の頂点数と辺の列を渡す。マッチングは入力辺番号、頂点被覆は左右別の頂点番号で得られる。",
+    "cost": "時間 O((N + M) sqrt(N))、領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N + M) sqrt(N))",
+        "tex": "\\mathrm{O}((N + M) \\sqrt{N})"
+      },
+      {
+        "text": "、領域 O(N + M)"
+      }
+    ],
+    "tags": "Hopcroft Karp bipartite matching minimum vertex cover 二部 最大マッチング 最小頂点被覆"
+  },
+  "daily/graph/ComplementGraph.hpp": {
+    "problem": "無向グラフの辺リストに対し、元のグラフで結ばれていない頂点対を辺とする補グラフの連結成分と、指定始点からの最短距離を求める。",
+    "statement": "無向グラフの辺リストに対し、元のグラフで結ばれていない頂点対を辺とする補グラフの連結成分と、指定始点からの最短距離を求める。",
+    "how": "ComplementGraph に元の辺リストを渡す。components と bfs は補辺を列挙せずに処理する。",
+    "cost": "構築・操作・領域 O(N + M)",
+    "cost_parts": [
+      {
+        "text": "構築・操作・領域 "
+      },
+      {
+        "text": "O(N + M)",
+        "tex": "\\mathrm{O}(N + M)"
+      }
+    ],
+    "tags": "complement graph BFS connected components 補グラフ 補集合 連結成分 幅優先探索"
+  },
+  "daily/graph/FloydWarshall.hpp": {
+    "problem": "辺長が負でもよい有向グラフに対し、全頂点対の最短距離と経路を求める。到達不能と、負閉路によって距離が下に非有界な場合を区別する。",
+    "statement": "辺長が負でもよい有向グラフに対し、全頂点対の最短距離と経路を求める。到達不能と、負閉路によって距離が下に非有界な場合を区別する。",
+    "how": "FloydWarshall を構築し、state で距離の種類、distance で有限な値、path で経路を取得する。",
+    "cost": "構築 O(N^3 + M)、領域 O(N^2)、距離 O(1)、経路 O(L)",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N^3 + M)",
+        "tex": "\\mathrm{O}(N^3 + M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "\\mathrm{O}(N^2)"
+      },
+      {
+        "text": "、距離 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      },
+      {
+        "text": "、経路 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "\\mathrm{O}(L)"
+      }
+    ],
+    "tags": "Floyd Warshall all pairs shortest path APSP ワーシャルフロイド 全点対最短路 負閉路"
+  },
+  "daily/graph/GlobalMinCut.hpp": {
+    "problem": "各辺に非負の重みをもつ無向グラフに対し、頂点集合を空でない二群に分け、群をまたぐ辺の重みの和を最小化する。",
+    "statement": "各辺に非負の重みをもつ無向グラフに対し、頂点集合を空でない二群に分け、群をまたぐ辺の重みの和を最小化する。",
+    "how": "global_min_cut は端点を指定しない。weight が最小値、side が一方の群のフラグ列。",
+    "cost": "時間 O(N^3 + M)、領域 O(N^2)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^3 + M)",
+        "tex": "\\mathrm{O}(N^3 + M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "\\mathrm{O}(N^2)"
+      }
+    ],
+    "tags": "Stoer Wagner global min cut 大域最小カット 無向 重み付き"
+  },
+  "daily/graph/MinCostFlow.hpp": {
+    "problem": "各辺に容量と単位費用をもつ有向グラフに対し、始点から終点へ指定量まで流し、達成できる最大流量と、その流量での最小費用を求める。",
+    "statement": "各辺に容量と単位費用をもつ有向グラフに対し、始点から終点へ指定量まで流し、達成できる最大流量と、その流量での最小費用を求める。",
+    "how": "MinCostFlow に辺を追加し、flow で流量と費用、slope で全流量の費用折れ線を求める。",
+    "cost": "初期化最悪 O(NM + N)、増加ごと O((N + M) log(2 + M))、領域 O(N + M + K)",
+    "cost_parts": [
+      {
+        "text": "初期化最悪 "
+      },
+      {
+        "text": "O(NM + N)",
+        "tex": "\\mathrm{O}(NM + N)"
+      },
+      {
+        "text": "、増加ごと "
+      },
+      {
+        "text": "O((N + M) log(2 + M))",
+        "tex": "\\mathrm{O}((N + M) \\log(2 + M))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N + M + K)",
+        "tex": "\\mathrm{O}(N + M + K)"
+      }
+    ],
+    "tags": "minimum cost flow min cost max flow SSP Johnson ポテンシャル 最小費用流"
+  },
+  "daily/tree/PruferCode.hpp": {
+    "problem": "頂点に 0 始まりのラベルが付いた木に対し、最小ラベルの葉を順に削除したときの隣接頂点列を求める。逆に、その列から木を復元する。",
+    "statement": "頂点に 0 始まりのラベルが付いた木に対し、最小ラベルの葉を順に削除したときの隣接頂点列を求める。逆に、その列から木を復元する。",
+    "how": "encode_prufer と decode_prufer が相互変換する。長さ N−2 の列でラベル付き木を一意に表現できる。",
+    "cost": "時間 O(N log N)、領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "\\mathrm{O}(N \\log N)"
+      },
+      {
+        "text": "、領域 O(N)"
+      }
+    ],
+    "tags": "Prufer Prüfer encode decode labeled tree プリューファー符号 ラベル付き木"
+  },
+  "daily/geometry/IntegerGeometry.hpp": {
+    "problem": "整数座標の点や2本の閉線分に対して、向き・点の所属・交差の種類を求める。",
+    "statement": "整数座標の点や2本の閉線分に対して、向き・点の所属・交差の種類を求める。",
+    "how": "外積の符号と端点の順序で分類する。",
+    "cost": "各操作 O(1)。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "整数幾何 線分 交差 外積 ccw segment intersection"
+  },
+  "daily/geometry/ConvexHull.hpp": {
+    "problem": "整数座標の点集合に対して、凸包の頂点を反時計回り順で求める。",
+    "statement": "整数座標の点集合に対して、凸包の頂点を反時計回り順で求める。",
+    "how": "Andrew の単調鎖法で上下の境界をつなぐ。",
+    "cost": "O(N log N) 時間、O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "凸包 monotone chain andrew convex hull",
+    "examples": {
+      "static_convex_hull": "verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp"
+    }
+  },
+  "daily/geometry/SimplePolygon.hpp": {
+    "problem": "単純多角形の頂点列に対して、符号付き面積と整数点の内外を求める。",
+    "statement": "単純多角形の頂点列に対して、符号付き面積と整数点の内外を求める。",
+    "how": "符号付き外積の総和で面積を計算し、水平半直線との交差回数で内外を判定する。",
+    "cost": "各操作 O(N) 時間、O(1) 追加空間。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": " 追加空間。"
+      }
+    ],
+    "tags": "多角形 内外判定 面積 shoelace point in polygon"
+  },
+  "daily/geometry/PointSetDiameter.hpp": {
+    "problem": "整数座標の点集合に対して、ユークリッド距離が最大となる入力番号の組を求める。",
+    "statement": "整数座標の点集合に対して、ユークリッド距離が最大となる入力番号の組を求める。",
+    "how": "凸包を求め、回転キャリパー法で最遠候補の対を列挙する。",
+    "cost": "O(N log N) 時間、O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "点群 最遠点対 直径 rotating calipers furthest pair diameter",
+    "examples": {
+      "furthest_pair": "verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp"
+    }
+  },
+  "daily/geometry/CircleIntersection.hpp": {
+    "problem": "円と直線、または2つの円に対して、交点の個数と座標を求める。",
+    "statement": "円と直線、または2つの円に対して、交点の個数と座標を求める。",
+    "how": "中心から接点を射影し、弦の中点からの距離を求めて交点を復元する。",
+    "cost": "各操作 O(1)。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "円 直線 交点 接線 circle line intersection"
   }
 }

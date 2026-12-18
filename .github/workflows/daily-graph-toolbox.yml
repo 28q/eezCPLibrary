@@ -1,0 +1,44 @@
+name: Daily graph toolbox
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'daily/graph/ComplementGraph.hpp'
+      - 'daily/graph/FloydWarshall.hpp'
+      - 'daily/graph/GlobalMinCut.hpp'
+      - 'daily/graph/MinCostFlow.hpp'
+      - 'daily/tree/PruferCode.hpp'
+      - 'docs/graph/BipartiteMatching.md'
+      - 'docs/graph/ComplementGraph.md'
+      - 'docs/graph/FloydWarshall.md'
+      - 'docs/graph/GlobalMinCut.md'
+      - 'docs/graph/MinCostFlow.md'
+      - 'docs/tree/PruferCode.md'
+      - 'tests/daily_graph_toolbox.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp'
+      - '.github/workflows/daily-graph-toolbox.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against independent oracles and run examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_graph_toolbox.cpp -o /tmp/daily-graph-toolbox
+          /tmp/daily-graph-toolbox
+          for doc in docs/graph/{BipartiteMatching,ComplementGraph,FloydWarshall,GlobalMinCut,MinCostFlow}.md docs/tree/PruferCode.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "$doc" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp -o /tmp/eez-complement
+          test "$(printf '2 1\n0 1\n' | /tmp/eez-complement)" = "$(printf '2\n1 1\n1 0')"
