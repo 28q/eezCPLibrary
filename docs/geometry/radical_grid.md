@@ -3,11 +3,31 @@ title: 多平方根の一次制約による格子点集約
 documentation_of: ../../fast/geometry/RadicalGrid.hpp
 ---
 
-符号付き 64 ビット整数の閉長方形全域で、複数の平方根を係数に含む一次条件の**論理積**を満たす格子点を集約する。単一二次体を使う QuadraticSurdFloorMoments と異なり、行ごとに複数の二次無理数クラスを混ぜられる。既存 `lattice.hpp` の曲線・論理式は置き換えない。
+<!-- eez:problem-statement -->
+
+## 問題
+
+### 与えられるもの
+
+- 符号付き 64 ビットの閉長方形と、(ax+by+c)√d の和を 0 と比べる一次条件が与えられます。
+
+### 求めるもの
+
+- 全条件を満たす格子点の個数、x 座標の和、y 座標の和を厳密に返します。
+
+## 制約（適用条件）
+
+- 全条件の AND のみです。曲線や任意の論理式は対象外です。
+- 1 行最大 1,024 項、異なる無理数平方クラスは最大 8。精度の合計予算を超える入力は受理しません。
 
 ## API
 
-`using R=eez::fast::RadicalGrid;`。 `R::Box{xl,xr,yl,yr}` は両端を含む。 `R::Term{a,b,c,d}` は $(ax+by+c)\sqrt d$（$a,b,c$ は符号付き 64 ビット、$d$ は符号なし 64 ビット）。 `R::Row{terms,op}` は項の和を 0 と `R::Op::LE,LT,EQ,GE,GT` で比較。 `R(box,rows,budget=1000000)` は全行を同時に課す。
+`using R=eez::fast::RadicalGrid;`。
+
+- `R::Box{xl,xr,yl,yr}`：両端を含む長方形。
+- `R::Term{a,b,c,d}`：$(ax+by+c)\sqrt d$。係数 $a,b,c$ は符号付き 64 ビット、$d$ は符号なし 64 ビット。
+- `R::Row{terms,op}`：項の和を 0 と比較します。`R::Op::LE,LT,EQ,GE,GT` から選びます。
+- `R(box,rows,budget=1000000)`：箱にすべての行を同時に課します。
 
 - `stats()` は `count,sum_x,sum_y`（Boost.Multiprecision の任意精度整数）。空領域なら全て 0。
 - `column(x)` は可行な $y$ の閉区間を返す。解なし、または $x$ が箱の外なら `std::nullopt`。

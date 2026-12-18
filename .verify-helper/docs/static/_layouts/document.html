@@ -6,30 +6,52 @@ layout: page
   {% include document_header.html %}
 
   {% assign guide = site.data.problems[page.data.path] %}
+  {% assign document_content = content | strip %}
+  {% assign statement_marker = '<!-- eez:problem-statement -->' %}
   {% if guide %}
-  <section class="problem-guide panel" aria-label="例題と解き方">
-    <p class="dashboard-eyebrow">例題</p>
-    <h2>{{ guide.problem | escape }}</h2>
-    <p class="guide-how">{{ guide.how | escape }}</p>
-    <p class="guide-cost">{{ guide.cost | escape }}</p>
-    {% if guide.examples %}
-      <ul class="guide-links">
-        {% for example in guide.examples %}
-          <li><a href="https://judge.yosupo.jp/problem/{{ example[0] | escape }}">{{ example[0] | replace: "_", " " | escape }}</a>
-            · <a href="{{ site.github.repository_url }}/blob/main/{{ example[1] | escape }}">実装例</a></li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-    <small>計算量は主要操作の目安です。log は最小 1 とし、入力が空のときの定数コストは省略します。</small>
-  </section>
+    {% unless document_content contains statement_marker %}
+    <section class="problem-guide panel" aria-labelledby="library-problem">
+      <h2 id="library-problem">問題</h2>
+      <p class="guide-problem">{{ guide.summary | default: guide.problem | escape }}</p>
+      {% if guide.given %}
+      <h3>与えられるもの</h3>
+      <ul>{% for line in guide.given %}<li>{{ line | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if guide.find %}
+      <h3>求めるもの</h3>
+      <ul>{% for line in guide.find %}<li>{{ line | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if guide.constraints %}
+      <h3>制約（適用条件）</h3>
+      <ul>{% for line in guide.constraints %}<li>{{ line | escape }}</li>{% endfor %}</ul>
+      {% endif %}
+      <dl class="guide-facts">
+        <div><dt>使い方の要点</dt><dd>{{ guide.how | escape }}</dd></div>
+        <div><dt>主な計算量</dt><dd>{{ guide.cost | escape }}</dd></div>
+      </dl>
+    </section>
+    {% endunless %}
+
   {% endif %}
 
-  {% assign document_content = content | strip %}
   {% unless document_content == empty %}
   <section class="document-notes panel">
     {{ content }}
   </section>
   {% endunless %}
+
+  {% if guide and guide.examples %}
+  <section class="problem-guide guide-verification panel" aria-labelledby="library-checker-links">
+    <h2 id="library-checker-links">関連問題・検証</h2>
+    <p>Library Checker の関連問題です。検証コードが確認する操作は問題ごとに異なります。</p>
+    <ul class="guide-links">
+      {% for example in guide.examples %}
+        <li><a href="https://judge.yosupo.jp/problem/{{ example[0] | escape }}">{{ example[0] | replace: "_", " " | escape }}</a>
+          · <a href="{{ site.github.repository_url }}/blob/main/{{ example[1] | escape }}">検証コード</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 
   {% include document_body.html %}
   {% include document_footer.html %}

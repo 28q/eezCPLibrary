@@ -6,7 +6,18 @@
     "tags": "動的連結性 オフライン 削除テク 時間セグ木 offline dynamic connectivity 辺追加 辺削除",
     "examples": {
       "dynamic_graph_vertex_add_component_sum": "verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp"
-    }
+    },
+    "summary": "追加・削除のある辺の生存期間をまとめ、各時刻の状態を求める。",
+    "given": [
+      "グラフの辺の追加・削除と照会が先にすべて与えられます。辺が有効な時刻を半開区間で表します。"
+    ],
+    "find": [
+      "質問時点で生きている辺を使って状態を復元します。たとえば、Union-Find を組み合わせて 2 頂点の連結性を答えます。"
+    ],
+    "constraints": [
+      "オフライン処理です。状態は辺の追加と巻き戻しに対応している必要があります。",
+      "ライブラリは時間分割を担当し、連結性・成分和などの状態は利用側で定義します。"
+    ]
   },
   "daily/algorithm/RollbackMo.hpp": {
     "problem": "各区間で同じ値の出現位置の差を最大化したい",
@@ -194,7 +205,18 @@
     "problem": "dp[j] = min_{i < j} (dp[i] + (j−i)²) を順に計算したい",
     "how": "行 i のコストを dp[i] + (j−i)² とし、dp[i] の確定時に add(i+1) で未来の列だけ有効にする。次の値を query で読む。",
     "cost": "N 列 M 行で追加は償却 O(log N)、照会 O(log M)",
-    "tags": "Monge モンジュ DP高速化 下側包絡線"
+    "tags": "Monge モンジュ DP高速化 下側包絡線",
+    "summary": "候補行を追加しながら、各列の最小コストと行番号を求める。",
+    "given": [
+      "列 0,...,C−1 とコスト関数 C(i,x) があり、行 i が開始列 first[i] とともに順に追加されます。"
+    ],
+    "find": [
+      "照会列 x で有効な行の最小値と行番号を返します。同値なら最も後に追加した行、有効な行がなければ空です。"
+    ],
+    "constraints": [
+      "各行の有効区間は [first[i], C)。開始列は非減少です。",
+      "新しい行が古い行以下になると、以後の共通有効列でもその順序を保つ必要があります。Monge は十分条件です。"
+    ]
   },
   "daily/fps/GeometricPolynomial.hpp": {
     "problem": "多項式を等比数列の各点で評価したい",
@@ -853,7 +875,17 @@
     "problem": "列への挿入・削除をしながら区間の k 番目に小さい値を知りたい",
     "how": "値は非負で指定ビット幅に収める。insert・erase・set で列を編集し kth_smallest(l,r,k) を呼ぶ。k は 0 始まり。値域内の個数は range_freq で数える。",
     "cost": "ビット幅 W で動的な順位照会 O(W log N)",
-    "tags": "動的ウェーブレット行列 Wavelet Matrix WM 区間k番目 中央値 順位 区間頻度 ウェーブレットマトリクス"
+    "tags": "動的ウェーブレット行列 Wavelet Matrix WM 区間k番目 中央値 順位 区間頻度 ウェーブレットマトリクス",
+    "summary": "挿入・削除がある数列の区間 k 番目を求める。",
+    "given": [
+      "非負整数列と、位置を指定する挿入・削除・上書きが与えられます。"
+    ],
+    "find": [
+      "照会ごとに、区間 [l,r) の k 番目に小さい値、または値が [a,b) に入る個数を求めます。"
+    ],
+    "constraints": [
+      "区間は半開区間、順位 k は 0 始まりです。値は固定した W ビットに収めます。"
+    ]
   },
   "fast/data-structure/InversionTable.hpp": {
     "problem": "固定配列の区間ごとの転倒数を任意の順に聞かれる",
@@ -877,7 +909,19 @@
     "problem": "次の点の座標が直前の答えに依存する矩形和を処理したい",
     "how": "和を集約演算にして assign で点の値を置き換え、fold で両端を含む閉長方形の和を取る。更新点の登録は不要。",
     "cost": "64 bit 座標、優先度と独立な入力で P 点の代入・照会は期待 O(log P)",
-    "tags": "オンライン 長方形和 二次元 動的点集合"
+    "tags": "オンライン 長方形和 二次元 動的点集合",
+    "summary": "座標を事前登録せず、動的な点集合を矩形で集約する。",
+    "given": [
+      "最初は点がありません。点 (x,y) に値を代入する操作と、点を削除する操作が与えられます。"
+    ],
+    "find": [
+      "照会ごとに、閉長方形 [xl,xr] × [yl,yr] 内に存在する点の値を集約します。たとえば総和を求めます。"
+    ],
+    "constraints": [
+      "座標は符号付き 64 ビット。x・y とも事前登録は不要です。",
+      "集約は可換モノイド（和・最小値など）。空なら単位元を返します。",
+      "計算量は内部乱数への非適応を仮定した期待値です。最悪時の高速性は保証しません。"
+    ]
   },
   "fast/data-structure/PowerRope.hpp": {
     "problem": "同じ文字列を巨大な回数つないだ列の一部だけ調べたい",
@@ -929,13 +973,35 @@
     "problem": "長さ W 以下の仕事の報酬が変わるたび、期間内の最大利益を知りたい",
     "how": "待機を 0、仕事を報酬付きの辺にして max-plus で path(l,r) を取る。両端が同じなら最大値を使い、長さ 1 の仕事を消しても待機の 0 を残す。",
     "cost": "ブロック幅 B、個数 K で 1 辺更新 O(BW² + W³ log K)、照会 O(BW + W² log K)",
-    "tags": "動的DAG DP 重み付き区間スケジューリング 最長路 区間DP 動的DP"
+    "tags": "動的DAG DP 重み付き区間スケジューリング 最長路 区間DP 動的DP",
+    "summary": "短い前向き辺を更新しながら、指定した始点・終点の経路を求める。",
+    "given": [
+      "頂点 0,...,N−1 と、前向き辺の重みの代入・削除、始点 s と終点 t の照会が与えられます。"
+    ],
+    "find": [
+      "s から t までの経路の集約値を返します。最長路なら報酬の最大値、経路数なら和を返します。"
+    ],
+    "constraints": [
+      "各辺は 1 ≤ v−u ≤ W。同じ端点対は一つのスロットです。",
+      "半環でパスを集約する問題向けです。任意の DAG や後退辺には使えません。"
+    ]
   },
   "fast/dp/CutwidthDAG.hpp": {
     "problem": "長い辺もあるが、各境界をまたぐ辺が少ない DAG で経路数を保ちたい",
     "how": "頂点を位相順に置く。頂点・辺の重みを 1 にして辺 ID ごとに insert・erase し、paths(s,t) で数える。",
     "cost": "q = カット幅上限 + 1 で 1 辺編集 O(q³ log N + log M)、照会 O(q² log N)、確保は償却",
-    "tags": "動的DAG DP カット幅 平行辺 動的DP"
+    "tags": "動的DAG DP カット幅 平行辺 動的DP",
+    "summary": "固定順序の DAG で、別 ID の辺を更新して経路を集約する。",
+    "given": [
+      "頂点の順序と、ID 付き前向き辺の追加・削除・重み変更が与えられます。"
+    ],
+    "find": [
+      "各照会で s→t のパス積和を返します。辺・頂点の重みをすべて 1 にすれば経路数です。"
+    ],
+    "constraints": [
+      "各切れ目 i をまたぐ辺 u ≤ i < v が K 本以下。辺が飛ぶ距離には上限を置きません。",
+      "平行辺は別々に数え、重み 0 の辺も幅を消費します。任意コールバック DP は対象外です。"
+    ]
   },
   "fast/dp/FactorCavity.hpp": {
     "problem": "各制約を 1 個ずつ外した場合の解の数が欲しい",
@@ -1093,7 +1159,18 @@
     "problem": "1 ≤ x ≤ N かつ 1 ≤ y ≤ ⌊√A·x⌋ の整数点を数えたい",
     "how": "A ≥ 0、N+1 が long long に収まるなら sqrt_floor_sum(1,N+1,A) で各列の高さを足す。さらに条件が付く場合は count_points に論理式と有限の箱を渡す。",
     "cost": "整数平方根 1 回と O(log N) 回の整数演算。一般の曲線は列走査に依存",
-    "tags": "格子点 円内 半平面 床関数 floor sum 二次無理数 不等式 円 格子点数え上げ ルート 床和"
+    "tags": "格子点 円内 半平面 床関数 floor sum 二次無理数 不等式 円 格子点数え上げ ルート 床和",
+    "summary": "箱の中で、直線・曲線の条件を満たす格子点を数える。",
+    "given": [
+      "格子点を探す閉じた長方形と、座標 x,y に対する条件の論理式が与えられます。"
+    ],
+    "find": [
+      "条件を満たす整数の組 (x,y) の個数を求めます。必要なら x 座標の総和と y 座標の総和も返します。"
+    ],
+    "constraints": [
+      "長方形の四辺は含みます。境界の等号は、指定した比較演算に従います。",
+      "扱える式・計算量は一次式、曲線、汎用凸・凹関数で異なります。任意の曲線を一律に高速化するものではありません。"
+    ]
   },
   "fast/graph/CertifiedArborescence.hpp": {
     "problem": "本部から全拠点に情報を送れる有向木の費用を最小化したい",
@@ -1323,7 +1400,18 @@
     "problem": "材料制約を満たす 2 種類の製品の整数個数で利益を最大化したい",
     "how": "個数の上下限と一次不等式を渡し、利益の符号を反転して minimize を呼ぶ。",
     "cost": "m 制約、入力上限 U で O(m log m + m log U + log² U) 回の多倍長演算",
-    "tags": "整数計画 ILP 格子点 線形計画"
+    "tags": "整数計画 ILP 格子点 線形計画",
+    "summary": "閉じた箱の中で、一次制約を満たす 2 変数の整数最適解を求める。",
+    "given": [
+      "x,y の整数範囲、M 本の不等式 aᵢx+bᵢy≤cᵢ、目的係数 p,q が与えられます。"
+    ],
+    "find": [
+      "制約を満たす整数点のうち px+qy が最小の点と値を求めます。同値なら x、次に y が小さい点です。解がなければ空です。"
+    ],
+    "constraints": [
+      "変数は 2 個、箱は閉じていて有限です。非線形の制約には使えません。",
+      "入力の座標・係数は符号付き 64 ビット、目的値は任意精度です。"
+    ]
   },
   "fast/optimization/ConvexCostFlow.hpp": {
     "problem": "混雑で費用が流量の二乗になる輸送計画を解きたい",
@@ -1468,7 +1556,19 @@
     "examples": {
       "exp_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp",
       "log_of_formal_power_series_sparse": "verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp"
-    }
+    },
+    "summary": "形式的べき級数の疎な線形方程式を解き、全解または矛盾を返す。",
+    "given": [
+      "既知の右辺、各シフトの多項式 P_d、および任意個の係数固定条件が与えられます。",
+      "求める級数 y に対し、各項で E=x·d/dx の多項式 P_d(E) を先に作用させ、次に x^d を掛けます。"
+    ],
+    "find": [
+      "x^n 未満の係数について、解があれば特解と核基底、なければ矛盾の証拠を返します。"
+    ],
+    "constraints": [
+      "正確な体上の方程式です。浮動小数点や零因子のある環は対象外です。",
+      "効率は対角が 0 でピン固定されない位置数 r に依存します。limit は核の次元ではなく r の上限です。"
+    ]
   },
   "daily/optimization/BinaryQuadraticCut.hpp": {
     "problem": "選ぶ費用と2項目を同時に選ぶ費用を最小化したい",
@@ -1483,7 +1583,18 @@
     "tags": "クリーク 完全部分グラフ 重み付き列挙 自動微分 感度 clique 縮退順 半環 形式微分 回路 kth",
     "examples": {
       "enumerate_cliques": "verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp"
-    }
+    },
+    "summary": "非空クリークの重み積を合計し、重み変更に備えて構造を再利用する。",
+    "given": [
+      "固定した無向グラフと頂点の重み w[v] が与えられます。"
+    ],
+    "find": [
+      "各非空クリーク C の積 ∏(v∈C) w[v] を、全 C について足します。各頂点の形式微分は、その頂点をクリークの積から外して足した値です。"
+    ],
+    "constraints": [
+      "縮退度は最大 64。構築した回路は一般に指数的で、節点数に上限があります。",
+      "kth は回路順で、クリークを頂点列の辞書順に並べた順位ではありません。"
+    ]
   },
   "daily/optimization/ParametricOptimumEnvelope.hpp": {
     "problem": "料金パラメータを動かすと最適な選択がどこで切り替わるか知りたい",
@@ -1499,7 +1610,18 @@
     "examples": {
       "dirichlet_convolution_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp",
       "dirichlet_inverse_and_prefix_sums": "verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp"
-    }
+    },
+    "summary": "少数の累積和だけから、Dirichlet 畳み込みの累積和を求める。",
+    "given": [
+      "整数 N と、異なる商 x=⌊N/d⌋ ごとの F(x)=Σ(i≤x) f(i)、G(x)=Σ(i≤x) g(i) が与えられます。"
+    ],
+    "find": [
+      "同じ商 x ごとに、Σ(ab≤x) f(a)g(b) を返します。入力表の同じ位置を掛けるだけではありません。"
+    ],
+    "constraints": [
+      "1 ≤ N < 2^42。入力の順序は商の昇順です。",
+      "非可換でも積順を保ちます。除算・逆元には先頭係数の両側逆元が必要です。"
+    ]
   },
   "daily/tree/TreePathCoverageIndex.hpp": {
     "problem": "複数経路を通る回数が一定以上の頂点・辺の重みの第 k 小を知りたい",
@@ -1526,7 +1648,18 @@
     "problem": "x√2 + y√3 ≤ N など、複数の根号を含む一次条件をすべて満たす格子点数と座標和を知りたい",
     "how": "RadicalGrid に箱と各比較を渡し、stats で集計する。根号ごとの精度を保証して各格子点で元の判定と等価な整数式に直すため、全列を走査しなくてよい。",
     "cost": "R 行の包絡構築 O(R log R) 回の多倍長演算と O(R) 区間の床和。精度決定・整数平方根は別",
-    "tags": "格子点 数え上げ 多平方根 厳密演算 一次不等式 座標和"
+    "tags": "格子点 数え上げ 多平方根 厳密演算 一次不等式 座標和",
+    "summary": "平方根を係数に含む一次条件をすべて満たす格子点を集計する。",
+    "given": [
+      "符号付き 64 ビットの閉長方形と、(ax+by+c)√d の和を 0 と比べる一次条件が与えられます。"
+    ],
+    "find": [
+      "全条件を満たす格子点の個数、x 座標の和、y 座標の和を厳密に返します。"
+    ],
+    "constraints": [
+      "全条件の AND のみです。曲線や任意の論理式は対象外です。",
+      "1 行最大 1,024 項、異なる無理数平方クラスは最大 8。精度の合計予算を超える入力は受理しません。"
+    ]
   },
   "daily/fps/NewtonBasisPlan.hpp": {
     "problem": "多項式を連続する因子の積を基底とする係数に変換したい",
@@ -1580,7 +1713,19 @@
     "problem": "多数の辺を張った順序付き DAG で、境界をまたぐ辺の重みをまとめて変えながらパスの積和を知りたい。",
     "how": "各頂点の入出力ベクトルと境界行列で辺族を表す。set_gate でまとめて変更し、paths は固定始点、dp は各頂点の seed を使う。単辺の任意編集は不可。",
     "cost": "ランク K、根から葉までの最大段数 H で構築 O(NK³)、編集 O(HK³)、照会 O(HK²)。偏ると H=N",
-    "tags": "低ランク DAG 動的DP 区間分割 経路 半環 非可換"
+    "tags": "低ランク DAG 動的DP 区間分割 経路 半環 非可換",
+    "summary": "分割をまたぐ辺の重みをまとめて更新し、経路の積和を求める。",
+    "given": [
+      "頂点の固定順序、区間の二分割木、頂点ごとの長さ k のベクトル、各分割の行列が与えられます。",
+      "辺 i→j の重みは、i と j が初めて分かれる境界 p を用いた outgoing[i] × gates[p] × incoming[j] です。"
+    ],
+    "find": [
+      "分割の行列などの更新を反映し、指定された s→t の経路の重み積和を返します。"
+    ],
+    "constraints": [
+      "分割木は構築後に変更できません。任意の 1 辺だけを編集する問題は対象外です。",
+      "半環上で計算します。分割が偏ると高さ H は N−1 になり得ます。"
+    ]
   },
   "daily/dp/CausalMongeDP.hpp": {
     "problem": "過去の DP 値に依存する Monge 遷移を順番に解きたい",
@@ -1596,7 +1741,19 @@
     "examples": {
       "partition_function": "verify/verify-yosupo-other/yosupo-partition-function.test.cpp",
       "sharp_p_subset_sum": "verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp"
-    }
+    },
+    "summary": "選べる個数に上限がある品物の組合せを、合計重み別に数える。",
+    "given": [
+      "品物の種類ごとに重み w と個数上限 c が与えられます。基本の因子は 1+x^w+…+x^(wc) です。"
+    ],
+    "find": [
+      "全因子の積を次数 n まで求めます。係数は合計重み別の組合せ数です。",
+      "各係数に報酬を付ける場合は、品物の種類ごとの選択個数の報酬付き総和も求められます。"
+    ],
+    "constraints": [
+      "正確な体を使い、n! が可逆であること（正標数なら標数 > n）。",
+      "報酬付きの選択個数は、重み w を掛けた値ではありません。指数感度とは別の出力です。"
+    ]
   },
   "daily/graph/CertifiedMinimumMeanCycle.hpp": {
     "problem": "有向グラフで平均コストが最小の閉路を見つけ、最適性を検算したい。",

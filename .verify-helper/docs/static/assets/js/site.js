@@ -216,8 +216,8 @@
       const title = normalize(card.dataset.title + " " + path.split("/").pop());
       const fields = [title, path, card.dataset.tags,
         card.querySelector(".guide-problem")?.textContent,
-        card.querySelector(".guide-how")?.textContent,
-        card.querySelector(".guide-cost")?.textContent];
+        card.dataset.guideProblem, card.dataset.guideHow, card.dataset.guideCost,
+        card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints];
       // Keep separate fields apart to avoid matches across field boundaries.
       const guide = fields.filter(Boolean).map(compact).join(" ");
       return {card, path, title, guide};

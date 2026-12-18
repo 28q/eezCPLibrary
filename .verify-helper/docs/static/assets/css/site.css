@@ -1102,23 +1102,29 @@ pre {
   background: var(--accent-soft);
   border-color: var(--accent);
 }
-.guide-hint, .problem-guide small {
+.guide-hint {
   color: var(--muted);
   font-size: 12px;
 }
-.guide-problem, .guide-how, .guide-cost {
+.guide-problem, .guide-cost {
   display: block;
   margin: 6px 0;
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
 .guide-problem { font-weight: 700; font-size: 15px; }
-.guide-how { font-size: 13px; }
 .guide-cost { color: var(--accent); font-size: 12px; font-weight: 600; }
+.library-card .guide-cost { margin: 2px 0; }
 .problem-guide { padding: clamp(16px, 3vw, 28px); overflow-wrap: anywhere; }
-.problem-guide h2 { margin: 8px 0; font-size: 1.15rem; }
-.problem-guide .guide-how { font-size: 15px; }
-.problem-guide .guide-cost { font-size: 14px; }
+.site-main .problem-guide h2 { margin: 0 0 10px; font-size: 1.15rem; }
+.site-main .problem-guide h3 { margin: 18px 0 6px; font-size: 1rem; }
+.problem-guide ul { padding-inline-start: 1.3em; }
+.problem-guide :is(p, ul, dl), .document-notes > :is(p, ul, ol) { max-width: 74ch; }
+.guide-facts { display: grid; gap: 10px; margin: 16px 0 0; }
+.guide-facts div { padding-inline-start: 12px; border-inline-start: 2px solid var(--line-strong); }
+.guide-facts dt { font-weight: 750; }
+.guide-facts dd { margin: 2px 0 0; }
+.guide-verification p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 .guide-links { padding-left: 1.3em; font-size: 14px; }
 .guide-links a { color: var(--accent); }
 @media (max-width: 760px) {
