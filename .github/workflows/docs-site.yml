@@ -43,10 +43,13 @@ jobs:
           base = os.environ.get("BASE_SHA", "")
           if not re.fullmatch(r"[0-9a-f]{40}", base) or not any(c != "0" for c in base):
               raise SystemExit("missing preview base SHA")
-          names = subprocess.check_output([
+          changed = set(subprocess.check_output([
               "git", "diff", "--name-only", "--diff-filter=AM", "-z", base, "HEAD", "--", "docs"
-          ]).decode().split("\0")
+          ]).decode().split("\0"))
+          names = subprocess.check_output(["git", "ls-files", "-z", "--", "docs"]).decode().split("\0")
           overlay = []
+          # The generated gh-pages checkout can lag main between closely spaced PRs.
+          # Use current authored bodies whenever the generated metadata already exists.
           for name in names:
               source = Path(name)
               if source.suffix != ".md":
@@ -63,9 +66,10 @@ jobs:
                   continue
               generated = Path("preview", target + ".md")
               if not generated.is_file():
-                  if "<!-- eez:problem-statement -->" in body:
-                      raise FileNotFoundError(f"Missing generated page for authored statement: {target}")
-                  print(f"Skipped page not yet generated: {target}")
+                  if name in changed:
+                      if "<!-- eez:problem-statement -->" in body:
+                          raise FileNotFoundError(f"Missing generated page for authored statement: {target}")
+                      print(f"Skipped page not yet generated: {target}")
                   continue
               parsed = split_markdown(generated.read_text(encoding="utf-8"))
               if not parsed:

@@ -1,0 +1,25 @@
+---
+title: 森の一括最小共通祖先
+documentation_of: ../../daily/tree/OfflineLCA.hpp
+---
+
+親配列で表された根付き森と頂点対の列に対し、各対の最小共通祖先を入力順に求める。
+
+親の値は頂点番号（0 始まり）または根を表す `-1`。異なる木の対には `-1` を返す。
+
+## API
+
+`offline_lca(parent, queries)` に整数の親配列と `(a,b)` の列を渡す。親の循環は `std::invalid_argument`、範囲外の頂点は `std::out_of_range`。
+
+## 計算量
+
+頂点数 $N$、質問数 $Q$ として時間 $O((N+Q)\alpha(N))$、領域 $O(N+Q)$。Tarjan の木走査と Union–Find を用いる。深さに比例する再帰は使わない。
+
+```cpp
+#include "daily/tree/OfflineLCA.hpp"
+int main() {
+    std::vector<int> p = {-1,0,0,1,-1};
+    std::vector<std::pair<int,int>> q = { {3,2},{1,3},{2,4}};
+    return eez::daily::offline_lca(p,q) != std::vector<int>{0,1,-1};
+}
+```
