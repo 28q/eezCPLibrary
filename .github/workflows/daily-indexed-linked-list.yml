@@ -1,0 +1,24 @@
+name: Daily indexed list with constant-time order edits
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/IndexedLinkedList.hpp'
+      - 'tests/daily_indexed_linked_list.cpp'
+      - '.github/workflows/daily-indexed-linked-list.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check insertion, detach, move, reverse and rotation
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_indexed_linked_list.cpp -o /tmp/daily-indexed-list
+          /tmp/daily-indexed-list

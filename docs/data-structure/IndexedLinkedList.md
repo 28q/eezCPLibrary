@@ -1,0 +1,28 @@
+---
+title: 整数ハンドルで編集する双方向リスト
+documentation_of: ../../daily/data-structure/IndexedLinkedList.hpp
+---
+
+相異なる整数ハンドルを並べた列と、要素の前後への挿入・削除・移動が与えられる。
+各操作後に、指定したハンドルの隣接要素や列の順序を求める。
+
+## API
+
+- `IndexedLinkedList(capacity,initial)`：$0$ 以上 `capacity` 未満のハンドルを用意する。`initial` の既定値は空。
+- `push_front(i)`、`push_back(i)`、`insert_before(pos,i)`、`insert_after(pos,i)`：未挿入のハンドルを指定箇所へ入れる。
+- `erase(i)`：指定ハンドルを取り除く。取り除いたハンドルは再挿入できる。
+- `move_before(pos,i)`、`move_after(pos,i)`：リスト内の一要素を指定要素の前後へ移す。
+- `reverse()`：全体の見かけの順を反転する。`rotate_to(i)`：循環順は変えずに指定ハンドルを先頭にする。
+- `first()`、`last()`、`next(i)`、`previous(i)`：端と隣接ハンドル。該当する要素がなければ `nullopt`。
+- `size()`、`empty()`、`contains(i)`、`capacity()`、`materialize()`：長さ、空判定、存在判定、容量、現在の順序の復元。
+
+操作の引数は位置の順位ではなく、移動や再挿入で変わらないハンドル。
+挿入済みハンドルの再挿入や、取り除かれたハンドルの移動・削除などは変更なしで `false`。
+自己への移動や、すでに目的位置にある移動も変更しない。
+[ABC344 E](https://atcoder.jp/contests/abc344/tasks/abc344_e) のように要素の実値が疎な場合、別に値から整数ハンドルへの対応を持つ。
+
+## 計算量
+
+容量 $N$ に対して構築・領域 $O(N)$。各編集や隣接照会は $O(1)$ で、編集時の動的割り当てはない。
+全体の列挙は、現在長を $M$ として $O(M)$。
+各ハンドルは 32 ビットの前後リンクを二つ持つ。容量は `2^32-1` 未満。範囲外のハンドルは例外を投げる。順位による照会は行わない。
