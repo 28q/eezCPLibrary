@@ -1,6 +1,6 @@
 ---
 title: Bernoulli 数と累乗和
-documentation_of: //daily/math/BernoulliNumbers.hpp
+documentation_of: ../../daily/math/BernoulliNumbers.hpp
 ---
 
 ## 問題
@@ -11,13 +11,13 @@ documentation_of: //daily/math/BernoulliNumbers.hpp
 
 `bernoulli_numbers<F>(N,inv), bernoulli_power_sum(n,k,table)`
 
-体の演算を想定する。\(N!\) が 0 でない範囲で利用する。`inv(p,N)` は通常の FPS 逆元の係数をちょうど N 個返す。
-\(B_1=-1/2\)。`bernoulli_power_sum` は \(0\le i<n\) の \(i^k\) を足す。\(0^0=1\) とする。
+体上で \(N!\) が零でない範囲で利用する。\(N=0\) は空列を返し、コールバックは呼ばない。`inv(p,N)` は通常の FPS 逆元の係数をちょうど N 個返す。
+\(B_1=-1/2\)。`bernoulli_power_sum` の第1引数は非負整数 \(n\) を体に写した値で、\(0\le i<n\) の \(i^k\) の和を体の元として評価する。\(0^0=1\) とする。表は \(B_k\) を含み、\(1,\ldots,k+1\) が体で可逆であること。
 \(I(N)\) は FPS 逆元の計算時間。
 
 ## 計算量
 
-前処理 \(O(N+I(N))\)、照会 \(O(k+1)\)。追加領域 \(O(N)\) と FPS 反転の領域。
+前処理は \(O(N)\) 回の演算と、\(N!\) による除算1回、FPS 反転 \(I(N)\)。照会は \(k\ge1\) で \(O(k)\) 回の演算（除算を含む）、\(k=0\) は定数回。追加領域 \(O(N)\) と FPS 反転の作業領域。
 
 ## 使用例
 

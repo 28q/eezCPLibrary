@@ -15,7 +15,8 @@ documentation_of: ../../daily/graph/DirectedStrongBridges.hpp
 - 各 `DirectedStrongBridge` の `edge` は入力辺 ID。`root` は元の強連結成分内で頂点 ID が最小の頂点。
 - `disconnects_from_root`: 辺を消すと根からその辺の終点へ到達できない。
 - `disconnects_to_root`: 辺を消すとその辺の始点から根へ到達できない。少なくとも一方が真。
-- 入力辺 ID 昇順で返す。無向グラフの橋とは異なり、元の強連結成分数が増えるかを調べる。
+- 入力辺 ID 昇順で返す。各フラグは指定辺だけを取り除いた場合の到達を表す。異なる元成分を結ぶ辺は強橋にならない。
+- 空グラフでは空列。負の頂点数は std::invalid_argument、範囲外の頂点は std::out_of_range。
 
 ## 計算量
 
