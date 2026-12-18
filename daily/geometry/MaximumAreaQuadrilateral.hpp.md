@@ -128,9 +128,9 @@ title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u6700\u5927\u9762\u7A4D\u306E
 
 ## API
 
-- `eez::daily::maximum_area_quadrilateral(points)`：順不同の `IntPoint` 列を渡す。重複座標があってもよい。正の面積の解がなければ `nullopt`。
+- `eez::daily::maximum_area_quadrilateral(points)`：順不同の `IntPoint` 列を渡す。重複座標があってもよい。4頂点には相異なる座標を選ぶ。正の面積の解がなければ `nullopt`（異なる座標が3つ以下、全点が共線など）。
 - `maximum_area_convex_quadrilateral(polygon)`：厳密凸多角形の頂点を周回順に渡す。時計回り・反時計回りとも可。厳密凸・周回順は呼び出し側の前提で、検査しない。4頂点未満なら `nullopt`。
-- 返値の `indices` は元の入力の0始まりの番号で、反時計回りの順。先頭位置と最適解の選び方は未規定。`area_twice` は最大面積の2倍。
+- 返値の `indices` は元の入力の0始まりの番号で、反時計回りの順。先頭位置と最適解の選び方は未規定。`area_twice` は最大面積を2倍した正確な `int64_t` 値（奇数なら面積は半整数）。
 - 各座標は $[-10^9,10^9]$。範囲外なら `invalid_argument`。
 
 ~~~cpp

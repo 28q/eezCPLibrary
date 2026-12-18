@@ -96,9 +96,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoWithUpdates.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
-  - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_temporal_and_subarray_order.cpp
+  - tests/daily_offline_range_frequency_profile.cpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
   timestamp: '2026-12-19 03:12:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -122,21 +122,21 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RegisteredFenwick2D.hpp
   requiredBy:
+  - tests/daily_online_range_inversions.cpp
+  - tests/daily_dynamic_range_heavy_hitters.cpp
+  - tests/daily_distinct_modulo_snapshots.cpp
+  - tests/registered_fenwick2d.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
   - daily/data-structure/OnlineRangeInversions.hpp
+  - daily/data-structure/DynamicInversionCount.hpp
+  - daily/data-structure/DynamicRangeHeavyHitters.hpp
   - daily/data-structure/RegisteredRectangleAddSum.hpp
   - daily/data-structure/OfflineDynamicDistinctCount.hpp
-  - daily/data-structure/DynamicRangeHeavyHitters.hpp
-  - daily/data-structure/DynamicInversionCount.hpp
-  - tests/daily_online_range_inversions.cpp
-  - tests/daily_distinct_modulo_snapshots.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/registered_fenwick2d.cpp
-  - tests/daily_dynamic_range_heavy_hitters.cpp
   timestamp: '2026-12-15 22:53:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
 documentation_of: daily/data-structure/RegisteredFenwick2D.hpp
 layout: document
 title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\u5143\
@@ -176,13 +176,13 @@ int main() {
   横座標が `x` 未満、縦座標が `y` 未満の点の重みの総和です。
 - `T rectangle(Coord l, Coord r, Coord d, Coord u) const`:
   半開長方形 `[l,r) × [d,u)` 内の総和です。
-  幅または高さが正でなければ `T{}` を返します。
+  幅または高さが正でなければ、境界の逆転も含め、例外ではなく `T{}` を定数時間で返す。
 
 入力座標数を N、重複を除いた点数を K とします。
 構築は $O(1+N\log(N+1))$ 時間、ピーク領域は $O(1+N+K\log(K+1))$。
 構築後は $O(1+K\log(K+1))$ 領域、更新・照会は $O(1+\log^2(K+1))$ 時間。
 座標同士の加減算はせず、大小比較だけで処理します。
-ただし右端・上端は排他的で、`LLONG_MAX` を超える境界は指定できません。
+右端・上端は排他的。`LLONG_MAX` を片方の座標に持つ点は登録・加算できるが、`prefix` や `rectangle` でその点を含めることはできない。必要なら座標を順序保存で振り直す。
 
 横座標で外側の Fenwick 木を作り、各節が管轄する点の縦座標だけを
 内側の Fenwick 木に登録します。`prefix` の 4 通りの差から長方形和を求めます。

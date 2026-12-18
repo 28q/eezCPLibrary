@@ -44,9 +44,9 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
-  - daily/string/PrefixCoverIndex.hpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_string.cpp
+  - daily/string/PrefixCoverIndex.hpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

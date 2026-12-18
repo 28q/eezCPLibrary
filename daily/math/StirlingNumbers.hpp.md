@@ -62,11 +62,12 @@ title: "\u30B9\u30BF\u30FC\u30EA\u30F3\u30B0\u6570\u306E1\u884C"
 - `stirling_row(n,kmax,kind,zero,one)`：添字 $0$ から $\min(n,k_{\max})$ までを返す。
 - `StirlingKind::unsigned_first` は巡回数別の個数。`signed_first` はそれに $(-1)^{n-k}$ を掛ける。
 - `StirlingKind::second` は空でない無順序ブロックへの分割数。
-- $n=0,k=0$ の値は1。加減乗算が使える環を指定できる。
+- $n=0$ では `[one]`、$n>0$ なら添字0は `zero`。
+`zero` と `one` を係数型の0と1として渡す。符号なし第1種と第2種でも、ループカウンタを係数型で更新するため減算演算が必要。除算・逆元は不要。
 
 ## 計算量
 
-$K=\min(n,k_{\max})$ として $O(n(1+K))$ 環演算、$O(1+K)$ 領域。第1種・第2種の漸化式を大きい添字から更新する。
+$K=\min(n,k_{\max})$ として 非空入力は $O(n(1+K))$ 環演算、$O(1+K)$ 領域。第1種・第2種の漸化式を大きい添字から更新する。$K=0$ でも $n$ 回の更新がある。$n=0$ は定数時間。
 
 ~~~cpp
 #include "daily/math/StirlingNumbers.hpp"

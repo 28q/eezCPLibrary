@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/OfflineDynamicReachability.hpp
+    title: "\u8FBA\u306E\u6709\u52B9\u671F\u9593\u4ED8\u304D\u6709\u5411\u30B0\u30E9\
+      \u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027 (OfflineDynamicReachability)"
+  - icon: ':warning:'
+    path: tests/daily_offline_dynamic_reachability.cpp
+    title: tests/daily_offline_dynamic_reachability.cpp
+  - icon: ':warning:'
     path: tests/offline_lifetimes.cpp
     title: tests/offline_lifetimes.cpp
   - icon: ':warning:'
@@ -68,6 +75,8 @@ data:
   requiredBy:
   - tests/offline_lifetimes.cpp
   - tests/rollback_potential_dsu.cpp
+  - tests/daily_offline_dynamic_reachability.cpp
+  - daily/graph/OfflineDynamicReachability.hpp
   timestamp: '2026-12-15 22:40:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -92,10 +92,10 @@ title: "\u30D4\u30BF\u30B4\u30E9\u30B9\u6570\u306E\u5217\u6319"
 `for_each_pythagorean_triple(limit, bound, mode, visit)`:
 上限は uint64_t。bound は PythagoreanBound::hypotenuse または
 PythagoreanBound::perimeter。mode は PythagoreanMode::primitive または
-PythagoreanMode::all。上限値そのものは含む。
+PythagoreanMode::all。上限値そのものは含む。`primitive` は $\gcd(a,b,c)=1$ の組のみ、`all` は同じ形の整数倍も別の組として列挙する。
 
 visit は a<=b に整えた PythagoreanTriple を 1 個ずつ受け取る。
-false を返すと直ちに中断し、列挙関数も false を返す。完走時は true。
+戻り値が偽なら、その呼び出しを最後に直ちに打ち切って `false` を返す。該当する三角形が0件の場合も含め、完走時は `true`。
 出力順は保証しない。斜辺や周長の大小順が必要なら呼び出し側で処理する。
 
 ## 計算量

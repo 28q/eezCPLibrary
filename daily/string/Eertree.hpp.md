@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/WeightedPalindromePartition.hpp
+    title: "\u958B\u59CB\u4F4D\u7F6E\u306B\u8CBB\u7528\u304C\u3042\u308B\u56DE\u6587\
+      \u5206\u5272"
+  - icon: ':warning:'
+    path: tests/daily_weighted_palindrome_partition.cpp
+    title: tests/daily_weighted_palindrome_partition.cpp
+  - icon: ':warning:'
     path: tests/eertree.cpp
     title: tests/eertree.cpp
   _extendedVerifiedWith:
@@ -109,7 +116,9 @@ data:
   isVerificationFile: false
   path: daily/string/Eertree.hpp
   requiredBy:
+  - tests/daily_weighted_palindrome_partition.cpp
   - tests/eertree.cpp
+  - daily/string/WeightedPalindromePartition.hpp
   timestamp: '2026-12-15 23:12:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

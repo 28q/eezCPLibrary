@@ -71,8 +71,8 @@ data:
   isVerificationFile: false
   path: daily/math/PermutationKthRoot.hpp
   requiredBy:
-  - verify/custom/codeforces-612e.cpp
   - tests/daily_rank_carry_and_convex.cpp
+  - verify/custom/codeforces-612e.cpp
   timestamp: '2026-12-19 03:39:45+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

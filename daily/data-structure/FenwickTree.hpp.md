@@ -54,6 +54,10 @@ data:
     title: "\u533A\u9593\u5185\u306B\u53CE\u307E\u308B\u56DE\u6587\u90E8\u5206\u5217\
       \u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/tree/DynamicTreeMedian.hpp
+    title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
+      \u307F\u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
+  - icon: ':warning:'
     path: daily/tree/DynamicTreeRadiusCount.hpp
     title: "\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u8DDD\u96E2\u7BC4\u56F2\u30FB\
       \u9806\u4F4D\u554F\u3044\u5408\u308F\u305B (DynamicTreeRadiusCount)"
@@ -63,6 +67,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_cyclic_and_interval_dp.cpp
     title: tests/daily_cyclic_and_interval_dp.cpp
+  - icon: ':warning:'
+    path: tests/daily_dynamic_tree_median.cpp
+    title: tests/daily_dynamic_tree_median.cpp
   - icon: ':warning:'
     path: tests/daily_dynamic_tree_radius_count.cpp
     title: tests/daily_dynamic_tree_radius_count.cpp
@@ -217,41 +224,43 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
-  - daily/tree/DynamicTreeRadiusCount.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/OfflinePointRectangleSum.hpp
-  - daily/data-structure/OfflineDynamicRangeKth.hpp
-  - daily/data-structure/OfflineDistinctCount.hpp
-  - daily/data-structure/ProgressionFenwick.hpp
-  - daily/data-structure/RankedMultiset.hpp
-  - daily/optimization/IntervalPointQuotaCover.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
+  - tests/daily_interval_majority_mo.cpp
+  - tests/daily_dynamic_tree_median.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_manhattan_distance_pairs.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/geometry/RectangleOverlapCount.hpp
   - daily/geometry/OrthogonalCrossings.hpp
   - daily/geometry/ManhattanDistancePairs.hpp
-  - daily/geometry/RectangleOverlapCount.hpp
+  - daily/data-structure/RankedMultiset.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - daily/data-structure/OfflinePointRectangleSum.hpp
+  - daily/data-structure/OfflineDynamicRangeKth.hpp
+  - daily/data-structure/ProgressionFenwick.hpp
+  - daily/optimization/IntervalPointQuotaCover.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
+  - daily/tree/DynamicTreeMedian.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
   - daily/string/PalindromeRangeCounts.hpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_interval_majority_mo.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_dynamic_tree_radius_count.cpp
-  - tests/daily_coverage_and_multisets.cpp
-  - tests/daily_manhattan_distance_pairs.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
+  - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/SubarraySumIndex.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document

@@ -80,9 +80,9 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/XorBasis.hpp
   requiredBy:
-  - daily/tree/StaticTreePathXorBasis.hpp
   - tests/xor_basis.cpp
   - tests/daily_static_tree_path_xor_basis.cpp
+  - daily/tree/StaticTreePathXorBasis.hpp
   timestamp: '2026-12-15 22:44:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

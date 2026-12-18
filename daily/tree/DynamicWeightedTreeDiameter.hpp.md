@@ -177,14 +177,14 @@ title: "\u8FBA\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u76F4
 
 ## API
 
-- `DynamicWeightedTreeDiameter(n,edges,root=0)`: 非負重みの無向木を構築する。各辺は `DynamicDiameterEdge{u,v,weight}`。
-- `set_edge(id,weight)`: 入力順の辺 ID の重みを置き換える。`diameter()` は `length,u,v` を返し、空の木では `nullopt`。
-- 同じ頂点を両端にしてよい。最大距離が同じ組が複数ある場合は一組を返す。辺重みの総和は `LLONG_MAX/4` 以下で、これを超える更新は例外になり状態を変えない。
+- `DynamicWeightedTreeDiameter(n,edges,root=0)`: 非負重みの無向木を構築する。各辺は `DynamicDiameterEdge{u,v,weight}`。$N=0$ では辺を空、根を $0$ にする。非空木の頂点と根は $[0,N)$。
+- `set_edge(id,weight)`: 入力順・$0$ 始まりの辺 ID の重みを置き換える。存在しない ID と負の重みは例外。`diameter()` は `length,u,v` を返し、空の木では `nullopt`。
+- 同じ頂点を両端にしてよい。最大距離が同じ組が複数ある場合は一組を返す。辺重みの総和は `LLONG_MAX/4` 以下で、構築時・更新時に検査する。この上限を超える更新は例外になり状態を変えない。
 
 ## 計算量
 
 構築 $O(N)$、更新 $O(\log N)$、取得 $O(1)$、領域 $O(N)$。
-$N$ は頂点数。辺集合は固定で、辺の追加・削除は扱いません。 C++20、AVX2 不要です。
+$N$ は頂点数。辺集合は固定で、辺の追加・削除は扱わない。同じ重みへの更新は $O(1)$。
 
 オイラーツアー上の根からの深さを使う。辺重みの変更は部分木の範囲加算になり、順序付き三点の深さの式の最大値をセグメント木で更新する。
 

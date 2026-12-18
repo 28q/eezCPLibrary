@@ -73,8 +73,9 @@ title: "\u786C\u8CA8\u306E\u8CAA\u6B32\u6CD5\u304C\u6700\u9069\u304B\u5224\u5B9A
 
 `coin_greedy_counterexample(coins)`
 
-額面は厳密降順、末尾は 1、最大額面は \(2^{63}\) 以下。各硬貨を無制限に使える。
-`nullopt` ならすべての金額で貪欲法が最適。それ以外では `amount` と、各額面を使う枚数 `greedy`, `better` を返す。
+入力は `span<const uint64_t>`。空ではなく、厳密降順、末尾は1、最大額面は $2^{63}$ 以下。条件に反すると `std::invalid_argument`。
+各硬貨を無制限に使える。並べ替えや重複除去は行わない。
+`nullopt` ならすべての金額で貪欲法が最適。それ以外では `amount` と、入力順に各額面を使う枚数 `greedy`, `better` を返す。
 より少ない硬貨の構成を返すが、その金額や構成が最小という保証はしない。\(m\) は額面の種類数。
 
 参考: [Pearson, A Polynomial-time Algorithm for the Change-Making Problem](https://ecommons.cornell.edu/entities/publication/4546a9d5-f224-4503-82bf-5b6a088d65ac)。

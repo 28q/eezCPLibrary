@@ -100,8 +100,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/SubsetParetoIndex.hpp
   requiredBy:
-  - verify/custom/subset_pareto_index.cpp
   - tests/subset_pareto_index.cpp
+  - verify/custom/subset_pareto_index.cpp
   timestamp: '2026-12-16 03:09:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -110,9 +110,9 @@ layout: document
 title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 ---
 
-`daily/optimization/SubsetParetoIndex.hpp` は、同じ品物集合に対し
-容量だけを変える 0/1 ナップサックを解きます。
-重さも価値も負を許し、使った品物をマスクで返します。
+## 問題
+
+重さと価値が符号付き整数の品物列と複数の容量に対して、容量以下になる部分集合の最大価値と選んだ品物を求める。
 
 ## API
 
@@ -122,7 +122,7 @@ title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
   0および上限超過は `length_error`。
 - `best(capacity)`：総重量が符号付き128ビットの `capacity` 以下の中で
   価値最大、同値なら数値として最小のマスクを返します。
-  結果は `{used_weight, value, mask}`。前2つは符号付き128ビットで、
+  結果は `{used_weight, value, mask}`。前2つは符号付き128ビット（コンパイラの `__int128_t` が必要）で、
   マスクの第 i ビットは入力の第 i 品物（0始まり）です。
   空集合も候補ですが、容量が負なら選べません。解なしは `nullopt`。
 
@@ -131,7 +131,7 @@ title: "\u7B26\u53F7\u4ED8\u304D 0/1 \u30CA\u30C3\u30D7\u30B5\u30C3\u30AF"
 前処理は途中の包絡サイズの総和に比例し、最悪 O(2^ceil(n/2))。
 左右の最終サイズを L, R とすると問い合わせは O(L+R)、追加領域は O(1) です。
 前処理中は片側の旧・新包絡と完成済みの反対側を持つため、
-ベクトル領域は最大でおおむね `3 * budget * sizeof(Result)` バイトです
+最大3個の包絡それぞれに `budget` 件相当までの領域を要求します。これは登録件数の上限であり、実メモリのバイト上限を保証するものではありません
 （ベクトルの管理領域とアロケータのオーバーヘッドを除く）。
 
 ```cpp

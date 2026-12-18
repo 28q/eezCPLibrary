@@ -222,6 +222,10 @@ data:
       path: daily/data-structure/BlockedStaticFold.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04"
     - icon: ':warning:'
+      path: daily/data-structure/BoundedCounterTransitionIndex.hpp
+      title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u6709\u754C\u30AB\u30A6\u30F3\u30BF\u306E\
+        \u5230\u9054\u53EF\u80FD\u533A\u9593"
+    - icon: ':warning:'
       path: daily/data-structure/BucketMultiset.hpp
       title: "\u672A\u767B\u9332\u306E\u30AD\u30FC\u3092\u6271\u3046\u9806\u4F4D\u4ED8\
         \u304D\u591A\u91CD\u96C6\u5408"
@@ -328,6 +332,10 @@ data:
       path: daily/data-structure/IndexedLinkedList.hpp
       title: "\u6574\u6570\u30CF\u30F3\u30C9\u30EB\u3067\u7DE8\u96C6\u3059\u308B\u53CC\
         \u65B9\u5411\u30EA\u30B9\u30C8"
+    - icon: ':warning:'
+      path: daily/data-structure/IndexedMinMaxQueue.hpp
+      title: "ID \u3067\u66F4\u65B0\u3067\u304D\u308B\u4E21\u7AEF\u512A\u5148\u5EA6\
+        \u30AD\u30E5\u30FC"
     - icon: ':warning:'
       path: daily/data-structure/IndexedPriorityQueue.hpp
       title: "\u6DFB\u5B57\u4ED8\u304D\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
@@ -1458,6 +1466,10 @@ data:
       title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224\
         \u5B9A"
     - icon: ':warning:'
+      path: daily/graph/OfflineDynamicReachability.hpp
+      title: "\u8FBA\u306E\u6709\u52B9\u671F\u9593\u4ED8\u304D\u6709\u5411\u30B0\u30E9\
+        \u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027 (OfflineDynamicReachability)"
+    - icon: ':warning:'
       path: daily/graph/OutdegreeParityOrientation.hpp
       title: "\u51FA\u6B21\u6570\u306E\u5076\u5947\u3092\u6307\u5B9A\u3059\u308B\u8FBA\
         \u306E\u5411\u304D\u4ED8\u3051 (OutdegreeParityOrientation)"
@@ -1607,6 +1619,9 @@ data:
       title: "\u4E8C\u5143\u4E8C\u6B21\u5F62\u5F0F\u306E Walsh \u5024\u3068\u771F\u7406\
         \u5024\u500B\u6570"
     - icon: ':warning:'
+      path: daily/linear-algebra/CauchyLinearSystem.hpp
+      title: "Cauchy \u884C\u5217\u306E\u9023\u7ACB\u65B9\u7A0B\u5F0F"
+    - icon: ':warning:'
       path: daily/linear-algebra/CholeskyFactor.hpp
       title: "Cholesky \u5206\u89E3\u3068\u968E\u6570 1 \u66F4\u65B0"
     - icon: ':heavy_check_mark:'
@@ -1659,6 +1674,9 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/RectangularPermanent.hpp
       title: "\u9577\u65B9\u5F62\u884C\u5217\u306E\u30D1\u30FC\u30DE\u30CD\u30F3\u30C8"
+    - icon: ':warning:'
+      path: daily/linear-algebra/RestartedGMRES.hpp
+      title: "\u518D\u59CB\u52D5\u4ED8\u304D GMRES"
     - icon: ':warning:'
       path: daily/linear-algebra/RingCharacteristicPolynomial.hpp
       title: "\u53EF\u63DB\u74B0\u4E0A\u306E\u7279\u6027\u591A\u9805\u5F0F"
@@ -2046,6 +2064,10 @@ data:
       path: daily/optimization/ExactCoverDLX.hpp
       title: "\u5B8C\u5168\u88AB\u8986\u306E\u5FA9\u5143\u3068\u5217\u6319"
     - icon: ':warning:'
+      path: daily/optimization/GoldenSectionMinimum.hpp
+      title: "\u9EC4\u91D1\u5206\u5272\u63A2\u7D22\u306B\u3088\u308B\u9023\u7D9A\u6700\
+        \u5C0F\u5316"
+    - icon: ':warning:'
       path: daily/optimization/HuffmanTree.hpp
       title: "\u6700\u5C0F\u8CBB\u7528\u306E\u4E8C\u5206\u30DE\u30FC\u30B8\u6728"
     - icon: ':warning:'
@@ -2411,6 +2433,10 @@ data:
       title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u90E8\u5206\u5217\u306B\u3088\u308B\
         \u6700\u5C0F\u5206\u5272"
     - icon: ':warning:'
+      path: daily/string/RegularSubstringProfile.hpp
+      title: "DFA\u304C\u53D7\u7406\u3059\u308B\u9023\u7D9A\u90E8\u5206\u5217\u306E\
+        \u500B\u6570\u3068\u6700\u77ED\u30FB\u6700\u9577\u533A\u9593"
+    - icon: ':warning:'
       path: daily/string/RepeatedSubsequenceCounter.hpp
       title: "\u53CD\u5FA9\u6587\u5B57\u5217\u306B\u542B\u3081\u3089\u308C\u308B\u53CD\
         \u5FA9\u90E8\u5206\u5217\u306E\u56DE\u6570"
@@ -2510,6 +2536,10 @@ data:
       title: "\u4E8C\u5206\u6587\u6CD5\u306E\u6700\u5C0F\u30B3\u30B9\u30C8\u69CB\u6587\
         \u89E3\u6790"
     - icon: ':warning:'
+      path: daily/string/WeightedPalindromePartition.hpp
+      title: "\u958B\u59CB\u4F4D\u7F6E\u306B\u8CBB\u7528\u304C\u3042\u308B\u56DE\u6587\
+        \u5206\u5272"
+    - icon: ':warning:'
       path: daily/string/WeightedPatternPacking.hpp
       title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
         \u6700\u5927\u91CD\u307F\u9078\u629E"
@@ -2569,6 +2599,10 @@ data:
       title: "\u9802\u70B9\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\
         \u6700\u5927\u72EC\u7ACB\u96C6\u5408 (DynamicTreeIndependentSet)"
     - icon: ':warning:'
+      path: daily/tree/DynamicTreeMedian.hpp
+      title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
+        \u307F\u4ED8\u304D\u4E2D\u592E\u5024 (DynamicTreeMedian)"
+    - icon: ':warning:'
       path: daily/tree/DynamicTreeRadiusCount.hpp
       title: "\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u8DDD\u96E2\u7BC4\u56F2\u30FB\
         \u9806\u4F4D\u554F\u3044\u5408\u308F\u305B (DynamicTreeRadiusCount)"
@@ -2591,6 +2625,10 @@ data:
       path: daily/tree/IncreasingTreeLabelings.hpp
       title: "\u5168\u3066\u306E\u6839\u3067\u306E\u5358\u8ABF\u5897\u52A0\u30E9\u30D9\
         \u30EB\u4ED8\u3051\u6570 (IncreasingTreeLabelings)"
+    - icon: ':warning:'
+      path: daily/tree/MaximumWeightConnectedSubtree.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u68EE\u306E\u6700\u5927\u9023\u7D50\u90E8\u5206\
+        \u6728 (MaximumWeightConnectedSubtree)"
     - icon: ':warning:'
       path: daily/tree/MinimumTreePathStabbing.hpp
       title: "\u68EE\u306E\u6307\u5B9A\u30D1\u30B9\u3092\u8986\u3046\u6700\u5C0F\u9802\
@@ -3312,6 +3350,9 @@ data:
       path: tests/daily_bipartite_tools.cpp
       title: tests/daily_bipartite_tools.cpp
     - icon: ':warning:'
+      path: tests/daily_bounded_counter_transition_index.cpp
+      title: tests/daily_bounded_counter_transition_index.cpp
+    - icon: ':warning:'
       path: tests/daily_bounded_outdegree_orientation.cpp
       title: tests/daily_bounded_outdegree_orientation.cpp
     - icon: ':warning:'
@@ -3323,6 +3364,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_capacity_and_euler.cpp
       title: tests/daily_capacity_and_euler.cpp
+    - icon: ':warning:'
+      path: tests/daily_cauchy_linear_system.cpp
+      title: tests/daily_cauchy_linear_system.cpp
     - icon: ':warning:'
       path: tests/daily_certificates_and_digits.cpp
       title: tests/daily_certificates_and_digits.cpp
@@ -3447,6 +3491,9 @@ data:
       path: tests/daily_dynamic_tree_independent_set.cpp
       title: tests/daily_dynamic_tree_independent_set.cpp
     - icon: ':warning:'
+      path: tests/daily_dynamic_tree_median.cpp
+      title: tests/daily_dynamic_tree_median.cpp
+    - icon: ':warning:'
       path: tests/daily_dynamic_tree_radius_count.cpp
       title: tests/daily_dynamic_tree_radius_count.cpp
     - icon: ':warning:'
@@ -3516,6 +3563,9 @@ data:
       path: tests/daily_global_relabel.cpp
       title: tests/daily_global_relabel.cpp
     - icon: ':warning:'
+      path: tests/daily_golden_section_minimum.cpp
+      title: tests/daily_golden_section_minimum.cpp
+    - icon: ':warning:'
       path: tests/daily_graph_batch_and_dynamic.cpp
       title: tests/daily_graph_batch_and_dynamic.cpp
     - icon: ':warning:'
@@ -3560,6 +3610,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_indexed_linked_list.cpp
       title: tests/daily_indexed_linked_list.cpp
+    - icon: ':warning:'
+      path: tests/daily_indexed_min_max_queue.cpp
+      title: tests/daily_indexed_min_max_queue.cpp
     - icon: ':warning:'
       path: tests/daily_integer_and_sparse_tools.cpp
       title: tests/daily_integer_and_sparse_tools.cpp
@@ -3609,6 +3662,9 @@ data:
       path: tests/daily_maximum_area_quadrilateral.cpp
       title: tests/daily_maximum_area_quadrilateral.cpp
     - icon: ':warning:'
+      path: tests/daily_maximum_weight_connected_subtree.cpp
+      title: tests/daily_maximum_weight_connected_subtree.cpp
+    - icon: ':warning:'
       path: tests/daily_maximum_weight_half_plane.cpp
       title: tests/daily_maximum_weight_half_plane.cpp
     - icon: ':warning:'
@@ -3644,6 +3700,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_numeric_and_rencontres.cpp
       title: tests/daily_numeric_and_rencontres.cpp
+    - icon: ':warning:'
+      path: tests/daily_offline_dynamic_reachability.cpp
+      title: tests/daily_offline_dynamic_reachability.cpp
     - icon: ':warning:'
       path: tests/daily_offline_range_frequency_profile.cpp
       title: tests/daily_offline_range_frequency_profile.cpp
@@ -3789,6 +3848,9 @@ data:
       path: tests/daily_regions_and_alignment.cpp
       title: tests/daily_regions_and_alignment.cpp
     - icon: ':warning:'
+      path: tests/daily_regular_substring_profile.cpp
+      title: tests/daily_regular_substring_profile.cpp
+    - icon: ':warning:'
       path: tests/daily_rendezvous_and_routing.cpp
       title: tests/daily_rendezvous_and_routing.cpp
     - icon: ':warning:'
@@ -3797,6 +3859,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_required_edge_walk.cpp
       title: tests/daily_required_edge_walk.cpp
+    - icon: ':warning:'
+      path: tests/daily_restarted_gmres.cpp
+      title: tests/daily_restarted_gmres.cpp
     - icon: ':warning:'
       path: tests/daily_retroactive_priority.cpp
       title: tests/daily_retroactive_priority.cpp
@@ -4010,6 +4075,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_weighted_manhattan_median.cpp
       title: tests/daily_weighted_manhattan_median.cpp
+    - icon: ':warning:'
+      path: tests/daily_weighted_palindrome_partition.cpp
+      title: tests/daily_weighted_palindrome_partition.cpp
     - icon: ':warning:'
       path: tests/daily_weighted_regular_subsequence.cpp
       title: tests/daily_weighted_regular_subsequence.cpp
