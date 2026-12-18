@@ -1,0 +1,38 @@
+---
+title: 最短経路の必須頂点・辺 (ShortestPathCriticality)
+documentation_of: ../../daily/graph/ShortestPathCriticality.hpp
+---
+
+非負重み付き有向グラフと始点が与えられる。各終点への全最短経路に共通する頂点・辺を求める。
+
+## 問題例
+
+始点から目的地へのすべての最短経路が使う道路を列挙する。
+
+最短距離を保つ辺を分割して辺 ID ごとの頂点に変え、支配木を作る。
+
+## API
+
+`ShortestPathCriticality(n, arcs, source)`: 非負の `int64_t` 重みを持つ `CriticalShortestArc{from,to,cost}` を受け取ります。
+`distance(t)`: 最短距離。到達不能なら `nullopt`。
+`vertex_required(t,v)` / `edge_required(t,i)`: 終点に到達でき、すべての最短経路が指定の頂点・辺を通るか。
+`requirements(t)`: 必須頂点と必須辺 ID を、それぞれ始点側から並べたリスト。到達不能なら `nullopt`。
+平行辺と重み $0$ の閉路を許します。始点・終点も必須頂点に含まれます。
+最短距離が `int64_t` に収まらない頂点は到達不能と同じ扱いです。
+
+## 計算量
+
+構築 $O(N+M\log(N+M+2))$、領域 $O(N+M)$、判定 $O(1)$、列挙 $O(L)$（出力長）。
+頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+
+```cpp
+#include "daily/graph/ShortestPathCriticality.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<CriticalShortestArc> arcs{ {0, 1, 2}, {1, 2, 3}, {0, 2, 6} };
+    ShortestPathCriticality q(3, arcs, 0);
+    assert(q.edge_required(2, 1));
+}
+```

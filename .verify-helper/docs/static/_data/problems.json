@@ -14092,5 +14092,151 @@
       }
     ],
     "examples": {}
+  },
+  "daily/graph/ShortestPathCriticality.hpp": {
+    "problem": "非負重み付き有向グラフと始点が与えられる。各終点への全最短経路に共通する頂点・辺を求める。",
+    "statement": "非負重み付き有向グラフと始点が与えられる。各終点への全最短経路に共通する頂点・辺を求める。",
+    "how": "最短距離を保つ辺を分割して辺 ID ごとの頂点に変え、支配木を作る。",
+    "search_how": "始点から目的地へのすべての最短経路が使う道路を列挙する。",
+    "tags": [
+      "最短路の共通部分",
+      "必須辺",
+      "最短経路支配木",
+      "mandatory shortest path",
+      "shortest path bottleneck"
+    ],
+    "cost": "構築 O(N+Mlog(N+M+2))、領域 O(N+M)、判定 O(1)、列挙 O(L)（出力長）。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+Mlog(N+M+2))",
+        "tex": "O(N+M\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、判定 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、列挙 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "（出力長）。"
+      }
+    ]
+  },
+  "daily/tree/SignedMaximumTreePath.hpp": {
+    "problem": "頂点と辺に符号付き重みを持つ無向森に対し、重みの和が最大となる空でない単純パスを求める。",
+    "statement": "頂点と辺に符号付き重みを持つ無向森に対し、重みの和が最大となる空でない単純パスを求める。",
+    "how": "各頂点から子へ伸びる枝の上位2本を木 DP で求め、経路を復元する。",
+    "search_how": "負の報酬や通行料のあるネットワークで、途中で戻らずに獲得できる最大利益を求める。",
+    "tags": [
+      "符号付き木の直径",
+      "頂点辺重み",
+      "最大重みパス",
+      "signed tree diameter",
+      "maximum weight tree path"
+    ],
+    "cost": "時間 O(N+M)、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/KBestSpanningTrees.hpp": {
+    "problem": "重み付き無向グラフと整数 K が与えられる。全域木を重みの昇順で高々 K 個求める。",
+    "statement": "重み付き無向グラフと整数 K が与えられる。全域木を重みの昇順で高々 K 個求める。",
+    "how": "辺の採用・不採用制約で候補を重複なく分割し、各部分の最良木を Kruskal 法で求める。",
+    "search_how": "代替設備を比較するため、総工費が小さい順に複数の異なる全域木を求める。",
+    "tags": [
+      "K 番目の全域木",
+      "全域木列挙",
+      "次善最小全域木",
+      "k best spanning trees",
+      "ranked MST"
+    ],
+    "cost": "時間 O(Mlog(M+2)+KN(Malpha(N)+N+K+log(KN+2)))、領域 O(M+KN(N+K))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Mlog(M+2)+KN(Malpha(N)+N+K+log(KN+2)))",
+        "tex": "O(M\\log(M+2)+KN(M\\alpha(N)+N+K+\\log(KN+2)))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M+KN(N+K))",
+        "tex": "O(M+KN(N+K))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/TreeMassPartition.hpp": {
+    "problem": "各頂点に非負整数の重さ、各辺に非負の切断費用を持つ無向森が与えられる。各成分の重さの和が上限 B 以下となる最小費用の切断を求める。",
+    "statement": "各頂点に非負整数の重さ、各辺に非負の切断費用を持つ無向森が与えられる。各成分の重さの和が上限 B 以下となる最小費用の切断を求める。",
+    "how": "親につながる成分の重さを状態とし、辺を残す・切る二通りを木 DP で比較する。",
+    "search_how": "木状の道路網を、各地区の人口合計が上限以下となるように最小費用で分割する。",
+    "tags": [
+      "重さ上限制約",
+      "木のナップサック",
+      "最小切断集合",
+      "capacitated tree partition",
+      "tree component weight"
+    ],
+    "cost": "時間 O(N(B+1)^2)、領域 O(N(B+1))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N(B+1)^2)",
+        "tex": "O(N(B+1)^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N(B+1))",
+        "tex": "O(N(B+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
