@@ -1,0 +1,33 @@
+name: Daily Nelder-Mead local minimization
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-nelder-mead.yml'
+      - 'daily/optimization/NelderMead.hpp'
+      - 'docs/optimization/NelderMead.md'
+      - 'tests/daily_nelder_mead.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analytic oracles, decision fixtures, standalone include and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_nelder_mead.cpp -o /tmp/nelder-oracle
+          /tmp/nelder-oracle
+          printf '#include "daily/optimization/NelderMead.hpp"\nint main(){}\n' >/tmp/nelder-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/nelder-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/optimization/NelderMead.md | sed '1d;$d' > /tmp/nelder-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/nelder-example.cpp -o /tmp/nelder-example
+          /tmp/nelder-example
