@@ -13608,5 +13608,489 @@
       }
     ],
     "tags": "クリティカルパス PERT 工程表 余裕 CPM precedence scheduling earliest latest slack"
+  },
+  "daily/dp/MinDistinctWeightPartition.hpp": {
+    "problem": "種類番号列と分割数に対して、区間ごとの異種重みの総和が最小となる区間分割を求める。",
+    "statement": "種類番号列と分割数に対して、区間ごとの異種重みの総和が最小となる区間分割を求める。",
+    "how": "同じ種類が直前に出た位置を使い、新区間で重みが増加する候補を遅延セグメント木で更新する。",
+    "cost": "時間 O(C+KN log(N+1))、空間 O(C+(K+1)N)。",
+    "tags": "区間分割 異種数 異なる要素 多様性 prev occurrence weighted distinct-count partition",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(C+KN log(N+1))",
+        "tex": "O(C+KN\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(C+(K+1)N)",
+        "tex": "O(C+(K+1)N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "区間ごとの異種数を最小化、種類の重みを区間内で重複計上しない、weighted distinct-count partition。"
+  },
+  "daily/optimization/IntervalPointQuotaCover.hpp": {
+    "problem": "区間ごとに必要な点数が与えられる。条件を満たす相異なる整数点の集合で最小のものを求める。",
+    "statement": "区間ごとに必要な点数が与えられる。条件を満たす相異なる整数点の集合で最小のものを求める。",
+    "how": "右端が早い条件から、必要数だけ右端側の未選択点を選ぶ。圧縮区間で点をまとめる。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "区間刺し 整数点 最少 下限 クオータ interval stabbing point quota demand minimum cover",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "各区間に最低K個の点を置く、区間刺しに点数の下限制約、interval point quota stabbing cover。"
+  },
+  "daily/dp/CircularCapacityPartition.hpp": {
+    "problem": "非負整数の円環列と容量に対して、指定始点から容量を守る1周の最少区間分割を求める。",
+    "statement": "非負整数の円環列と容量に対して、指定始点から容量を守る1周の最少区間分割を求める。",
+    "how": "容量まで貪欲に進む位置を尺取り法で作り、ダブリングで分割数を求める。",
+    "cost": "時間 O(N log(N+1))、空間 O(N log(N+1))。",
+    "tags": "円環配列 区間分割 容量 最少個数 全開始位置 circular cyclic capacity partition doubling",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "円環を容量以内の区間に切る、全始点の最少分割、circular partition minimum groups under capacity。"
+  },
+  "daily/optimization/MaximumSubarrayModulo.hpp": {
+    "problem": "符号付き整数列と法に対して、非空の部分配列和の非負剰余を最大化する区間を求める。",
+    "statement": "符号付き整数列と法に対して、非空の部分配列和の非負剰余を最大化する区間を求める。",
+    "how": "接頭辞剰余の順序付き集合で、現在値より大きい最小の既出剰余を検索する。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "部分配列和 mod 剰余 最大 区間 負数 maximum subarray sum modulo prefix successor",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "部分配列和のmod最大化、負数ありの区間最適化、maximum subarray sum modulo。"
+  },
+  "daily/geometry/HalfPlanePolygon.hpp": {
+    "problem": "半平面と箱に対して、切断後に残る正面積の凸多角形を有理数で求める。",
+    "statement": "半平面と箱に対して、切断後に残る正面積の凸多角形を有理数で求める。",
+    "how": "方向順に並べた半平面から、両端キューで有効な支持辺を選ぶ。",
+    "cost": "O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "半平面 共通部分 有理数 直線切断 凸多角形 exact half plane intersection polygon linear inequalities"
+  },
+  "daily/geometry/MonotonePolygonIndex.hpp": {
+    "problem": "x単調な単純多角形に対して、点の内部・境界・外部を二分探索で判定する。",
+    "statement": "x単調な単純多角形に対して、点の内部・境界・外部を二分探索で判定する。",
+    "how": "上側と下側の2本の鎖を使い、問い合わせの横座標を囲む辺や鉛直辺を探す。",
+    "cost": "O(log N)。",
+    "cost_parts": [
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "単調多角形 凹 点包含 鉛直辺 x monotone polygon point location containment"
+  },
+  "daily/geometry/PlanarRigidAlignment.hpp": {
+    "problem": "対応点の組に対して、平方誤差を最小にする回転・平行移動、必要なら鏡映を求める。",
+    "statement": "対応点の組に対して、平方誤差を最小にする回転・平行移動、必要なら鏡映を求める。",
+    "how": "重心で平行移動を消去し、複素共分散から相対回転を決める。",
+    "cost": "O(N)。",
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "最小二乗 剛体変換 回転 対応点 rigid alignment rotation orthogonal Procrustes 2d"
+  },
+  "daily/geometry/LargestInscribedDisk.hpp": {
+    "problem": "凹形も許す単純多角形に対して、最大の内接円板の半径と中心を近似する。",
+    "statement": "凹形も許す単純多角形に対して、最大の内接円板の半径と中心を近似する。",
+    "how": "符号付き境界距離の1-Lipschitz性を使い、候補領域を上限順に二分する。",
+    "cost": "O(K(N+log(K+1)))。",
+    "cost_parts": [
+      {
+        "text": "O(K(N+log(K+1)))",
+        "tex": "O(K(N+\\log(K+1)))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "最大内接円 多角形 離れた地点 境界距離 polylabel largest inscribed circle maximal disk"
+  },
+  "daily/string/DynamicDictionaryOccurrences.hpp": {
+    "problem": "辞書語の追加・削除と、現在の全辞書語がテキストに現れる総回数の照会を処理する。",
+    "how": "追加と削除の履歴を別々の対数個のオートマトンにまとめ、照会結果の差を取る。",
+    "cost": "照会 O((N+1)(1+log(H+1)))",
+    "tags": "dynamic dictionary occurrences Aho automata logarithmic multiset insert delete 動的辞書 挿入 削除 出現数",
+    "statement": "辞書語の追加・削除と、現在の全辞書語がテキストに現れる総回数の照会を処理する。",
+    "cost_parts": [
+      {
+        "text": "照会 "
+      },
+      {
+        "text": "O((N+1)(1+log(H+1)))",
+        "tex": "O((N+1)(1+\\log(H+1)))"
+      }
+    ]
+  },
+  "daily/string/LexicographicConcatenationView.hpp": {
+    "problem": "バイト列の並べ方に対して、辞書順最小または最大の連結を作る順番と仮想連結の指定区間を求める。",
+    "how": "2つの語を両方の順番で連結して比較し、並べ替え後の区間は長さの累積から参照する。",
+    "cost": "構築 O(W(B+1) log(W+1)+1)",
+    "tags": "lexicographically smallest largest concatenation order commuting groups virtual string 辞書順 連結 仮想列 比較",
+    "statement": "バイト列の並べ方に対して、辞書順最小または最大の連結を作る順番と仮想連結の指定区間を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(W(B+1) log(W+1)+1)",
+        "tex": "O(W(B+1)\\log(W+1)+1)"
+      }
+    ]
+  },
+  "daily/string/MinimumUniqueAbbreviation.hpp": {
+    "problem": "対象語と辞書に対して、同じ長さの他の語から区別できる最短の略記を求める。",
+    "how": "相違位置の部分集合累積で区別できない候補を除き、省略長の十進桁数を目的値に使う。",
+    "cost": "O(D(N+1)+(N+1)2^N)",
+    "tags": "minimum unique abbreviation shortest bitmask SOS dictionary 略記 省略 最短 辞書 部分集合",
+    "statement": "対象語と辞書に対して、同じ長さの他の語から区別できる最短の略記を求める。",
+    "cost_parts": [
+      {
+        "text": "O(D(N+1)+(N+1)2^N)",
+        "tex": "O(D(N+1)+(N+1)2^N)"
+      }
+    ]
+  },
+  "daily/string/ShortestAbsentSubstring.hpp": {
+    "problem": "テキストと使用可能なバイト集合に対して、連続部分文字列として現れない最短・辞書順最小の語を求める。",
+    "how": "接尾辞木上を辞書順の幅優先で探索し、初めて存在しない遷移で答えを復元する。",
+    "cost": "O(N log(N+1)+A+256)",
+    "tags": "shortest absent substring minimal missing word suffix tree 最短欠落部分文字列 連続 欠落 最短辞書順",
+    "statement": "テキストと使用可能なバイト集合に対して、連続部分文字列として現れない最短・辞書順最小の語を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1)+A+256)",
+        "tex": "O(N\\log(N+1)+A+256)"
+      }
+    ]
+  },
+  "daily/data-structure/FirstFitIntervals.hpp": {
+    "problem": "位置の下限と必要な長さに対し、連続した空き領域を最初に確保できる位置を求める。",
+    "how": "first_fit と allocate で左端から場所を探す。reserve で指定区間を確保し、release で解放する。",
+    "cost": "M 個の空き成分、各操作は期待 O(1+log(M+1))、領域 O(M+1)",
+    "tags": "連続空き区間 最初に空いている席 左詰め割り当て 大きな座標 区間予約 区間確保 空きブロック メモリ割り当て 座席予約 contiguous first fit free run allocator seat reservation",
+    "summary": "位置の下限と必要な長さに対し、連続した空き領域を最初に確保できる位置を求める。",
+    "given": [
+      "初期状態が空きの整数区間と、開始位置下限付き割当、指定区間の確保、解放。"
+    ],
+    "find": [
+      "指定位置以上の連続空き区間の左端。空きの最大長も参照できる。"
+    ],
+    "constraints": [
+      "失敗時は変更なし。確保も解放も全体が指定状態のときだけ成功する。"
+    ],
+    "statement": "位置の下限と必要な長さに対し、連続した空き領域を最初に確保できる位置を求める。",
+    "cost_parts": [
+      {
+        "text": "M 個の空き成分、各操作は期待 "
+      },
+      {
+        "text": "O(1+log(M+1))",
+        "tex": "\\mathrm{O}(1+\\log(M+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M+1)",
+        "tex": "\\mathrm{O}(M+1)"
+      }
+    ]
+  },
+  "daily/data-structure/PersistentMeldableHeap.hpp": {
+    "problem": "過去の優先度付きキューへの追加・先頭削除・併合が与えられ、任意の版の先頭を求める。",
+    "how": "push、pop、meld は版を返す。併合対象は empty_version で同じアリーナから作る。",
+    "cost": "各更新 O(1+log(M+1)) 償却、先頭参照 O(1)",
+    "tags": "永続ヒープ マージ可能優先度付きキュー 部分状態を併合 巻き戻し 過去の優先度付きキュー multiset merge persistent meldable leftist heap priority queue snapshot",
+    "summary": "過去の優先度付きキューへの追加・先頭削除・併合が与えられ、任意の版の先頭を求める。",
+    "given": [
+      "比較可能な列要素、過去の版の指定、追加・先頭削除・併合。"
+    ],
+    "find": [
+      "元を変更せず新しい版を返す。任意の版の先頭を参照できる。"
+    ],
+    "constraints": [
+      "併合は同じアリーナ内のみ。共通要素を含む併合は多重集合の和。"
+    ],
+    "statement": "過去の優先度付きキューへの追加・先頭削除・併合が与えられ、任意の版の先頭を求める。",
+    "cost_parts": [
+      {
+        "text": "各更新 "
+      },
+      {
+        "text": "O(1+log(M+1))",
+        "tex": "\\mathrm{O}(1+\\log(M+1))"
+      },
+      {
+        "text": " 償却、先頭参照 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      }
+    ]
+  },
+  "daily/data-structure/RetroactiveStack.hpp": {
+    "problem": "固定時刻の push・pop を編集しながら、任意時刻のスタックサイズと上から k 番目の要素を求める。",
+    "how": "set_push、set_pop、clear で操作を編集する。size(t)、kth(t,k)、kth_slot(t,k) で時刻 t より前の履歴を照会する。",
+    "cost": "各編集・照会 O(1+log(N+1))、領域 O(N)",
+    "tags": "過去のスタック操作を変更 push pop 取り消す プッシュ ポップ 遡及データ構造 操作の訂正 過去時刻の先頭 上からk番目 fully retroactive stack editable history canceled pushes",
+    "summary": "固定時刻の push・pop を編集しながら、任意時刻のスタックサイズと上から k 番目の要素を求める。",
+    "given": [
+      "各固定時刻に push、pop、または操作なし。任意時刻を書き換える操作。"
+    ],
+    "find": [
+      "指定時刻の残存要素数または上端からの順序で指定した値と追加時刻。"
+    ],
+    "constraints": [
+      "時刻はあらかじめ固定し、照会は時刻 t の操作自体を含まない。空の pop は無視。"
+    ],
+    "statement": "固定時刻の push・pop を編集しながら、任意時刻のスタックサイズと上から k 番目の要素を求める。",
+    "cost_parts": [
+      {
+        "text": "各編集・照会 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "\\mathrm{O}(1+\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/data-structure/OfflineRangeMinGap.hpp": {
+    "problem": "整数列と複数の区間に対し、区間内の異なる二位置の値の絶対差の最小値と達成する位置の組を求める。",
+    "how": "offline_range_min_gap に配列と区間列を渡す。Mo と値順の隣接差を用い、最小なら辞書順最小の位置の組を返す。",
+    "cost": "時間 O(Q log(Q+1)+M log(N+1))、領域 O(N+Q)",
+    "tags": "区間最小値差 一番近いふたつ 数の差の最小 最小絶対差 位置ペア 同じ値 Mo range min gap minimum absolute difference closest pair in subarray offline",
+    "summary": "整数列と複数の区間に対し、区間内の異なる二位置の値の絶対差の最小値と達成する位置の組を求める。",
+    "given": [
+      "符号付き 64 ビット整数列と半開区間の列。"
+    ],
+    "find": [
+      "区間の二要素の最小差と辞書順最小の位置の組。"
+    ],
+    "constraints": [
+      "区間長が 0 または 1 なら答えなし。更新なし。M は端の移動回数。"
+    ],
+    "statement": "整数列と複数の区間に対し、区間内の異なる二位置の値の絶対差の最小値と達成する位置の組を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(Q log(Q+1)+M log(N+1))",
+        "tex": "\\mathrm{O}(Q\\log(Q+1)+M\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "\\mathrm{O}(N+Q)"
+      }
+    ]
+  },
+  "daily/linear-algebra/BandedLinearSystem.hpp": {
+    "problem": "上下の帯幅が小さい正方行列 A と、右辺 b が与えられる。行列式および一意な解 Ax=b を求める。",
+    "statement": "上下の帯幅が小さい正方行列 A と、右辺 b が与えられる。行列式および一意な解 Ax=b を求める。",
+    "how": "列の非零ピボットを帯内から選び、行交換付き消去で分解する。",
+    "search_how": "境界近傍だけが相互作用する格子を一次元に並べ、右辺だけを変えながら厳密な解を求める。",
+    "tags": "banded matrix pivoted LU multiple RHS 帯行列 行列式 行交換 疎連立方程式",
+    "cost": "前処理 O(1+n(L+1)W log(W+1))、領域 O(1+nW)、右辺ごと O(1+nW)",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(1+n(L+1)W log(W+1))",
+        "tex": "O(1+n(L+1)W\\log(W+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1+nW)",
+        "tex": "O(1+nW)"
+      },
+      {
+        "text": "、右辺ごと "
+      },
+      {
+        "text": "O(1+nW)",
+        "tex": "O(1+nW)"
+      }
+    ],
+    "examples": {}
+  },
+  "daily/math/JosephusSurvivor.hpp": {
+    "problem": "円状に並ぶ n 人を先頭から数え、k 人目を除去する操作を繰り返す。最後に残る人の番号を求める。",
+    "statement": "円状に並ぶ n 人を先頭から数え、k 人目を除去する操作を繰り返す。最後に残る人の番号を求める。",
+    "how": "一巡目で削除できる人数をまとめて除去し、短縮後の番号を逆に写す。",
+    "search_how": "人数が非常に多く、数える歩幅が小さいときに、全員のリストを持たずに最後の番号を求める。",
+    "tags": "Josephus circular elimination survivor kth last 円環 勝ち残り 生存者",
+    "cost": "時間 O(n)、小さな k では O(k log(n/k+1)+k)。領域は縮約段数に比例。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n)",
+        "tex": "O(n)"
+      },
+      {
+        "text": "、小さな k では "
+      },
+      {
+        "text": "O(k log(n/k+1)+k)",
+        "tex": "O(k\\log(n/k+1)+k)"
+      },
+      {
+        "text": "。領域は縮約段数に比例。"
+      }
+    ],
+    "examples": {}
+  },
+  "daily/math/BernoulliNumbers.hpp": {
+    "problem": "係数数 N が与えられる。母関数 x/(e^x-1) で定義される Bernoulli 数 B_0,…,B_{N-1} を求める。",
+    "statement": "係数数 N が与えられる。母関数 x/(e^x-1) で定義される Bernoulli 数 B_0,…,B_{N-1} を求める。",
+    "how": "逆階乗列を普通の形式的冪級数として反転し、各係数に階乗を掛ける。",
+    "search_how": "固定次数 k について長さ n のべき乗和を、全項を列挙せずに求める。",
+    "tags": "Bernoulli number Faulhaber sum of powers generating function EGF ベルヌーイ数 べき乗和 累乗和",
+    "cost": "前処理 O(N+I(N))、照会 O(k+1)。追加領域 O(N) と FPS 反転の領域。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N+I(N))",
+        "tex": "O(N+I(N))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(k+1)",
+        "tex": "O(k+1)"
+      },
+      {
+        "text": "。追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " と FPS 反転の領域。"
+      }
+    ],
+    "examples": {
+      "bernoulli_number": "verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp"
+    }
+  },
+  "daily/math/NecklaceBraceletCount.hpp": {
+    "problem": "長さ n の円環と c 色が与えられる。回転だけ、または回転と反転を同一視した彩色の個数を求める。",
+    "statement": "長さ n の円環と c 色が与えられる。回転だけ、または回転と反転を同一視した彩色の個数を求める。",
+    "how": "回転を周期でまとめ、反転を軸の種類で分けて Burnside の補題を適用する。",
+    "search_how": "ビーズの首飾りや裏表を区別しない腕輪を、回転・反転で同じものを除いて数える。",
+    "tags": "Burnside necklace bracelet dihedral cyclic orbits coloring 首飾り 腕輪 色塗り バーンサイド",
+    "cost": "時間 O(sqrt(n)+τ(n) log(n+1))、領域 O(τ(n))",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(sqrt(n)+τ(n) log(n+1))",
+        "tex": "O(\\sqrt{n}+\\tau(n)\\log(n+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(τ(n))",
+        "tex": "O(\\tau(n))"
+      }
+    ],
+    "examples": {}
   }
 }

@@ -1,0 +1,44 @@
+name: Daily banded and arithmetic counting
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-banded-and-counting.yml'
+      - 'daily/linear-algebra/BandedLinearSystem.hpp'
+      - 'daily/math/JosephusSurvivor.hpp'
+      - 'daily/math/BernoulliNumbers.hpp'
+      - 'daily/math/NecklaceBraceletCount.hpp'
+      - 'docs/linear-algebra/BandedLinearSystem.md'
+      - 'docs/math/JosephusSurvivor.md'
+      - 'docs/math/BernoulliNumbers.md'
+      - 'docs/math/NecklaceBraceletCount.md'
+      - 'tests/daily_banded_and_counting.cpp'
+      - 'verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles, examples, and Library Checker entry point
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_banded_and_counting.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in linear-algebra/BandedLinearSystem math/JosephusSurvivor math/BernoulliNumbers math/NecklaceBraceletCount; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp -o /tmp/eez-bernoulli
+          diff -u <(printf '1 499122176 166374059 0\n') <(printf '3\n' | /tmp/eez-bernoulli)

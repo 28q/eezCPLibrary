@@ -1,0 +1,44 @@
+name: Daily mutable dictionary and text construction
+on:
+  pull_request:
+    paths:
+      - "daily/string/DynamicDictionaryOccurrences.hpp"
+      - "daily/string/LexicographicConcatenationView.hpp"
+      - "daily/string/MinimumUniqueAbbreviation.hpp"
+      - "daily/string/ShortestAbsentSubstring.hpp"
+      - "daily/string/AhoCorasick.hpp"
+      - "daily/string/SuffixTree.hpp"
+      - "daily/string/SuffixIndex.hpp"
+      - "docs/string/DynamicDictionaryOccurrences.md"
+      - "docs/string/LexicographicConcatenationView.md"
+      - "docs/string/MinimumUniqueAbbreviation.md"
+      - "docs/string/ShortestAbsentSubstring.md"
+      - "tests/daily_text_dynamic_dictionary_and_abbreviation.cpp"
+      - ".github/workflows/daily-text-dynamic-dictionary-and-abbreviation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_text_dynamic_dictionary_and_abbreviation.cpp -o /tmp/daily-text-dynamic-dictionary-and-abbreviation
+          /tmp/daily-text-dynamic-dictionary-and-abbreviation
+          for h in DynamicDictionaryOccurrences LexicographicConcatenationView MinimumUniqueAbbreviation ShortestAbsentSubstring; do
+            printf '#include "daily/string/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/string/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done
