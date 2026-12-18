@@ -13,6 +13,10 @@ data:
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
+    path: daily/tree/StaticTreePathXorBasis.hpp
+    title: "\u6728\u306E\u30D1\u30B9\u4E0A\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\
+      \u5E95 (StaticTreePathXorBasis)"
+  - icon: ':warning:'
     path: daily/tree/TreePathCoverageIndex.hpp
     title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
       \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
@@ -26,6 +30,9 @@ data:
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/daily_static_tree_path_xor_basis.cpp
+    title: tests/daily_static_tree_path_xor_basis.cpp
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
@@ -208,6 +215,7 @@ data:
   requiredBy:
   - daily/tree/VirtualForest.hpp
   - daily/tree/TreePathDifference.hpp
+  - daily/tree/StaticTreePathXorBasis.hpp
   - daily/tree/TreePathCoverageIndex.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
@@ -221,6 +229,7 @@ data:
   - tests/tree_path_coverage_index.cpp
   - tests/cactus_path_fold.cpp
   - tests/virtual_forest.cpp
+  - tests/daily_static_tree_path_xor_basis.cpp
   - tests/spanning_forest_sensitivity.cpp
   - tests/daily_structured_graph.cpp
   timestamp: '2026-12-16 00:45:44+09:00'

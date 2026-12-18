@@ -10,6 +10,9 @@ data:
     path: daily/fps/PrimeFieldPolynomialRoots.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
   - icon: ':warning:'
+    path: tests/daily_alias_bernstein.cpp
+    title: tests/daily_alias_bernstein.cpp
+  - icon: ':warning:'
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
   - icon: ':warning:'
@@ -54,6 +57,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
+  - icon: ':warning:'
+    path: tests/daily_pade_approximant.cpp
+    title: tests/daily_pade_approximant.cpp
   - icon: ':warning:'
     path: tests/daily_periodic_and_radial.cpp
     title: tests/daily_periodic_and_radial.cpp
@@ -223,6 +229,7 @@ data:
   - tests/daily_exact_walk_and_ring.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_alias_bernstein.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_dynamic_tree_distance_moments.cpp
@@ -242,6 +249,7 @@ data:
   - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp
+  - tests/daily_pade_approximant.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   - tests/daily_dimer_svd_and_annealing.cpp

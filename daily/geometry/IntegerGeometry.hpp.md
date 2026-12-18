@@ -92,6 +92,10 @@ data:
     title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
       \u5F62\u691C\u7D22"
   - icon: ':warning:'
+    path: daily/geometry/PointLineCover.hpp
+    title: "\u5C11\u6570\u306E\u76F4\u7DDA\u306B\u3088\u308B\u70B9\u96C6\u5408\u306E\
+      \u88AB\u8986"
+  - icon: ':warning:'
     path: daily/geometry/PointMultisetCongruence.hpp
     title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
   - icon: ':heavy_check_mark:'
@@ -184,6 +188,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_plane_and_rook.cpp
     title: tests/daily_plane_and_rook.cpp
+  - icon: ':warning:'
+    path: tests/daily_point_line_cover.cpp
+    title: tests/daily_point_line_cover.cpp
   - icon: ':warning:'
     path: tests/daily_point_multiset_congruence.cpp
     title: tests/daily_point_multiset_congruence.cpp
@@ -287,6 +294,7 @@ data:
   - daily/geometry/PolygonClosestPair.hpp
   - daily/geometry/SegmentIntersectionSweep.hpp
   - daily/geometry/FixedRadiusDisk.hpp
+  - daily/geometry/PointLineCover.hpp
   - daily/geometry/SimplePolygon.hpp
   - daily/geometry/SquareCount2D.hpp
   - daily/geometry/PolarSectorIndex.hpp
@@ -321,6 +329,7 @@ data:
   - tests/daily_maximum_weight_half_plane.cpp
   - tests/daily_grid_and_lattice.cpp
   - tests/daily_geometry_checks.cpp
+  - tests/daily_point_line_cover.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

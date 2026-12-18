@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/tree/StaticTreePathXorBasis.hpp
+    title: "\u6728\u306E\u30D1\u30B9\u4E0A\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\
+      \u5E95 (StaticTreePathXorBasis)"
+  - icon: ':warning:'
+    path: tests/daily_static_tree_path_xor_basis.cpp
+    title: tests/daily_static_tree_path_xor_basis.cpp
+  - icon: ':warning:'
     path: tests/xor_basis.cpp
     title: tests/xor_basis.cpp
   _extendedVerifiedWith: []
@@ -73,7 +80,9 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/XorBasis.hpp
   requiredBy:
+  - daily/tree/StaticTreePathXorBasis.hpp
   - tests/xor_basis.cpp
+  - tests/daily_static_tree_path_xor_basis.cpp
   timestamp: '2026-12-15 22:44:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

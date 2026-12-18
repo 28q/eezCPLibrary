@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
+    title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
+      \u5206\u5E03"
+  - icon: ':warning:'
+    path: tests/daily_offline_range_frequency_profile.cpp
+    title: tests/daily_offline_range_frequency_profile.cpp
+  - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
   _extendedVerifiedWith: []
@@ -89,6 +96,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoWithUpdates.hpp
   requiredBy:
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-19 03:12:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS

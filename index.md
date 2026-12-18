@@ -92,6 +92,10 @@ data:
       path: daily/algorithm/OfflineLifetimes.hpp
       title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
         \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
+    - icon: ':warning:'
+      path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
+      title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
+        \u5206\u5E03"
     - icon: ':heavy_check_mark:'
       path: daily/algorithm/OfflineRangeInversions.hpp
       title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
@@ -338,6 +342,10 @@ data:
       path: daily/data-structure/MaxSubarrayTree.hpp
       title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
         \u90E8\u5206\u5217\u548C"
+    - icon: ':warning:'
+      path: daily/data-structure/MeldableFrequencyTree.hpp
+      title: "\u30DE\u30FC\u30B8\u3068\u5206\u5272\u304C\u3067\u304D\u308B\u758E\u306A\
+        \u591A\u91CD\u96C6\u5408"
     - icon: ':warning:'
       path: daily/data-structure/MeldableHeap.hpp
       title: "\u4F75\u5408\u3067\u304D\u308B\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\
@@ -760,6 +768,9 @@ data:
       path: daily/fps/NewtonBasisPlan.hpp
       title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\
         \u4E92\u5909\u63DB"
+    - icon: ':warning:'
+      path: daily/fps/PadeApproximant.hpp
+      title: "Pad\xE9 \u8FD1\u4F3C"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
@@ -1021,6 +1032,10 @@ data:
       path: daily/geometry/PointKdTree.hpp
       title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
         \u5F62\u691C\u7D22"
+    - icon: ':warning:'
+      path: daily/geometry/PointLineCover.hpp
+      title: "\u5C11\u6570\u306E\u76F4\u7DDA\u306B\u3088\u308B\u70B9\u96C6\u5408\u306E\
+        \u88AB\u8986"
     - icon: ':warning:'
       path: daily/geometry/PointMultisetCongruence.hpp
       title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
@@ -1430,6 +1445,10 @@ data:
       path: daily/graph/ShortestWalkCount.hpp
       title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
         \u5224\u5B9A"
+    - icon: ':warning:'
+      path: daily/graph/SmallBudgetVertexCover.hpp
+      title: "\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u6700\u5C0F\u9802\u70B9\u88AB\u8986\
+        \ (SmallBudgetVertexCover)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/SmallTerminalSteinerForest.hpp
       title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
@@ -1650,6 +1669,10 @@ data:
       path: daily/math/BernoulliNumbers.hpp
       title: "Bernoulli \u6570\u3068\u7D2F\u4E57\u548C"
     - icon: ':warning:'
+      path: daily/math/BernsteinPolynomial.hpp
+      title: "Bernstein \u57FA\u5E95\u306E\u591A\u9805\u5F0F\u30FB\u90E8\u5206\u533A\
+        \u9593\u5206\u5272"
+    - icon: ':warning:'
       path: daily/math/BinaryExtensionField.hpp
       title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u6F14\u7B97\u3068\u4E8C\u6B21\u65B9\
         \u7A0B\u5F0F"
@@ -1736,6 +1759,10 @@ data:
       path: daily/math/GaussianEuclid.hpp
       title: "\u30AC\u30A6\u30B9\u6574\u6570\u306E\u9664\u7B97\u30FB\u6700\u5927\u516C\
         \u7D04\u6570\u30FBB\xE9zout \u4FC2\u6570"
+    - icon: ':warning:'
+      path: daily/math/IntegerAliasSampler.hpp
+      title: "\u6574\u6570\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u96E2\u6563\u30B5\
+        \u30F3\u30D7\u30EA\u30F3\u30B0"
     - icon: ':heavy_check_mark:'
       path: daily/math/IntegerKthRoot.hpp
       title: "\u6574\u6570 k \u4E57\u6839"
@@ -2328,6 +2355,10 @@ data:
       title: "\u9023\u7D9A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3057\u3066\u73FE\u308C\
         \u306A\u3044\u6700\u77ED\u8A9E"
     - icon: ':warning:'
+      path: daily/string/ShortestCommonSupersequenceIndex.hpp
+      title: "\u6700\u77ED\u5171\u901A\u8D85\u5217\u306E\u6570\u3048\u4E0A\u3052\u3068\
+        \u8F9E\u66F8\u9806\u9078\u629E"
+    - icon: ':warning:'
       path: daily/string/ShortestCommonSuperstring.hpp
       title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
     - icon: ':warning:'
@@ -2492,6 +2523,10 @@ data:
       title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
         \ (SignedMaximumTreePath)"
     - icon: ':warning:'
+      path: daily/tree/StaticTreePathXorBasis.hpp
+      title: "\u6728\u306E\u30D1\u30B9\u4E0A\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\
+        \u5E95 (StaticTreePathXorBasis)"
+    - icon: ':warning:'
       path: daily/tree/TreeCardinalityCut.hpp
       title: "\u68EE\u4E0A\u306E\u500B\u6570\u5236\u7D04\u4ED8\u304D\u4E8C\u5206\u5272\
         \ (TreeCardinalityCut)"
@@ -2515,6 +2550,10 @@ data:
       path: daily/tree/TreeDistanceMoments.hpp
       title: "\u6728\u306E\u9802\u70B9\u5225\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\
         \u30E2\u30FC\u30E1\u30F3\u30C8"
+    - icon: ':warning:'
+      path: daily/tree/TreeDistanceRangePairs.hpp
+      title: "\u8DDD\u96E2\u533A\u9593\u5185\u306E\u6728\u306E\u9802\u70B9\u5BFE\u6570\
+        \ (TreeDistanceRangePairs)"
     - icon: ':heavy_check_mark:'
       path: daily/tree/TreeEdgeCutMetrics.hpp
       title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
@@ -3125,6 +3164,9 @@ data:
       path: tests/daily_advanced_range_maps.cpp
       title: tests/daily_advanced_range_maps.cpp
     - icon: ':warning:'
+      path: tests/daily_alias_bernstein.cpp
+      title: tests/daily_alias_bernstein.cpp
+    - icon: ':warning:'
       path: tests/daily_allocation_and_retro.cpp
       title: tests/daily_allocation_and_retro.cpp
     - icon: ':warning:'
@@ -3401,6 +3443,9 @@ data:
       path: tests/daily_maximum_weight_half_plane.cpp
       title: tests/daily_maximum_weight_half_plane.cpp
     - icon: ':warning:'
+      path: tests/daily_meldable_frequency_tree.cpp
+      title: tests/daily_meldable_frequency_tree.cpp
+    - icon: ':warning:'
       path: tests/daily_mesh_and_incidence.cpp
       title: tests/daily_mesh_and_incidence.cpp
     - icon: ':warning:'
@@ -3427,6 +3472,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_numeric_and_rencontres.cpp
       title: tests/daily_numeric_and_rencontres.cpp
+    - icon: ':warning:'
+      path: tests/daily_offline_range_frequency_profile.cpp
+      title: tests/daily_offline_range_frequency_profile.cpp
     - icon: ':warning:'
       path: tests/daily_offline_range_matching_pairs.cpp
       title: tests/daily_offline_range_matching_pairs.cpp
@@ -3458,6 +3506,9 @@ data:
       path: tests/daily_outdegree_parity_orientation.cpp
       title: tests/daily_outdegree_parity_orientation.cpp
     - icon: ':warning:'
+      path: tests/daily_pade_approximant.cpp
+      title: tests/daily_pade_approximant.cpp
+    - icon: ':warning:'
       path: tests/daily_pair_ranks_and_dynamic_gcd.cpp
       title: tests/daily_pair_ranks_and_dynamic_gcd.cpp
     - icon: ':warning:'
@@ -3481,6 +3532,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_plane_and_rook.cpp
       title: tests/daily_plane_and_rook.cpp
+    - icon: ':warning:'
+      path: tests/daily_point_line_cover.cpp
+      title: tests/daily_point_line_cover.cpp
     - icon: ':warning:'
       path: tests/daily_point_multiset_congruence.cpp
       title: tests/daily_point_multiset_congruence.cpp
@@ -3590,11 +3644,17 @@ data:
       path: tests/daily_series_and_factorization.cpp
       title: tests/daily_series_and_factorization.cpp
     - icon: ':warning:'
+      path: tests/daily_shortest_common_supersequence_index.cpp
+      title: tests/daily_shortest_common_supersequence_index.cpp
+    - icon: ':warning:'
       path: tests/daily_signed_sequence_dp.cpp
       title: tests/daily_signed_sequence_dp.cpp
     - icon: ':warning:'
       path: tests/daily_small_alphabet_range_lis.cpp
       title: tests/daily_small_alphabet_range_lis.cpp
+    - icon: ':warning:'
+      path: tests/daily_small_budget_vertex_cover.cpp
+      title: tests/daily_small_budget_vertex_cover.cpp
     - icon: ':warning:'
       path: tests/daily_small_terminal_steiner_forest.cpp
       title: tests/daily_small_terminal_steiner_forest.cpp
@@ -3628,6 +3688,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
+    - icon: ':warning:'
+      path: tests/daily_static_tree_path_xor_basis.cpp
+      title: tests/daily_static_tree_path_xor_basis.cpp
     - icon: ':warning:'
       path: tests/daily_streaming_class_matcher.cpp
       title: tests/daily_streaming_class_matcher.cpp
@@ -3706,6 +3769,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_tree_color_and_cardinality.cpp
       title: tests/daily_tree_color_and_cardinality.cpp
+    - icon: ':warning:'
+      path: tests/daily_tree_distance_range_pairs.cpp
+      title: tests/daily_tree_distance_range_pairs.cpp
     - icon: ':warning:'
       path: tests/daily_tree_edge_cut_metrics.cpp
       title: tests/daily_tree_edge_cut_metrics.cpp

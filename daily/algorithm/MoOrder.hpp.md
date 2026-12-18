@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
+    title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
+      \u5206\u5E03"
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
@@ -15,6 +19,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
+  - icon: ':warning:'
+    path: tests/daily_offline_range_frequency_profile.cpp
+    title: tests/daily_offline_range_frequency_profile.cpp
   - icon: ':warning:'
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
@@ -71,8 +78,10 @@ data:
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
   - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
   - daily/data-structure/OfflineRangeMinGap.hpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_allocation_and_retro.cpp
   - tests/daily_partition_and_order.cpp
   timestamp: '2026-12-19 00:38:28+09:00'
