@@ -5484,5 +5484,146 @@
     "examples": {
       "shortest_path": "verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp"
     }
+  },
+  "daily/algorithm/CoordinateCompression.hpp": {
+    "problem": "大小比較できる座標の列に対し、同値な座標に同じ番号を付け、順序を保つ連続した順位を求める。",
+    "how": "辞書の rank で登録値を番号に変換する。未登録値による区間の端点には lower と upper を使う。",
+    "cost": "構築 O(N log N)、順位・境界 O(log K)",
+    "tags": "座圧 coordinate compression lower_bound upper_bound 圧縮順位 ランク 逆引き",
+    "statement": "大小比較できる座標の列に対し、同値な座標に同じ番号を付け、順序を保つ連続した順位を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、順位・境界 "
+      },
+      {
+        "text": "O(log K)",
+        "tex": "O(\\log K)"
+      }
+    ]
+  },
+  "daily/algorithm/InversionCount.hpp": {
+    "problem": "大小比較できる列に対し、左の値が右の値より大きい位置対の個数と、各位置を端とする個数を求める。",
+    "how": "総数だけなら inversion_count、どの位置が対に含まれるかは inversion_profile で左右別に数える。",
+    "cost": "時間 O(N log N)、空間 O(N)",
+    "tags": "転倒数 inversion count Kendall tau 隣接交換 寄与 マージソート 重複",
+    "statement": "大小比較できる列に対し、左の値が右の値より大きい位置対の個数と、各位置を端とする個数を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/algorithm/LongestIncreasingSubsequence.hpp": {
+    "problem": "大小比較できる列に対し、添字の順序を保つ最長の増加部分列を一つ求める。",
+    "how": "lis_length は長さを返す。longest_increasing_subsequence は選んだ添字と、各位置で終わる最長の長さも返す。",
+    "cost": "時間 O(N log(L+1))、長さのみの空間 O(L)",
+    "tags": "LIS LNDS 最長増加部分列 狭義 広義 非減少 復元 DP patience sorting",
+    "statement": "大小比較できる列に対し、添字の順序を保つ最長の増加部分列を一つ求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(L+1))",
+        "tex": "O(N\\log(L+1))"
+      },
+      {
+        "text": "、長さのみの空間 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      }
+    ],
+    "examples": {
+      "longest_increasing_subsequence": "verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp"
+    }
+  },
+  "daily/algorithm/SlidingWindowExtrema.hpp": {
+    "problem": "列と正の幅が与えられたとき、幅が等しいすべての連続区間について最小値または最大値の位置を求める。",
+    "how": "sliding_argbest に幅と比較関数を渡す。同値がある窓では最左か最右かを選ぶ。",
+    "cost": "時間 O(N)、出力を除く空間 O(W)",
+    "tags": "スライド最小値 スライディングウィンドウ deque sliding window argmin argmax 窓 最大値",
+    "statement": "列と正の幅が与えられたとき、幅が等しいすべての連続区間について最小値または最大値の位置を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、出力を除く空間 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      }
+    ]
+  },
+  "daily/algorithm/MonotoneNeighbors.hpp": {
+    "problem": "列の各位置に対し、左または右で値が初めてそれより小さくなる位置を求める。",
+    "how": "nearest_better は大きい側や同値を許す比較にも対応する。非負の柱高からは largest_histogram_rectangle で最大長方形を復元できる。",
+    "cost": "時間 O(N)、空間 O(N)",
+    "tags": "単調スタック monotonic stack previous smaller next greater nearest less largest rectangle histogram 長方形",
+    "statement": "列の各位置に対し、左または右で値が初めてそれより小さくなる位置を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/algorithm/LongestCommonSubsequence.hpp": {
+    "problem": "二つの列に対し、両方の列から順序を保って取り出せる最長の部分列を一つ求める。",
+    "how": "lcs_length は長さだけを、lcs_indices は対応する添字対も返す。比較対象の型が異なる場合は照合関数を渡す。",
+    "cost": "時間 O(NM)、長さのみの空間 O(min(N,M))",
+    "tags": "LCS 最長共通部分列 longest common subsequence Hirschberg ヒルシュベルグ 編集 diff 対応復元",
+    "statement": "二つの列に対し、両方の列から順序を保って取り出せる最長の部分列を一つ求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      },
+      {
+        "text": "、長さのみの空間 "
+      },
+      {
+        "text": "O(min(N,M))",
+        "tex": "O(\\min(N,M))"
+      }
+    ]
   }
 }

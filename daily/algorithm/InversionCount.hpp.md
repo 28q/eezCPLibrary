@@ -1,0 +1,104 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_sequence.cpp
+    title: tests/daily_sequence.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/algorithm/InversionCount.hpp\"\n// eez CP Library:\
+    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct InversionProfile {\n    std::uint64_t total = 0;\n    std::vector<std::size_t>\
+    \ greater_before, smaller_after;\n};\nnamespace inversion_detail {\ntemplate<bool\
+    \ profile, class Seq, class Less>\nInversionProfile solve(const Seq& a, Less less)\
+    \ {\n    const std::size_t n = a.size();\n    std::vector<std::size_t> id(n),\
+    \ tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
+    \ out;\n    if constexpr (profile) { out.greater_before.resize(n); out.smaller_after.resize(n);\
+    \ }\n    auto sort = [&](auto&& self, std::size_t l, std::size_t r) -> void {\n\
+    \        if (r-l < 2) return;\n        auto m = l+(r-l)/2;\n        self(self,l,m);\
+    \ self(self,m,r);\n        auto i=l, j=m;\n        for (auto k=l; k<r; ++k) {\n\
+    \            if (j<r && (i==m || less(a[id[j]],a[id[i]]))) {\n               \
+    \ out.total += m-i;\n                if constexpr (profile) out.greater_before[id[j]]\
+    \ += m-i;\n                tmp[k] = id[j++];\n            } else {\n         \
+    \       if constexpr (profile) out.smaller_after[id[i]] += j-m;\n            \
+    \    tmp[k] = id[i++];\n            }\n        }\n        for (auto k=l; k<r;\
+    \ ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return out;\n}\n} // namespace\
+    \ inversion_detail\n\ntemplate<class Seq, class Less = std::less<>>\nstd::uint64_t\
+    \ inversion_count(const Seq& a, Less less = {}) {\n    return inversion_detail::solve<false>(a,less).total;\n\
+    }\ntemplate<class Seq, class Less = std::less<>>\nInversionProfile inversion_profile(const\
+    \ Seq& a, Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n\
+    }\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct InversionProfile {\n    std::uint64_t\
+    \ total = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n};\n\
+    namespace inversion_detail {\ntemplate<bool profile, class Seq, class Less>\n\
+    InversionProfile solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n\
+    \    std::vector<std::size_t> id(n), tmp(n);\n    std::iota(id.begin(), id.end(),\
+    \ std::size_t{0});\n    InversionProfile out;\n    if constexpr (profile) { out.greater_before.resize(n);\
+    \ out.smaller_after.resize(n); }\n    auto sort = [&](auto&& self, std::size_t\
+    \ l, std::size_t r) -> void {\n        if (r-l < 2) return;\n        auto m =\
+    \ l+(r-l)/2;\n        self(self,l,m); self(self,m,r);\n        auto i=l, j=m;\n\
+    \        for (auto k=l; k<r; ++k) {\n            if (j<r && (i==m || less(a[id[j]],a[id[i]])))\
+    \ {\n                out.total += m-i;\n                if constexpr (profile)\
+    \ out.greater_before[id[j]] += m-i;\n                tmp[k] = id[j++];\n     \
+    \       } else {\n                if constexpr (profile) out.smaller_after[id[i]]\
+    \ += j-m;\n                tmp[k] = id[i++];\n            }\n        }\n     \
+    \   for (auto k=l; k<r; ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return\
+    \ out;\n}\n} // namespace inversion_detail\n\ntemplate<class Seq, class Less =\
+    \ std::less<>>\nstd::uint64_t inversion_count(const Seq& a, Less less = {}) {\n\
+    \    return inversion_detail::solve<false>(a,less).total;\n}\ntemplate<class Seq,\
+    \ class Less = std::less<>>\nInversionProfile inversion_profile(const Seq& a,\
+    \ Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n}\n\n\
+    } // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/InversionCount.hpp
+  requiredBy:
+  - tests/daily_sequence.cpp
+  timestamp: '2026-12-18 18:28:52+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/InversionCount.hpp
+layout: document
+title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
+---
+
+## API
+
+名前空間は `eez::daily`。
+
+- `inversion_count(a, less={})`：$i<j$ かつ `less(a[j],a[i])` を満たす対の総数を `std::uint64_t` で返す。同値の組は数えない。
+- `inversion_profile(a, less={})`：`total` は同じ総数。`greater_before[i]` は $i$ を右端とする対、`smaller_after[i]` は $i$ を左端とする対の個数。
+- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。総数は `uint64_t` に収まること。
+- 列全体を昇順にする最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する索引ではない。
+
+~~~cpp
+#include "daily/algorithm/InversionCount.hpp"
+#include <cassert>
+#include <string>
+#include <vector>
+int main() {
+    using namespace eez::daily;
+    std::vector<int> a{3,1,2,1};
+    auto p=inversion_profile(a);
+    assert(p.total==4 && inversion_count(a)==4);
+    assert((p.greater_before==std::vector<std::size_t>{0,1,1,2}));
+    assert((p.smaller_after==std::vector<std::size_t>{3,0,1,0}));
+}
+~~~
+
+## 計算量
+
+安定マージで右の要素を先に取ると、左に残った要素すべてと転倒する。左の要素を取ると、それまでに先に取った右の要素がその左端の寄与になる。どちらの API も時間 $O(N\log N)$、作業領域 $O(N)$。
+
+## 検証
+
+長さ 0〜8 の 3 値列を全列挙し、すべての添字対を直接数えた結果と一致。長さ 100,000 の逆順列でも総数 4,999,950,000 と両端の寄与を確認した。

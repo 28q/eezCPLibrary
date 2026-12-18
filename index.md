@@ -24,6 +24,24 @@ data:
       title: convolution/ntt998.hpp
   - name: daily/algorithm
     pages:
+    - icon: ':warning:'
+      path: daily/algorithm/CoordinateCompression.hpp
+      title: "\u5EA7\u6A19\u5727\u7E2E\u3068\u5883\u754C\u306E\u691C\u7D22"
+    - icon: ':warning:'
+      path: daily/algorithm/InversionCount.hpp
+      title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
+    - icon: ':warning:'
+      path: daily/algorithm/LongestCommonSubsequence.hpp
+      title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\uFF08LCS\uFF09\u306E\u9577\
+        \u3055\u3068\u5FA9\u5143"
+    - icon: ':heavy_check_mark:'
+      path: daily/algorithm/LongestIncreasingSubsequence.hpp
+      title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\
+        \u3055\u3068\u5FA9\u5143"
+    - icon: ':warning:'
+      path: daily/algorithm/MonotoneNeighbors.hpp
+      title: "\u5DE6\u53F3\u306E\u6700\u8FD1\u508D\u3068\u30D2\u30B9\u30C8\u30B0\u30E9\
+        \u30E0\u306E\u6700\u5927\u9577\u65B9\u5F62"
     - icon: ':heavy_check_mark:'
       path: daily/algorithm/OfflineLifetimes.hpp
       title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
@@ -32,6 +50,10 @@ data:
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
+    - icon: ':warning:'
+      path: daily/algorithm/SlidingWindowExtrema.hpp
+      title: "\u56FA\u5B9A\u5E45\u306E\u5168\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\
+        \u5927\u4F4D\u7F6E"
     - icon: ':heavy_check_mark:'
       path: daily/algorithm/Smawk.hpp
       title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
@@ -1078,6 +1100,9 @@ data:
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
     - icon: ':warning:'
+      path: tests/daily_sequence.cpp
+      title: tests/daily_sequence.cpp
+    - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
     - icon: ':warning:'
@@ -2052,6 +2077,9 @@ data:
       title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - name: verify/verify-yosupo-other
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
+      title: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
       title: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
