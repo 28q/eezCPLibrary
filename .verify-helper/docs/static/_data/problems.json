@@ -19271,5 +19271,410 @@
         "tex": "\\mathrm{O}(N+D+1)"
       }
     ]
+  },
+  "daily/geometry/PolarSectorIndex.hpp": {
+    "problem": "中心と固定点列に対して、方向と距離の両範囲に入る点を数え、方向範囲内の指定順位の二乗距離を求める。",
+    "statement": "中心と固定点列に対して、方向と距離の両範囲に入る点を数え、方向範囲内の指定順位の二乗距離を求める。",
+    "how": "偏角順の環を高々2区間に分け、距離の二乗の頻度をウェーブレット行列で取得する。",
+    "search_how": "指定した方角を向くセンサーの扇形に範囲内の点が何個あるか、何番目に近い点までの距離はいくらかを求める。",
+    "tags": "扇形 偏角 方角 範囲頻度 二乗距離 円環 sector angle polar range count kth distance wavelet matrix",
+    "cost": "構築・領域 O(N log N)、個数 O(log N)、順位選択 O(log² N)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、個数 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、順位選択 "
+      },
+      {
+        "text": "O(log² N)",
+        "tex": "O(\\log^2 N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DAGMaximumWeightAntichain.hpp": {
+    "problem": "各頂点に重みを持つ DAG が与えられる。選んだ異なる二頂点の間ではいずれの向きにも到達できないようにし、選んだ頂点の重みの和を最大にする。",
+    "statement": "各頂点に重みを持つ DAG が与えられる。選んだ異なる二頂点の間ではいずれの向きにも到達できないようにし、選んだ頂点の重みの和を最大にする。",
+    "how": "各頂点を左右に複製し、右側の頂点を経由して到達順序を表す。推移閉包を列挙せず、重み付きの最小カットから反鎖を復元する。",
+    "search_how": "先行関係を含む候補から、互いに依存経路のない案だけを選んで、価値の合計を最大にする。",
+    "tags": "重み付き反鎖 到達順序 半順序 最大流 推移閉包不要 weighted antichain DAG weighted poset maximum antichain",
+    "cost": "時間 O((N+1)^2(N+M+1))、領域 O(N+M+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)^2(N+M+1))",
+        "tex": "O((N+1)^2(N+M+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/ConstrainedAdjacentSwaps.hpp": {
+    "problem": "元の列と目標の列、隣接交換できない値の組に対して、変換可能かを判定し、可能なら交換の最小回数と要素の対応を求める。",
+    "statement": "元の列と目標の列、隣接交換できない値の組に対して、変換可能かを判定し、可能なら交換の最小回数と要素の対応を求める。",
+    "how": "同値の順序を保存する対応を作り、逆転した組の中に禁止組がないことを値ごとの最右位置で確認する。",
+    "search_how": "隣に来ても交換できない組があるとき、目的の並びを作れるか、作れるなら何回の隣接交換が必要かを調べる。",
+    "tags": "制約付き隣接交換 禁止組 転倒数 並べ替え forbidden pairs adjacent swaps partially commutative trace monoid",
+    "cost": "時間 O((N+F)log(N+F+1)+Σ d(sourceᵢ))、領域 O(N+F)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+F)log(N+F+1)+Σ d(sourceᵢ))",
+        "tex": "O((N+F)\\log(N+F+1)+\\sum_i d(\\mathrm{source}_i))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+F)",
+        "tex": "O(N+F)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/UnicyclicGraphDiameter.hpp": {
+    "problem": "非負長さ付きの連結無向グラフに閉路が一つだけある。頂点間の最短距離の最大値と、それを達成する最短経路を求める。",
+    "statement": "非負長さ付きの連結無向グラフに閉路が一つだけある。頂点間の最短距離の最大値と、それを達成する最短経路を求める。",
+    "how": "葉を順に削って閉路と各付属木の高さ・直径を得る。閉路を二周分に並べ、周長の半分以内の端点対を単調 deque で比較する。",
+    "search_how": "木に道路を一本だけ追加したネットワークで、どの二地点が最短経路でも最も遠いかを、全点対最短路を作らずに求める。",
+    "tags": "単閉路グラフ 最短距離直径 ユニサイクリック 葉削除 unicyclic graph diameter shortest path metric cycle with attached trees",
+    "cost": "時間 O(N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/ColoredNearestNeighbors.hpp": {
+    "problem": "色ラベル付きの点集合に対して、指定色を除いた最近点と、色が異なる入力点の最近点対を求める。",
+    "statement": "色ラベル付きの点集合に対して、指定色を除いた最近点と、色が異なる入力点の最近点対を求める。",
+    "how": "平衡 k-d 木の外接箱で距離を下から評価し、指定色しかない部分木も省いて探索する。",
+    "search_how": "同じ種類の点を候補から外して一番近い点を探す、または異なる色の点を1つずつ選ぶ最短距離を求める。",
+    "tags": "異色 最近点 最近点対 色制約 k-d 木 bichromatic closest pair different color nearest neighbor",
+    "cost": "構築は平均 O(N log N)、最近点は最悪 O(N)、点対は最悪 O(N²)。",
+    "cost_parts": [
+      {
+        "text": "構築は平均 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、最近点は最悪 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、点対は最悪 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/ForestLabeling.hpp": {
+    "problem": "森の各頂点に選べるラベルごとの費用、各辺に両端のラベル組ごとの費用が与えられる。全費用が最小となるラベル割当と、各頂点の各ラベルを固定したときの最小費用を求める。",
+    "statement": "森の各頂点に選べるラベルごとの費用、各辺に両端のラベル組ごとの費用が与えられる。全費用が最小となるラベル割当と、各頂点の各ラベルを固定したときの最小費用を求める。",
+    "how": "辺の両方向について、相手のラベルごとに最安の部分割当を送る。各頂点で不要な枝の寄与を引き、実現不能なメッセージは個数で管理して、固定ラベル別の全体費用を得る。",
+    "search_how": "木状のシステムで各装置のタイプを選ぶ。装置ごとの導入費用と、隣り合う装置の組合せの接続費用を足し、特定の装置だけタイプを指定した場合の最安値も求める。",
+    "tags": "木のラベル付け コスト表 近隣制約 木DP 固定ミンマージナル forest labeling min sum tree factor graph min marginals pairwise energy",
+    "cost": "時間・領域の上界 O(Q+P)。",
+    "cost_parts": [
+      {
+        "text": "時間・領域の上界 "
+      },
+      {
+        "text": "O(Q+P)",
+        "tex": "O(Q+P)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/OnlineClosestEqualPair.hpp": {
+    "problem": "ラベル列を点代入で更新し、指定区間内で同じ値を持つ二位置の最小間隔と、その組を求める。",
+    "how": "set で代入し、query は最短間隔と位置の証拠を返す。previous_equal と next_equal で同じラベルの隣接を取得する。",
+    "cost": "点代入 O(B+1+log(N+1))、長さ L の区間照会 O(B+(1+L/B)log(B+1))",
+    "tags": "同じ値の最短間隔 区間内の重複ペア 同値位置の差 点更新 前回と次回の出現 Codeforces 522D closest equals dynamic nearest equal pair minimum duplicate distance",
+    "summary": "ラベル列を点代入で更新し、指定区間内で同じ値を持つ二位置の最小間隔と、その組を求める。",
+    "given": [
+      "ラベル列とオンラインの点代入・半開区間照会。"
+    ],
+    "find": [
+      "同じラベルが最も近く出現する二位置と、その差。"
+    ],
+    "constraints": [
+      "位置の差を最小化する。B はブロック長、L は照会区間の長さ。"
+    ],
+    "statement": "ラベル列を点代入で更新し、指定区間内で同じ値を持つ二位置の最小間隔と、その組を求める。",
+    "cost_parts": [
+      {
+        "text": "点代入 "
+      },
+      {
+        "text": "O(B+1+log(N+1))",
+        "tex": "\\mathrm{O}(B+1+\\log(N+1))"
+      },
+      {
+        "text": "、長さ L の区間照会 "
+      },
+      {
+        "text": "O(B+(1+L/B)log(B+1))",
+        "tex": "\\mathrm{O}(B+(1+L/B)\\log(B+1))"
+      }
+    ]
+  },
+  "daily/string/RepeatedSubsequenceCounter.hpp": {
+    "problem": "2つのバイト列に対して、一方の反復列に部分列として含められる他方の最大反復回数、または目標に必要な最小反復回数を求める。",
+    "statement": "2つのバイト列に対して、一方の反復列に部分列として含められる他方の最大反復回数、または目標に必要な最小反復回数を求める。",
+    "how": "1コピーを読むごとの照合位置の遷移と完了回数を記録し、巡回に入った後を商と余りで計算する。",
+    "search_how": "非常に長い繰り返し文字列を展開せず、別の反復パターンを飛び飛びに何回読み取れるかを計算する。",
+    "tags": "反復列 部分列 周期 機能グラフ repeated subsequence cycle skipping count the repetitions LeetCode 466",
+    "cost": "前処理 O((|A|+1)|B|)、回数照会 O(1)、逆照会 O(log(|B|+1))。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O((|A|+1)|B|)",
+        "tex": "O((|A|+1)|B|)"
+      },
+      {
+        "text": "、回数照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、逆照会 "
+      },
+      {
+        "text": "O(log(|B|+1))",
+        "tex": "O(\\log(|B|+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/JacobiSVD.hpp": {
+    "problem": "実矩形行列 A が与えられる。特異値と有効な特異ベクトルを求め、指定の右辺に対する最小ノルム最小二乗解を近似する。",
+    "statement": "実矩形行列 A が与えられる。特異値と有効な特異ベクトルを求め、指定の右辺に対する最小ノルム最小二乗解を近似する。",
+    "how": "片側 Jacobi 回転で列を直交化し、数値的に有効な特異方向だけを使って解を作る。",
+    "search_how": "説明変数に重複や強い依存がある場合に、残差を小さくしながら係数のノルムも小さい解を得る。",
+    "tags": "Jacobi SVD singular value decomposition pseudoinverse minimum norm rank-deficient 特異値分解 擬似逆 最小二乗",
+    "cost": "構築 O(mn+S m n min(m,n))、領域 O(mn+min(m,n)²)、照会 O((m+n)(r+1))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(mn+S m n min(m,n))",
+        "tex": "O(mn+Smn\\min(m,n))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(mn+min(m,n)²)",
+        "tex": "O(mn+\\min(m,n)^2)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O((m+n)(r+1))",
+        "tex": "O((m+n)(r+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/MultipleUnionCounter.hpp": {
+    "problem": "正の約数候補と上限 X が与えられる。候補の少なくとも一つの倍数である正整数の個数と和を求める。",
+    "statement": "正の約数候補と上限 X が与えられる。候補の少なくとも一つの倍数である正整数の個数と和を求める。",
+    "how": "包除の項を最小公倍数ごとにまとめ、照会上限を超える項を生成しない。",
+    "search_how": "非常に大きな区間で、複数の周期イベントの少なくとも一つが発生する時刻数と時刻の和を求める。",
+    "tags": "union of multiples sparse inclusion exclusion LCM divisibility count sum 倍数 和集合 包除 最小公倍数",
+    "cost": "構築 O(D²+D S log(S+1))、領域 O(D+S)、照会 O(S)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(D²+D S log(S+1))",
+        "tex": "O(D^2+DS\\log(S+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(D+S)",
+        "tex": "O(D+S)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/GridDimerCover.hpp": {
+    "problem": "障害物付きの格子と各配置の重みが与えられる。空きマスをドミノ、必要なら一マスの駒で被覆する方法の重み和を求める。",
+    "statement": "障害物付きの格子と各配置の重みが与えられる。空きマスをドミノ、必要なら一マスの駒で被覆する方法の重み和を求める。",
+    "how": "マスを左上から処理し、先に置かれた駒が占める前線マスクを状態にする。",
+    "search_how": "幅の狭い盤面に障害物があるとき、横置きと縦置きの重みを区別して敷き詰め方を数える。",
+    "tags": "profile DP domino tiling monomer dimer blocked grid weighted 格子 ドミノ 敷き詰め 障害物 前線DP",
+    "cost": "時間 O(HW2^W)、追加領域 O(2^W)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(HW2^W)",
+        "tex": "O(HW2^W)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(2^W)",
+        "tex": "O(2^W)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/SimulatedAnnealing.hpp": {
+    "problem": "初期状態、評価、候補生成と適用方法が与えられる。固定の反復予算で探索し、訪れた中で最良の状態を返す。",
+    "statement": "初期状態、評価、候補生成と適用方法が与えられる。固定の反復予算で探索し、訪れた中で最良の状態を返す。",
+    "how": "温度に応じて悪化手を確率的に受理し、各再始動を通じて最良の状態を保存する。",
+    "search_how": "評価値を更新できる配置問題で、制限時間ではなく反復回数とシードを固定して比較実験する。",
+    "tags": "simulated annealing heuristic reproducible cooling restart incremental score 焼きなまし ヒューリスティック 再始動",
+    "cost": "候補試行 O(RI) 回と、候補作成・評価・適用・状態コピーの時間。追加領域は定数個の状態。",
+    "cost_parts": [
+      {
+        "text": "候補試行 "
+      },
+      {
+        "text": "O(RI)",
+        "tex": "O(RI)"
+      },
+      {
+        "text": " 回と、候補作成・評価・適用・状態コピーの時間。追加領域は定数個の状態。"
+      }
+    ]
+  },
+  "daily/string/SequenceInterleaving.hpp": {
+    "problem": "2つの元の列の順序を保ちながら全要素を混ぜて目標列を作る方法の個数と、元の列を切り替える最小回数を求める。",
+    "statement": "2つの元の列の順序を保ちながら全要素を混ぜて目標列を作る方法の個数と、元の列を切り替える最小回数を求める。",
+    "how": "元の2列から使った長さで DP し、個数と、最後の元の列ごとの切り替え回数を持つ。",
+    "search_how": "2種類の順序済みデータを順序を崩さず混ぜて目標列を作る方法を数え、取り出し元の切り替えが少ない手順を復元する。",
+    "tags": "交互混合 文字列 マージ 埋め込み 切り替え DP interleaving string weave count minimum switches LeetCode 97",
+    "cost": "時間 O((N+1)(M+1))、復元なしは領域 O(min(N,M)+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)(M+1))",
+        "tex": "O((N+1)(M+1))"
+      },
+      {
+        "text": "、復元なしは領域 "
+      },
+      {
+        "text": "O(min(N,M)+1)",
+        "tex": "O(\\min(N,M)+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/AdditiveTreeReconstruction.hpp": {
+    "problem": "ラベル付き頂点どうしの整数距離行列が与えられる。この距離をすべて実現する非負長さ付きの木を、必要に応じて補助頂点を追加して求める。",
+    "statement": "ラベル付き頂点どうしの整数距離行列が与えられる。この距離をすべて実現する非負長さ付きの木を、必要に応じて補助頂点を追加して求める。",
+    "how": "根を固定してラベルを一つずつ挿入する。新点の根からの距離と既存点への距離から、根と既存点を結ぶ道への射影を求め、最も深い射影に枝をつなぐ。最後に全距離を照合する。",
+    "search_how": "観測地点どうしの距離だけが与えられたとき、観測していない分岐点を含む木状ネットワークを復元する。",
+    "tags": "加法木 木距離 距離行列 復元 四点条件 系統樹 additive tree reconstruction tree metric additive phylogeny Buneman four point",
+    "cost": "時間 O(N^2)、追加領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

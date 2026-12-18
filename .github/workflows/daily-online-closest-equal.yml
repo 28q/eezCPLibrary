@@ -1,0 +1,24 @@
+name: Daily online closest equal pair witnesses
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OnlineClosestEqualPair.hpp'
+      - 'tests/daily_online_closest_equal_pair.cpp'
+      - '.github/workflows/daily-online-closest-equal.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check closest equal positions after mutations
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_online_closest_equal_pair.cpp -o /tmp/daily-closest-equal
+          /tmp/daily-closest-equal

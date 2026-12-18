@@ -1,0 +1,30 @@
+name: Daily forest labeling
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/ForestLabeling.hpp'
+      - 'docs/tree/ForestLabeling.md'
+      - 'tests/daily_forest_labeling.cpp'
+      - '.github/workflows/daily-forest-labeling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_forest_labeling.cpp -o /tmp/forest-labeling
+          /tmp/forest-labeling
+          printf '#include "daily/tree/ForestLabeling.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/ForestLabeling.md >/tmp/forest-labeling-example.cpp
+          $CXX $FLAGS -I. /tmp/forest-labeling-example.cpp -o /tmp/forest-labeling-example
+          /tmp/forest-labeling-example
