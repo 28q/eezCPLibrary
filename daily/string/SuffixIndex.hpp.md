@@ -197,17 +197,17 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
-  - tests/periodic_substring_queries_example.cpp
-  - tests/suffix_index.cpp
-  - tests/periodic_substring_queries.cpp
-  - tests/runs.cpp
   - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/Runs.hpp
+  - tests/suffix_index.cpp
+  - tests/periodic_substring_queries_example.cpp
+  - tests/periodic_substring_queries.cpp
+  - tests/runs.cpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+  - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
 title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\u8F9E\

@@ -128,8 +128,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/BinaryQuadraticCut.hpp
   requiredBy:
-  - tests/binary_quadratic_cut.cpp
   - verify/custom/binary_quadratic_cut.cpp
+  - tests/binary_quadratic_cut.cpp
   timestamp: '2026-12-16 22:14:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

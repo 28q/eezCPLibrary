@@ -186,6 +186,10 @@ data:
       path: daily/graph/AbsoluteGraphCenter.hpp
       title: "\u8FBA\u306E\u5185\u90E8\u3092\u542B\u3080\u7121\u5411\u30B0\u30E9\u30D5\
         \u306E\u7D76\u5BFE\u4E2D\u5FC3\u3068\u6700\u5C0F\u76F4\u5F84\u5168\u57DF\u6728"
+    - icon: ':warning:'
+      path: daily/graph/BipartiteColoring.hpp
+      title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\
+        \u9589\u8DEF\u306E\u5FA9\u5143"
     - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteEdgeColoring.hpp
       title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
@@ -242,6 +246,10 @@ data:
       path: daily/graph/KShortestWalk.hpp
       title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
         \u306B\u5217\u6319 (KShortestWalk)"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/KruskalForest.hpp
+      title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\
+        \u57DF\u68EE"
     - icon: ':warning:'
       path: daily/graph/MinimumCutLattice.hpp
       title: "\u6700\u5C0F\u30AB\u30C3\u30C8\u306E\u675F"
@@ -434,6 +442,10 @@ data:
       title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
   - name: daily/tree
     pages:
+    - icon: ':warning:'
+      path: daily/tree/CentroidDecomposition.hpp
+      title: "\u91CD\u5FC3\u5206\u89E3\uFF08\u91CD\u5FC3\u6728\u30FB\u91CD\u5FC3\u7956\
+        \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
     - icon: ':heavy_check_mark:'
       path: daily/tree/HeavyLightDecomposition.hpp
       title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
@@ -445,6 +457,10 @@ data:
       path: daily/tree/TreeContourIndex.hpp
       title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
         \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
+    - icon: ':heavy_check_mark:'
+      path: daily/tree/TreeDiameter.hpp
+      title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
+        \u96E2"
     - icon: ':heavy_check_mark:'
       path: daily/tree/TreeDistanceConvolution.hpp
       title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
@@ -1360,6 +1376,9 @@ data:
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
+      path: tests/standard_trees_undirected.cpp
+      title: tests/standard_trees_undirected.cpp
+    - icon: ':warning:'
       path: tests/steiner_index.cpp
       title: tests/steiner_index.cpp
     - icon: ':warning:'
@@ -1810,6 +1829,9 @@ data:
       path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
       title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
       title: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
     - icon: ':heavy_check_mark:'
@@ -2023,6 +2045,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
       title: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+      title: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp

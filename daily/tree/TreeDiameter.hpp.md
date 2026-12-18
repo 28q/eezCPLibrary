@@ -1,0 +1,121 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/standard_trees_undirected.cpp
+    title: tests/standard_trees_undirected.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+    title: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/tree/TreeDiameter.hpp\"\n#include <algorithm>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
+    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
+    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
+    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
+    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
+    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
+    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
+    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
+    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
+    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
+    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
+    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
+    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
+    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
+    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
+    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
+    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
+    \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
+    \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
+    tree disconnected\");\n        return far;\n    };\n    TreeDiameter ans;\n  \
+    \  auto& da = ans.eccentricity;\n    da.resize(n);\n    int a = sweep(0, da),\
+    \ b = sweep(a, da);\n    ans.length = da[b];\n    for (int u = b; u != -1; u =\
+    \ parent[u]) ans.path.push_back(u);\n    std::reverse(ans.path.begin(), ans.path.end());\n\
+    \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
+    \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
+    \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
+    \    return ans;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
+    \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
+    \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
+    };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
+    inline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge> edges)\
+    \ {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n        throw\
+    \ std::invalid_argument(\"expected a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
+    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
+    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
+    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
+    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
+    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
+    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
+    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
+    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
+    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
+    \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
+    \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
+    tree disconnected\");\n        return far;\n    };\n    TreeDiameter ans;\n  \
+    \  auto& da = ans.eccentricity;\n    da.resize(n);\n    int a = sweep(0, da),\
+    \ b = sweep(a, da);\n    ans.length = da[b];\n    for (int u = b; u != -1; u =\
+    \ parent[u]) ans.path.push_back(u);\n    std::reverse(ans.path.begin(), ans.path.end());\n\
+    \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
+    \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
+    \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
+    \    return ans;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/tree/TreeDiameter.hpp
+  requiredBy:
+  - tests/standard_trees_undirected.cpp
+  timestamp: '2026-12-18 18:14:26+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+documentation_of: daily/tree/TreeDiameter.hpp
+layout: document
+title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\u96E2"
+---
+
+非負の辺長をもつ木に対し、最長の単純パスを一つと、その長さを求める。
+あわせて、各頂点からの最遠距離と、その値を最小にする**頂点**をすべて求める。
+
+## API
+
+`tree_diameter(n, edges)` に `TreeLengthEdge{u,v,length}` の列を渡す。
+頂点は 0 始まりで、辺長を省略すると 1。返り値の各フィールドは次の通り。
+
+- `length`, `path`: 木の直径と、一方の端点から他方までの頂点列。最長パスが複数あるときはその一つ。
+- `eccentricity[v]`: 頂点 $v$ から最も遠い頂点への距離。
+- `radius`, `centers`: 最遠距離の最小値と、それを達成する頂点番号の昇順列。辺の途中にある連続的な中心は対象外。
+
+```cpp
+#include "daily/tree/TreeDiameter.hpp"
+int main() {
+    using namespace eez::daily;
+    std::vector<TreeLengthEdge> e = { {0, 1, 5}, {1, 2, 2}, {1, 3, 1} };
+    auto d = tree_diameter(4, e);
+    return !(d.length == 7 && d.centers == std::vector<int>{1} && d.radius == 5);
+}
+```
+
+## 制約・計算量
+
+距離は符号付き64ビット整数。負の辺長、または木でない入力は受け付けない。
+あるパス長が表現範囲を超えると `std::overflow_error`。
+長さ 0 のパスを許す。空木では直径・半径を 0 とし、結果の列はすべて空になる。
+
+頂点数を $N$ として時間・補助空間ともに $O(N)$。
+任意の頂点から最遠の端点 $a$ を探し、$a$ の最遠頂点を $b$ とする。
+各頂点 $v$ の最遠距離は $\max(d(v,a),d(v,b))$ に等しく、3 回の反復走査で全結果が得られる。

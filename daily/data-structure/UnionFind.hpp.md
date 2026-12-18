@@ -2,16 +2,26 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/KruskalForest.hpp
+    title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
+      \u68EE"
   - icon: ':warning:'
     path: data-structure/UnionFind.hpp
     title: data-structure/UnionFind.hpp
   - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
+  - icon: ':warning:'
+    path: tests/standard_trees_undirected.cpp
+    title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -49,11 +59,14 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - tests/daily.cpp
   - data-structure/UnionFind.hpp
+  - daily/graph/KruskalForest.hpp
+  - tests/daily.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document
