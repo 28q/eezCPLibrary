@@ -1,0 +1,26 @@
+name: Daily offline range absolute differences
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OfflineRangeAbsoluteDifferences.hpp'
+      - 'daily/algorithm/MoOrder.hpp'
+      - 'daily/algorithm/MoWithUpdates.hpp'
+      - 'tests/daily_offline_range_absolute_differences.cpp'
+      - '.github/workflows/daily-offline-range-absolute-differences.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pairwise distances and medians under time edits
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_offline_range_absolute_differences.cpp -o /tmp/daily-offline-range-absolute-differences
+          /tmp/daily-offline-range-absolute-differences

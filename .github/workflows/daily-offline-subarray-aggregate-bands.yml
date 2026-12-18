@@ -1,0 +1,26 @@
+name: Daily offline subarray aggregate length bands
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OfflineSubarrayAggregateBands.hpp'
+      - 'daily/algorithm/SubarrayFoldRuns.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'tests/daily_offline_subarray_aggregate_bands.cpp'
+      - '.github/workflows/daily-offline-subarray-aggregate-bands.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check length and aggregate bands under associative operations
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_offline_subarray_aggregate_bands.cpp -o /tmp/daily-offline-subarray-aggregate-bands
+          /tmp/daily-offline-subarray-aggregate-bands
