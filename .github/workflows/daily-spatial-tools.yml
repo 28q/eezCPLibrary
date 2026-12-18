@@ -1,0 +1,44 @@
+name: Daily spatial tools
+on:
+  pull_request:
+    paths:
+      - "daily/geometry/*.hpp"
+      - "docs/geometry/*.md"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "tests/daily_spatial_tools.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp"
+      - ".github/workflows/daily-spatial-tools.yml"
+  push:
+    branches: [main]
+    paths:
+      - "daily/geometry/*.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "tests/daily_spatial_tools.cpp"
+      - "verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp"
+      - ".github/workflows/daily-spatial-tools.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile each header and run independent checks
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in ArgumentSort PlanarProjection ConvexPolygonClip CircleTangents OrthogonalCrossings; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_spatial_tools.cpp -o /tmp/spatial-tests
+          /tmp/spatial-tests
+          "$CXX" "${flags[@]}" verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp -o /tmp/argument-sort
+          diff -u <(printf '0 -1\n1 0\n0 0\n0 1\n-1 0\n') <(printf '5\n1 0\n0 1\n0 -1\n-1 0\n0 0\n' | /tmp/argument-sort)

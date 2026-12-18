@@ -6835,5 +6835,337 @@
         "tex": "O(N^2\\sigma\\log N)"
       }
     ]
+  },
+  "daily/data-structure/IndexedPriorityQueue.hpp": {
+    "problem": "一意の添字を持つ項目に優先度変更や削除を適用し、現在の先頭を求める。",
+    "how": "set は追加または優先度変更、erase は添字で削除、pop は先頭を取り出す。",
+    "cost": "更新・取り出し O(log(N+1))、先頭 O(1)",
+    "tags": "indexed priority queue mutable heap delete arbitrary change key 添字付き優先度付きキュー 可変ヒープ",
+    "statement": "一意の添字を持つ項目に優先度変更や削除を適用し、現在の先頭を求める。",
+    "cost_parts": [
+      {
+        "text": "更新・取り出し "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      },
+      {
+        "text": "、先頭 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/data-structure/RadixHeap.hpp": {
+    "problem": "直前に取り出したキー以上の整数だけを挿入し、最小キーの要素を順次求める。",
+    "how": "push で挿入、pop で非減少順に取り出す。非負重みの Dijkstra のキューにも使える。",
+    "cost": "挿入ならし O(1)、操作全体で要素当たり O(W)",
+    "tags": "radix heap monotone unsigned integer priority queue dijkstra ラディックスヒープ 整数キー 単調",
+    "statement": "直前に取り出したキー以上の整数だけを挿入し、最小キーの要素を順次求める。",
+    "cost_parts": [
+      {
+        "text": "挿入ならし "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、操作全体で要素当たり "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      }
+    ]
+  },
+  "daily/data-structure/RollbackFenwickTree.hpp": {
+    "problem": "数列の点加算と区間和に対し、指定した履歴位置への取り消しも行う。",
+    "how": "snapshot で履歴位置を記録し、rollback でそれ以降の点加算を戻す。",
+    "cost": "更新・照会 O(log(N+1))、K 件の取消 O(1+Klog(N+1))",
+    "tags": "rollback Fenwick BIT point add range sum undo ロールバック フェニック木 区間和",
+    "statement": "数列の点加算と区間和に対し、指定した履歴位置への取り消しも行う。",
+    "cost_parts": [
+      {
+        "text": "更新・照会 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      },
+      {
+        "text": "、K 件の取消 "
+      },
+      {
+        "text": "O(1+Klog(N+1))",
+        "tex": "O(1+K\\log(N+1))"
+      }
+    ]
+  },
+  "daily/data-structure/StampedArray.hpp": {
+    "problem": "固定長の配列に対し、点の代入と取得、配列全体の初期値への一括リセットを行う。",
+    "how": "set/get が点操作、reset が一括初期化。変更済み添字は touched_indices で取得できる。",
+    "cost": "点操作・リセット O(1)、領域 O(N)",
+    "tags": "stamped array resettable array epoch sparse set 全体初期化 一括リセット 点代入 変更添字",
+    "statement": "固定長の配列に対し、点の代入と取得、配列全体の初期値への一括リセットを行う。",
+    "cost_parts": [
+      {
+        "text": "点操作・リセット "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ]
+  },
+  "daily/data-structure/StaticBitVector.hpp": {
+    "problem": "静的なビット列に対し、各ビットの接頭辞の出現数や、指定した出現順の位置を求める。",
+    "how": "rank は位置未満の出現数、select は何番目の出現かから位置を返し、next は次の一致位置を探す。",
+    "cost": "rank O(1)、select O(log(2+N/64))",
+    "tags": "static bit vector bitvector succinct rank select next set bit ビット列 出現順",
+    "statement": "静的なビット列に対し、各ビットの接頭辞の出現数や、指定した出現順の位置を求める。",
+    "cost_parts": [
+      {
+        "text": "rank "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、select "
+      },
+      {
+        "text": "O(log(2+N/64))",
+        "tex": "O(\\log(2+N/64))"
+      }
+    ]
+  },
+  "daily/dp/DivideConquerDP.hpp": {
+    "problem": "値を照会できる行列に対して、各行の最小値をとる最左の列を求める。",
+    "statement": "値を照会できる行列に対して、各行の最小値をとる最左の列を求める。",
+    "how": "中央行の最小位置を求め、上半分と下半分の探索列を絞り込む。",
+    "cost": "O(R + C log(R+1)) 回の値照会、追加空間 O(log(R+1))。",
+    "tags": "分割統治 DP Monge 単調行最小 divide conquer",
+    "cost_parts": [
+      {
+        "text": "O(R + C log(R+1))",
+        "tex": "O(R+C\\log(R+1))"
+      },
+      {
+        "text": " 回の値照会、追加空間 "
+      },
+      {
+        "text": "O(log(R+1))",
+        "tex": "O(\\log(R+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/KnuthOptimization.hpp": {
+    "problem": "順序付きの要素列と区間ごとの結合費用に対して、全区間の最小費用と最適な分割点を求める。",
+    "statement": "順序付きの要素列と区間ごとの結合費用に対して、全区間の最小費用と最適な分割点を求める。",
+    "how": "隣接する区間の分割点で探索範囲を制限する。",
+    "cost": "時間 O(N²)、空間 O(N²)。",
+    "tags": "Knuth Yao 区間 DP 結合 最適分割 merge",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/BoundedKnapsack.hpp": {
+    "problem": "品物の重さ・価値・個数上限と最大容量に対して、各容量以下で得られる最大価値を求める。",
+    "statement": "品物の重さ・価値・個数上限と最大容量に対して、各容量以下で得られる最大価値を求める。",
+    "how": "重さによる剰余類ごとに、単調キューで個数上限を処理する。",
+    "cost": "時間 O(NW)（N,W ≥ 1）、空間 O(W)。",
+    "tags": "bounded knapsack 個数制限 単調キュー ナップサック",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NW)",
+        "tex": "O(NW)"
+      },
+      {
+        "text": "（N,W ≥ 1）、空間 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/MonotoneConvexHullTrick.hpp": {
+    "problem": "傾きが非増加な順で直線が追加され、座標が非減少な順で照会される。各照会点で追加済みの直線の値の最小値と直線番号を求める。",
+    "statement": "傾きが非増加な順で直線が追加され、座標が非減少な順で照会される。各照会点で追加済みの直線の値の最小値と直線番号を求める。",
+    "how": "直線の下側包絡を両端キューで保ち、不要な直線を取り除く。",
+    "cost": "追加・照会とも償却 O(1)、空間 O(N)。",
+    "tags": "monotone CHT convex hull trick 直線 最小値 単調",
+    "cost_parts": [
+      {
+        "text": "追加・照会とも償却 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/ArgumentSort.hpp": {
+    "problem": "整数座標の点列に対して、負の x 軸の直後から反時計回りの順序を求める。",
+    "statement": "整数座標の点列に対して、負の x 軸の直後から反時計回りの順序を求める。",
+    "how": "象限のより粗い区分で先に比較し、区分内では外積の符号を使う。",
+    "cost": "比較 O(1)、標準の安定ソートは通常 O(N log N)。",
+    "cost_parts": [
+      {
+        "text": "比較 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、標準の安定ソートは通常 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "偏角 ソート angle argument polar atan2",
+    "examples": {
+      "sort_points_by_argument": "verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp"
+    }
+  },
+  "daily/geometry/PlanarProjection.hpp": {
+    "problem": "点と直線、または点と閉線分に対して、最近点・距離・鏡映点を求める。",
+    "statement": "点と直線、または点と閉線分に対して、最近点・距離・鏡映点を求める。",
+    "how": "単位方向への内積を取り、線分の場合は長さの区間に制限する。",
+    "cost": "各操作 O(1)。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "射影 投影 反射 鏡映 点 線分 距離 projection reflection closest point"
+  },
+  "daily/geometry/ConvexPolygonClip.hpp": {
+    "problem": "凸多角形と有向直線、または2個の凸多角形に対して、残る頂点列を求める。",
+    "statement": "凸多角形と有向直線、または2個の凸多角形に対して、残る頂点列を求める。",
+    "how": "境界をまたぐ辺に交点を加え、内側の頂点だけを順につなぐ。",
+    "cost": "切断 O(N)、共通領域 O(M(N+M))。",
+    "cost_parts": [
+      {
+        "text": "切断 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、共通領域 "
+      },
+      {
+        "text": "O(M(N+M))",
+        "tex": "O(M(N+M))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "凸多角形 切断 半平面 共通部分 intersection polygon clipping"
+  },
+  "daily/geometry/CircleTangents.hpp": {
+    "problem": "円と点、または正半径を持つ2つの円に対して、接点と共通接線を求める。",
+    "statement": "円と点、または正半径を持つ2つの円に対して、接点と共通接線を求める。",
+    "how": "単位法線と中心間ベクトルの内積を両接点の符号付き半径差から決める。",
+    "cost": "各操作 O(1)。",
+    "cost_parts": [
+      {
+        "text": "各操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "円 接点 共通接線 tangent circle geometry"
+  },
+  "daily/geometry/OrthogonalCrossings.hpp": {
+    "problem": "水平線分列と垂直線分列に対して、交差する組の総数と各線分が参加する組の個数を求める。",
+    "statement": "水平線分列と垂直線分列に対して、交差する組の総数と各線分が参加する組の個数を求める。",
+    "how": "軸を交代して2回掃引し、反対向きの線分を Fenwick 木に登録して閉区間を数える。",
+    "cost": "O(N log N) 時間、O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "水平 垂直 線分 交差 平面走査 orthogonal crossings sweep line fenwick"
   }
 }
