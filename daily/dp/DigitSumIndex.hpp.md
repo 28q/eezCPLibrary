@@ -88,8 +88,8 @@ data:
   isVerificationFile: false
   path: daily/dp/DigitSumIndex.hpp
   requiredBy:
-  - verify/custom/codeforces-919b.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
+  - verify/custom/codeforces-919b.cpp
   timestamp: '2026-12-19 03:56:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

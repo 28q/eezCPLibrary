@@ -6,6 +6,10 @@ data:
     path: daily/graph/CactusConvexFlow.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
   - icon: ':warning:'
+    path: daily/graph/CactusIndependentSet.hpp
+    title: "\u30AB\u30AF\u30BF\u30B9\u30B0\u30E9\u30D5\u306E\u6700\u5927\u91CD\u307F\
+      \u72EC\u7ACB\u96C6\u5408 (CactusIndependentSet)"
+  - icon: ':warning:'
     path: daily/graph/CactusPathFold.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
   - icon: ':warning:'
@@ -17,6 +21,9 @@ data:
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/daily_cactus_independent_set.cpp
+    title: tests/daily_cactus_independent_set.cpp
   - icon: ':warning:'
     path: verify/custom/cactus_convex_flow.cpp
     title: verify/custom/cactus_convex_flow.cpp
@@ -177,13 +184,15 @@ data:
   isVerificationFile: false
   path: daily/graph/BlockCutForest.hpp
   requiredBy:
-  - daily/graph/CactusPathFold.hpp
-  - daily/graph/CactusConvexFlow.hpp
+  - tests/daily_cactus_independent_set.cpp
+  - tests/block_cut_forest.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/cactus_convex_flow.cpp
   - verify/custom/cactus_path_fold.cpp
   - verify/custom/cactus_convex_flow.cpp
-  - tests/cactus_path_fold.cpp
-  - tests/block_cut_forest.cpp
-  - tests/cactus_convex_flow.cpp
+  - daily/graph/CactusPathFold.hpp
+  - daily/graph/CactusConvexFlow.hpp
+  - daily/graph/CactusIndependentSet.hpp
   timestamp: '2026-12-16 01:29:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

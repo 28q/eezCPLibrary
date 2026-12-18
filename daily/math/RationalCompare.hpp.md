@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/SimplePolygonVisibility.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048\
+      \u308B\u9818\u57DF\u306E\u5883\u754C"
+  - icon: ':warning:'
     path: daily/optimization/WeightedCompletionSchedule.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5B8C\u4E86\u6642\u523B\u306E\u7DCF\u548C\u3092\
       \u6700\u5C0F\u306B\u3059\u308B\u9806\u5E8F"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_ring_and_combinatorics.cpp
     title: tests/daily_ring_and_combinatorics.cpp
+  - icon: ':warning:'
+    path: tests/daily_simple_polygon_visibility.cpp
+    title: tests/daily_simple_polygon_visibility.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -52,9 +59,11 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
-  - daily/optimization/WeightedCompletionSchedule.hpp
-  - tests/daily_ranked_schedules_and_matroids.cpp
   - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - daily/optimization/WeightedCompletionSchedule.hpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

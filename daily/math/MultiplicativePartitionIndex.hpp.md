@@ -157,14 +157,18 @@ title: "\u4E57\u6CD5\u5206\u5272\u306E\u500B\u6570\u30FB\u9806\u4F4D"
 ## API
 
 - `MultiplicativePartitionIndex(N, cap, max_states, max_trial)`:
-  N は正の uint64_t。試し割りに使う候補の最大値 max_trial（既定 \\(10^6\\)）を超えたら std::length_error。
+  $N$ は正の `uint64_t`。必要な試し割り候補が `max_trial`（既定 $10^6$）を超えたら `std::length_error`。
+  これは $N$ や素因数そのものの上限ではなく、試す除数の上限。試し割りが不要なら `max_trial=0` でも構築できる。
   `from_prime_factors(primes, cap, max_states)` なら既知の素因数列から構築できる。
-  各因子が素数であることは呼び出し側の前提で、重複は指数を表す。積の範囲外は std::overflow_error。
-- `count()`: value は \\(\min(\text{実際の個数},\mathrm{cap})\\)。
+  因子は順不同で、重複は指数を表す。空列は $N=1$。2未満は `std::invalid_argument`。
+  各因子の素数性は検査しないため、素数であることは呼び出し側の前提。積の範囲外は std::overflow_error。
+- `number()` は分割する元の整数を返す。`count()`: value は \\(\min(\text{実際の個数},\mathrm{cap})\\)。
   truncated は実際の個数が cap を厳密に超えるときだけ真。
 - `kth(k)` / `rank_of(parts)`: 0-indexed の辞書順順位で相互に変換する。
   未存在・不正な分割・順位が cap 以上の場合は std::nullopt。
-- cap は正で、既定は uint64_t の最大値。メモ化状態数が max_states（既定 250000）を超える場合は std::length_error。
+- `N` と `cap` は正で、0は `std::invalid_argument`。`cap` の既定値は `UINT64_MAX`。
+  `max_states`（既定250000）の検査は必要な部分問題の登録時に行い、予算を超えると `std::length_error`。
+  構築の成功だけでは全照会が通るとは限らない。照会はメモを更新し、同一インスタンスに対する並行照会には同期が必要。
 
 ## 計算量
 

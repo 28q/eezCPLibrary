@@ -312,6 +312,10 @@ data:
       path: daily/data-structure/DynamicRangeHeavyHitters.hpp
       title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\
         \u983B\u51FA\u5024"
+    - icon: ':warning:'
+      path: daily/data-structure/DynamicRangePresenceBitmap.hpp
+      title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u533A\u9593\u306E\u5B58\u5728\u96C6\u5408\
+        \u30FBmex\u30FB\u6B20\u756A\u9806\u4F4D"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/DynamicSequenceFold.hpp
       title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
@@ -522,6 +526,10 @@ data:
     - icon: ':warning:'
       path: daily/data-structure/RangeAddGcd.hpp
       title: "\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\u6700\u5927\u516C\u7D04\u6570"
+    - icon: ':warning:'
+      path: daily/data-structure/RangeBitwiseStatistics.hpp
+      title: "\u533A\u9593\u30D3\u30C3\u30C8\u6F14\u7B97\u3068\u30D3\u30C3\u30C8\u5225\
+        \u30FB\u6570\u5024\u96C6\u8A08"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/RangeExtremumIndex.hpp
       title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
@@ -1215,6 +1223,10 @@ data:
       title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u9762\u7A4D\u3068\u5185\u5916\u5224\
         \u5B9A"
     - icon: ':warning:'
+      path: daily/geometry/SimplePolygonVisibility.hpp
+      title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048\
+        \u308B\u9818\u57DF\u306E\u5883\u754C"
+    - icon: ':warning:'
       path: daily/geometry/SparseMaximumWeightRectangle.hpp
       title: "\u758E\u306A\u91CD\u307F\u4ED8\u304D\u70B9\u96C6\u5408\u306E\u6700\u5927\
         \u548C\u9577\u65B9\u5F62"
@@ -1311,6 +1323,10 @@ data:
     - icon: ':warning:'
       path: daily/graph/CactusConvexFlow.hpp
       title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
+    - icon: ':warning:'
+      path: daily/graph/CactusIndependentSet.hpp
+      title: "\u30AB\u30AF\u30BF\u30B9\u30B0\u30E9\u30D5\u306E\u6700\u5927\u91CD\u307F\
+        \u72EC\u7ACB\u96C6\u5408 (CactusIndependentSet)"
     - icon: ':warning:'
       path: daily/graph/CactusPathFold.hpp
       title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
@@ -1463,6 +1479,10 @@ data:
       path: daily/graph/IncrementalShortestPaths.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u5168\u70B9\u5BFE\u6700\
         \u77ED\u7D4C\u8DEF (IncrementalShortestPaths)"
+    - icon: ':warning:'
+      path: daily/graph/IncrementalTopologicalOrder.hpp
+      title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
+        \u30B8\u30AB\u30EB\u9806\u5E8F (IncrementalTopologicalOrder)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/IndependentSetIndex.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
@@ -1682,6 +1702,10 @@ data:
       title: "XOR \u30A2\u30D5\u30A3\u30F3\u7A7A\u9593\u306E\u5171\u901A\u90E8\u5206\
         \u3068\u5206\u96E2\u8A3C\u660E"
     - icon: ':warning:'
+      path: daily/linear-algebra/AffineXorMap.hpp
+      title: "\u30D3\u30C3\u30C8\u5217\u4E0A\u306E\u30A2\u30D5\u30A3\u30F3 XOR \u5199\
+        \u50CF"
+    - icon: ':warning:'
       path: daily/linear-algebra/AffineXorWeightDistribution.hpp
       title: "\u30A2\u30D5\u30A3\u30F3 XOR \u7A7A\u9593\u306E\u30CF\u30DF\u30F3\u30B0\
         \u91CD\u307F\u5206\u5E03"
@@ -1709,6 +1733,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/DenseMatrix.hpp
       title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
+    - icon: ':warning:'
+      path: daily/linear-algebra/DenseMatrixExponential.hpp
+      title: "\u5BC6\u5B9F\u884C\u5217\u306E\u6307\u6570\u95A2\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/FieldLinearSystem.hpp
       title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
@@ -1883,6 +1910,10 @@ data:
       path: daily/math/DescentSetPermutationCount.hpp
       title: "\u4E0B\u964D\u4F4D\u7F6E\u3092\u3061\u3087\u3046\u3069\u6307\u5B9A\u3057\
         \u305F\u9806\u5217\u6570"
+    - icon: ':warning:'
+      path: daily/math/DualNumber.hpp
+      title: "\u53CC\u5BFE\u6570\u306B\u3088\u308B\u524D\u5411\u304D\u81EA\u52D5\u5FAE\
+        \u5206"
     - icon: ':warning:'
       path: daily/math/EisensteinEuclid.hpp
       title: "Eisenstein \u6574\u6570\u306E Euclid \u4E92\u9664\u6CD5"
@@ -2431,6 +2462,10 @@ data:
       path: daily/string/LZFactorization.hpp
       title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
     - icon: ':warning:'
+      path: daily/string/LcsSingleEditSensitivity.hpp
+      title: "\u4E00\u6587\u5B57\u306E\u633F\u5165\u30FB\u524A\u9664\u30FB\u7F6E\u63DB\
+        \u5F8C\u306E\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\u9577"
+    - icon: ':warning:'
       path: daily/string/LexicographicConcatenationView.hpp
       title: "\u9023\u7D50\u7D50\u679C\u3092\u8F9E\u66F8\u9806\u6700\u5C0F\u30FB\u6700\
         \u5927\u306B\u3059\u308B\u4E26\u3073\u3068\u4EEE\u60F3\u9023\u7D50\u306E\u53C2\
@@ -2730,6 +2765,10 @@ data:
       path: daily/tree/DynamicTreeIndependentSet.hpp
       title: "\u9802\u70B9\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\
         \u6700\u5927\u72EC\u7ACB\u96C6\u5408 (DynamicTreeIndependentSet)"
+    - icon: ':warning:'
+      path: daily/tree/DynamicTreeMatching.hpp
+      title: "\u8FBA\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\
+        \u5927\u91CD\u307F\u30DE\u30C3\u30C1\u30F3\u30B0 (DynamicTreeMatching)"
     - icon: ':warning:'
       path: daily/tree/DynamicTreeMedian.hpp
       title: "\u9700\u8981\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u4E0A\u306E\u91CD\
@@ -3476,6 +3515,9 @@ data:
       path: tests/daily_advanced_range_maps.cpp
       title: tests/daily_advanced_range_maps.cpp
     - icon: ':warning:'
+      path: tests/daily_affine_xor_map.cpp
+      title: tests/daily_affine_xor_map.cpp
+    - icon: ':warning:'
       path: tests/daily_affine_xor_weight.cpp
       title: tests/daily_affine_xor_weight.cpp
     - icon: ':warning:'
@@ -3517,6 +3559,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_box_union_surface_area.cpp
       title: tests/daily_box_union_surface_area.cpp
+    - icon: ':warning:'
+      path: tests/daily_cactus_independent_set.cpp
+      title: tests/daily_cactus_independent_set.cpp
     - icon: ':warning:'
       path: tests/daily_canonical_persistent_array.cpp
       title: tests/daily_canonical_persistent_array.cpp
@@ -3605,6 +3650,9 @@ data:
       path: tests/daily_degree_bounded_tree_subgraph.cpp
       title: tests/daily_degree_bounded_tree_subgraph.cpp
     - icon: ':warning:'
+      path: tests/daily_dense_matrix_exponential.cpp
+      title: tests/daily_dense_matrix_exponential.cpp
+    - icon: ':warning:'
       path: tests/daily_density_and_scheduling.cpp
       title: tests/daily_density_and_scheduling.cpp
     - icon: ':warning:'
@@ -3644,6 +3692,9 @@ data:
       path: tests/daily_dp_toolkit.cpp
       title: tests/daily_dp_toolkit.cpp
     - icon: ':warning:'
+      path: tests/daily_dual_number.cpp
+      title: tests/daily_dual_number.cpp
+    - icon: ':warning:'
       path: tests/daily_dyadic_field_and_cover.cpp
       title: tests/daily_dyadic_field_and_cover.cpp
     - icon: ':warning:'
@@ -3662,6 +3713,9 @@ data:
       path: tests/daily_dynamic_range_heavy_hitters.cpp
       title: tests/daily_dynamic_range_heavy_hitters.cpp
     - icon: ':warning:'
+      path: tests/daily_dynamic_range_presence_bitmap.cpp
+      title: tests/daily_dynamic_range_presence_bitmap.cpp
+    - icon: ':warning:'
       path: tests/daily_dynamic_subarray_multiplicity_totals.cpp
       title: tests/daily_dynamic_subarray_multiplicity_totals.cpp
     - icon: ':warning:'
@@ -3676,6 +3730,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dynamic_tree_independent_set.cpp
       title: tests/daily_dynamic_tree_independent_set.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_tree_matching.cpp
+      title: tests/daily_dynamic_tree_matching.cpp
     - icon: ':warning:'
       path: tests/daily_dynamic_tree_median.cpp
       title: tests/daily_dynamic_tree_median.cpp
@@ -3809,6 +3866,9 @@ data:
       path: tests/daily_incremental_shortest_paths.cpp
       title: tests/daily_incremental_shortest_paths.cpp
     - icon: ':warning:'
+      path: tests/daily_incremental_topological_order.cpp
+      title: tests/daily_incremental_topological_order.cpp
+    - icon: ':warning:'
       path: tests/daily_incremental_weighted_forest.cpp
       title: tests/daily_incremental_weighted_forest.cpp
     - icon: ':warning:'
@@ -3847,6 +3907,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_lattice_segment_union_count.cpp
       title: tests/daily_lattice_segment_union_count.cpp
+    - icon: ':warning:'
+      path: tests/daily_lcs_single_edit_sensitivity.cpp
+      title: tests/daily_lcs_single_edit_sensitivity.cpp
     - icon: ':warning:'
       path: tests/daily_lehmer_prime_counter.cpp
       title: tests/daily_lehmer_prime_counter.cpp
@@ -4070,6 +4133,9 @@ data:
       path: tests/daily_quadrature_hermite_obstacles.cpp
       title: tests/daily_quadrature_hermite_obstacles.cpp
     - icon: ':warning:'
+      path: tests/daily_range_bitwise_statistics.cpp
+      title: tests/daily_range_bitwise_statistics.cpp
+    - icon: ':warning:'
       path: tests/daily_range_collections.cpp
       title: tests/daily_range_collections.cpp
     - icon: ':warning:'
@@ -4165,6 +4231,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_signed_sequence_dp.cpp
       title: tests/daily_signed_sequence_dp.cpp
+    - icon: ':warning:'
+      path: tests/daily_simple_polygon_visibility.cpp
+      title: tests/daily_simple_polygon_visibility.cpp
     - icon: ':warning:'
       path: tests/daily_simplex_projection.cpp
       title: tests/daily_simplex_projection.cpp

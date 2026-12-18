@@ -97,19 +97,19 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
-  - daily/dp/CausalMongeDP.hpp
+  - tests/convex_kernel_min.cpp
+  - tests/causal_monge_dp.cpp
+  - tests/smawk_convex_farthest.cpp
+  - verify/custom/causal_monge_dp.cpp
   - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
-  - verify/custom/causal_monge_dp.cpp
-  - tests/convex_kernel_min.cpp
-  - tests/smawk_convex_farthest.cpp
-  - tests/causal_monge_dp.cpp
+  - daily/dp/CausalMongeDP.hpp
   timestamp: '2026-12-16 02:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
-  - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
 documentation_of: daily/algorithm/Smawk.hpp
 layout: document
 title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\
@@ -124,12 +124,12 @@ title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700
 `better(row, candidate, incumbent)` は candidate が incumbent より真に良いときだけ true を返します。
 同率なら左の列を返すため、比較関数には同率の方向付けを追加しないでください。
 
-行ごとに比較が一貫していることに加え、任意の行 $i<j$ と列 $a<b$ に対し、
+行ごとの比較が狭義弱順序を与え、同じ入力には同じ結果を返すことに加え、任意の行 $i<j$ と列 $a<b$ に対し、
 上の行 $i$ で右列 $b$ が左列 $a$ より真に良ければ、下の行 $j$ でも真に良いことが必要です。
 行全体で最適列が単調なだけでは足りません。最小化では `a[row][candidate] < a[row][incumbent]` を渡します。
-全単調性を検証する機能はありません。不正な比較が必ず検出されるとは限りません。
+全単調性を検証する機能はない。ある種の矛盾は `std::logic_error` になるが、違反時に常に検出・正解する保証はない。
 
-行数0なら空、行があって列数0なら `std::invalid_argument` です。
+行が $0$ なら列数によらず空の結果を返し、比較関数は呼ばない。行があって列が $0$ なら `std::invalid_argument`。
 行数 $R$、列数 $C$ に対し、比較回数・作業メモリは $O(R+C)$。再帰の深さは $O(\log R)$（$R=1$ は定数）。
 
 ```cpp

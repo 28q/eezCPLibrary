@@ -109,9 +109,9 @@ data:
   isVerificationFile: false
   path: daily/tree/NearestActiveTreeVertex.hpp
   requiredBy:
-  - daily/tree/TreeRadiusCover.hpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - daily/tree/TreeRadiusCover.hpp
   timestamp: '2026-12-19 02:00:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

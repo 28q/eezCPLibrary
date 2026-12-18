@@ -104,9 +104,10 @@ title: "\u7DDA\u5F62\u5199\u50CF\u306EKrylov\u5217\u3068\u30D9\u30AF\u30C8\u30EB
 
 ## API
 
-- `MatrixKrylov<T>(start,zero,one,apply,inv)`：`apply(span)` は $A$ を1回適用したベクトルを返す。
-- `recurrence()`：最小の次数 $d$ と、$A^dv=\sum_{i=0}^{d-1}c_iA^iv$ の係数列 $c$ を返す。次数は列の長さ。
-- `power(k)`：$A^kv$。$k$ は符号なし64ビット。`start=0` なら係数列は空で、結果は常に零ベクトル。
+- `MatrixKrylov<T>(start,zero,one,apply,inv)`：`apply(span<const T>)` は $A$ を1回適用したベクトルを返す。結果の長さが初期ベクトルと異なれば `std::invalid_argument`。
+  `inv` は非零ピボットの逆元そのものを返す。写像が線形であることや逆元の正しさを完全には検査しない。
+- `recurrence()`：$A^dv=\sum_{i=0}^{d-1}c_iA^iv$ の係数列 $c$ の参照を返す。次数は別の返り値ではなく、列の長さ $d$。
+- `power(k)`：$A^kv$。$k$ は符号なし64ビット。初期ベクトルが零なら `apply` は呼ばれず、係数列は空で各累乗結果は零ベクトル。$k<d$ では構築済みの項をコピーして返す。
 - 核へのランダム射影を使わず、ベクトル全体を行消去する。体上の完全な線形演算が必要。
 
 ## 計算量

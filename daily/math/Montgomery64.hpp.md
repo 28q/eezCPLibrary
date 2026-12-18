@@ -114,16 +114,17 @@ title: "64 \u30D3\u30C3\u30C8\u5947\u6570\u6CD5\u306E Montgomery \u7B97\u8853"
 
 ## API
 
-- `Montgomery64(m)`: 正の奇数の法で構築する。ゼロまたは偶数なら std::invalid_argument。
+- `Montgomery64(m)`: 正の奇数の法で構築する。ゼロまたは偶数なら `std::invalid_argument`。`modulus()` は構築時の法を返す。
 - `encode(x)` / `encode_signed(x)` / `decode(r)`: 通常の残余値と Montgomery 表現を相互変換する。
-  signed 版は INT64_MIN も受け取る。デフォルト構築した Residue はゼロ。one() は乗法単位元。
+  `encode` は `uint64_t`、`encode_signed` は `int64_t` の全範囲の値を正規化する。
+  `decode` の値は $[0,m)$。デフォルト構築した `Residue` はゼロで、`one()` は乗法単位元。
 - `add(a,b)` / `subtract(a,b)` / `multiply(a,b)` / `power(a,k)`:
-  変換済み表現のまま演算する。k は uint64_t。結果の数値を使うときは decode。
+  変換済み表現のまま演算する。`k` は `uint64_t`。指数0では底によらず `one()`。結果の数値を使うときは `decode`。
 - `inverse(a)`: 逆元が存在しなければ std::nullopt。素数法である必要はない。
   \\(m=1\\) では唯一の剰余 0 を単位元とし、逆元も 0 を返す。
 
 同じ数値の法に対して構築した Residue だけを一緒に使うこと。
-異なる法からの混在を検査するタグは保存しない。
+異なる法からの混在を検査するタグは保存しない。`Residue` の `==` も法を比較しない。
 小さい値の一度だけの乗算では、通常の剰余演算のほうが短い場合がある。
 
 ## 計算量

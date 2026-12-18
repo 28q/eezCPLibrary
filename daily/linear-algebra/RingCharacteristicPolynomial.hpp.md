@@ -74,9 +74,10 @@ title: "\u53EF\u63DB\u74B0\u4E0A\u306E\u7279\u6027\u591A\u9805\u5F0F"
 
 ## API
 
-- `ring_characteristic_polynomial<T>(n,a,zero,one)`：行優先の $n\times n$ 行列を受け取り、係数を低次から返す。
+- `ring_characteristic_polynomial<T>(n,a,zero,one)`：行優先の $n\times n$ 行列を `span<const T>` で受け取り、長さ $n+1$ の係数列を低次から返す。
+  配列長が $n^2$ と一致しないか、$n^2$ が `size_t` に収まらなければ `std::invalid_argument`。
 - 加減乗算のみを使う。法6の剰余環など、零因子を持つ環にも適用できる。
-- 空行列の結果は $1$。整数型を使う場合は、中間値が型に収まる必要がある。
+- 空行列の結果は `[one]`。与える `zero` と `one` は係数環の加法・乗法の単位元。整数型を使う場合は、中間値が型に収まる必要がある。
 
 ## 計算量
 

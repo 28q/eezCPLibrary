@@ -118,8 +118,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonMassProperties.hpp
   requiredBy:
-  - tests/daily_disk_polygon_moments.cpp
   - tests/daily_polygon_mass_properties.cpp
+  - tests/daily_disk_polygon_moments.cpp
   timestamp: '2026-12-19 03:44:27+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

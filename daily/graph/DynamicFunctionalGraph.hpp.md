@@ -152,15 +152,14 @@ title: "\u884C\u304D\u5148\u3092\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0
 
 ## API
 
-- `DynamicFunctionalGraph(next)`: 頂点 `v` の行き先を `next[v]` に設定して構築する。自己ループを許す。
-- `set_next(u,v)`: 頂点 `u` の行き先だけを `v` に置き換える。`next(u)` で現在の行き先を取得。
+- `DynamicFunctionalGraph(next)`: 頂点 `v` の行き先を `next[v]` に設定して構築する。自己ループ・空のグラフも可。`size()` は頂点数。頂点は $0$ 始まりで、範囲外の行き先や照会頂点は `std::out_of_range`、頂点数が `INT_MAX` を超えると `std::length_error`。
+- `set_next(u,v)`: 頂点 `u` の行き先だけを `v` に置き換える。`next(u)` で現在の行き先を取得。同じ行き先への設定は補助木を変更しない。
 - `jump(v,k)`: `k` 回移動した頂点。`k` は `uint64_t`、0 回なら `v`。
-- `orbit(v)`: 閉路に初めて入る頂点 `entry`、そこまでの移動回数 `tail_length`、閉路長 `cycle_length`。クエリは内部の補助木を変更する。
+- `orbit(v)`: 閉路に初めて入る頂点 `entry`、そこまでの移動回数 `tail_length`、閉路長 `cycle_length`。`jump` と `orbit` は論理的な辺集合を変えないが、補助木を変更するため `const` では呼べない。
 
 ## 計算量
 
-構築 $O(N\log(N+2))$、更新・クエリ $O(\log(N+2))$、領域 $O(N)$。
-$N$ は頂点数。link-cut tree による計算量は償却です。`next(u)` だけなら定数時間。 C++20、AVX2 不要です。
+頂点数 $N$ として、全構築は $O(1+N\log(N+1))$、行き先の変更と `jump`・`orbit` は償却 $O(1+\log(N+1))$、領域 $O(N+1)$。`next(u)`、`size()`、同じ行き先への設定は定数時間。`jump(v,0)` も補助木の操作を行う。
 
 各成分の閉路から一辺を外し、残りを根付き link-cut tree で持つ。行き先の変更で閉路が壊れたときは、外していた辺を木へ戻す。
 
