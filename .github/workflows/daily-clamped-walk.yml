@@ -1,0 +1,25 @@
+name: Daily clamped walk transfers and inverses
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/ClampedWalkIndex.hpp'
+      - 'daily/data-structure/SegmentTree.hpp'
+      - 'tests/daily_clamped_walk.cpp'
+      - '.github/workflows/daily-clamped-walk.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check clamped compositions, edits and preimages
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_clamped_walk.cpp -o /tmp/daily-clamp
+          /tmp/daily-clamp
