@@ -126,17 +126,17 @@ data:
   isVerificationFile: false
   path: daily/tree/CentroidDecomposition.hpp
   requiredBy:
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_dynamic_tree_radius_count.cpp
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_dynamic_tree_distance_moments.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_tree_color_and_cardinality.cpp
-  - daily/tree/TreeRadiusCover.hpp
-  - daily/tree/NearestTreeColor.hpp
   - daily/tree/NearestActiveTreeVertex.hpp
-  - daily/tree/DynamicTreeRadiusCount.hpp
   - daily/tree/DynamicTreeDistanceMoments.hpp
+  - daily/tree/TreeRadiusCover.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
+  - daily/tree/NearestTreeColor.hpp
+  - tests/daily_tree_color_and_cardinality.cpp
+  - tests/daily_dynamic_tree_distance_moments.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

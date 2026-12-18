@@ -233,9 +233,9 @@ title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D
 ## API
 
 - `BoundedOutdegreeOrientation(n,edges,fixed={})`: 無向辺 `(u,v)` を渡す。方向指定は辺ごとに `EdgeOrientation::Free`、`Forward`（u から v）、`Backward`（v から u）。省略時はすべて自由。
-- `orient(upper)`: 各頂点の非負上限を指定する。解があるとき `feasible=true` と、入力向きに対する反転を表す `reversed` を返す。
-- 解がないとき `obstruction` が頂点集合 $S$。$S$ の内部辺数と、$S$ から外へ向く固定辺数の和が、$S$ 内の頂点の上限の和を超える。
-- `minimize_maximum()`: 最小の最大出次数、向き、上限を 1 小さくしたときの不可能性証明 `obstruction_below` を返す。最適値 0 では証明列は空。
+- `orient(upper)`: 頂点順の非負上限を頂点数と同じ個数で指定する。上限の負値・個数不一致は std::invalid_argument。解があるとき `feasible=true` と、入力向きに対する反転を表す `reversed` を返す。
+- 実現不能なら feasible=false、reversed は空。`obstruction` が頂点集合 $S$。$S$ の内部辺（平行辺・自己ループも個別に数える）と、$S$ から外へ向く固定辺の本数の和が、$S$ 内の上限総和を超える。外から入る固定辺や自由な境界辺は数えない。
+- `minimize_maximum()`: 最小の最大出次数、向き、上限を 1 小さくしたときの不可能性証明 `obstruction_below` を返す。最適値 0 では証明列は空で、空グラフなら向き列も空。各照会は固定方向の入力から独立。
 - 平行辺・自己ループを許す。自己ループは出次数 1。上限の総和が辺数と等しければ、成功時はすべての上限がちょうど達成される。
 
 ## 計算量

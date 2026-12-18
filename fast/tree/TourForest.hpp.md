@@ -182,9 +182,9 @@ data:
   isVerificationFile: false
   path: fast/tree/TourForest.hpp
   requiredBy:
-  - tests/tour_forest.cpp
-  - tests/dynamic_components.cpp
   - fast/graph/DynamicComponents.hpp
+  - tests/dynamic_components.cpp
+  - tests/tour_forest.cpp
   timestamp: '2026-12-16 01:07:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

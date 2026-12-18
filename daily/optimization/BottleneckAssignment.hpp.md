@@ -140,12 +140,12 @@ title: "\u6700\u5927\u8FBA\u8CBB\u7528\u3092\u6700\u5C0F\u5316\u3059\u308B\u5272
 
 ## API
 
-- `bottleneck_assignment(rows, cols, edges)`：辺は `BottleneckAssignmentEdge{row,column,cost}`。結果の `maximum_cost` と、行番号順の入力辺番号 `edge` を返す。
-- 未登録の辺は使えない。平行辺と負の費用は可。割当不能は `nullopt`。行がない場合は空の割当で、最大費用は存在しない。
+- `bottleneck_assignment(rows, cols, edges)`：辺は `BottleneckAssignmentEdge{row,column,cost}`。結果は `std::optional<BottleneckAssignmentResult>`。`maximum_cost` は選んだ辺の最大費用（任意の符号付き64ビット）、`edge[i]` は行 $i$ が使った元の入力辺の0始まり番号。
+- 未登録の辺は使えない。平行辺と負の費用は可。割当不能なら結果全体が `std::nullopt`。行がない場合は割当ありで、内部の `maximum_cost` のみ `std::nullopt`、`edge` は空。費用の総和は最適化しない。
 
 ## 制約（適用条件）
 
-- 頂点番号は $0$ 始まり。辺数は `INT_MAX` 以下、行数は `INT_MAX` 未満。
-- 異なる辺費用を候補として二分探索し、各閾値で二部マッチングを解く。行と列の総数 $V$、辺数 $E$ として、時間 $O((V+E)\sqrt{V+1}\log(E+2))$、空間 $O(V+E)$。
+- 頂点番号は0始まり。負の行・列数は `std::invalid_argument`、範囲外の端点は `std::out_of_range`。辺数は `INT_MAX` 以下、行数は `INT_MAX` 未満（上限違反は `std::length_error`）。
+- 異なる辺費用を候補として二分探索し、各閾値で二部マッチングを解く。辺数 $E$、異なる費用数 $D$、行と列の総数 $V$ とする。費用列のソートは $E\ge2$ で $O(E\log E)$。実際に探索する場合、二部マッチングと許可辺の構築は合計 $O((V+E)\sqrt V\log(D+1))$。追加空間は $O(V+E)$。
 
 検索例：割当で最も悪い費用を下げる、最小最大マッチング、bottleneck assignment.

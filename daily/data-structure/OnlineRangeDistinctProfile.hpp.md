@@ -146,13 +146,14 @@ title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u533A
 ## API
 
 - `OnlineRangeDistinctProfile<Key,Less>(a,width,less)`：初期列とブロック長を指定する。既定の `width=0` は平方根程度の長さを使う。
-- `set(i,x)`、`get(i)`：位置のラベルを変更・取得する。比較上同じラベルへの代入は変更なしで `false`。
+- `set(i,x)`、`get(i)`：位置のラベルを代入・コピー取得する。比較上同じラベルへの代入では表現も更新せず `false`。別の位置にある比較同値な値は異なる表現を保持できる。
 - `query(l,r)`：`{distinct,singletons,repeated}` の順に結果を返す。空区間はすべて $0$。
 - `distinct(l,r)`：種類数のみを取得する。新しいラベルの事前登録は不要。
 - `size()`：元の配列長。
 
 ここで `repeated` は二度以上現れる**ラベルの種類数**であり、そうしたラベルの出現位置の総数ではない。
-比較上同値な値を一つのラベルとして数える。位置と照会境界は `int` の範囲内。
+比較器は狭義弱順序で、互いを先行としない値を同じラベルとして数える。repeated + singletons = distinct。
+位置と境界は 0 始まりで int の範囲内。逆転・範囲外の照会と範囲外の点操作は std::out_of_range、負のブロック長は std::invalid_argument。
 
 前の答えに基づいて次の操作を復号する場合など、更新や照会を事前に読めない用途に使える。
 更新・照会がすべて与えられる場合は `OfflineDynamicDistinctCount`、更新なしなら `OfflineDistinctCount` も使える。

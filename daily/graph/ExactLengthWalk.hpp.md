@@ -155,9 +155,11 @@ title: "\u3061\u3087\u3046\u3069\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u3092\u901A
 
 - `ExactLengthWalkIndex(n,arcs,max_length,max_cells=2000000)`: `ExactWalkArc{from,to,cost}` の列を前処理する。
 - `cost(s,t,k)`: ちょうど $k$ 本の辺を通る最小費用。存在しなければ `nullopt`。
-- `walk(s,t,k,output_limit=1000000)`: 同じ最小費用と、元の頂点 ID・辺 ID の列を返す。存在する歩道の辺数が出力上限を超えれば例外。
+- `walk(s,t,k,output_limit=1000000)`: 同じ最小費用と、元の頂点 ID・辺 ID の列を返す。有限な結果なら頂点列は $k+1$ 要素、入力辺 ID 列は $k$ 要素で、いずれも通過順。解なしは nullopt。存在する歩道が出力上限を超えれば std::length_error。
 - 閉路・自己ループ・平行辺・負重みを許す。長さは辺数であり、同じ頂点や辺を繰り返してよい。長さ $0$ では始点と終点が同じ場合のみ費用 0。
-- 各問い合わせは `max_length` 以下。総セル数が `max_cells` 以下かつ、最大長と辺費用絶対値の最大の積が `INT64_MAX` 以下であること。
+- 問い合わせ長が max_length を超える場合や頂点 ID が範囲外の場合は std::out_of_range。
+前処理では長さ予算 $L$ のビット長を $b$（$L=0$ なら $b=0$）として、$N^2b$ セルが max_cells 以下でなければならない。
+$L>0$ では $L$ と全辺の費用絶対値の最大の積が INT64_MAX 以下であること。超過は std::overflow_error。$L=0$ では辺の端点は検査するが、費用表は作らない。
 
 ## 計算量
 

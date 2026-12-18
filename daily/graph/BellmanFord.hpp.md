@@ -110,11 +110,11 @@ data:
   isVerificationFile: false
   path: daily/graph/BellmanFord.hpp
   requiredBy:
+  - daily/graph/NegativeCycle.hpp
   - tests/daily_graph_toolbox.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_structured_graph.cpp
-  - daily/graph/NegativeCycle.hpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -137,6 +137,7 @@ title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF
   始点以外の有限頂点では最短路の直前頂点と入力辺番号も参照できます。
 - `edge_path(v)`: 始点から頂点 $v$ までの最短路を入力辺番号の列で返す。有限でない場合と、始点自身への空の経路では空列になる。
 
+負の頂点数や存在しない始点は std::invalid_argument。辺端点と edge_path の復元先が範囲外なら std::out_of_range。
 試した緩和の候補値が `long long` の範囲外なら `std::overflow_error`。
   実際に距離を改善しない候補や、負閉路の影響を受ける中間値にもこの条件が適用されます。
 
