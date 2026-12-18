@@ -12,7 +12,7 @@ layout: page
     {% unless document_content contains statement_marker %}
     <section class="problem-guide panel" aria-labelledby="library-problem">
       <h2 id="library-problem">問題</h2>
-      <p class="guide-problem">{{ guide.summary | default: guide.problem | escape }}</p>
+      <p class="guide-problem">{% if guide.statement_parts %}{% include guide_fragments.html parts=guide.statement_parts %}{% else %}{{ guide.statement | default: guide.summary | default: guide.problem | escape }}{% endif %}</p>
       {% if guide.given %}
       <h3>与えられるもの</h3>
       <ul>{% for line in guide.given %}<li>{{ line | escape }}</li>{% endfor %}</ul>
@@ -27,7 +27,7 @@ layout: page
       {% endif %}
       <dl class="guide-facts">
         <div><dt>使い方の要点</dt><dd>{{ guide.how | escape }}</dd></div>
-        <div><dt>主な計算量</dt><dd>{{ guide.cost | escape }}</dd></div>
+        <div><dt>主な計算量</dt><dd class="guide-complexity">{% if guide.cost_parts %}{% include guide_fragments.html parts=guide.cost_parts %}{% else %}{{ guide.cost | escape }}{% endif %}</dd></div>
       </dl>
     </section>
     {% endunless %}
@@ -39,6 +39,13 @@ layout: page
     {{ content }}
   </section>
   {% endunless %}
+
+  {% if guide and document_content contains statement_marker %}
+  <section class="problem-guide panel" aria-labelledby="library-complexity">
+    <h2 id="library-complexity">主な計算量</h2>
+    <p class="guide-complexity">{% if guide.cost_parts %}{% include guide_fragments.html parts=guide.cost_parts %}{% else %}{{ guide.cost | escape }}{% endif %}</p>
+  </section>
+  {% endif %}
 
   {% if guide and guide.examples %}
   <section class="problem-guide guide-verification panel" aria-labelledby="library-checker-links">

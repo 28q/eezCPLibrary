@@ -1153,3 +1153,16 @@ pre {
   #filter-toggle[aria-expanded="false"]::after { content: "+"; }
   .can-collapse #filter-toggle[aria-expanded="false"] + #filter-options { display: none; }
 }
+
+/* Keep the plain formula readable until this fragment is typeset successfully. */
+.guide-math-tex {
+  position: absolute;
+  visibility: hidden;
+}
+.guide-math.is-typeset > .guide-math-tex {
+  position: static;
+  visibility: visible;
+}
+.guide-math.is-typeset > .guide-math-fallback {
+  display: none;
+}
