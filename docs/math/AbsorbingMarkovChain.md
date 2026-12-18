@@ -11,14 +11,16 @@ documentation_of: ../../daily/math/AbsorbingMarkovChain.hpp
 
 `absorbing_markov_chain(edges,targets[,pivot_tolerance])`
 
-同じ状態からの非負重みを正規化して遷移確率とする。停止状態からの遷移は使わない。停止状態での時間は 0。
-`probability` は到達確率、`almost_sure` は確率 1 で止まるかの構造的判定。到達不能なら `conditional_steps` は `nullopt`。
+同じ状態からの非負重みを正規化して遷移確率とする。停止状態からの遷移は使わないが、辺の入力検査はそこからの遷移にも行う。停止状態での到達確率は1、時間は0。
+停止状態でなく、正の出辺がなければ停止集合に到達しない行き止まりとなる。ゼロ重みの辺は到達可能性に影響しない。
+`probability` は到達確率、`almost_sure` は確率 1 で止まるかの構造的判定。到達不能なら `probability=0`、`almost_sure=false`、`conditional_steps=nullopt`。
+`almost_sure` は正の重みの辺の構造から判定する。丸めで `probability` が1になっても `almost_sure` が偽の場合がある。
 条件付き平均時間は成功した経路だけの平均。到達確率が 1 のときに通常の平均到達時間と一致する。
-\(A\) は停止集合へ到達可能な非停止状態の数。確率と時間は `long double` の近似で、極端なスケールや悪条件では例外になる。
+\(A\) は停止集合へ到達可能な非停止状態の数。確率と時間は `long double` の近似で、極端なスケールでは `std::overflow_error`、ピボットや結果の信頼性検査に失敗すると `std::domain_error` になり得る。
 
 ## 計算量
 
-時間 \(O(N+E+A^3)\)、領域 \(O(N+E+A^2)\)。
+状態数 $N$、辺数 $E$、重複を含む停止状態リスト長 $L$ で、時間 $O(N+E+L+A^3)$、追加領域 $O(N+E+A^2)$。
 
 ## 使用例
 

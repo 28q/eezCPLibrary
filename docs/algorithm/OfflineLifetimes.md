@@ -29,7 +29,7 @@ documentation_of: ../../daily/algorithm/OfflineLifetimes.hpp
   空の期間は無視し、同じ ID の期間が重なれば発生ごとに 1 回適用します。
 - `run_lifetimes(int times, std::span<const Lifetime> events, State& state)`:
   開始時の状態を基準にして、各時刻 0 以上 `times` 未満で 1 回ずつ答えを記録します。
-  `0 <= begin <= end <= times` を満たしてください。`times=0` では何も呼び出しません。
+  `times >= 0` および `0 <= begin <= end <= times` が前提。入力範囲は例外で検査しない。`times=0` では期間の走査やコールバックの呼び出しを行わない。
 
 | メソッド | 意味 |
 | --- | --- |
@@ -51,8 +51,9 @@ documentation_of: ../../daily/algorithm/OfflineLifetimes.hpp
 時刻に対応する葉では、その時刻を含む各イベントが根から葉までの経路上に
 ちょうど 1 回現れます。葉を左から処理するので `answer` は時刻順に呼ばれます。
 
-時刻数 $T$、期間数 $I$ として、状態操作を除いた時間と追加領域は $O(T+I\log(T+1))$。
-コールバックも合計 $O(T+I\log(T+1))$ 回で、各コールバックの内部費用は別です。
+時刻数を $T$、入力の期間数を $I$、期間を木の基本区間に分解して登録した件数を $A$ とする。
+$T>0$ で状態操作を除いた時間は $O(T+I+A)$、追加領域は $O(T+A)$。
+`apply` は $A$ 回、`answer` は $T$ 回、`snapshot`・`rollback` はそれぞれ $O(T)$ 回。コールバック内部の費用は別。$A=O(I\log(T+1))$。
 再帰の深さは $O(\log(T+1))$。$T=0$ なら定数時間です。
 
 ## 使用例

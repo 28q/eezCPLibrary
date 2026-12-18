@@ -10,10 +10,11 @@ documentation_of: ../../daily/string/RegularSubstringProfile.hpp
 
 ## API
 
-- `eez::daily::regular_substring_profile(text,states,initial,step,accept,mod)`：状態番号は $[0,states)$。`step(state,symbol)` は次状態か `nullopt` を返す。`nullopt` はその区間の走査を中止する。受理状態は `accept(state)` で指定する。
+- `eez::daily::regular_substring_profile(text,states,initial,step,accept,mod)`：状態番号は $[0,states)$。入力列は `size()` と添字アクセスを備える。`step(state,symbol)` は次状態の番号、または `optional<size_t>` を返す。`nullopt` で打ち切った区間は、それ以降の右端まで延ばしても集計されない。受理状態は `accept(state)` で指定する。
 - 返値の `total` は受理区間の総数、`ending_at[i]` は最後の位置が $i$ の受理区間数。`by_final_state[q]` は受理・不受理を問わず状態 $q$ で終わる区間数。個数は `uint64_t` の非零の法 `mod` で集計する。
 - `shortest` と `longest` は半開区間。長さが同じなら左端が最小のものを選ぶ。存在しなければ `nullopt`。個数が法で0でも区間は返る。
-- 初期状態または法が不正なら `invalid_argument`。到達した状態から範囲外へ遷移すると `out_of_range`。
+- 空入力では個数と `by_final_state` の各要素が0、極値区間は両方 `nullopt`。
+- 状態数0、初期状態または法が不正なら `invalid_argument`。到達した状態から範囲外へ遷移すると `out_of_range`。
 
 ~~~cpp
 #include "daily/string/RegularSubstringProfile.hpp"

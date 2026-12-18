@@ -17,16 +17,16 @@ documentation_of: ../../daily/data-structure/IndexedMinMaxQueue.hpp
 - `extract(id)`：指定 ID のキーを取り出して削除する。空き ID なら `nullopt`。
 - `min_id()`、`max_id()`：各端の ID。空なら `nullopt`。
 - `pop_min()`、`pop_max()`：各端を選び、 `{id,key}` を取り出す。空なら `nullopt`。
-- `size()`、`empty()`、`capacity()`、`contains(id)`、`get(id)`：登録数、空判定、枠数、登録判定、キーの参照。
+- `size()`、`empty()`、`capacity()`、`contains(id)`、`get(id)`：登録数、空判定、枠数、登録判定、内部の `const std::optional<Key>&`。空き ID でも `get(id)` は空の `optional` を参照する。
 
-削除した ID は再利用可能。範囲外の ID は例外を投げる。
+削除した ID は再利用可能。ID 指定の操作で $[0,N)$ の外を渡すと `std::out_of_range`。
 `less` の既定値は `std::less<>`。狭義弱順序で、比較やキーのムーブは例外を投げないものとする。
 キーはコピー不要で、ムーブのみの型も扱える。
 
 ## 計算量
 
-容量 $N$ に対して、初期化・領域は $O(N)$。
-位置の照会および両端の参照は $O(1)$。登録・更新・削除・取り出しは $O(\log(M+1))$、 $M$ は登録中の件数。
+容量 $N$ に対して、初期化・領域は $O(N+1)$。
+位置の照会および両端の参照は $O(1)$。登録・更新・削除・取り出しは $O(1+\log(M+1))$。$M$ は操作前後の登録件数の最大とし、キーの処理コストは定数とする。
 
 一つのキーテーブルを二つの二分ヒープから参照し、各ヒープで ID の位置を逆引きする。
 キーの保存は一度だけ。両端が必要だが ID での更新は不要なら `MinMaxHeap` でも足りる。
