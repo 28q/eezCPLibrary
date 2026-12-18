@@ -63,6 +63,8 @@ jobs:
                   continue
               generated = Path("preview", target + ".md")
               if not generated.is_file():
+                  if "<!-- eez:problem-statement -->" in body:
+                      raise FileNotFoundError(f"Missing generated page for authored statement: {target}")
                   print(f"Skipped page not yet generated: {target}")
                   continue
               parsed = split_markdown(generated.read_text(encoding="utf-8"))
@@ -96,9 +98,9 @@ jobs:
                   attrs = dict(attrs)
                   if "data-library-card" in attrs:
                       self.paths.add(attrs["data-path"])
-                  self.card_attrs[attrs["data-path"]] = attrs
-              if attrs.get("name") == "search-mode":
-                  self.modes.add(attrs.get("value"))
+                      self.card_attrs[attrs["data-path"]] = attrs
+                  if attrs.get("name") == "search-mode":
+                      self.modes.add(attrs.get("value"))
                   if attrs.get("id") == "library-search":
                       self.index_url = attrs.get("data-index-url")
 

@@ -54,7 +54,33 @@ documentation_of: ../../daily/algorithm/OfflineLifetimes.hpp
 O(T + I log T) です。再帰の深さは O(log T) です。
 C++20 で動作し、AVX2 は不要です。
 
-## 関連問題・検証
+## 使用例
+
+重なる有効期間の個数を時刻ごとに数えます。同じ ID でも、別々に登録した有効期間はそれぞれ数えます。
+
+```cpp
+#include "daily/algorithm/OfflineLifetimes.hpp"
+
+struct State {
+    int count = 5;
+    std::vector<int> out;
+    int snapshot() const { return count; }
+    void apply(int) { ++count; }
+    void rollback(int mark) { count = mark; }
+    void answer(int) { out.push_back(count); }
+};
+
+int main() {
+    std::vector<eez::daily::Lifetime> events;
+    events.push_back({0, 2, 11});
+    events.push_back({1, 3, 11}); // 同じ ID でも別の発生として数える
+    State s;
+    eez::daily::run_lifetimes(3, events, s);
+    return s.count != 5 || s.out != std::vector<int>{6, 7, 6};
+}
+```
+
+## 適用例：成分和
 
 Library Checker の成分和問題では、Union-Find に成分ごとの値を持たせます。
 `run_lifetimes` 自体が成分和や連結性を計算するわけではありません。
