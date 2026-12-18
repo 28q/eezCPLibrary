@@ -1,0 +1,30 @@
+---
+title: パターンを部分列として含む最短区間
+documentation_of: ../../daily/string/MinimumSubsequenceWindow.hpp
+---
+
+## 問題
+
+パターン $P$ とテキスト $S$ に対して、$P$ が部分列として含まれる $S$ の連続区間のうち、最短のものを求める。
+同じ長さなら左端が最も小さいものを返す。
+
+## API
+
+- `eez::daily::MinimumSubsequenceWindow(p)`：バイト列パターンを前処理する。
+- `query(s)`：最適な0始まり半開区間。存在しなければ `nullopt`。空パターンでは $[0,0)$。
+- パターン中の相異なる位置でも、同じバイトならそれぞれ別の一致候補として処理する。テキスト内でパターンを構成する位置は連続でなくてよい。
+
+~~~cpp
+#include "daily/string/MinimumSubsequenceWindow.hpp"
+#include <cassert>
+int main() {
+    const eez::daily::MinimumSubsequenceWindow index("bde");
+    const auto p = index.query("abcdebdde");
+    assert(p && p->first == 1 && p->second == 5);
+}
+~~~
+
+## 計算量
+
+パターン長 $M$ に対し構築と格納空間 $O(M+256)$。
+テキスト長 $N$、$S_i=P_j$ となる位置対の総数 $C$ に対して照会時間 $O(N+M+C)$、空間 $O(M)$。

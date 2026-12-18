@@ -1,0 +1,32 @@
+name: Daily compressed ranks and online aggregates
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/EliasFano.hpp'
+      - 'daily/data-structure/StaticBitVector.hpp'
+      - 'daily/data-structure/DynamicInversionCount.hpp'
+      - 'daily/data-structure/RegisteredFenwick2D.hpp'
+      - 'daily/data-structure/RegisteredRectangleAddSum.hpp'
+      - 'daily/data-structure/SeparableRectangleSum.hpp'
+      - 'tests/daily_rank_inversion_rectangle.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp'
+      - '.github/workflows/daily-rank-inversion-rectangle.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare compressed and dynamic queries with independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_rank_inversion_rectangle.cpp -o /tmp/ranks
+          /tmp/ranks
+          "$CXX" "${flags[@]}" -DNDEBUG verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp -o /tmp/rect
+          test "$(printf '1 2\n0 0 2 3 7\n0 0 3 3\n1 2 3 3\n' | /tmp/rect | xargs)" = "42 7"
