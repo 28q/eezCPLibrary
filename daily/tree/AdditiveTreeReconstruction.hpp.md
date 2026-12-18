@@ -114,11 +114,11 @@ title: "\u8DDD\u96E2\u884C\u5217\u304B\u3089\u306E\u91CD\u307F\u4ED8\u304D\u6728
 
 ## API
 
-- `reconstruct_additive_tree(distance)`: 正方の `int64_t` 行列を渡す。非負・対称・対角 0 の整数値を使う。
+- `reconstruct_additive_tree(distance)`: 正方の `int64_t` 行列を渡す。正方でも、負の距離・非対称・対角の非零があれば `nullopt`。
 - 実現可能なら `AdditiveTree{vertex_count,edges}`、不可能なら `nullopt`。ラベル付き頂点は入力順の ID を保ち、補助頂点はその後の ID を使う。
 - 各 `AdditiveTreeEdge{u,v,twice_length}` は実際の辺長の 2 倍を `uint64_t` で保持する。奇数値は半整数の長さを表す。
 - 距離 0 の別ラベルも許し、長さ 0 の辺で表せる。ラベル付き頂点が葉である、あるいは補助頂点が最少であるとは限らない。
-- 空行列では空の木。行列の形が正方でなければ例外。
+- 空行列では頂点数 $0$・辺列が空の解。行列の形が正方でなければ `std::invalid_argument`。
 
 ## 計算量
 

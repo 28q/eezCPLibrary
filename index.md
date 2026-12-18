@@ -128,6 +128,10 @@ data:
       title: "\u4E8C\u5217\u304B\u3089\u4E00\u3064\u305A\u3064\u9078\u3076\u548C\u306E\
         \u9806\u4F4D\u3068\u500B\u6570"
     - icon: ':warning:'
+      path: daily/algorithm/SubarrayExtremaProfile.hpp
+      title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
+        \u96C6\u8A08"
+    - icon: ':warning:'
       path: daily/algorithm/SubarrayFoldRuns.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E GCD\u30FB\u30D3\u30C3\u30C8\u6F14\u7B97\
         \u306A\u3069\u3092\u7B49\u5024\u533A\u9593\u306B\u5727\u7E2E"
@@ -383,6 +387,10 @@ data:
       path: daily/data-structure/OnlineRangeDistinctProfile.hpp
       title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u533A\
         \u9593\u7A2E\u985E\u6570\u3068\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024"
+    - icon: ':warning:'
+      path: daily/data-structure/OnlineRangeRecordIndex.hpp
+      title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u533A\u9593\u30EC\u30B3\u30FC\u30C9\u5024\
+        \u306E\u500B\u6570\u30FB\u9806\u4F4D"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/OrderedFoldMap.hpp
       title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D\
@@ -617,6 +625,10 @@ data:
       path: daily/dp/DivideConquerDP.hpp
       title: "\u5358\u8ABF\u306A\u6700\u5C0F\u4F4D\u7F6E\u3092\u6301\u3064\u5404\u884C\
         \u306E\u6700\u5C0F\u5024"
+    - icon: ':warning:'
+      path: daily/dp/ExactSubsetProduct.hpp
+      title: "\u90E8\u5206\u96C6\u5408\u306E\u7A4D\u304C\u6307\u5B9A\u5024\u306B\u306A\
+        \u308B\u500B\u6570"
     - icon: ':warning:'
       path: daily/dp/FunctionalGraphIndependentSet.hpp
       title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u6700\u5927\u91CD\u307F\u72EC\u7ACB\
@@ -983,6 +995,10 @@ data:
       title: "\u7B49\u901F\u3067\u79FB\u52D5\u3059\u308B\u5E73\u9762\u4E0A\u306E2\u70B9\
         \u304C\u8FD1\u63A5\u3059\u308B\u6642\u523B"
     - icon: ':warning:'
+      path: daily/geometry/OfflineRaySegmentHits.hpp
+      title: "\u540C\u3058\u59CB\u70B9\u304B\u3089\u306E\u534A\u76F4\u7DDA\u304C\u6700\
+        \u521D\u306B\u5F53\u305F\u308B\u7DDA\u5206"
+    - icon: ':warning:'
       path: daily/geometry/OrthogonalCrossings.hpp
       title: "\u6C34\u5E73\u7DDA\u5206\u3068\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\
         \u6570"
@@ -1068,6 +1084,10 @@ data:
       path: daily/geometry/SegmentIntersectionSweep.hpp
       title: "\u7DDA\u5206\u96C6\u5408\u304B\u3089\u4EA4\u5DEE\u3059\u308B1\u7D44\u3092\
         \u6C42\u3081\u308B\u8D70\u67FB\u7DDA"
+    - icon: ':warning:'
+      path: daily/geometry/SegmentTriangleSection3D.hpp
+      title: "3\u6B21\u5143\u7DDA\u5206\u3068\u9589\u4E09\u89D2\u5F62\u306E\u53B3\u5BC6\
+        \u306A\u5171\u901A\u90E8\u5206"
     - icon: ':warning:'
       path: daily/geometry/SimplePolygon.hpp
       title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u9762\u7A4D\u3068\u5185\u5916\u5224\
@@ -1357,6 +1377,9 @@ data:
       path: daily/graph/MinimumSpanningForestCount.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
     - icon: ':warning:'
+      path: daily/graph/MinimumWeightVertexSeparator.hpp
+      title: "\u6700\u5C0F\u91CD\u307F\u9802\u70B9\u5206\u96E2\u96C6\u5408 (MinimumWeightVertexSeparator)"
+    - icon: ':warning:'
       path: daily/graph/NearestSourceLabels.hpp
       title: "\u6700\u8FD1\u508D\u306E\u7570\u306A\u308B\u30E9\u30D9\u30EB\u3092 k\
         \ \u500B\u6C42\u3081\u308B (NearestSourceLabels)"
@@ -1390,6 +1413,9 @@ data:
       title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
         \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
     - icon: ':warning:'
+      path: daily/graph/RequiredEdgeWalk.hpp
+      title: "\u6307\u5B9A\u8FBA\u3092\u901A\u308B\u6700\u77ED\u6B69\u9053 (RequiredEdgeWalk)"
+    - icon: ':warning:'
       path: daily/graph/ScheduledEarliestArrival.hpp
       title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9\
         \u5230\u7740 (ScheduledEarliestArrival)"
@@ -1414,6 +1440,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/graph/SpanningForestSensitivity.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
+    - icon: ':warning:'
+      path: daily/graph/SplitGraphEditing.hpp
+      title: "\u5206\u5272\u30B0\u30E9\u30D5\u3078\u306E\u6700\u5C0F\u8FBA\u7DE8\u96C6\
+        \ (SplitGraphEditing)"
     - icon: ':warning:'
       path: daily/graph/StableMatching.hpp
       title: "\u4E8C\u90E8\u5B89\u5B9A\u30DE\u30C3\u30C1\u30F3\u30B0"
@@ -1601,6 +1631,10 @@ data:
       title: "Markov \u9023\u9396\u306E\u5230\u9054\u78BA\u7387\u3068\u6761\u4EF6\u4ED8\
         \u304D\u5230\u9054\u6642\u9593"
     - icon: ':warning:'
+      path: daily/math/AdaptiveRK45.hpp
+      title: "\u5E38\u5FAE\u5206\u65B9\u7A0B\u5F0F\u306E\u9069\u5FDC\u523B\u307F\u6570\
+        \u5024\u89E3"
+    - icon: ':warning:'
       path: daily/math/AdaptiveSimpson.hpp
       title: "\u9069\u5FDC Simpson \u6CD5\u306B\u3088\u308B\u6570\u5024\u7A4D\u5206"
     - icon: ':heavy_check_mark:'
@@ -1638,6 +1672,10 @@ data:
       title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
         \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
     - icon: ':warning:'
+      path: daily/math/BracketedRoot.hpp
+      title: "\u7B26\u53F7\u5909\u5316\u533A\u9593\u304B\u3089\u5B9F\u6839\u3092\u6C42\
+        \u3081\u308B"
+    - icon: ':warning:'
       path: daily/math/ChebyshevSeries.hpp
       title: "Chebyshev \u7D1A\u6570\u306E\u88DC\u9593\u30FB\u5FAE\u5206"
     - icon: ':warning:'
@@ -1665,6 +1703,9 @@ data:
       path: daily/math/ExtendedGcd.hpp
       title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
         \u9006\u5143"
+    - icon: ':warning:'
+      path: daily/math/ExtendedHammingCode.hpp
+      title: "\u62E1\u5F35 Hamming \u7B26\u53F7"
     - icon: ':heavy_check_mark:'
       path: daily/math/Factor64.hpp
       title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\
@@ -2083,6 +2124,10 @@ data:
       path: daily/string/DistinctLcsIndex.hpp
       title: "\u7570\u306A\u308B\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\u306E\u500B\
         \u6570\u3068\u8F9E\u66F8\u9806"
+    - icon: ':warning:'
+      path: daily/string/DistinctPalindromicSubsequences.hpp
+      title: "\u533A\u9593\u306B\u542B\u307E\u308C\u308B\u7570\u306A\u308B\u56DE\u6587\
+        \u90E8\u5206\u5217\u306E\u500B\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/string/DistinctSubstringIndex.hpp
       title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
@@ -2508,6 +2553,10 @@ data:
       path: daily/tree/TreeRadiusCover.hpp
       title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
         \u4E2D\u5FC3"
+    - icon: ':warning:'
+      path: daily/tree/TreeTerminalMulticut.hpp
+      title: "\u68EE\u306E\u30E9\u30D9\u30EB\u4ED8\u304D\u7AEF\u70B9\u3092\u5206\u96E2\
+        \u3059\u308B\u6700\u5C0F\u8FBA\u30AB\u30C3\u30C8 (TreeTerminalMulticut)"
     - icon: ':warning:'
       path: daily/tree/VirtualForest.hpp
       title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
@@ -3190,6 +3239,9 @@ data:
       path: tests/daily_distinct_modulo_snapshots.cpp
       title: tests/daily_distinct_modulo_snapshots.cpp
     - icon: ':warning:'
+      path: tests/daily_distinct_palindromic_subsequences.cpp
+      title: tests/daily_distinct_palindromic_subsequences.cpp
+    - icon: ':warning:'
       path: tests/daily_document_unique_substrings.cpp
       title: tests/daily_document_unique_substrings.cpp
     - icon: ':warning:'
@@ -3364,6 +3416,9 @@ data:
       path: tests/daily_minimum_positive_triangle.cpp
       title: tests/daily_minimum_positive_triangle.cpp
     - icon: ':warning:'
+      path: tests/daily_minimum_weight_vertex_separator.cpp
+      title: tests/daily_minimum_weight_vertex_separator.cpp
+    - icon: ':warning:'
       path: tests/daily_nonoverlapping_repeat.cpp
       title: tests/daily_nonoverlapping_repeat.cpp
     - icon: ':warning:'
@@ -3375,6 +3430,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_offline_range_matching_pairs.cpp
       title: tests/daily_offline_range_matching_pairs.cpp
+    - icon: ':warning:'
+      path: tests/daily_offline_ray_segment_hits.cpp
+      title: tests/daily_offline_ray_segment_hits.cpp
     - icon: ':warning:'
       path: tests/daily_offline_toolkit.cpp
       title: tests/daily_offline_toolkit.cpp
@@ -3390,6 +3448,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_online_range_distinct_profile.cpp
       title: tests/daily_online_range_distinct_profile.cpp
+    - icon: ':warning:'
+      path: tests/daily_online_range_record_index.cpp
+      title: tests/daily_online_range_record_index.cpp
     - icon: ':warning:'
       path: tests/daily_ordered_query_structures.cpp
       title: tests/daily_ordered_query_structures.cpp
@@ -3493,6 +3554,9 @@ data:
       path: tests/daily_repeated_subsequence_counter.cpp
       title: tests/daily_repeated_subsequence_counter.cpp
     - icon: ':warning:'
+      path: tests/daily_required_edge_walk.cpp
+      title: tests/daily_required_edge_walk.cpp
+    - icon: ':warning:'
       path: tests/daily_retroactive_priority.cpp
       title: tests/daily_retroactive_priority.cpp
     - icon: ':warning:'
@@ -3502,6 +3566,9 @@ data:
       path: tests/daily_ring_and_combinatorics.cpp
       title: tests/daily_ring_and_combinatorics.cpp
     - icon: ':warning:'
+      path: tests/daily_rk45_hamming.cpp
+      title: tests/daily_rk45_hamming.cpp
+    - icon: ':warning:'
       path: tests/daily_rollback_queues_and_rank.cpp
       title: tests/daily_rollback_queues_and_rank.cpp
     - icon: ':warning:'
@@ -3510,6 +3577,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_run_length_index.cpp
       title: tests/daily_run_length_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_segment_triangle_section_3d.cpp
+      title: tests/daily_segment_triangle_section_3d.cpp
     - icon: ':warning:'
       path: tests/daily_sequence.cpp
       title: tests/daily_sequence.cpp
@@ -3553,6 +3623,9 @@ data:
       path: tests/daily_spliced_runs_and_thresholds.cpp
       title: tests/daily_spliced_runs_and_thresholds.cpp
     - icon: ':warning:'
+      path: tests/daily_split_graph_editing.cpp
+      title: tests/daily_split_graph_editing.cpp
+    - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
     - icon: ':warning:'
@@ -3577,8 +3650,14 @@ data:
       path: tests/daily_structured_graph.cpp
       title: tests/daily_structured_graph.cpp
     - icon: ':warning:'
+      path: tests/daily_subarray_extrema_profile.cpp
+      title: tests/daily_subarray_extrema_profile.cpp
+    - icon: ':warning:'
       path: tests/daily_subsequence_universality_index.cpp
       title: tests/daily_subsequence_universality_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_subset_product_bracketed_root.cpp
+      title: tests/daily_subset_product_bracketed_root.cpp
     - icon: ':warning:'
       path: tests/daily_substring_document_frequency.cpp
       title: tests/daily_substring_document_frequency.cpp
@@ -3630,6 +3709,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_tree_edge_cut_metrics.cpp
       title: tests/daily_tree_edge_cut_metrics.cpp
+    - icon: ':warning:'
+      path: tests/daily_tree_terminal_multicut.cpp
+      title: tests/daily_tree_terminal_multicut.cpp
     - icon: ':warning:'
       path: tests/daily_triangle_angle_profile.cpp
       title: tests/daily_triangle_angle_profile.cpp

@@ -34,6 +34,9 @@ data:
     title: "\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\
       \u7D20\u30D1\u30B9\u306E\u6700\u5C0F\u8CBB\u7528 (MinimumCostDisjointPaths)"
   - icon: ':warning:'
+    path: daily/graph/MinimumWeightVertexSeparator.hpp
+    title: "\u6700\u5C0F\u91CD\u307F\u9802\u70B9\u5206\u96E2\u96C6\u5408 (MinimumWeightVertexSeparator)"
+  - icon: ':warning:'
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
   - icon: ':warning:'
@@ -57,6 +60,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_minimum_cost_disjoint_paths.cpp
     title: tests/daily_minimum_cost_disjoint_paths.cpp
+  - icon: ':warning:'
+    path: tests/daily_minimum_weight_vertex_separator.cpp
+    title: tests/daily_minimum_weight_vertex_separator.cpp
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
@@ -186,23 +192,25 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
-  - daily/graph/BoundedFlow.hpp
-  - daily/graph/GomoryHuTree.hpp
-  - daily/graph/BipartiteWeightedVertexCover.hpp
-  - daily/graph/MaximumDensitySubgraph.hpp
-  - daily/graph/DisjointDirectedPaths.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/BoundedOutdegreeOrientation.hpp
-  - daily/graph/MinimumCostDisjointPaths.hpp
-  - tests/daily_bounded_outdegree_orientation.cpp
   - tests/daily_minimum_cost_disjoint_paths.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_graph_games_and_forests.cpp
+  - tests/daily_bounded_outdegree_orientation.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
-  - tests/daily_structured_graph.cpp
+  - tests/daily_graph_games_and_forests.cpp
   - tests/daily_graph_pareto_and_moments.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_structured_graph.cpp
+  - tests/daily_minimum_weight_vertex_separator.cpp
+  - daily/graph/BipartiteWeightedVertexCover.hpp
+  - daily/graph/DisjointDirectedPaths.hpp
+  - daily/graph/MinimumWeightVertexSeparator.hpp
+  - daily/graph/GomoryHuTree.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/MaximumDensitySubgraph.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
+  - daily/graph/BoundedFlow.hpp
+  - daily/graph/BoundedOutdegreeOrientation.hpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -230,7 +238,7 @@ title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$ として、`flow` 一回は最悪 $O(N^2 M)$（辺なしなら $O(N)$）、領域は $O(N+M)$。
+頂点数 $N$、辺数 $M$ として、`flow` 一回は最悪 $O(N^2 M+N)$（辺があれば $O(N^2 M)$）、領域は $O(N+M)$。
 `min_cut` は $O(N+M)$。レベルグラフの探索は再帰しない。
 
 ```cpp

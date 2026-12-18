@@ -206,23 +206,23 @@ data:
   isVerificationFile: false
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
+  - tests/spanning_forest_sensitivity.cpp
+  - tests/virtual_forest.cpp
+  - tests/directed_vertex_failure_scc.cpp
+  - tests/heavy_light_decomposition.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/tree_path_coverage_index.cpp
+  - tests/daily_structured_graph.cpp
+  - verify/custom/virtual_forest.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/tree_path_coverage_index.cpp
   - daily/tree/VirtualForest.hpp
-  - daily/tree/TreePathDifference.hpp
   - daily/tree/TreePathCoverageIndex.hpp
+  - daily/tree/TreePathDifference.hpp
+  - daily/graph/CactusPathFold.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
-  - daily/graph/CactusPathFold.hpp
-  - verify/custom/directed_vertex_failure_scc.cpp
-  - verify/custom/tree_path_coverage_index.cpp
-  - verify/custom/cactus_path_fold.cpp
-  - verify/custom/virtual_forest.cpp
-  - tests/heavy_light_decomposition.cpp
-  - tests/directed_vertex_failure_scc.cpp
-  - tests/tree_path_coverage_index.cpp
-  - tests/cactus_path_fold.cpp
-  - tests/virtual_forest.cpp
-  - tests/spanning_forest_sensitivity.cpp
-  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-16 00:45:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -266,7 +266,7 @@ $N=0$ では辺なし・`root=0` で構築できますが、頂点の照会は�
 - `lca(u,v)`: 基準の根での最小共通祖先。
 - `ancestor(v,k)`：$v$ の $k$ 個上の祖先。$k=0$ なら $v$、存在しなければ $-1$。
 - `kth_on_path(u,v,k)`：$u$ から $v$ へ $k$ 辺進んだ頂点。$k=0$ なら $u$、終点を超えれば $-1$。
-  いずれも負の $k$ は例外です。
+  いずれも負の $k$ や範囲外の照会頂点は `std::out_of_range`。
 - `subtree(v)`: 基準の根での v の部分木を半開区間 `[l,r)` で返します。
 - `for_each_path(u,v,emit,edges=false)`: u から v へのパスを、
   `emit(Segment{l,r,reversed})` で始点から順に列挙します。
@@ -276,6 +276,7 @@ $N=0$ では辺なし・`root=0` で構築できますが、頂点の照会は�
 - `for_each_rerooted_subtree(v,root,emit)`: 問い合わせごとに根を指定し、
   v の部分木を基準位置の最大二つの互いに素な半開区間として
   `emit(l,r)` で返します。構築のやり直しは不要です。
+  列挙するのは**頂点**の位置です。辺モードはなく、基準の根に従う辺の位置をそのまま集約すると、部分木の外につながる辺を含む場合があります。
 
 例えば関数合成なら、各区間の前向き・後ろ向きの両方をセグメント木に持ち、
 `reversed` に応じて選んで、列挙順に合成します。

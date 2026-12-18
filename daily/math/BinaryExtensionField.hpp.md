@@ -128,13 +128,13 @@ title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u6F14\u7B97\u3068\u4E8C\u6B21\u65B9
 `BinaryExtensionField(degree,lower), add, multiply, power, inverse, trace, solve_artin_schreier`
 
 \(1\le B\le64\)。法の最上位項 \(x^B\) を除いた係数を `lower` として渡す。係数 \(x^i\) がビット \(i\)。
-法が既約でなければ拒否する。入力の体の元は下位 \(B\) ビットで表す。
-`inverse(0)` は例外。`trace(a)` は 0 または 1。`solve_artin_schreier(a)` は \(z^2+z=a\) の解を一つ返し、なければ `nullopt`。もう一つの解は \(z+1\)。
+法は \(x^B+\sum_{i<B}(\texttt{lower のビット }i)x^i\) として解釈する。次数が範囲外・法が既約でない・`lower` の上位ビットが立つ場合は `std::invalid_argument`。入力の元も同じく下位 \(B\) ビットで表し、上位ビットが立つ表現は `std::invalid_argument`（自動還元しない）。\(B=64\) は全64ビットを使う。
+`degree()` は次数。`add` は XOR。`power(a,e)` の指数は符号なし64ビットで、0乗は1。`inverse(0)` は `std::domain_error`。`trace(a)` は 0 または 1。`solve_artin_schreier(a)` は \(z^2+z=a\) の解を一つ返し、なければ `std::nullopt`。可解条件は `trace(a)==0` で、もう一つの解は \(z+1\)（ビット表現で `z ^ 1`）。
 これは入力多項式で決める座標表示であり、nim 積のビット表現とは一般に一致しない。
 
 ## 計算量
 
-構築・逆元・トレース \(O(B^2)\)、加算 \(O(1)\)、乗算・二次式照会 \(O(B)\)、累乗 \(O(B\log(e+2))\)
+64ビットワード演算で、構築・逆元・トレース \(O(B^2)\)、加算 \(O(1)\)、乗算・二次式照会 \(O(B)\)。累乗は \(e\ge2\) で \(O(B\log e)\)、指数0は定数時間。保持する二次式の消去表は長さ64の2配列。
 
 ## 使用例
 

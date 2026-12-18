@@ -207,11 +207,11 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
-  - daily/tree/TreePathCoverageIndex.hpp
-  - verify/custom/tree_path_coverage_index.cpp
-  - verify/custom/virtual_forest.cpp
-  - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
+  - tests/tree_path_coverage_index.cpp
+  - verify/custom/virtual_forest.cpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - daily/tree/TreePathCoverageIndex.hpp
   timestamp: '2026-12-16 22:04:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -230,7 +230,8 @@ title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
   一般の森用。成分IDと、各成分内で一貫した DFS 前順・半開部分木区間を返す
   コールバックを渡します。LCA は同じ成分にだけ問い合わせます。
 - `anchors` は追加で含める頂点です。成分ごとに異なる頂点を二つ以上指定することはできず、
-  その頂点を仮想木の根にします。端点がない成分でも、指定すれば1頂点が残ります。
+  その頂点を仮想木の根にします。その頂点までの経路も含むため、端点だけを結ぶ部分木より大きくなる場合があります。
+  同じ頂点の重複指定は一つにまとめます。端点がない成分でも、指定すれば 1 頂点が残ります。
 - `vertices` は圧縮ID順の元頂点、`parent` は圧縮親ID（根は −1）。
   `terminal_index` は入力位置から圧縮IDへの写像で、重複入力も保存します。
   `order` は親が子より先に現れる走査順です。根を変えると圧縮 ID の大小と親子の順序は一致しないことがあります。
@@ -241,7 +242,8 @@ title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
 
 前順で隣接する頂点の LCA を追加し、最も近い祖先と結びます。
 端点と根指定を重複込みで $K$ 件とすると、LCA 以外は時間 $O(K\log K)$（$K\le1$ は定数時間）、領域 $O(K)$。
-LCA の呼び出しは最大 $\max(0,K-1)$ 回です。照会ごとに元の頂点数に比例した領域は確保しません。
+LCA の呼び出しは最大 $\max(0,K-1)$ 回です。前順・成分 ID・部分木末尾の照会が定数時間の場合の上界です。
+重軽分解版では LCA が $O(\log N)$ なので、$K,N\geq 2$ では全体で $O(K\log K+K\log N)$。$K\leq 1$ なら定数時間です。元の頂点数に比例した領域を照会ごとに確保しません。
 
 ```cpp
 #include <cassert>

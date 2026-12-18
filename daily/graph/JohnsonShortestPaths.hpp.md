@@ -122,8 +122,8 @@ title: "\u758E\u306A\u6709\u5411\u30B0\u30E9\u30D5\u306E\u8CA0\u8FBA\u3064\u304D
 
 - `JohnsonShortestPaths(n,edges)` に `JohnsonShortestPaths::Edge{from,to,cost}` の列を渡す。
 - `from(s)`: 始点 $s$ から各頂点までの `distance`、経路上の直前頂点 `parent` と直前の入力辺番号 `parent_edge` を返す。
-  未到達の距離は `nullopt`。`parent` は始点と未到達頂点で $-1$。
-- `row.edge_path(t)`: $s$ から $t$ までの最短路の入力辺番号列。未到達と始点への空経路では空列。
+  未到達の距離は `nullopt`。始点と未到達頂点では `parent` は $-1$、`parent_edge` は `std::size_t` の最大値です。
+- `row.edge_path(t)`: $s$ から $t$ までの最短路の入力辺番号列。未到達と始点への空経路では空列。`from` と `edge_path` に範囲外の頂点を渡すと `std::out_of_range`。
 
 負閉路を検出したときは `std::invalid_argument`。ポテンシャル、変換後の辺長、探索中に試す候補距離などの中間値が `long long` の表現範囲を超える場合は `std::overflow_error`。
   最終的な最短距離がすべて範囲内でも、中間値の条件は必要です。負閉路の影響を分類する場合は `BellmanFord` を使う。

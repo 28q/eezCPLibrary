@@ -167,13 +167,13 @@ data:
   isVerificationFile: false
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
-  - daily/graph/WeightedDAGPathCover.hpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/daily_graph_toolbox.cpp
+  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
   - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
   - daily/graph/MinimumCostDisjointPaths.hpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - tests/daily_graph_toolbox.cpp
-  - tests/daily_minimum_cost_disjoint_paths.cpp
-  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
+  - daily/graph/WeightedDAGPathCover.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -196,8 +196,8 @@ title: "\u6700\u5C0F\u8CBB\u7528\u6D41\u30FB\u8CBB\u7528\u306E\u6298\u308C\u7DDA
   限界費用が同じ連続区間は一つにまとめます。`flow` は同じ処理を行い、その末尾の点だけを返します。
 - `edge(i)`: 辺の `from,to,capacity,flow,cost`。 `edge_count()` は入力辺数。
 
-始点・終点は異なり、`limit` は非負でなければなりません。`limit=0` なら頂点を検査するだけで、負閉路の検査や流量の変更は行いません。
-`flow` と `slope` はどちらも残余グラフを更新し、同じ始点・終点で続けて追加できます。負閉路を検出した場合や、符号付き 64 ビットの中間演算があふれた場合は例外とする。例外が発生する前に完了した増分は残る。
+始点・終点は異なり、`limit` は非負でなければなりません。`limit=0` なら始点・終点を検査したうえで、流量・費用ともに $0$ を返します。負閉路の検査や流量の変更は行いません。
+`flow` と `slope` はどちらも残余グラフを更新し、同じ始点・終点で続けて追加できます。負閉路を検出すると `std::invalid_argument`、中間演算が符号付き 64 ビットに収まらなければ `std::overflow_error`。例外が発生する前に完了した増分は残る。
 
 ## 計算量
 

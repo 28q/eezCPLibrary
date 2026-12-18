@@ -109,20 +109,20 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
-  - daily/tree/SignedMaximumTreePath.hpp
-  - daily/tree/TreeDiameterPartition.hpp
-  - daily/tree/TreeEdgeCutMetrics.hpp
-  - daily/graph/UnicyclicGraphDiameter.hpp
+  - tests/standard_trees_undirected.cpp
   - tests/daily_unicyclic_graph_diameter.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_tree_edge_cut_metrics.cpp
   - tests/daily_graph_constrained_spanning.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/standard_trees_undirected.cpp
+  - daily/tree/TreeDiameterPartition.hpp
+  - daily/tree/SignedMaximumTreePath.hpp
+  - daily/tree/TreeEdgeCutMetrics.hpp
+  - daily/graph/UnicyclicGraphDiameter.hpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
 documentation_of: daily/tree/TreeDiameter.hpp
 layout: document
 title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\u96E2"
@@ -153,7 +153,8 @@ int main() {
 ## 制約・計算量
 
 距離は符号付き64ビット整数。負の辺長、または木でない入力は受け付けない。
-あるパス長が表現範囲を超えると `std::overflow_error`。
+最大のパス長（直径）が `int64_t` に収まらなければ `std::overflow_error`。
+全辺長の総和が `int64_t` を超えても、直径が収まれば計算できます。
 辺を通らない単一頂点のパスを許します。たとえば全辺長が $0$ なら、非空の木でも直径の復元結果は単一頂点になり得ます。
 空木では直径・半径を $0$ とし、結果の列はすべて空になります。
 

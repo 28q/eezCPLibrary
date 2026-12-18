@@ -83,9 +83,9 @@ title: "\u30D0\u30A4\u30C8\u306E\u4E26\u3079\u66FF\u3048\u3092\u8A31\u3059\u30D1
 
 ## API
 
-- `eez::daily::AnagramMatching(pattern)`：パターンのバイト頻度を前処理する。
-- `replacement_costs(text)`：各開始位置の最小置換数を順に返す。
-- `occurrences(text,max_replacements=0)`：上限以下の開始位置を0始まり昇順で返す。上限0なら完全なアナグラム照合。空パターンはすべての境界に一致する。
+- `eez::daily::AnagramMatching(pattern)`：`std::string_view` のバイト頻度を前処理する。パターン自体は保持しない。
+- `replacement_costs(text)`：各開始位置の最小置換数を `std::vector<std::size_t>` で返す。不足しているバイトの個数の和であり、同じ位置の文字が違う数（通常のハミング距離）ではない。
+- `occurrences(text,max_replacements=0)`：上限以下の開始位置を0始まり昇順で返す。上限0なら完全なアナグラム照合。空パターンは全 $N+1$ 境界に費用0で一致する。本文がパターンより短ければ結果は空。NUL を含むテキストは長さ付きビューで渡せる。
 
 ~~~cpp
 #include "daily/string/AnagramMatching.hpp"
@@ -99,4 +99,4 @@ int main() {
 
 ## 計算量
 
-パターン長 $M$、テキスト長 $N$ に対して構築時間 $O(M+256)$、照会時間 $O(N+256)$。出力を除く空間 $O(256)$。
+256種類のバイトを固定長配列で保持する。パターン長 $M$ に対して構築は $O(M+256)$、テキスト長 $N$ に対して照会は $O(N+256)$（空パターンの出力も含む上界）。出力を除く空間 $O(256)$。
