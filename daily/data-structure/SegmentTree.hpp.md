@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/data-structure/DenseSegmentTree2D.hpp
+    title: "\u70B9\u4EE3\u5165\u4ED8\u304D\u306E\u5BC6\u306A\u9577\u65B9\u5F62\u96C6\
+      \u7D04"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/DualSegmentTree.hpp
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
@@ -11,14 +15,69 @@ data:
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   - icon: ':warning:'
+    path: daily/data-structure/MaxSubarrayTree.hpp
+    title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
+      \u90E8\u5206\u5217\u548C"
+  - icon: ':warning:'
+    path: daily/data-structure/OfflineRangeMex.hpp
+    title: "\u9759\u7684\u533A\u9593\u306E MEX\uFF08\u6700\u5C0F\u306E\u6B20\u3051\
+      \u305F\u975E\u8CA0\u6574\u6570\uFF09"
+  - icon: ':warning:'
+    path: daily/data-structure/RangeAddGcd.hpp
+    title: "\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\u6700\u5927\u516C\u7D04\u6570"
+  - icon: ':warning:'
+    path: daily/data-structure/RollbackLazySegmentTree.hpp
+    title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u7BC4\u56F2\u66F4\
+      \u65B0\u3092\u5DFB\u304D\u623B\u3059"
+  - icon: ':warning:'
+    path: daily/dp/MinDistinctWeightPartition.hpp
+    title: "\u7570\u306A\u308B\u7A2E\u985E\u306E\u91CD\u307F\u548C\u3092\u6700\u5C0F\
+      \u306B\u3059\u308B\u533A\u9593\u5206\u5272"
+  - icon: ':warning:'
+    path: daily/dp/MinSumOfSegmentMaxima.hpp
+    title: "\u5404\u30D6\u30ED\u30C3\u30AF\u306E\u6700\u5927\u5024\u306E\u548C\u304C\
+      \u6700\u5C0F\u3068\u306A\u308B\u533A\u9593\u5206\u5272"
+  - icon: ':warning:'
     path: daily/dp/MonotoneSubsequenceOpt.hpp
     title: "\u6700\u5927\u91CD\u307F\u306E\u5358\u8ABF\u90E8\u5206\u5217"
+  - icon: ':warning:'
+    path: daily/string/DynamicParentheses.hpp
+    title: "\u66F4\u65B0\u3067\u304D\u308B\u62EC\u5F27\u5217\u306E\u533A\u9593\u5224\
+      \u5B9A\u3068\u5BFE\u5FDC\u4F4D\u7F6E"
+  - icon: ':warning:'
+    path: daily/string/DynamicStringHash.hpp
+    title: "1\u6587\u5B57\u66F4\u65B0\u3068\u53CC\u65B9\u5411\u533A\u9593\u30CF\u30C3\
+      \u30B7\u30E5"
+  - icon: ':warning:'
+    path: tests/daily_advanced_range_maps.cpp
+    title: tests/daily_advanced_range_maps.cpp
+  - icon: ':warning:'
+    path: tests/daily_cyclic_and_interval_dp.cpp
+    title: tests/daily_cyclic_and_interval_dp.cpp
   - icon: ':warning:'
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   - icon: ':warning:'
+    path: tests/daily_profiles_and_bounded_partitions.cpp
+    title: tests/daily_profiles_and_bounded_partitions.cpp
+  - icon: ':warning:'
+    path: tests/daily_sparse_persistent_statistics.cpp
+    title: tests/daily_sparse_persistent_statistics.cpp
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/daily_temporal_rank_ranges.cpp
+    title: tests/daily_temporal_rank_ranges.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_edits_and_ladders.cpp
+    title: tests/daily_text_edits_and_ladders.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_selection.cpp
+    title: tests/daily_text_selection.cpp
+  - icon: ':warning:'
+    path: tests/daily_version_bits_and_intervals.cpp
+    title: tests/daily_version_bits_and_intervals.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
@@ -130,17 +189,34 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
-  - daily/data-structure/LazySegmentTree.hpp
-  - daily/data-structure/DualSegmentTree.hpp
-  - daily/dp/MonotoneSubsequenceOpt.hpp
-  - tests/daily_partition_and_order.cpp
+  - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_advanced_range_maps.cpp
+  - tests/daily_text_edits_and_ladders.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/data-structure/LazySegmentTree.hpp
+  - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/OfflineRangeMex.hpp
+  - daily/data-structure/RollbackLazySegmentTree.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MonotoneSubsequenceOpt.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/string/DynamicParentheses.hpp
+  - daily/string/DynamicStringHash.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SegmentTree.hpp
 layout: document
 title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\

@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/CirclePolygonArea.hpp
+    title: "\u5186\u677F\u3068\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5171\u901A\u9762\
+      \u7A4D"
+  - icon: ':warning:'
     path: daily/geometry/CircleTangents.hpp
     title: "\u5186\u3078\u306E\u63A5\u70B9\u3068\u4E8C\u5186\u306E\u5171\u901A\u63A5\
       \u7DDA"
@@ -11,8 +15,64 @@ data:
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u534A\u5E73\u9762\u5207\u65AD\u3068\u5171\
       \u901A\u9818\u57DF"
   - icon: ':warning:'
+    path: daily/geometry/GeometricMedian.hpp
+    title: "\u5E73\u9762\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u5E7E\u4F55\u4E2D\u592E\
+      \u5024"
+  - icon: ':warning:'
+    path: daily/geometry/LargestInscribedDisk.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u5185\u306B\u53CE\u307E\u308B\u6700\u5927\
+      \u5186\u677F\u306E\u8FD1\u4F3C"
+  - icon: ':warning:'
+    path: daily/geometry/MinimumAreaEnclosingRectangle.hpp
+    title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
+      \u65B9\u5F62"
+  - icon: ':warning:'
+    path: daily/geometry/MovingPointProximity.hpp
+    title: "\u7B49\u901F\u3067\u79FB\u52D5\u3059\u308B\u5E73\u9762\u4E0A\u306E2\u70B9\
+      \u304C\u8FD1\u63A5\u3059\u308B\u6642\u523B"
+  - icon: ':warning:'
+    path: daily/geometry/PlanarRigidAlignment.hpp
+    title: "\u5BFE\u5FDC\u70B9\u306E\u5E73\u9762\u525B\u4F53\u5909\u63DB\u3092\u6700\
+      \u5C0F\u4E8C\u4E57\u3067\u63A8\u5B9A"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonBoundaryIndex.hpp
+    title: "\u591A\u89D2\u5F62\u306E\u5468\u9577\u30FB\u5F27\u9577\u5EA7\u6A19\u30FB\
+      \u5883\u754C\u6700\u8FD1\u70B9"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonClosestPair.hpp
+    title: "2\u3064\u306E\u591A\u89D2\u5F62\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u6700\
+      \u8FD1\u70B9\u5BFE"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonLineSection.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u3092\u76F4\u7DDA\u3067\u5207\u3063\u305F\
+      \u533A\u9593\u5217"
+  - icon: ':warning:'
+    path: daily/geometry/PolylineSimplification.hpp
+    title: "\u6298\u308C\u7DDA\u306E\u8A31\u5BB9\u8DDD\u96E2\u3064\u304D\u8FD1\u4F3C"
+  - icon: ':warning:'
+    path: tests/daily_convex_and_boundary.cpp
+    title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
+    path: tests/daily_curve_and_box.cpp
+    title: tests/daily_curve_and_box.cpp
+  - icon: ':warning:'
+    path: tests/daily_geometry_checks.cpp
+    title: tests/daily_geometry_checks.cpp
+  - icon: ':warning:'
+    path: tests/daily_plane_and_rook.cpp
+    title: tests/daily_plane_and_rook.cpp
+  - icon: ':warning:'
+    path: tests/daily_polygon_algorithms.cpp
+    title: tests/daily_polygon_algorithms.cpp
+  - icon: ':warning:'
+    path: tests/daily_regions_and_alignment.cpp
+    title: tests/daily_regions_and_alignment.cpp
+  - icon: ':warning:'
     path: tests/daily_spatial_tools.cpp
     title: tests/daily_spatial_tools.cpp
+  - icon: ':warning:'
+    path: tests/daily_sweep_and_contours.cpp
+    title: tests/daily_sweep_and_contours.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -58,9 +118,26 @@ data:
   isVerificationFile: false
   path: daily/geometry/PlanarProjection.hpp
   requiredBy:
-  - daily/geometry/CircleTangents.hpp
-  - daily/geometry/ConvexPolygonClip.hpp
+  - tests/daily_convex_and_boundary.cpp
   - tests/daily_spatial_tools.cpp
+  - tests/daily_geometry_checks.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/CirclePolygonArea.hpp
+  - daily/geometry/ConvexPolygonClip.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/PlanarRigidAlignment.hpp
+  - daily/geometry/CircleTangents.hpp
+  - daily/geometry/MovingPointProximity.hpp
+  - daily/geometry/GeometricMedian.hpp
+  - daily/geometry/PolygonBoundaryIndex.hpp
+  - daily/geometry/PolylineSimplification.hpp
+  - daily/geometry/LargestInscribedDisk.hpp
+  - daily/geometry/PolygonLineSection.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

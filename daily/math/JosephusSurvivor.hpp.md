@@ -1,0 +1,73 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_banded_and_counting.cpp
+    title: tests/daily_banded_and_counting.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/math/JosephusSurvivor.hpp\"\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Zero-based\
+    \ survivor, first removal is at index (k-1) % n.\ninline std::uint64_t josephus_survivor(std::uint64_t\
+    \ n, std::uint64_t k) {\n    using U=std::uint64_t;\n    if(!n || !k) throw std::invalid_argument(\"\
+    Josephus size and step must be positive\");\n    if(k==1) return n-1;\n    std::vector<U>\
+    \ levels;\n    while(n/k>=2) {\n        levels.push_back(n);\n        n-=n/k;\n\
+    \    }\n    U r=0;\n    for(U m=2;m<=n;++m) {\n        const auto t=k%m;\n   \
+    \     r=r>=m-t?r-(m-t):r+t;\n    }\n    for(auto it=levels.rbegin();it!=levels.rend();++it)\
+    \ {\n        const auto m=*it, rem=m%k;\n        if(r<rem) r=m-(rem-r);\n    \
+    \    else {\n            r-=rem;\n            r+=r/(k-1);\n        }\n    }\n\
+    \    return r;\n}\n}  // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Zero-based survivor, first removal is at index\
+    \ (k-1) % n.\ninline std::uint64_t josephus_survivor(std::uint64_t n, std::uint64_t\
+    \ k) {\n    using U=std::uint64_t;\n    if(!n || !k) throw std::invalid_argument(\"\
+    Josephus size and step must be positive\");\n    if(k==1) return n-1;\n    std::vector<U>\
+    \ levels;\n    while(n/k>=2) {\n        levels.push_back(n);\n        n-=n/k;\n\
+    \    }\n    U r=0;\n    for(U m=2;m<=n;++m) {\n        const auto t=k%m;\n   \
+    \     r=r>=m-t?r-(m-t):r+t;\n    }\n    for(auto it=levels.rbegin();it!=levels.rend();++it)\
+    \ {\n        const auto m=*it, rem=m%k;\n        if(r<rem) r=m-(rem-r);\n    \
+    \    else {\n            r-=rem;\n            r+=r/(k-1);\n        }\n    }\n\
+    \    return r;\n}\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/math/JosephusSurvivor.hpp
+  requiredBy:
+  - tests/daily_banded_and_counting.cpp
+  timestamp: '2026-12-19 02:31:26+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/math/JosephusSurvivor.hpp
+layout: document
+title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\u306E\u6700\u5F8C\u306E\u751F\u5B58\u8005"
+---
+
+## 問題
+
+円状に並ぶ \(n\) 人を先頭から数え、\(k\) 人目を除去する操作を繰り返す。最後に残る人の番号を求める。
+
+## API
+
+`josephus_survivor(n,k)`
+
+番号は 0 始まり。最初に \((k-1)\bmod n\) を除去し、次の人から数え直す。
+`n` と `k` は正の 64 ビット符号なし整数。
+歩幅が 1 なら定数時間。歩幅が人数に近い場合や上回る場合、線形時間になり得る。
+
+## 計算量
+
+時間 \(O(n)\)、小さな k では \(O(k\log(n/k+1)+k)\)。領域は縮約段数に比例。
+
+## 使用例
+
+~~~cpp
+#include "daily/math/JosephusSurvivor.hpp"
+#include <cassert>
+int main() {
+    assert(eez::daily::josephus_survivor(7,3)==3);
+}
+~~~

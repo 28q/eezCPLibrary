@@ -2,10 +2,21 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/string/BurrowsWheelerTransform.hpp
+    title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
+  - icon: ':warning:'
+    path: daily/string/CyclicSubstringIndex.hpp
+    title: "\u5DE1\u56DE\u30B7\u30D5\u30C8\u306E\u8F9E\u66F8\u9806\u3068\u5468\u671F\
+      \u5217\u3067\u306E\u7167\u5408"
   - icon: ':heavy_check_mark:'
     path: daily/string/DistinctSubstringIndex.hpp
     title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
       \u8F9E\u66F8\u9806\u9806\u4F4D"
+  - icon: ':warning:'
+    path: daily/string/FMIndex.hpp
+    title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u3068\
+      \u51FA\u73FE\u4F4D\u7F6E"
   - icon: ':warning:'
     path: daily/string/HammingMatching.hpp
     title: "\u4E0D\u4E00\u81F4\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u90E8\u5206\u6587\
@@ -21,10 +32,26 @@ data:
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
       \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
+  - icon: ':warning:'
+    path: daily/string/RepeatedSubstringProfile.hpp
+    title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
+      \u5206\u6587\u5B57\u5217"
   - icon: ':heavy_check_mark:'
     path: daily/string/Runs.hpp
     title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
       \ Lyndon \u63A5\u982D\u8F9E"
+  - icon: ':warning:'
+    path: daily/string/ShortestAbsentSubstring.hpp
+    title: "\u9023\u7D9A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3057\u3066\u73FE\u308C\
+      \u306A\u3044\u6700\u77ED\u8A9E"
+  - icon: ':warning:'
+    path: daily/string/SubstringConcatenation.hpp
+    title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
+      \u5217\u306E\u6BD4\u8F03"
+  - icon: ':warning:'
+    path: daily/string/SuffixTree.hpp
+    title: "\u5727\u7E2E\u63A5\u5C3E\u8F9E\u6728\u306E\u8FBA\u3068\u63A5\u5C3E\u8F9E\
+      \u7BC4\u56F2"
   - icon: ':warning:'
     path: daily/string/UniqueSubstringIndex.hpp
     title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
@@ -35,6 +62,21 @@ data:
   - icon: ':warning:'
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_arithmetic_and_cyclic.cpp
+    title: tests/daily_text_arithmetic_and_cyclic.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_cover_and_fuzzy.cpp
+    title: tests/daily_text_cover_and_fuzzy.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+    title: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_indices.cpp
+    title: tests/daily_text_indices.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_toolbox.cpp
+    title: tests/daily_text_toolbox.cpp
   - icon: ':warning:'
     path: tests/periodic_substring_queries.cpp
     title: tests/periodic_substring_queries.cpp
@@ -228,26 +270,38 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
-  - daily/string/DistinctSubstringIndex.hpp
-  - daily/string/HammingMatching.hpp
-  - daily/string/PeriodicSubstringQueries.hpp
-  - daily/string/MultiStringCommonSubstring.hpp
-  - daily/string/UniqueSubstringIndex.hpp
-  - daily/string/LZFactorization.hpp
-  - daily/string/Runs.hpp
-  - tests/daily_substring_queries.cpp
-  - tests/suffix_index.cpp
   - tests/daily_string_matching.cpp
+  - tests/daily_text_toolbox.cpp
   - tests/periodic_substring_queries_example.cpp
+  - tests/daily_text_arithmetic_and_cyclic.cpp
+  - tests/daily_text_indices.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/suffix_index.cpp
+  - tests/daily_substring_queries.cpp
   - tests/periodic_substring_queries.cpp
   - tests/runs.cpp
+  - daily/string/DistinctSubstringIndex.hpp
+  - daily/string/FMIndex.hpp
+  - daily/string/PeriodicSubstringQueries.hpp
+  - daily/string/SuffixTree.hpp
+  - daily/string/SubstringConcatenation.hpp
+  - daily/string/CyclicSubstringIndex.hpp
+  - daily/string/MultiStringCommonSubstring.hpp
+  - daily/string/ShortestAbsentSubstring.hpp
+  - daily/string/RepeatedSubstringProfile.hpp
+  - daily/string/HammingMatching.hpp
+  - daily/string/BurrowsWheelerTransform.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/Runs.hpp
+  - daily/string/UniqueSubstringIndex.hpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
+  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
   - verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
-  - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
+  - verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
 documentation_of: daily/string/SuffixIndex.hpp
 layout: document
 title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\u8F9E\

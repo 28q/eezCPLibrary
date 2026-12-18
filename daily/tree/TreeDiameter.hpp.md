@@ -3,6 +3,20 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/tree/SignedMaximumTreePath.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
+      \ (SignedMaximumTreePath)"
+  - icon: ':warning:'
+    path: daily/tree/TreeDiameterPartition.hpp
+    title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207\
+      \u65AD"
+  - icon: ':warning:'
+    path: tests/daily_graph_constrained_spanning.cpp
+    title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_resilience_and_cover.cpp
+    title: tests/daily_graph_resilience_and_cover.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
@@ -79,6 +93,10 @@ data:
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
   - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - daily/tree/TreeDiameterPartition.hpp
+  - daily/tree/SignedMaximumTreePath.hpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/DiskUnionMeasure.hpp
+    title: "\u5186\u677F\u306E\u548C\u96C6\u5408\u306E\u9762\u7A4D\u3068\u5168\u5883\
+      \u754C\u9577"
+  - icon: ':warning:'
     path: daily/geometry/FixedRadiusDisk.hpp
     title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E\
       \u6700\u5927\u500B\u6570"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
+  - icon: ':warning:'
+    path: tests/daily_solid_and_visibility.cpp
+    title: tests/daily_solid_and_visibility.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -105,9 +112,11 @@ data:
   isVerificationFile: false
   path: daily/geometry/CircleIntersection.hpp
   requiredBy:
-  - daily/geometry/FixedRadiusDisk.hpp
-  - tests/daily_geometric_search.cpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_geometric_search.cpp
+  - daily/geometry/DiskUnionMeasure.hpp
+  - daily/geometry/FixedRadiusDisk.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

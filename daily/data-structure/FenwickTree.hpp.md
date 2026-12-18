@@ -5,22 +5,52 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
+  - icon: ':warning:'
+    path: daily/algorithm/SubarraySumIndex.hpp
+    title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
+      \u7D71\u8A08"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/OfflineDistinctCount.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/data-structure/OfflineDynamicRangeKth.hpp
+    title: "\u70B9\u4EE3\u5165\u3092\u542B\u3080\u30AA\u30D5\u30E9\u30A4\u30F3\u533A\
+      \u9593\u7B2Ck\u8981\u7D20"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/OfflinePointRectangleSum.hpp
     title: "\u9759\u7684\u306A\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u548C"
   - icon: ':warning:'
+    path: daily/data-structure/ProgressionFenwick.hpp
+    title: "\u7B49\u5DEE\u6570\u5217\u306E\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\
+      \u548C"
+  - icon: ':warning:'
+    path: daily/data-structure/RangeAddGcd.hpp
+    title: "\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\u6700\u5927\u516C\u7D04\u6570"
+  - icon: ':warning:'
     path: daily/data-structure/RankedMultiset.hpp
     title: "\u9806\u4F4D\u7167\u4F1A\u3064\u304D\u591A\u91CD\u96C6\u5408"
+  - icon: ':warning:'
+    path: daily/dp/IntervalSumPartitionCount.hpp
+    title: "\u5404\u533A\u9593\u306E\u548C\u306B\u7BC4\u56F2\u6761\u4EF6\u304C\u3042\
+      \u308B\u5206\u5272\u306E\u6570"
   - icon: ':warning:'
     path: daily/geometry/OrthogonalCrossings.hpp
     title: "\u6C34\u5E73\u7DDA\u5206\u3068\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\
       \u6570"
   - icon: ':warning:'
+    path: daily/geometry/RectangleOverlapCount.hpp
+    title: "\u8EF8\u5E73\u884C\u9577\u65B9\u5F62\u306E\u91CD\u306A\u308A\u7D44\u3068\
+      \u9577\u65B9\u5F62\u3054\u3068\u306E\u76F8\u624B\u6570"
+  - icon: ':warning:'
+    path: daily/optimization/IntervalPointQuotaCover.hpp
+    title: "\u533A\u9593\u3054\u3068\u306E\u6700\u4F4E\u70B9\u6570\u3092\u6E80\u305F\
+      \u3059\u6700\u5C0F\u6574\u6570\u70B9\u96C6\u5408"
+  - icon: ':warning:'
     path: tests/daily_coverage_and_multisets.cpp
     title: tests/daily_coverage_and_multisets.cpp
+  - icon: ':warning:'
+    path: tests/daily_cyclic_and_interval_dp.cpp
+    title: tests/daily_cyclic_and_interval_dp.cpp
   - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
@@ -28,14 +58,26 @@ data:
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   - icon: ':warning:'
+    path: tests/daily_plane_and_rook.cpp
+    title: tests/daily_plane_and_rook.cpp
+  - icon: ':warning:'
     path: tests/daily_range_queries_and_sets.cpp
     title: tests/daily_range_queries_and_sets.cpp
+  - icon: ':warning:'
+    path: tests/daily_signed_sequence_dp.cpp
+    title: tests/daily_signed_sequence_dp.cpp
+  - icon: ':warning:'
+    path: tests/daily_sparse_persistent_statistics.cpp
+    title: tests/daily_sparse_persistent_statistics.cpp
   - icon: ':warning:'
     path: tests/daily_spatial_tools.cpp
     title: tests/daily_spatial_tools.cpp
   - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/daily_temporal_rank_ranges.cpp
+    title: tests/daily_temporal_rank_ranges.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
@@ -154,23 +196,35 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/data-structure/OfflinePointRectangleSum.hpp
-  - daily/data-structure/OfflineDistinctCount.hpp
-  - daily/data-structure/RankedMultiset.hpp
-  - daily/geometry/OrthogonalCrossings.hpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_coverage_and_multisets.cpp
   - tests/daily_standard_structures.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/geometry/RectangleOverlapCount.hpp
+  - daily/geometry/OrthogonalCrossings.hpp
+  - daily/data-structure/RankedMultiset.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - daily/data-structure/OfflinePointRectangleSum.hpp
+  - daily/data-structure/OfflineDynamicRangeKth.hpp
+  - daily/data-structure/ProgressionFenwick.hpp
+  - daily/optimization/IntervalPointQuotaCover.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/SubarraySumIndex.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document

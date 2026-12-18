@@ -2,6 +2,12 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/BinomialPrefixQueries.hpp
+    title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
+  - icon: ':warning:'
+    path: tests/daily_integer_and_sparse_tools.cpp
+    title: tests/daily_integer_and_sparse_tools.cpp
   - icon: ':warning:'
     path: tests/daily_math_fundamentals.cpp
     title: tests/daily_math_fundamentals.cpp
@@ -9,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -74,9 +83,12 @@ data:
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
   - tests/daily_math_fundamentals.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - daily/math/BinomialPrefixQueries.hpp
   timestamp: '2026-12-19 00:12:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
   - verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
 documentation_of: daily/math/PrimeCombinatorics.hpp
 layout: document

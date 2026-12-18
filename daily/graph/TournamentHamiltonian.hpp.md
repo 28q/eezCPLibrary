@@ -1,0 +1,112 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_graph_games_and_forests.cpp
+    title: tests/daily_graph_games_and_forests.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/graph/TournamentHamiltonian.hpp\"\n#include <array>\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// beats(a,b) represents one orientation for each\
+    \ distinct unordered pair.\ntemplate<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int\
+    \ n,Beats beats) {\n    if (n<0) throw std::invalid_argument(\"negative tournament\
+    \ size\");\n    std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v)\
+    \ {\n        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n     \
+    \       const auto mid=lo+(hi-lo)/2;\n            if (beats(path[mid],v)) lo=mid+1;\
+    \ else hi=mid;\n        }\n        path.insert(path.begin()+lo,v);\n    }\n  \
+    \  return path;\n}\n\ntemplate<class Beats>\nstd::optional<std::vector<int>> tournament_hamiltonian_cycle(int\
+    \ n,Beats beats) {\n    const auto path=tournament_hamiltonian_path(n,[&](int\
+    \ a,int b){return beats(a,b);});\n    if (n<3) return std::nullopt;\n    int end=n-1;\n\
+    \    while (end>=2 && !beats(path[end],path.front())) --end;\n    if (end<2) return\
+    \ std::nullopt;\n    std::vector<int> cycle(path.begin(),path.begin()+end+1),incoming(n);\n\
+    \    std::vector<bool> inside(n);\n    for (int v:cycle) inside[v]=true;\n   \
+    \ for (int v=0;v<n;++v) if (!inside[v])\n        for (int u:cycle) incoming[v]+=int(beats(u,v));\n\
+    \    auto enter=[&](int u) {\n        inside[u]=true;\n        for (int v=0;v<n;++v)\
+    \ if (!inside[v]) incoming[v]+=int(beats(u,v));\n    };\n    while (cycle.size()<path.size())\
+    \ {\n        const auto len=cycle.size();\n        int mixed=-1;\n        std::vector<int>\
+    \ above,below;\n        for (int v=0;v<n;++v) if (!inside[v]) {\n            if\
+    \ (!incoming[v]) above.push_back(v);\n            else if (static_cast<std::size_t>(incoming[v])==len)\
+    \ below.push_back(v);\n            else { mixed=v; break; }\n        }\n     \
+    \   if (mixed!=-1) {\n            for (std::size_t i=0;i<len;++i) if (beats(cycle[i],mixed)\
+    \ && beats(mixed,cycle[(i+1)%len])) {\n                cycle.insert(cycle.begin()+i+1,mixed);\
+    \ enter(mixed); break;\n            }\n            continue;\n        }\n    \
+    \    int a=-1,b=-1;\n        for (int x:below) {\n            for (int y:above)\
+    \ if (beats(x,y)) { a=x;b=y; break; }\n            if (a!=-1) break;\n       \
+    \ }\n        if (a==-1) return std::nullopt;\n        const std::array pair{a,b};\n\
+    \        cycle.insert(cycle.begin()+1,pair.begin(),pair.end());\n        enter(a);\
+    \ enter(b);\n    }\n    return cycle;\n}\n}  // namespace eez::daily\n"
+  code: "#pragma once\n#include <array>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// beats(a,b)\
+    \ represents one orientation for each distinct unordered pair.\ntemplate<class\
+    \ Beats>\nstd::vector<int> tournament_hamiltonian_path(int n,Beats beats) {\n\
+    \    if (n<0) throw std::invalid_argument(\"negative tournament size\");\n   \
+    \ std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v) {\n\
+    \        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n         \
+    \   const auto mid=lo+(hi-lo)/2;\n            if (beats(path[mid],v)) lo=mid+1;\
+    \ else hi=mid;\n        }\n        path.insert(path.begin()+lo,v);\n    }\n  \
+    \  return path;\n}\n\ntemplate<class Beats>\nstd::optional<std::vector<int>> tournament_hamiltonian_cycle(int\
+    \ n,Beats beats) {\n    const auto path=tournament_hamiltonian_path(n,[&](int\
+    \ a,int b){return beats(a,b);});\n    if (n<3) return std::nullopt;\n    int end=n-1;\n\
+    \    while (end>=2 && !beats(path[end],path.front())) --end;\n    if (end<2) return\
+    \ std::nullopt;\n    std::vector<int> cycle(path.begin(),path.begin()+end+1),incoming(n);\n\
+    \    std::vector<bool> inside(n);\n    for (int v:cycle) inside[v]=true;\n   \
+    \ for (int v=0;v<n;++v) if (!inside[v])\n        for (int u:cycle) incoming[v]+=int(beats(u,v));\n\
+    \    auto enter=[&](int u) {\n        inside[u]=true;\n        for (int v=0;v<n;++v)\
+    \ if (!inside[v]) incoming[v]+=int(beats(u,v));\n    };\n    while (cycle.size()<path.size())\
+    \ {\n        const auto len=cycle.size();\n        int mixed=-1;\n        std::vector<int>\
+    \ above,below;\n        for (int v=0;v<n;++v) if (!inside[v]) {\n            if\
+    \ (!incoming[v]) above.push_back(v);\n            else if (static_cast<std::size_t>(incoming[v])==len)\
+    \ below.push_back(v);\n            else { mixed=v; break; }\n        }\n     \
+    \   if (mixed!=-1) {\n            for (std::size_t i=0;i<len;++i) if (beats(cycle[i],mixed)\
+    \ && beats(mixed,cycle[(i+1)%len])) {\n                cycle.insert(cycle.begin()+i+1,mixed);\
+    \ enter(mixed); break;\n            }\n            continue;\n        }\n    \
+    \    int a=-1,b=-1;\n        for (int x:below) {\n            for (int y:above)\
+    \ if (beats(x,y)) { a=x;b=y; break; }\n            if (a!=-1) break;\n       \
+    \ }\n        if (a==-1) return std::nullopt;\n        const std::array pair{a,b};\n\
+    \        cycle.insert(cycle.begin()+1,pair.begin(),pair.end());\n        enter(a);\
+    \ enter(b);\n    }\n    return cycle;\n}\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/TournamentHamiltonian.hpp
+  requiredBy:
+  - tests/daily_graph_games_and_forests.cpp
+  timestamp: '2026-12-19 02:18:32+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/graph/TournamentHamiltonian.hpp
+layout: document
+title: "\u30C8\u30FC\u30CA\u30E1\u30F3\u30C8\u306E\u30CF\u30DF\u30EB\u30C8\u30F3\u8DEF\
+  \u30FB\u9589\u8DEF"
+---
+
+異なる各二頂点間にちょうど一方向の辺を持つトーナメントに対し、全頂点を一度ずつ通る有向路や閉路を求める。
+
+辺の向きは `beats(a,b)` が真のとき $a$ から $b$。比較関数のトーナメント条件は入力側で保証する。頂点数 2 以下に閉路はない。
+
+## 問題例
+
+総当たり戦の勝敗表に対し、隣同士で前の選手が後ろの選手に勝つ並びと、最後の選手も最初に勝つ環状順序を求める。
+
+## API
+
+- `tournament_hamiltonian_path(n, beats)`: 常に存在する有向路を頂点列で返す。
+- `tournament_hamiltonian_cycle(n, beats)`: 存在時には最後から最初にも辺がある頂点列を、存在しない場合は `nullopt` を返す。
+
+## 計算量
+
+経路の時間は配列挿入込みで $O(N^2)$、辺の向きの照会は $O(N\log(N+2))$。閉路の時間は最悪 $O(N^3)$、領域はともに $O(N)$。小さな閉路に外側の頂点を一個または二個ずつ挿入する。
+
+```cpp
+#include "daily/graph/TournamentHamiltonian.hpp"
+int main() {
+    auto beats=[](int a,int b){return (a+1)%3==b;};
+    auto c=eez::daily::tournament_hamiltonian_cycle(3,beats);
+    return !(c && c->size()==3 && beats(c->back(),c->front()));
+}
+```

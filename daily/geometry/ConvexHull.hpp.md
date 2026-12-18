@@ -9,11 +9,20 @@ data:
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
   - icon: ':warning:'
+    path: tests/daily_convex_and_boundary.cpp
+    title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
   - icon: ':warning:'
+    path: tests/daily_geometry_checks.cpp
+    title: tests/daily_geometry_checks.cpp
+  - icon: ':warning:'
     path: tests/daily_geometry_metrics.cpp
     title: tests/daily_geometry_metrics.cpp
+  - icon: ':warning:'
+    path: tests/daily_polygon_algorithms.cpp
+    title: tests/daily_polygon_algorithms.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
@@ -80,9 +89,12 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexHull.hpp
   requiredBy:
-  - daily/geometry/PointSetDiameter.hpp
-  - tests/daily_geometry_metrics.cpp
+  - tests/daily_convex_and_boundary.cpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_geometry_checks.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - daily/geometry/PointSetDiameter.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

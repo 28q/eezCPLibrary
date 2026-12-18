@@ -3,8 +3,21 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/ShortestPathCriticality.hpp
+    title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
+  - icon: ':warning:'
+    path: daily/graph/ShortestWalkCount.hpp
+    title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
+      \u5224\u5B9A"
+  - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_batch_and_dynamic.cpp
+    title: tests/daily_graph_batch_and_dynamic.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_constrained_spanning.cpp
+    title: tests/daily_graph_constrained_spanning.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
@@ -105,7 +118,11 @@ data:
   isVerificationFile: false
   path: daily/graph/ShortestPath.hpp
   requiredBy:
+  - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_directed_core.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/ShortestWalkCount.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

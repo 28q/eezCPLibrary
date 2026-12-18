@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/AdjacentSwapStringDistance.hpp
+    title: "\u91CD\u8907\u8981\u7D20\u304C\u3042\u308B\u5217\u306E\u96A3\u63A5\u4EA4\
+      \u63DB\u8DDD\u96E2"
+  - icon: ':warning:'
+    path: tests/daily_adjacent_swap_string_distance.cpp
+    title: tests/daily_adjacent_swap_string_distance.cpp
+  - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
   _extendedVerifiedWith: []
@@ -63,6 +70,8 @@ data:
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
   - tests/daily_sequence.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - daily/string/AdjacentSwapStringDistance.hpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

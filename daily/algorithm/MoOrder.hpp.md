@@ -6,6 +6,13 @@ data:
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
+    path: daily/data-structure/OfflineRangeMinGap.hpp
+    title: "\u533A\u9593\u5185\u306E\u4E8C\u8981\u7D20\u306E\u6700\u5C0F\u5DEE\u3068\
+      \u4F4D\u7F6E"
+  - icon: ':warning:'
+    path: tests/daily_allocation_and_retro.cpp
+    title: tests/daily_allocation_and_retro.cpp
+  - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
   - icon: ':warning:'
@@ -63,9 +70,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
-  - daily/algorithm/OfflineRangeInversions.hpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/daily_allocation_and_retro.cpp
   - tests/daily_partition_and_order.cpp
+  - daily/data-structure/OfflineRangeMinGap.hpp
+  - daily/algorithm/OfflineRangeInversions.hpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

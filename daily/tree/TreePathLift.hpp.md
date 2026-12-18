@@ -3,15 +3,51 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/GomoryHuTree.hpp
+    title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
+      \u30AB\u30C3\u30C8"
+  - icon: ':x:'
+    path: daily/tree/OfflineTreePathMo.hpp
+    title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
+      \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
+  - icon: ':warning:'
+    path: daily/tree/TreePathIntersection.hpp
+    title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
+  - icon: ':x:'
+    path: daily/tree/TreePathOrderStatistics.hpp
+    title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
+  - icon: ':warning:'
+    path: daily/tree/TreeRadiusCover.hpp
+    title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
+      \u4E2D\u5FC3"
+  - icon: ':warning:'
+    path: tests/daily_graph_cuts_paths_cycles.cpp
+    title: tests/daily_graph_cuts_paths_cycles.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_games_and_forests.cpp
+    title: tests/daily_graph_games_and_forests.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_resilience_and_cover.cpp
+    title: tests/daily_graph_resilience_and_cover.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_witnesses.cpp
+    title: tests/daily_graph_witnesses.cpp
+  - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
+    title: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
+    title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/28q/eezCPLibrary
@@ -135,11 +171,22 @@ data:
   isVerificationFile: false
   path: daily/tree/TreePathLift.hpp
   requiredBy:
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/daily_graph_games_and_forests.cpp
   - tests/daily_structured_graph.cpp
+  - daily/tree/TreeRadiusCover.hpp
+  - daily/tree/OfflineTreePathMo.hpp
+  - daily/tree/TreePathOrderStatistics.hpp
+  - daily/tree/TreePathIntersection.hpp
+  - daily/graph/GomoryHuTree.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
+  - verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
+  - verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
 documentation_of: daily/tree/TreePathLift.hpp
 layout: document
 title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\u30C0\

@@ -1,0 +1,146 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_graph_games_and_forests.cpp
+    title: tests/daily_graph_games_and_forests.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/tree/AncestorClosedKnapsack.hpp\"\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct PrerequisiteItem { int parent; std::size_t weight; std::int64_t value;\
+    \ };\nstruct PrerequisiteSelection {\n    std::size_t weight;\n    std::int64_t\
+    \ value;\n    std::vector<int> vertices;\n};\n\nclass AncestorClosedKnapsack {\n\
+    \    using Size=std::size_t;\n    using Val=std::int64_t;\n    Size width_;\n\
+    \    std::vector<PrerequisiteItem> item_;\n    std::vector<int> order_;\n    std::vector<Size>\
+    \ after_;\n    std::vector<std::optional<Val>> dp_;\n\n    static Val add(Val\
+    \ a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b) ||\n  \
+    \          (b<0 && a<std::numeric_limits<Val>::min()-b))\n            throw std::overflow_error(\"\
+    prerequisite value sum\");\n        return a+b;\n    }\n    auto& at(Size row,Size\
+    \ w) { return dp_[row*width_+w]; }\n    const auto& at(Size row,Size w) const\
+    \ { return dp_[row*width_+w]; }\n    void check(Size w) const { if (w>=width_)\
+    \ throw std::out_of_range(\"prerequisite capacity\"); }\n\npublic:\n    AncestorClosedKnapsack(std::span<const\
+    \ PrerequisiteItem> items,Size capacity)\n        :width_(capacity+1),item_(items.begin(),items.end())\
+    \ {\n        if (!width_ || items.size()>static_cast<Size>(std::numeric_limits<int>::max())\
+    \ ||\n            items.size()+1>dp_.max_size()/width_) throw std::length_error(\"\
+    prerequisite table size\");\n        const int n=static_cast<int>(items.size());\n\
+    \        std::vector<std::vector<int>> child(n);\n        std::vector<int> roots;\n\
+    \        for (int v=0;v<n;++v) {\n            const int p=items[v].parent;\n \
+    \           if (p< -1 || p>=n) throw std::out_of_range(\"prerequisite parent\"\
+    );\n            if (p==-1) roots.push_back(v); else child[p].push_back(v);\n \
+    \       }\n        struct Frame { int v; Size i,row; };\n        std::vector<Frame>\
+    \ stack;\n        auto push=[&](int v) {\n            stack.push_back({v,0,order_.size()});\n\
+    \            order_.push_back(v); after_.push_back(0);\n        };\n        for\
+    \ (int r:roots) {\n            push(r);\n            while (!stack.empty()) {\n\
+    \                auto& x=stack.back();\n                if (x.i==child[x.v].size())\
+    \ { after_[x.row]=order_.size(); stack.pop_back(); }\n                else push(child[x.v][x.i++]);\n\
+    \            }\n        }\n        if (order_.size()!=items.size()) throw std::invalid_argument(\"\
+    cyclic prerequisites\");\n        dp_.resize((order_.size()+1)*width_);\n    \
+    \    at(order_.size(),0)=0;\n        for (Size i=order_.size();i-->0;) {\n   \
+    \         const auto [p,w,v]=item_[order_[i]]; (void)p;\n            for (Size\
+    \ j=0;j<width_;++j) {\n                auto& dst=at(i,j);\n                dst=at(after_[i],j);\n\
+    \                if (j>=w && at(i+1,j-w)) {\n                    const Val take=add(v,*at(i+1,j-w));\n\
+    \                    if (!dst || take>*dst) dst=take;\n                }\n   \
+    \         }\n        }\n    }\n    std::optional<Val> exact_value(Size weight)\
+    \ const { check(weight); return at(0,weight); }\n    std::optional<PrerequisiteSelection>\
+    \ exact(Size weight) const {\n        const auto opt=exact_value(weight);\n  \
+    \      if (!opt) return std::nullopt;\n        PrerequisiteSelection out{weight,*opt,{}};\n\
+    \        for (Size i=0;i<order_.size();) {\n            if (at(after_[i],weight)==at(i,weight))\
+    \ i=after_[i];\n            else { out.vertices.push_back(order_[i]); weight-=item_[order_[i]].weight;\
+    \ ++i; }\n        }\n        return out;\n    }\n    PrerequisiteSelection best_at_most(Size\
+    \ capacity) const {\n        check(capacity);\n        Size best=0;\n        for\
+    \ (Size w=1;w<=capacity;++w)\n            if (at(0,w) && *at(0,w)>*at(0,best))\
+    \ best=w;\n        return *exact(best);\n    }\n};\n}  // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct PrerequisiteItem { int parent;\
+    \ std::size_t weight; std::int64_t value; };\nstruct PrerequisiteSelection {\n\
+    \    std::size_t weight;\n    std::int64_t value;\n    std::vector<int> vertices;\n\
+    };\n\nclass AncestorClosedKnapsack {\n    using Size=std::size_t;\n    using Val=std::int64_t;\n\
+    \    Size width_;\n    std::vector<PrerequisiteItem> item_;\n    std::vector<int>\
+    \ order_;\n    std::vector<Size> after_;\n    std::vector<std::optional<Val>>\
+    \ dp_;\n\n    static Val add(Val a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b)\
+    \ ||\n            (b<0 && a<std::numeric_limits<Val>::min()-b))\n            throw\
+    \ std::overflow_error(\"prerequisite value sum\");\n        return a+b;\n    }\n\
+    \    auto& at(Size row,Size w) { return dp_[row*width_+w]; }\n    const auto&\
+    \ at(Size row,Size w) const { return dp_[row*width_+w]; }\n    void check(Size\
+    \ w) const { if (w>=width_) throw std::out_of_range(\"prerequisite capacity\"\
+    ); }\n\npublic:\n    AncestorClosedKnapsack(std::span<const PrerequisiteItem>\
+    \ items,Size capacity)\n        :width_(capacity+1),item_(items.begin(),items.end())\
+    \ {\n        if (!width_ || items.size()>static_cast<Size>(std::numeric_limits<int>::max())\
+    \ ||\n            items.size()+1>dp_.max_size()/width_) throw std::length_error(\"\
+    prerequisite table size\");\n        const int n=static_cast<int>(items.size());\n\
+    \        std::vector<std::vector<int>> child(n);\n        std::vector<int> roots;\n\
+    \        for (int v=0;v<n;++v) {\n            const int p=items[v].parent;\n \
+    \           if (p< -1 || p>=n) throw std::out_of_range(\"prerequisite parent\"\
+    );\n            if (p==-1) roots.push_back(v); else child[p].push_back(v);\n \
+    \       }\n        struct Frame { int v; Size i,row; };\n        std::vector<Frame>\
+    \ stack;\n        auto push=[&](int v) {\n            stack.push_back({v,0,order_.size()});\n\
+    \            order_.push_back(v); after_.push_back(0);\n        };\n        for\
+    \ (int r:roots) {\n            push(r);\n            while (!stack.empty()) {\n\
+    \                auto& x=stack.back();\n                if (x.i==child[x.v].size())\
+    \ { after_[x.row]=order_.size(); stack.pop_back(); }\n                else push(child[x.v][x.i++]);\n\
+    \            }\n        }\n        if (order_.size()!=items.size()) throw std::invalid_argument(\"\
+    cyclic prerequisites\");\n        dp_.resize((order_.size()+1)*width_);\n    \
+    \    at(order_.size(),0)=0;\n        for (Size i=order_.size();i-->0;) {\n   \
+    \         const auto [p,w,v]=item_[order_[i]]; (void)p;\n            for (Size\
+    \ j=0;j<width_;++j) {\n                auto& dst=at(i,j);\n                dst=at(after_[i],j);\n\
+    \                if (j>=w && at(i+1,j-w)) {\n                    const Val take=add(v,*at(i+1,j-w));\n\
+    \                    if (!dst || take>*dst) dst=take;\n                }\n   \
+    \         }\n        }\n    }\n    std::optional<Val> exact_value(Size weight)\
+    \ const { check(weight); return at(0,weight); }\n    std::optional<PrerequisiteSelection>\
+    \ exact(Size weight) const {\n        const auto opt=exact_value(weight);\n  \
+    \      if (!opt) return std::nullopt;\n        PrerequisiteSelection out{weight,*opt,{}};\n\
+    \        for (Size i=0;i<order_.size();) {\n            if (at(after_[i],weight)==at(i,weight))\
+    \ i=after_[i];\n            else { out.vertices.push_back(order_[i]); weight-=item_[order_[i]].weight;\
+    \ ++i; }\n        }\n        return out;\n    }\n    PrerequisiteSelection best_at_most(Size\
+    \ capacity) const {\n        check(capacity);\n        Size best=0;\n        for\
+    \ (Size w=1;w<=capacity;++w)\n            if (at(0,w) && *at(0,w)>*at(0,best))\
+    \ best=w;\n        return *exact(best);\n    }\n};\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/tree/AncestorClosedKnapsack.hpp
+  requiredBy:
+  - tests/daily_graph_games_and_forests.cpp
+  timestamp: '2026-12-19 02:18:32+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/tree/AncestorClosedKnapsack.hpp
+layout: document
+title: "\u7956\u5148\u9078\u629E\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\u30C3\
+  \u30AF"
+---
+
+親のある品物はその親を同時に選ぶという制約の下で、指定の総重さに対する最大価値と選んだ品物を求める。
+
+前提のグラフは根付き森。重さは非負整数、価値は負でもよい。全ての品物は高々一度選択する。価値の中間和が符号付き64ビットを超える場合は例外。
+
+## 問題例
+
+機能には親となる前提機能がある。開発工数予算の下で価値を最大にする機能集合を求める。
+
+## API
+
+`AncestorClosedKnapsack(items, capacity)` に `PrerequisiteItem{parent,weight,value}` の列を渡す。根の親は `-1`。
+- `exact_value(weight)`: ちょうど指定の重さでの最大価値。
+- `exact(weight)`: 同じ最適値と、選択した入力品物番号。到達不能なら `nullopt`。
+- `best_at_most(capacity)`: 予算以下の最適解。空集合を許す。
+
+## 計算量
+
+品物数 $N$、構築時の容量上限 $W$ として、時間・領域 $O((N+1)(W+1))$。価値のみの照会は $O(1)$、復元は $O(N)$、容量以下の最適解は $O(N+W)$。前順走査で、選ばない頂点の子孫を一度に飛ばす。
+
+```cpp
+#include "daily/tree/AncestorClosedKnapsack.hpp"
+int main() {
+    std::vector<eez::daily::PrerequisiteItem> items={ {-1,2,1},{0,1,8},{-1,2,5} };
+    eez::daily::AncestorClosedKnapsack dp(items,3);
+    return !(dp.exact_value(3)==9 && dp.best_at_most(2).value==5);
+}
+```

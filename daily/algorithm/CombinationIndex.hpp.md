@@ -1,0 +1,101 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_polynomial_and_count_indices.cpp
+    title: tests/daily_polynomial_and_count_indices.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/algorithm/CombinationIndex.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ninline std::optional<std::uint64_t> bounded_binomial_count(\n\
+    \    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
+    \ {\n    using U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
+    \    k=std::min(k,n-k);\n    U v=1;\n    for(U i=1;i<=k;++i){\n        const U\
+    \ top=n-k+i,g=std::gcd(top,i);\n        // After common factors are removed, validity\
+    \ of the binomial recurrence\n        // implies that i/g divides the previous\
+    \ coefficient exactly.\n        v/=i/g;\n        if(v>cap/(top/g))return std::nullopt;\n\
+    \        v*=top/g;\n    }\n    return v;\n}\n\ninline std::optional<std::uint64_t>\
+    \ colex_combination_rank(\n    std::uint64_t n,std::span<const std::uint64_t>\
+    \ a) {\n    using U=std::uint64_t;\n    U rank=0;\n    bool overflow=false;\n\
+    \    for(std::size_t i=0;i<a.size();++i){\n        if(a[i]>=n||(i&&a[i-1]>=a[i]))throw\
+    \ std::invalid_argument(\"combination must be sorted and distinct\");\n      \
+    \  if(overflow)continue;\n        const auto term=bounded_binomial_count(a[i],i+1,std::numeric_limits<U>::max()-rank);\n\
+    \        if(!term)overflow=true;\n        else rank+=*term;\n    }\n    return\
+    \ overflow?std::nullopt:std::optional<U>(rank);\n}\ninline std::optional<std::vector<std::uint64_t>>\
+    \ colex_combination_unrank(\n    std::uint64_t n,std::uint64_t k,std::uint64_t\
+    \ rank) {\n    using U=std::uint64_t;\n    if(bounded_binomial_count(n,k,rank))return\
+    \ std::nullopt;\n    if(k>std::vector<U>().max_size())throw std::length_error(\"\
+    combination output too large\");\n    std::vector<U> ans(static_cast<std::size_t>(k));\n\
+    \    for(U i=k;i>0;--i){\n        U l=i-1,r=n-1;\n        while(l<r){\n      \
+    \      const U mid=l+(r-l+1)/2;\n            if(bounded_binomial_count(mid,i,rank))l=mid;\n\
+    \            else r=mid-1;\n        }\n        rank-=*bounded_binomial_count(l,i,rank);\n\
+    \        ans[i-1]=l;\n        n=l;\n    }\n    return ans;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ninline std::optional<std::uint64_t>\
+    \ bounded_binomial_count(\n    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
+    \ {\n    using U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
+    \    k=std::min(k,n-k);\n    U v=1;\n    for(U i=1;i<=k;++i){\n        const U\
+    \ top=n-k+i,g=std::gcd(top,i);\n        // After common factors are removed, validity\
+    \ of the binomial recurrence\n        // implies that i/g divides the previous\
+    \ coefficient exactly.\n        v/=i/g;\n        if(v>cap/(top/g))return std::nullopt;\n\
+    \        v*=top/g;\n    }\n    return v;\n}\n\ninline std::optional<std::uint64_t>\
+    \ colex_combination_rank(\n    std::uint64_t n,std::span<const std::uint64_t>\
+    \ a) {\n    using U=std::uint64_t;\n    U rank=0;\n    bool overflow=false;\n\
+    \    for(std::size_t i=0;i<a.size();++i){\n        if(a[i]>=n||(i&&a[i-1]>=a[i]))throw\
+    \ std::invalid_argument(\"combination must be sorted and distinct\");\n      \
+    \  if(overflow)continue;\n        const auto term=bounded_binomial_count(a[i],i+1,std::numeric_limits<U>::max()-rank);\n\
+    \        if(!term)overflow=true;\n        else rank+=*term;\n    }\n    return\
+    \ overflow?std::nullopt:std::optional<U>(rank);\n}\ninline std::optional<std::vector<std::uint64_t>>\
+    \ colex_combination_unrank(\n    std::uint64_t n,std::uint64_t k,std::uint64_t\
+    \ rank) {\n    using U=std::uint64_t;\n    if(bounded_binomial_count(n,k,rank))return\
+    \ std::nullopt;\n    if(k>std::vector<U>().max_size())throw std::length_error(\"\
+    combination output too large\");\n    std::vector<U> ans(static_cast<std::size_t>(k));\n\
+    \    for(U i=k;i>0;--i){\n        U l=i-1,r=n-1;\n        while(l<r){\n      \
+    \      const U mid=l+(r-l+1)/2;\n            if(bounded_binomial_count(mid,i,rank))l=mid;\n\
+    \            else r=mid-1;\n        }\n        rank-=*bounded_binomial_count(l,i,rank);\n\
+    \        ans[i-1]=l;\n        n=l;\n    }\n    return ans;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/algorithm/CombinationIndex.hpp
+  requiredBy:
+  - tests/daily_polynomial_and_count_indices.cpp
+  timestamp: '2026-12-19 02:18:32+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/CombinationIndex.hpp
+layout: document
+title: "\u56FA\u5B9A\u500B\u6570\u306E\u7D44\u5408\u305B\u306E\u9806\u4F4D\u3068\u9006\
+  \u5F15\u304D"
+---
+
+$0,\dots,N-1$ から $K$ 個を重複なく選ぶ組合せに対して、同じ個数の組合せ内での順位と逆引きを求める。
+
+## API
+
+- `bounded_binomial_count(n,k,cap)`：$\binom nk$ が `cap` 以下ならその値、超過なら `std::nullopt`。$k>n$ は0。
+- `colex_combination_rank(n,a)`：組合せ $a$ を昇順の配列で受け取る。最大の異なる要素で比較する colex 順の0始まり順位を返す。64ビット超過は `std::nullopt`。
+- `colex_combination_unrank(n,k,rank)`：指定順位の組合せを返す。組合せの総数が64ビットを超えても順位が収まればよい。
+
+## 計算量
+
+二項係数は $O(\min(K,N-K))$ 回以下の最大公約数で計算する。順位は $K$ 回の二項係数、逆引きは $O(K\log(N+1))$ 回の二項係数を使う。逆引きの出力領域は $O(K)$。
+
+~~~cpp
+#include "daily/algorithm/CombinationIndex.hpp"
+#include <cassert>
+int main() {
+    const std::vector<std::uint64_t> a{1,3,5};
+    const auto k=eez::daily::colex_combination_rank(7,a);
+    assert(k && *k==14 && eez::daily::colex_combination_unrank(7,3,*k)==a);
+}
+~~~

@@ -7,8 +7,14 @@ data:
       \u8DEF"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/PosetChainDecomposition.hpp
+    title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
+  - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -102,7 +108,9 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGReachability.hpp
   requiredBy:
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_constructive_graph.cpp
+  - daily/graph/PosetChainDecomposition.hpp
   timestamp: '2026-12-19 00:41:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

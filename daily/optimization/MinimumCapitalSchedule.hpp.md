@@ -1,0 +1,72 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_geometric_and_sequence_optimization.cpp
+    title: tests/daily_geometric_and_sequence_optimization.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/optimization/MinimumCapitalSchedule.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct CapitalTransaction { std::uint64_t payment, cashback;\
+    \ };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n    std::vector<std::size_t>\
+    \ order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n    std::span<const\
+    \ CapitalTransaction> transactions) {\n    using U = std::uint64_t;\n    U payments=0;\n\
+    \    for (auto t:transactions) {\n        if (t.payment>std::numeric_limits<U>::max()-payments)\n\
+    \            throw std::overflow_error(\"transaction payment sum\");\n       \
+    \ payments+=t.payment;\n    }\n    MinimumCapitalResult result{0,std::vector<std::size_t>(transactions.size())};\n\
+    \    std::iota(result.order.begin(),result.order.end(),std::size_t{0});\n    std::sort(result.order.begin(),result.order.end(),[&](auto\
+    \ i,auto j){\n        const auto a=transactions[i],b=transactions[j];\n      \
+    \  const bool gain=a.payment<=a.cashback, gain_b=b.payment<=b.cashback;\n    \
+    \    if (gain!=gain_b) return gain;\n        const U x=gain?a.payment:a.cashback,\
+    \ y=gain?b.payment:b.cashback;\n        if (x==y) return i<j;\n        return\
+    \ gain?x<y:x>y;\n    });\n    for (auto i=result.order.size();i--;) {\n      \
+    \  const auto t=transactions[result.order[i]];\n        result.capital=t.payment+(result.capital>t.cashback?result.capital-t.cashback:0);\n\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct CapitalTransaction { std::uint64_t\
+    \ payment, cashback; };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n\
+    \    std::vector<std::size_t> order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n\
+    \    std::span<const CapitalTransaction> transactions) {\n    using U = std::uint64_t;\n\
+    \    U payments=0;\n    for (auto t:transactions) {\n        if (t.payment>std::numeric_limits<U>::max()-payments)\n\
+    \            throw std::overflow_error(\"transaction payment sum\");\n       \
+    \ payments+=t.payment;\n    }\n    MinimumCapitalResult result{0,std::vector<std::size_t>(transactions.size())};\n\
+    \    std::iota(result.order.begin(),result.order.end(),std::size_t{0});\n    std::sort(result.order.begin(),result.order.end(),[&](auto\
+    \ i,auto j){\n        const auto a=transactions[i],b=transactions[j];\n      \
+    \  const bool gain=a.payment<=a.cashback, gain_b=b.payment<=b.cashback;\n    \
+    \    if (gain!=gain_b) return gain;\n        const U x=gain?a.payment:a.cashback,\
+    \ y=gain?b.payment:b.cashback;\n        if (x==y) return i<j;\n        return\
+    \ gain?x<y:x>y;\n    });\n    for (auto i=result.order.size();i--;) {\n      \
+    \  const auto t=transactions[result.order[i]];\n        result.capital=t.payment+(result.capital>t.cashback?result.capital-t.cashback:0);\n\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/optimization/MinimumCapitalSchedule.hpp
+  requiredBy:
+  - tests/daily_geometric_and_sequence_optimization.cpp
+  timestamp: '2026-12-19 02:03:33+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/optimization/MinimumCapitalSchedule.hpp
+layout: document
+title: "\u53D6\u5F15\u3092\u5B8C\u9042\u3059\u308B\u305F\u3081\u306E\u6700\u5C0F\u521D\
+  \u671F\u8CC7\u91D1"
+---
+
+各取引での先払い額と、その直後に得る還元額が与えられる。全取引を並べ替え、途中で残高が負にならないために必要な初期資金を最小にする。
+
+## API
+
+- `minimum_capital_schedule(transactions)`：各取引は `CapitalTransaction{payment,cashback}`。最小初期資金 `capital` と元の取引番号の実行順 `order` を返す。
+
+## 制約（適用条件）
+
+- 先払い額・還元額・全先払い額の合計は符号なし64ビット。還元額の合計に上限は置かない。
+- 残高が減らない取引を先払い額の昇順、その後に残高が減る取引を還元額の降順で実施する。取引数 $N$ に対し時間 $O(N\log(N+1))$、領域 $O(N)$。

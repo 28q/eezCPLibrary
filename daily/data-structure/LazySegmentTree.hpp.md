@@ -7,8 +7,29 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/data-structure/MaxSubarrayTree.hpp
+    title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
+      \u90E8\u5206\u5217\u548C"
+  - icon: ':warning:'
+    path: daily/dp/MinDistinctWeightPartition.hpp
+    title: "\u7570\u306A\u308B\u7A2E\u985E\u306E\u91CD\u307F\u548C\u3092\u6700\u5C0F\
+      \u306B\u3059\u308B\u533A\u9593\u5206\u5272"
+  - icon: ':warning:'
+    path: daily/dp/MinSumOfSegmentMaxima.hpp
+    title: "\u5404\u30D6\u30ED\u30C3\u30AF\u306E\u6700\u5927\u5024\u306E\u548C\u304C\
+      \u6700\u5C0F\u3068\u306A\u308B\u533A\u9593\u5206\u5272"
+  - icon: ':warning:'
+    path: tests/daily_cyclic_and_interval_dp.cpp
+    title: tests/daily_cyclic_and_interval_dp.cpp
+  - icon: ':warning:'
+    path: tests/daily_profiles_and_bounded_partitions.cpp
+    title: tests/daily_profiles_and_bounded_partitions.cpp
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/daily_version_bits_and_intervals.cpp
+    title: tests/daily_version_bits_and_intervals.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -201,7 +222,13 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
+  - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

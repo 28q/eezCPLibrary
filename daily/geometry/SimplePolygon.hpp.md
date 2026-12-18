@@ -10,11 +10,35 @@ data:
     title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
       \u70B9\u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/geometry/MonotonePolygonIndex.hpp
+    title: "x\u5358\u8ABF\u306A\u51F9\u591A\u89D2\u5F62\u306E\u70B9\u5305\u542B\u3092\
+      \u4E8C\u5206\u63A2\u7D22"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonClosestPair.hpp
+    title: "2\u3064\u306E\u591A\u89D2\u5F62\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u6700\
+      \u8FD1\u70B9\u5BFE"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonTriangulation.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u4E09\u89D2\u5F62\u5206\u5272"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonVisibilityPath.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u3092\u901A\u308B2\u70B9\
+      \u9593\u6700\u77ED\u8DEF"
+  - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
   - icon: ':warning:'
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp
+  - icon: ':warning:'
+    path: tests/daily_polygon_algorithms.cpp
+    title: tests/daily_polygon_algorithms.cpp
+  - icon: ':warning:'
+    path: tests/daily_regions_and_alignment.cpp
+    title: tests/daily_regions_and_alignment.cpp
+  - icon: ':warning:'
+    path: tests/daily_solid_and_visibility.cpp
+    title: tests/daily_solid_and_visibility.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -81,9 +105,16 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
-  - daily/geometry/LatticePolygon.hpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_regions_and_alignment.cpp
   - tests/daily_grid_and_lattice.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/PolygonTriangulation.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -1,0 +1,120 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_allocation_and_retro.cpp
+    title: tests/daily_allocation_and_retro.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/data-structure/PersistentMeldableHeap.hpp\"\n// eez\
+    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include\
+    \ <functional>\n#include <limits>\n#include <memory>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,class\
+    \ Compare=std::less<T>>\nclass PersistentMeldableHeap {\n    using ID=std::size_t;\n\
+    \    struct Node { T value; ID left=0,right=0; unsigned rank=1; };\n    struct\
+    \ Arena {\n        Compare cmp;\n        std::vector<Node> nodes;\n        explicit\
+    \ Arena(Compare c):cmp(std::move(c)) {}\n        unsigned rank(ID id) const {\
+    \ return id?get(id).rank:0; }\n        const Node& get(ID id) const { return nodes[id-1];\
+    \ }\n        ID add(Node n) { nodes.push_back(std::move(n)); return nodes.size();\
+    \ }\n        ID join(ID a,ID b) {\n            if (!a || !b) return a?a:b;\n \
+    \           if (cmp(get(b).value,get(a).value)) std::swap(a,b);\n            auto\
+    \ copy=get(a);\n            copy.right=join(copy.right,b);\n            if (rank(copy.left)<rank(copy.right))\
+    \ std::swap(copy.left,copy.right);\n            copy.rank=rank(copy.right)+1;\n\
+    \            return add(std::move(copy));\n        }\n    };\n    std::shared_ptr<Arena>\
+    \ arena_;\n    ID root_=0;\n    std::size_t size_=0;\n    PersistentMeldableHeap(std::shared_ptr<Arena>\
+    \ a,ID root,std::size_t n)\n        :arena_(std::move(a)),root_(root),size_(n)\
+    \ {}\npublic:\n    explicit PersistentMeldableHeap(Compare cmp=Compare{}):arena_(std::make_shared<Arena>(std::move(cmp)))\
+    \ {}\n    bool empty() const { return !size_; }\n    std::size_t size() const\
+    \ { return size_; }\n    std::size_t allocated_nodes() const { return arena_->nodes.size();\
+    \ }\n    PersistentMeldableHeap empty_version() const { return PersistentMeldableHeap(arena_,0,0);\
+    \ }\n    T top() const {\n        if (empty()) throw std::out_of_range(\"empty\
+    \ heap\");\n        return arena_->get(root_).value;\n    }\n    PersistentMeldableHeap\
+    \ push(const T& value) const {\n        if (size_==std::numeric_limits<std::size_t>::max())\
+    \ throw std::overflow_error(\"heap size\");\n        auto p=arena_->add(Node{value});\n\
+    \        return PersistentMeldableHeap(arena_,arena_->join(root_,p),size_+1);\n\
+    \    }\n    PersistentMeldableHeap pop() const {\n        if (empty()) throw std::out_of_range(\"\
+    empty heap\");\n        const auto left=arena_->get(root_).left,right=arena_->get(root_).right;\n\
+    \        return PersistentMeldableHeap(arena_,arena_->join(left,right),size_-1);\n\
+    \    }\n    // Multiset sum, even when two branches share physical nodes.\n  \
+    \  PersistentMeldableHeap meld(const PersistentMeldableHeap& other) const {\n\
+    \        if (arena_!=other.arena_) throw std::invalid_argument(\"different heap\
+    \ arenas\");\n        if (other.size_>std::numeric_limits<std::size_t>::max()-size_)\
+    \ throw std::overflow_error(\"heap size\");\n        return PersistentMeldableHeap(arena_,arena_->join(root_,other.root_),size_+other.size_);\n\
+    \    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <memory>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class T,class Compare=std::less<T>>\nclass PersistentMeldableHeap {\n\
+    \    using ID=std::size_t;\n    struct Node { T value; ID left=0,right=0; unsigned\
+    \ rank=1; };\n    struct Arena {\n        Compare cmp;\n        std::vector<Node>\
+    \ nodes;\n        explicit Arena(Compare c):cmp(std::move(c)) {}\n        unsigned\
+    \ rank(ID id) const { return id?get(id).rank:0; }\n        const Node& get(ID\
+    \ id) const { return nodes[id-1]; }\n        ID add(Node n) { nodes.push_back(std::move(n));\
+    \ return nodes.size(); }\n        ID join(ID a,ID b) {\n            if (!a ||\
+    \ !b) return a?a:b;\n            if (cmp(get(b).value,get(a).value)) std::swap(a,b);\n\
+    \            auto copy=get(a);\n            copy.right=join(copy.right,b);\n \
+    \           if (rank(copy.left)<rank(copy.right)) std::swap(copy.left,copy.right);\n\
+    \            copy.rank=rank(copy.right)+1;\n            return add(std::move(copy));\n\
+    \        }\n    };\n    std::shared_ptr<Arena> arena_;\n    ID root_=0;\n    std::size_t\
+    \ size_=0;\n    PersistentMeldableHeap(std::shared_ptr<Arena> a,ID root,std::size_t\
+    \ n)\n        :arena_(std::move(a)),root_(root),size_(n) {}\npublic:\n    explicit\
+    \ PersistentMeldableHeap(Compare cmp=Compare{}):arena_(std::make_shared<Arena>(std::move(cmp)))\
+    \ {}\n    bool empty() const { return !size_; }\n    std::size_t size() const\
+    \ { return size_; }\n    std::size_t allocated_nodes() const { return arena_->nodes.size();\
+    \ }\n    PersistentMeldableHeap empty_version() const { return PersistentMeldableHeap(arena_,0,0);\
+    \ }\n    T top() const {\n        if (empty()) throw std::out_of_range(\"empty\
+    \ heap\");\n        return arena_->get(root_).value;\n    }\n    PersistentMeldableHeap\
+    \ push(const T& value) const {\n        if (size_==std::numeric_limits<std::size_t>::max())\
+    \ throw std::overflow_error(\"heap size\");\n        auto p=arena_->add(Node{value});\n\
+    \        return PersistentMeldableHeap(arena_,arena_->join(root_,p),size_+1);\n\
+    \    }\n    PersistentMeldableHeap pop() const {\n        if (empty()) throw std::out_of_range(\"\
+    empty heap\");\n        const auto left=arena_->get(root_).left,right=arena_->get(root_).right;\n\
+    \        return PersistentMeldableHeap(arena_,arena_->join(left,right),size_-1);\n\
+    \    }\n    // Multiset sum, even when two branches share physical nodes.\n  \
+    \  PersistentMeldableHeap meld(const PersistentMeldableHeap& other) const {\n\
+    \        if (arena_!=other.arena_) throw std::invalid_argument(\"different heap\
+    \ arenas\");\n        if (other.size_>std::numeric_limits<std::size_t>::max()-size_)\
+    \ throw std::overflow_error(\"heap size\");\n        return PersistentMeldableHeap(arena_,arena_->join(root_,other.root_),size_+other.size_);\n\
+    \    }\n};\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/data-structure/PersistentMeldableHeap.hpp
+  requiredBy:
+  - tests/daily_allocation_and_retro.cpp
+  timestamp: '2026-12-19 02:31:26+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/data-structure/PersistentMeldableHeap.hpp
+layout: document
+title: "\u5206\u5C90\u3068\u4F75\u5408\u304C\u3067\u304D\u308B\u6C38\u7D9A\u512A\u5148\
+  \u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
+---
+
+比較可能な値の優先度付きキューと、過去の版に対する追加・先頭削除・併合が与えられる。
+それぞれの操作後の版と、任意の版の先頭を求める。
+
+## API
+
+- `PersistentMeldableHeap<T,Compare>(cmp)`：新しい共有アリーナと空の版。既定は最小値優先。
+- `empty_version()`：同じアリーナの空の版。独立したキューを後で併合するなら、この空の版から別々に始める。
+- `push(x)`、`pop()`：変更後の版を返す。元の版は変えない。
+- `meld(other)`：同じアリーナの二つの版の多重集合和を表す版を返す。共通祖先由来の要素も両方の出現を残す。
+- `top()`、`size()`、`empty()`：値をコピーして取得、要素数、空判定。
+- `allocated_nodes()`：同じアリーナに累積されたノード数。
+
+過去の候補集合を保持したまま二つの DP 状態を併合するなどに使える。
+空の `top`、`pop`、異なるアリーナの併合、サイズの桁あふれは例外。
+同じアリーナへの並行した変更には対応しない。
+
+## 計算量
+
+要素数の合計を $M$ とすると、併合、追加、先頭削除の時間・追加ノード数は
+$O(1+\log(M+1))$ 償却時間（アリーナの拡張を含む）・同じ上界のノード数。
+版のコピーと照会は $O(1)$（比較・値コピー・アリーナへの値移動を定数時間とする）。
+同じアリーナの最後のハンドルを破棄したときに全構築ノードが解放される。

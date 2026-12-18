@@ -6,10 +6,28 @@ data:
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/KBestSpanningTrees.hpp
+    title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/MinimumSpanningForestCount.hpp
+    title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_graph_constrained_spanning.cpp
+    title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+    title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
@@ -85,10 +103,16 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
 documentation_of: daily/graph/KruskalForest.hpp
 layout: document

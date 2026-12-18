@@ -1,0 +1,74 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_cyclic_and_interval_dp.cpp
+    title: tests/daily_cyclic_and_interval_dp.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <map>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace eez::daily {\n\n\
+    struct MaximumModuloSubarray {\n    std::uint64_t residue;\n    std::size_t left,right;\n\
+    };\n\ninline std::optional<MaximumModuloSubarray> maximum_subarray_modulo(\n \
+    \   std::span<const std::int64_t> a,std::uint64_t modulus) {\n    using U=std::uint64_t;\n\
+    \    if(!modulus)throw std::invalid_argument(\"zero subarray modulus\");\n   \
+    \ std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n    std::optional<MaximumModuloSubarray>\
+    \ best;\n    for(std::size_t i=0;i<a.size();++i){\n        const auto value=a[i];\n\
+    \        U x=value<0?(U{0}-U(value))%modulus:U(value)%modulus;\n        if(value<0\
+    \ && x)x=modulus-x;\n        p=x>=modulus-p?x-(modulus-p):x+p;\n        const\
+    \ auto offer=[&](U residue,std::size_t l){\n            MaximumModuloSubarray\
+    \ c{residue,l,i+1};\n            if(!best || residue>best->residue ||\n      \
+    \          (residue==best->residue && std::tie(c.left,c.right)<std::tie(best->left,best->right)))\n\
+    \                best=c;\n        };\n        offer(p,0);\n        const auto\
+    \ it=prefix.upper_bound(p);\n        if(it!=prefix.end())offer(modulus-(it->first-p),it->second);\n\
+    \        prefix.try_emplace(p,i+1);\n    }\n    return best;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <map>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace\
+    \ eez::daily {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t residue;\n\
+    \    std::size_t left,right;\n};\n\ninline std::optional<MaximumModuloSubarray>\
+    \ maximum_subarray_modulo(\n    std::span<const std::int64_t> a,std::uint64_t\
+    \ modulus) {\n    using U=std::uint64_t;\n    if(!modulus)throw std::invalid_argument(\"\
+    zero subarray modulus\");\n    std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n\
+    \    std::optional<MaximumModuloSubarray> best;\n    for(std::size_t i=0;i<a.size();++i){\n\
+    \        const auto value=a[i];\n        U x=value<0?(U{0}-U(value))%modulus:U(value)%modulus;\n\
+    \        if(value<0 && x)x=modulus-x;\n        p=x>=modulus-p?x-(modulus-p):x+p;\n\
+    \        const auto offer=[&](U residue,std::size_t l){\n            MaximumModuloSubarray\
+    \ c{residue,l,i+1};\n            if(!best || residue>best->residue ||\n      \
+    \          (residue==best->residue && std::tie(c.left,c.right)<std::tie(best->left,best->right)))\n\
+    \                best=c;\n        };\n        offer(p,0);\n        const auto\
+    \ it=prefix.upper_bound(p);\n        if(it!=prefix.end())offer(modulus-(it->first-p),it->second);\n\
+    \        prefix.try_emplace(p,i+1);\n    }\n    return best;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/optimization/MaximumSubarrayModulo.hpp
+  requiredBy:
+  - tests/daily_cyclic_and_interval_dp.cpp
+  timestamp: '2026-12-19 02:31:26+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/optimization/MaximumSubarrayModulo.hpp
+layout: document
+title: "\u90E8\u5206\u914D\u5217\u548C\u306E\u5270\u4F59\u306E\u6700\u5927\u5024"
+---
+
+符号付き整数列と正の法に対して、非空部分配列の和を法で割った非負剰余が最大となる区間を求める。
+
+## API
+
+- `maximum_subarray_modulo(a,modulus)`： `residue` が最大剰余、`left,right` が半開区間。空列なら `nullopt`。
+- 最大剰余が同じときは $(l,r)$ が辞書順最小の区間。
+
+## 制約（適用条件）
+
+- 要素は符号付き64ビット、法は符号なし64ビットの正値。元の部分配列和が64ビットを超えても、剰余だけを安全に計算する。
+- 接頭辞剰余の順序付き集合で、現在値を超える最小の既出剰余を探す。列長 $N$ に対し時間 $O(N\log(N+1))$、空間 $O(N)$。
+
+検索例：部分配列和のmod最大化、負数ありの区間最適化、maximum subarray sum modulo.

@@ -3,8 +3,32 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/GrammarPatternOccurrences.hpp
+    title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
+      \u30D1\u30BF\u30FC\u30F3\u51FA\u73FE\u6570"
+  - icon: ':warning:'
+    path: daily/string/PrefixBorderIndex.hpp
+    title: "\u63A5\u982D\u8F9E\u3069\u3046\u3057\u306E\u5171\u901A\u30DC\u30FC\u30C0\
+      \u30FC\u3068\u51FA\u73FE\u56DE\u6570"
+  - icon: ':warning:'
+    path: daily/string/RunLengthPatternMatching.hpp
+    title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u306E\u307E\u307E\u30D1\
+      \u30BF\u30FC\u30F3\u3092\u7167\u5408"
+  - icon: ':warning:'
+    path: daily/string/ShortestCommonSuperstring.hpp
+    title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_grammar_and_packing.cpp
+    title: tests/daily_text_grammar_and_packing.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_structure.cpp
+    title: tests/daily_text_structure.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_toolbox.cpp
+    title: tests/daily_text_toolbox.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -48,7 +72,14 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
+  - tests/daily_text_toolbox.cpp
+  - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_text_structure.cpp
   - tests/daily_string.cpp
+  - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/RunLengthPatternMatching.hpp
+  - daily/string/PrefixBorderIndex.hpp
+  - daily/string/ShortestCommonSuperstring.hpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

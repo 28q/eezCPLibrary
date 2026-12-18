@@ -3,8 +3,26 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/SphereIntersections.hpp
+    title: "\u7403\u9762\u3068\u76F4\u7DDA\u30FB\u5E73\u9762\u30FB\u5225\u306E\u7403\
+      \u9762\u306E\u4EA4\u5DEE"
+  - icon: ':warning:'
+    path: daily/geometry/SphericalArcs.hpp
+    title: "\u7403\u9762\u8DDD\u96E2\u30FB\u77ED\u3044\u5927\u5186\u5F27\u306E\u88DC\
+      \u9593\u3068\u4EA4\u5DEE"
+  - icon: ':warning:'
+    path: daily/geometry/SphericalPolygonMeasure.hpp
+    title: "\u7403\u9762\u591A\u89D2\u5F62\u306E\u7B26\u53F7\u4ED8\u304D\u9762\u7A4D\
+      \u3068\u5468\u9577"
+  - icon: ':warning:'
+    path: tests/daily_convex_and_boundary.cpp
+    title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
     path: tests/daily_geometry_metrics.cpp
     title: tests/daily_geometry_metrics.cpp
+  - icon: ':warning:'
+    path: tests/daily_solid_and_visibility.cpp
+    title: tests/daily_solid_and_visibility.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -99,7 +117,12 @@ data:
   isVerificationFile: false
   path: daily/geometry/Geometry3D.hpp
   requiredBy:
+  - tests/daily_convex_and_boundary.cpp
   - tests/daily_geometry_metrics.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - daily/geometry/SphericalArcs.hpp
+  - daily/geometry/SphereIntersections.hpp
+  - daily/geometry/SphericalPolygonMeasure.hpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

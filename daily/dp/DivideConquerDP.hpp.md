@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/optimization/WeightedLineKMedian.hpp
+    title: "\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304DK\u30E1\u30C7\u30A3\u30A2\
+      \u30F3"
+  - icon: ':warning:'
+    path: tests/daily_cluster_and_ranked_assignment.cpp
+    title: tests/daily_cluster_and_ranked_assignment.cpp
+  - icon: ':warning:'
     path: tests/daily_dp_optimization.cpp
     title: tests/daily_dp_optimization.cpp
   _extendedVerifiedWith: []
@@ -45,7 +52,9 @@ data:
   isVerificationFile: false
   path: daily/dp/DivideConquerDP.hpp
   requiredBy:
+  - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_dp_optimization.cpp
+  - daily/optimization/WeightedLineKMedian.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

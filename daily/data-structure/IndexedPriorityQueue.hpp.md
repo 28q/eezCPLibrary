@@ -3,6 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/ProductShortestPath.hpp
+    title: "\u72B6\u614B\u5236\u7D04\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF"
+  - icon: ':warning:'
+    path: tests/daily_graph_batch_and_dynamic.cpp
+    title: tests/daily_graph_batch_and_dynamic.cpp
+  - icon: ':warning:'
     path: tests/daily_rollback_queues_and_rank.cpp
     title: tests/daily_rollback_queues_and_rank.cpp
   _extendedVerifiedWith: []
@@ -82,7 +88,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/IndexedPriorityQueue.hpp
   requiredBy:
+  - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_rollback_queues_and_rank.cpp
+  - daily/graph/ProductShortestPath.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

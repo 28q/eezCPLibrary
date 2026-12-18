@@ -1,0 +1,80 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_series_and_factorization.cpp
+    title: tests/daily_series_and_factorization.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/convolution/DirichletSeries.hpp\"\n#include <cstddef>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\ntemplate<class T,class\
+    \ Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const T> a,std::span<const\
+    \ T> b,\n                                  const T& zero,Add add,Multiply mul)\
+    \ {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"Dirichlet series\
+    \ length mismatch\");\n    std::vector<T> c(a.size(),zero);\n    if(a.empty())\
+    \ return c;\n    const auto n=a.size()-1;\n    for(std::size_t i=1;i<=n;++i)\n\
+    \        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
+    \    return c;\n}\n\n// Left factor a satisfies a*result = delta. inv(a[1]) must\
+    \ be a two-sided inverse.\ntemplate<class T,class Inverse>\nstd::vector<T> dirichlet_inverse(std::span<const\
+    \ T> a,const T& zero,Inverse inv) {\n    std::vector<T> b(a.size(),zero);\n  \
+    \  if(a.size()<2) return b;\n    const auto n=a.size()-1;\n    const T q=inv(a[1]);\n\
+    \    b[1]=q;\n    for(std::size_t i=1;i<=n;++i){\n        if(i>1)b[i]=q*b[i];\n\
+    \        for(std::size_t j=2;j<=n/i;++j)\n            b[i*j]=b[i*j]-a[j]*b[i];\n\
+    \    }\n    return b;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k}\
+    \ a(d)b(k/d).\ntemplate<class T,class Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const\
+    \ T> a,std::span<const T> b,\n                                  const T& zero,Add\
+    \ add,Multiply mul) {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"\
+    Dirichlet series length mismatch\");\n    std::vector<T> c(a.size(),zero);\n \
+    \   if(a.empty()) return c;\n    const auto n=a.size()-1;\n    for(std::size_t\
+    \ i=1;i<=n;++i)\n        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
+    \    return c;\n}\n\n// Left factor a satisfies a*result = delta. inv(a[1]) must\
+    \ be a two-sided inverse.\ntemplate<class T,class Inverse>\nstd::vector<T> dirichlet_inverse(std::span<const\
+    \ T> a,const T& zero,Inverse inv) {\n    std::vector<T> b(a.size(),zero);\n  \
+    \  if(a.size()<2) return b;\n    const auto n=a.size()-1;\n    const T q=inv(a[1]);\n\
+    \    b[1]=q;\n    for(std::size_t i=1;i<=n;++i){\n        if(i>1)b[i]=q*b[i];\n\
+    \        for(std::size_t j=2;j<=n/i;++j)\n            b[i*j]=b[i*j]-a[j]*b[i];\n\
+    \    }\n    return b;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/convolution/DirichletSeries.hpp
+  requiredBy:
+  - tests/daily_series_and_factorization.cpp
+  timestamp: '2026-12-19 02:00:46+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/convolution/DirichletSeries.hpp
+layout: document
+title: "\u30C7\u30A3\u30EA\u30AF\u30EC\u7573\u307F\u8FBC\u307F\u3068\u9006\u5143"
+---
+
+$1$ から $N$ までの数論的関数の値に対して、ディリクレ積またはディリクレ逆元の値を求める。
+
+## API
+
+- `dirichlet_product<T>(a,b,zero,add,mul)`：$c(k)=\sum_{d\mid k}a(d)b(k/d)$。両入力の長さは同じ。乗算は記載した順。
+- `dirichlet_inverse<T>(a,zero,inv)`：$a*b=\delta$ を満たす $b$。$a(1)$ が両側単元であり、`inv` はその逆元を返すこと。
+- 添字0は読み飛ばし、結果の添字0は `zero`。最大の添字までの値が得られる。
+
+## 計算量
+
+約数とその商の組を列挙する。積・逆元ともに $O(N\log(N+1))$ 時間、$O(N)$ 領域。
+
+~~~cpp
+#include "daily/convolution/DirichletSeries.hpp"
+#include <cassert>
+#include <functional>
+int main() {
+    std::vector<int> ones(7,1);
+    auto mu=eez::daily::dirichlet_inverse<int>(ones,0,[](int x){return x;});
+    auto e=eez::daily::dirichlet_product<int>(ones,mu,0,std::plus<>{},std::multiplies<>{});
+    assert(mu[6]==1 && mu[4]==0 && e[1]==1 && e[6]==0);
+}
+~~~

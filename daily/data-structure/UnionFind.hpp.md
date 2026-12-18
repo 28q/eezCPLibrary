@@ -2,10 +2,24 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/geometry/DiskUnionMeasure.hpp
+    title: "\u5186\u677F\u306E\u548C\u96C6\u5408\u306E\u9762\u7A4D\u3068\u5168\u5883\
+      \u754C\u9577"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/KBestSpanningTrees.hpp
+    title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/MinimumSpanningForestCount.hpp
+    title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: daily/string/RepeatedSubstringProfile.hpp
+    title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
+      \u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
     path: data-structure/UnionFind.hpp
     title: data-structure/UnionFind.hpp
@@ -13,8 +27,20 @@ data:
     path: tests/daily.cpp
     title: tests/daily.cpp
   - icon: ':warning:'
+    path: tests/daily_graph_constrained_spanning.cpp
+    title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
+  - icon: ':warning:'
+    path: tests/daily_solid_and_visibility.cpp
+    title: tests/daily_solid_and_visibility.cpp
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_cover_and_fuzzy.cpp
+    title: tests/daily_text_cover_and_fuzzy.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -22,6 +48,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+    title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
@@ -83,16 +115,26 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - data-structure/UnionFind.hpp
-  - daily/graph/KruskalForest.hpp
-  - tests/daily.cpp
   - tests/daily_standard_structures.cpp
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/standard_trees_undirected.cpp
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily.cpp
+  - data-structure/UnionFind.hpp
+  - daily/geometry/DiskUnionMeasure.hpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - daily/graph/KruskalForest.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/string/RepeatedSubstringProfile.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document
 title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\u6210\

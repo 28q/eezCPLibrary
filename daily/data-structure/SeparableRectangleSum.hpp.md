@@ -2,10 +2,20 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/data-structure/RegisteredRectangleAddSum.hpp
+    title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
+      \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
+  - icon: ':warning:'
+    path: tests/daily_rank_inversion_rectangle.cpp
+    title: tests/daily_rank_inversion_rectangle.cpp
   - icon: ':warning:'
     path: tests/separable_rectangle_sum.cpp
     title: tests/separable_rectangle_sum.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
@@ -106,10 +116,13 @@ data:
   path: daily/data-structure/SeparableRectangleSum.hpp
   requiredBy:
   - tests/separable_rectangle_sum.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - daily/data-structure/RegisteredRectangleAddSum.hpp
   timestamp: '2026-12-16 00:00:40+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
 documentation_of: daily/data-structure/SeparableRectangleSum.hpp
 layout: document
 title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\u5F62\

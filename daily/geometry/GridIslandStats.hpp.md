@@ -1,0 +1,93 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_mesh_and_incidence.cpp
+    title: tests/daily_mesh_and_incidence.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/geometry/GridIslandStats.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GridIsland\
+    \ {\n    std::uint64_t area,perimeter;\n    std::size_t top,bottom,left,right;\n\
+    };\nstruct GridIslandStats {\n    static constexpr auto none=std::numeric_limits<std::size_t>::max();\n\
+    \    std::vector<std::vector<std::size_t>> labels;\n    std::vector<GridIsland>\
+    \ islands;\n};\n\n// Four-neighbor islands of true cells; perimeter includes sides\
+    \ bordering holes.\ninline GridIslandStats grid_island_stats(const std::vector<std::vector<bool>>&\
+    \ occupied){\n    const auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n\
+    \    constexpr std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n\
+    \    if(w&&h>lim/w)throw std::length_error(\"island grid too large\");\n    GridIslandStats\
+    \ out;\n    out.labels.reserve(h);\n    for(const auto& row:occupied){\n     \
+    \   if(row.size()!=w)throw std::invalid_argument(\"ragged island grid\");\n  \
+    \      out.labels.emplace_back(w,GridIslandStats::none);\n    }\n    std::vector<std::pair<std::size_t,std::size_t>>\
+    \ q;\n    for(std::size_t i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
+    \        const auto id=out.islands.size();\n        GridIsland shape{0,0,i,i+1,j,j+1};\n\
+    \        out.labels[i][j]=id;\n        q.clear();q.emplace_back(i,j);\n      \
+    \  const auto enqueue=[&](auto r,auto c){\n            if(!occupied[r][c]){++shape.perimeter;return;}\n\
+    \            if(out.labels[r][c]==GridIslandStats::none){\n                out.labels[r][c]=id;q.emplace_back(r,c);\n\
+    \            }\n        };\n        for(std::size_t k=0;k<q.size();++k){\n   \
+    \         auto [r,c]=q[k];\n            ++shape.area;\n            shape.top=std::min(shape.top,r);shape.bottom=std::max(shape.bottom,r+1);\n\
+    \            shape.left=std::min(shape.left,c);shape.right=std::max(shape.right,c+1);\n\
+    \            if(r==0)++shape.perimeter;else enqueue(r-1,c);\n            if(r+1==h)++shape.perimeter;else\
+    \ enqueue(r+1,c);\n            if(c==0)++shape.perimeter;else enqueue(r,c-1);\n\
+    \            if(c+1==w)++shape.perimeter;else enqueue(r,c+1);\n        }\n   \
+    \     out.islands.push_back(shape);\n    }\n    return out;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct GridIsland {\n    std::uint64_t area,perimeter;\n\
+    \    std::size_t top,bottom,left,right;\n};\nstruct GridIslandStats {\n    static\
+    \ constexpr auto none=std::numeric_limits<std::size_t>::max();\n    std::vector<std::vector<std::size_t>>\
+    \ labels;\n    std::vector<GridIsland> islands;\n};\n\n// Four-neighbor islands\
+    \ of true cells; perimeter includes sides bordering holes.\ninline GridIslandStats\
+    \ grid_island_stats(const std::vector<std::vector<bool>>& occupied){\n    const\
+    \ auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n    constexpr\
+    \ std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n    if(w&&h>lim/w)throw\
+    \ std::length_error(\"island grid too large\");\n    GridIslandStats out;\n  \
+    \  out.labels.reserve(h);\n    for(const auto& row:occupied){\n        if(row.size()!=w)throw\
+    \ std::invalid_argument(\"ragged island grid\");\n        out.labels.emplace_back(w,GridIslandStats::none);\n\
+    \    }\n    std::vector<std::pair<std::size_t,std::size_t>> q;\n    for(std::size_t\
+    \ i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
+    \        const auto id=out.islands.size();\n        GridIsland shape{0,0,i,i+1,j,j+1};\n\
+    \        out.labels[i][j]=id;\n        q.clear();q.emplace_back(i,j);\n      \
+    \  const auto enqueue=[&](auto r,auto c){\n            if(!occupied[r][c]){++shape.perimeter;return;}\n\
+    \            if(out.labels[r][c]==GridIslandStats::none){\n                out.labels[r][c]=id;q.emplace_back(r,c);\n\
+    \            }\n        };\n        for(std::size_t k=0;k<q.size();++k){\n   \
+    \         auto [r,c]=q[k];\n            ++shape.area;\n            shape.top=std::min(shape.top,r);shape.bottom=std::max(shape.bottom,r+1);\n\
+    \            shape.left=std::min(shape.left,c);shape.right=std::max(shape.right,c+1);\n\
+    \            if(r==0)++shape.perimeter;else enqueue(r-1,c);\n            if(r+1==h)++shape.perimeter;else\
+    \ enqueue(r+1,c);\n            if(c==0)++shape.perimeter;else enqueue(r,c-1);\n\
+    \            if(c+1==w)++shape.perimeter;else enqueue(r,c+1);\n        }\n   \
+    \     out.islands.push_back(shape);\n    }\n    return out;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/geometry/GridIslandStats.hpp
+  requiredBy:
+  - tests/daily_mesh_and_incidence.cpp
+  timestamp: '2026-12-19 02:23:30+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/geometry/GridIslandStats.hpp
+layout: document
+title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5CF6\u30E9\u30D9\u30EB\u30FB\u9762\u7A4D\u30FB\
+  \u5468\u9577\u30FB\u5916\u63A5\u67A0"
+---
+
+真偽グリッドに対して、上下左右で連結した真の成分を識別し、それぞれの面積・周長・外接枠を求める。
+
+## API
+
+- `grid_island_stats(occupied)`：`labels` はマスごとの成分番号。偽のマスは `GridIslandStats::none`。成分番号は最初に現れるマスの行・列の辞書順。
+- `islands[id]` は `area, perimeter, top, bottom, left, right`。面積はマス数、周長は行列外または偽のマスに面する辺の数で、穴も含む。外接枠は半開区間。
+
+入力は長方形の `vector<vector<bool>>`。時間・領域は $O(H+HW)$。
+
+## 適用例
+
+「海と陸の二値地図から島に番号を振り、どの島の海岸線が最も長いかを調べる」。

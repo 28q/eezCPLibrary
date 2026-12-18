@@ -7,8 +7,15 @@ data:
     title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u30B8\u30E3\u30F3\u30D7\u30FB\u9806\
       \u5E8F\u4ED8\u304D\u96C6\u7D04\u30FB\u5230\u9054\u5468\u671F"
   - icon: ':warning:'
+    path: daily/graph/FunctionalRendezvous.hpp
+    title: "\u95A2\u6570\u30B0\u30E9\u30D5\u4E0A\u306E\u4E8C\u8005\u306E\u521D\u56DE\
+      \u5408\u6D41 (FunctionalRendezvous)"
+  - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
+  - icon: ':warning:'
+    path: tests/daily_rendezvous_and_routing.cpp
+    title: tests/daily_rendezvous_and_routing.cpp
   - icon: ':warning:'
     path: tests/functional_graph_fold.cpp
     title: tests/functional_graph_fold.cpp
@@ -140,10 +147,12 @@ data:
   isVerificationFile: false
   path: daily/graph/FunctionalGraph.hpp
   requiredBy:
-  - daily/graph/FunctionalGraphFold.hpp
-  - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
+  - tests/daily_rendezvous_and_routing.cpp
   - tests/daily_directed_core.cpp
+  - verify/custom/functional_graph_fold.cpp
+  - daily/graph/FunctionalRendezvous.hpp
+  - daily/graph/FunctionalGraphFold.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

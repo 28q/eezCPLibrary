@@ -3,8 +3,22 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/data-structure/EliasFano.hpp
+    title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
+      \u5727\u7E2E\u3068\u63A2\u7D22"
+  - icon: ':warning:'
+    path: daily/string/FMIndex.hpp
+    title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u3068\
+      \u51FA\u73FE\u4F4D\u7F6E"
+  - icon: ':warning:'
+    path: tests/daily_rank_inversion_rectangle.cpp
+    title: tests/daily_rank_inversion_rectangle.cpp
+  - icon: ':warning:'
     path: tests/daily_rollback_queues_and_rank.cpp
     title: tests/daily_rollback_queues_and_rank.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_indices.cpp
+    title: tests/daily_text_indices.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -67,7 +81,11 @@ data:
   isVerificationFile: false
   path: daily/data-structure/StaticBitVector.hpp
   requiredBy:
+  - tests/daily_text_indices.cpp
   - tests/daily_rollback_queues_and_rank.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - daily/data-structure/EliasFano.hpp
+  - daily/string/FMIndex.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -1,0 +1,160 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_ordered_query_structures.cpp
+    title: tests/daily_ordered_query_structures.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/data-structure/WaveletRangeSum.hpp\"\n#include <algorithm>\n\
+    #include <bit>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Key, class Weight, class Less = std::less<Key>>\nclass WaveletRangeSum {\n \
+    \   using S = std::size_t;\n    struct Layer { std::vector<S> zero; std::vector<Weight>\
+    \ zero_weight; };\n    struct Item { S id; Weight weight; };\n    std::vector<Key>\
+    \ keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight> prefix_, tail_;\n\
+    \    [[no_unique_address]] Less less_;\n\n    S key_rank(const Key& key) const\
+    \ {\n        return static_cast<S>(std::lower_bound(keys_.begin(), keys_.end(),\
+    \ key, less_) - keys_.begin());\n    }\n    Weight less_than(S l, S r, S rank)\
+    \ const {\n        if (!rank) return Weight{};\n        if (rank == keys_.size())\
+    \ return prefix_[r] - prefix_[l];\n        Weight out{};\n        for (S b = levels_.size();\
+    \ b-- > 0;) {\n            const auto& a = levels_[b];\n            if ((rank\
+    \ >> b) & 1) {\n                out += a.zero_weight[r] - a.zero_weight[l];\n\
+    \                const S zeros = a.zero.back();\n                l = zeros + (l\
+    \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            } else { l = a.zero[l];\
+    \ r = a.zero[r]; }\n        }\n        return out;\n    }\n    void check(S l,\
+    \ S r) const {\n        if (l > r || r > size()) throw std::out_of_range(\"WaveletRangeSum\
+    \ index range\");\n    }\n\npublic:\n    WaveletRangeSum(const std::vector<Key>&\
+    \ keys, const std::vector<Weight>& weights, Less less = {})\n        : keys_(keys),\
+    \ less_(std::move(less)) {\n        if (keys.size() != weights.size()) throw std::invalid_argument(\"\
+    WaveletRangeSum lengths\");\n        if (weights.size() >= prefix_.max_size())\
+    \ throw std::length_error(\"WaveletRangeSum length\");\n        std::sort(keys_.begin(),\
+    \ keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\
+    \ [&](const Key& a,const Key& b){\n            return !less_(a,b) && !less_(b,a);\n\
+    \        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
+    \        std::vector<Item> a;\n        a.reserve(keys.size());\n        prefix_.resize(keys.size()+1);\n\
+    \        for (S i = 0; i < keys.size(); ++i) {\n            a.push_back({key_rank(keys[i]),\
+    \ weights[i]});\n            prefix_[i+1] = prefix_[i]; prefix_[i+1] += weights[i];\n\
+    \        }\n        std::vector<Item> ordered;\n        ordered.reserve(a.size());\n\
+    \        for (S b = levels_.size(); b-- > 0;) {\n            auto& level = levels_[b];\n\
+    \            level.zero.resize(a.size()+1);\n            level.zero_weight.resize(a.size()+1);\n\
+    \            auto is_zero = [b](const Item& i) { return ((i.id >> b) & 1) == 0;\
+    \ };\n            for (S i = 0; i < a.size(); ++i) {\n                const bool\
+    \ z = is_zero(a[i]);\n                level.zero[i+1] = level.zero[i] + z;\n \
+    \               level.zero_weight[i+1] = level.zero_weight[i];\n             \
+    \   if (z) level.zero_weight[i+1] += a[i].weight;\n            }\n           \
+    \ for (auto& x : a) if (is_zero(x)) ordered.push_back(std::move(x));\n       \
+    \     for (auto& x : a) if (!is_zero(x)) ordered.push_back(std::move(x));\n  \
+    \          a.swap(ordered);\n            ordered.clear();\n        }\n       \
+    \ tail_.resize(a.size()+1);\n        for (S i = 0; i < a.size(); ++i) { tail_[i+1]\
+    \ = tail_[i]; tail_[i+1] += a[i].weight; }\n    }\n    S size() const { return\
+    \ prefix_.size()-1; }\n    Weight less_sum(S l, S r, const Key& high) const {\n\
+    \        check(l,r);\n        return less_than(l,r,key_rank(high));\n    }\n \
+    \   Weight box_sum(S l, S r, const Key& low, const Key& high) const {\n      \
+    \  check(l,r);\n        if (less_(high,low)) throw std::out_of_range(\"WaveletRangeSum\
+    \ key range\");\n        return less_than(l,r,key_rank(high)) - less_than(l,r,key_rank(low));\n\
+    \    }\n    Weight smallest_sum(S l, S r, S k) const {\n        check(l,r);\n\
+    \        if (k > r-l) throw std::out_of_range(\"WaveletRangeSum rank\");\n   \
+    \     Weight out{};\n        for (S b = levels_.size(); b-- > 0 && k;) {\n   \
+    \         const auto& a = levels_[b];\n            const S cnt = a.zero[r] - a.zero[l];\n\
+    \            if (k <= cnt) { l = a.zero[l]; r = a.zero[r]; }\n            else\
+    \ {\n                k -= cnt;\n                out += a.zero_weight[r] - a.zero_weight[l];\n\
+    \                const S zeros = a.zero.back();\n                l = zeros + (l\
+    \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            }\n        }\n     \
+    \   out += tail_[l+k] - tail_[l];\n        return out;\n    }\n};\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
+    #include <functional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\n\
+    class WaveletRangeSum {\n    using S = std::size_t;\n    struct Layer { std::vector<S>\
+    \ zero; std::vector<Weight> zero_weight; };\n    struct Item { S id; Weight weight;\
+    \ };\n    std::vector<Key> keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight>\
+    \ prefix_, tail_;\n    [[no_unique_address]] Less less_;\n\n    S key_rank(const\
+    \ Key& key) const {\n        return static_cast<S>(std::lower_bound(keys_.begin(),\
+    \ keys_.end(), key, less_) - keys_.begin());\n    }\n    Weight less_than(S l,\
+    \ S r, S rank) const {\n        if (!rank) return Weight{};\n        if (rank\
+    \ == keys_.size()) return prefix_[r] - prefix_[l];\n        Weight out{};\n  \
+    \      for (S b = levels_.size(); b-- > 0;) {\n            const auto& a = levels_[b];\n\
+    \            if ((rank >> b) & 1) {\n                out += a.zero_weight[r] -\
+    \ a.zero_weight[l];\n                const S zeros = a.zero.back();\n        \
+    \        l = zeros + (l - a.zero[l]); r = zeros + (r - a.zero[r]);\n         \
+    \   } else { l = a.zero[l]; r = a.zero[r]; }\n        }\n        return out;\n\
+    \    }\n    void check(S l, S r) const {\n        if (l > r || r > size()) throw\
+    \ std::out_of_range(\"WaveletRangeSum index range\");\n    }\n\npublic:\n    WaveletRangeSum(const\
+    \ std::vector<Key>& keys, const std::vector<Weight>& weights, Less less = {})\n\
+    \        : keys_(keys), less_(std::move(less)) {\n        if (keys.size() != weights.size())\
+    \ throw std::invalid_argument(\"WaveletRangeSum lengths\");\n        if (weights.size()\
+    \ >= prefix_.max_size()) throw std::length_error(\"WaveletRangeSum length\");\n\
+    \        std::sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
+    \ keys_.end(), [&](const Key& a,const Key& b){\n            return !less_(a,b)\
+    \ && !less_(b,a);\n        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
+    \        std::vector<Item> a;\n        a.reserve(keys.size());\n        prefix_.resize(keys.size()+1);\n\
+    \        for (S i = 0; i < keys.size(); ++i) {\n            a.push_back({key_rank(keys[i]),\
+    \ weights[i]});\n            prefix_[i+1] = prefix_[i]; prefix_[i+1] += weights[i];\n\
+    \        }\n        std::vector<Item> ordered;\n        ordered.reserve(a.size());\n\
+    \        for (S b = levels_.size(); b-- > 0;) {\n            auto& level = levels_[b];\n\
+    \            level.zero.resize(a.size()+1);\n            level.zero_weight.resize(a.size()+1);\n\
+    \            auto is_zero = [b](const Item& i) { return ((i.id >> b) & 1) == 0;\
+    \ };\n            for (S i = 0; i < a.size(); ++i) {\n                const bool\
+    \ z = is_zero(a[i]);\n                level.zero[i+1] = level.zero[i] + z;\n \
+    \               level.zero_weight[i+1] = level.zero_weight[i];\n             \
+    \   if (z) level.zero_weight[i+1] += a[i].weight;\n            }\n           \
+    \ for (auto& x : a) if (is_zero(x)) ordered.push_back(std::move(x));\n       \
+    \     for (auto& x : a) if (!is_zero(x)) ordered.push_back(std::move(x));\n  \
+    \          a.swap(ordered);\n            ordered.clear();\n        }\n       \
+    \ tail_.resize(a.size()+1);\n        for (S i = 0; i < a.size(); ++i) { tail_[i+1]\
+    \ = tail_[i]; tail_[i+1] += a[i].weight; }\n    }\n    S size() const { return\
+    \ prefix_.size()-1; }\n    Weight less_sum(S l, S r, const Key& high) const {\n\
+    \        check(l,r);\n        return less_than(l,r,key_rank(high));\n    }\n \
+    \   Weight box_sum(S l, S r, const Key& low, const Key& high) const {\n      \
+    \  check(l,r);\n        if (less_(high,low)) throw std::out_of_range(\"WaveletRangeSum\
+    \ key range\");\n        return less_than(l,r,key_rank(high)) - less_than(l,r,key_rank(low));\n\
+    \    }\n    Weight smallest_sum(S l, S r, S k) const {\n        check(l,r);\n\
+    \        if (k > r-l) throw std::out_of_range(\"WaveletRangeSum rank\");\n   \
+    \     Weight out{};\n        for (S b = levels_.size(); b-- > 0 && k;) {\n   \
+    \         const auto& a = levels_[b];\n            const S cnt = a.zero[r] - a.zero[l];\n\
+    \            if (k <= cnt) { l = a.zero[l]; r = a.zero[r]; }\n            else\
+    \ {\n                k -= cnt;\n                out += a.zero_weight[r] - a.zero_weight[l];\n\
+    \                const S zeros = a.zero.back();\n                l = zeros + (l\
+    \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            }\n        }\n     \
+    \   out += tail_[l+k] - tail_[l];\n        return out;\n    }\n};\n\n} // namespace\
+    \ eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/data-structure/WaveletRangeSum.hpp
+  requiredBy:
+  - tests/daily_ordered_query_structures.cpp
+  timestamp: '2026-12-19 02:00:46+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
+documentation_of: daily/data-structure/WaveletRangeSum.hpp
+layout: document
+title: "\u30AD\u30FC\u3068\u91CD\u307F\u3092\u5206\u96E2\u3057\u305F Wavelet Matrix\
+  \ \u533A\u9593\u548C"
+---
+
+キーと独立な重みを持つ列が与えられる。指定した添字区間とキー範囲を同時に満たす要素の重みの総和、またはキー順で先頭の $k$ 要素の重みの総和を求める。
+
+## API
+
+- `WaveletRangeSum(keys,weights,less)`：同じ長さのキー列・重み列から構築する。
+- `box_sum(l,r,low,high)`：$i\in[l,r)$ かつ比較順でキーが $[low,high)$ にある重みを合計。
+- `less_sum(l,r,high)`：$i\in[l,r)$ でキーが `high` より前の重みを合計。
+- `smallest_sum(l,r,k)`：区間内で先頭 $k$ 個の重みを合計。比較上同じキーは元の位置順。
+- `size()`：元の列長。空範囲と $k=0$ の合計は加法単位元。
+
+負の重みを許す。重みの加減算と中間の累積和が型で表せること。
+値の更新は扱わない。照会の事前登録は不要。
+
+## 計算量
+
+長さ $N$、異なるキー数 $M$ とすると構築 $O(N\log N)$、照会 $O(\log M)$、領域 $O(N\log M)$（各対数の最低値を $1$）。

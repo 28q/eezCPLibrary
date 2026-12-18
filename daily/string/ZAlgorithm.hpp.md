@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/PrefixCoverIndex.hpp
+    title: "\u6587\u5B57\u5217\u5168\u4F53\u3092\u8986\u3046\u63A5\u982D\u8F9E\u306E\
+      \u9577\u3055"
+  - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_cover_and_fuzzy.cpp
+    title: tests/daily_text_cover_and_fuzzy.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
@@ -37,7 +44,9 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
+  - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_string.cpp
+  - daily/string/PrefixCoverIndex.hpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

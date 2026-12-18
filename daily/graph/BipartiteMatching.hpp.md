@@ -14,6 +14,13 @@ data:
     path: daily/graph/DAGPathCover.hpp
     title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
   - icon: ':warning:'
+    path: daily/graph/PosetChainDecomposition.hpp
+    title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
+  - icon: ':warning:'
+    path: daily/optimization/BottleneckAssignment.hpp
+    title: "\u6700\u5927\u8FBA\u8CBB\u7528\u3092\u6700\u5C0F\u5316\u3059\u308B\u5272\
+      \u5F53"
+  - icon: ':warning:'
     path: tests/bipartite_edge_coloring.cpp
     title: tests/bipartite_edge_coloring.cpp
   - icon: ':warning:'
@@ -22,6 +29,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_density_and_scheduling.cpp
+    title: tests/daily_density_and_scheduling.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp
@@ -145,18 +158,22 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatching.hpp
   requiredBy:
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/BipartiteMatchingAnalysis.hpp
-  - daily/graph/BipartiteEdgeColoring.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/bipartite_edge_coloring.cpp
   - tests/daily_graph_toolbox.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/bipartite_edge_coloring.cpp
   - tests/bipartite_matching_analysis.cpp
+  - tests/daily_density_and_scheduling.cpp
+  - tests/daily_constructive_graph.cpp
+  - daily/optimization/BottleneckAssignment.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/BipartiteEdgeColoring.hpp
+  - daily/graph/BipartiteMatchingAnalysis.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
+  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
 documentation_of: daily/graph/BipartiteMatching.hpp
 layout: document
 title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\u9802\

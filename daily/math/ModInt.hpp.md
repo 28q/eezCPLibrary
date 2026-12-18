@@ -6,10 +6,67 @@ data:
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/fps/PrimeFieldPolynomialRoots.hpp
+    title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
+  - icon: ':warning:'
+    path: tests/daily_banded_and_counting.cpp
+    title: tests/daily_banded_and_counting.cpp
+  - icon: ':warning:'
+    path: tests/daily_exact_structure.cpp
+    title: tests/daily_exact_structure.cpp
+  - icon: ':warning:'
+    path: tests/daily_exact_walk_and_ring.cpp
+    title: tests/daily_exact_walk_and_ring.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
+  - icon: ':warning:'
+    path: tests/daily_integer_and_sparse_tools.cpp
+    title: tests/daily_integer_and_sparse_tools.cpp
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
+  - icon: ':warning:'
+    path: tests/daily_polynomial_and_count_indices.cpp
+    title: tests/daily_polynomial_and_count_indices.cpp
+  - icon: ':warning:'
+    path: tests/daily_q_binomial_and_krylov.cpp
+    title: tests/daily_q_binomial_and_krylov.cpp
+  - icon: ':warning:'
+    path: tests/daily_rank_inversion_rectangle.cpp
+    title: tests/daily_rank_inversion_rectangle.cpp
+  - icon: ':warning:'
+    path: tests/daily_ring_and_combinatorics.cpp
+    title: tests/daily_ring_and_combinatorics.cpp
+  - icon: ':warning:'
+    path: tests/daily_series_and_factorization.cpp
+    title: tests/daily_series_and_factorization.cpp
+  - icon: ':warning:'
+    path: tests/daily_sparse_and_polynomial.cpp
+    title: tests/daily_sparse_and_polynomial.cpp
+  - icon: ':warning:'
+    path: tests/daily_temporal_rank_ranges.cpp
+    title: tests/daily_temporal_rank_ranges.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
+    title: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
+    title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
@@ -100,12 +157,31 @@ data:
   isVerificationFile: false
   path: daily/math/ModInt.hpp
   requiredBy:
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_exact_walk_and_ring.cpp
+  - tests/daily_q_binomial_and_krylov.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_number_algebra.cpp
+  - tests/daily_exact_structure.cpp
+  - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_series_and_factorization.cpp
+  - tests/daily_banded_and_counting.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/fps/PrimeFieldPolynomialRoots.hpp
   timestamp: '2026-12-19 00:29:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
+  - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
 documentation_of: daily/math/ModInt.hpp
 layout: document
 title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"

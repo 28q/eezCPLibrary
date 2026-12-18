@@ -1,0 +1,101 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/geometry/OrthogonalPolygonBoolean.hpp
+    title: "\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u8AD6\u7406\u6F14\u7B97\u3068\u5883\
+      \u754C\u8F2A\u90ED"
+  - icon: ':warning:'
+    path: tests/daily_curve_and_box.cpp
+    title: tests/daily_curve_and_box.cpp
+  - icon: ':warning:'
+    path: tests/daily_sweep_and_contours.cpp
+    title: tests/daily_sweep_and_contours.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
+    \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
+    \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
+    grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
+    \ auto h=occupied.size(), w=occupied.empty()?0:occupied.front().size();\n    constexpr\
+    \ auto limit=std::numeric_limits<std::size_t>::max();\n    if(w==limit||h==limit||h+1>limit/(w+1))throw\
+    \ std::length_error(\"grid boundary dimensions\");\n    for(const auto& a:occupied)if(a.size()!=w)throw\
+    \ std::invalid_argument(\"ragged boundary grid\");\n    if(h==0||w==0)return {};\n\
+    \    const auto stride=w+1,n=(h+1)*stride;\n    std::vector<std::uint8_t> out(n),visited(n);\n\
+    \    const auto index=[&](std::size_t r,std::size_t c){return r*stride+c;};\n\
+    \    for(std::size_t r=0;r<h;++r)for(std::size_t c=0;c<w;++c)if(occupied[r][c]){\n\
+    \        if(r==0||!occupied[r-1][c])out[index(r,c)]|=1;\n        if(c+1==w||!occupied[r][c+1])out[index(r,c+1)]|=2;\n\
+    \        if(r+1==h||!occupied[r+1][c])out[index(r+1,c+1)]|=4;\n        if(c==0||!occupied[r][c-1])out[index(r+1,c)]|=8;\n\
+    \    }\n    const auto advance=[&](std::size_t v,int d){\n        if(d==0)return\
+    \ v+1;\n        if(d==1)return v+stride;\n        if(d==2)return v-1;\n      \
+    \  return v-stride;\n    };\n    std::vector<std::vector<GridCorner>> answer;\n\
+    \    for(std::size_t i=0;i<n;++i)for(int start=0;start<4;++start){\n        const\
+    \ auto mask=(1u<<start);\n        if(!(out[i]&mask)||(visited[i]&mask))continue;\n\
+    \        auto v=i;int d=start;\n        auto& ring=answer.emplace_back();\n  \
+    \      do{\n            ring.emplace_back(v/stride,v%stride);\n            visited[v]|=1u<<d;\n\
+    \            v=advance(v,d);\n            for(int turn:{1,0,3}){\n           \
+    \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
+    \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
+    } // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>; // (row,column), row\
+    \ grows with y\n\n// Contours oriented with occupied cells on the left. At diagonal\
+    \ contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
+    grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
+    \ auto h=occupied.size(), w=occupied.empty()?0:occupied.front().size();\n    constexpr\
+    \ auto limit=std::numeric_limits<std::size_t>::max();\n    if(w==limit||h==limit||h+1>limit/(w+1))throw\
+    \ std::length_error(\"grid boundary dimensions\");\n    for(const auto& a:occupied)if(a.size()!=w)throw\
+    \ std::invalid_argument(\"ragged boundary grid\");\n    if(h==0||w==0)return {};\n\
+    \    const auto stride=w+1,n=(h+1)*stride;\n    std::vector<std::uint8_t> out(n),visited(n);\n\
+    \    const auto index=[&](std::size_t r,std::size_t c){return r*stride+c;};\n\
+    \    for(std::size_t r=0;r<h;++r)for(std::size_t c=0;c<w;++c)if(occupied[r][c]){\n\
+    \        if(r==0||!occupied[r-1][c])out[index(r,c)]|=1;\n        if(c+1==w||!occupied[r][c+1])out[index(r,c+1)]|=2;\n\
+    \        if(r+1==h||!occupied[r+1][c])out[index(r+1,c+1)]|=4;\n        if(c==0||!occupied[r][c-1])out[index(r+1,c)]|=8;\n\
+    \    }\n    const auto advance=[&](std::size_t v,int d){\n        if(d==0)return\
+    \ v+1;\n        if(d==1)return v+stride;\n        if(d==2)return v-1;\n      \
+    \  return v-stride;\n    };\n    std::vector<std::vector<GridCorner>> answer;\n\
+    \    for(std::size_t i=0;i<n;++i)for(int start=0;start<4;++start){\n        const\
+    \ auto mask=(1u<<start);\n        if(!(out[i]&mask)||(visited[i]&mask))continue;\n\
+    \        auto v=i;int d=start;\n        auto& ring=answer.emplace_back();\n  \
+    \      do{\n            ring.emplace_back(v/stride,v%stride);\n            visited[v]|=1u<<d;\n\
+    \            v=advance(v,d);\n            for(int turn:{1,0,3}){\n           \
+    \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
+    \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
+    } // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/geometry/GridRegionBoundary.hpp
+  requiredBy:
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/OrthogonalPolygonBoolean.hpp
+  timestamp: '2026-12-19 02:18:32+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/geometry/GridRegionBoundary.hpp
+layout: document
+title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\u659C\
+  \u3081\u63A5\u89E6"
+---
+
+真偽グリッドに対して、真のマスの和集合の境界を単位辺からなる閉路として列挙する。
+
+## API
+
+- `grid_region_boundary(occupied)`：各輪郭の格子の角を `(row,column)` の列で返す。始点は末尾に繰り返さない。
+- 横軸を列、上向きの縦軸を行番号とすると、辺を進む左側が真のマス。外周は反時計回り、穴の境界は時計回り。
+- 斜めだけで接触する箇所は4近傍に従って進路を分ける。輪郭は辺を重複しないが、角を同じ輪郭が再訪する場合はある。出力順は未規定。
+
+`occupied` は長方形の `vector<vector<bool>>`。時間と領域は $O(H+HW)$。真のマスがなければ空。
+
+## 適用例
+
+「ビットマップの塗りつぶしから外周と穴の格子辺を復元する」。

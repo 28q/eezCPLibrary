@@ -3,11 +3,36 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/DictionarySegmentation.hpp
+    title: "\u8F9E\u66F8\u8A9E\u3078\u306E\u533A\u5207\u308A\u65B9\u306E\u6700\u5C0F\
+      \u8A9E\u6570\u30FB\u500B\u6570\u30FB\u5FA9\u5143"
+  - icon: ':warning:'
+    path: daily/string/DynamicDictionaryOccurrences.hpp
+    title: "\u672A\u767B\u9332\u8A9E\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u3067\u304D\
+      \u308B\u8F9E\u66F8\u306E\u90E8\u5206\u6587\u5B57\u5217\u7167\u5408"
+  - icon: ':warning:'
+    path: daily/string/GappedPattern.hpp
+    title: "\u6587\u5B57\u30D6\u30ED\u30C3\u30AF\u3092\u6307\u5B9A\u7BC4\u56F2\u306E\
+      \u9593\u9694\u3067\u3064\u306A\u3050\u7167\u5408"
+  - icon: ':warning:'
+    path: daily/string/WeightedPatternPacking.hpp
+    title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
+      \u6700\u5927\u91CD\u307F\u9078\u629E"
+  - icon: ':warning:'
     path: daily/string/weighted_aho_corasick.hpp
     title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
   - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+    title: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_grammar_and_packing.cpp
+    title: tests/daily_text_grammar_and_packing.cpp
+  - icon: ':warning:'
+    path: tests/daily_text_selection.cpp
+    title: tests/daily_text_selection.cpp
   - icon: ':warning:'
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
@@ -133,9 +158,16 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
-  - daily/string/weighted_aho_corasick.hpp
   - tests/daily_string_matching.cpp
+  - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
+  - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_text_selection.cpp
   - tests/weighted_aho_corasick.cpp
+  - daily/string/DynamicDictionaryOccurrences.hpp
+  - daily/string/weighted_aho_corasick.hpp
+  - daily/string/DictionarySegmentation.hpp
+  - daily/string/WeightedPatternPacking.hpp
+  - daily/string/GappedPattern.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

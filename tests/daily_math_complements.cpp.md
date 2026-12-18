@@ -10,7 +10,7 @@ data:
   - icon: ':warning:'
     path: daily/dp/LinearRecurrence.hpp
     title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u7B2C n \u9805\uFF08\u534A\u74B0\uFF09"
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/fps998.hpp
     title: "FPS \u9006\u5143\u3068\u7DDA\u5F62\u6F38\u5316\u5F0F\uFF08daily\uFF09"
   - icon: ':warning:'

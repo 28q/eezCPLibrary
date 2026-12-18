@@ -5,10 +5,22 @@ data:
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/MinimumSpanningForestCount.hpp
+    title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_banded_and_counting.cpp
+    title: tests/daily_banded_and_counting.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
@@ -148,10 +160,14 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/FieldLinearSystem.hpp
   requiredBy:
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_number_algebra.cpp
+  - tests/daily_banded_and_counting.cpp
+  - daily/graph/MinimumSpanningForestCount.hpp
   timestamp: '2026-12-19 00:29:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
 documentation_of: daily/linear-algebra/FieldLinearSystem.hpp
 layout: document

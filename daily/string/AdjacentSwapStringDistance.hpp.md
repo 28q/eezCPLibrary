@@ -1,0 +1,148 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: daily/algorithm/InversionCount.hpp
+    title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_adjacent_swap_string_distance.cpp
+    title: tests/daily_adjacent_swap_string_distance.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/string/AdjacentSwapStringDistance.hpp\"\n// eez CP\
+    \ Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/InversionCount.hpp\"\
+    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
+    #include <cstdint>\n#include <functional>\n#include <numeric>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct InversionProfile {\n    std::uint64_t total\
+    \ = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n};\nnamespace\
+    \ inversion_detail {\ntemplate<bool profile, class Seq, class Less>\nInversionProfile\
+    \ solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n    std::vector<std::size_t>\
+    \ id(n), tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
+    \ out;\n    if constexpr (profile) { out.greater_before.resize(n); out.smaller_after.resize(n);\
+    \ }\n    auto sort = [&](auto&& self, std::size_t l, std::size_t r) -> void {\n\
+    \        if (r-l < 2) return;\n        auto m = l+(r-l)/2;\n        self(self,l,m);\
+    \ self(self,m,r);\n        auto i=l, j=m;\n        for (auto k=l; k<r; ++k) {\n\
+    \            if (j<r && (i==m || less(a[id[j]],a[id[i]]))) {\n               \
+    \ out.total += m-i;\n                if constexpr (profile) out.greater_before[id[j]]\
+    \ += m-i;\n                tmp[k] = id[j++];\n            } else {\n         \
+    \       if constexpr (profile) out.smaller_after[id[i]] += j-m;\n            \
+    \    tmp[k] = id[i++];\n            }\n        }\n        for (auto k=l; k<r;\
+    \ ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return out;\n}\n} // namespace\
+    \ inversion_detail\n\ntemplate<class Seq, class Less = std::less<>>\nstd::uint64_t\
+    \ inversion_count(const Seq& a, Less less = {}) {\n    return inversion_detail::solve<false>(a,less).total;\n\
+    }\ntemplate<class Seq, class Less = std::less<>>\nInversionProfile inversion_profile(const\
+    \ Seq& a, Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n\
+    }\n\n} // namespace eez::daily\n#line 4 \"daily/string/AdjacentSwapStringDistance.hpp\"\
+    \n#include <array>\n#include <concepts>\n#line 8 \"daily/string/AdjacentSwapStringDistance.hpp\"\
+    \n#include <limits>\n#include <map>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <type_traits>\n#include <utility>\n\
+    #line 17 \"daily/string/AdjacentSwapStringDistance.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct AdjacentSwapStringDistance {\n    std::uint64_t swaps;\n    // For\
+    \ each target position, the matched original source index.\n    std::vector<std::size_t>\
+    \ source_indices;\n};\n\nnamespace adjacent_swap_string_detail {\nstruct Positions\
+    \ { std::vector<std::size_t> indices; std::size_t used = 0; };\n\ntemplate<class\
+    \ Lookup>\nstd::optional<AdjacentSwapStringDistance> solve(std::size_t n, Lookup\
+    \ lookup) {\n    using U = std::uint64_t;\n    constexpr auto max = std::numeric_limits<U>::max();\n\
+    \    static_assert(std::numeric_limits<std::size_t>::digits <= 64);\n    if (n\
+    \ > 1) {\n        const U a = n % 2 ? n : n / 2, b = n % 2 ? (n - 1) / 2 : n -\
+    \ 1;\n        if (a > max / b) throw std::length_error(\"possible adjacent swap\
+    \ count exceeds uint64_t\");\n    }\n    std::vector<std::size_t> order;\n   \
+    \ order.reserve(n);\n    for (std::size_t i = 0; i < n; ++i) {\n        auto*\
+    \ p = lookup(i);\n        if (!p || p->used == p->indices.size()) return std::nullopt;\n\
+    \        order.push_back(p->indices[p->used++]);\n    }\n    return AdjacentSwapStringDistance{inversion_count(order),\
+    \ std::move(order)};\n}\n} // namespace adjacent_swap_string_detail\n\ninline\
+    \ std::optional<AdjacentSwapStringDistance> adjacent_swap_distance(std::string_view\
+    \ from,\n                                                                    \
+    \     std::string_view to) {\n    if (from.size() != to.size()) return std::nullopt;\n\
+    \    std::array<adjacent_swap_string_detail::Positions, 256> positions;\n    for\
+    \ (std::size_t i = 0; i < from.size(); ++i)\n        positions[static_cast<unsigned\
+    \ char>(from[i])].indices.push_back(i);\n    return adjacent_swap_string_detail::solve(from.size(),\
+    \ [&](std::size_t i) {\n        return &positions[static_cast<unsigned char>(to[i])];\n\
+    \    });\n}\n\ntemplate<std::integral A, std::integral B, std::size_t E, std::size_t\
+    \ F>\n    requires std::same_as<std::remove_cv_t<A>, std::remove_cv_t<B>>\nstd::optional<AdjacentSwapStringDistance>\
+    \ adjacent_swap_distance(std::span<A, E> from,\n                             \
+    \                                     std::span<B, F> to) {\n    if (from.size()\
+    \ != to.size()) return std::nullopt;\n    std::map<std::remove_cv_t<A>, adjacent_swap_string_detail::Positions>\
+    \ positions;\n    for (std::size_t i = 0; i < from.size(); ++i) positions[from[i]].indices.push_back(i);\n\
+    \    return adjacent_swap_string_detail::solve(from.size(), [&](std::size_t i)\
+    \ {\n        const auto p = positions.find(to[i]);\n        return p == positions.end()\
+    \ ? nullptr : &p->second;\n    });\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ \"../algorithm/InversionCount.hpp\"\n#include <array>\n#include <concepts>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct AdjacentSwapStringDistance {\n    std::uint64_t swaps;\n    // For\
+    \ each target position, the matched original source index.\n    std::vector<std::size_t>\
+    \ source_indices;\n};\n\nnamespace adjacent_swap_string_detail {\nstruct Positions\
+    \ { std::vector<std::size_t> indices; std::size_t used = 0; };\n\ntemplate<class\
+    \ Lookup>\nstd::optional<AdjacentSwapStringDistance> solve(std::size_t n, Lookup\
+    \ lookup) {\n    using U = std::uint64_t;\n    constexpr auto max = std::numeric_limits<U>::max();\n\
+    \    static_assert(std::numeric_limits<std::size_t>::digits <= 64);\n    if (n\
+    \ > 1) {\n        const U a = n % 2 ? n : n / 2, b = n % 2 ? (n - 1) / 2 : n -\
+    \ 1;\n        if (a > max / b) throw std::length_error(\"possible adjacent swap\
+    \ count exceeds uint64_t\");\n    }\n    std::vector<std::size_t> order;\n   \
+    \ order.reserve(n);\n    for (std::size_t i = 0; i < n; ++i) {\n        auto*\
+    \ p = lookup(i);\n        if (!p || p->used == p->indices.size()) return std::nullopt;\n\
+    \        order.push_back(p->indices[p->used++]);\n    }\n    return AdjacentSwapStringDistance{inversion_count(order),\
+    \ std::move(order)};\n}\n} // namespace adjacent_swap_string_detail\n\ninline\
+    \ std::optional<AdjacentSwapStringDistance> adjacent_swap_distance(std::string_view\
+    \ from,\n                                                                    \
+    \     std::string_view to) {\n    if (from.size() != to.size()) return std::nullopt;\n\
+    \    std::array<adjacent_swap_string_detail::Positions, 256> positions;\n    for\
+    \ (std::size_t i = 0; i < from.size(); ++i)\n        positions[static_cast<unsigned\
+    \ char>(from[i])].indices.push_back(i);\n    return adjacent_swap_string_detail::solve(from.size(),\
+    \ [&](std::size_t i) {\n        return &positions[static_cast<unsigned char>(to[i])];\n\
+    \    });\n}\n\ntemplate<std::integral A, std::integral B, std::size_t E, std::size_t\
+    \ F>\n    requires std::same_as<std::remove_cv_t<A>, std::remove_cv_t<B>>\nstd::optional<AdjacentSwapStringDistance>\
+    \ adjacent_swap_distance(std::span<A, E> from,\n                             \
+    \                                     std::span<B, F> to) {\n    if (from.size()\
+    \ != to.size()) return std::nullopt;\n    std::map<std::remove_cv_t<A>, adjacent_swap_string_detail::Positions>\
+    \ positions;\n    for (std::size_t i = 0; i < from.size(); ++i) positions[from[i]].indices.push_back(i);\n\
+    \    return adjacent_swap_string_detail::solve(from.size(), [&](std::size_t i)\
+    \ {\n        const auto p = positions.find(to[i]);\n        return p == positions.end()\
+    \ ? nullptr : &p->second;\n    });\n}\n\n} // namespace eez::daily\n"
+  dependsOn:
+  - daily/algorithm/InversionCount.hpp
+  isVerificationFile: false
+  path: daily/string/AdjacentSwapStringDistance.hpp
+  requiredBy:
+  - tests/daily_adjacent_swap_string_distance.cpp
+  timestamp: '2026-12-19 02:36:54+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/string/AdjacentSwapStringDistance.hpp
+layout: document
+title: "\u91CD\u8907\u8981\u7D20\u304C\u3042\u308B\u5217\u306E\u96A3\u63A5\u4EA4\u63DB\
+  \u8DDD\u96E2"
+---
+
+## 問題
+
+2つの列に対して、隣り合う要素の交換だけで片方をもう片方に変えるための最小回数と、各要素の対応を求める。
+
+## API
+
+- `eez::daily::adjacent_swap_distance(from,to)`：2つのバイト列または同じ整数型の `span` を渡す。多重集合が異なれば `nullopt`。
+- `swaps` は最小回数。 `source_indices[j]` は、結果の第 $j$ 要素に対応する入力の0始まり添字。
+- 同じ値の中では元の順序を保って割り当てる。入力長 $N$ に対し $N(N-1)/2$ が符号なし64ビットに収まること。
+
+~~~cpp
+#include "daily/string/AdjacentSwapStringDistance.hpp"
+#include <cassert>
+int main() {
+    const auto d = eez::daily::adjacent_swap_distance("baab", "abba");
+    assert(d && d->swaps == 2);
+    assert(d->source_indices[0] == 1);
+}
+~~~
+
+## 計算量
+
+長さ $N$ に対して時間 $O(N\log(N+1)+1)$、空間 $O(N+1)$。対応する元添字を並べ、その転倒数を求める。

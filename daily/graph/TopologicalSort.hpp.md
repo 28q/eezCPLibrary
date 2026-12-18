@@ -3,17 +3,30 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/CriticalPathSchedule.hpp
+    title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
+      \u30C6\u30A3\u30AB\u30EB\u30D1\u30B9"
+  - icon: ':warning:'
     path: daily/graph/DAGPathCover.hpp
     title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
   - icon: ':warning:'
     path: daily/graph/DAGReachability.hpp
     title: "DAG \u306E\u5230\u9054\u53EF\u80FD\u6027\u3068\u63A8\u79FB\u7C21\u7D04"
   - icon: ':warning:'
+    path: daily/graph/PosetChainDecomposition.hpp
+    title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
+  - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
   - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_optimal_certificates.cpp
+    title: tests/daily_graph_optimal_certificates.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_resilience_and_cover.cpp
+    title: tests/daily_graph_resilience_and_cover.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
@@ -78,10 +91,14 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_constructive_graph.cpp
+  - daily/graph/PosetChainDecomposition.hpp
   - daily/graph/DAGPathCover.hpp
   - daily/graph/DAGReachability.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_directed_core.cpp
+  - daily/graph/CriticalPathSchedule.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

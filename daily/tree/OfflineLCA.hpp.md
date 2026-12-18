@@ -1,0 +1,121 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':x:'
+    path: daily/tree/OfflineTreePathPositions.hpp
+    title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\u62EC\
+      \u53D6\u5F97"
+  - icon: ':warning:'
+    path: tests/daily_graph_queries_and_order.cpp
+    title: tests/daily_graph_queries_and_order.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_witnesses.cpp
+    title: tests/daily_graph_witnesses.cpp
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
+    title: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
+    title: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
+  _isVerificationFailed: true
+  _pathExtension: hpp
+  _verificationStatusIcon: ':x:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/tree/OfflineLCA.hpp\"\n#include <cstddef>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Parent -1 denotes a root. Answers are\
+    \ in input query order.\ninline std::vector<int> offline_lca(std::span<const int>\
+    \ parent,\n                                    std::span<const std::pair<int,int>>\
+    \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
+    \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
+    \        const int p=parent[v];\n        if (p < -1 || p >= n) throw std::out_of_range(\"\
+    parent vertex\");\n        if (p >= 0) children[p].push_back(v);\n    }\n    std::vector<std::vector<std::pair<int,Id>>>\
+    \ at(n);\n    for (Id i=0; i<queries.size(); ++i) {\n        const auto [u,v]=queries[i];\n\
+    \        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"LCA query vertex\"\
+    );\n        at[u].emplace_back(v,i);\n        at[v].emplace_back(u,i);\n    }\n\
+    \    std::vector<int> ans(queries.size(),-1), dsu(n), size(n,1), ancestor(n),\
+    \ root(n,-1);\n    std::vector<bool> done(n);\n    auto find=[&](int u) {\n  \
+    \      while (u!=dsu[u]) { dsu[u]=dsu[dsu[u]]; u=dsu[u]; }\n        return u;\n\
+    \    };\n    struct Frame { int vertex; Id next; };\n    std::vector<Frame> stack;\n\
+    \    int seen=0;\n    auto enter=[&](int v,int r) { dsu[v]=ancestor[v]=v; root[v]=r;\
+    \ ++seen; stack.push_back({v,0}); };\n    for (int r=0; r<n; ++r) if (parent[r]==-1)\
+    \ {\n        enter(r,r);\n        while (!stack.empty()) {\n            auto&\
+    \ [v,i]=stack.back();\n            if (i<children[v].size()) { enter(children[v][i++],r);\
+    \ continue; }\n            done[v]=true;\n            for (auto [w,id]:at[v])\
+    \ if (root[w]==r && done[w]) ans[id]=ancestor[find(w)];\n            const int\
+    \ u=v;\n            stack.pop_back();\n            if (!stack.empty()) {\n   \
+    \             const int p=stack.back().vertex;\n                int a=find(p),b=find(u);\n\
+    \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
+    \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
+    \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
+    \ ans;\n}\n}  // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Parent -1 denotes a root. Answers are in input query order.\ninline std::vector<int>\
+    \ offline_lca(std::span<const int> parent,\n                                 \
+    \   std::span<const std::pair<int,int>> queries) {\n    using Id = std::size_t;\n\
+    \    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max())) throw\
+    \ std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
+    \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
+    \        const int p=parent[v];\n        if (p < -1 || p >= n) throw std::out_of_range(\"\
+    parent vertex\");\n        if (p >= 0) children[p].push_back(v);\n    }\n    std::vector<std::vector<std::pair<int,Id>>>\
+    \ at(n);\n    for (Id i=0; i<queries.size(); ++i) {\n        const auto [u,v]=queries[i];\n\
+    \        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"LCA query vertex\"\
+    );\n        at[u].emplace_back(v,i);\n        at[v].emplace_back(u,i);\n    }\n\
+    \    std::vector<int> ans(queries.size(),-1), dsu(n), size(n,1), ancestor(n),\
+    \ root(n,-1);\n    std::vector<bool> done(n);\n    auto find=[&](int u) {\n  \
+    \      while (u!=dsu[u]) { dsu[u]=dsu[dsu[u]]; u=dsu[u]; }\n        return u;\n\
+    \    };\n    struct Frame { int vertex; Id next; };\n    std::vector<Frame> stack;\n\
+    \    int seen=0;\n    auto enter=[&](int v,int r) { dsu[v]=ancestor[v]=v; root[v]=r;\
+    \ ++seen; stack.push_back({v,0}); };\n    for (int r=0; r<n; ++r) if (parent[r]==-1)\
+    \ {\n        enter(r,r);\n        while (!stack.empty()) {\n            auto&\
+    \ [v,i]=stack.back();\n            if (i<children[v].size()) { enter(children[v][i++],r);\
+    \ continue; }\n            done[v]=true;\n            for (auto [w,id]:at[v])\
+    \ if (root[w]==r && done[w]) ans[id]=ancestor[find(w)];\n            const int\
+    \ u=v;\n            stack.pop_back();\n            if (!stack.empty()) {\n   \
+    \             const int p=stack.back().vertex;\n                int a=find(p),b=find(u);\n\
+    \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
+    \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
+    \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
+    \ ans;\n}\n}  // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/tree/OfflineLCA.hpp
+  requiredBy:
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - daily/tree/OfflineTreePathPositions.hpp
+  timestamp: '2026-12-19 01:53:38+09:00'
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
+  - verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
+documentation_of: daily/tree/OfflineLCA.hpp
+layout: document
+title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
+---
+
+親配列で表された根付き森と頂点対の列に対し、各対の最小共通祖先を入力順に求める。
+
+親の値は頂点番号（0 始まり）または根を表す `-1`。異なる木の対には `-1` を返す。
+
+## API
+
+`offline_lca(parent, queries)` に整数の親配列と `(a,b)` の列を渡す。親の循環は `std::invalid_argument`、範囲外の頂点は `std::out_of_range`。
+
+## 計算量
+
+頂点数 $N$、質問数 $Q$ として時間 $O((N+Q)\alpha(N))$、領域 $O(N+Q)$。Tarjan の木走査と Union–Find を用いる。深さに比例する再帰は使わない。
+
+```cpp
+#include "daily/tree/OfflineLCA.hpp"
+int main() {
+    std::vector<int> p = {-1,0,0,1,-1};
+    std::vector<std::pair<int,int>> q = { {3,2},{1,3},{2,4}};
+    return eez::daily::offline_lca(p,q) != std::vector<int>{0,1,-1};
+}
+```

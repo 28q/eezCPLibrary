@@ -1,0 +1,100 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/daily_ranked_schedules_and_matroids.cpp
+    title: tests/daily_ranked_schedules_and_matroids.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/optimization/KBestIntervalSchedules.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
+    \ };\nstruct RankedIntervalSchedule {\n    std::int64_t weight;\n    std::vector<std::size_t>\
+    \ indices;\n};\n\ninline std::vector<RankedIntervalSchedule> k_best_interval_schedules(\n\
+    \    std::span<const RankedScheduleInterval> intervals,std::size_t k) {\n    using\
+    \ I=std::int64_t;\n    if (!k) return {};\n    struct Job { I start,end,weight;std::size_t\
+    \ id; };\n    std::vector<Job> a;\n    for (std::size_t i=0;i<intervals.size();++i)\
+    \ {\n        auto [l,r,w]=intervals[i];\n        if (l>=r) throw std::invalid_argument(\"\
+    empty ranked schedule interval\");\n        a.push_back({l,r,w,i});\n    }\n \
+    \   std::sort(a.begin(),a.end(),[](auto l,auto r) {return l.end==r.end?l.id<r.id:l.end<r.end;});\n\
+    \    std::vector<I> ends;\n    for(auto x:a)ends.push_back(x.end);\n    struct\
+    \ Chain { std::size_t item,prev; };\n    struct Entry { I weight;std::size_t path;\
+    \ };\n    std::vector<Chain> pool{{0,0}};\n    std::vector<std::vector<Entry>>\
+    \ dp(a.size()+1);\n    dp[0].push_back({0,0});\n    const auto add=[](I x,I y)\
+    \ {\n        if ((y>0&&x>std::numeric_limits<I>::max()-y) ||\n            (y<0&&x<std::numeric_limits<I>::min()-y))\n\
+    \            throw std::overflow_error(\"ranked schedule weight\");\n        return\
+    \ x+y;\n    };\n    for (std::size_t i=0;i<a.size();++i) {\n        const auto\
+    \ x=a[i];\n        const auto p=std::upper_bound(ends.begin(),ends.end(),x.start)-ends.begin();\n\
+    \        const auto& skip=dp[i];const auto& compatible=dp[p];\n        auto& cur=dp[i+1];\n\
+    \        std::size_t j=0,t=0;\n        while(cur.size()<k && (j<skip.size()||t<compatible.size())){\n\
+    \            if(t==compatible.size() || (j<skip.size()&&skip[j].weight>=add(compatible[t].weight,x.weight))){\n\
+    \                cur.push_back(skip[j++]);continue;\n            }\n         \
+    \   const auto other=compatible[t++];\n            pool.push_back({x.id,other.path});\n\
+    \            cur.push_back({add(other.weight,x.weight),pool.size()-1});\n    \
+    \    }\n    }\n    std::vector<RankedIntervalSchedule> result;\n    for(auto e:dp.back()){\n\
+    \        RankedIntervalSchedule x{e.weight,{}};\n        for(auto t=e.path;t;t=pool[t].prev)x.indices.push_back(pool[t].item);\n\
+    \        std::reverse(x.indices.begin(),x.indices.end());\n        result.push_back(std::move(x));\n\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RankedScheduleInterval {\
+    \ std::int64_t start,end,weight; };\nstruct RankedIntervalSchedule {\n    std::int64_t\
+    \ weight;\n    std::vector<std::size_t> indices;\n};\n\ninline std::vector<RankedIntervalSchedule>\
+    \ k_best_interval_schedules(\n    std::span<const RankedScheduleInterval> intervals,std::size_t\
+    \ k) {\n    using I=std::int64_t;\n    if (!k) return {};\n    struct Job { I\
+    \ start,end,weight;std::size_t id; };\n    std::vector<Job> a;\n    for (std::size_t\
+    \ i=0;i<intervals.size();++i) {\n        auto [l,r,w]=intervals[i];\n        if\
+    \ (l>=r) throw std::invalid_argument(\"empty ranked schedule interval\");\n  \
+    \      a.push_back({l,r,w,i});\n    }\n    std::sort(a.begin(),a.end(),[](auto\
+    \ l,auto r) {return l.end==r.end?l.id<r.id:l.end<r.end;});\n    std::vector<I>\
+    \ ends;\n    for(auto x:a)ends.push_back(x.end);\n    struct Chain { std::size_t\
+    \ item,prev; };\n    struct Entry { I weight;std::size_t path; };\n    std::vector<Chain>\
+    \ pool{{0,0}};\n    std::vector<std::vector<Entry>> dp(a.size()+1);\n    dp[0].push_back({0,0});\n\
+    \    const auto add=[](I x,I y) {\n        if ((y>0&&x>std::numeric_limits<I>::max()-y)\
+    \ ||\n            (y<0&&x<std::numeric_limits<I>::min()-y))\n            throw\
+    \ std::overflow_error(\"ranked schedule weight\");\n        return x+y;\n    };\n\
+    \    for (std::size_t i=0;i<a.size();++i) {\n        const auto x=a[i];\n    \
+    \    const auto p=std::upper_bound(ends.begin(),ends.end(),x.start)-ends.begin();\n\
+    \        const auto& skip=dp[i];const auto& compatible=dp[p];\n        auto& cur=dp[i+1];\n\
+    \        std::size_t j=0,t=0;\n        while(cur.size()<k && (j<skip.size()||t<compatible.size())){\n\
+    \            if(t==compatible.size() || (j<skip.size()&&skip[j].weight>=add(compatible[t].weight,x.weight))){\n\
+    \                cur.push_back(skip[j++]);continue;\n            }\n         \
+    \   const auto other=compatible[t++];\n            pool.push_back({x.id,other.path});\n\
+    \            cur.push_back({add(other.weight,x.weight),pool.size()-1});\n    \
+    \    }\n    }\n    std::vector<RankedIntervalSchedule> result;\n    for(auto e:dp.back()){\n\
+    \        RankedIntervalSchedule x{e.weight,{}};\n        for(auto t=e.path;t;t=pool[t].prev)x.indices.push_back(pool[t].item);\n\
+    \        std::reverse(x.indices.begin(),x.indices.end());\n        result.push_back(std::move(x));\n\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/optimization/KBestIntervalSchedules.hpp
+  requiredBy:
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  timestamp: '2026-12-19 02:23:30+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/optimization/KBestIntervalSchedules.hpp
+layout: document
+title: "\u91CD\u307F\u306E\u5927\u304D\u3044\u9806\u306B\u5217\u6319\u3059\u308B\u533A\
+  \u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB"
+---
+
+重みつきの区間列に対して、互いに交わらない区間の選び方を、総重みの大きい順に最大 $K$ 通り求める。
+
+## API
+
+- `k_best_interval_schedules(intervals,k)`：各区間は `RankedScheduleInterval{start,end,weight}`。結果は総重み `weight` と実施順の元の区間番号 `indices`。
+- 区間は非空半開区間。接点だけを共有してもよい。空の選択も候補に含め、入力番号の集合が違えば別に数える。同点の順序は問わない。
+
+## 制約（適用条件）
+
+- 時刻・重みは符号付き64ビット。探索中の総重みが範囲外なら例外。
+- 区間数 $N$、出力される添字数の総和 $L$ として、時間 $O(N\log(N+1)+KN+L)$、出力以外の空間 $O((K+1)N)$。
+
+検索例：重ならない区間の上位Kスケジュール、次善の区間選択、k-best weighted interval schedules.

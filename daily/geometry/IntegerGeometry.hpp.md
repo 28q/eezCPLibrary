@@ -10,6 +10,18 @@ data:
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
+    path: daily/geometry/ConvexMaxTriangle.hpp
+    title: "\u51F8\u591A\u89D2\u5F62\u306E\u9802\u70B9\u304B\u3089\u6700\u5927\u9762\
+      \u7A4D\u306E\u4E09\u89D2\u5F62"
+  - icon: ':warning:'
+    path: daily/geometry/ConvexMinkowski.hpp
+    title: "\u51F8\u591A\u89D2\u5F62\u306E\u30DF\u30F3\u30B3\u30D5\u30B9\u30AD\u30FC\
+      \u548C"
+  - icon: ':warning:'
+    path: daily/geometry/DiscreteFrechet.hpp
+    title: "\u6298\u308C\u7DDA\u306E\u96E2\u6563\u30D5\u30EC\u30B7\u30A7\u8DDD\u96E2\
+      \u3068\u5BFE\u5FDC"
+  - icon: ':warning:'
     path: daily/geometry/FixedRadiusDisk.hpp
     title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E\
       \u6700\u5927\u500B\u6570"
@@ -29,6 +41,26 @@ data:
     title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u4E00\u62EC\u6700\
       \u8FD1\u70B9"
   - icon: ':warning:'
+    path: daily/geometry/MaximumCollinearPoints.hpp
+    title: "\u6700\u591A\u306E\u70B9\u304C\u4E57\u308B\u76F4\u7DDA\u3068\u5165\u529B\
+      \u756A\u53F7"
+  - icon: ':warning:'
+    path: daily/geometry/MinimumAreaEnclosingRectangle.hpp
+    title: "\u51F8\u591A\u89D2\u5F62\u3092\u8986\u3046\u6700\u5C0F\u9762\u7A4D\u9577\
+      \u65B9\u5F62"
+  - icon: ':warning:'
+    path: daily/geometry/MonotonePolygonIndex.hpp
+    title: "x\u5358\u8ABF\u306A\u51F9\u591A\u89D2\u5F62\u306E\u70B9\u5305\u542B\u3092\
+      \u4E8C\u5206\u63A2\u7D22"
+  - icon: ':warning:'
+    path: daily/geometry/OrthogonalPolygonBoolean.hpp
+    title: "\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u8AD6\u7406\u6F14\u7B97\u3068\u5883\
+      \u754C\u8F2A\u90ED"
+  - icon: ':warning:'
+    path: daily/geometry/ParallelogramCount.hpp
+    title: "\u70B9\u96C6\u5408\u306E\u975E\u9000\u5316\u306A\u5E73\u884C\u56DB\u8FBA\
+      \u5F62\u306E\u500B\u6570"
+  - icon: ':warning:'
     path: daily/geometry/PointKdTree.hpp
     title: "\u9759\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u63A2\u7D22\u3068\u77E9\
       \u5F62\u691C\u7D22"
@@ -36,13 +68,42 @@ data:
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
   - icon: ':warning:'
+    path: daily/geometry/PolygonClosestPair.hpp
+    title: "2\u3064\u306E\u591A\u89D2\u5F62\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u6700\
+      \u8FD1\u70B9\u5BFE"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonSimplicity.hpp
+    title: "\u591A\u89D2\u5F62\u306E\u5358\u7D14\u6027\u5224\u5B9A\u3068\u4EA4\u5DEE\
+      \u8FBA"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonTriangulation.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u4E09\u89D2\u5F62\u5206\u5272"
+  - icon: ':warning:'
+    path: daily/geometry/PolygonVisibilityPath.hpp
+    title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u3092\u901A\u308B2\u70B9\
+      \u9593\u6700\u77ED\u8DEF"
+  - icon: ':warning:'
     path: daily/geometry/SegmentBoxClip.hpp
     title: "\u76F4\u7DDA\u30FB\u534A\u76F4\u7DDA\u30FB\u7DDA\u5206\u306E\u9577\u65B9\
       \u5F62\u5185\u533A\u9593"
   - icon: ':warning:'
+    path: daily/geometry/SegmentIntersectionSweep.hpp
+    title: "\u7DDA\u5206\u96C6\u5408\u304B\u3089\u4EA4\u5DEE\u3059\u308B1\u7D44\u3092\
+      \u6C42\u3081\u308B\u8D70\u67FB\u7DDA"
+  - icon: ':warning:'
     path: daily/geometry/SimplePolygon.hpp
     title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u9762\u7A4D\u3068\u5185\u5916\u5224\
       \u5B9A"
+  - icon: ':warning:'
+    path: daily/geometry/SquareCount2D.hpp
+    title: "\u70B9\u96C6\u5408\u304B\u3089\u4F5C\u308B\u5168\u65B9\u5411\u306E\u6B63\
+      \u65B9\u5F62\u306E\u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_convex_and_boundary.cpp
+    title: tests/daily_convex_and_boundary.cpp
+  - icon: ':warning:'
+    path: tests/daily_curve_and_box.cpp
+    title: tests/daily_curve_and_box.cpp
   - icon: ':warning:'
     path: tests/daily_geometric_search.cpp
     title: tests/daily_geometric_search.cpp
@@ -50,11 +111,32 @@ data:
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
   - icon: ':warning:'
+    path: tests/daily_geometry_checks.cpp
+    title: tests/daily_geometry_checks.cpp
+  - icon: ':warning:'
     path: tests/daily_geometry_metrics.cpp
     title: tests/daily_geometry_metrics.cpp
   - icon: ':warning:'
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp
+  - icon: ':warning:'
+    path: tests/daily_mesh_and_incidence.cpp
+    title: tests/daily_mesh_and_incidence.cpp
+  - icon: ':warning:'
+    path: tests/daily_plane_and_rook.cpp
+    title: tests/daily_plane_and_rook.cpp
+  - icon: ':warning:'
+    path: tests/daily_polygon_algorithms.cpp
+    title: tests/daily_polygon_algorithms.cpp
+  - icon: ':warning:'
+    path: tests/daily_regions_and_alignment.cpp
+    title: tests/daily_regions_and_alignment.cpp
+  - icon: ':warning:'
+    path: tests/daily_solid_and_visibility.cpp
+    title: tests/daily_solid_and_visibility.cpp
+  - icon: ':warning:'
+    path: tests/daily_sweep_and_contours.cpp
+    title: tests/daily_sweep_and_contours.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
@@ -113,21 +195,44 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/SegmentBoxClip.hpp
-  - daily/geometry/PointKdTree.hpp
-  - daily/geometry/GridMetricDiameter.hpp
-  - daily/geometry/ManhattanNearest.hpp
-  - daily/geometry/ConvexHull.hpp
-  - daily/geometry/ConvexEnclosingStrip.hpp
-  - daily/geometry/GridNeighborhood.hpp
-  - daily/geometry/FixedRadiusDisk.hpp
-  - daily/geometry/SimplePolygon.hpp
-  - daily/geometry/PointSetDiameter.hpp
-  - tests/daily_geometric_search.cpp
-  - tests/daily_geometry_metrics.cpp
+  - tests/daily_convex_and_boundary.cpp
   - tests/daily_geometry_basics.cpp
+  - tests/daily_geometry_checks.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_regions_and_alignment.cpp
   - tests/daily_grid_and_lattice.cpp
+  - tests/daily_mesh_and_incidence.cpp
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_geometric_search.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/SimplePolygon.hpp
+  - daily/geometry/SquareCount2D.hpp
+  - daily/geometry/PolygonSimplicity.hpp
+  - daily/geometry/SegmentBoxClip.hpp
+  - daily/geometry/ConvexHull.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/GridMetricDiameter.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/PointKdTree.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/MaximumCollinearPoints.hpp
+  - daily/geometry/OrthogonalPolygonBoolean.hpp
+  - daily/geometry/ConvexEnclosingStrip.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/ParallelogramCount.hpp
+  - daily/geometry/PolygonTriangulation.hpp
+  - daily/geometry/FixedRadiusDisk.hpp
+  - daily/geometry/SegmentIntersectionSweep.hpp
+  - daily/geometry/ConvexMaxTriangle.hpp
+  - daily/geometry/DiscreteFrechet.hpp
+  - daily/geometry/PointSetDiameter.hpp
+  - daily/geometry/GridNeighborhood.hpp
+  - daily/geometry/ConvexMinkowski.hpp
+  - daily/geometry/ManhattanNearest.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

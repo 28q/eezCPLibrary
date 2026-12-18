@@ -1,0 +1,82 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/optimization/WeightedCompletionSchedule.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u5B8C\u4E86\u6642\u523B\u306E\u7DCF\u548C\u3092\
+      \u6700\u5C0F\u306B\u3059\u308B\u9806\u5E8F"
+  - icon: ':warning:'
+    path: tests/daily_ranked_schedules_and_matroids.cpp
+    title: tests/daily_ranked_schedules_and_matroids.cpp
+  - icon: ':warning:'
+    path: tests/daily_ring_and_combinatorics.cpp
+    title: tests/daily_ring_and_combinatorics.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
+    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
+    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
+    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
+    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
+    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
+    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
+    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
+    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
+    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
+    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
+    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
+    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
+    }\n\n} // namespace eez::daily\n"
+  code: "#pragma once\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\n// Compare a/b and c/d without forming cross-products. Denominators must\
+    \ be nonzero.\nconstexpr int rational_compare(std::int64_t a, std::int64_t b,\n\
+    \                               std::int64_t c, std::int64_t d) {\n    using U\
+    \ = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"zero rational\
+    \ denominator\");\n    const auto magnitude = [](std::int64_t x) {\n        const\
+    \ auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y : y;\n    };\n\
+    \    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool nc = c !=\
+    \ 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n    int sign\
+    \ = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
+    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
+    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
+    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
+    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
+    }\n\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/math/RationalCompare.hpp
+  requiredBy:
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - daily/optimization/WeightedCompletionSchedule.hpp
+  timestamp: '2026-12-19 01:55:39+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/math/RationalCompare.hpp
+layout: document
+title: "\u6709\u7406\u6570\u306E\u53B3\u5BC6\u6BD4\u8F03"
+---
+
+分母が零でない符号付き64ビット整数 $a,b,c,d$ に対して、$a/b$ と $c/d$ の大小関係を求める。
+
+## API
+
+- `rational_compare(a,b,c,d)`：左が小さいなら `-1`、等しいなら `0`、大きいなら `1`。
+- 負の分母や最小の符号付き64ビット整数も扱う。分母が零なら `std::invalid_argument`。
+
+## 計算量
+
+整数部分が等しければ余りの逆数を比べる。比較は交差積を使わず、$O(\log U)$ 回の整数除算、$O(1)$ 追加領域。ここで $U$ は分母の絶対値の最大値に2を足したもの。
+
+~~~cpp
+#include "daily/math/RationalCompare.hpp"
+static_assert(eez::daily::rational_compare(-2,-3,3,4) == -1);
+static_assert(eez::daily::rational_compare(-2,4,1,-2) == 0);
+int main() {}
+~~~

@@ -7,6 +7,12 @@ data:
     title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
       \u6027"
   - icon: ':warning:'
+    path: daily/graph/ShortestPathCriticality.hpp
+    title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
+  - icon: ':warning:'
+    path: tests/daily_graph_constrained_spanning.cpp
+    title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
     path: tests/directed_vertex_failure_scc.cpp
     title: tests/directed_vertex_failure_scc.cpp
   - icon: ':warning:'
@@ -95,10 +101,12 @@ data:
   isVerificationFile: false
   path: daily/graph/DominatorTree.hpp
   requiredBy:
-  - daily/graph/DirectedVertexFailureSCC.hpp
-  - verify/custom/directed_vertex_failure_scc.cpp
   - tests/dominator_tree.cpp
   - tests/directed_vertex_failure_scc.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/DirectedVertexFailureSCC.hpp
   timestamp: '2026-12-15 23:05:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

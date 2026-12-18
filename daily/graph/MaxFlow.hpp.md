@@ -7,8 +7,28 @@ data:
     title: "\u4E0A\u4E0B\u9650\u5236\u7D04\u4ED8\u304D\u30D5\u30ED\u30FC\u306E\u5B9F\
       \u884C\u53EF\u80FD\u6027"
   - icon: ':warning:'
+    path: daily/graph/DisjointDirectedPaths.hpp
+    title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
+      \u30B9\u306E\u6700\u5927\u96C6\u5408"
+  - icon: ':warning:'
+    path: daily/graph/GomoryHuTree.hpp
+    title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
+      \u30AB\u30C3\u30C8"
+  - icon: ':warning:'
+    path: daily/graph/MaximumDensitySubgraph.hpp
+    title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
+  - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_cuts_paths_cycles.cpp
+    title: tests/daily_graph_cuts_paths_cycles.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_games_and_forests.cpp
+    title: tests/daily_graph_games_and_forests.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_pareto_and_moments.cpp
+    title: tests/daily_graph_pareto_and_moments.cpp
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
@@ -135,9 +155,15 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
-  - daily/graph/BoundedFlow.hpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
+  - tests/daily_graph_games_and_forests.cpp
+  - tests/daily_graph_pareto_and_moments.cpp
   - tests/daily_structured_graph.cpp
+  - daily/graph/DisjointDirectedPaths.hpp
+  - daily/graph/GomoryHuTree.hpp
+  - daily/graph/MaximumDensitySubgraph.hpp
+  - daily/graph/BoundedFlow.hpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -3,8 +3,25 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/BridgeAugmentation.hpp
+    title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
+  - icon: ':warning:'
+    path: daily/graph/EdgeFailureConnectivity.hpp
+    title: "\u8FBA\u3092\u4E00\u672C\u9664\u3044\u305F\u3068\u304D\u306E\u9023\u7D50\
+      \u6027"
+  - icon: ':warning:'
+    path: daily/graph/StrongOrientation.hpp
+    title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u306A\u5411\u304D\
+      \u4ED8\u3051"
+  - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_queries_and_order.cpp
+    title: tests/daily_graph_queries_and_order.cpp
+  - icon: ':warning:'
+    path: tests/daily_graph_witnesses.cpp
+    title: tests/daily_graph_witnesses.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
@@ -109,7 +126,12 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_queries_and_order.cpp
   - tests/daily_classic_graph.cpp
+  - daily/graph/StrongOrientation.hpp
+  - daily/graph/BridgeAugmentation.hpp
+  - daily/graph/EdgeFailureConnectivity.hpp
   timestamp: '2026-12-19 00:15:04+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
