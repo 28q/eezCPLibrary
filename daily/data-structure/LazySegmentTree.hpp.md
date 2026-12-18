@@ -19,6 +19,13 @@ data:
     title: "\u5404\u30D6\u30ED\u30C3\u30AF\u306E\u6700\u5927\u5024\u306E\u548C\u304C\
       \u6700\u5C0F\u3068\u306A\u308B\u533A\u9593\u5206\u5272"
   - icon: ':warning:'
+    path: daily/geometry/AxisAlignedSquareCoverage.hpp
+    title: "\u70B9\u3092\u6700\u3082\u591A\u304F\u542B\u3080\u6B63\u65B9\u5F62\u3068\
+      \u6700\u5C0F\u306E\u8FBA\u9577"
+  - icon: ':warning:'
+    path: tests/daily_axis_aligned_square_coverage.cpp
+    title: tests/daily_axis_aligned_square_coverage.cpp
+  - icon: ':warning:'
     path: tests/daily_cyclic_and_interval_dp.cpp
     title: tests/daily_cyclic_and_interval_dp.cpp
   - icon: ':warning:'
@@ -222,13 +229,15 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
+  - tests/daily_profiles_and_bounded_partitions.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
-  - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -249,10 +258,12 @@ title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C
 
 ## 制約（適用条件）
 
-- `op` は結合的で、単位元が必要です。`mapping(f,s)` は `op` と整合する作用です。
-- `compose(newer,older)` は **古い作用の後に新しい作用**。作用が可換である必要はありません。
+- `op` は結合的で、両側単位元が必要です。作用 `mapping(f,s)` は集約と分配法則を満たす必要があります。
+  すなわち $f(x\star y)=f(x)\star f(y)$ が成り立つこと。
+- `compose(newer,older)` は **古い作用の後に新しい作用**。作用が可換である必要はありません。恒等作用の値を渡す必要はありません。
 - 空の集約に作用しても単位元です。区間和へのアフィン作用では、集約値に区間長を持たせます。
 - 境界探索の条件は単位元に対して真で、区間を広げたとき真から偽へ高々一度だけ変化します。
+  探索に渡す述語は `const` で呼び出せる必要があります。
 
 ## API
 
@@ -280,4 +291,4 @@ int main() {
 ## 計算量
 
 - 構築・領域：$O(N)$。
-- 点・区間更新、区間積、点取得、境界探索：$O(\log N)$ 回の演算。全体積は $O(1)$。
+- 点・区間更新、区間積、点取得、境界探索：$O(\log N)$ 回の演算。全体積は $O(1)$。$N\le1$ なら、有効な操作での演算回数は定数です。

@@ -97,16 +97,16 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/DAGReachability.hpp
-  - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_reduction_and_timetable.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGReachability.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
   timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

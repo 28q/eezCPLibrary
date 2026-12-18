@@ -117,16 +117,19 @@ title: "\u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u8CA0\u9589\u8DEF\u5224\u5B9A
 
 辺長が負でもよい有向グラフに対し、全頂点対の最短距離と経路を求める。到達不能と、負閉路によって距離が下に非有界な場合を区別する。
 
-頂点は 0 始まり。辺長は `long long`。平行辺、自己ループ、非連結グラフを扱う。
+頂点は $0$ 始まり。辺長は `long long`。平行辺、自己ループ、非連結グラフを扱います。
+負閉路の影響があるのは、始点からその閉路に到達でき、閉路から終点まで到達できる対だけです。
 
 ## API
 
 - `FloydWarshall(n,edges)`: 有向辺 `FloydWarshall::Edge{from,to,cost}` の列を渡す。
-- `state(u,v)`: `finite`・`unreachable`・`negative_infinity` のいずれか。
+- `size()`：頂点数。空グラフも構築できますが、この場合は頂点対の照会はできません。
+- `state(u,v)`：`FloydWarshall::State` の `finite`・`unreachable`・`negative_infinity` のいずれか。
 - `distance(u,v)`: 有限なら最短距離、それ以外は空の `std::optional`。
 - `path(u,v)`: 有限なら最短路の頂点列。有限の同一頂点では `{u}`、有限でないときは空列。
 
-計算途中の距離の和が符号付き 64 ビットに収まらないときは `std::overflow_error`。
+候補距離の和が `long long` の範囲外なら `std::overflow_error`。
+  その候補が採用されるかどうかにかかわらず、試した和には表現可能であることが必要です。
 
 ## 計算量
 

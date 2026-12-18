@@ -173,8 +173,8 @@ data:
   isVerificationFile: false
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
-  - daily/fps/ImplicitAlgebraicSeries.hpp
   - tests/daily_formal_and_tensor.cpp
+  - daily/fps/ImplicitAlgebraicSeries.hpp
   timestamp: '2026-12-19 03:20:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

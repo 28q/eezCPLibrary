@@ -6,6 +6,9 @@ data:
     path: daily/tree/NearestActiveTreeVertex.hpp
     title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
   - icon: ':warning:'
+    path: daily/tree/NearestTreeColor.hpp
+    title: "\u68EE\u306E\u6307\u5B9A\u8272\u3078\u306E\u6700\u8FD1\u508D (NearestTreeColor)"
+  - icon: ':warning:'
     path: daily/tree/TreeRadiusCover.hpp
     title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
       \u4E2D\u5FC3"
@@ -15,6 +18,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_resilience_and_cover.cpp
     title: tests/daily_graph_resilience_and_cover.cpp
+  - icon: ':warning:'
+    path: tests/daily_tree_color_and_cardinality.cpp
+    title: tests/daily_tree_color_and_cardinality.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -106,11 +112,13 @@ data:
   isVerificationFile: false
   path: daily/tree/CentroidDecomposition.hpp
   requiredBy:
-  - daily/tree/NearestActiveTreeVertex.hpp
-  - daily/tree/TreeRadiusCover.hpp
   - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
   - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_tree_color_and_cardinality.cpp
+  - daily/tree/TreeRadiusCover.hpp
+  - daily/tree/NearestTreeColor.hpp
+  - daily/tree/NearestActiveTreeVertex.hpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

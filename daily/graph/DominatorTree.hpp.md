@@ -101,12 +101,12 @@ data:
   isVerificationFile: false
   path: daily/graph/DominatorTree.hpp
   requiredBy:
-  - daily/graph/DirectedVertexFailureSCC.hpp
-  - daily/graph/ShortestPathCriticality.hpp
-  - verify/custom/directed_vertex_failure_scc.cpp
   - tests/dominator_tree.cpp
   - tests/directed_vertex_failure_scc.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/DirectedVertexFailureSCC.hpp
   timestamp: '2026-12-15 23:05:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

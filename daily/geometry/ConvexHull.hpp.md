@@ -89,12 +89,12 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexHull.hpp
   requiredBy:
-  - daily/geometry/PointSetDiameter.hpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_geometry_basics.cpp
   - tests/daily_convex_and_boundary.cpp
-  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_geometry_basics.cpp
   - tests/daily_geometry_checks.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - daily/geometry/PointSetDiameter.hpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

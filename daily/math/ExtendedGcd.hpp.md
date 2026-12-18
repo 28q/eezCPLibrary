@@ -36,6 +36,9 @@ data:
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   - icon: ':warning:'
+    path: tests/daily_lp_and_euclid.cpp
+    title: tests/daily_lp_and_euclid.cpp
+  - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
   - icon: ':warning:'
@@ -59,6 +62,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
+  - icon: ':warning:'
+    path: verify/custom/atcoder-dp-m.cpp
+    title: verify/custom/atcoder-dp-m.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
@@ -124,37 +130,39 @@ data:
   isVerificationFile: false
   path: daily/math/ExtendedGcd.hpp
   requiredBy:
-  - daily/fps/PrimeFieldPolynomialRoots.hpp
-  - daily/math/ChineseRemainder.hpp
-  - daily/math/LinearDiophantineBox.hpp
-  - daily/math/ModInt.hpp
-  - tests/daily_sparse_and_polynomial.cpp
-  - tests/daily_exact_walk_and_ring.cpp
-  - tests/daily_formal_and_tensor.cpp
-  - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_capacity_and_euler.cpp
+  - tests/daily_exact_walk_and_ring.cpp
   - tests/daily_q_binomial_and_krylov.cpp
-  - tests/daily_polynomial_and_count_indices.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/daily_exact_structure.cpp
-  - tests/daily_series_and_factorization.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_banded_and_counting.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_number_algebra.cpp
+  - tests/daily_exact_structure.cpp
+  - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/daily_formal_and_tensor.cpp
+  - tests/daily_capacity_and_euler.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_lp_and_euclid.cpp
+  - tests/daily_series_and_factorization.cpp
+  - tests/daily_banded_and_counting.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - verify/custom/atcoder-dp-m.cpp
+  - daily/math/ModInt.hpp
+  - daily/math/LinearDiophantineBox.hpp
+  - daily/math/ChineseRemainder.hpp
+  - daily/fps/PrimeFieldPolynomialRoots.hpp
   timestamp: '2026-12-19 00:29:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
+  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
 documentation_of: daily/math/ExtendedGcd.hpp
 layout: document
 title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\u9006\
@@ -162,18 +170,18 @@ title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068
 ---
 
 整数 $a,b$ に対して、最大公約数 $g$ と $ax+by=g$ を満たす整数 $x,y$ を求める。
-法 $m$ における逆元の存在判定にも使える。
+また、整数 $a$ と正の法 $m$ に対して、逆元が存在すればその代表元を求める。
 
 ## API
 
-- `extended_gcd(a,b)`：`{gcd,x,y}` を返す。$g\geq 0$。入力には符号付き64ビットの最小値を使えない。
+- `eez::daily::extended_gcd(a,b)`：`{gcd,x,y}` を返す。$g\geq 0$。入力は `int64_t`。`INT64_MIN` を渡すと `invalid_argument`。
   $(a,b)=(0,0)$ のときは $(g,x,y)=(0,1,0)$。
-- `modular_inverse(a,m)`：逆元の $[0,m)$ の代表元。存在しなければ `std::nullopt`。
-  $m$ は正で、$a$ は符号付き64ビット全域。$m=1$ の結果は $0$。
+- `eez::daily::modular_inverse(a,m)`：$ax\equiv1\pmod m$ を満たす $[0,m)$ の代表元。$\gcd(a,m)\ne1$ なら `std::nullopt`。
+  法 $m$ は正の `int64_t`。0以下は `invalid_argument`。$a$ は法で正規化してから計算するので `INT64_MIN` も使える。$m=1$ の結果は $0$。
 
 ## 計算量
 
-反復回数は入力の桁数に比例し、追加領域は $O(1)$。
+拡張互除法は最大絶対値を $A$ として $O(\log(A+1))$ 時間（$A=0$ は定数）、逆元は $O(\log(m+1))$ 時間。追加領域はいずれも $O(1)$。
 
 ~~~cpp
 #include <cassert>

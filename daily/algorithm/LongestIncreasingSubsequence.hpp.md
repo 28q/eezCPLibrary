@@ -73,9 +73,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestIncreasingSubsequence.hpp
   requiredBy:
-  - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   - tests/daily_sequence.cpp
   - tests/daily_temporal_and_subarray_order.cpp
+  - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   timestamp: '2026-12-18 18:28:52+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

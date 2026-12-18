@@ -63,9 +63,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/WalshHadamard.hpp
   requiredBy:
-  - daily/convolution/EvenModXorConvolution.hpp
-  - tests/daily_dyadic_field_and_cover.cpp
   - tests/daily_math_complements.cpp
+  - tests/daily_dyadic_field_and_cover.cpp
+  - daily/convolution/EvenModXorConvolution.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

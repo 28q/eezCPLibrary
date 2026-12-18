@@ -11,6 +11,10 @@ data:
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
   - icon: ':warning:'
+    path: daily/algorithm/SubarraySumThreshold.hpp
+    title: "\u548C\u304C\u95BE\u5024\u4EE5\u4E0A\u30FB\u4EE5\u4E0B\u306B\u306A\u308B\
+      \u6700\u77ED\u533A\u9593\u3068\u6700\u9577\u533A\u9593"
+  - icon: ':warning:'
     path: daily/algorithm/TopKSubarraySums.hpp
     title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\u914D\
       \u5217\u3068\u7AEF\u70B9"
@@ -28,6 +32,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_signed_sequence_dp.cpp
     title: tests/daily_signed_sequence_dp.cpp
+  - icon: ':warning:'
+    path: tests/daily_spliced_runs_and_thresholds.cpp
+    title: tests/daily_spliced_runs_and_thresholds.cpp
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
@@ -73,14 +80,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
-  - daily/algorithm/TopKSubarraySums.hpp
-  - daily/algorithm/SortedPairSumIndex.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
+  - tests/daily_spliced_runs_and_thresholds.cpp
+  - tests/daily_temporal_and_subarray_order.cpp
+  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
+  - tests/daily_signed_sequence_dp.cpp
   - daily/optimization/BoundedLengthMaxSubarray.hpp
   - daily/dp/IntervalSumPartitionCount.hpp
-  - tests/daily_temporal_and_subarray_order.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
+  - daily/algorithm/SubarraySumIndex.hpp
+  - daily/algorithm/TopKSubarraySums.hpp
+  - daily/algorithm/SortedPairSumIndex.hpp
+  - daily/algorithm/SubarraySumThreshold.hpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

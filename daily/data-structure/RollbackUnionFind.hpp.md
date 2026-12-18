@@ -66,9 +66,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RollbackUnionFind.hpp
   requiredBy:
-  - daily/graph/BatchEdgeFailureConnectivity.hpp
   - tests/daily_standard_structures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - daily/graph/BatchEdgeFailureConnectivity.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -87,13 +87,15 @@ title: "\u5DFB\u304D\u623B\u3057\u4ED8\u304D Union-Find"
 
 ## 制約（適用条件）
 
-履歴はスタックです。途中から別の操作を始めたとき、以前の分岐に属する番号を再利用することはできません。
-併合に失敗した操作は記録しません。
+履歴はスタックです。記録値は成功した併合の件数であり、版番号ではありません。
+同じ深さに別の併合が入ったあとで記録値を渡しても、元の分岐は復元できません。分岐を残すなら `PersistentUnionFind` を使います。
+すでに連結だった二頂点に対する `merge` は、履歴に追加しません。
 
 ## API
 
+- `RollbackUnionFind(n)`：$0$ 始まりの $n$ 頂点をすべて孤立させて構築します。
 - `merge(u,v)`：併合できた場合だけ `true`。`same`、`leader`、`size`、`component_count`：通常の照会。
-- `snapshot()`：現在の履歴の深さ。`rollback(token)`：その深さまで成功した併合を取り消します。
+- `snapshot()`：現在の履歴の深さ。`rollback(token)`：その深さまで成功した併合を取り消します。現在の深さを超える値は `std::out_of_range`。
 - `undo()`：直近の成功した併合を一つ取り消します。履歴が空なら `false`。
 
 ```cpp
@@ -112,5 +114,6 @@ int main() {
 ## 計算量
 
 - 構築と領域：$O(N)$。
-- 併合・連結性・代表元・サイズ：$O(\log N)$（併合の履歴確保は償却）。
+- 併合は償却 $O(\log N)$。連結性・代表元・サイズの照会は最悪 $O(\log N)$。
+  $N=1$ の有効な操作は定数時間。$N=0$ の場合、頂点を指定しない操作だけが有効です。
 - 成分数・状態記録・一回の取り消し：$O(1)$。巻き戻しは成功した併合の取り消し回数に比例します。
