@@ -1,0 +1,39 @@
+---
+title: 有向グラフのオイラー閉路数 (DirectedEulerCircuitCount)
+documentation_of: ../../daily/graph/DirectedEulerCircuitCount.hpp
+---
+
+各辺を入力 ID で区別する有向グラフが与えられる。すべての辺を一度ずつ使う閉路を、巡回シフトを同一視して数える。
+
+## 問題例
+
+平行辺や自己ループを持つ有向多重グラフで、出発辺を固定したオイラー閉路の通り数を素数で割った余りを求める。
+
+## API
+
+- `count_directed_euler_circuits<F>(n,edges)`: 辺は端点 `pair<int,int>` の列。平行辺・自己ループは入力 ID ごとに区別する。
+- `cyclic` は巡回シフトを同一視した個数。辺があるとき、任意の一つの辺 ID を先頭に固定した個数と一致。
+- `by_start[v]` は先頭頂点を $v$ に固定し、辺 ID 列を区別した個数。非空グラフの孤立頂点では $0$。
+- `exists` は閉路が存在するか。体の標数によって個数が $0$ になっても、存在すれば `true`。
+- 空辺集合では空の閉路を一つと数える。`F` は厳密な体。例えば素数法の `ModInt<P>`。
+
+## 計算量
+
+時間 $O(N+M+K^3)$、領域 $O(N+M+K^2)$。
+$N$ は頂点数、$M$ は辺数、$K$ は辺に接する頂点数です。体の演算を定数時間とします。 C++20、AVX2 不要です。
+
+オイラー閉路の存在を検査して、BEST 定理で最後に使う出辺の木と、それ以外の出辺の順序を数える。
+
+```cpp
+#include "daily/graph/DirectedEulerCircuitCount.hpp"
+#include "daily/math/ModInt.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    using F = ModInt<998244353>;
+    const std::vector<std::pair<int,int>> e{ {0, 0}, {0, 0}, {0, 0} };
+    const auto x = count_directed_euler_circuits<F>(1, e);
+    assert(x.exists && x.cyclic == F(2) && x.by_start[0] == F(6));
+}
+```

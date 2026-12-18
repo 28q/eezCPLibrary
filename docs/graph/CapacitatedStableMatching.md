@@ -1,0 +1,40 @@
+---
+title: 定員付き二部安定マッチング (CapacitatedStableMatching)
+documentation_of: ../../daily/graph/CapacitatedStableMatching.hpp
+---
+
+応募者と受入先の希望順位、および各受入先の定員が与えられる。互いに現在より有利な組を作れる応募者と受入先が残らない割当を求める。
+
+## 問題例
+
+研究室の定員と教員・学生の希望順位に従い、学生にとって最も有利な安定配属を決める。
+
+## API
+
+- `capacitated_stable_matching(resident_preference,facility_preference,capacity)` に希望順の ID 列を渡す。各列は順位の高い順で、同順位・重複なし。
+- 両者が互いを列挙する組だけが有効。受入先は空席がある場合、列挙した応募者を空席より優先する。
+- `resident_match[r]` は応募者の配属先 ID、未配属は `-1`。
+- `assigned[f]` は受入先が採用した応募者を、その受入先の希望順に並べた列。
+- 安定な割当のうち各応募者にとって最良の割当を返す。定員 $0$ と不完全リストを許す。
+
+## 計算量
+
+時間 $O(N+P\log(N+2))$、領域 $O(N+P)$。
+$N$ は応募者数と受入先数の和、$P$ は両側の希望順位列の総要素数です。 C++20、AVX2 不要です。
+
+応募者が希望順に申し込み、各受入先が定員まで好み順に仮採用する。定員に達したら最も順位が低い仮採用者と比較する。
+
+```cpp
+#include "daily/graph/CapacitatedStableMatching.hpp"
+
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<std::vector<int>> applicants{ {0, 1}, {0}, {0} };
+    const std::vector<std::vector<int>> facilities{ {2, 1, 0}, {0} };
+    const std::vector<std::size_t> quota{2, 1};
+    const auto x = capacitated_stable_matching(applicants, facilities, quota);
+    assert((x.resident_match == std::vector<int>{1, 0, 0}));
+}
+```

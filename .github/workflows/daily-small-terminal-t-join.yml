@@ -1,0 +1,30 @@
+name: Daily small-terminal T-join
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/SmallTerminalTJoin.hpp'
+      - 'docs/graph/SmallTerminalTJoin.md'
+      - 'tests/daily_small_terminal_t_join.cpp'
+      - '.github/workflows/daily-small-terminal-t-join.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_small_terminal_t_join.cpp -o /tmp/t-join
+          /tmp/t-join
+          printf '#include "daily/graph/SmallTerminalTJoin.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/SmallTerminalTJoin.md >/tmp/t-join-example.cpp
+          $CXX $FLAGS -I. /tmp/t-join-example.cpp -o /tmp/t-join-example
+          /tmp/t-join-example

@@ -1,0 +1,52 @@
+name: Daily formal series and tensor tools
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-formal-series-and-tensor.yml'
+      - 'daily/fps/FormalPowerSeries.hpp'
+      - 'daily/fps/ImplicitAlgebraicSeries.hpp'
+      - 'daily/math/TensorGridInterpolation.hpp'
+      - 'daily/math/PerfectPowerPairs.hpp'
+      - 'docs/fps/FormalPowerSeries.md'
+      - 'docs/fps/ImplicitAlgebraicSeries.md'
+      - 'docs/math/TensorGridInterpolation.md'
+      - 'docs/math/PerfectPowerPairs.md'
+      - 'tests/daily_formal_and_tensor.cpp'
+      - 'daily/convolution/ntt998.hpp'
+      - 'daily/math/Factor64.hpp'
+      - 'daily/math/ModularSquareRoots.hpp'
+      - 'verify/verify-yosupo-fps/yosupo-daily-fps-*.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_formal_and_tensor.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in fps/FormalPowerSeries fps/ImplicitAlgebraicSeries math/TensorGridInterpolation math/PerfectPowerPairs; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          for op in log exp pow sqrt; do
+            "$CXX" "${flags[@]}" "verify/verify-yosupo-fps/yosupo-daily-fps-$op.test.cpp" -o "/tmp/fps-$op"
+          done
+          diff -u <(printf '0 1 499122176\n') <(printf '3\n1 1 0\n' | /tmp/fps-log)
+          diff -u <(printf '1 1 499122177\n') <(printf '3\n0 1 0\n' | /tmp/fps-exp)
+          diff -u <(printf '1 3 3\n') <(printf '3 3\n1 1 0\n' | /tmp/fps-pow)
+          printf '3\n1 2 1\n' | /tmp/fps-sqrt | grep -Ex '(1 1 0|998244352 998244352 0)'
