@@ -1,0 +1,24 @@
+name: Daily fully retroactive FIFO queue
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/RetroactiveQueue.hpp'
+      - 'tests/daily_retroactive_queue.cpp'
+      - '.github/workflows/daily-retroactive-queue.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check historical FIFO ranks and matching operations
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_retroactive_queue.cpp -o /tmp/daily-retroactive-queue
+          /tmp/daily-retroactive-queue

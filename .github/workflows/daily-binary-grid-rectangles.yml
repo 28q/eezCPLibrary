@@ -1,0 +1,24 @@
+name: Daily binary grid rectangles and squares
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/BinaryGridRectangles.hpp'
+      - 'tests/daily_binary_grid_rectangles.cpp'
+      - '.github/workflows/daily-binary-grid-rectangles.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check streaming counts and canonical coordinates
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_binary_grid_rectangles.cpp -o /tmp/daily-binary-grid-rectangles
+          /tmp/daily-binary-grid-rectangles
