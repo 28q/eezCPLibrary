@@ -5231,7 +5231,7 @@
   "daily/data-structure/DifferenceArray.hpp": {
     "problem": "初期値がゼロの数列または格子に対して、区間または長方形への加算をすべて適用した後の各要素を求める。",
     "how": "加算は add に記録し、必要な時点で materialize により全要素を復元する。",
-    "cost": "加算 O(1)、復元 1D O(N)・2D O(H(W+1))",
+    "cost": "加算 O(1)、復元 1D O(N)・2D O(HW)（幅 0 は O(H)）",
     "tags": "difference array imos range add rectangle add いもす法 差分配列 区間加算 長方形加算",
     "statement": "初期値がゼロの数列または格子に対して、区間または長方形への加算をすべて適用した後の各要素を求める。",
     "cost_parts": [
@@ -5240,28 +5240,38 @@
       },
       {
         "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
+        "tex": "O(1)"
       },
       {
         "text": "、復元 1D "
       },
       {
         "text": "O(N)",
-        "tex": "\\mathrm{O}\\left(N\\right)"
+        "tex": "O(N)"
       },
       {
         "text": "・2D "
       },
       {
-        "text": "O(H(W+1))",
-        "tex": "\\mathrm{O}\\left(H(W+1)\\right)"
+        "text": "O(HW)",
+        "tex": "O(HW)"
+      },
+      {
+        "text": "（幅 0 は "
+      },
+      {
+        "text": "O(H)",
+        "tex": "O(H)"
+      },
+      {
+        "text": "）"
       }
     ]
   },
   "daily/data-structure/PrefixSum.hpp": {
     "problem": "更新のない数列または格子に対して、半開区間または長方形に含まれる要素の和を求める。",
     "how": "累積和を構築し、1 次元・2 次元とも sum で指定範囲を照会する。",
-    "cost": "1D 構築 O(N)、2D 構築 O((H+1)(W+1))、照会 O(1)",
+    "cost": "1D 構築 O(N)、2D 構築 O(HW)（幅 0 は O(H+1)）、照会 O(1)",
     "tags": "prefix sum summed area table integral image static range sum 静的区間和 累積和 長方形和",
     "statement": "更新のない数列または格子に対して、半開区間または長方形に含まれる要素の和を求める。",
     "cost_parts": [
@@ -5270,27 +5280,34 @@
       },
       {
         "text": "O(N)",
-        "tex": "\\mathrm{O}\\left(N\\right)"
+        "tex": "O(N)"
       },
       {
         "text": "、2D 構築 "
       },
       {
-        "text": "O((H+1)(W+1))",
-        "tex": "\\mathrm{O}\\left((H+1)(W+1)\\right)"
+        "text": "O(HW)",
+        "tex": "O(HW)"
       },
       {
-        "text": "、照会 "
+        "text": "（幅 0 は "
+      },
+      {
+        "text": "O(H+1)",
+        "tex": "O(H+1)"
+      },
+      {
+        "text": "）、照会 "
       },
       {
         "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
+        "tex": "O(1)"
       }
     ]
   },
   "daily/data-structure/FenwickTree.hpp": {
     "problem": "数列に点加算または区間加算を適用し、指定区間の和を求める。",
-    "how": "FenwickTree は add(i,x)、RangeFenwickTree は add(l,r,x)。sum(l,r) で照会し、点が非負なら FenwickTree の lower_bound で累積和を探索する。",
+    "how": "FenwickTree は点加算と点代入、RangeFenwickTree は区間加算。どちらも sum(l,r) で照会し、累積和の lower_bound は点加算版のみ。",
     "cost": "構築 O(N)、更新・照会・探索 O(log N)",
     "tags": "Fenwick BIT BIT木 二分累積和 点加算 区間加算 区間和 prefix sum kth",
     "examples": {
@@ -5303,14 +5320,14 @@
       },
       {
         "text": "O(N)",
-        "tex": "\\mathrm{O}\\left(N\\right)"
+        "tex": "O(N)"
       },
       {
         "text": "、更新・照会・探索 "
       },
       {
         "text": "O(log N)",
-        "tex": "\\mathrm{O}\\left(\\log N\\right)"
+        "tex": "O(\\log N)"
       }
     ]
   },
@@ -6042,7 +6059,7 @@
   "daily/data-structure/WaveletMatrix.hpp": {
     "problem": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
     "how": "kth は区間順位、count/count_less は度数、predecessor/successor は区間内の前後の値。",
-    "cost": "構築 O(Nlog(N+1))、照会 O(log(σ+2))",
+    "cost": "構築 O(N log N)、照会 O(log σ)（異なる値が 1 個以下なら照会 O(1)）",
     "tags": "wavelet matrix static range kth smallest static range frequency ウェーブレット行列 区間順位 度数",
     "statement": "更新のない数列に対して、区間の k 番目の値や値域に入る要素数を求める。",
     "cost_parts": [
@@ -6050,15 +6067,25 @@
         "text": "構築 "
       },
       {
-        "text": "O(Nlog(N+1))",
-        "tex": "O(N\\log(N+1))"
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
       },
       {
         "text": "、照会 "
       },
       {
-        "text": "O(log(σ+2))",
-        "tex": "O(\\log(\\sigma+2))"
+        "text": "O(log σ)",
+        "tex": "O(\\log\\sigma)"
+      },
+      {
+        "text": "（異なる値が 1 個以下なら照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "）"
       }
     ],
     "examples": {
@@ -6883,25 +6910,35 @@
     ]
   },
   "daily/data-structure/RollbackFenwickTree.hpp": {
-    "problem": "数列の点加算と区間和に対し、指定した履歴位置への取り消しも行う。",
-    "how": "snapshot で履歴位置を記録し、rollback でそれ以降の点加算を戻す。",
-    "cost": "更新・照会 O(log(N+1))、K 件の取消 O(1+Klog(N+1))",
+    "problem": "ゼロ列に対して点加算と取り消しを行い、現在の列の区間和を求める。",
+    "how": "snapshot は現在の履歴の長さを記録する。rollback はその長さまで履歴を切り詰める。過去の枝は復元しない。",
+    "cost": "更新 償却 O(log N)、照会 O(log N)、K 件の取り消し O(K log N)（K > 0、N > 1）",
     "tags": "rollback Fenwick BIT point add range sum undo ロールバック フェニック木 区間和",
-    "statement": "数列の点加算と区間和に対し、指定した履歴位置への取り消しも行う。",
+    "statement": "ゼロ列に対して点加算と取り消しを行い、現在の列の区間和を求める。",
     "cost_parts": [
       {
-        "text": "更新・照会 "
+        "text": "更新 償却 "
       },
       {
-        "text": "O(log(N+1))",
-        "tex": "O(\\log(N+1))"
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
       },
       {
-        "text": "、K 件の取消 "
+        "text": "、照会 "
       },
       {
-        "text": "O(1+Klog(N+1))",
-        "tex": "O(1+K\\log(N+1))"
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、K 件の取り消し "
+      },
+      {
+        "text": "O(K log N)",
+        "tex": "O(K\\log N)"
+      },
+      {
+        "text": "（K > 0、N > 1）"
       }
     ]
   },
@@ -8924,10 +8961,10 @@
     "problem": "点更新のある密な格子に対して、半開長方形の総和を求める。",
     "statement": "点更新のある密な格子に対して、半開長方形の総和を求める。",
     "how": "格子の全座標を使える。点の事前登録は不要で、初期格子から線形に構築する。",
-    "cost": "構築 O(HW)、更新・照会 O(log(H+1) log(W+1))、領域 O(HW)。",
+    "cost": "構築・領域 O(HW)、更新・照会 O(log(H+1) log(W+1))。幅 0 の行列からの構築は O(H)。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "構築・領域 "
       },
       {
         "text": "O(HW)",
@@ -8941,11 +8978,11 @@
         "tex": "O(\\log(H+1)\\log(W+1))"
       },
       {
-        "text": "、領域 "
+        "text": "。幅 0 の行列からの構築は "
       },
       {
-        "text": "O(HW)",
-        "tex": "O(HW)"
+        "text": "O(H)",
+        "tex": "O(H)"
       },
       {
         "text": "。"
@@ -11625,54 +11662,68 @@
     ]
   },
   "daily/string/ArithmeticExpressionParser.hpp": {
-    "problem": "中置の算術式に対して、優先順位を反映した後置列と、構文誤りがある場合は位置を求める。",
+    "problem": "中置の算術式に対して、構文が正しければ後置列を、構文エラーなら検出位置を求める。",
     "how": "単項・二項演算子と括弧をスタックで管理し、後置列に演算を追加する。",
-    "cost": "O(N+1)",
+    "cost": "O(N)",
     "tags": "arithmetic expression parser postfix shunting yard unary priority 算術式 構文解析 演算子 優先順位",
-    "statement": "中置の算術式に対して、優先順位を反映した後置列と、構文誤りがある場合は位置を求める。",
+    "statement": "中置の算術式に対して、構文が正しければ後置列を、構文エラーなら検出位置を求める。",
     "cost_parts": [
       {
-        "text": "O(N+1)",
-        "tex": "O(N+1)"
+        "text": "O(N)",
+        "tex": "O(N)"
       }
     ]
   },
   "daily/string/BalancedParenthesesRank.hpp": {
-    "problem": "括弧の組数と接頭辞に対して補完数を求め、正しい括弧列の辞書順順位・順位選択を行う。",
+    "problem": "括弧の組数に対して、正しい括弧列の接頭辞ごとの補完数、辞書順順位、指定順位の括弧列を求める。",
     "how": "残りの開き・閉じ括弧から補完数を求め、64ビットを超える場合を区別して順位を辿る。",
-    "cost": "構築 O((N+1)^2)、順位 O(N+1)",
+    "cost": "構築 O(N^2)、個数 O(M)、順位・順位選択 O(N)",
     "tags": "balanced parentheses Catalan Dyck rank unrank completion 正しい括弧列 カタラン 順位 補完",
-    "statement": "括弧の組数と接頭辞に対して補完数を求め、正しい括弧列の辞書順順位・順位選択を行う。",
+    "statement": "括弧の組数に対して、正しい括弧列の接頭辞ごとの補完数、辞書順順位、指定順位の括弧列を求める。",
     "cost_parts": [
       {
         "text": "構築 "
       },
       {
-        "text": "O((N+1)^2)",
-        "tex": "O((N+1)^2)"
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
       },
       {
-        "text": "、順位 "
+        "text": "、個数 "
       },
       {
-        "text": "O(N+1)",
-        "tex": "O(N+1)"
+        "text": "O(M)",
+        "tex": "O(M)"
+      },
+      {
+        "text": "、順位・順位選択 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
       }
     ]
   },
   "daily/string/CyclicSubstringIndex.hpp": {
-    "problem": "バイト列の全回転を辞書順に並べ、円環上で照会パターンを読むことができる開始位置を求める。",
+    "problem": "円環に置かれたバイト列とパターンに対して、全回転の辞書順と、円環を繰り返し読んだ列がパターンで始まる位置を求める。",
     "how": "2周ぶんの接尾辞順で回転を並べ、パターンの周期性を確認して辞書順で二分探索する。",
-    "cost": "照会 O(M+min(M,N) log(N+1)+1)",
+    "cost": "構築 O(N log(N+1))、パターン照会 O(M+(1+min(M,N)) log(N+1))",
     "tags": "cyclic substring index circular matching rotation lexicographic periodic 巡回シフト 円環 回転 照合",
-    "statement": "バイト列の全回転を辞書順に並べ、円環上で照会パターンを読むことができる開始位置を求める。",
+    "statement": "円環に置かれたバイト列とパターンに対して、全回転の辞書順と、円環を繰り返し読んだ列がパターンで始まる位置を求める。",
     "cost_parts": [
       {
-        "text": "照会 "
+        "text": "構築 "
       },
       {
-        "text": "O(M+min(M,N) log(N+1)+1)",
-        "tex": "O(M+\\min(M,N)\\log(N+1)+1)"
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、パターン照会 "
+      },
+      {
+        "text": "O(M+(1+min(M,N)) log(N+1))",
+        "tex": "O(M+(1+\\min(M,N))\\log(N+1))"
       }
     ]
   },
@@ -14531,15 +14582,15 @@
     ]
   },
   "daily/string/AdjacentSwapStringDistance.hpp": {
-    "problem": "2つの列に対して、隣接交換だけで一致させる最小回数と元要素の対応を求める。",
+    "problem": "元の列と目標の列に対して、隣接交換の最小回数と、目標の各要素に対応する元の添字を求める。",
     "how": "同じ値を出現順で対応させ、その元添字の並びの転倒数を求める。",
-    "cost": "O(N log(N+1)+1)",
+    "cost": "O(N log N)",
     "tags": "adjacent swaps string distance multiset inversion 安定対応 隣接交換 距離 文字列 転倒数",
-    "statement": "2つの列に対して、隣接交換だけで一致させる最小回数と元要素の対応を求める。",
+    "statement": "元の列と目標の列に対して、隣接交換の最小回数と、目標の各要素に対応する元の添字を求める。",
     "cost_parts": [
       {
-        "text": "O(N log(N+1)+1)",
-        "tex": "O(N\\log(N+1)+1)"
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
       }
     ]
   },
