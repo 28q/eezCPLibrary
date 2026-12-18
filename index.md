@@ -14,6 +14,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/point_segment_trees.cpp
       title: benchmarks/point_segment_trees.cpp
+    - icon: ':warning:'
+      path: benchmarks/wide_prefix_sum.cpp
+      title: benchmarks/wide_prefix_sum.cpp
   - name: convolution
     pages:
     - icon: ':warning:'
@@ -528,6 +531,10 @@ data:
       path: fast/data-structure/TravelBeats.hpp
       title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\
         \u91CF"
+    - icon: ':heavy_check_mark:'
+      path: fast/data-structure/WidePrefixSum.hpp
+      title: "\u9AD8\u5206\u5C90\u30FB\u7B26\u53F7\u306A\u3057\u70B9\u52A0\u7B97\u3068\
+        \u533A\u9593\u548C"
   - name: fast/dp
     pages:
     - icon: ':heavy_check_mark:'
@@ -1419,6 +1426,9 @@ data:
       path: tests/weighted_slope_trick.cpp
       title: tests/weighted_slope_trick.cpp
     - icon: ':warning:'
+      path: tests/wide_prefix_sum.cpp
+      title: tests/wide_prefix_sum.cpp
+    - icon: ':warning:'
       path: tests/width_dag.cpp
       title: tests/width_dag.cpp
     - icon: ':warning:'
@@ -1559,6 +1569,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
+      title: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp

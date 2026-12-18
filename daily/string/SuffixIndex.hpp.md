@@ -197,12 +197,12 @@ data:
   isVerificationFile: false
   path: daily/string/SuffixIndex.hpp
   requiredBy:
+  - tests/periodic_substring_queries_example.cpp
+  - tests/suffix_index.cpp
+  - tests/periodic_substring_queries.cpp
+  - tests/runs.cpp
   - daily/string/PeriodicSubstringQueries.hpp
   - daily/string/Runs.hpp
-  - tests/periodic_substring_queries_example.cpp
-  - tests/runs.cpp
-  - tests/periodic_substring_queries.cpp
-  - tests/suffix_index.cpp
   timestamp: '2026-12-15 23:51:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

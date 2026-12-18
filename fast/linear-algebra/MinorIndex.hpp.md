@@ -192,11 +192,11 @@ data:
   isVerificationFile: false
   path: fast/linear-algebra/MinorIndex.hpp
   requiredBy:
-  - fast/graph/ForestPartition.hpp
-  - fast/graph/EulerCompletion.hpp
-  - tests/forest_partition.cpp
-  - tests/euler_completion.cpp
   - tests/minor_index.cpp
+  - tests/euler_completion.cpp
+  - tests/forest_partition.cpp
+  - fast/graph/EulerCompletion.hpp
+  - fast/graph/ForestPartition.hpp
   timestamp: '2026-12-16 02:17:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

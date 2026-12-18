@@ -4970,5 +4970,44 @@
       "staticrmq": "verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp"
     },
     "cost": "構築・領域 O(N)、点代入・区間最小・閾値探索 O(log₈(N+1))"
+  },
+  "fast/data-structure/WidePrefixSum.hpp": {
+    "problem": "符号なし整数列の点加算を反映し、半開区間の和を求める。",
+    "statement": "符号なし整数列と点加算・区間照会に対し、各半開区間の和を指定ビット幅で求める。",
+    "how": "WidePrefixSum<uint64_t> を列から構築し、add(i,d) で点加算する。sum(l,r) は [l,r)、prefix_sum(r) は [0,r) の和。",
+    "cost": "構築 O(N)、加算・照会 O(log_B N)、B=8（64 bit）または16（32 bit）",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      },
+      {
+        "text": "、加算・照会 "
+      },
+      {
+        "text": "O(log_B N)",
+        "tex": "\\mathrm{O}(\\log_B N)"
+      },
+      {
+        "text": "、B=8（64 bit）または16（32 bit）"
+      }
+    ],
+    "given": [
+      "長さ N の整数列と、1 点への加算および半開区間の照会が与えられる。"
+    ],
+    "find": [
+      "照会ごとに 32 または 64 ビット幅で区間内の総和を求める。"
+    ],
+    "constraints": [
+      "型は uint32_t または uint64_t、N は int の範囲。オーバーフローは型のビット幅で折り返す。",
+      "点加算・和専用。区間最小値・任意のモノイド・境界探索には対応しない。"
+    ],
+    "tags": "Fenwick tree BIT binary indexed tree 動的累積和 点加算 区間和 前方和 AVX2 高分岐 加算 更新 SIMD",
+    "examples": {
+      "point_add_range_sum": "verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp"
+    }
   }
 }
