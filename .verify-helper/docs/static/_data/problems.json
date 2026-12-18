@@ -822,7 +822,7 @@
   },
   "daily/geometry/ManhattanMST.hpp": {
     "problem": "整数座標の点列に対して、マンハッタン距離を辺重みとする完全グラフの最小全域木と、その総重みを求める。",
-    "how": "全域木を1つ得るなら manhattan_mst を使う。元の距離を維持した候補辺のみを使いたい場合は manhattan_mst_candidates。",
+    "how": "最小全域木と総重みは manhattan_mst で求める。元の距離を保った候補辺だけを列挙する API は manhattan_mst_candidates。",
     "cost": "N 点で O(N log N)",
     "tags": "L1 マンハッタン距離 最小全域木",
     "examples": {
