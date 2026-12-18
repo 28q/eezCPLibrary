@@ -16,8 +16,8 @@ documentation_of: ../../daily/data-structure/PersistentRankedMultiset.hpp
 - `size(v)` / `count(v,key)` / `order_of_key(v,key)`：要素総数・キーの個数・比較順で厳密に前の要素数。
 - `kth(v,k)`：重複込みで $0$ 始まりの第 $k$ 要素。範囲外は `nullopt`。
 
-`versions()` は初期版を含む版数。範囲外の版は `std::out_of_range`。
-多重度・総数は `uint64_t`。比較は狭義弱順序で、比較上の同値を同じキーとします。
+`versions()` は初期版を含む版数。範囲外の版は `std::out_of_range`。版は番号だけなので、別インスタンスの版と取り違えないこと。内部ノードの番号が `uint32_t` を超える場合は `std::length_error`。
+多重度・総数は `uint64_t`。比較は狭義弱順序で `const` から呼び出せること。比較上の同値を同じキーとし、`kth` は登録時に選んだ代表値を返します。
 照会するキーは登録不要で、未登録キーの `count` は $0$。
 
 ## 計算量

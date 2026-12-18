@@ -11,9 +11,9 @@ documentation_of: ../../daily/tree/DynamicTreeIndependentSet.hpp
 
 ## API
 
-- `DynamicTreeIndependentSet(values,edges,root=0)`: 固定した連結な無向木を構築する。重みは負でもよい。空の木なら答えは 0。
+- `DynamicTreeIndependentSet(values,edges,root=0)`: 固定した連結な無向木を構築する。重みは負でもよい。空の木は `root=0`・辺なしで構築でき、答えは 0。
 - `set(v,x)`: 頂点 `v` の重みを `x` に置き換える。`maximum()` は現在の最大重み。頂点集合そのものは返さない。
-- 重みの絶対値の合計は `LLONG_MAX` 以下。これを超える更新は例外になり、更新前の状態を保つ。
+- 重みの絶対値の合計は `LLONG_MAX` 以下。これを超える初期値や更新は `std::overflow_error`。更新に失敗しても前の状態を保つ。範囲外の更新頂点は `std::out_of_range`。
 
 ## 計算量
 

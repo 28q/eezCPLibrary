@@ -11,7 +11,7 @@ documentation_of: ../../daily/graph/BridgeAugmentation.hpp
 
 ## API
 
-`augment_bridges(n, edges)` は追加する無向辺の頂点対を返す。非空で非連結の場合は `std::invalid_argument`。
+`augment_bridges(n, edges)` は追加する無向辺の頂点対を返す。非空で非連結、または頂点数が負なら `std::invalid_argument`。範囲外の辺端点は `std::out_of_range`。追加辺だけを返し、元の辺は結果に含めません。
 
 ## 計算量
 

@@ -11,7 +11,7 @@ documentation_of: ../../daily/math/LehmerPrimeCounter.hpp
 ## API
 
 - `LehmerPrimeCounter(max_value, max_sieve=4000000, max_cache=65536)`: 照会できる上限を指定する。
-  ふるいの必要な最大添字が予算を超えたら std::length_error。max_cache は素数個数のメモ化上限。
+  ふるいの必要な最大添字が予算を超えたら std::length_error。`max_cache` は保存する照会値の個数。上限に達すると既存の項目を残し、新規項目は追加しない。0ならメモ化しない。
 - `count(x)`: \\(x\\) 以下の素数の個数。\\(x=0,1\\) はゼロ。
 - `count_range(first,last)`: 両端を含む区間の素数の個数。逆順の端点は空区間。
   非空の照会で上限を超えると std::out_of_range。端点と個数は uint64_t。
@@ -22,7 +22,8 @@ documentation_of: ../../daily/math/LehmerPrimeCounter.hpp
 ## 計算量
 
 上限を \\(U\\)、ふるいの最大添字を \\(S=\min(U,\max(512,\lfloor\sqrt U\rfloor))\\) とする。
-ふるいの前計算は \\(O(S\log\log S)\\)。\\(U>S\\) の場合は定数サイズの小さい除外個数表も作る。
+ふるいの前計算は \\(O(S\log\log S)\\)。\\(U>S\\) の場合は別途 $64\cdot 32768$ 個の `uint32_t` を持つ除外個数表（8 MiB）を作る。
+`max_sieve` はふるいの添字の上限であり、この表を含む総メモリの上限ではない。
 この表を除く保存領域は \\(O(S+C)\\)（\\(C\\) はキャッシュの上限）。
 ふるい内の照会は \\(O(1)\\)。
 
