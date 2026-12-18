@@ -1,0 +1,24 @@
+name: Daily bounded counter transition composition
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/BoundedCounterTransitionIndex.hpp'
+      - 'tests/daily_bounded_counter_transition_index.cpp'
+      - '.github/workflows/daily-bounded-counter-transition-index.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check guarded transitions and witness recovery under edits
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_bounded_counter_transition_index.cpp -o /tmp/daily-bounded-counter-transition-index
+          /tmp/daily-bounded-counter-transition-index

@@ -1,0 +1,32 @@
+name: Daily dynamic tree median
+on:
+  pull_request:
+    paths:
+      - 'daily/tree/DynamicTreeMedian.hpp'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'docs/tree/DynamicTreeMedian.md'
+      - 'tests/daily_dynamic_tree_median.cpp'
+      - '.github/workflows/daily-dynamic-tree-median.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_dynamic_tree_median.cpp -o /tmp/dynamic-tree-median
+          /tmp/dynamic-tree-median
+          printf '#include "daily/tree/DynamicTreeMedian.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/tree/DynamicTreeMedian.md >/tmp/dynamic-tree-median-example.cpp
+          $CXX $FLAGS -I. /tmp/dynamic-tree-median-example.cpp -o /tmp/dynamic-tree-median-example
+          /tmp/dynamic-tree-median-example
