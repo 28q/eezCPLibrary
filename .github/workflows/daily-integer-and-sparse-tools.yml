@@ -1,0 +1,50 @@
+name: Daily integer and sparse tools
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-integer-and-sparse-tools.yml'
+      - 'daily/linear-algebra/PackedBitMatrixProduct.hpp'
+      - 'daily/math/BinomialPrefixQueries.hpp'
+      - 'daily/math/SignedDecimalInteger.hpp'
+      - 'daily/fps/SparsePolynomial.hpp'
+      - 'daily/algorithm/CombinationGrayWalk.hpp'
+      - 'docs/linear-algebra/PackedBitMatrixProduct.md'
+      - 'docs/math/BinomialPrefixQueries.md'
+      - 'docs/math/SignedDecimalInteger.md'
+      - 'docs/fps/SparsePolynomial.md'
+      - 'docs/algorithm/CombinationGrayWalk.md'
+      - 'tests/daily_integer_and_sparse_tools.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, docs, and official adapters
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_integer_and_sparse_tools.cpp -o /tmp/eez-integer-sparse
+          /tmp/eez-integer-sparse
+          for h in linear-algebra/PackedBitMatrixProduct math/BinomialPrefixQueries math/SignedDecimalInteger fps/SparsePolynomial algorithm/CombinationGrayWalk; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-integer-sparse-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-integer-sparse-example.cpp -o /tmp/eez-integer-sparse-example
+            /tmp/eez-integer-sparse-example
+          done
+          for h in binomial-prefix decimal-integer-addition packed-bit-product; do
+            "$CXX" "${flags[@]}" "verify/verify-yosupo-math/yosupo-daily-$h.test.cpp" -o "/tmp/eez-$h"
+          done
+          diff -u <(printf '11\n16\n') <(printf '2\n4 2\n4 4\n' | /tmp/eez-binomial-prefix)
+          diff -u <(printf '1000000001\n') <(printf '1\n1000000000 1\n' | /tmp/eez-decimal-integer-addition)
+          diff -u <(printf '1\n') <(printf '1 2 1\n11\n1\n0\n' | /tmp/eez-packed-bit-product)

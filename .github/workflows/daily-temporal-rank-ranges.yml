@@ -1,0 +1,33 @@
+name: Daily temporal ranks and sparse affine ranges
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/OfflineDynamicRangeKth.hpp'
+      - 'daily/data-structure/OfflineRangeMex.hpp'
+      - 'daily/data-structure/PersistentRankedMultiset.hpp'
+      - 'daily/data-structure/ProgressionFenwick.hpp'
+      - 'daily/data-structure/SparseAffineRangeSum.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/data-structure/SegmentTree.hpp'
+      - 'tests/daily_temporal_rank_ranges.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp'
+      - '.github/workflows/daily-temporal-rank-ranges.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test temporal ranks, arithmetic-progression updates and huge coordinates
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_temporal_rank_ranges.cpp -o /tmp/ranks
+          /tmp/ranks
+          "$CXX" "${flags[@]}" -DNDEBUG verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp -o /tmp/sparse
+          test "$(printf '10 4\n0 1 7 2 3\n1 0 10\n0 0 10 1 2\n1 3 4\n' | /tmp/sparse | xargs)" = "18 5"
