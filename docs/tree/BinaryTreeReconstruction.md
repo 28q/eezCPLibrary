@@ -3,14 +3,17 @@ title: 走査順から二分木を復元
 documentation_of: ../../daily/tree/BinaryTreeReconstruction.hpp
 ---
 
-相異なるラベルの中順走査と、前順走査または後順走査に対し、それらと一致する二分木を求める。
+相異なるラベルの中順走査と、前順走査または後順走査に対し、両方と一致する二分木の形を求める。
 
-すべての頂点は中順列での位置（0 始まり）で表す。同じ比較順序で同値なラベルは重複として扱う。
+結果中の頂点番号は、元のラベルそのものではなく、中順列での $0$ 始まりの位置です。
+比較は狭義弱順序で、比較上同値なラベルを同一と扱います。
 
 ## API
 
-`reconstruct_binary_tree<T>(inorder, order, kind)` の結果は `optional<BinaryTreeShape>`。一致する木がなければ `nullopt`、空入力では根 `-1` の空木。
-- `kind`: `BinaryTreeOrder::preorder`（既定）または `postorder`。任意で比較関数も渡せる。
+`reconstruct_binary_tree<T>(inorder, order, kind)` の結果は `optional<BinaryTreeShape>`。列長が異なる、同値ラベルが重複する、または走査順が両立しなければ `nullopt`。
+両方が空の場合は成功し、根 `-1` と空の左右配列を持つ空木になります。
+- `kind`：`BinaryTreeOrder::preorder`（既定）または `BinaryTreeOrder::postorder`。第 4 引数に比較関数を指定できます。
+  入力は `span<const T>` です。`vector<T>` から暗黙変換して渡すときはテンプレート引数 `T` を明示します。
 - `root, left[v], right[v]`: 根・左右の子の位置。子がなければ `-1`。
 
 ## 計算量

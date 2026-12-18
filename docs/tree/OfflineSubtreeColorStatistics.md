@@ -5,7 +5,8 @@ documentation_of: ../../daily/tree/OfflineSubtreeColorStatistics.hpp
 
 頂点に色を持つ根付き森と、頂点・出現回数のしきい値を指定する質問列に対し、各部分木でしきい値以上現れる色の種類数を求める。
 
-根の親は `-1`。部分木には指定頂点自身を含む。しきい値は正整数。比較関数で同値の値は同じ色とする。
+根の親は `-1`、他は $0$ 始まりの頂点番号。親配列と色列の長さは同じで、部分木には指定頂点自身を含めます。
+しきい値は正整数。色は狭義弱順序の比較で同値なら同じとみなします。
 
 ## 問題例
 
@@ -13,7 +14,8 @@ documentation_of: ../../daily/tree/OfflineSubtreeColorStatistics.hpp
 
 ## API
 
-`offline_subtree_color_statistics(parent, colors, queries, less)`。質問型は `SubtreeColorQuery{vertex,threshold}`。結果は入力順で、`at_least_threshold`（しきい値以上の色数）、`distinct`（全色数）、`max_frequency`（最頻出回数）。
+`offline_subtree_color_statistics(parent, colors, queries, less)`。質問型は `SubtreeColorQuery{vertex,threshold}`。結果は入力順で、`at_least_threshold`（しきい値以上の色数）、`distinct`（全色数）、`max_frequency`（最頻出回数。色自体は返しません）。
+しきい値が部分木の大きさを超えても有効で、`at_least_threshold` だけが $0$ になります。
 
 ## 計算量
 
