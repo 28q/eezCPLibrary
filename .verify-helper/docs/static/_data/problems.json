@@ -14098,13 +14098,7 @@
     "statement": "非負重み付き有向グラフと始点が与えられる。各終点への全最短経路に共通する頂点・辺を求める。",
     "how": "最短距離を保つ辺を分割して辺 ID ごとの頂点に変え、支配木を作る。",
     "search_how": "始点から目的地へのすべての最短経路が使う道路を列挙する。",
-    "tags": [
-      "最短路の共通部分",
-      "必須辺",
-      "最短経路支配木",
-      "mandatory shortest path",
-      "shortest path bottleneck"
-    ],
+    "tags": "最短路の共通部分 必須辺 最短経路支配木 mandatory shortest path shortest path bottleneck",
     "cost": "構築 O(N+Mlog(N+M+2))、領域 O(N+M)、判定 O(1)、列挙 O(L)（出力長）。",
     "cost_parts": [
       {
@@ -14145,13 +14139,7 @@
     "statement": "頂点と辺に符号付き重みを持つ無向森に対し、重みの和が最大となる空でない単純パスを求める。",
     "how": "各頂点から子へ伸びる枝の上位2本を木 DP で求め、経路を復元する。",
     "search_how": "負の報酬や通行料のあるネットワークで、途中で戻らずに獲得できる最大利益を求める。",
-    "tags": [
-      "符号付き木の直径",
-      "頂点辺重み",
-      "最大重みパス",
-      "signed tree diameter",
-      "maximum weight tree path"
-    ],
+    "tags": "符号付き木の直径 頂点辺重み 最大重みパス signed tree diameter maximum weight tree path",
     "cost": "時間 O(N+M)、領域 O(N+M)。",
     "cost_parts": [
       {
@@ -14178,13 +14166,7 @@
     "statement": "重み付き無向グラフと整数 K が与えられる。全域木を重みの昇順で高々 K 個求める。",
     "how": "辺の採用・不採用制約で候補を重複なく分割し、各部分の最良木を Kruskal 法で求める。",
     "search_how": "代替設備を比較するため、総工費が小さい順に複数の異なる全域木を求める。",
-    "tags": [
-      "K 番目の全域木",
-      "全域木列挙",
-      "次善最小全域木",
-      "k best spanning trees",
-      "ranked MST"
-    ],
+    "tags": "K 番目の全域木 全域木列挙 次善最小全域木 k best spanning trees ranked MST",
     "cost": "時間 O(Mlog(M+2)+KN(Malpha(N)+N+K+log(KN+2)))、領域 O(M+KN(N+K))。",
     "cost_parts": [
       {
@@ -14211,13 +14193,7 @@
     "statement": "各頂点に非負整数の重さ、各辺に非負の切断費用を持つ無向森が与えられる。各成分の重さの和が上限 B 以下となる最小費用の切断を求める。",
     "how": "親につながる成分の重さを状態とし、辺を残す・切る二通りを木 DP で比較する。",
     "search_how": "木状の道路網を、各地区の人口合計が上限以下となるように最小費用で分割する。",
-    "tags": [
-      "重さ上限制約",
-      "木のナップサック",
-      "最小切断集合",
-      "capacitated tree partition",
-      "tree component weight"
-    ],
+    "tags": "重さ上限制約 木のナップサック 最小切断集合 capacitated tree partition tree component weight",
     "cost": "時間 O(N(B+1)^2)、領域 O(N(B+1))。",
     "cost_parts": [
       {
@@ -14233,6 +14209,551 @@
       {
         "text": "O(N(B+1))",
         "tex": "O(N(B+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/KDisjointSubarrayPlan.hpp": {
+    "problem": "符号付き整数列と区間数・長さ・間隔の条件に対して、互いに重ならない選択区間の和を最大化する。",
+    "statement": "符号付き整数列と区間数・長さ・間隔の条件に対して、互いに重ならない選択区間の和を最大化する。",
+    "how": "区間数ごとのDPで、左端候補の最大値を単調キューで高速に求める。",
+    "cost": "時間 O(KN)、空間 O(KN)。",
+    "tags": "非重複 K区間 部分配列 最大和 長さ制限 隔たり exact disjoint maximum subarray plan gaps",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(KN)",
+        "tex": "O(KN)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(KN)",
+        "tex": "O(KN)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "長さ制限付きでK区間を抜き出す、部分配列和を足して最大化、exact K disjoint maximum subarrays with gaps。"
+  },
+  "daily/algorithm/MinimumMonotoneChainCover.hpp": {
+    "problem": "列に対して、全要素を重複なく単調部分列に分ける最小本数と分割を求める。",
+    "statement": "列に対して、全要素を重複なく単調部分列に分ける最小本数と分割を求める。",
+    "how": "追加可能な末尾へ貪欲に割り当て、比較方向が反対の障害列を復元する。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "最小本数 単調列 列分割 Dilworth dual obstruction minimum monotone subsequence chain cover",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "列を最少本数の昇順列に分ける、Dilworthの証拠列、minimum monotone subsequence chain cover。"
+  },
+  "daily/dp/BitonicTour.hpp": {
+    "problem": "頂点順と辺費用に対して、2本の昇順経路を合わせた最小費用の全頂点巡回を求める。",
+    "statement": "頂点順と辺費用に対して、2本の昇順経路を合わせた最小費用の全頂点巡回を求める。",
+    "how": "2経路の末端によるビトニックDPを用い、巡回の辺を復元する。",
+    "cost": "時間 O(N²)、空間 O(N)。",
+    "tags": "ビトニック 双単調 TSP 巡回 二経路 bitonic traveling salesman tour",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "左右単調なTSP巡回、x順を守る二経路、bitonic traveling salesman tour。"
+  },
+  "daily/dp/MultistageSwitchingPlan.hpp": {
+    "problem": "状態座標と各段階の費用に対して、移動距離に比例する切替費用を加えた最小費用経路を求める。",
+    "statement": "状態座標と各段階の費用に対して、移動距離に比例する切替費用を加えた最小費用経路を求める。",
+    "how": "各段階で左右両方向の最小値伝播を行う。使用不可状態は遷移先から除く。",
+    "cost": "時間 O(TS)、空間 O(TS)。",
+    "tags": "一次元 切替 距離 絶対値 多段階 線形費用 multistage switching plan absolute transition cost",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(TS)",
+        "tex": "O(TS)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(TS)",
+        "tex": "O(TS)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "search_how": "場所を毎日選び移動距離と維持費を最小化、linear absolute switching cost path DP。"
+  },
+  "daily/geometry/DiscreteFrechet.hpp": {
+    "problem": "2つの点列に対して、順序を保つ対応の最大距離を最小化し、対応を復元する。",
+    "statement": "2つの点列に対して、順序を保つ対応の最大距離を最小化し、対応を復元する。",
+    "how": "添字の組を格子とみなし、3種類の単調遷移で最大平方距離を最小化する。",
+    "cost": "O(NM)。",
+    "cost_parts": [
+      {
+        "text": "O(NM)",
+        "tex": "O(NM)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "離散フレシェ 距離 軌跡 対応 復元 discrete Frechet distance curve matching correspondence"
+  },
+  "daily/geometry/MovingPointProximity.hpp": {
+    "problem": "等速移動する2点について、指定距離以内になる時刻の区間を求める。",
+    "statement": "等速移動する2点について、指定距離以内になる時刻の区間を求める。",
+    "how": "相対位置を速度方向と垂直方向に分け、円板内に入る時刻の下限と上限を求める。",
+    "cost": "O(1)。",
+    "cost_parts": [
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "動点 近接 等速運動 時刻区間 moving point collision proximity relative motion"
+  },
+  "daily/geometry/BoxUnionVolume.hpp": {
+    "problem": "軸平行直方体の列に対して、重なりを含む和集合の体積を求める。",
+    "statement": "軸平行直方体の列に対して、重なりを含む和集合の体積を求める。",
+    "how": "x方向のスラブごとに、yz平面の長方形和を走査して体積を合算する。",
+    "cost": "O(N^2 log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N^2 log(N+1))",
+        "tex": "O(N^2\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "直方体 和集合 体積 3次元 box union volume cuboid sweep"
+  },
+  "daily/geometry/OrthogonalPolygonBoolean.hpp": {
+    "problem": "2つの直交多角形集合に対して、論理演算の結果の面積・周長・輪郭を求める。",
+    "statement": "2つの直交多角形集合に対して、論理演算の結果の面積・周長・輪郭を求める。",
+    "how": "圧縮格子上で2集合の偶奇内部を走査し、選択されたセルの境界をたどる。",
+    "cost": "O(N log(N+1)+S)。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1)+S)",
+        "tex": "O(N\\log(N+1)+S)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "直交多角形 論理演算 和 差 共通部分 穴 orthogonal polygon boolean union difference intersection contours"
+  },
+  "daily/data-structure/RankedIntervalSet.hpp": {
+    "problem": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
+    "how": "add、erase で集合を変更する。rank と count で個数、kth で座標を返す。",
+    "cost": "M 個の被覆成分、探索は期待 O(1+log(M+1))、取り除く成分の解放は更新列に償却",
+    "tags": "巨大座標 動的区間被覆 被覆長 集合でk番目 左からk個目 範囲内で覆われた点 順位 選択 rank select interval union coverage covered cells sparse uint64",
+    "summary": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
+    "given": [
+      "初期状態が空の整数位置集合と、区間追加・削除。"
+    ],
+    "find": [
+      "被覆位置の個数、または左から指定された順位の位置。"
+    ],
+    "constraints": [
+      "集合の和・差であり、重複の個数は管理しない。座標と長さは uint64_t。"
+    ],
+    "statement": "整数区間の追加・削除に対して、被覆位置の区間個数や順位で指定された位置を求める。",
+    "cost_parts": [
+      {
+        "text": "M 個の被覆成分、探索は期待 "
+      },
+      {
+        "text": "O(1+log(M+1))",
+        "tex": "\\mathrm{O}(1+\\log(M+1))"
+      },
+      {
+        "text": "、取り除く成分の解放は更新列に償却"
+      }
+    ]
+  },
+  "daily/data-structure/CyclicGapIndex.hpp": {
+    "problem": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
+    "how": "insert・erase で点集合を変える。minimum、maximum、kth は長さと両端を返す。",
+    "cost": "各操作の期待時間 O(1+log(M+1))、領域 O(M+1)",
+    "tags": "円環 円周の点の間隔 一番長い空白 最大隙間 最小距離 全点を覆う最短の弧 座標登録なし 循環 cyclic gaps circular spacing arc witness kth gap",
+    "summary": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
+    "given": [
+      "長さ P の円環と、座標が整数である点の追加・削除。"
+    ],
+    "find": [
+      "隣接点間の弧の長さと両端点、または閾値未満の弧の個数。"
+    ],
+    "constraints": [
+      "点が一つなら長さ P の弧が一つ。距離の順は長さ、始点、終点の順。"
+    ],
+    "statement": "円環上の点の追加・削除に対し、隣接点間の最小・最大・k 番目の弧の長さと端点を求める。",
+    "cost_parts": [
+      {
+        "text": "各操作の期待時間 "
+      },
+      {
+        "text": "O(1+log(M+1))",
+        "tex": "\\mathrm{O}(1+\\log(M+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M+1)",
+        "tex": "\\mathrm{O}(M+1)"
+      }
+    ]
+  },
+  "daily/data-structure/RangeOccurrenceIndex.hpp": {
+    "problem": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
+    "how": "positions(l,r,x) は位置列のビューを返す。count、kth、next、previous も使える。",
+    "cost": "構築 O(N log(N+1))、照会 O(1+log(D+1)+log(F+1))、生成されたビューはコピーなし",
+    "tags": "静的区間頻度 頻度じゃなく出現位置 区間でk番目に同じ値 次の出現位置 前の同じ色 色ごとの位置列 位置リスト occurrence select range frequency posting list",
+    "summary": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
+    "given": [
+      "固定配列、半開区間 [l,r)、指定する値 x。"
+    ],
+    "find": [
+      "x と同値の要素の位置。個数、指定順位、直前・直後の索引も取得できる。"
+    ],
+    "constraints": [
+      "指定値との一致のみ。ビューは元のインデックスに依存。F は値の全体出現数。"
+    ],
+    "statement": "静的な値の列と指定値を含む区間照会に対し、その値が出現する個数や位置を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "\\mathrm{O}(N\\log(N+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1+log(D+1)+log(F+1))",
+        "tex": "\\mathrm{O}(1+\\log(D+1)+\\log(F+1))"
+      },
+      {
+        "text": "、生成されたビューはコピーなし"
+      }
+    ]
+  },
+  "daily/string/EditDistanceToAutomaton.hpp": {
+    "problem": "バイト列と決定性有限オートマトンに対して、受理語への最小編集回数と編集手順を求める。",
+    "how": "入力位置と状態の直積グラフで、挿入・削除・置換・一致を表す辺の0–1最短路を取る。",
+    "cost": "O((N+1)S(A+1))",
+    "tags": "DFA edit distance regular language automaton accepted word 0-1 bfs 編集距離 オートマトン 受理語 復元",
+    "statement": "バイト列と決定性有限オートマトンに対して、受理語への最小編集回数と編集手順を求める。",
+    "cost_parts": [
+      {
+        "text": "O((N+1)S(A+1))",
+        "tex": "O((N+1)S(A+1))"
+      }
+    ]
+  },
+  "daily/string/SubsequenceUniversalityIndex.hpp": {
+    "problem": "固定列の区間とアルファベットに対して、すべての語が部分列に現れる最大長を求める。",
+    "how": "全種類を1回以上含む最短ブロックを順につなぎ、次の境界を二分累乗でたどる。",
+    "cost": "照会 O(1+log(N+1))",
+    "tags": "subsequence universality index arch factorization shortest absent witness 部分列 普遍性 アルファベット 区間照会",
+    "statement": "固定列の区間とアルファベットに対して、すべての語が部分列に現れる最大長を求める。",
+    "cost_parts": [
+      {
+        "text": "照会 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "O(1+\\log(N+1))"
+      }
+    ]
+  },
+  "daily/string/CanonicalPrefixCode.hpp": {
+    "problem": "各記号の符号長に対して、正準接頭辞符号を作り、記号列とビット列を変換する。",
+    "how": "短い符号から順に二進コードを割り当て、接頭辞木で1記号ずつ復号する。",
+    "cost": "構築 O(S+L+64)",
+    "tags": "canonical prefix code Huffman lengths Kraft inequality encode decode 正準接頭辞符号 符号長 復号",
+    "statement": "各記号の符号長に対して、正準接頭辞符号を作り、記号列とビット列を変換する。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(S+L+64)",
+        "tex": "O(S+L+64)"
+      }
+    ]
+  },
+  "daily/string/AdjacentSwapStringDistance.hpp": {
+    "problem": "2つの列に対して、隣接交換だけで一致させる最小回数と元要素の対応を求める。",
+    "how": "同じ値を出現順で対応させ、その元添字の並びの転倒数を求める。",
+    "cost": "O(N log(N+1)+1)",
+    "tags": "adjacent swaps string distance multiset inversion 安定対応 隣接交換 距離 文字列 転倒数",
+    "statement": "2つの列に対して、隣接交換だけで一致させる最小回数と元要素の対応を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1)+1)",
+        "tex": "O(N\\log(N+1)+1)"
+      }
+    ]
+  },
+  "daily/geometry/WeightedManhattanMedian.hpp": {
+    "problem": "非負の重み付き格子点と許容長方形に対して、マンハッタン距離の重み付き総和の最小値と、全最適点の長方形を求める。",
+    "statement": "非負の重み付き格子点と許容長方形に対して、マンハッタン距離の重み付き総和の最小値と、全最適点の長方形を求める。",
+    "how": "軸ごとに重み付き中央値の区間を求め、許容範囲に制限する。",
+    "cost": "O(N log(N+1))。",
+    "cost_parts": [
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "重み付き中央値 マンハッタン距離 1-メディアン 施設配置 距離和 最小解の範囲 weighted Manhattan rectilinear median L1 facility location optimal box"
+  },
+  "daily/math/IntervalWalkCount.hpp": {
+    "problem": "歩数 n、区間 [0,H]、始点 a と終点 b が与えられる。各歩が +1 または -1 で全点が区間内にある歩道を数える。",
+    "statement": "歩数 n、区間 [0,H]、始点 a と終点 b が与えられる。各歩が +1 または -1 で全点が区間内にある歩道を数える。",
+    "how": "二つの壁での反射を、周期的にずらした二項係数の差にまとめる。",
+    "search_how": "上下限を守って一定回数だけ水位を 1 ずつ増減させ、指定水位で終わる方法を数える。",
+    "tags": "ballot reflection lattice walk height bounded two barriers 反射原理 格子路 道数 歩道",
+    "cost": "二項係数照会 O(1+n/(H+2)) 回、補助領域 O(1)",
+    "cost_parts": [
+      {
+        "text": "二項係数照会 "
+      },
+      {
+        "text": "O(1+n/(H+2))",
+        "tex": "O(1+n/(H+2))"
+      },
+      {
+        "text": " 回、補助領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ]
+  },
+  "daily/math/DescentSetPermutationCount.hpp": {
+    "problem": "長さ n と、値が前の位置より小さくなる添字の集合が与えられる。その位置でのみ下降する順列の個数を求める。",
+    "statement": "長さ n と、値が前の位置より小さくなる添字の集合が与えられる。その位置でのみ下降する順列の個数を求める。",
+    "how": "指定箇所の切れ目ごとに昇順ブロックに分け、最後のブロックに着目した包除を行う。",
+    "search_how": "隣接比較の文字列が与えられ、すべての < と > を満たす 1 から n の順列を数える。",
+    "tags": "descent set permutation inequalities up down alternating zigzag 順列 下降集合 増減 包除",
+    "cost": "照会付きは時間 O((d+1)^2) と二項係数照会、領域 O(d+1)。Pascal 版は追加時間 O((n+1)^2)、領域 O(n+1)。",
+    "cost_parts": [
+      {
+        "text": "照会付きは時間 "
+      },
+      {
+        "text": "O((d+1)^2)",
+        "tex": "O((d+1)^2)"
+      },
+      {
+        "text": " と二項係数照会、領域 "
+      },
+      {
+        "text": "O(d+1)",
+        "tex": "O(d+1)"
+      },
+      {
+        "text": "。Pascal 版は追加時間 "
+      },
+      {
+        "text": "O((n+1)^2)",
+        "tex": "O((n+1)^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n+1)",
+        "tex": "O(n+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/convolution/RingKaratsuba.hpp": {
+    "problem": "係数列 a,b が与えられる。積の順序を a_i b_j に固定した多項式積の係数を求める。",
+    "statement": "係数列 a,b が与えられる。積の順序を a_i b_j に固定した多項式積の係数を求める。",
+    "how": "半分サイズの積を 4 回から 3 回へ減らす。長い側は短い側と同程度のブロックに分割する。",
+    "search_how": "NTT を使えない係数型、例えば複数の遷移をまとめた小行列の列同士を畳み込む。",
+    "tags": "Karatsuba generic ring convolution noncommutative 畳み込み 多項式 分割統治 非可換",
+    "cost": "環演算 O(M S^(log2(3)-1))、出力を除く領域 O(S)",
+    "cost_parts": [
+      {
+        "text": "環演算 "
+      },
+      {
+        "text": "O(M S^(log2(3)-1))",
+        "tex": "O(M S^{\\log_2 3-1})"
+      },
+      {
+        "text": "、出力を除く領域 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      }
+    ]
+  },
+  "daily/linear-algebra/PowerOfTwoLinearSystem.hpp": {
+    "problem": "行列 A、右辺 b、法 2^B が与えられる。Ax≡b (mod 2^B) の解全体を、特解および独立な巡回成分で求める。",
+    "statement": "行列 A、右辺 b、法 2^B が与えられる。Ax≡b (mod 2^B) の解全体を、特解および独立な巡回成分で求める。",
+    "how": "2 進付値が最小の係数を選び、行・列の可逆変形で対角化する。",
+    "search_how": "ビット幅固定で加算が周回する複数の線形方程式を解き、自由に動ける解の方向と周期を求める。",
+    "tags": "power of two modulus modular linear congruence 2-adic dyadic 巡回核 合同式 2進付値 零因子",
+    "cost": "時間 O(1+m+n+mn+n^2+min(m,n)(mn+n^2))、領域 O(1+m+n+mn+n^2)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(1+m+n+mn+n^2+min(m,n)(mn+n^2))",
+        "tex": "O(1+m+n+mn+n^2+\\min(m,n)(mn+n^2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1+m+n+mn+n^2)",
+        "tex": "O(1+m+n+mn+n^2)"
+      }
+    ]
+  },
+  "daily/graph/FunctionalRendezvous.hpp": {
+    "problem": "各頂点の移動先が一つに決まる関数グラフと、二者の初期頂点・一ラウンド当たりの移動歩数が与えられる。二者が同じ頂点にいる最初のラウンドを求める。",
+    "statement": "各頂点の移動先が一つに決まる関数グラフと、二者の初期頂点・一ラウンド当たりの移動歩数が与えられる。二者が同じ頂点にいる最初のラウンドを求める。",
+    "how": "閉路に入る前は残り深さを比較し、両方が閉路に入った後は位置の合同式を解く。",
+    "search_how": "同じ遷移規則で毎回異なる歩数を進む二者が、初めて同じ場所に着く時刻を求める。",
+    "tags": "関数グラフ同期 二点同時到達 合流時刻 functional graph rendezvous simultaneous walkers",
+    "cost": "構築・領域 O(N)、クエリ O(log^2(N+2))（同速で同じ深さの尾の二分探索）、その他 O(log(N+2))。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、クエリ "
+      },
+      {
+        "text": "O(log^2(N+2))",
+        "tex": "O(\\log^2(N+2))"
+      },
+      {
+        "text": "（同速で同じ深さの尾の二分探索）、その他 "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/FuelPriceRouting.hpp": {
+    "problem": "給油単価を持つ頂点、燃料消費量を持つ有向辺、タンク容量・初期燃料・終点で必要な燃料が与えられる。条件を満たす経路と給油計画の最小費用を求める。",
+    "statement": "給油単価を持つ頂点、燃料消費量を持つ有向辺、タンク容量・初期燃料・終点で必要な燃料が与えられる。条件を満たす経路と給油計画の最小費用を求める。",
+    "how": "頂点と残り燃料を状態にし、燃料の購入・道路の通過を辺とする状態グラフで Dijkstra 法を実行する。",
+    "search_how": "燃料が安い地点で追加購入しながら、タンク容量を超えずに目的地へ移動する最安の給油計画を求める。",
+    "tags": "給油最短経路 燃料制約 タンク容量 fuel price routing gas station shortest path",
+    "cost": "容量を B として時間 O((N+M)(B+1)log((N+M)(B+1)+2))、領域 O((N+M)(B+1))。",
+    "cost_parts": [
+      {
+        "text": "容量を B として時間 "
+      },
+      {
+        "text": "O((N+M)(B+1)log((N+M)(B+1)+2))",
+        "tex": "O((N+M)(B+1)\\log((N+M)(B+1)+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((N+M)(B+1))",
+        "tex": "O((N+M)(B+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/tree/MinimumTreePathStabbing.hpp": {
+    "problem": "無向森と、同じ木の中にある端点の組が複数与えられる。各パスから少なくとも一頂点を含む最小の頂点集合を求める。",
+    "statement": "無向森と、同じ木の中にある端点の組が複数与えられる。各パスから少なくとも一頂点を含む最小の頂点集合を求める。",
+    "how": "未被覆パスのうち最小共通祖先が最も深いものを選び、その祖先を追加する。選んだパスは互いに頂点素になる。",
+    "search_how": "指定されたすべての木上の経路が少なくとも一箇所の検問所を通るように、最小数の検問所を設置する。",
+    "tags": "木のパス横断 ヒッティングセット 頂点素パス tree path hitting set minimum path transversal",
+    "cost": "指定パス数を Q として時間 O((N+Q)log(N+2)+Qlog(Q+2))、領域 O(Nlog(N+2)+Q)。",
+    "cost_parts": [
+      {
+        "text": "指定パス数を Q として時間 "
+      },
+      {
+        "text": "O((N+Q)log(N+2)+Qlog(Q+2))",
+        "tex": "O((N+Q)\\log(N+2)+Q\\log(Q+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(Nlog(N+2)+Q)",
+        "tex": "O(N\\log(N+2)+Q)"
       },
       {
         "text": "。"

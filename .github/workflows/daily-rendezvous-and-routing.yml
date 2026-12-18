@@ -1,0 +1,39 @@
+name: Daily rendezvous and routing
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/FunctionalGraph.hpp'
+      - 'daily/graph/FunctionalRendezvous.hpp'
+      - 'daily/graph/FuelPriceRouting.hpp'
+      - 'daily/tree/MinimumTreePathStabbing.hpp'
+      - 'docs/graph/FunctionalRendezvous.md'
+      - 'docs/graph/FuelPriceRouting.md'
+      - 'docs/tree/MinimumTreePathStabbing.md'
+      - 'tests/daily_rendezvous_and_routing.cpp'
+      - '.github/workflows/daily-rendezvous-and-routing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free tests and examples
+        run: |
+          export FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_rendezvous_and_routing.cpp -o /tmp/check
+          /tmp/check
+          for doc in docs/graph/{FunctionalRendezvous,FuelPriceRouting}.md docs/tree/MinimumTreePathStabbing.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' "$doc" >/tmp/example.cpp
+            $CXX $FLAGS -I. /tmp/example.cpp -o /tmp/example
+            /tmp/example
+          done
+          for header in daily/graph/{FunctionalRendezvous,FuelPriceRouting}.hpp daily/tree/MinimumTreePathStabbing.hpp; do
+            printf '#include "%s"\n' "$header" | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          done

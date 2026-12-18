@@ -1,0 +1,31 @@
+name: Daily weighted Manhattan median
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/WeightedManhattanMedian.hpp"
+      - "docs/geometry/WeightedManhattanMedian.md"
+      - "tests/daily_weighted_manhattan_median.cpp"
+      - ".github/workflows/daily-weighted-manhattan-median.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the header independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          printf '#include "daily/geometry/WeightedManhattanMedian.hpp"\nint main(){}\n' >/tmp/header.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          "$CXX" "${flags[@]}" tests/daily_weighted_manhattan_median.cpp -o /tmp/daily-weighted-manhattan-median
+          /tmp/daily-weighted-manhattan-median
