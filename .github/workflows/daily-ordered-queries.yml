@@ -1,0 +1,32 @@
+name: Daily ordered query structures
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicPermutationCycles.hpp'
+      - 'daily/data-structure/FractionalCascade.hpp'
+      - 'daily/data-structure/MinMaxHeap.hpp'
+      - 'daily/data-structure/WaveletRangeSum.hpp'
+      - 'tests/daily_ordered_query_structures.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-double_ended_priority_queue.test.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp'
+      - '.github/workflows/daily-ordered-queries.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test ordered catalogs, weighted queries, permutation cycles and double-ended heaps
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_ordered_query_structures.cpp -o /tmp/ordered
+          /tmp/ordered
+          for problem in double_ended_priority_queue rectangle_sum; do
+            "$CXX" "${flags[@]}" -DNDEBUG "verify/verify-yosupo-ds/yosupo-daily-$problem.test.cpp" -o "/tmp/$problem"
+          done
