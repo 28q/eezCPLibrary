@@ -1,0 +1,33 @@
+name: Daily offline toolkit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-offline-toolkit.yml'
+      - 'daily/algorithm/KWayMerge.hpp'
+      - 'daily/algorithm/OfflineDominance3D.hpp'
+      - 'daily/algorithm/ParallelBinarySearch.hpp'
+      - 'daily/optimization/MaskSetCover.hpp'
+      - 'tests/daily_offline_toolkit.cpp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-offline-toolkit.yml'
+      - 'daily/algorithm/KWayMerge.hpp'
+      - 'daily/algorithm/OfflineDominance3D.hpp'
+      - 'daily/algorithm/ParallelBinarySearch.hpp'
+      - 'daily/optimization/MaskSetCover.hpp'
+      - 'tests/daily_offline_toolkit.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent oracles
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_offline_toolkit.cpp -o /tmp/daily-offline-toolkit
+          /tmp/daily-offline-toolkit
