@@ -270,66 +270,171 @@
     return !child || child[2].test(identity + " " + record.tags + " " + record.statement);
   }
 
+  // Browse paths are a public taxonomy, not the generated verifier directories.
+  // The storage tier remains the first component, and source URLs are unchanged.
+  const categoryLabels = {
+    daily: "daily", fast: "fast", "data-structure": "データ構造", "segment-tree": "セグメント木",
+    "prefix-fold": "累積和・区間集約", "union-find": "Union-Find", "ordered-sets": "順序付き集合・ヒープ",
+    "rank-queries": "区間の順位・頻度", "two-dimensional": "二次元データ構造",
+    sequence: "列・順列", graph: "グラフ", connectivity: "連結性・分解", dag: "DAG・到達可能性",
+    "shortest-path": "最短路", spanning: "全域木・シュタイナー木",
+    "flow-matching": "フロー・マッチング", flow: "フロー・カット", matching: "マッチング",
+    tree: "木", "tree-path": "パス・祖先", "tree-dp": "部分木・木 DP", "tree-distance": "距離・重心",
+    string: "文字列", "string-match": "パターン照合", "suffix-index": "部分文字列・接尾辞",
+    palindrome: "回文", "string-edit": "編集距離・整列", "string-compress": "圧縮・文法",
+    dp: "DP", optimization: "最適化", scheduling: "スケジューリング", "convex-opt": "凸最適化・Monge",
+    geometry: "幾何", "convex-polygon": "凸包・多角形", lattice: "整数幾何・格子点",
+    "spatial-grid": "グリッド・領域", "solid-geometry": "三次元・球面",
+    math: "数学", "number-theory": "整数・数論", combinatorics: "組合せ・数え上げ",
+    "numeric-computation": "数値計算", polynomial: "多項式・FPS", fps: "形式的冪級数",
+    convolution: "畳み込み", recurrence: "線形漸化式", "linear-algebra": "線形代数",
+    game: "ゲーム", logic: "論理・充足可能性", io: "入出力", algorithm: "汎用アルゴリズム",
+    general: "基本・その他", internal: "内部実装・互換", "reference-files": "補助ファイル",
+    compatibility: "旧パス・互換", verification: "テスト・ベンチマーク"
+  };
+  const categoryOrder = new Map(Object.keys(categoryLabels).map((id, index) => [id, index]));
+  const categoryRules = {
+    "data-structure": [
+      ["two-dimensional", /2d|rectangle/],
+      ["data-structure/segment-tree", /segmenttree|int32mintree|maxsubarraytree/],
+      ["data-structure/union-find", /unionfind|unionhistory|parallelunion|dsu$/],
+      ["data-structure/prefix-fold", /fenwick|prefixsum|staticfold|extremum|sparse(table|affinerangesum)|slidingfold|differencearray/],
+      ["data-structure/rank-queries", /wavelet|rangekth|rank|range(?:mode|majority|mex|occurrence|mingap)|rangeinversion|distinct/],
+      ["data-structure/ordered-sets", /heap|priorityqueue|multiset|indexedset|intervalset|mexset|foldmap/],
+      ["optimization/scheduling", /scheduling/],
+      ["optimization/convex-opt", /lichao|slopetrick/]
+    ],
+    graph: [
+      ["game", /graphgame/],
+      ["flow-matching/flow", /flow|mincut|gomoryhu/],
+      ["flow-matching/matching", /matching/],
+      ["graph/shortest-path", /shortest|sssp|bellmanford|floydwarshall|nearestsource|replacementpaths|negativecycle|fuelpricerouting/],
+      ["graph/spanning", /spanning|kruskal|steiner|arborescence/],
+      ["graph/connectivity", /connectivity|dynamiccomponents|lowlink|bridge|blockcut|stronglyconnected|scc/],
+      ["graph/dag", /dag|topological|reachability|posetchain/]
+    ],
+    tree: [
+      ["tree/tree-path", /path|lca|heavylight|ancestor|virtualforest/],
+      ["tree/tree-distance", /distance|diameter|centroid|radius|nearestactive/],
+      ["tree/tree-dp", /reroot|subtree|matching|independentset|knapsack|partition/]
+    ],
+    string: [
+      ["string/palindrome", /palindrom|manacher|eertree/],
+      ["string/string-edit", /editdistance|levenshtein|alignment|strings?distance|stringswap|packedbinaryhamming/],
+      ["string/string-match", /match|kmp|corasick|zalgorithm|prefixfunction|pattern|dictionaryoccurrence/],
+      ["string/string-compress", /^lz|compression|grammar|burrows|canonicalprefixcode/],
+      ["string/suffix-index", /substring|suffix|fmindex|periodic|runs|lyndon|stringhash/]
+    ],
+    math: [
+      ["game", /nimber/],
+      ["polynomial/recurrence", /recurrence|berlekamp|bostan/],
+      ["polynomial/fps", /lagrangeinterpolation|realrootisolation/],
+      ["math/numeric-computation", /simpson|spline/],
+      ["math/combinatorics", /binomial|combinatorics|stirling|partitions|rencontres|permutationcount|necklace|bernoulli|walkcount/],
+      ["math/number-theory", /prime|modular|modint|crt|chineseremainder|gcd|congruence|diophantine|roots?|farey|sternbrocot|pell|factor|squarefree|rational/]
+    ],
+    geometry: [
+      ["graph/shortest-path", /shortestpaths/],
+      ["graph/spanning", /manhattanmst/],
+      ["optimization", /linearprogram/],
+      ["geometry/lattice", /lattice|integergeometry|radicalgrid/],
+      ["geometry/solid-geometry", /3d|sphere|spherical|mesh|volume/],
+      ["geometry/spatial-grid", /grid|rectangleoverlap|kd(tree)?|orthogonalcrossings/],
+      ["geometry/convex-polygon", /convex|polygon|hull/]
+    ],
+    optimization: [
+      ["optimization/scheduling", /schedule|scheduling/],
+      ["flow-matching/matching", /assignment|matching/],
+      ["geometry/lattice", /lattice/],
+      ["optimization/convex-opt", /convex|monge|smawk|slope|lichao/]
+    ],
+    dp: [
+      ["polynomial/recurrence", /recurrence|berlekamp|bostan|kitamasa/],
+      ["optimization/convex-opt", /monge|smawk/]
+    ],
+    fps: [
+      ["polynomial/recurrence", /recurrence|berlekamp|bostan|kitamasa/]
+    ],
+    algorithm: [
+      ["graph/connectivity", /offlinelifetimes/],
+      ["sequence", /lis$|lcs$|inversion|subsequence|monotone|sliding|permutation|compress/]
+    ]
+  };
+
+  function catalogCategory(path) {
+    const [tier, directory, ...rest] = path.toLowerCase().split("/");
+    if (!path.toLowerCase().endsWith(".hpp")) return "reference-files/verification";
+    if (tier !== "daily" && tier !== "fast") return "reference-files/compatibility";
+    if (rest.length === 0 || rest.slice(0, -1).includes("detail")) return tier + "/internal";
+    const file = rest.at(-1).slice(0, -4).replace(/[-_]/gu, "");
+    const classification = categoryRules[directory]?.find(([, pattern]) => pattern.test(file))?.[0]
+      ?? ({fps: "polynomial/fps", convolution: "polynomial/convolution"}[directory])
+      ?? (Object.hasOwn(categoryLabels, directory) ? directory : "general");
+    return tier + "/" + classification;
+  }
+
+  function catalogLabel(path) {
+    return path.split("/").map(id => categoryLabels[id] ?? id).join(" / ");
+  }
+
   function buildCategoryTree(root, cards) {
     if (!root) return;
     const tree = new Map();
-
     for (const card of cards) {
       if (card.dataset.kind !== "library") continue;
-      const parts = card.dataset.category.split("/").filter(Boolean);
+      const category = catalogCategory(card.dataset.path);
+      card.dataset.category = category;
+      const badge = card.querySelector(".library-category");
+      if (badge) badge.textContent = catalogLabel(category);
+      const parts = category.split("/");
       let nodes = tree;
-      parts.forEach((label, index) => {
-        if (!nodes.has(label)) {
-          nodes.set(label, {
-            label, path: parts.slice(0, index + 1).join("/"),
-            children: new Map()
-          });
-        }
-        const node = nodes.get(label);
+      parts.forEach((id, index) => {
+        if (!nodes.has(id)) nodes.set(id, {
+          id, path: parts.slice(0, index + 1).join("/"), count: 0, children: new Map()
+        });
+        const node = nodes.get(id);
+        node.count++;
         nodes = node.children;
       });
     }
 
-    function categoryButton(node, label) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "filter-button category-button";
-      button.dataset.filterGroup = "category";
-      button.dataset.filterValue = node.path;
-      button.textContent = label;
-      if (label !== node.label) button.setAttribute("aria-label", node.path + " のすべて");
-      button.setAttribute("aria-pressed", "false");
-      return button;
-    }
-
-    function renderList(nodes, depth) {
+    let listId = 0;
+    function renderList(nodes, depth, id) {
       const list = document.createElement("ul");
       list.className = "category-list";
-      for (const node of nodes) {
+      if (id) list.id = id;
+      const ordered = [...nodes.values()].sort((a, b) => categoryOrder.get(a.id) - categoryOrder.get(b.id));
+      for (const node of ordered) {
         const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-button category-button";
+        button.dataset.filterGroup = "category";
+        button.dataset.filterValue = node.path;
+        button.setAttribute("aria-label", catalogLabel(node.path));
+        button.setAttribute("aria-pressed", "false");
+        const label = document.createElement("span");
+        label.textContent = categoryLabels[node.id];
+        const count = document.createElement("span");
+        count.className = "category-count";
+        count.textContent = String(node.count);
+        count.setAttribute("aria-hidden", "true");
+        button.append(label, count);
+        li.append(button);
         if (node.children.size) {
-          const branch = document.createElement("details");
-          branch.open = depth === 0;
-          const summary = document.createElement("summary");
-          summary.textContent = node.label;
-          branch.append(summary);
-          if (node.path) branch.append(categoryButton(node, "このカテゴリすべて"));
-          branch.append(renderList(node.children.values(), depth + 1));
-          li.append(branch);
-        } else {
-          li.append(categoryButton(node, node.label));
+          const childId = "category-children-" + ++listId;
+          const children = renderList(node.children, depth + 1, childId);
+          children.hidden = depth > 0 || node.id === "reference-files";
+          button.setAttribute("aria-controls", childId);
+          button.setAttribute("aria-expanded", String(!children.hidden));
+          li.append(children);
         }
         list.append(li);
       }
       return list;
     }
 
-    const roots = ["daily", "fast"].map(name => tree.get(name)).filter(Boolean);
-    const rest = new Map([...tree].filter(([name]) => name !== "daily" && name !== "fast"));
-    if (rest.size) roots.push({label: "その他", path: "", children: rest});
-    root.append(renderList(roots, 0));
-    const other = root.querySelector(":scope > ul > li:last-child > details");
-    if (rest.size && other) other.open = false;
+    root.replaceChildren(renderList(tree, 0));
   }
 
   function setupDashboard() {
@@ -547,6 +652,12 @@
     filterButtons.forEach(button => {
       button.addEventListener("click", () => {
         const {filterGroup: group, filterValue: value} = button.dataset;
+        if (group === "category" && button.hasAttribute("aria-controls")) {
+          const children = document.getElementById(button.getAttribute("aria-controls"));
+          // Moving to a branch opens it; reselecting that branch toggles expansion.
+          children.hidden = state.category === value && !children.hidden;
+          button.setAttribute("aria-expanded", String(!children.hidden));
+        }
         state[group] = value;
         if (group === "category" && value !== "all") state.kind = "library";
         if (group === "kind" && value === "verification") {
@@ -603,7 +714,7 @@
   }
 
   if (typeof document === "undefined") {
-    module.exports = {makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
+    module.exports = {catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
