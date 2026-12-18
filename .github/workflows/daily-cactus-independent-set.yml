@@ -1,0 +1,31 @@
+name: Daily cactus independent set
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/CactusIndependentSet.hpp'
+      - 'daily/graph/BlockCutForest.hpp'
+      - 'docs/graph/CactusIndependentSet.md'
+      - 'tests/daily_cactus_independent_set.cpp'
+      - '.github/workflows/daily-cactus-independent-set.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_cactus_independent_set.cpp -o /tmp/cactus-independent-set
+          /tmp/cactus-independent-set
+          printf '#include "daily/graph/CactusIndependentSet.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/CactusIndependentSet.md >/tmp/cactus-independent-set-example.cpp
+          $CXX $FLAGS -I. /tmp/cactus-independent-set-example.cpp -o /tmp/cactus-independent-set-example
+          /tmp/cactus-independent-set-example

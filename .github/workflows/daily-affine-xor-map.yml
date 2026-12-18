@@ -1,0 +1,33 @@
+name: Daily packed affine XOR maps
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-affine-xor-map.yml'
+      - 'daily/linear-algebra/AffineXorMap.hpp'
+      - 'docs/linear-algebra/AffineXorMap.md'
+      - 'tests/daily_affine_xor_map.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Complete truth-table oracles, standalone header and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_affine_xor_map.cpp -o /tmp/xor-map-oracle
+          /tmp/xor-map-oracle
+          printf '#include "daily/linear-algebra/AffineXorMap.hpp"\nint main(){}\n' >/tmp/xor-map-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/xor-map-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/linear-algebra/AffineXorMap.md | sed '1d;$d' > /tmp/xor-map-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/xor-map-example.cpp -o /tmp/xor-map-example
+          /tmp/xor-map-example

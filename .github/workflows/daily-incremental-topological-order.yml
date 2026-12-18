@@ -1,0 +1,31 @@
+name: Daily incremental topological order
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/IncrementalTopologicalOrder.hpp'
+      - 'daily/graph/TopologicalSort.hpp'
+      - 'docs/graph/IncrementalTopologicalOrder.md'
+      - 'tests/daily_incremental_topological_order.cpp'
+      - '.github/workflows/daily-incremental-topological-order.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_incremental_topological_order.cpp -o /tmp/incremental-topological-order
+          /tmp/incremental-topological-order
+          printf '#include "daily/graph/IncrementalTopologicalOrder.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/IncrementalTopologicalOrder.md >/tmp/incremental-topological-order-example.cpp
+          $CXX $FLAGS -I. /tmp/incremental-topological-order-example.cpp -o /tmp/incremental-topological-order-example
+          /tmp/incremental-topological-order-example

@@ -1,0 +1,24 @@
+name: Daily dynamic range presence bitmap
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/DynamicRangePresenceBitmap.hpp'
+      - 'tests/daily_dynamic_range_presence_bitmap.cpp'
+      - '.github/workflows/daily-dynamic-range-presence-bitmap.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check online presence snapshots mex and missing ranks
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dynamic_range_presence_bitmap.cpp -o /tmp/daily-dynamic-range-presence-bitmap
+          /tmp/daily-dynamic-range-presence-bitmap
