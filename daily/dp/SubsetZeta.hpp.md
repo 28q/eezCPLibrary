@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/convolution/SubsetIntersectionHistogram.hpp
+    title: "\u96C6\u5408\u5BFE\u306E\u5171\u901A\u90E8\u5206\u307E\u305F\u306F\u548C\
+      \u96C6\u5408\u30B5\u30A4\u30BA\u306E\u5206\u5E03"
+  - icon: ':warning:'
     path: tests/daily_dp_toolkit.cpp
     title: tests/daily_dp_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_quadratic_rank_and_symmetric.cpp
+    title: tests/daily_quadratic_rank_and_symmetric.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -41,7 +48,9 @@ data:
   isVerificationFile: false
   path: daily/dp/SubsetZeta.hpp
   requiredBy:
+  - daily/convolution/SubsetIntersectionHistogram.hpp
   - tests/daily_dp_toolkit.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

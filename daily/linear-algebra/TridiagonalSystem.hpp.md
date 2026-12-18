@@ -97,14 +97,14 @@ title: "\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u7DDA\u5F62\u65B9\u7A0B\u5F0F
 
 ## API
 
-- `TridiagonalSystem<T>(lower,diag,upper,zero,one,inv)`：体上の三重対角行列を分解する。対角の長さが $N$、上下は $\max(N-1,0)$。
+- `TridiagonalSystem<T>(lower,diag,upper,zero,one,inv)`：体上の三重対角行列を分解する。`diag[i]` は $A_{i,i}$、`lower[i]` は $A_{i+1,i}$、`upper[i]` は $A_{i,i+1}$ の順で、下・上対角は長さ $\max(N-1,0)$。`zero` と `one` は体の零元と乗法単位元、`inv` は非零のピボットの逆元を返す。
 - `size()`、`singular()`、`determinant()`：サイズ・特異判定・行列式。空行列の行列式は1。
-- `solve(b)`：同じ分解を再利用する。特異な場合は、解の存在にかかわらず `std::nullopt`。
+- `solve(b)`：同じ分解を再利用する。対角列や右辺の長さの不一致は `std::invalid_argument`。長さが正しく特異な場合は、解の存在にかかわらず `std::nullopt`。空行列なら空の解を返す。
 - 零のピボットには必要な隣接行交換を行う。丸め誤差を考慮した数値解法ではない。
 
 ## 計算量
 
-構築と各解の計算は $O(N)$ 体演算。格納領域は $O(N)$。
+構築は $O(N)$ 回の体演算と高々 $N$ 回の逆元計算。各右辺は $O(N)$ 回の体演算で、逆元は再計算しない。格納領域は $O(N)$。
 
 ~~~cpp
 #include "daily/linear-algebra/TridiagonalSystem.hpp"

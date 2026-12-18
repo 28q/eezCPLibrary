@@ -11,12 +11,19 @@ data:
     title: "\u63A5\u982D\u8F9E\u3069\u3046\u3057\u306E\u5171\u901A\u30DC\u30FC\u30C0\
       \u30FC\u3068\u51FA\u73FE\u56DE\u6570"
   - icon: ':warning:'
+    path: daily/string/RunLengthIndex.hpp
+    title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u5217\u306E\u500B\u6570\
+      \u30FB\u51FA\u73FE\u4F4D\u7F6E"
+  - icon: ':warning:'
     path: daily/string/RunLengthPatternMatching.hpp
     title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u306E\u307E\u307E\u30D1\
       \u30BF\u30FC\u30F3\u3092\u7167\u5408"
   - icon: ':warning:'
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_run_length_index.cpp
+    title: tests/daily_run_length_index.cpp
   - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
@@ -76,9 +83,11 @@ data:
   - daily/string/RunLengthPatternMatching.hpp
   - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/PrefixBorderIndex.hpp
+  - daily/string/RunLengthIndex.hpp
   - tests/daily_text_structure.cpp
   - tests/daily_text_toolbox.cpp
   - tests/daily_string.cpp
+  - tests/daily_run_length_index.cpp
   - tests/daily_text_grammar_and_packing.cpp
   timestamp: '2026-12-19 00:17:26+09:00'
   verificationStatus: LIBRARY_NO_TESTS

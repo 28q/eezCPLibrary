@@ -20,6 +20,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/SmallTerminalSteinerForest.hpp
+    title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
+      \u30FC\u68EE (SmallTerminalSteinerForest)"
   - icon: ':warning:'
     path: daily/string/RepeatedSubstringProfile.hpp
     title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
@@ -40,6 +44,9 @@ data:
     path: tests/daily_minimum_cycle_basis.cpp
     title: tests/daily_minimum_cycle_basis.cpp
   - icon: ':warning:'
+    path: tests/daily_small_terminal_steiner_forest.cpp
+    title: tests/daily_small_terminal_steiner_forest.cpp
+  - icon: ':warning:'
     path: tests/daily_solid_and_visibility.cpp
     title: tests/daily_solid_and_visibility.cpp
   - icon: ':warning:'
@@ -58,6 +65,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
+    title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
@@ -125,6 +135,7 @@ data:
   - data-structure/UnionFind.hpp
   - daily/geometry/DiskUnionMeasure.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/graph/SmallTerminalSteinerForest.hpp
   - daily/graph/MinimumCycleBasis.hpp
   - daily/graph/KruskalForest.hpp
   - daily/graph/KBestSpanningTrees.hpp
@@ -132,6 +143,7 @@ data:
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily.cpp
   - tests/daily_minimum_cycle_basis.cpp
+  - tests/daily_small_terminal_steiner_forest.cpp
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_standard_structures.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
@@ -143,6 +155,7 @@ data:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
   - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document

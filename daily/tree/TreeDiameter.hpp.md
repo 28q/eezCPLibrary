@@ -10,6 +10,10 @@ data:
     path: daily/tree/TreeDiameterPartition.hpp
     title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207\
       \u65AD"
+  - icon: ':heavy_check_mark:'
+    path: daily/tree/TreeEdgeCutMetrics.hpp
+    title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
+      \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
@@ -17,9 +21,15 @@ data:
     path: tests/daily_graph_resilience_and_cover.cpp
     title: tests/daily_graph_resilience_and_cover.cpp
   - icon: ':warning:'
+    path: tests/daily_tree_edge_cut_metrics.cpp
+    title: tests/daily_tree_edge_cut_metrics.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
+    title: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
     title: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
@@ -94,12 +104,15 @@ data:
   requiredBy:
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/tree/TreeDiameterPartition.hpp
+  - daily/tree/TreeEdgeCutMetrics.hpp
+  - tests/daily_tree_edge_cut_metrics.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:14:26+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
 documentation_of: daily/tree/TreeDiameter.hpp
 layout: document

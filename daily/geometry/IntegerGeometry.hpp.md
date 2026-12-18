@@ -45,6 +45,9 @@ data:
     title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
       \u70B9\u306E\u500B\u6570"
   - icon: ':warning:'
+    path: daily/geometry/LatticeSegmentUnionCount.hpp
+    title: "\u7DDA\u5206\u306E\u548C\u96C6\u5408\u4E0A\u306E\u683C\u5B50\u70B9\u6570"
+  - icon: ':warning:'
     path: daily/geometry/ManhattanNearest.hpp
     title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u4E00\u62EC\u6700\
       \u8FD1\u70B9"
@@ -144,6 +147,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_grid_and_lattice.cpp
     title: tests/daily_grid_and_lattice.cpp
+  - icon: ':warning:'
+    path: tests/daily_lattice_segment_union_count.cpp
+    title: tests/daily_lattice_segment_union_count.cpp
   - icon: ':warning:'
     path: tests/daily_maximum_weight_half_plane.cpp
     title: tests/daily_maximum_weight_half_plane.cpp
@@ -258,7 +264,9 @@ data:
   - daily/geometry/ConvexTranslationContact.hpp
   - daily/geometry/PolygonSimplicity.hpp
   - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/LatticeSegmentUnionCount.hpp
   - daily/geometry/PolygonTriangulation.hpp
+  - tests/daily_lattice_segment_union_count.cpp
   - tests/daily_geometric_search.cpp
   - tests/daily_geometry_metrics.cpp
   - tests/daily_geometry_basics.cpp

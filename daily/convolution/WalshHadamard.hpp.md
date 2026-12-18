@@ -14,6 +14,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_periodic_and_radial.cpp
     title: tests/daily_periodic_and_radial.cpp
+  - icon: ':warning:'
+    path: tests/daily_quadratic_rank_and_symmetric.cpp
+    title: tests/daily_quadratic_rank_and_symmetric.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp
@@ -68,6 +71,7 @@ data:
   requiredBy:
   - daily/convolution/EvenModXorConvolution.hpp
   - tests/daily_dyadic_field_and_cover.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_math_complements.cpp
   timestamp: '2026-12-19 00:36:16+09:00'
@@ -84,15 +88,15 @@ title: "Walsh\u2013Hadamard \u5909\u63DB\u30FBXOR \u7573\u307F\u8FBC\u307F"
 
 ## API
 
-- `walsh_hadamard(a)`：非正規化変換をその場で行う。2回適用すると元の $N$ 倍。
-- `inverse_walsh_hadamard(a)`：変換後の値を $N$ で割って戻す。型に `inv()` があれば逆元を一度だけ求めて掛ける。
-- `xor_convolution(a,b)`：2配列の XOR 畳み込みを返す。長さは同じ 2 のべき乗。空配列も受け付ける。
+- `walsh_hadamard(a)`：非正規化変換をその場で行う。2回適用すると元の $N$ 倍。空配列は何もしない。空でない長さが2のべき乗でなければ `std::invalid_argument`。
+- `inverse_walsh_hadamard(a)`：変換後の値を $N$ で割って戻す。`static_cast<T>(a.size())` に対して `inv()` が呼べるなら、その逆元を一度だけ求めて掛ける。それ以外は `/` で各成分を割る。
+- `xor_convolution(a,b)`：2配列の XOR 畳み込みを返す。長さは同じで、2のべき乗または0。異なる長さは `std::invalid_argument`。
 - 整数上では配列長 $N$ と必要な中間値が型に収まること。逆変換の入力には全成分が正確に割り切れるものを使う。
-  剰余型の場合は $N$ が可逆であること（奇数法なら可）。
+  剰余型で通常の逆変換を使うには $N$ が可逆であること。法が $2^B$ の場合は専用の XOR 畳み込み（`EvenModXorConvolution`）も参照。
 
 ## 計算量
 
-$O(N\log N)$ 回の演算。変換は追加 $O(1)$、畳み込みは $O(N)$ 領域。
+$N\ge2$ で $O(N\log N)$ 回の演算。変換は作業領域 $O(1)$、畳み込みは $O(N)$ 領域。正規化に `inv()` を使う場合、その逆元計算1回は別。
 
 ~~~cpp
 #include <cassert>

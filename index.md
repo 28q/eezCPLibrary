@@ -92,6 +92,10 @@ data:
       path: daily/algorithm/OfflineRangeInversions.hpp
       title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
     - icon: ':warning:'
+      path: daily/algorithm/OfflineRangeMatchingPairs.hpp
+      title: "\u4E8C\u3064\u306E\u533A\u9593\u304B\u3089\u7B49\u3057\u3044\u5024\u3092\
+        \u9078\u3076\u7D44\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/ParallelBinarySearch.hpp
       title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
         \u306B\u306A\u308B\u6642\u523B"
@@ -167,6 +171,10 @@ data:
     - icon: ':warning:'
       path: daily/convolution/RingKaratsuba.hpp
       title: "\u4EFB\u610F\u74B0\u306E Karatsuba \u7573\u307F\u8FBC\u307F"
+    - icon: ':warning:'
+      path: daily/convolution/SubsetIntersectionHistogram.hpp
+      title: "\u96C6\u5408\u5BFE\u306E\u5171\u901A\u90E8\u5206\u307E\u305F\u306F\u548C\
+        \u96C6\u5408\u30B5\u30A4\u30BA\u306E\u5206\u5E03"
     - icon: ':heavy_check_mark:'
       path: daily/convolution/WalshHadamard.hpp
       title: "Walsh\u2013Hadamard \u5909\u63DB\u30FBXOR \u7573\u307F\u8FBC\u307F"
@@ -347,6 +355,10 @@ data:
       path: daily/data-structure/OfflineRangeMinGap.hpp
       title: "\u533A\u9593\u5185\u306E\u4E8C\u8981\u7D20\u306E\u6700\u5C0F\u5DEE\u3068\
         \u4F4D\u7F6E"
+    - icon: ':warning:'
+      path: daily/data-structure/OnlineIntervalThresholdIndex.hpp
+      title: "\u672A\u767B\u9332\u5EA7\u6A19\u3067\u306E\u533A\u9593\u88AB\u8986\u3068\
+        \u91CD\u306A\u308A\u95BE\u5024\u63A2\u7D22"
     - icon: ':heavy_check_mark:'
       path: daily/data-structure/OrderedFoldMap.hpp
       title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D\
@@ -569,6 +581,10 @@ data:
       path: daily/dp/DigitDP.hpp
       title: "\u6841\u5217\u6761\u4EF6\u3092\u6E80\u305F\u3059\u6574\u6570\u306E\u500B\
         \u6570"
+    - icon: ':warning:'
+      path: daily/dp/DigitSumIndex.hpp
+      title: "\u6841\u306E\u548C\u306B\u3088\u308B\u6574\u6570\u306E\u9806\u4F4D\u30FB\
+        \u5FA9\u5143"
     - icon: ':warning:'
       path: daily/dp/DivideConquerDP.hpp
       title: "\u5358\u8ABF\u306A\u6700\u5C0F\u4F4D\u7F6E\u3092\u6301\u3064\u5404\u884C\
@@ -873,6 +889,9 @@ data:
       path: daily/geometry/LatticePolygon.hpp
       title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
         \u70B9\u306E\u500B\u6570"
+    - icon: ':warning:'
+      path: daily/geometry/LatticeSegmentUnionCount.hpp
+      title: "\u7DDA\u5206\u306E\u548C\u96C6\u5408\u4E0A\u306E\u683C\u5B50\u70B9\u6570"
     - icon: ':warning:'
       path: daily/geometry/LineArrangementRegions.hpp
       title: "\u76F4\u7DDA\u914D\u7F6E\u3067\u5E73\u9762\u304C\u5206\u5272\u3055\u308C\
@@ -1310,6 +1329,10 @@ data:
       path: daily/graph/ShortestWalkCount.hpp
       title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
         \u5224\u5B9A"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/SmallTerminalSteinerForest.hpp
+      title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
+        \u30FC\u68EE (SmallTerminalSteinerForest)"
     - icon: ':warning:'
       path: daily/graph/SmallTerminalTJoin.hpp
       title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u91CD\u307F T-join (SmallTerminalTJoin)"
@@ -1391,6 +1414,10 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/BareissDeterminant.hpp
       title: "\u5206\u6570\u3092\u4F7F\u308F\u306A\u3044\u6574\u6570\u884C\u5217\u5F0F"
+    - icon: ':warning:'
+      path: daily/linear-algebra/BinaryQuadraticSpectrum.hpp
+      title: "\u4E8C\u5143\u4E8C\u6B21\u5F62\u5F0F\u306E Walsh \u5024\u3068\u771F\u7406\
+        \u5024\u500B\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/DenseMatrix.hpp
       title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
@@ -1697,6 +1724,10 @@ data:
       title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
         \u5143 (SummatoryDeconvolution)"
     - icon: ':warning:'
+      path: daily/math/SymmetricPolynomialIdentities.hpp
+      title: "Newton \u6052\u7B49\u5F0F\u306B\u3088\u308B\u5BFE\u79F0\u5F0F\u306E\u5909\
+        \u63DB"
+    - icon: ':warning:'
       path: daily/math/TensorGridInterpolation.hpp
       title: "\u76F4\u7A4D\u683C\u5B50\u304B\u3089\u306E\u591A\u5909\u6570\u88DC\u9593\
         \u3068\u52FE\u914D"
@@ -1990,6 +2021,10 @@ data:
       path: daily/string/Manacher.hpp
       title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
     - icon: ':warning:'
+      path: daily/string/MinimumMultisetWindow.hpp
+      title: "\u5FC5\u8981\u306A\u91CD\u8907\u500B\u6570\u3092\u6E80\u305F\u3059\u6700\
+        \u77ED\u306E\u7A93"
+    - icon: ':warning:'
       path: daily/string/MinimumSubsequenceWindow.hpp
       title: "\u30D1\u30BF\u30FC\u30F3\u3092\u90E8\u5206\u5217\u3068\u3057\u3066\u542B\
         \u3080\u6700\u77ED\u533A\u9593"
@@ -2067,6 +2102,10 @@ data:
       path: daily/string/RepeatedSubstringProfile.hpp
       title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
         \u5206\u6587\u5B57\u5217"
+    - icon: ':warning:'
+      path: daily/string/RunLengthIndex.hpp
+      title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u5217\u306E\u500B\u6570\
+        \u30FB\u51FA\u73FE\u4F4D\u7F6E"
     - icon: ':warning:'
       path: daily/string/RunLengthPatternMatching.hpp
       title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u306E\u307E\u307E\u30D1\
@@ -2255,6 +2294,10 @@ data:
       path: daily/tree/TreeDistanceMoments.hpp
       title: "\u6728\u306E\u9802\u70B9\u5225\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\
         \u30E2\u30FC\u30E1\u30F3\u30C8"
+    - icon: ':heavy_check_mark:'
+      path: daily/tree/TreeEdgeCutMetrics.hpp
+      title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
+        \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"
     - icon: ':warning:'
       path: daily/tree/TreeIndependentSetSensitivity.hpp
       title: "\u9802\u70B9\u3092\u56FA\u5B9A\u3057\u305F\u68EE\u306E\u6700\u5927\u91CD\
@@ -3064,6 +3107,9 @@ data:
       path: tests/daily_largest_empty_rectangle.cpp
       title: tests/daily_largest_empty_rectangle.cpp
     - icon: ':warning:'
+      path: tests/daily_lattice_segment_union_count.cpp
+      title: tests/daily_lattice_segment_union_count.cpp
+    - icon: ':warning:'
       path: tests/daily_lp_and_euclid.cpp
       title: tests/daily_lp_and_euclid.cpp
     - icon: ':warning:'
@@ -3085,6 +3131,9 @@ data:
       path: tests/daily_minimum_cycle_basis.cpp
       title: tests/daily_minimum_cycle_basis.cpp
     - icon: ':warning:'
+      path: tests/daily_minimum_multiset_window.cpp
+      title: tests/daily_minimum_multiset_window.cpp
+    - icon: ':warning:'
       path: tests/daily_nonoverlapping_repeat.cpp
       title: tests/daily_nonoverlapping_repeat.cpp
     - icon: ':warning:'
@@ -3094,8 +3143,14 @@ data:
       path: tests/daily_numeric_and_rencontres.cpp
       title: tests/daily_numeric_and_rencontres.cpp
     - icon: ':warning:'
+      path: tests/daily_offline_range_matching_pairs.cpp
+      title: tests/daily_offline_range_matching_pairs.cpp
+    - icon: ':warning:'
       path: tests/daily_offline_toolkit.cpp
       title: tests/daily_offline_toolkit.cpp
+    - icon: ':warning:'
+      path: tests/daily_online_interval_threshold_index.cpp
+      title: tests/daily_online_interval_threshold_index.cpp
     - icon: ':warning:'
       path: tests/daily_ordered_query_structures.cpp
       title: tests/daily_ordered_query_structures.cpp
@@ -3142,6 +3197,9 @@ data:
       path: tests/daily_q_binomial_and_krylov.cpp
       title: tests/daily_q_binomial_and_krylov.cpp
     - icon: ':warning:'
+      path: tests/daily_quadratic_rank_and_symmetric.cpp
+      title: tests/daily_quadratic_rank_and_symmetric.cpp
+    - icon: ':warning:'
       path: tests/daily_range_collections.cpp
       title: tests/daily_range_collections.cpp
     - icon: ':warning:'
@@ -3187,6 +3245,9 @@ data:
       path: tests/daily_rooted_tree_pattern_embedding.cpp
       title: tests/daily_rooted_tree_pattern_embedding.cpp
     - icon: ':warning:'
+      path: tests/daily_run_length_index.cpp
+      title: tests/daily_run_length_index.cpp
+    - icon: ':warning:'
       path: tests/daily_sequence.cpp
       title: tests/daily_sequence.cpp
     - icon: ':warning:'
@@ -3198,6 +3259,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_small_alphabet_range_lis.cpp
       title: tests/daily_small_alphabet_range_lis.cpp
+    - icon: ':warning:'
+      path: tests/daily_small_terminal_steiner_forest.cpp
+      title: tests/daily_small_terminal_steiner_forest.cpp
     - icon: ':warning:'
       path: tests/daily_small_terminal_t_join.cpp
       title: tests/daily_small_terminal_t_join.cpp
@@ -3294,6 +3358,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_tree_color_and_cardinality.cpp
       title: tests/daily_tree_color_and_cardinality.cpp
+    - icon: ':warning:'
+      path: tests/daily_tree_edge_cut_metrics.cpp
+      title: tests/daily_tree_edge_cut_metrics.cpp
     - icon: ':warning:'
       path: tests/daily_triangle_angle_profile.cpp
       title: tests/daily_triangle_angle_profile.cpp
@@ -3792,6 +3859,9 @@ data:
       path: verify/custom/codeforces-612e.cpp
       title: verify/custom/codeforces-612e.cpp
     - icon: ':warning:'
+      path: verify/custom/codeforces-919b.cpp
+      title: verify/custom/codeforces-919b.cpp
+    - icon: ':warning:'
       path: verify/custom/convex_surd_lattice_index.cpp
       title: verify/custom/convex_surd_lattice_index.cpp
     - icon: ':warning:'
@@ -4189,6 +4259,9 @@ data:
       path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
       title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
+      title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
       title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
     - icon: ':heavy_check_mark:'
@@ -4576,6 +4649,9 @@ data:
       title: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
+      title: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp

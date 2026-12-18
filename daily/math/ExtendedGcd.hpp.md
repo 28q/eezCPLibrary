@@ -63,6 +63,9 @@ data:
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
   - icon: ':warning:'
+    path: tests/daily_quadratic_rank_and_symmetric.cpp
+    title: tests/daily_quadratic_rank_and_symmetric.cpp
+  - icon: ':warning:'
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
   - icon: ':warning:'
@@ -161,6 +164,7 @@ data:
   - tests/daily_exact_walk_and_ring.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_capacity_and_euler.cpp
