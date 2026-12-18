@@ -7,7 +7,7 @@ documentation_of: ../../daily/data-structure/PersistentLiChao.hpp
 
 ## API
 
-- `PersistentLiChao(xs,maximize=false)`：全照会座標を登録。重複は一つにまとめます。初期版番号は $0$。
+- `PersistentLiChao(xs,maximize=false)`：全照会座標を登録。重複は一つにまとめます。直線のない初期版の番号は $0$。各追加が新しい連番を返し、元の版や他の分岐は変えない。
   `coordinates()` は重複除去後の座標数。`versions()` は初期版を含む版数。
 - `add_line(v,f)`：版 $v$ に `Line{a,b,id}` を追加し、新しい版を発行する。
 - `add_segment(v,l,r,f)`：新しい版の $x\in[l,r)$ にだけ線を追加。`add_index_segment(v,l,r,f)` は整列・重複除去後の座標の半開添字範囲 $[l,r)$ を使います。
@@ -16,9 +16,11 @@ documentation_of: ../../daily/data-structure/PersistentLiChao.hpp
 
 追加対象となる登録座標のうち最小・最大の座標で、積 $ax$ と和 $ax+b$ の両方が符号付き 64 ビットに収まること。
 最終値だけが範囲内でも積があふれれば `std::overflow_error`。対象座標がなければ、この検査は行いません。
-未登録座標そのものは照会できない。
+未登録の照会座標、存在しない版、逆転した区間や範囲外の添字区間は `std::out_of_range`。
+座標区間の右端は排他的なので、`INT64_MAX` の登録座標まで線分を適用するには `add_index_segment` を使う。
 
 ## 計算量
 
-登録座標数 $N\ge2$ で、照会 $O(\log N)$、直線追加は償却 $O(\log N)$、線分追加は償却 $O(\log^2 N)$。
+重複を除いた登録座標数を $N$、$L=1+\log(N+1)$ とする。照会 $O(L)$、直線追加は償却 $O(L)$、線分追加は償却 $O(L^2)$。
+空の添字区間への追加はノードを複製せず、版を発行するだけなので償却 $O(1)$。空の座標区間では端点の二分探索が別に必要。
 各追加のノード数も同じ上界で、版の管理には別に 1 版あたり $O(1)$ が必要です。構築は重複込みの入力座標数に対する整列時間を要します。

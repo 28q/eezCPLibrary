@@ -9,7 +9,7 @@ documentation_of: ../../daily/data-structure/RegisteredRectangleAddSum.hpp
 
 - `RegisteredRectangleAddSum<T>(rectangles)`：更新に使う半開長方形を前登録。初期値は全て $0$。
 - `add(rect,value)`：登録長方形の各格子点に値を加算。空でない長方形は 4 境界がすべて一致する登録が必要。未登録なら変更なしで `false`。
-- `sum(rect)`：照会領域の総和。`prefix(x,y)`：境界未満の格子点の総和。照会境界の登録は不要。
+- `sum(rect)`：照会領域の総和。`prefix(x,y)`：横座標が $x$ 未満、縦座標が $y$ 未満の全格子点の総和。照会境界の登録は不要。
 - `Rectangle{left,bottom,right,top}`：$[left,right)\times[bottom,top)$。等しい境界がある空領域の更新は、未登録でも何もせず `true`。空領域の和は `T{}`。
   左右または上下が逆転している領域は空とはみなさず、登録・更新・照会のいずれも `std::invalid_argument`。
 
@@ -19,4 +19,6 @@ documentation_of: ../../daily/data-structure/RegisteredRectangleAddSum.hpp
 
 ## 計算量
 
-登録入力数（重複や空領域を含む）を $P$ とすると、前計算・領域 $O(1+P\log(P+1))$、更新と照会 $O(1+\log^2(P+1))$。
+入力の登録件数を $P$（重複・空領域を含む）、異なる非空長方形を $R$ 件、その四隅の異なる座標対を $K$ 個とする。
+前計算 $O(1+P\log(P+1))$、領域 $O(1+P+K\log(K+1))$。
+有効な長方形への加算は登録の検索 $O(1+\log(R+1))$ と四隅への更新 $O(1+\log^2(K+1))$。照会は $O(1+\log^2(K+1))$、空領域の加算・長方形和は定数時間。

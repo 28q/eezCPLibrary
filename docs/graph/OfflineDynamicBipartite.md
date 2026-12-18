@@ -17,11 +17,17 @@ documentation_of: ../../daily/graph/OfflineDynamicBipartite.hpp
 - `components, non_bipartite, bipartite()`: 連結成分数、非二部成分数、全体の二部性。
 - `relation`：順に `ParityStatus::not_queried`、`disconnected`、`inconsistent`、`same`、`opposite` のいずれか。別成分の矛盾は、指定対が属する二部成分内での色の関係には影響しません。
 
-結果の並びは時刻順ではなく、照会を渡した順です。
+結果は照会の入力順。負の頂点数・逆転した有効区間は `std::invalid_argument`。範囲外の頂点は `std::out_of_range`（空区間の辺も端点を検査する）。
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$、照会数 $Q>0$ に対して時間 $O(N+(M+Q)\log(Q+2)\log(N+2))$、領域 $O(N+Q+M\log(Q+2))$。照会を時刻順に並べ、有効区間をセグメント木に載せ、パリティ付き Union–Find を巻き戻す。$Q=0$ では辺入力の検査だけを行います。
+頂点数を $N$、辺数を $M$、照会数を $Q$、うち頂点対を指定した数を $B$ とする。
+照会を同時刻のものも含めて時刻順に並べ、辺の有効区間をセグメント木の基本区間に分解した登録件数を $A$ とする。どの照会時刻にも有効でない辺は登録されない。
+
+- $Q>0$：時間 $O(N+(M+Q)\log(Q+1)+(A+B)\log(N+2))$、領域 $O(N+Q+A)$。$A=O(M\log(Q+1))$。
+- $Q=0$：頂点数と辺の検査のみ。時間 $O(M+1)$、追加領域 $O(1)$。
+
+時刻のセグメント木をたどりながら、パリティ付き Union–Find を巻き戻す。
 
 ```cpp
 #include "daily/graph/OfflineDynamicBipartite.hpp"

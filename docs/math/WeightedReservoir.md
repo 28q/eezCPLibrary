@@ -11,12 +11,14 @@ documentation_of: ../../daily/math/WeightedReservoir.hpp
 
 ## API
 
-- `WeightedReservoir(K)`: 最大 \\(K\\) 個を保持する。
+- `WeightedReservoir(K)`：最大 \\(K\\) 個を保持する。
 - `sample(id,weight,engine)`: 乱数生成器から標本用の一様乱数を取り、候補を追加する。
 - `consider(id,weight,u)`: \\(0<u<1\\) の乱数を呼び出し側で与える版。
-  いずれも候補が保持集合にその時点で入れば true。ゼロ重みは対象外で、不正な重みや乱数は std::invalid_argument。
+  ID は `uint64_t`。どちらも候補がその時点で採用された場合だけ `true`（あとで追い出されることはある）。
+  ゼロ重みや容量0では不採用。`consider` はその場合も `u` を検査し、`sample` は乱数を消費しない。不正な値は `std::invalid_argument`。
+- `capacity()` / `size()`：指定容量と現在保持する件数。
 - `merge(other)`: 同じ容量で、ID の重ならない集合を一つにする。
-  同一オブジェクトや容量の異なるものは拒否する。ID の重複は検査しない。
+  相手の集計を変更しない。同一オブジェクトや異なる容量なら `std::invalid_argument`。ID の重複は検査しない。
 - `ordered_ids()`: 抽選順の ID 列を返す。同じ優先度の比較は ID の昇順。
   全体の正重み要素数が容量未満なら、それらすべてを返す。
 
