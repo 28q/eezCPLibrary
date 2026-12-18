@@ -9,15 +9,15 @@ documentation_of: ../../daily/fps/ImplicitAlgebraicSeries.hpp
 
 ## API
 
-`implicit_algebraic_series(fps,coeff,constant,n)`
+`eez::daily::implicit_algebraic_series(fps,coeff,constant,n)`
 
-`coeff[j]` が \(y^j\) の係数列。指定した定数項で解になっており、そこでの \(\partial P/\partial y\) が単元であることが必要。満たさない場合は例外。
-小標数や合成数法でも、この条件と畳み込みの契約を満たせば使える。階乗や次数による除算はしない。
+`fps` は `FormalPowerSeries` の演算オブジェクト。`coeff[j]` は \(y^j\) の係数となる \(x\) の級数を低次順に並べたもの（省略係数は0）。精度0なら検査せず空列を返す。精度が正なら \(P(0,\mathrm{constant})=0\) を要求し、違反は `std::invalid_argument`。\(\partial P/\partial y(0,\mathrm{constant})\) が単元であることも必要で、非単元は逆元計算のエラーとなる。
+小標数や合成数法でも、この単元条件と畳み込みの契約を満たせば使える。階乗や次数による除算はしない。指定定数でこの条件を満たす解は一意。単元でない場合に解が存在しないと述べるものではなく、その設定は対象外。
 \(D\) は y の次数。畳み込み時間 \(M(N)\) は \(M(N)/N\) が非減少とする。
 
 ## 計算量
 
-時間 \(O((D+1)M(N))\)、追加領域 \(O(N)\) と畳み込み領域。
+時間 \(O((D+1)M(N))\)、追加領域 \(O(N)\) と畳み込み領域。係数型の逆元コストは別で、精度倍化ごとに定数回の逆元を使う。
 
 ## 使用例
 

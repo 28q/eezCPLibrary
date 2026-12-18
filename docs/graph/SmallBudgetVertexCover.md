@@ -13,7 +13,7 @@ documentation_of: ../../daily/graph/SmallBudgetVertexCover.hpp
 
 - `minimum_vertex_cover_with_budget(n,edges,budget)`: 可能なら最小頂点被覆を昇順の頂点 ID で返し、不可能なら `nullopt`。
 - 自己ループはその頂点の選択を要求する。同じ端点の辺はまとめる。頂点ごとの重みは扱わない。
-- 有効な上限は `min(n,budget)` が 64 以下。指数時間なので、実用上は上限が小さい場合向け。
+- 負の頂点数・上限は `std::invalid_argument`。`min(n,budget)` が 64 を超えると `std::length_error`（被覆があるかの判定は行わない）。範囲外の辺端点は `std::out_of_range`。指数時間なので、実用上は上限が小さい場合向け。
 
 ## 計算量
 

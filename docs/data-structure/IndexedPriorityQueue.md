@@ -10,13 +10,13 @@ documentation_of: ../../daily/data-structure/IndexedPriorityQueue.hpp
 
 - `IndexedPriorityQueue<T, Compare>(n, comp)`：有効な添字は $[0,N)$。比較省略時は最小値優先。
 - `set(id,key)`：未登録なら追加、登録済みなら更新。優先度の増減の両方に対応します。
-- `get(id)`：`const std::optional<T>&` を返し、未登録なら値なし。`contains(id)` は登録有無。
+- `get(id)`：`const std::optional<T>&` を返し、未登録なら値なし。返る参照はスナップショットではなく、同じ ID の `set`・`erase` を反映します。`contains(id)` は登録有無。
   `erase(id)` は削除し、未登録なら `false`。
 - `top_id()`：空でないときの先頭添字。値を参照するには `get(top_id())`。
   `pop()` は先頭を取り除いて `{id,key}` を返します。同順位なら小さい添字を優先します。
 - `size()`、`empty()`：登録件数と空判定。
 
-比較関数は狭義弱順序。範囲外の添字は `std::out_of_range`。空のキューで `top_id()` や `pop()` は呼べません。
+比較関数は狭義弱順序で `const` から呼び出せること。範囲外の添字は `std::out_of_range`。空のキューでの `top_id()`・`pop()` は `assert` の対象で、例外による検査ではありません。
 
 ## 計算量
 

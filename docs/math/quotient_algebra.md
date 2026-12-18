@@ -22,11 +22,11 @@ documentation_of: ../../fast/math/QuotientAlgebra.hpp
 
 ## API
 
-`eez::fast::QuotientAlgebra<T> q(N)`。 `size()` は商の種類数、`point(i)` は昇順で 0 始まりの商、`index(x)` は存在する商の厳密な逆、`product(f,g)` は $f*g$ の累積和表。入力は `std::vector<T>` で、位置 $i$ には `q.point(i)` 以下の元の係数の和を入れる。要素ごとの積ではない。
+`eez::fast::QuotientAlgebra<T> q(N)`。 `size()` は商の種類数、`point(i)` は昇順で 0 始まりの商、`index(x)` は存在する商の厳密な逆で、前後の商に丸めない。`size()`、`point(i)`、`index(x)` は定数時間。`product(f,g)` は $f*g$ の累積和表。入力は `std::vector<T>` で、位置 $i$ には `q.point(i)` 以下の元の係数の和を入れる。要素ごとの積ではない。
 
 - `solve_left(f,h,unit)`：$f*g=h$ を満たす $g$。
 - `solve_right(f,h,unit)`：$g*f=h$ を満たす $g$。
-- `inverse(f,unit)`：Dirichlet 逆元。 `unit` は先頭係数の**両側**逆元でなければならない。
+- `inverse(f,unit)`：Dirichlet 逆元の累積和表。Dirichlet の単位元の表は全位置が1（係数では最初だけが1）。`unit` は渡した因子の先頭係数 $f(1)$ の両側逆元でなければならない。
 
 `T` は 0,1、加減算、順序付き積、等値比較を備える環の型。乗法は非可換でもよい。次元や逆元が不正、または $N=0$ は `std::invalid_argument`、範囲外の商・添字は `std::out_of_range`、$N\ge2^{42}$ は `std::length_error`。中間値のオーバーフローは呼び出し側の型で防ぐ。
 
@@ -52,8 +52,8 @@ int main() {
 
 ## 計算量
 
-- 構築・格納: O(√N)。
-- 積・左右の除算・逆元: O(N^(3/4)) 時間、O(√N) 空間。
+- 構築・格納：$O(\sqrt N)$。
+- 積・左右の除算・逆元：$O(N^{3/4})$ 時間、$O(\sqrt N)$ 空間。
 
 整数の比較や環演算は定数時間として数えます。
 

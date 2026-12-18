@@ -11,9 +11,9 @@ documentation_of: ../../daily/tree/TreeMatchingProfile.hpp
 - `tree_matching_profile(n,edges,mode=TreeMatchingObjective::maximum)`：
   `TreeMatchingEdge{u,v,weight}` の重みは符号付き64ビット。
   最小化は `TreeMatchingObjective::minimum` を指定します。
-  頂点は `[0,n)`、自己ループ・平行辺・閉路は例外です。
+  頂点は `[0,n)`。範囲外の端点は `std::out_of_range`、自己ループ・平行辺・閉路は `std::invalid_argument`。
 - 戻り値の添字 $k$ は、ちょうど $k$ 本選んだ最適値。最大マッチングの本数を $R$ とすると、結果は $R+1$ 要素です。
-  先頭は常に $0$。選んだ辺番号は返しません。合計に符号付き 128 ビット整数（コンパイラの `__int128_t`）を使います。
+  先頭は常に $0$。空の森でも結果は長さ $1$ の列です。選んだ辺番号は返しません。合計に符号付き 128 ビット整数（コンパイラの `__int128_t`）を使います。
 
 重軽分解した鎖を分割し、軽い部分木を頂点でまとめます。
 境界頂点が使用禁止かどうかごとに、個数別の値を保持します。

@@ -11,8 +11,8 @@ documentation_of: ../../daily/tree/StaticTreePathXorBasis.hpp
 
 ## API
 
-- `StaticTreePathXorBasis<Word>(values,edges,root=0,stride=16)`: `values[v]` は頂点値。`Word` は符号なし整数型、`stride` は正。入力は連結な無向木（空入力も可）。
-- `query(u,v)`: 両端点を含むパスの `XorBasis<Word>` を返す。`contains(x)`、`rank()`、`minimum(seed)`、`maximum(seed)`、`kth(seed,k)` を利用できる。
+- `StaticTreePathXorBasis<Word>(values,edges,root=0,stride=16)`: `values[v]` は頂点値。`Word` は cv 修飾のない符号なし整数型（`bool` を除く）、`stride` は正。入力は連結な無向木。値も辺も空なら `root=0` で構築できます。
+- `query(u,v)`: 両端点を含むパスの `XorBasis<Word>` を返す。範囲外の端点は空の木でも `std::out_of_range`。`contains(x)`、`rank()`、`minimum(seed)`、`maximum(seed)`、`kth(seed,k)` を利用できる。
 - 空部分集合を含む。`seed` は全ての結果に XOR する初期値。`kth` は異なる値を昇順に数えた 0 始まりの順位。更新は扱わない。
 
 ## 計算量

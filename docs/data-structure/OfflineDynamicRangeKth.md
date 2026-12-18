@@ -21,3 +21,4 @@ documentation_of: ../../daily/data-structure/OfflineDynamicRangeKth.hpp
 
 $N$ は列長、$E$ は列長と総操作数の和、$V$ は初期値・代入値の異なる値の数。
 全体 $O(E\log N\log V+E\log E)$ 時間・$O(E)$ 領域（対数は最低 1）。
+照会がなければ値の圧縮と全代入の検査までを行い、$O(E\log E)$ 時間です。列・操作ともに空なら定数時間・領域。

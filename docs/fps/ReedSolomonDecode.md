@@ -9,15 +9,15 @@ documentation_of: ../../daily/fps/ReedSolomonDecode.hpp
 
 ## API
 
-`reed_solomon_decode<F>(x,y,k,e)`
+`eez::daily::reed_solomon_decode<F>(x,y,k,e)`
 
-相異なる \(n\) 点、\(k\ge1\)、\(n\ge k+2e\) とする。係数は厳密な体上で演算する。
-復元できた場合は長さ \(k\) の `coefficients` と、誤りだった添字列 `errors`。範囲内に解がなければ `nullopt`。
+`x,y` は長さ \(n\) の `std::span<const F>`。相異なる評価点、\(k\ge1\)、\(n\ge k+2e\) が必要で、次元違反・重複点は `std::invalid_argument`。密行列の大きさが型の上限を超えれば `std::length_error`。係数は厳密な体上で演算する。
+復元できた場合は長さ \(k\) の低次順係数 `coefficients`（末尾の0も含む）と、不一致の入力番号を0始まり昇順に並べた `errors`。実際の不一致数は \(e\) 未満でもよい。指定半径で多項式がなければ `std::nullopt`。不正な入力とは区別する。
 条件下の解は一意。高次・多数の標本には密な行列の負荷が大きい。生の整数に対する浮動小数点補間の代用ではない。
 
 ## 計算量
 
-時間 \(O(n^2+n(k+2e)^2)\)、領域 \(O(n(k+2e))\)。
+重複検査に \(O(n^2)\) 回の等値比較。復元は \(O(n(k+2e)^2)\) 回の体演算、領域 \(O(n(k+2e))\)。評価点の型に順序が不要な代わり、重複は全組比較する。
 
 ## 使用例
 
