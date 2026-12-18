@@ -126,6 +126,7 @@
 "verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp": "2026-12-16 03:41:52 +0900",
 "verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp": "2026-12-16 02:17:11 +0900",
 "verify/verify-yosupo-math/yosupo-aplusb-modint998.test.cpp": "2026-12-14 19:41:11 +0900",
+"verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp": "2026-12-19 00:12:14 +0900",
 "verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp": "2026-12-16 02:35:31 +0900",
 "verify/verify-yosupo-math/yosupo-counting-primes.test.cpp": "2026-12-16 02:56:32 +0900",
 "verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp": "2026-12-16 22:27:12 +0900",
