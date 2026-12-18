@@ -10,14 +10,14 @@ documentation_of: ../../daily/tree/NearestActiveTreeVertex.hpp
 
 ## API
 
-`NearestActiveTreeVertex(n, edges)` に無向辺を渡す。
+`NearestActiveTreeVertex(n, edges)` に無向森の辺を渡す。自己ループ・平行辺・閉路は `std::invalid_argument`、範囲外の辺端点は `std::out_of_range`。空の森は構築できるが、頂点照会はできない。
 - `set_active(v, value=true)`：状態を指定値に設定する（反転ではありません）。前と同じ状態なら何もせず偽、変化したら真。
 - `active(v)`: 有効状態を返す。
 - `nearest(v)`: `{vertex,distance}` の `optional`。同じ木に有効頂点がなければ `nullopt`。各 API の頂点番号は $0$ 始まりで、範囲外は `std::out_of_range`。
 
 ## 計算量
 
-構築時間と最大領域 $O(N\log(N+2))$、更新 $O(\log^2(N+2))$、照会 $O(\log(N+2))$。重心分解の祖先ごとに、有効頂点への距離の最小値を保つ。
+構築時間と最大領域 $O(N\log(N+2))$、更新 $O(\log^2(N+2))$、照会 $O(\log(N+2))$。状態が変わらない `set_active` と `active` は $O(1)$。重心分解の祖先ごとに、有効頂点への距離の最小値を保つ。
 
 ```cpp
 #include "daily/tree/NearestActiveTreeVertex.hpp"

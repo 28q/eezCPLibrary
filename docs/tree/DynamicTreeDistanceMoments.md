@@ -17,7 +17,7 @@ documentation_of: ../../daily/tree/DynamicTreeDistanceMoments.hpp
 - `T` は整数から構築でき、加減乗算できる環の値型。負の重みや素数法の `ModInt` も使える。
 - 固定幅整数では中間値を含め、型に収まること。例えば set_weight が先に求める「新値−旧値」も範囲内でなければならない。検査なし。辺の追加・削除や、単位長でない辺は対象外。
 
-空の森は構築できるが、有効な頂点はない。範囲外の頂点は std::out_of_range、不正な森や初期重み列の長さは std::invalid_argument。
+空の森は構築できるが、有効な頂点はない。範囲外の頂点は std::out_of_range、初期重み列が空でなく長さが異なる場合や、自己ループ・平行辺・閉路を含む入力は `std::invalid_argument`。範囲外の辺端点も `std::out_of_range`。
 
 ## 計算量
 

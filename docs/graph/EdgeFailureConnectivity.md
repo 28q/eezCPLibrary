@@ -15,7 +15,7 @@ documentation_of: ../../daily/graph/EdgeFailureConnectivity.hpp
 - `components_without(edge)`：辺除去後の全グラフでの成分数。橋を除いた場合だけ元より $1$ 増えます。
 - `is_bridge(edge)` / `components()`：辺が橋かどうか / 元の連結成分数。
 
-範囲外の頂点・辺番号は `std::out_of_range`。辺がないグラフでも元の成分数は照会できます。
+範囲外の頂点・辺番号は `std::out_of_range`。辺がないグラフでも元の成分数は照会できますが、有効な辺除去照会はありません。指定した二頂点がもともと非連結でも、辺番号を検査します。
 
 ## 計算量
 

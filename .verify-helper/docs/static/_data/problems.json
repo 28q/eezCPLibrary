@@ -365,7 +365,8 @@
       }
     ],
     "constraints": [
-      "全版で添字は共通。空区間や同じ根からのコピーでも新しい版番号を発行する。照会はノードを作らない。"
+      "全版で添字は共通。空区間や同じ根からのコピーでも新しい版番号を発行する。照会はノードを作らない。",
+      "版 ID は整数で所有元は照合しない。範囲外の端点・版番号は std::out_of_range、列長またはノード番号の上限超過は std::length_error。"
     ]
   },
   "daily/data-structure/PersistentXorTrie.hpp": {
@@ -394,7 +395,7 @@
       }
     ],
     "constraints": [
-      "個数と順位は uint32_t。版は生成元インスタンスに属する。順位の戻り値は XOR 比較後のスコアではなく版内の値。閾値は厳密に未満。"
+      "個数と順位は uint32_t。別のオブジェクトの版は std::invalid_argument。順位の戻り値は XOR 比較後のスコアではなく版内の値。閾値は厳密に未満。"
     ]
   },
   "daily/data-structure/RangeExtremumIndex.hpp": {
@@ -1691,9 +1692,9 @@
   },
   "daily/math/BoundedRationalNeighbors.hpp": {
     "problem": "分子と分母に別々の上限を付けて比率を近似したい",
-    "how": "目標 x/y と二つの上限を bounded_rational_neighbors に渡し、下側と上側の最良の既約分数を比べる。",
+    "how": "Stern–Brocot 木の両側を保ちながら同じ向きにまとめて進み、分子・分母の上限を同時に満たす分数を探す。",
     "cost": "O(log max(x,y))",
-    "tags": "有理数近似 Stern Brocot 連分数",
+    "tags": "有理数近似 Stern Brocot 連分数 bounded numerator denominator sentinel infinity 近傍",
     "examples": {
       "rational_approximation": "verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp"
     },
@@ -1759,9 +1760,9 @@
   },
   "daily/math/FareyIndex.hpp": {
     "problem": "分母 N 以下の既約分数を小さい順に並べたときの順位を知りたい",
-    "how": "FareyIndex を作り count_leq で p/q 以下の個数を取る。順位から分数を逆引きするには kth を使う。",
+    "how": "Möbius 反転と床和で既約分数の個数を数え、Stern–Brocot の探索で指定順位を選ぶ。",
     "cost": "構築 O(N)、個数 O(√N log q)、選択 O(√N log² N)",
-    "tags": "ファレイ数列 Farey 互いに素 原始格子点",
+    "tags": "ファレイ数列 Farey 互いに素 原始格子点 Farey inclusive rank primitive rectangle 既約分数",
     "statement": "分母の上限 N と有理数 p/q に対し、Farey 列で p/q 以下の分数の個数を求める。",
     "cost_parts": [
       {
@@ -2283,9 +2284,9 @@
   },
   "daily/string/Eertree.hpp": {
     "problem": "文字列をちょうど k 個の回文に分割できるか",
-    "how": "append で文字を入れ、factorable に接頭辞長と k を渡す。偶奇別の最小分割数には min_parts を使う。",
+    "how": "回文木の系列リンクで接尾辞をまとめ、各接頭辞の回文分割の偶奇別最小個数を更新する。",
     "cost": "長さ N の構築合計 O(N log N)、照会 O(1)",
-    "tags": "回文木 palindrome tree 回文分割DP 最小回文分割",
+    "tags": "回文木 palindrome tree 回文分割DP 最小回文分割 series suffix link palindrome partition parity 偶奇",
     "examples": {
       "eertree": "verify/verify-yosupo-string/yosupo-eertree.test.cpp"
     },
@@ -2325,9 +2326,9 @@
   },
   "daily/string/Runs.hpp": {
     "problem": "文字列に含まれる繰り返しを極大な区間にまとめたい",
-    "how": "enumerate_runs で周期と、それを保ったまま左右に延ばせない区間を得る。",
+    "how": "正逆の文字順で最長 Lyndon 接頭辞を求め、左右に延長できる範囲から最大周期区間を列挙する。",
     "cost": "長さ N で O(N log N)",
-    "tags": "最大反復部分文字列 連続繰り返し Lyndon runs 周期文字列",
+    "tags": "最大反復部分文字列 連続繰り返し Lyndon runs 周期文字列 runs least period periodic interval L-root",
     "examples": {
       "runenumerate": "verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp"
     },
@@ -2470,7 +2471,7 @@
   "daily/tree/TreeContourIndex.hpp": {
     "problem": "指定頂点からの距離が [L,R) の頂点の重みを足したい",
     "how": "各頂点は slots に複数回現れるため、for_each_position が返す全てを更新する。for_each_range の各区間に対象頂点は通算で一度だけ現れる。",
-    "cost": "構築 O(N log² N)、区間列挙 O(log² N)、集約費用は別",
+    "cost": "構築 O(N log² N)、更新先列挙 O(log N)、距離区間列挙 O(log² N)、領域 O(N log N)（N≥2、集約費用は別）",
     "tags": "頂点加算 距離区間和 輪郭木 重心分解 contour",
     "examples": {
       "vertex_add_range_contour_sum_on_tree": "verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp"
@@ -2482,17 +2483,31 @@
       },
       {
         "text": "O(N log² N)",
-        "tex": "\\mathrm{O}\\left(N \\log ^{2} N\\right)"
+        "tex": "O(N\\log^2 N)"
       },
       {
-        "text": "、区間列挙 "
+        "text": "、更新先列挙 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、距離区間列挙 "
       },
       {
         "text": "O(log² N)",
-        "tex": "\\mathrm{O}\\left(\\log ^{2} N\\right)"
+        "tex": "O(\\log^2 N)"
       },
       {
-        "text": "、集約費用は別"
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "（N≥2、集約費用は別）"
       }
     ]
   },
@@ -6102,6 +6117,9 @@
         "text": "O(N + M)",
         "tex": "\\mathrm{O}(N + M)"
       }
+    ],
+    "constraints": [
+      "自己ループ・平行辺・孤立点を許す。空グラフの出力列は空。範囲外の辺端点は std::out_of_range、負の頂点数は std::invalid_argument。"
     ]
   },
   "daily/graph/BellmanFord.hpp": {
@@ -8739,9 +8757,9 @@
   },
   "daily/string/PalindromeRangeIndex.hpp": {
     "problem": "固定列と区間に対して、その区間からはみ出さない最長の回文を求める。同じ長さなら最左を選ぶ。",
-    "how": "longest で最長の区間、longest_odd と longest_even で長さの偶奇を指定した最長区間を返す。",
+    "how": "Manacher の半径と区間最大値から、実現できる長さと、その長さを実現する最初の中心を二分探索する。",
     "cost": "照会 O(log N)",
-    "tags": "palindrome range query Manacher 回文 区間内 最長回文 奇数 偶数 RMQ",
+    "tags": "palindrome range query Manacher 回文 区間内 最長回文 奇数 偶数 RMQ range Manacher even odd longest 左端",
     "statement": "固定列と区間に対して、その区間からはみ出さない最長の回文を求める。同じ長さなら最左を選ぶ。",
     "cost_parts": [
       {
@@ -9352,7 +9370,10 @@
         "tex": "O(N+M)"
       }
     ],
-    "tags": "強連結 向き付け 無向 多重グラフ strong orientation Robbins bridge"
+    "tags": "強連結 向き付け 無向 多重グラフ strong orientation Robbins bridge",
+    "constraints": [
+      "正常な入力で非連結または橋がある場合は nullopt。空グラフは成功した空の辺列。不正な頂点数・端点は例外。"
+    ]
   },
   "daily/graph/BridgeAugmentation.hpp": {
     "problem": "連結な無向多重グラフに対し、追加後のグラフに橋が一本も残らないような最少本数の追加辺を求める。",
@@ -9377,7 +9398,7 @@
     ],
     "tags": "橋 解消 追加 辺二重連結 bridge augmentation edge connectivity",
     "constraints": [
-      "追加辺が既存辺と平行でもよい。非連結の非空グラフは対象外。空グラフや橋のない連結グラフでは空列を返す。"
+      "追加辺が既存辺と平行でもよい。非連結の非空グラフ・負の頂点数は std::invalid_argument、範囲外の辺端点は std::out_of_range。空グラフや橋のない連結グラフでは空列。"
     ]
   },
   "daily/graph/NegativeCycle.hpp": {
@@ -9574,9 +9595,9 @@
   },
   "daily/math/RationalCompare.hpp": {
     "problem": "符号付き整数で表した2つの分数に対して、その大小関係を求める。",
-    "how": "整数部分を比較し、等しい間は余りの逆数へ進む。交差積や浮動小数点演算は使わない。",
+    "how": "符号を先に比較し、整数部分が一致するときだけ余りの逆数で続ける。交差積を計算しない。",
     "cost": "比較 O(log U) 時間、O(1) 領域。",
-    "tags": "fraction rational continued fraction 比較 分数 連分数",
+    "tags": "fraction rational continued fraction 比較 分数 連分数 exact rational comparison signed INT64_MIN 比較",
     "statement": "符号付き整数で表した2つの分数に対して、その大小関係を求める。",
     "cost_parts": [
       {
@@ -9747,16 +9768,16 @@
   "daily/string/ParameterizedMatching.hpp": {
     "problem": "列とパターンに対して、記号の一対一置換で一致する部分列の開始位置を求める。",
     "how": "現在の窓より前の出現を初出扱いにし、前回の出現との距離でKMP照合する。",
-    "cost": "バイト列 O(N+M+256)",
-    "tags": "parameterized matching equality pattern renaming bijection 記号 置換 一対一 パターン照合",
+    "cost": "バイト列 O(N+M)",
+    "tags": "parameterized matching equality pattern renaming bijection 記号 置換 一対一 パターン照合 大小関係不要 span distinct symbol types",
     "statement": "列とパターンに対して、記号の一対一置換で一致する部分列の開始位置を求める。",
     "cost_parts": [
       {
         "text": "バイト列 "
       },
       {
-        "text": "O(N+M+256)",
-        "tex": "O(N+M+256)"
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
       }
     ]
   },
@@ -9994,13 +10015,13 @@
   "daily/string/RunLengthPatternMatching.hpp": {
     "problem": "ランレングス符号化したテキストとパターンに対して、展開時に一致する開始位置を区間で求める。",
     "how": "複数ランのパターンは内部ランにKMPを適用し、両端の長さを確認する。",
-    "cost": "O(R+P+1)",
-    "tags": "run length encoding matching RLE compressed search ランレングス ラン長 圧縮 パターン照合",
+    "cost": "O(R+P)",
+    "tags": "run length encoding matching RLE compressed search ランレングス ラン長 圧縮 パターン照合 UINT64_MAX 閉区間 部分ラン decoded length",
     "statement": "ランレングス符号化したテキストとパターンに対して、展開時に一致する開始位置を区間で求める。",
     "cost_parts": [
       {
-        "text": "O(R+P+1)",
-        "tex": "O(R+P+1)"
+        "text": "O(R+P)",
+        "tex": "O(R+P)"
       }
     ]
   },
@@ -10025,7 +10046,10 @@
         "tex": "O(1)"
       }
     ],
-    "tags": "辺除去 橋 除去連結性 edge failure bridge cut connectivity"
+    "tags": "辺除去 橋 除去連結性 edge failure bridge cut connectivity",
+    "constraints": [
+      "頂点・辺の ID は範囲内であること。二頂点がもともと別成分でも不正な削除辺 ID は std::out_of_range。辺なしなら components() のみ照会可。"
+    ]
   },
   "daily/graph/TopologicalOrderIndex.hpp": {
     "problem": "22 頂点以下の有向グラフに対し、トポロジカル順序の総数、辞書順の順位と指定順位の順序を求める。",
@@ -10610,7 +10634,8 @@
     ],
     "tags": "重心分解 動的 有効 頂点 最寄り centroid dynamic nearest active tree vertex",
     "constraints": [
-      "初期は全頂点無効。自分が有効なら距離 0。同距離は番号が小さい頂点を選び、別の木は対象外。set_active は反転ではなく指定値への設定。"
+      "初期は全頂点無効。自分が有効なら距離 0。同距離は番号が小さい頂点を選び、別の木は対象外。set_active は反転ではなく指定値への設定。",
+      "空の森は構築可だが、有効な頂点照会なし。範囲外の頂点は std::out_of_range。"
     ]
   },
   "daily/data-structure/FractionalCascade.hpp": {
@@ -11089,7 +11114,7 @@
     "problem": "列とパターンに対して、全要素の大小と同値の関係が一致する連続部分列の開始位置を求める。",
     "how": "先に出た値の直前・直後の順位を境界に使い、接頭辞の失敗リンクで照合する。",
     "cost": "O(N+M log(D+1))",
-    "tags": "order preserving matching OPM ordinal ranking 大小関係 一致 順位 パターン照合",
+    "tags": "order preserving matching OPM ordinal ranking 大小関係 一致 順位 パターン照合 比較関数 同順位 strict weak ordering",
     "statement": "列とパターンに対して、全要素の大小と同値の関係が一致する連続部分列の開始位置を求める。",
     "cost_parts": [
       {
@@ -11978,7 +12003,7 @@
       "static_range_count_distinct": "verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp"
     },
     "constraints": [
-      "静的な列。比較上同値なら同じ種類。照会は事前登録不要で、空区間の答えは 0。"
+      "静的な列。比較上同値なら同じ種類。照会は事前登録不要。空区間の答えは 0 で定数時間。列長と内部ノード番号には 32 ビットの上限がある。"
     ]
   },
   "daily/data-structure/DenseSegmentTree2D.hpp": {
@@ -12670,9 +12695,9 @@
   },
   "daily/math/SternBrocotPath.hpp": {
     "problem": "正の分数からStern–Brocot木の圧縮パスを得て、逆変換、祖先、部分木の範囲を求める。",
-    "how": "ユークリッド除法で同じ方向の連続移動をまとめる。辺を逐一展開しない。",
+    "how": "ユークリッド型の商で同方向の移動をまとめる。復元せずに共通の先頭部分や指定深さの祖先も取り出せる。",
     "cost": "符号化 O(log(1+min(a,b)))。その他は入力圧縮列の長さに対して線形。",
-    "tags": "Stern-Brocot continued fraction LCA ancestor rational range スターンブロコット木 分数 祖先",
+    "tags": "Stern-Brocot continued fraction LCA ancestor rational range スターンブロコット木 分数 祖先 LCA runs compressed Stern Brocot 連長圧縮",
     "statement": "正の分数からStern–Brocot木の圧縮パスを得て、逆変換、祖先、部分木の範囲を求める。",
     "cost_parts": [
       {
@@ -13220,7 +13245,7 @@
     "problem": "任意長ワイルドカードを含む固定パターンに対して、テキスト全体と各接頭辞の一致を求める。",
     "how": "任意1バイトと任意長の遷移をビット集合で管理し、連続するスターをまとめる。",
     "cost": "照会 O((N+1)W)",
-    "tags": "glob match kleene star wildcard question mark bitset escape 任意長 ワイルドカード アスタリスク エスケープ",
+    "tags": "glob match kleene star wildcard question mark bitset escape 任意長 ワイルドカード アスタリスク エスケープ 全体一致 空接頭辞 full match",
     "statement": "任意長ワイルドカードを含む固定パターンに対して、テキスト全体と各接頭辞の一致を求める。",
     "cost_parts": [
       {
@@ -13411,7 +13436,8 @@
     ],
     "tags": "persistent order statistic multiset ranked multiset kth branching version 永続 多重集合 版 分岐 順位付き k番目の値 座標圧縮",
     "constraints": [
-      "未登録の挿入は例外、削除は値なし。登録キーに対する amount=0 は新しい版を作る。総数の上限は UINT64_MAX。"
+      "未登録の挿入は例外、削除は値なし。登録キーに対する amount=0 は新しい版を作る。総数の上限は UINT64_MAX。",
+      "kth は登録済みの同値類の代表値を返す。版 ID は整数で所有元は照合しない。"
     ]
   },
   "daily/linear-algebra/PackedBitMatrixProduct.hpp": {
@@ -13609,14 +13635,14 @@
     "statement": "頂点に質量、辺に長さを持つ森に対し、各頂点から同じ成分の頂点への距離の冪を、相手の質量で重み付けして合計する。",
     "how": "辺を越えるときに各次数の寄与を二項展開で平行移動し、各根に合う合計を計算する。",
     "search_how": "各地区に人口があり、木状道路に長さがある。各候補地から、人口で重み付けした距離の合計と距離の二乗和を求める。",
-    "cost": "時間 O(N(D+1)^2)、領域 O(N(D+1)+(D+1)^2)",
+    "cost": "時間 O(N(D+1)+(M+1)(D+1)^2)、領域 O(N(D+1)+(D+1)^2)（M: 辺数。空の森では定数）",
     "cost_parts": [
       {
         "text": "時間 "
       },
       {
-        "text": "O(N(D+1)^2)",
-        "tex": "O(N(D+1)^2)"
+        "text": "O(N(D+1)+(M+1)(D+1)^2)",
+        "tex": "O(N(D+1)+(M+1)(D+1)^2)"
       },
       {
         "text": "、領域 "
@@ -13624,6 +13650,9 @@
       {
         "text": "O(N(D+1)+(D+1)^2)",
         "tex": "O(N(D+1)+(D+1)^2)"
+      },
+      {
+        "text": "（M: 辺数。空の森では定数）"
       }
     ],
     "tags": "全根距離和 距離二乗和 モーメント 木の全方位DP tree distance moments weighted reroot",
@@ -13945,7 +13974,7 @@
       "任意の版の値、または値が異なる添字の半開区間列。"
     ],
     "constraints": [
-      "コピー元や比較対象は同じ長さの版。部分コピーは同じ添字同士で、差の区間は隣接していても統合しない。"
+      "コピー元や比較対象は、操作区間が空でも同じ長さが必要。部分コピーは同じ添字同士で、差の区間は隣接していても統合しない。"
     ],
     "statement": "過去の版からの区間代入や同位置区間のコピーが与えられ、各版の要素や版間の差分を求める。",
     "cost_parts": [
@@ -14197,21 +14226,24 @@
     "statement": "無向多重グラフと、辺の除去集合を指定する独立な質問列に対し、除去後の二頂点の連結性・所属成分サイズ・成分数を求める。",
     "how": "各辺が有効な質問区間を列挙し、セグメント木上で巻き戻し付き Union–Find を走らせる。",
     "search_how": "複数の道路を未使用にする事故シナリオごとに、二都市が連結か、何都市の成分に属するかを求める。",
-    "cost": "時間 O(N+M+Q+(M+Q+R log(Q+2)) log(N+2))、領域 O(N+M+Q+R log(Q+2))",
+    "cost": "時間 O(N+M+Q+R+(M+Q+D log(Q+2)) log(N+2))、領域 O(N+M+Q+D log(Q+2))（D: 各照会内の重複除去後の総長、R: 除去リストの入力総長）",
     "cost_parts": [
       {
         "text": "時間 "
       },
       {
-        "text": "O(N+M+Q+(M+Q+R log(Q+2)) log(N+2))",
-        "tex": "O(N+M+Q+(M+Q+R\\log(Q+2))\\log(N+2))"
+        "text": "O(N+M+Q+R+(M+Q+D log(Q+2)) log(N+2))",
+        "tex": "O(N+M+Q+R+(M+Q+D\\log(Q+2))\\log(N+2))"
       },
       {
         "text": "、領域 "
       },
       {
-        "text": "O(N+M+Q+R log(Q+2))",
-        "tex": "O(N+M+Q+R\\log(Q+2))"
+        "text": "O(N+M+Q+D log(Q+2))",
+        "tex": "O(N+M+Q+D\\log(Q+2))"
+      },
+      {
+        "text": "（D: 各照会内の重複除去後の総長、R: 除去リストの入力総長）"
       }
     ],
     "tags": "複数辺除去 バッチ連結性 事故シナリオ rollback union find batch edge failures offline connectivity",
@@ -17493,9 +17525,9 @@
   "daily/string/PalindromeAdjacentSwaps.hpp": {
     "problem": "バイト列または整数列に対して、隣接する要素の交換で回文にするための最小回数と、その回文を求める。",
     "statement": "バイト列または整数列に対して、隣接する要素の交換で回文にするための最小回数と、その回文を求める。",
-    "how": "同じ値の両端から対を作り、左の元添字が小さい対から外側に配置する。結果の元添字の転倒数が交換の最小回数となる。",
+    "how": "同じ値の外側から対応を決めて回文を構成し、選んだ元添字の順列の転倒数で必要な交換数を数える。",
     "search_how": "並びを隣同士の入れ替えだけで左右対称にする最小の操作回数と完成形を求める。",
-    "tags": "回文化 隣接交換 最小交換 転倒数 palindrome minimum adjacent swaps inversion LeetCode 2193",
+    "tags": "回文化 隣接交換 最小交換 転倒数 palindrome minimum adjacent swaps inversion LeetCode 2193 inversion witness swaps palindrome 回文 復元",
     "cost": "時間 O(N log N)、領域 O(N)。",
     "cost_parts": [
       {
@@ -18077,6 +18109,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "全辺が単位長の無向森。初期重みが空なら全頂点 0。負の重みや剰余型を使える。固定幅整数では代入差分・二乗などを含む中間値のオーバーフローを検査しない。"
     ]
   },
   "daily/geometry/LargestEmptyRectangle.hpp": {
@@ -18384,6 +18419,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "同一成分のみ。負の上限・逆順の距離帯でも中心を検査してから 0。順位の結果は距離のみ。"
     ]
   },
   "daily/geometry/CircularMaximinSpacing.hpp": {
@@ -21055,14 +21093,14 @@
     "how": "駅で降りている状態と、実際に接続する各ラベルに乗っている状態を分け、乗車・降車・移動の辺を張って Dijkstra 法を適用する。",
     "search_how": "複数の鉄道会社が運行する路線で、同じ会社を使い続ける間は最初の一度だけ料金を払う。初乗りが駅・会社ごとに異なる場合や、特定の駅では乗車できない場合も扱える。[ARC061 E](https://atcoder.jp/contests/arc061/tasks/arc061_c) は初乗り一律の例。",
     "tags": "乗換 乗車 料金 路線 色付き辺 shortest path transfer boarding cost line colored edges subway",
-    "cost": "時間 O((N+M)log(N+M+2))、領域 O(N+M)。",
+    "cost": "コールバックを除く時間 O(N+M log(M+2))、領域 O(N+M)",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "コールバックを除く時間 "
       },
       {
-        "text": "O((N+M)log(N+M+2))",
-        "tex": "O((N+M)\\log(N+M+2))"
+        "text": "O(N+M log(M+2))",
+        "tex": "O(N+M\\log(M+2))"
       },
       {
         "text": "、領域 "
@@ -21070,16 +21108,16 @@
       {
         "text": "O(N+M)",
         "tex": "O(N+M)"
-      },
-      {
-        "text": "。"
       }
+    ],
+    "constraints": [
+      "始点と終点が同じ場合も、入力辺と全ての接続頂点・ラベル組の乗車費用を検査する。経路なしは nullopt、費用が大き過ぎる場合は std::overflow_error。"
     ]
   },
   "daily/algorithm/SubarrayXorEndingIndex.hpp": {
     "problem": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
     "how": "累積 XOR のビット列をウェーブレット行列に格納し、候補左端の添字区間を XOR 順に絞り込む。",
-    "cost": "構築・全体集約 O(NW)、一右端の照会 O(W)",
+    "cost": "構築 O((N+1)(W+1))、一右端 O(W+1)、全体集約 O(1+max(0,N−A+1)(W+1))（A: 最小長、W: 累積 XOR のビット数）",
     "tags": "長さ制約 XOR 和 最大部分配列XOR 区間XOR 第k XOR 値域個数 右端固定 累積XOR ビット圧縮 ウェーブレット行列 CSES Maximum Xor Subarray bounded-length subarray xor order kth count wavelet matrix prefix xor",
     "summary": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
     "given": [
@@ -21094,18 +21132,28 @@
     "statement": "整数列に対し、右端と長さ範囲を指定して連続区間の XOR の順位・値域内個数を求める。右端を固定しない場合は、長さと XOR の制約内で個数と極値を求める。",
     "cost_parts": [
       {
-        "text": "構築・全体集約 "
+        "text": "構築 "
       },
       {
-        "text": "O(NW)",
-        "tex": "\\mathrm{O}(NW)"
+        "text": "O((N+1)(W+1))",
+        "tex": "O((N+1)(W+1))"
       },
       {
-        "text": "、一右端の照会 "
+        "text": "、一右端 "
       },
       {
-        "text": "O(W)",
-        "tex": "\\mathrm{O}(W)"
+        "text": "O(W+1)",
+        "tex": "O(W+1)"
+      },
+      {
+        "text": "、全体集約 "
+      },
+      {
+        "text": "O(1+max(0,N−A+1)(W+1))",
+        "tex": "O(1+\\max(0,N-A+1)(W+1))"
+      },
+      {
+        "text": "（A: 最小長、W: 累積 XOR のビット数）"
       }
     ]
   },
@@ -21114,7 +21162,7 @@
     "statement": "各位置の最大の奇数長・偶数長回文半径に対して、両方を満たす整数列を復元するか、存在しないと判定する。",
     "how": "既知の最右回文の中は反射し、右端を延ばす箇所の文字一致をUnion-Findでまとめてから半径を照合する。",
     "search_how": "Manacherの奇数と偶数の回文半径配列が実現可能か調べ、元の文字列の一例を整数ラベルで得る。",
-    "tags": "回文 半径 復元 文字列構成 inverse Manacher palindrome radii reconstruction realizability",
+    "tags": "回文 半径 復元 文字列構成 inverse Manacher palindrome radii reconstruction realizability exact maximal radii 最大半径 int32_t 奇数 偶数",
     "cost": "時間 O(N α(N))、領域 O(N)。",
     "cost_parts": [
       {
@@ -21161,6 +21209,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "法は正の uint32_t。法 0 は std::invalid_argument。法 1 でも木を検査し、結果はすべて 0。空木なら空。"
     ]
   },
   "daily/linear-algebra/AffineXorWeightDistribution.hpp": {
@@ -21192,15 +21243,15 @@
     "statement": "整数座標の対応点の列に対して、すべての入力点を対応先に正確に写す平面アフィン変換を求める。",
     "how": "基準点との差分の独立な方向を探し、行列式で有理係数を求めて全対応を照合する。",
     "search_how": "平行移動・せん断・拡大縮小を含む正確な座標変換を、対応点の制約から構成する。",
-    "tags": "アフィン変換 対応点 整数 有理数 せん断 座標写像 affine transformation point correspondence exact planar rational shear",
-    "cost": "構築 O(N+1)、領域・評価 O(1)。",
+    "tags": "アフィン変換 対応点 整数 有理数 せん断 座標写像 affine transformation point correspondence exact planar rational shear source_rank rank deficient 共通分母",
+    "cost": "構築 O(N)、領域・評価 O(1)。",
     "cost_parts": [
       {
         "text": "構築 "
       },
       {
-        "text": "O(N+1)",
-        "tex": "O(N+1)"
+        "text": "O(N)",
+        "tex": "O(N)"
       },
       {
         "text": "、領域・評価 "
@@ -21217,7 +21268,7 @@
   "daily/data-structure/OnlineRangeInversions.hpp": {
     "problem": "位置ごとに代入可能な値が登録された列に対し、点置換の後で任意の区間内の転倒数をオンラインに求める。",
     "how": "完全ブロック区間の転倒数を前計算し、点置換の寄与を左境界と右境界の差分に分ける。端のブロックは二次元 Fenwick 木で数える。",
-    "cost": "点置換 O(B+K(log(B+1)+log(K+1))+L_N L_P)、照会 O(B L_N L_P+log(K+1))",
+    "cost": "点置換 O(B+K(log(B+1)+log(K+1))+L_N L_P)、長さ L の照会 O(1+min(B,L) L_N L_P+log(K+1))",
     "tags": "動的区間転倒数 点更新区間転倒数 点置換 転倒数 オンライン転倒数 平方分割 2D Fenwick 動的配列 static_range_inversions_query online dynamic range inversions count arbitrary subarray inversion point assignment square root decomposition",
     "summary": "位置ごとに代入可能な値が登録された列に対し、点置換の後で任意の区間内の転倒数をオンラインに求める。",
     "given": [
@@ -21236,14 +21287,14 @@
       },
       {
         "text": "O(B+K(log(B+1)+log(K+1))+L_N L_P)",
-        "tex": "\\mathrm{O}(B+K(\\log(B+1)+\\log(K+1))+L_N L_P)"
+        "tex": "O(B+K(\\log(B+1)+\\log(K+1))+L_N L_P)"
       },
       {
-        "text": "、照会 "
+        "text": "、長さ L の照会 "
       },
       {
-        "text": "O(B L_N L_P+log(K+1))",
-        "tex": "\\mathrm{O}(B L_N L_P+\\log(K+1))"
+        "text": "O(1+min(B,L) L_N L_P+log(K+1))",
+        "tex": "O(1+\\min(B,L)L_N L_P+\\log(K+1))"
       }
     ]
   },
@@ -21286,6 +21337,9 @@
       {
         "text": "。"
       }
+    ],
+    "constraints": [
+      "固定連結木。空木は root=0・辺なし。初期値と更新後の頂点重みの絶対値合計は LLONG_MAX 以下で、超過は std::overflow_error。更新前の状態を保つ。"
     ]
   },
   "daily/string/SuffixPrefixOverlapIndex.hpp": {
@@ -21293,22 +21347,22 @@
     "statement": "辞書の語列と始点の語に対して、始点の接尾辞と各辞書語の接頭辞が一致する最長の長さを求める。",
     "how": "トライの失敗リンクを長い順にたどり、対応する部分木で未確定の辞書語だけを順に処理する。",
     "search_how": "複数の語を連結するとき、ある語の末尾が各候補の先頭と何文字重なるか一括で求める。",
-    "tags": "接尾辞 接頭辞 最長重なり 複数パターン 文字列連結 overlap graph suffix prefix overlap Aho Corasick",
-    "cost": "構築 O(L+D+1)、ID照会 O((D+F+1) α(D+1))、任意の語はさらに O(|S|)。",
+    "tags": "接尾辞 接頭辞 最長重なり 複数パターン 文字列連結 overlap graph suffix prefix overlap Aho Corasick 辞書寿命 文字列所有 UTF-8 バイト NUL size",
+    "cost": "構築 O(L+D)、ID照会 O((D+F) α(D+1))、任意の語はさらに O(|S|)。",
     "cost_parts": [
       {
         "text": "構築 "
       },
       {
-        "text": "O(L+D+1)",
-        "tex": "O(L+D+1)"
+        "text": "O(L+D)",
+        "tex": "O(L+D)"
       },
       {
         "text": "、ID照会 "
       },
       {
-        "text": "O((D+F+1) α(D+1))",
-        "tex": "O((D+F+1)\\alpha(D+1))"
+        "text": "O((D+F) α(D+1))",
+        "tex": "O((D+F)\\alpha(D+1))"
       },
       {
         "text": "、任意の語はさらに "
@@ -21327,7 +21381,7 @@
     "statement": "全クエリの上限と複数の閉区間に対して、それぞれに含まれる正の素数の個数を求める。",
     "how": "平方根までのふるいと Lehmer の再帰・メモ化を組み合わせ、商列以外の任意の照会値にも対応する。",
     "search_how": "LehmerPrimeCounter(max_value,max_sieve,max_cache) / count(x) / count_range(a,b) / prime counting / arbitrary pi queries / Counting Primes",
-    "tags": "素数個数 π(x) 素数の区間個数 Lehmer Meissel 小表 メモ化",
+    "tags": "素数個数 π(x) 素数の区間個数 Lehmer Meissel 小表 メモ化 max_cache no eviction ふるい予算 除外個数表 8 MiB",
     "cost": "前計算 O(S log log S)、ふるい内の照会 O(1)、ふるい外は Lehmer 再帰",
     "cost_parts": [
       {

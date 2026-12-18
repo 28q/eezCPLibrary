@@ -9,9 +9,9 @@ documentation_of: ../../daily/string/PalindromeAdjacentSwaps.hpp
 
 ## API
 
-- `palindrome_adjacent_swaps(s)`：バイト列または整数の `span` を渡す。回文にできなければ `nullopt`。
-- `swaps` は最小回数。`source_indices[j]` は回文の第 $j$ 要素に対応する入力の0始まり添字。
-- 空列の最小回数は0。最大交換回数の上界 $N(N-1)/2$ が符号なし64ビットに収まらないときは例外。
+- `palindrome_adjacent_swaps(s)`：`std::string_view` のバイト列または整数型の `std::span` を渡す。回文にできない（出現数が奇数の値が2種類以上）ときは `std::nullopt`。NUL を含む列は長さ付きビューで渡せる。
+- `swaps` は最小回数。`source_indices[j]` は回文の第 $j$ 要素に対応する入力の0始まり添字。この並びで回文を復元できる。返すのは最小交換回数を達成する一例で、個々の交換操作や辞書順最小の回文は保証しない。
+- 空列では費用0、添字列も空。入力長から計算した上界 $N(N-1)/2$ が符号なし64ビットに収まらなければ、個別の答えによらず `std::length_error`。
 
 ~~~cpp
 #include "daily/string/PalindromeAdjacentSwaps.hpp"

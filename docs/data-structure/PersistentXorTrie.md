@@ -10,9 +10,9 @@ documentation_of: ../../daily/data-structure/PersistentXorTrie.hpp
 `eez::daily::PersistentXorTrie<Width>` のビット幅は 1〜64（既定64）です。
 値と XOR マスクには `uint64_t`、個数と順位には `uint32_t` を使います。コンストラクタの省略可能な引数は確保するノード数の目安です。
 
-- `empty()`：空の版。版は値としてコピー可能ですが、生成元オブジェクトの生存中、そのオブジェクトでだけ使えます。
+- `empty()`：空の版。版は値としてコピー可能ですが、生成元オブジェクトの生存中、そのオブジェクトでだけ使えます。別のオブジェクトの版は `std::invalid_argument`。
 - `insert(v, key, amount=1)` / `erase(v, key, amount=1)`：指定個数を追加・削除した新しい版。
-  `amount=0` でも版の所有元とキー幅を検査し、内容は変わりません。存在数を超える削除は `std::invalid_argument`。
+  `amount=0` でも版の所有元とキー幅を検査し、内容は変わりません。存在数を超える削除は `std::invalid_argument`。全要素を取り除く削除は、ノードを追加せず空の版を返します。
 - `xor_all(v, mask)`：全ての値に XOR を適用した版。ノードは追加しません。
 - `count(v, key)` / `size(v)`：値の個数 / 多重集合の総要素数。
 - `kth(v, k, xor_order=0)`：各値を `key ^ xor_order` の順に並べた、0-index の第 k 要素。
