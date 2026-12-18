@@ -9,9 +9,9 @@ documentation_of: ../../daily/graph/FunctionalGraphFold.hpp
 ## API
 
 - `FunctionalGraphFold(successor, labels, identity, combine)`：0-index の次頂点列 `successor` と、
-  各頂点から出る辺の値 `labels` をコピーします。結合は結合律と単位元を持ち、可換である必要はありません。照会で使う `combine` は `const` で呼び出せる必要があります。
+  各頂点から出る辺の値 `labels` をコピーし、遷移も内部に構築する。構築後に元の両列を保持する必要はない。結合は結合律と単位元を持ち、可換である必要はありません。照会で使う `combine` は `const` で呼び出せる必要があります。
   `combine(a,b)` は a の区間に b の区間を続ける順序です。
-- `jump(v, k)`：v から k 歩進んだ頂点。集約演算は実行しません。
+- `jump(v, k)`：v から k 歩進んだ頂点。集約演算は呼ばない。`occurrences` も同様。
 - `fold(v,k)`：$v$ から $k$ 歩で通る辺の値を順に結合します。$k=0$ は単位元。
   $k=1$ なら開始頂点 $v$ から出る辺の値で、到着頂点のラベルではありません。
 - `occurrences(from, target)`：target への到達情報 `{first, period}`。到達不能は `std::nullopt`。
@@ -20,7 +20,7 @@ documentation_of: ../../daily/graph/FunctionalGraphFold.hpp
 
 歩数は `uint64_t` の全範囲を扱います。集約値の算術範囲は係数型と `combine` に依存します。
 値列と次頂点列の長さが異なる場合は `std::invalid_argument`、
-頂点番号が範囲外なら `std::out_of_range` を送出します。
+後続頂点や照会の頂点番号が範囲外なら `std::out_of_range`。空のグラフを構築できるが、$k=0$ でも有効な照会頂点はない。
 
 ```cpp
 #include "daily/graph/FunctionalGraphFold.hpp"
@@ -43,7 +43,7 @@ int main() {
 
 ## アルゴリズム・計算量
 
-頂点数 $N$ に対し、構築・領域は $O(N)$。入次数が0の頂点を順番に剥がすと閉路が残ります。
+頂点数 $N$ に対し、構築・領域は $O(N+1)$（値のコピー・代入と結合を定数時間とする）。入次数が0の頂点を順番に剥がすと閉路が残ります。
 閉路へ入る前の経路は、長さが等しい隣接ブロックを新しい1辺と合わせて
 長さ `2^h-1` のブロックに圧縮します（skew binary）。
 ジャンプで目標深さを越えるときだけ1辺進み、同じ高さのブロックを展開します。
