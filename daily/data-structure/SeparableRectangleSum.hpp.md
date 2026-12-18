@@ -115,9 +115,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SeparableRectangleSum.hpp
   requiredBy:
-  - daily/data-structure/RegisteredRectangleAddSum.hpp
   - tests/separable_rectangle_sum.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - daily/data-structure/RegisteredRectangleAddSum.hpp
   timestamp: '2026-12-16 00:00:40+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -161,7 +161,7 @@ queries は `std::span<const HalfOpenRectangle<Coord>>` を渡します。
 加算値が w の長方形と問い合わせの共通部分 `[l,r) × [d,u)` は、
 `w * (F(r)-F(l)) * (G(u)-G(d))` を寄与します。
 戻り値の順番は queries と同じです。幅・高さのどちらかが 0 なら寄与はありません。
-境界の順が逆なら `std::invalid_argument` を送出します。
+境界の順が逆なら `std::invalid_argument`。更新・照会の全境界を先に検査し、不正な長方形があれば F・G を一度も呼ばない。
 
 座標型では大小比較のみを使い、座標の差や +1 は計算しません。
 F と G は座標を T へ写す累積重み。同じ座標には毎回同じ値を返すこと。
@@ -175,4 +175,4 @@ T は加減乗算ができる可換環で、zero は加法単位元です。
 同じ横座標の問い合わせは加算より先に処理します。
 加算数 U と問い合わせ数 Q の合計を N として、
 $O(1+N\log(N+1))$ 時間・$O(1+N)$ 領域を使う。座標比較・環演算が定数時間の場合の値。
-F と G の呼び出しは $O(N)$ 回で、各呼び出しの計算費用は別に数える。C++20 で動作し、SIMD は不要です。
+空の長方形は F・G を呼ばない。空でない加算・照会それぞれ一件につき F を2回、G を4回呼ぶ。各呼び出しの計算費用は上の時間に別途加える。C++20 で動作し、SIMD は不要です。

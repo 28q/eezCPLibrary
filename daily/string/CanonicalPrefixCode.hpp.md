@@ -127,8 +127,9 @@ title: "\u7B26\u53F7\u9577\u304B\u3089\u6B63\u6E96\u63A5\u982D\u8F9E\u7B26\u53F7
 ## API
 
 - `eez::daily::CanonicalPrefixCode(lengths)`：記号ID順の符号長列を渡す。長さ0の記号は使わず、正なら $1$～$63$。接頭辞の枠を使い切らない割り当ても許すが、枠を超える場合は例外。
-- `code(id)`：符号の整数値と長さ、未割当なら `nullopt`。 `encode(ids)`： `{bytes,bits}` を返す。各バイトでは最上位ビットが先。
-- `decode(bytes,bits)`：有効ビットだけを復号する。不足する入力、未割当の枝、途中で切れた符号は `nullopt`。
+- `code(id)`：`Code{value,length}` を返す。長さ0の記号は `std::nullopt`、ID範囲外は `std::out_of_range`。値は上位の0を省略せず、指定長だけ読む。
+- `encode(ids)`： `{bytes,bits}` を返す。各バイトでは最上位ビットが先で、最終バイトの未使用ビットは0。長さ0の記号を含めると `std::invalid_argument`、ID範囲外なら `std::out_of_range`。
+- `decode(bytes,bits)`：有効ビットだけを復号する。有効ビット数に対してバイトが不足する、未割当の枝に進む、または最後の符号が途中で切れる場合は `std::nullopt`。余分なバイトやパディングの値は検査しない。0ビットなら空の記号列を返す。
 
 ~~~cpp
 #include "daily/string/CanonicalPrefixCode.hpp"
@@ -145,5 +146,5 @@ int main() {
 
 ## 計算量
 
-記号数 $S$、符号長の総和 $L$ に対して構築時間・空間 $O(S+L+64)$。
+記号数 $S$、符号長の総和 $L$ に対して構築時間・空間 $O(1+S+L)$。
 $B$ 有効ビット、$K$ 記号の符号化・復号は各 $O(B+K+1)$。

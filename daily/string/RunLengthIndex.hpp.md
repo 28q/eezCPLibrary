@@ -172,11 +172,11 @@ title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u5217\u306E\u500B\u6570
 
 ## API
 
-- `RunLengthIndex<T,Less>(runs,less={})`：`TextRun<T>{symbol,length}` の列。長さ0は無視し、隣り合う同値のランは統合する。比較の両方向が偽なら同値とし、統合後は最初の値を代表にする。
+- `RunLengthIndex<T,Less>(runs,less={})`：`TextRun<T>{symbol,length}` の列。長さ0は無視し、隣り合う同値のランは統合する。`Less` は狭義弱順序。比較の両方向が偽なら同値とし、隣接ランを統合した後はそのランの最初の値を代表にする。
 - `rank(x,r)` / `count(x,l,r)`：$[0,r)$ または $[l,r)$ 内の値 $x$ の個数。
 - `select(x,k)` / `select_in(x,l,r,k)`：全体または $[l,r)$ 内の、値 $x$ の0始まり第 $k$ 出現の位置。存在しなければ `nullopt`。
-- `size()` / `runs()`：展開長と統合後のラン数。`at(i)` / `run_at(i)`：位置 $i$ の値、または値とランの半開区間。
-- 展開長は符号なし64ビットに収まること。不正な位置・区間は例外。列の変更や切り貼りは扱わない。
+- `size()` / `runs()`：展開長と統合後のラン数。`at(i)` / `run_at(i)`：位置 $i$ の値、または `Block{symbol,begin,end}`。いずれも内部データへの const 参照。
+- 展開長が符号なし64ビットを超える場合は `std::overflow_error`。不正な位置・区間は `std::out_of_range`。空区間は有効で、個数は $0$、第 $k$ 出現は常に存在しない。列の変更や切り貼りは扱わない。
 
 ~~~cpp
 #include "daily/string/RunLengthIndex.hpp"
@@ -191,5 +191,5 @@ int main() {
 
 ## 計算量
 
-入力ラン数 $R$、異なる値の種類数 $\sigma$ に対して、構築時間 $O(R\log(\sigma+1))$、領域 $O(R)$。
+入力ラン数 $R$、異なる値の種類数 $\sigma$ に対して、構築時間 $O(R+R\log(\sigma+1))$、領域 $O(R)$。
 各照会は $O(\log(R+1))$。値別のラン位置と累積個数を二分探索するため、展開長には依存しない。

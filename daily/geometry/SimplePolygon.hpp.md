@@ -115,19 +115,19 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/MonotonePolygonIndex.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_grid_and_lattice.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_orthogonal_polygon_nesting.cpp
   - daily/geometry/PolygonClosestPair.hpp
   - daily/geometry/SimplePolygonVisibility.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
   - daily/geometry/PolygonTriangulation.hpp
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_orthogonal_polygon_nesting.cpp
-  - tests/daily_regions_and_alignment.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

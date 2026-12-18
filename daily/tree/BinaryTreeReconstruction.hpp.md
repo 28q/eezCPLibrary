@@ -78,7 +78,7 @@ title: "\u8D70\u67FB\u9806\u304B\u3089\u4E8C\u5206\u6728\u3092\u5FA9\u5143"
 
 ## API
 
-`reconstruct_binary_tree<T>(inorder, order, kind)` の結果は `optional<BinaryTreeShape>`。列長が異なる、同値ラベルが重複する、または走査順が両立しなければ `nullopt`。
+`reconstruct_binary_tree<T>(inorder, order, kind)` の結果は `optional<BinaryTreeShape>`。列長が異なる、同値ラベルが重複する、または異なるラベル集合、または走査順が両立しなければ `nullopt`。長さが一致していても `INT_MAX` を超えれば `std::length_error`。
 両方が空の場合は成功し、根 `-1` と空の左右配列を持つ空木になります。
 - `kind`：`BinaryTreeOrder::preorder`（既定）または `BinaryTreeOrder::postorder`。第 4 引数に比較関数を指定できます。
   入力は `span<const T>` です。`vector<T>` から暗黙変換して渡すときはテンプレート引数 `T` を明示します。
@@ -86,7 +86,7 @@ title: "\u8D70\u67FB\u9806\u304B\u3089\u4E8C\u5206\u6728\u3092\u5FA9\u5143"
 
 ## 計算量
 
-時間 $O(N\log N)$、領域 $O(N)$。中順列の各区間を根で左右に分け、明示的スタックで処理する。
+非空入力で時間 $O(N\log(N+1))$、領域 $O(N)$。ラベルのコピーと比較は定数時間とする。空入力や長さが異なる入力では時間・領域とも定数。中順列の各区間を根で左右に分け、明示的スタックで処理する。
 
 ```cpp
 #include "daily/tree/BinaryTreeReconstruction.hpp"

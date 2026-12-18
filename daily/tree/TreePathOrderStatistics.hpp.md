@@ -214,15 +214,15 @@ title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E
 ## API
 
 `TreePathOrderStatistics(values, edges, less)` に頂点の値と無向森の辺を渡します。
-  比較は狭義弱順序で、比較上の同値を判定するために使います。
+  比較は const 呼び出し可能な狭義弱順序。頂点数は `INT_MAX` 以下。範囲外の頂点番号は `std::out_of_range`、自己ループ・平行辺・閉路のあるグラフは `std::invalid_argument`。
 - `count_less(u,v,bound)`: 比較順で `bound` より前の値の個数。
 - `count_between(u,v,low,high)`：比較順で半開区間 $[low,high)$ に入る個数。
-  境界値は未登録でもよく、比較順の逆転は `std::invalid_argument`。
+  境界値は未登録でもよい。比較順の逆転は `std::invalid_argument`（頂点の連結判定より先に確認）。
 - `kth(u,v,k)`：比較順で $0$ 始まりの $k$ 番目。$k<0$ やパスの頂点数以上なら `nullopt`。
 
 ## 計算量
 
-構築時間・領域 $O(N\log(N+2))$、各照会時間 $O(\log(N+2))$。根から各頂点までの頻度表を永続セグメント木に置き、四つの版の差でパスだけの頻度を得る。
+有効な非空の森に対して構築時間・領域 $O(N\log(N+2))$、各照会時間 $O(\log(N+2))$。値のコピー・比較を定数時間とする。空の森を構築できるが、有効な頂点照会はない。根から各頂点までの頻度表を永続セグメント木に置き、四つの版の差でパスだけの頻度を得る。
 
 ```cpp
 #include "daily/tree/TreePathOrderStatistics.hpp"

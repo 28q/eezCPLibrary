@@ -138,16 +138,19 @@ title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57
 
 ## API
 
-`SegmentedMultiplicativeValues(root_limit), for_each_prime_power(L,R,visit), evaluate(L,R,one,prime_power)`
+- `SegmentedMultiplicativeValues(root_limit)`：$B=\texttt{root_limit}$ 以下の素数を前処理する。$B$ は符号なし32ビット。
+- `for_each_prime_power(L,R,visit)`：値 $v$ に素数 $p$ が指数 $e$ で現れるごとに `visit(v,p,e)` を1回呼ぶ。同じ $v$ の素因数は昇順だが、異なる $v$ の呼び出しは混ざる。$v=1$ に対しては呼ばない。
+- `evaluate(L,R,one,prime_power)`：`one` を初期値として、右から `prime_power(p,e)` を掛けた結果を `out[v-L]` に格納する。$v=1$ の結果は `one`。型と中間積の表現範囲は呼び出し側で管理する。
 
-\(B\) は素数表の上限で、照会の \(\lfloor\sqrt R\rfloor\) 以上が必要。\(L>R\) なら空区間、0 を含む区間は対象外。
-`visit(value,p,e)` は各値の素数冪ごとに呼び、同じ値の素因数は昇順。値 1 には呼ばれない。
-`evaluate` は \(p^e\) での値の積を求める。関数値の型や中間積の幅は呼出側が選ぶ。
-\(W\) は区間長、\(F\) は区間内の素因数の重複込み個数、\(\pi\) は素数計数関数。
+$L,R$ は符号なし64ビット。$L>R$ は空区間として扱う。空でなければ $L=0$ は `std::invalid_argument`、$\lfloor\sqrt R\rfloor>B$ は `std::out_of_range`。
+区間長が内部配列の上限を超えると `std::length_error`。
 
 ## 計算量
 
-前処理 \(O(B\log\log(B+3))\)、照会 \(O(W+\pi(\sqrt R)+F)\)、照会の追加領域 \(O(W)\)。
+前処理の時間は $O(B\log\log(B+3))$、一時領域は $O(B)$、前処理後に保持する素数表は $O(\pi(B))$。
+照会の時間は $O(W+\pi(\sqrt R)+F)$、追加領域は $O(W)$。
+$W$ は区間長、$F$ は素因数の重複込み個数、$\pi$ は素数計数関数。
+コールバックや乗算が定数時間でない場合、その実行費用は別途加える。
 
 ## 使用例
 

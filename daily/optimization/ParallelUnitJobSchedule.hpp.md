@@ -72,9 +72,9 @@ title: "\u540C\u4E00\u306E\u4E26\u5217\u6A5F\u68B0\u3067\u7DE0\u5207\u5185\u306B
 
 ## API
 
-- `parallel_unit_job_schedule(jobs,machines)`：各仕事は `ParallelUnitJob{release,deadline}`。開始時刻 $t$ が $release\leq t<deadline$ のとき、区間 $[t,t+1)$ に処理できる。
-- 結果は元の仕事番号・機械番号・開始時刻の組 `{id,machine,start}`。0始まり。同時刻では異なる機械番号を用いる。
-- 空の処理可能区間は選ばない。逆転した区間は不正。時刻は負も可。
+- `parallel_unit_job_schedule(jobs,machines)`：各仕事は `ParallelUnitJob{release,deadline}`。時刻は `int64_t` の整数。開始時刻 $t$ が $release\leq t<deadline$ のとき、区間 $[t,t+1)$ に処理できる。
+- 結果は元の仕事番号・機械番号・開始時刻の組 `{id,machine,start}`。番号は0始まり。時刻順に返し、同時刻では機械番号を0から振る。締切が同じ候補は元の仕事番号順。
+- 空の処理可能区間は選ばない。逆転した区間は `std::invalid_argument`。機械数0では空の結果だが、仕事の区間は検査する。時刻は負も可。
 
 ## 計算量
 

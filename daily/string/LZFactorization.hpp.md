@@ -254,9 +254,9 @@ title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
 
 名前空間は `eez::daily`。
 
-- `LZFactorization(s)`：文字列、または整数列の `span` を前処理する。
-- `previous(i,allow_overlap=true)`：最長因子の参照元 `source` と長さ `length`。なければ `{-1,0}`。
-- `phrases(allow_overlap=true)`：左から順に `{start,length,source}`。既出因子がなければ `source=-1`、長さ 1 のリテラル。
+- `LZFactorization(s)`：バイト列の `std::string_view` または整数列の `std::span` を前処理する。長さが `INT_MAX` 以上なら `std::length_error`。
+- `previous(i,allow_overlap=true)`：最長因子の参照元 `source` と長さ `length`。なければ `{-1,0}`。位置 $i$ は 0-indexed で、範囲外なら `std::out_of_range`。
+- `phrases(allow_overlap=true)`：左から順に `{start,length,source}`。既出因子がなければ `source=-1`、長さ 1 のリテラル。リテラルの値は結果に入らないので、復元用の形式では別途保持する。空入力の分解は空。
 - `allow_overlap=false` なら、参照元の区間は因子の開始位置までに終わる。重なりを許す分解を復元するときは 1 要素ずつコピーする。同じ長さでの参照元の選び方は指定しない。
 
 ~~~cpp

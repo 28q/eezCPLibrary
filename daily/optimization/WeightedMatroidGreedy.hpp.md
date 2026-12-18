@@ -60,8 +60,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/WeightedMatroidGreedy.hpp
   requiredBy:
-  - daily/optimization/WeightedParallelUnitJobs.hpp
   - tests/daily_ranked_schedules_and_matroids.cpp
+  - daily/optimization/WeightedParallelUnitJobs.hpp
   timestamp: '2026-12-19 02:23:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -75,10 +75,11 @@ title: "\u72EC\u7ACB\u6027\u30AA\u30E9\u30AF\u30EB\u306B\u3088\u308B\u6700\u5927
 
 ## API
 
-- `weighted_matroid_greedy(weights,try_add,mode,target_rank,trace)`：`try_add(i)` は要素 $i$ を追加できるときだけ集合を変更して真を返す。最初は空集合を持たせる。
+- `weighted_matroid_greedy(weights,try_add,mode,target_rank,trace)`：`try_add(i)` は要素 $i$ を追加できるときだけ集合を変更して真を返す。最初は空集合を持たせる。失敗時は状態を変更しない。重み列は `span<const int64_t>`、採用した0始まりの番号は `selected` に処理順で返す。
 - ランク指定なしの `positive_only` は正重みのみを扱い、個数の制約なしで重みを最大化する。`basis` は負重みを含めて最大ランクまで伸ばし、その中で最大重みにする。
-- `target_rank=k` は上記モードによらず、要素数 $k$ の最大重み独立集合を求める。到達しない場合は `attained_requested_rank=false` となる。
-- `trace=true` なら、調べた各要素での採否と、その時点までに調べた要素集合のランクを返す。重み同値の要素は入力順に調べる。
+- `target_rank=k` は上記モードによらず、要素数 $k$ の最大重み独立集合を求める。到達しない場合も得られた部分結果を返し、`attained_requested_rank=false` になる。
+  指定ランクが0ならオラクルを一度も呼ばない。指定なしでは `attained_requested_rank=true`。
+- `trace=true` なら、調べた各要素での採否と、その時点までに調べた**重み順の接頭辞**のランクを返す。早期終了後の要素は `trace` に含まれない。重み同値の要素は入力順に調べる。
 
 ## 制約（適用条件）
 
