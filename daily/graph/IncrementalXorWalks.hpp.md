@@ -119,14 +119,14 @@ title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B XOR \u6B69\u9053\u7A7A\
 
 ## API
 
-- `IncrementalXorWalks<Word>(n)`: 辺のない無向グラフから開始する。`Word` は符号なし整数型。
+- `IncrementalXorWalks<Word>(n)`: 辺のない無向グラフから開始する。`Word` はcv 修飾のない符号なし整数型（`bool` を除く）。負の頂点数は `std::invalid_argument`。
 - `insert(u,v,label)`: 辺を追加する。自己ループと多重辺を許し、同じ頂点間でも異なるラベルの辺を追加できる。
-- `query(u,v)`: 非連結なら `nullopt`。連結なら `offset XOR span(pivots)` を表すスナップショットを返す。`minimum()`、`maximum()`、`contains(x)`、`rank()`、異なる値の 0 始まりの `kth(k)` を利用できる。
-- 空歩道の XOR は 0。単純パスのみに限定する問題には使えない。
+- `query(u,v)`: 非連結なら `nullopt`。連結なら `offset XOR span(pivots)` を表す所有型のスナップショットを返し、後続の挿入や構造の破棄の影響を受けない。公開の `pivots` は最上位の 1 ビットが厳密に降順の階段形なので、この条件を壊す変更をすると検索は保証されない。`minimum()`、`maximum()`、`contains(x)`、`rank()`、異なる値の 0 始まりの `kth(k)` を利用できる。
+- 同じ頂点への空歩道の XOR は 0。挿入・照会で範囲外の頂点を指定すると `std::out_of_range`。単純パスのみに限定する問題には使えない。
 
 ## 計算量
 
-追加 $O(B^2+\log N)$、空間取得 $O(B+\log N)$、空間内の検索 $O(B)$、領域 $O(N+R)$。
+追加 $O(B^2+\log(N+1))$、空間取得 $O(B+\log(N+1))$、空間内の検索 $O(B)$。スナップショットごとに $O(r+1)$ 領域（$r$ はそのランク）。構造本体の領域 $O(1+N+R)$。
 $N$ は頂点数、$B$ は整数型のビット幅、$R$ は現在の全成分の XOR 基底のランクの総和（構造本体のみ）。 C++20、AVX2 不要です。
 
 連結成分ごとに代表点への XOR ポテンシャルを持つ。既に連結な頂点を結ぶ辺を加えると、木上の経路との XOR の差が新たな閉路基底の候補になる。

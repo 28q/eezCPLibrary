@@ -112,9 +112,9 @@ title: "\u90E8\u5206\u5217\u306E\u57CB\u3081\u8FBC\u307F\u306E\u500B\u6570\u30FB
 ## API
 
 - `eez::daily::SubsequenceOccurrenceRank(text,pattern)`：バイト列を前処理する。同じバイト列を選んでも、選んだ位置が異なれば別の埋め込み。
-- `count_suffix(i=0,j=0)`：テキストの $i$ 以降にパターンの $j$ 以降を埋め込む個数。
-- `rank(positions)`：添字列の0始まり順位。不正な埋め込みなら `nullopt`。 `kth(k)`：順位 $k$ の添字列、範囲外なら `nullopt`。
-- 個数と順位は `value` に64ビットで保持し、真の値が `UINT64_MAX` を厳密に超えると `overflow=true` で飽和。空パターンの埋め込みは空の添字列1通り。
+- `count_suffix(i=0,j=0)`：テキストの $i$ 以降にパターンの $j$ 以降を埋め込む個数。末尾位置 $i=N,j=M$ を含めて指定できる。どちらかの位置が末尾を超えると `std::out_of_range`。
+- `rank(positions)`：0-indexed 添字列の0始まり順位。不正な埋め込みなら `nullopt`。 `kth(k)`：順位 $k$ の添字列、範囲外なら `nullopt`。
+- 個数と順位は `value` に64ビットで保持し、真の値が `UINT64_MAX` を厳密に超えると `overflow=true` で飽和。個数が飽和しても、$0$ から `UINT64_MAX` までの順位で `kth` は有効。空パターンの埋め込みは空の添字列1通り。
 
 ~~~cpp
 #include "daily/string/SubsequenceOccurrenceRank.hpp"

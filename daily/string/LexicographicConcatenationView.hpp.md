@@ -118,9 +118,9 @@ title: "\u9023\u7D50\u7D50\u679C\u3092\u8F9E\u66F8\u9806\u6700\u5C0F\u30FB\u6700
 
 ## API
 
-- `eez::daily::LexicographicConcatenationView(words,descending=false)`： `span<const string_view>` から順番を決める。 `true` なら最大。元の各バイト列は参照中に変更・破棄しない。
-- `order()` は元の入力IDの並び。 `groups()` は交換しても連結が変わらない非空語のグループを、この並び上の半開区間で返す。同値内は入力順、空語はまとめて常に先頭。
-- `size()`：連結長。 `at(i)`：指定位置のバイト。 `slice(l,r)`：指定半開区間のみ生成する。
+- `eez::daily::LexicographicConcatenationView(words,descending=false)`： `span<const string_view>` から順番を決める。 `true` なら最大。辞書順は符号なしバイトで比較する。個々の `string_view` は内部にコピーするが、元の各バイト列は参照中に変更・破棄しない。
+- `order()` は0-indexed 入力IDの並び。`groups()` は交換しても連結が変わらない語の組を、この並び上の半開区間で返す。1語だけの組も含む。空語は常に先頭の1組にまとめ、各組の内部は入力順。
+- `size()`：連結長。 `at(i)`：0-indexed 位置の `unsigned char`。`slice(l,r)`：指定半開区間のみ生成し、有効な空区間なら空文字列を返す。不正な位置・区間は `std::out_of_range`、連結長が `size_t` に収まらなければ構築時に `std::length_error`。
 
 ~~~cpp
 #include "daily/string/LexicographicConcatenationView.hpp"

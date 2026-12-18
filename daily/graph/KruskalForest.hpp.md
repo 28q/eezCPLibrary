@@ -103,17 +103,17 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_graph_constrained_spanning.cpp
-  - daily/graph/KBestSpanningTrees.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
 documentation_of: daily/graph/KruskalForest.hpp
 layout: document
 title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\

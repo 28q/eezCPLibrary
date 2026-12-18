@@ -156,9 +156,9 @@ title: "\u3059\u3079\u3066\u306E\u8EF8\u5E73\u884C\u77E9\u5F62\u3068\u4EA4\u308F
 ## API
 
 - `eez::daily::rectangle_line_transversal(boxes)`：`TransversalRectangle{low,high}` の列を渡す。端を含み、幅0・高さ0も許す。
-- 解があれば `RectangleTransversalLine{a,b,c}` を返す。直線の式は $ax+by+c=0$。係数は既約な64ビット整数で、垂直線なら $a=1,b=0$、それ以外なら $b>0$。
-- 直線が存在しなければ `nullopt`。空入力には $y=0$ を返す。解が複数あるときの選択順は未規定。
-- 各座標は $[-10^9,10^9]$。範囲外または上下限が逆なら `invalid_argument`。
+- 解があれば `RectangleTransversalLine{a,b,c}` を返す。直線の式は $ax+by+c=0$。係数は符号付き64ビット整数で、$\gcd(|a|,|b|,|c|)=1$。垂直線なら $a=1,b=0$、それ以外なら $b>0$。
+- 直線が存在しなければ `std::nullopt`。空入力には $y=0$、空でなく全矩形の $x$ 区間が交わるなら、その共通区間の左端を通る垂直線を返す。解が複数あるときの選択順は未規定。
+- 各座標は $[-10^9,10^9]$。範囲外または上下限が逆なら `std::invalid_argument`。浮動小数の許容誤差は使わない。
 
 ~~~cpp
 #include "daily/geometry/RectangleLineTransversal.hpp"

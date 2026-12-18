@@ -2677,8 +2677,8 @@ data:
         \u308B\u90E8\u5206\u5217"
     - icon: ':warning:'
       path: daily/string/PeriodicSubstringQueries.hpp
-      title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
-        \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
+      title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\
+        \u4E00\u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
     - icon: ':warning:'
       path: daily/string/PeriodicWordComparison.hpp
       title: "\u53CD\u5FA9\u3067\u8868\u3057\u305F2\u5217\u306E\u53B3\u5BC6\u306A\u8F9E\

@@ -221,12 +221,13 @@ data:
   verifiedWith: []
 documentation_of: daily/string/PeriodicSubstringQueries.hpp
 layout: document
-title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\u62EC\
-  \u691C\u7D22 (PeriodicSubstringQueries)"
+title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00\
+  \u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
 ---
 
-固定した列に対し、半開区間の最小周期 p が区間長の半分以下かを
-一括で判定し、該当する場合は周期を持つより大きな最大周期区間も返します。
+## 問題
+
+固定列とその複数の半開区間に対して、最小周期 $p$ が区間長の半分以下なら、その周期と同じ周期で延長できる最大の区間（run）を求める。問い合わせ区間自身が run の場合もある。
 区間長が周期の整数倍である必要はありません。
 
 ## API
@@ -234,9 +235,9 @@ title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00
 - `eez::daily::periodic_substring_queries(int n, span<const Run> runs, span<const pair<int,int>> queries)`:
   元の列の長さ n、元の列の真の最大周期区間をすべて含む列挙結果、問い合わせ `[l,r)` を渡します。
   run の順序は任意です。各 `Run` は `period, left, right` を持ちます。
-  範囲と周期の長さだけを検査します。元の列に対する正しさと列挙漏れがないことは呼び出し側が保証します。
+  $n<0$、または `Run` が $0\le l\le r\le n$、$1\le p\le\lfloor(r-l)/2\rfloor$ を満たさない場合は `std::invalid_argument`。元の列に対する正しさと列挙漏れがないことは呼び出し側が保証します。
 - `eez::daily::periodic_substring_queries(std::string_view text, span<const pair<int,int>> queries)`:
-  バイト列から run の列挙も行います。
+  バイト列から run の列挙も行います。長さが `INT_MAX` 以上なら `std::length_error`。
   整数列では先に `enumerate_runs(span)` を呼び、上の API に渡せます。
 
 戻り値は入力と同じ順序の `std::vector<std::optional<Run>>` です。
@@ -258,5 +259,5 @@ title: "\u90E8\u5206\u5217\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\u4E00
 参考: [Bannai et al., The Runs Theorem §5](https://arxiv.org/abs/1406.0263)。
 
 run 数 R、問い合わせ数 Q に対し、事前列挙版は
-O((R+Q) log(R+Q)) 時間・O(R+Q) 領域です。
+時間 $O((R+Q+1)\log(R+Q+2))$、追加領域 $O(1+R+Q)$。
 文字列を直接渡す版には run の列挙時間と領域が別にかかります。

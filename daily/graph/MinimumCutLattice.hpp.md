@@ -164,8 +164,8 @@ data:
   isVerificationFile: false
   path: daily/graph/MinimumCutLattice.hpp
   requiredBy:
-  - tests/minimum_cut_lattice.cpp
   - verify/custom/minimum_cut_lattice.cpp
+  - tests/minimum_cut_lattice.cpp
   timestamp: '2026-12-16 04:26:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -181,7 +181,7 @@ title: "\u6700\u5C0F\u30AB\u30C3\u30C8\u306E\u675F"
 
 - `MinimumCutLattice(n,s,t,edges)`：`Edge{u,v,capacity,flow}` を入力順に指定。
   辺ごとの容量と流量は符号なし64ビット。容量制約・流量保存・残余グラフを検査する。
-  違反や最大流でない入力は `std::invalid_argument`。平行辺・自己ループ・容量 0 を許す。
+  容量・保存則の違反、最大流でない入力、無効な始点・終点は `std::invalid_argument`。辺端点の範囲外は `std::out_of_range`。最大流そのものを再計算する API ではない。平行辺・自己ループ・容量 0 を許す。
 - `value()`：符号付き128ビットの最大流値。
   `component(v)`：残余グラフの強連結成分ID。
   `side(v)`：最小カット全体で常に始点側 `always_source`、常に終点側 `always_sink`、または両方が可能な `free`。
@@ -189,14 +189,14 @@ title: "\u6700\u5C0F\u30AB\u30C3\u30C8\u306E\u675F"
   正容量なら `never`、`always`、`maybe` のいずれか。容量0は分類対象外で
   `nullopt` です（横切れないという意味ではありません）。
 - `pinned_extremes(in,out)`：始点側・終点側に固定する頂点列を渡します。
-  固定を満たすために元の最小カット値を増やすことはない。条件を満たす最小カットがなければ `nullopt`、あれば頂点順の0/1マスク
+  固定を満たすために元の最小カット値を増やすことはない。固定頂点の重複は可。範囲外の固定頂点は `std::out_of_range`。同じ頂点を両側に固定するなど、条件を満たす最小カットがなければ `nullopt`、あれば頂点順の0/1マスク
   `minimum`・`maximum` を返します。大小は始点側集合の包含関係です。
 - `is_minimum_cut(mask)`：長さ $N$ のバイト列で、非零は始点側。長さ違いは `std::invalid_argument`、始点が含まれない場合や終点を含む場合は `false`。
 
 最小カットの始点側は、正の残余容量の辺をたどって閉じた集合です。
 残余強連結成分を縮約し、固定した始点側から順方向、終点側から逆方向に閉包します。
 構築と領域は O(n+m)、頂点・辺分類は O(1)。
-カット判定は O(n+m)、固定つきの問い合わせは固定件数を k として O(n+m+k) です。
+頂点数 $N$、元の辺数 $M$、縮約後に保持する残余弧数 $D$（重複を含む）とする。構築は $O(N+M)$。カット判定は $O(N+D)$、固定件数 $P$（重複込み）の問い合わせは $O(N+D+P)$。どちらの照会も入力辺ごとの流量を再計算しない。
 
 ```cpp
 #include <cassert>

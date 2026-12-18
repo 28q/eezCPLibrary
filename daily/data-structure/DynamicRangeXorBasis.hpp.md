@@ -194,13 +194,13 @@ title: "\u70B9\u66F4\u65B0\u3064\u304D\u533A\u9593\u90E8\u5206\u96C6\u5408 XOR \
 
 - `DynamicRangeXorBasis<UInt>(values, block_size)`：値列から構築する。 `UInt` は符号なし整数型で、 `bool` は対象外。
 - `set(i,x)`：第 $i$ 要素を置換する。 `get(i)`：第 $i$ 要素。 `size()`：列の長さ。
-- `query(l,r)`：半開区間 $[l,r)$ に対する `Basis` を値で返す。空区間も可。
+- `query(l,r)`：半開区間 $[l,r)$ に対する `Basis` を値で返す。空区間の基底はランク $0$ で、作れる値は $0$ のみ。基底は元の構造を破棄しても使える。範囲外の添字・区間は `std::out_of_range`、幅 $0$ は `std::invalid_argument`。
 - `basis.rank()`：部分集合 XOR が張る二元線形空間の次元。異なる値は $2^{\mathrm{rank}}$ 種類。
 - `basis.contains(x)`： $x$ が作れるか。
 - `basis.minimum(seed)`、 `basis.maximum(seed)`：各部分集合 XOR に `seed` を XOR した結果の最小・最大値。
 - `basis.kth(k,seed)`：同じ結果の異なる値を昇順に並べた $0$ 始まり第 $k$ 値。範囲外なら `nullopt`。
 - `basis.count_less(x,seed)`：同じ結果のうち $x$ 未満の異なる値の個数。
-- `basis.multiplicity_exponent(x,seed)`：結果が $x$ になる部分集合の個数が $2^d$ なら $d$、作れなければ `nullopt`。
+- `basis.multiplicity_exponent(x,seed)`：結果が $x$ になる部分集合の個数が $2^d$ なら $d$、作れなければ `nullopt`。指数 $d$ は照会区間の長さからランクを引いた値。`contains(x)` は `seed` なしの検査であり、シフト後の値の存在判定には `contains(x ^ seed)` を使う。
 
 `seed` の既定値は $0$。更新前に取得した `Basis` は更新の影響を受けない。
 全ビットが自由でも、最小値側から `UInt` が表せる全ての順位を問い合わせられる。
@@ -210,8 +210,8 @@ title: "\u70B9\u66F4\u65B0\u3064\u304D\u533A\u9593\u90E8\u5206\u96C6\u5408 XOR \
 
 型のビット数を $W$、ブロック幅を $S$、ブロック数を $M=\lceil N/S\rceil$ とする。既定値は $S=W$。
 
-- 構築 $O(NW+MW^2)$、領域 $O(N+(M+1)W)$。
-- 点置換・区間基底の取得 $O(SW+W^2\log(M+1))$。
+- 構築 $O(NW+MW^2+W)$、領域 $O(N+(M+1)W)$。空列でも木には固定幅の基底を用意する。
+- 点置換・区間基底の取得 $O(SW+W^2\log(M+1))$。同値への置換は定数時間、空区間の基底取得は初期化に $O(W)$。
 - 取得済み基底に対する次元照会 $O(1)$、その他の照会 $O(W)$。
 
 ブロックの両端は直接消去し、完全なブロックの基底は木で合成する。

@@ -285,8 +285,8 @@ data:
   isVerificationFile: false
   path: daily/graph/CactusConvexFlow.hpp
   requiredBy:
-  - tests/cactus_convex_flow.cpp
   - verify/custom/cactus_convex_flow.cpp
+  - tests/cactus_convex_flow.cpp
   timestamp: '2026-12-16 03:25:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -295,8 +295,7 @@ layout: document
 title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
 ---
 
-`daily/graph/CactusConvexFlow.hpp` は、
-各辺の流量に上下限と凸区分線形費用がある整数フローを解きます。
+各頂点の供給量、各辺の流量上下限と凸区分線形費用が与えられる。すべての流量制約を満たす整数フローのうち、費用が最小のものを求める。
 グラフはカクタス森に限ります。橋・孤立点・平行2辺の閉路を許します。
 
 ## API
@@ -306,7 +305,7 @@ title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC
   の正の流量は u→v を表します。負の供給・流量を許します。
 - `CactusFlowHinge{at,jump}`：整数 `at` の右側で傾きを `jump` 増やします。
   `at` は非減少順（同じ値も可）、`jump` は非負。
-  費用は流量0で0に正規化します。
+  費用は流量 $0$ で $0$ に正規化する。初期傾き $s$ と折点 $(a_i,j_i)$ に対し、流量 $f$ の費用は $sf+\sum_i j_i(\max(0,f-a_i)-\max(0,-a_i))$。容量下限での費用を $0$ にするわけではない。
   最初と最後の傾きは ±2^30 の範囲に制限します。
 - 成功は `CactusFlowSolution{cost,flow}`。
   `cost` は符号付き128ビット、`flow` は入力順の符号付き64ビットです。
@@ -316,12 +315,11 @@ title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC
   `cycle_bounds` は閉路方向の共通流量の下限・上限を与える2辺のIDと正の差です。
   その2辺を削除すると得られるカットの供給和は、2辺の許容流量で実現できません。
 - 逆転した上下限、不正な傾き、自己ループ、カクタスでないグラフは例外です。
-  頂点数と辺数はそれぞれ `INT_MAX` 以下。
+  範囲外の端点は `std::out_of_range`。頂点数と辺数はそれぞれ `INT_MAX` 以下。空グラフは費用 $0$・空の流量列。
 
 各閉路の辺を1本除いた森で基準流量を求めます。残る自由度は閉路ごとの循環だけです。
 閉路ごとに容量の共通部分を取り、費用の傾きが負でなくなる最初の点を選びます。
-計算量は O(n+m+K+Σ K_b log(K_b+1))、領域は O(n+m+K) です。
-K は全折点数、K_b は閉路 b の折点数です。
+時間 $O(1+N+M+K+\sum_b K_b\log(K_b+1))$、領域 $O(1+N+M+K)$。$K$ は全折点数、$K_b$ は閉路 $b$ の折点数。橋の折点を含む全 $K$ 項は検査・費用計算に使い、ソートは閉路内の候補だけ。
 
 ```cpp
 #include <cassert>

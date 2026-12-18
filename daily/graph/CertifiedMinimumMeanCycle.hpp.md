@@ -215,8 +215,8 @@ data:
   isVerificationFile: false
   path: daily/graph/CertifiedMinimumMeanCycle.hpp
   requiredBy:
-  - tests/certified_minimum_mean_cycle.cpp
   - verify/custom/certified_minimum_mean_cycle.cpp
+  - tests/certified_minimum_mean_cycle.cpp
   timestamp: '2026-12-16 23:31:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -226,7 +226,7 @@ title: "\u6700\u5C0F\u5E73\u5747\u6709\u5411\u30B5\u30A4\u30AF\u30EB\u3068\u6700
   \u6027\u8A3C\u660E"
 ---
 
-有向閉路の「辺重みの合計 ÷ 辺数」の最小値を厳密に求めます。
+符号付き辺重みを持つ有向グラフに対し、閉路の辺重みの総和を辺数で割った値の最小値を厳密に求める。
 例えば、遷移を繰り返すときの定常的な平均コストを最小化したり、
 重みを一律シフトすると負閉路が生じる境界を求めたりできます。
 
@@ -249,9 +249,9 @@ title: "\u6700\u5C0F\u5E73\u5747\u6709\u5411\u30B5\u30A4\u30AF\u30EB\u3068\u6700
   `std::invalid_argument`、不正な端点は `std::out_of_range`。
   予算の既定値は `UINT64_MAX`。内部の重みが一様でない各強連結成分について
   `5*頂点数*内部辺数` を予算から差し引き、足りなければ
-  `std::length_error`（部分結果は返しません）。線形な処理・メモリの予算ではありません。
+  `std::length_error`（部分結果は返しません）。閉路のある成分すべてを調べるので、より良い平均の閉路が別成分で既に見つかっていても、重みが混在する成分は課金する。線形処理・メモリそのものの上限ではない。
 
-時間は $O(n+m+\sum_C n_Cm_C)$、追加メモリは $O(n+m)$。
+時間 $O(1+N+M+\sum_C N_CM_C)$、追加領域 $O(1+N+M)$。和は内部辺の重みが混在する強連結成分 $C$ に限り、$N_C,M_C$ はその成分の頂点数・内部辺数。
 閉路のない成分と全内部辺が同じ重みの成分は線形に処理する。予算を 0 にしても、これらの線形処理は許される。
 重みの異なる巨大な強連結成分では二次以上になり得ます。
 

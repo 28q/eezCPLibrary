@@ -125,14 +125,14 @@ title: "\u6DF7\u5408\u57FA\u6570\u306E Gray \u9806\u5217\u6319\u30FB\u9806\u4F4D
 
 - `MixedRadixGrayCode(radices)`: 基数列は uint64_t。ゼロ基数は std::invalid_argument。
   基数 1 の座標は常にゼロ。空の基数列には空タプル一つが対応する。
-- `cursor()`: 全ゼロのタプルから始まる。digits() が現在のタプル。
+- `cursor()`: 全ゼロのタプルから始まる。`digits()` は内部の現在タプルへの const 参照。各タプルを保存するには、`next()` 前にコピーする。
   next() は次へ進み、変化した 0-indexed 座標 index と before/after を返す。
-  完走後の next() は std::nullopt。
+  完走後の `next()` は `std::nullopt` で、最後のタプルを保持する。
 - `kth(k)` / `rank_of(digits)`: 0-indexed の反射 Gray 順の相互変換。
   不正なタプル・範囲外・uint64_t に収まらない順位なら std::nullopt。
-  総個数が uint64_t を超えても、表現できる順位の kth は使用できる。
+  総個数が `uint64_t` を超えても、表現できる順位の `kth` は使用できる。総個数がちょうど $2^{64}$ のとき、`size()` は空でも $0$ から $2^{64}-1$ の全順位を指定できる。
 - `size()`: 総個数が uint64_t に収まるなら返し、収まらなければ std::nullopt。
-  カーソルの列挙は総個数を必要としない。
+  カーソルの列挙は総個数を必要としない。`radices()` は構築に使った基数列への const 参照。
 
 座標 0 が最も速く変化する。遅い座標を増やすたびに、それより速い座標の走査順が反転する。
 

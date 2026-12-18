@@ -128,8 +128,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/BinaryQuadraticCut.hpp
   requiredBy:
-  - tests/binary_quadratic_cut.cpp
   - verify/custom/binary_quadratic_cut.cpp
+  - tests/binary_quadratic_cut.cpp
   timestamp: '2026-12-16 22:14:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -139,25 +139,23 @@ title: "0/1 \u4E8C\u6B21\u76EE\u7684\u95A2\u6570\u306E\u6700\u5C0F\u30AB\u30C3\u
   \u3068\u4E0B\u754C"
 ---
 
-# 0/1 二次目的関数の最小カットと下界
+## 問題
 
-変数を選ぶ費用と、2つを同時に選ぶ費用を最小化します。
-同時選択が割引だけなら最小カットで厳密に解けます。
-加算ペナルティも含むときは、下界と安全に固定できる変数を求めます。
+0/1 変数の選択費用とペアの同時選択費用が与えられる。二次目的関数の最小値、またはその下界と固定できる変数を求める。
 
 ## API
 
 - `BinaryQuadraticCut(unary,terms,constant=0)`：目的関数は
   定数 + Σaᵢxᵢ + Σbᵢⱼxᵢxⱼ。入力は符号付き64ビット。
-  順序違いの組や重複をまとめ、自己対は一次項に加えます。
+  組は `Term{u,v,coefficient}`、変数番号は 0-indexed で範囲外は `std::out_of_range`。順序違いの組や重複をまとめ、自己対は一次項に加える。
 - `vertex_count()`、`source()`、`sink()`、`arcs()` を使って最大流を解きます。
   容量と定数差 `offset()` は符号付き128ビットです。容量自体は非負です。
-  `lifted()` が偽なら n+2 頂点、真なら 2n+2 頂点です。
+  `lifted()` が偽なら $n+2$ 頂点（まとめた二次係数がすべて非正）、真なら $2n+2$ 頂点。
 - `decode(side,flow)`：各頂点の始点側を1、終点側を0とするマスクと、
   `arcs()` 順の流量を渡します。流量保存則とカット値との一致を確認し、
-  不正な証明は例外になります。
+  不正な証明は `std::invalid_argument`。流量は各容量の範囲内で、カットの始点は1、終点は0でなければならない。
 - 結果は `twice_lower_bound`（厳密な下界の2倍）と `labels`。
-  −1 は未確定です。任意の割当のうち確定したビットを上書きしても
+  `labels` の $-1$ は未確定、$0,1$ は固定できる値。下界は `twice_lower_bound` を2で割った有理数で、奇数なら半整数。任意の割当のうち確定したビットを上書きしても
   元の目的関数は悪化しません。全ビットを復元できたときは `exact_value` も返ります。
   一般の二次目的関数を厳密に最小化する機能ではありません。
 
