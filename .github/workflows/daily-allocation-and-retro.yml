@@ -1,0 +1,28 @@
+name: Daily allocators and editable histories
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/FirstFitIntervals.hpp'
+      - 'daily/data-structure/OfflineRangeMinGap.hpp'
+      - 'daily/data-structure/PersistentMeldableHeap.hpp'
+      - 'daily/data-structure/RetroactiveStack.hpp'
+      - 'daily/algorithm/MoOrder.hpp'
+      - 'tests/daily_allocation_and_retro.cpp'
+      - '.github/workflows/daily-allocation-and-retro.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test first fit, immutable meld and history edits
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_allocation_and_retro.cpp -o /tmp/daily-allocate
+          /tmp/daily-allocate

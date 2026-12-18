@@ -1,0 +1,42 @@
+name: Daily regions and alignment geometry
+on:
+  pull_request: &paths
+    paths:
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/SimplePolygon.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "daily/geometry/HalfPlanePolygon.hpp"
+      - "daily/geometry/MonotonePolygonIndex.hpp"
+      - "daily/geometry/PlanarRigidAlignment.hpp"
+      - "daily/geometry/LargestInscribedDisk.hpp"
+      - "docs/geometry/HalfPlanePolygon.md"
+      - "docs/geometry/MonotonePolygonIndex.md"
+      - "docs/geometry/PlanarRigidAlignment.md"
+      - "docs/geometry/LargestInscribedDisk.md"
+      - "tests/daily_regions_and_alignment.cpp"
+      - ".github/workflows/daily-regions-and-alignment.yml"
+  push: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile new headers independently and run brute oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          for h in HalfPlanePolygon MonotonePolygonIndex PlanarRigidAlignment LargestInscribedDisk; do
+            printf '#include "daily/geometry/%s.hpp"\nint main(){}\n' "$h" >/tmp/header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/header.cpp -o /tmp/header
+          done
+          "$CXX" "${flags[@]}" tests/daily_regions_and_alignment.cpp -o /tmp/daily-regions-and-alignment
+          /tmp/daily-regions-and-alignment

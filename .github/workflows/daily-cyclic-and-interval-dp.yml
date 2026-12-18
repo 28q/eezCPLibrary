@@ -1,0 +1,26 @@
+name: Daily cyclic and interval optimization
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-cyclic-and-interval-dp.yml'
+      - 'daily/dp/CircularCapacityPartition.hpp'
+      - 'daily/dp/MinDistinctWeightPartition.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/data-structure/LazySegmentTree.hpp'
+      - 'daily/optimization/IntervalPointQuotaCover.hpp'
+      - 'daily/optimization/MaximumSubarrayModulo.hpp'
+      - 'tests/daily_cyclic_and_interval_dp.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with independent exhaustive references
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_cyclic_and_interval_dp.cpp -o /tmp/cyclic-interval-dp
+          /tmp/cyclic-interval-dp
