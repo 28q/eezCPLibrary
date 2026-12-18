@@ -17140,5 +17140,383 @@
         "text": "。"
       }
     ]
+  },
+  "daily/math/PermutationKthRoot.hpp": {
+    "problem": "順列 p と非負整数 K が与えられる。q^K=p を満たす順列 q を求める。",
+    "statement": "順列 p と非負整数 K が与えられる。q^K=p を満たす順列 q を求める。",
+    "how": "同じ長さのサイクルを、K の素因数に基づく必要な個数ずつ交互配置する。",
+    "search_how": "一度の並べ替えを繰り返して指定の並べ替えを作りたいとき、その一度分を復元する。",
+    "tags": "permutation kth root square root cycle decomposition 順列 K乗根 平方根 サイクル 復元",
+    "cost": "固定 64 ビット幅で時間・領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "固定 64 ビット幅で時間・領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/BinomialValuationHistogram.hpp": {
+    "problem": "非負整数 n と素数 p が与えられる。0≤k≤n の二項係数 C(n,k) に含まれる p の指数ごとの個数を求める。",
+    "statement": "非負整数 n と素数 p が与えられる。0≤k≤n の二項係数 C(n,k) に含まれる p の指数ごとの個数を求める。",
+    "how": "Kummer の定理で付値を借りの回数に置き換え、p 進桁 DP で集計する。",
+    "search_how": "巨大な行番号について、奇数の二項係数や、p² では割り切れるが p³ では割り切れない係数を一度に数える。",
+    "tags": "Kummer binomial p-adic valuation histogram carry borrow digit DP 二項係数 p進付値 借り 付値分布",
+    "cost": "時間 O(D²)、領域 O(D)。素数判定は別。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(D²)",
+        "tex": "O(D^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(D)",
+        "tex": "O(D)"
+      },
+      {
+        "text": "。素数判定は別。"
+      }
+    ]
+  },
+  "daily/math/IntegerPartitionIndex.hpp": {
+    "problem": "合計 n と部分の上限が与えられる。整数分割の個数、辞書順の順位、指定順位の整数分割を求める。",
+    "statement": "合計 n と部分の上限が与えられる。整数分割の個数、辞書順の順位、指定順位の整数分割を求める。",
+    "how": "残りの合計と使える最大部分を状態にした DP を作り、次の部分を二分探索する。",
+    "search_how": "合計が固定された非増加列のうち、最大要素を制限したものを辞書順で飛び飛びに列挙する。",
+    "tags": "integer partition rank unrank restricted distinct lexicographic 分割 順位 復元 異なる部分",
+    "cost": "構築と領域 O((n+1)(M+1))、順位 O(L+1)、復元 O(1+L log(M+1))。",
+    "cost_parts": [
+      {
+        "text": "構築と領域 "
+      },
+      {
+        "text": "O((n+1)(M+1))",
+        "tex": "O((n+1)(M+1))"
+      },
+      {
+        "text": "、順位 "
+      },
+      {
+        "text": "O(L+1)",
+        "tex": "O(L+1)"
+      },
+      {
+        "text": "、復元 "
+      },
+      {
+        "text": "O(1+L log(M+1))",
+        "tex": "O(1+L\\log(M+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/DiscreteConvexMinimum.hpp": {
+    "problem": "閉整数区間 [L,R] と隣接差分が非減少な関数が与えられる。最小値をとる整数の範囲を求める。",
+    "statement": "閉整数区間 [L,R] と隣接差分が非減少な関数が与えられる。最小値をとる整数の範囲を求める。",
+    "how": "隣り合う二つの関数値を比較する二分探索で、平坦な最小区間の両端を求める。",
+    "search_how": "凸な整数費用を最小にする投入量を求める。最安になる投入量が複数あれば、その最小値と最大値を返す。",
+    "tags": "integer convex minimum unimodal binary search argmin plateau 離散凸 整数最小化 二分探索 平坦部",
+    "cost": "評価 O(log(R−L+2)) 回、追加領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "評価 "
+      },
+      {
+        "text": "O(log(R−L+2))",
+        "tex": "O(\\log(R-L+2))"
+      },
+      {
+        "text": " 回、追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicWeightedQuantile.hpp": {
+    "problem": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
+    "how": "重みを set_weight、add_weight、erase_weight で変更する。kth、median_interval、absolute_cost で照会する。",
+    "cost": "各変更・照会 O(W)、領域 O(D+1)",
+    "tags": "動的重み付き中央値 重み付き順位 分位点 L1距離 絶対値の和 絶対偏差 最小化 ABC127 F dynamic weighted quantile median absolute deviation cost unregistered keys",
+    "summary": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
+    "given": [
+      "符号付き 64 ビット座標と自然数重みの追加・削除・代入。"
+    ],
+    "find": [
+      "順位の座標、中央値の閉区間、指定座標での重み付き距離の和。"
+    ],
+    "constraints": [
+      "総重みは符号なし 64 ビット。費用は 128 ビット相当で正確に求める。W はビット幅、D は重みを持つ座標数。"
+    ],
+    "statement": "整数座標の重みを変更しながら、重み付き順位の座標、中央値の区間、絶対偏差の総和を求める。",
+    "cost_parts": [
+      {
+        "text": "各変更・照会 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "\\mathrm{O}(W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(D+1)",
+        "tex": "\\mathrm{O}(D+1)"
+      }
+    ]
+  },
+  "daily/geometry/ConvexTranslationContact.hpp": {
+    "problem": "2つの点集合の凸包に対して、一方を平行移動した後の接触状態と、接触境界に達するまでの最短の追加移動を求める。",
+    "statement": "2つの点集合の凸包に対して、一方を平行移動した後の接触状態と、接触境界に達するまでの最短の追加移動を求める。",
+    "how": "交差する移動ベクトルの領域をミンコフスキー差として作り、凸包の包含判定と境界の辺への射影を行う。",
+    "search_how": "2つの凸形状が離れているときは接するまでの移動、重なっているときは境界に達する押し出し距離を求める。",
+    "tags": "凸形状 平行移動 接触 衝突 貫入深度 押し出し ミンコフスキー差 convex translation collision configuration space penetration depth",
+    "cost": "構築 O(N log N)、位置判定 O(log(H+1))、最近点 O(H)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、位置判定 "
+      },
+      {
+        "text": "O(log(H+1))",
+        "tex": "O(\\log(H+1))"
+      },
+      {
+        "text": "、最近点 "
+      },
+      {
+        "text": "O(H)",
+        "tex": "O(H)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/BipartiteMinimumWeightEdgeCover.hpp": {
+    "problem": "重み付き二部多重グラフが与えられる。すべての頂点が少なくとも一つの選択辺に接するように辺を選び、総重みを最小にする。",
+    "statement": "重み付き二部多重グラフが与えられる。すべての頂点が少なくとも一つの選択辺に接するように辺を選び、総重みを最小にする。",
+    "how": "負重みの辺はすべて選び、残った頂点に必要な辺数の下限を最小費用循環で満たす。各入力辺の容量は 1。",
+    "search_how": "左右の各拠点が少なくとも一本の回線を持つよう、設置費用付きの回線候補から最小費用の組合せを求める。",
+    "tags": "二部辺被覆 最小重み辺カバー 全頂点被覆 下限制約 最小費用循環 minimum weighted bipartite edge cover min cost circulation",
+    "cost": "時間 O((N+1)(N+M+1)log(N+M+2))、領域 O(N+M+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)(N+M+1)log(N+M+2))",
+        "tex": "O((N+1)(N+M+1)\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/WeightedRegularSubsequence.hpp": {
+    "problem": "符号付きの位置重みを持つ列とオートマトンに対して、受理される部分列のうち位置重みの合計が最大のものを求める。",
+    "statement": "符号付きの位置重みを持つ列とオートマトンに対して、受理される部分列のうち位置重みの合計が最大のものを求める。",
+    "how": "位置とオートマトン状態で DP し、飛ばす場合と遷移して位置重みを加える場合を比較する。",
+    "search_how": "文字を削除して禁止語や禁止部分列を避ける最小コスト、または正規言語に適合する得点最大の部分列を求める。",
+    "tags": "オートマトン DFA 正規言語 重み付き部分列 削除 禁止パターン weighted accepted subsequence deletion CF1096D",
+    "cost": "時間 O((N+1)S+A)、復元なしの領域 O(S)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+1)S+A)",
+        "tex": "O((N+1)S+A)"
+      },
+      {
+        "text": "、復元なしの領域 "
+      },
+      {
+        "text": "O(S)",
+        "tex": "O(S)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DAGGrundyGame.hpp": {
+    "problem": "有向非巡回グラフと各駒の位置が与えられる。毎手一つの駒を有向辺に沿って動かし、動かせない側が負けるとき、勝敗と勝てる次の一手を求める。",
+    "statement": "有向非巡回グラフと各駒の位置が与えられる。毎手一つの駒を有向辺に沿って動かし、動かせない側が負けるとき、勝敗と勝てる次の一手を求める。",
+    "how": "各頂点の Grundy 数を遷移先に現れない最小の非負整数として逆トポロジカル順に求める。直和では XOR が 0 になる手を選ぶ。",
+    "search_how": "別々の状態にある複数の駒から一つを選んで動かすゲームで、相手を必敗状態へ移す駒と遷移を求める。",
+    "tags": "グランディ数 DAG ゲーム直和 必勝手 impartial game Sprague Grundy disjunctive sum nim sum mex winning move",
+    "cost": "構築・領域 O(N+M)、Grundy 数・指定の減少手 O(1)、直和の XOR・必勝手 O(K)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、Grundy 数・指定の減少手 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、直和の XOR・必勝手 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/SubtractionGameGrundy.hpp": {
+    "problem": "取り除ける石の個数集合と山の大きさが与えられる。最後に手を出せない側が負けるゲームの Grundy 数を求める。",
+    "statement": "取り除ける石の個数集合と山の大きさが与えられる。最後に手を出せない側が負けるゲームの Grundy 数を求める。",
+    "how": "mex で計算した数列について、将来を決める窓が一致した時点で周期を確定する。",
+    "search_how": "石取りゲームで、山が非常に大きくても、周期が見つかれば勝敗や複数の山の XOR を計算できる。",
+    "tags": "subtraction game Grundy mex periodic take away normal play nim 石取り ゲーム Grundy 数 周期",
+    "cost": "前処理 O(K log(K+1)+BK+CM)、領域 O(B+K)、照会 O(1)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(K log(K+1)+BK+CM)",
+        "tex": "O(K\\log(K+1)+BK+CM)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(B+K)",
+        "tex": "O(B+K)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/convolution/KrawtchoukTransform.hpp": {
+    "problem": "ビット数 d と、1 の個数だけに依存する関数の値が与えられる。Walsh 変換の値を周波数マスクの重みごとに求める。",
+    "statement": "ビット数 d と、1 の個数だけに依存する関数の値が与えられる。Walsh 変換の値を周波数マスクの重みごとに求める。",
+    "how": "重み別の Walsh 核を、Krawtchouk 多項式の行を逐次更新して計算する。",
+    "search_how": "全ビットマスクを確保せず、一定の Hamming 重みを持つ集合のパリティ分布を求める。",
+    "tags": "Krawtchouk radial Walsh Hamming weight sphere transform ハミング重み Walsh変換 圧縮 パリティ",
+    "cost": "時間 O((d+1)²)、領域 O(d+1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((d+1)²)",
+        "tex": "O((d+1)^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(d+1)",
+        "tex": "O(d+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/SymmetricInertia.hpp": {
+    "problem": "順序体上の対称行列 A が与えられる。合同対角化したときの正・負・零の項数と、それぞれの方向を求める。",
+    "statement": "順序体上の対称行列 A が与えられる。合同対角化したときの正・負・零の項数と、それぞれの方向を求める。",
+    "how": "非零対角ピボットによる合同変形で対角化し、すべての対角が零なら非零な非対角項からピボットを作る。",
+    "search_how": "二次形式の正定値性や不定性を厳密に調べ、符号を示す具体的なベクトルを得る。",
+    "tags": "symmetric inertia Sylvester law congruence quadratic form indefinite positive semidefinite 慣性 合同変形 二次形式",
+    "cost": "時間 O(n³)、領域 O(n²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n³)",
+        "tex": "O(n^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/AbsorbingMarkovChain.hpp": {
+    "problem": "重み付き遷移と停止状態の集合が与えられる。各状態から停止集合へ到達する確率と、到達する条件での平均ステップ数を求める。",
+    "statement": "重み付き遷移と停止状態の集合が与えられる。各状態から停止集合へ到達する確率と、到達する条件での平均ステップ数を求める。",
+    "how": "到達可能な状態だけで基本行列の方程式を解き、到達確率と一次モーメントに同じ分解を使う。",
+    "search_how": "失敗状態に落ちる可能性のあるランダム歩行で、成功確率と成功した試行だけの平均時間を求める。",
+    "tags": "absorbing Markov chain hitting probability conditional hitting time recurrence expected steps マルコフ連鎖 吸収確率 条件付き期待値",
+    "cost": "時間 O(N+E+A³)、領域 O(N+E+A²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+E+A³)",
+        "tex": "O(N+E+A^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+E+A²)",
+        "tex": "O(N+E+A^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
