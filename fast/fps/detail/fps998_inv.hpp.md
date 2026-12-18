@@ -71,9 +71,9 @@ data:
   isVerificationFile: false
   path: fast/fps/detail/fps998_inv.hpp
   requiredBy:
+  - fast/fps/fps998.hpp
   - fps/detail/fps998_inv.hpp
   - fps/fps998.hpp
-  - fast/fps/fps998.hpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

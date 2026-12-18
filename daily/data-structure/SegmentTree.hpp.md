@@ -124,15 +124,15 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
-  - daily/data-structure/DualSegmentTree.hpp
   - daily/data-structure/LazySegmentTree.hpp
+  - daily/data-structure/DualSegmentTree.hpp
   - tests/daily_standard_structures.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SegmentTree.hpp
 layout: document
 title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\

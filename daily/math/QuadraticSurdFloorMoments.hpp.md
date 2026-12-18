@@ -133,10 +133,10 @@ data:
   path: daily/math/QuadraticSurdFloorMoments.hpp
   requiredBy:
   - daily/geometry/ConvexSurdLatticeIndex.hpp
-  - tests/quadratic_surd_floor_moments.cpp
-  - tests/convex_surd_lattice_index.cpp
   - verify/custom/quadratic_surd_floor_moments.cpp
   - verify/custom/convex_surd_lattice_index.cpp
+  - tests/quadratic_surd_floor_moments.cpp
+  - tests/convex_surd_lattice_index.cpp
   timestamp: '2026-12-16 04:03:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

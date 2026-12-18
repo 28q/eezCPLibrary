@@ -259,6 +259,10 @@ data:
       title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\
         \u6700\u5C0F\u5206\u89E3"
     - icon: ':warning:'
+      path: daily/graph/FunctionalGraph.hpp
+      title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9589\u8DEF\u5206\u89E3\u30FB\u30B8\
+        \u30E3\u30F3\u30D7\u30FB\u8DDD\u96E2"
+    - icon: ':warning:'
       path: daily/graph/FunctionalGraphFold.hpp
       title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u30B8\u30E3\u30F3\u30D7\u30FB\u9806\
         \u5E8F\u4ED8\u304D\u96C6\u7D04\u30FB\u5230\u9054\u5468\u671F"
@@ -294,12 +298,23 @@ data:
       title: "\u5358\u4E00\u8FBA\u306E\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\u5F8C\
         \u306E\u6700\u77ED\u8DDD\u96E2 (ReplacementPaths)"
     - icon: ':heavy_check_mark:'
+      path: daily/graph/ShortestPath.hpp
+      title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
+        Dijkstra"
+    - icon: ':heavy_check_mark:'
       path: daily/graph/SpanningForestSensitivity.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
     - icon: ':heavy_check_mark:'
       path: daily/graph/SteinerIndex.hpp
       title: "\u6839\u3068\u7AEF\u70B9\u96C6\u5408\u3092\u9078\u3079\u308B\u6709\u5411\
         \u30B7\u30E5\u30BF\u30A4\u30CA\u30FC\u6728"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/StronglyConnectedComponents.hpp
+      title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/TopologicalSort.hpp
+      title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
+        \u8DEF"
     - icon: ':heavy_check_mark:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
@@ -340,6 +355,10 @@ data:
         \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
   - name: daily/logic
     pages:
+    - icon: ':heavy_check_mark:'
+      path: daily/logic/TwoSat.hpp
+      title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
+        \u5FA9\u5143"
     - icon: ':warning:'
       path: daily/logic/twosat_assumptions.hpp
       title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
@@ -1055,6 +1074,9 @@ data:
     - icon: ':warning:'
       path: tests/daily.cpp
       title: tests/daily.cpp
+    - icon: ':warning:'
+      path: tests/daily_directed_core.cpp
+      title: tests/daily_directed_core.cpp
     - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
@@ -1836,6 +1858,9 @@ data:
       path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
     - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
       title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
     - icon: ':heavy_check_mark:'
@@ -1892,6 +1917,12 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
       title: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
@@ -2042,6 +2073,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
       title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+      title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - name: verify/verify-yosupo-string
     pages:
     - icon: ':heavy_check_mark:'

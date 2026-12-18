@@ -1,0 +1,125 @@
+---
+data:
+  _extendedDependsOn: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/logic/TwoSat.hpp
+    title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
+      \u5FA9\u5143"
+  - icon: ':warning:'
+    path: daily/logic/twosat_assumptions.hpp
+    title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
+  - icon: ':warning:'
+    path: tests/daily_directed_core.cpp
+    title: tests/daily_directed_core.cpp
+  - icon: ':warning:'
+    path: tests/twosat_assumptions.cpp
+    title: tests/twosat_assumptions.cpp
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+    title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links:
+    - https://github.com/28q/eezCPLibrary
+  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
+    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
+    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
+    \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
+    \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
+    \ groups[id[v]].push_back(v);\n    std::vector<int> last(k, -1);\n    for (int\
+    \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
+    \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
+    \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
+    }\n} // namespace eez::daily\n"
+  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge between\
+    \ distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\ninline\
+    \ SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int n =\
+    \ static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n   \
+    \ for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n   \
+    \ std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char> seen(n);\n\
+    \    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s])\
+    \ {\n        seen[s] = 1; stack.push_back(s);\n        while (!stack.empty())\
+    \ {\n            int v = stack.back();\n            if (next[v] == g[v].size())\
+    \ { order.push_back(v); stack.pop_back(); }\n            else if (int u = g[v][next[v]++];\
+    \ !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n            }\n\
+    \        }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n\
+    \    for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
+    \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
+    \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
+    \ groups[id[v]].push_back(v);\n    std::vector<int> last(k, -1);\n    for (int\
+    \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
+    \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
+    \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
+    }\n} // namespace eez::daily\n"
+  dependsOn: []
+  isVerificationFile: false
+  path: daily/graph/StronglyConnectedComponents.hpp
+  requiredBy:
+  - daily/logic/twosat_assumptions.hpp
+  - daily/logic/TwoSat.hpp
+  - tests/twosat_assumptions.cpp
+  - tests/daily_directed_core.cpp
+  timestamp: '2026-12-18 18:23:49+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+  - verify/verify-yosupo-graph/yosupo-scc.test.cpp
+documentation_of: daily/graph/StronglyConnectedComponents.hpp
+layout: document
+title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
+---
+
+## API
+
+- `scc_ids(g)`：`{count, id}`。2 頂点の番号が等しいとき、かつそのときに限り互いに到達できる。
+- `strongly_connected_components(g)`：`{id, groups, dag}`。成分番号を昇順に走査すれば、そのまま縮約 DAG 上で DP できる。
+- `groups[c]` は頂点番号順。`dag[c]` の順序は未規定だが、同じ行に同じ隣接成分は現れない。
+
+## 計算量
+
+時間・領域 $\mathrm{O}(N+M)$。
+
+頂点数を $N$、辺数を $M$ とする。2 回の DFS は反復的に実行する。
+
+```cpp
+#include "daily/graph/StronglyConnectedComponents.hpp"
+#include <cassert>
+using namespace eez::daily;
+int main() {
+    auto s = strongly_connected_components({ {1}, {0, 2, 2}, {} });
+    assert(s.id[0] == s.id[1] && s.id[1] < s.id[2]);
+    assert(s.dag[s.id[0]].size() == 1);
+}
+```

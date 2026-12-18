@@ -83,11 +83,11 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
+  - data-structure/UnionFind.hpp
   - daily/graph/KruskalForest.hpp
   - tests/daily.cpp
-  - tests/standard_trees_undirected.cpp
   - tests/daily_standard_structures.cpp
-  - data-structure/UnionFind.hpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

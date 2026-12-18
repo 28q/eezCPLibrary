@@ -180,8 +180,8 @@ data:
   timestamp: '2026-12-16 02:51:09+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
   - verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
+  - verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
 documentation_of: fast/fps/CompositionPlan.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\u30FB\

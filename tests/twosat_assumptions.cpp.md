@@ -1,6 +1,9 @@
 ---
 data:
   _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/StronglyConnectedComponents.hpp
+    title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'
     path: daily/logic/twosat_assumptions.hpp
     title: "\u4EEE\u5B9A\u4ED8\u304D 2-SAT \u306E\u4E00\u62EC\u5224\u5B9A"
@@ -12,11 +15,38 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/logic/twosat_assumptions.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n// A fixed 2-CNF queried with independent\
-    \ lists of literals required to be true.\n// Literal 2*v means !x[v], 2*v+1 means\
-    \ x[v]. Negation toggles the low bit.\nclass TwoSatAssumptions {\n    std::vector<int>\
+    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
+    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
+    #include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
+    \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
+    \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
+    \ groups[id[v]].push_back(v);\n    std::vector<int> last(k, -1);\n    for (int\
+    \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
+    \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
+    \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
+    }\n} // namespace eez::daily\n#line 6 \"daily/logic/twosat_assumptions.hpp\"\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#line 11 \"daily/logic/twosat_assumptions.hpp\"\
+    \n\nnamespace eez::daily {\n// A fixed 2-CNF queried with independent lists of\
+    \ literals required to be true.\n// Literal 2*v means !x[v], 2*v+1 means x[v].\
+    \ Negation toggles the low bit.\nclass TwoSatAssumptions {\n    std::vector<int>\
     \ component_;\n    std::vector<std::vector<int>> dag_;\n    bool consistent_ =\
     \ true;\n\n    void check(int lit) const {\n        if (lit < 0 || static_cast<std::size_t>(lit)\
     \ >= component_.size())\n            throw std::out_of_range(\"literal index\"\
@@ -28,50 +58,32 @@ data:
     \ int>>& clauses) {\n        if (variables < 0 || variables > std::numeric_limits<int>::max()\
     \ / 2)\n            throw std::invalid_argument(\"invalid variable count\");\n\
     \        const int n = 2 * variables;\n        component_.assign(n, -1);\n   \
-    \     std::vector<std::vector<int>> g(n), reverse(n);\n        auto edge = [&](int\
-    \ x, int y) {\n            g[x].push_back(y);\n            reverse[y].push_back(x);\n\
-    \        };\n        for (auto [a, b] : clauses) {\n            check(a);\n  \
-    \          check(b);\n            edge(a ^ 1, b);\n            edge(b ^ 1, a);\n\
-    \        }\n\n        // Iterative Kosaraju; SCC IDs increase along edges of the\
-    \ condensation.\n        std::vector<int> order;\n        order.reserve(n);\n\
-    \        std::vector<unsigned char> seen(n);\n        std::vector<std::pair<int,\
-    \ std::size_t>> dfs;\n        for (int i = 0; i < n; ++i) if (!seen[i]) {\n  \
-    \          seen[i] = 1;\n            dfs.emplace_back(i, 0);\n            while\
-    \ (!dfs.empty()) {\n                auto& [v, next] = dfs.back();\n          \
-    \      if (next == g[v].size()) {\n                    order.push_back(v);\n \
-    \                   dfs.pop_back();\n                } else {\n              \
-    \      const int u = g[v][next++];\n                    if (!seen[u]) {\n    \
-    \                    seen[u] = 1;\n                        dfs.emplace_back(u,\
-    \ 0);\n                    }\n                }\n            }\n        }\n\n\
-    \        int c = 0;\n        std::vector<int> stack;\n        for (auto it = order.rbegin();\
-    \ it != order.rend(); ++it) if (component_[*it] < 0) {\n            component_[*it]\
-    \ = c;\n            stack.push_back(*it);\n            while (!stack.empty())\
-    \ {\n                const int v = stack.back();\n                stack.pop_back();\n\
-    \                for (int u : reverse[v]) if (component_[u] < 0) {\n         \
-    \           component_[u] = c;\n                    stack.push_back(u);\n    \
-    \            }\n            }\n            ++c;\n        }\n\n        for (int\
-    \ i = 0; i < n; i += 2) if (component_[i] == component_[i+1]) {\n            consistent_\
-    \ = false;\n            return;\n        }\n        dag_.resize(c);\n        for\
-    \ (int v = 0; v < n; ++v) for (int u : g[v])\n            if (component_[v] !=\
-    \ component_[u])\n                dag_[component_[v]].push_back(component_[u]);\n\
-    \    }\n\n    bool consistent() const { return consistent_; }\n\n    std::vector<bool>\
-    \ satisfiable(const std::vector<std::vector<int>>& assumptions) const {\n    \
-    \    for (const auto& q : assumptions) for (int lit : q) check(lit);\n       \
-    \ std::vector<bool> answer(assumptions.size(), false);\n        if (!consistent_\
-    \ || assumptions.empty()) return answer;\n\n        std::vector<std::uint64_t>\
-    \ mask(dag_.size());\n        for (std::size_t begin = 0; begin < assumptions.size();)\
-    \ {\n            const std::size_t count = std::min<std::size_t>(64, assumptions.size()\
-    \ - begin);\n            std::fill(mask.begin(), mask.end(), 0);\n           \
-    \ for (std::size_t b = 0; b < count; ++b)\n                for (int lit : assumptions[begin+b])\
-    \ mask[component_[lit]] |= std::uint64_t(1) << b;\n\n            for (std::size_t\
-    \ c = 0; c < dag_.size(); ++c) if (mask[c])\n                for (int d : dag_[c])\
-    \ mask[d] |= mask[c];\n            std::uint64_t bad = 0;\n            for (std::size_t\
-    \ i = 0; i < component_.size(); i += 2)\n                bad |= mask[component_[i]]\
-    \ & mask[component_[i+1]];\n            for (std::size_t b = 0; b < count; ++b)\
-    \ answer[begin+b] = !((bad >> b) & 1);\n            begin += count;\n        }\n\
-    \        return answer;\n    }\n};\n} // namespace eez::daily\n#line 2 \"tests/twosat_assumptions.cpp\"\
-    \n#include <cassert>\n#include <random>\n\nusing eez::daily::TwoSatAssumptions;\n\
-    using Clauses = std::vector<std::pair<int, int>>;\nusing Queries = std::vector<std::vector<int>>;\n\
+    \     std::vector<std::vector<int>> g(n);\n        for (auto [a, b] : clauses)\
+    \ {\n            check(a); check(b);\n            g[a ^ 1].push_back(b);\n   \
+    \         g[b ^ 1].push_back(a);\n        }\n        auto [c, ids] = scc_ids(g);\n\
+    \        component_ = std::move(ids);\n\n        for (int i = 0; i < n; i += 2)\
+    \ if (component_[i] == component_[i+1]) {\n            consistent_ = false;\n\
+    \            return;\n        }\n        dag_.resize(c);\n        for (int v =\
+    \ 0; v < n; ++v) for (int u : g[v])\n            if (component_[v] != component_[u])\n\
+    \                dag_[component_[v]].push_back(component_[u]);\n    }\n\n    bool\
+    \ consistent() const { return consistent_; }\n\n    std::vector<bool> satisfiable(const\
+    \ std::vector<std::vector<int>>& assumptions) const {\n        for (const auto&\
+    \ q : assumptions) for (int lit : q) check(lit);\n        std::vector<bool> answer(assumptions.size(),\
+    \ false);\n        if (!consistent_ || assumptions.empty()) return answer;\n\n\
+    \        std::vector<std::uint64_t> mask(dag_.size());\n        for (std::size_t\
+    \ begin = 0; begin < assumptions.size();) {\n            const std::size_t count\
+    \ = std::min<std::size_t>(64, assumptions.size() - begin);\n            std::fill(mask.begin(),\
+    \ mask.end(), 0);\n            for (std::size_t b = 0; b < count; ++b)\n     \
+    \           for (int lit : assumptions[begin+b]) mask[component_[lit]] |= std::uint64_t(1)\
+    \ << b;\n\n            for (std::size_t c = 0; c < dag_.size(); ++c) if (mask[c])\n\
+    \                for (int d : dag_[c]) mask[d] |= mask[c];\n            std::uint64_t\
+    \ bad = 0;\n            for (std::size_t i = 0; i < component_.size(); i += 2)\n\
+    \                bad |= mask[component_[i]] & mask[component_[i+1]];\n       \
+    \     for (std::size_t b = 0; b < count; ++b) answer[begin+b] = !((bad >> b) &\
+    \ 1);\n            begin += count;\n        }\n        return answer;\n    }\n\
+    };\n} // namespace eez::daily\n#line 2 \"tests/twosat_assumptions.cpp\"\n#include\
+    \ <cassert>\n#include <random>\n\nusing eez::daily::TwoSatAssumptions;\nusing\
+    \ Clauses = std::vector<std::pair<int, int>>;\nusing Queries = std::vector<std::vector<int>>;\n\
     \nvoid compare(int n, const Clauses& clauses, const Queries& queries) {\n    auto\
     \ truth = [](int lit, int mask) { return ((mask >> (lit / 2)) & 1) == (lit & 1);\
     \ };\n    std::vector<int> models;\n    for (int mask = 0; mask < (1 << n); ++mask)\
@@ -157,10 +169,11 @@ data:
     \ {}\n}\n"
   dependsOn:
   - daily/logic/twosat_assumptions.hpp
+  - daily/graph/StronglyConnectedComponents.hpp
   isVerificationFile: false
   path: tests/twosat_assumptions.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:47:50+09:00'
+  timestamp: '2026-12-18 18:23:49+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/twosat_assumptions.cpp

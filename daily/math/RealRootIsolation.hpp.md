@@ -200,8 +200,8 @@ data:
   isVerificationFile: false
   path: daily/math/RealRootIsolation.hpp
   requiredBy:
-  - tests/real_root_isolation.cpp
   - verify/custom/real_root_isolation.cpp
+  - tests/real_root_isolation.cpp
   timestamp: '2026-12-16 04:30:40+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

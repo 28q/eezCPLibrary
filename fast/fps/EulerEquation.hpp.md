@@ -183,8 +183,8 @@ data:
   timestamp: '2026-12-16 22:08:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
   - verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
+  - verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
 documentation_of: fast/fps/EulerEquation.hpp
 layout: document
 title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"

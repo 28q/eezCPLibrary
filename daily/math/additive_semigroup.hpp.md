@@ -94,8 +94,8 @@ data:
   isVerificationFile: false
   path: daily/math/additive_semigroup.hpp
   requiredBy:
-  - tests/additive_semigroup.cpp
   - tests/additive_semigroup_luogu_p2371.cpp
+  - tests/additive_semigroup.cpp
   timestamp: '2026-12-15 22:15:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
