@@ -1,0 +1,25 @@
+name: Daily keyed versions and interval priorities
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/PersistentRadixMap.hpp'
+      - 'daily/data-structure/StaticIntervalStabbingIndex.hpp'
+      - 'tests/daily_key_versions_and_stabbing.cpp'
+      - '.github/workflows/daily-key-versions-and-stabbing.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check branching maps and ranked interval snapshots
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_key_versions_and_stabbing.cpp -o /tmp/daily-key-versions
+          /tmp/daily-key-versions

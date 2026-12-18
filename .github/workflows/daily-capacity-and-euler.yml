@@ -1,0 +1,40 @@
+name: Daily capacity and Euler counts
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/CapacitatedStableMatching.hpp'
+      - 'daily/graph/DirectedEulerCircuitCount.hpp'
+      - 'daily/graph/arborescence_weights.hpp'
+      - 'daily/math/maximal_minors.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'docs/graph/CapacitatedStableMatching.md'
+      - 'docs/graph/DirectedEulerCircuitCount.md'
+      - 'verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp'
+      - 'tests/daily_capacity_and_euler.cpp'
+      - '.github/workflows/daily-capacity-and-euler.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_capacity_and_euler.cpp -o /tmp/graph-test
+          /tmp/graph-test
+          for name in CapacitatedStableMatching DirectedEulerCircuitCount; do
+            printf '#include "daily/graph/%s.hpp"\n' "$name" | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+            sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' "docs/graph/$name.md" >/tmp/graph-ex.cpp
+            $CXX $FLAGS -I. /tmp/graph-ex.cpp -o /tmp/graph-ex
+            /tmp/graph-ex
+          done
+          $CXX $FLAGS verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp -o /tmp/mgraph2-euler
+          printf '1 3\n0 0\n0 0\n0 0\n' | /tmp/mgraph2-euler | grep -qx 2

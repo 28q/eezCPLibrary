@@ -1,0 +1,26 @@
+name: Daily pair-sum ranks and dynamic GCD statistics
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SortedPairSumIndex.hpp'
+      - 'daily/algorithm/detail/SignedPrefixSum.hpp'
+      - 'daily/data-structure/DynamicGcdSubarrays.hpp'
+      - 'tests/daily_pair_ranks_and_dynamic_gcd.cpp'
+      - '.github/workflows/daily-pair-ranks-and-dynamic-gcd.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check ordered sums and temporal subarray GCDs
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_pair_ranks_and_dynamic_gcd.cpp -o /tmp/daily-pair-gcd
+          /tmp/daily-pair-gcd

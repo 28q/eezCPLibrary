@@ -15269,5 +15269,484 @@
         "text": "。"
       }
     ]
+  },
+  "daily/algorithm/SortedPairSumIndex.hpp": {
+    "problem": "二列から一つずつ選ぶ全ての和について、閾値以下の組数や小さい方から指定順位の和・添字を求める。",
+    "how": "count_at_most、count_between で組数を取得する。kth、kth_pair は和の二分探索を行う。",
+    "cost": "組数 O(N+M)、順位 O((W+1)(N+M))",
+    "tags": "A_i+B_j kth k番目の組の和 二配列から一つずつ 組の和がx以下 値域内の組数 pair sum rank sorted matrix sum kth pair multiplicity two pointers",
+    "summary": "二列から一つずつ選ぶ全ての和について、閾値以下の組数や小さい方から指定順位の和・添字を求める。",
+    "given": [
+      "二つの列。各組は一方ずつから値を選ぶ。"
+    ],
+    "find": [
+      "和が指定範囲の組数、または小さい順の和と添字。"
+    ],
+    "constraints": [
+      "同じ和でも添字が違えば別に数える。和は int64_t に収める。W は和の二分探索回数。"
+    ],
+    "statement": "二列から一つずつ選ぶ全ての和について、閾値以下の組数や小さい方から指定順位の和・添字を求める。",
+    "cost_parts": [
+      {
+        "text": "組数 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "\\mathrm{O}(N+M)"
+      },
+      {
+        "text": "、順位 "
+      },
+      {
+        "text": "O((W+1)(N+M))",
+        "tex": "\\mathrm{O}((W+1)(N+M))"
+      }
+    ]
+  },
+  "daily/data-structure/DynamicGcdSubarrays.hpp": {
+    "problem": "点代入と区間照会に対して、指定区間に内包される GCD が目標値の部分配列の個数と最長長を求める。",
+    "how": "目標値を固定して構築し、set で更新する。query(l,r) が部分配列の個数と最長長を答える。",
+    "cost": "各更新・照会 O((W+1)² log(N+1)) 回の GCD 計算・加算",
+    "tags": "動的部分配列GCD GCDが1の部分配列 互いに素な区間 GCDが指定値の個数 点代入 最長長 dynamic subarray gcd counts longest point update compressed gcd segment tree",
+    "summary": "点代入と区間照会に対して、指定区間に内包される GCD が目標値の部分配列の個数と最長長を求める。",
+    "given": [
+      "非負整数列と固定の目標 GCD、点代入と区間。"
+    ],
+    "find": [
+      "範囲内にある目標 GCD の部分配列の個数と最長長。"
+    ],
+    "constraints": [
+      "GCD 0 は全要素が 0 の部分配列。W はビット幅。"
+    ],
+    "statement": "点代入と区間照会に対して、指定区間に内包される GCD が目標値の部分配列の個数と最長長を求める。",
+    "cost_parts": [
+      {
+        "text": "各更新・照会 "
+      },
+      {
+        "text": "O((W+1)² log(N+1))",
+        "tex": "\\mathrm{O}((W+1)^2\\log(N+1))"
+      },
+      {
+        "text": " 回の GCD 計算・加算"
+      }
+    ]
+  },
+  "daily/data-structure/PersistentRadixMap.hpp": {
+    "problem": "未登録の整数キーへの値の代入・削除を過去の版にも行い、各版の検索や版間の差分を求める。",
+    "how": "set・erase は新しい版を返す。get、kth、order_of_key でキーを照会し、differences で差分を列挙する。",
+    "cost": "各更新・検索 O(W)、差分は共有ノードを飛ばし最悪 O(N+M)",
+    "tags": "永続連想配列 永続辞書 事前圧縮なし 巻き戻し マップのスナップショット 差分 順位 persistent associative array keyed versions compressed Patricia radix map diff",
+    "summary": "未登録の整数キーへの値の代入・削除を過去の版にも行い、各版の検索や版間の差分を求める。",
+    "given": [
+      "符号なし整数キーと値の組、版を指定した代入や削除。"
+    ],
+    "find": [
+      "各版の値、キーの順位、または二版で値が異なるキー列。"
+    ],
+    "constraints": [
+      "キーは64ビット以下。ノードを共有し、最後のアリーナハンドルまでは割当を解放しない。"
+    ],
+    "statement": "未登録の整数キーへの値の代入・削除を過去の版にも行い、各版の検索や版間の差分を求める。",
+    "cost_parts": [
+      {
+        "text": "各更新・検索 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "\\mathrm{O}(W)"
+      },
+      {
+        "text": "、差分は共有ノードを飛ばし最悪 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "\\mathrm{O}(N+M)"
+      }
+    ]
+  },
+  "daily/data-structure/StaticIntervalStabbingIndex.hpp": {
+    "problem": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
+    "how": "count、count_better、kth、active_rank を使う。端点で切り替わる永続セグ木で照会点の状態を再現する。",
+    "cost": "構築 O(N log(N+1))、照会 O(1+log(N+1))",
+    "tags": "点を覆う区間 区間を突く 点包含 区間の優先順位 最大重みの区間 active interval interval stabbing ranked stabbing priority kth persistent sweep",
+    "summary": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
+    "given": [
+      "半開区間と優先度の固定リスト、照会する座標。"
+    ],
+    "find": [
+      "その点を含む区間の順位、または区間の個数。"
+    ],
+    "constraints": [
+      "優先度同値は入力番号で決める。座標・優先度は比較順で扱う。"
+    ],
+    "statement": "区間と優先度に対して、指定点を含む区間の個数や優先度順位の区間番号を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "\\mathrm{O}(N\\log(N+1))"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1+log(N+1))",
+        "tex": "\\mathrm{O}(1+\\log(N+1))"
+      }
+    ]
+  },
+  "daily/graph/CapacitatedStableMatching.hpp": {
+    "problem": "応募者と受入先の希望順位、および各受入先の定員が与えられる。互いに現在より有利な組を作れる応募者と受入先が残らない割当を求める。",
+    "statement": "応募者と受入先の希望順位、および各受入先の定員が与えられる。互いに現在より有利な組を作れる応募者と受入先が残らない割当を求める。",
+    "how": "応募者が希望順に申し込み、各受入先が定員まで好み順に仮採用する。定員に達したら最も順位が低い仮採用者と比較する。",
+    "search_how": "研究室の定員と教員・学生の希望順位に従い、学生にとって最も有利な安定配属を決める。",
+    "tags": "定員付き安定マッチング 配属 研修医 大学割当 hospital residents deferred acceptance many-to-one stable matching",
+    "cost": "時間 O(N+Plog(N+2))、領域 O(N+P)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+Plog(N+2))",
+        "tex": "O(N+P\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+P)",
+        "tex": "O(N+P)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DirectedEulerCircuitCount.hpp": {
+    "problem": "各辺を入力 ID で区別する有向グラフが与えられる。すべての辺を一度ずつ使う閉路を、巡回シフトを同一視して数える。",
+    "statement": "各辺を入力 ID で区別する有向グラフが与えられる。すべての辺を一度ずつ使う閉路を、巡回シフトを同一視して数える。",
+    "how": "オイラー閉路の存在を検査して、BEST 定理で最後に使う出辺の木と、それ以外の出辺の順序を数える。",
+    "search_how": "平行辺や自己ループを持つ有向多重グラフで、出発辺を固定したオイラー閉路の通り数を素数で割った余りを求める。",
+    "tags": "オイラー閉路数 全辺巡回 最終退出木 有向全域木 BEST theorem directed Eulerian circuit count",
+    "cost": "時間 O(N+M+K^3)、領域 O(N+M+K^2)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M+K^3)",
+        "tex": "O(N+M+K^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+K^2)",
+        "tex": "O(N+M+K^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DAGTransitiveReduction.hpp": {
+    "problem": "有向非巡回グラフが与えられる。頂点間の到達可能性を変えずに残す最小の辺集合を求める。",
+    "statement": "有向非巡回グラフが与えられる。頂点間の到達可能性を変えずに残す最小の辺集合を求める。",
+    "how": "終点をトポロジカル順に見て、すでに検討した出辺を通って到達可能ならその出辺を除く。到達状況を 64 終点ずつまとめて伝播する。",
+    "search_how": "作業間の依存関係から、他の作業を経由すれば分かる冗長な先行制約を取り除く。",
+    "tags": "DAG 推移簡約 冗長辺 依存関係 到達可能性 Hasse diagram transitive reduction redundant dependencies",
+    "cost": "時間 O((N+M)(1+lceil K/64rceil)+Mlog(M+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+M)(1+lceil K/64rceil)+Mlog(M+2))",
+        "tex": "O((N+M)(1+\\lceil K/64\\rceil)+M\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/ScheduledEarliestArrival.hpp": {
+    "problem": "出発・到着時刻が固定された便、開始地点、開始時刻が与えられる。各地点への最早到着時刻と、その便の列を求める。",
+    "statement": "出発・到着時刻が固定された便、開始地点、開始時刻が与えられる。各地点への最早到着時刻と、その便の列を求める。",
+    "how": "同じ向きの停留所の組ごとに出発時刻でソートし、各接尾区間から最も早く着く便を取得する。早く着くほど後の選択肢が減らないので Dijkstra 法で到着が確定する。",
+    "search_how": "駅で待つことができるとき、先に出る普通列車より後発の快速が早く着く場合も含めて、最短の乗継を求める。",
+    "tags": "時刻表 最早到着 待ち時間 乗換 FIFO ダイクストラ 便 timetable earliest arrival scheduled trips temporal shortest path",
+    "cost": "構築 O(N+Mlog(M+2))、検索 O(N+Plog(M+2))、領域 O(N+M)、経路復元 O(L)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+Mlog(M+2))",
+        "tex": "O(N+M\\log(M+2))"
+      },
+      {
+        "text": "、検索 "
+      },
+      {
+        "text": "O(N+Plog(M+2))",
+        "tex": "O(N+P\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、経路復元 "
+      },
+      {
+        "text": "O(L)",
+        "tex": "O(L)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/SmallTerminalTJoin.hpp": {
+    "problem": "非負重み付き無向グラフと頂点集合 $T$ が与えられる。次数が奇数になる頂点集合がちょうど $T$ である辺部分集合の最小重みを求める。",
+    "statement": "非負重み付き無向グラフと頂点集合 $T$ が与えられる。次数が奇数になる頂点集合がちょうど $T$ である辺部分集合の最小重みを求める。",
+    "how": "端点間の最短距離で完全ペアリングを最小化し、各最短路に含まれる辺の対称差を取る。任意の T-join は端点ペア間の道と閉路に分解できるため、非負重みではこれで最適になる。",
+    "search_how": "奇数次数の頂点を少数だけ指定して、必要な接続辺を最小費用で選ぶ。無向の中国人郵便配達問題で、追加で通る辺を求めるときにも使える。",
+    "tags": "T-join T接合 奇数次数 パリティ辺 中国人郵便配達 minimum T join odd-degree subset Chinese postman",
+    "cost": "時間 O((K+1)(N+M)log(M+2)+K2^K)、領域 O(N+M+2^K)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((K+1)(N+M)log(M+2)+K2^K)",
+        "tex": "O((K+1)(N+M)\\log(M+2)+K2^K)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+2^K)",
+        "tex": "O(N+M+2^K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/fps/FormalPowerSeries.hpp": {
+    "problem": "係数列と長さ N が与えられる。形式的冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
+    "statement": "係数列と長さ N が与えられる。形式的冪級数の逆元・対数・指数・冪・平方根を先頭 N 項まで求める。",
+    "how": "多項式積を差し替え可能にし、Newton 反復で精度を倍増する。",
+    "search_how": "数え上げの母関数の対数・指数を取り、その先頭係数を、希望する法の畳み込みで計算する。",
+    "tags": "formal power series FPS formal log exp pow sqrt inverse Newton 形式的冪級数 母関数 対数 指数 逆元 平方根",
+    "cost": "時間 O(M(N))、補助領域 O(N) と畳み込み領域。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M(N))",
+        "tex": "O(M(N))"
+      },
+      {
+        "text": "、補助領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " と畳み込み領域。"
+      }
+    ],
+    "examples": {
+      "log_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp",
+      "exp_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp",
+      "pow_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp",
+      "sqrt_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp"
+    }
+  },
+  "daily/fps/ImplicitAlgebraicSeries.hpp": {
+    "problem": "係数が形式的冪級数の方程式 P(x,y)=0 と定数項 y(0) が与えられる。条件を満たす y(x) の先頭 N 項を求める。",
+    "statement": "係数が形式的冪級数の方程式 P(x,y)=0 と定数項 y(0) が与えられる。条件を満たす y(x) の先頭 N 項を求める。",
+    "how": "y の方向の Horner 法で値と偏微分を同時に評価し、形式的 Newton 反復で解を延長する。",
+    "search_how": "再帰的な木の数え上げから y=1+xy² のような母関数方程式が得られたとき、必要な係数を求める。",
+    "tags": "implicit series algebraic equation Newton bivariate Catalan 形式的冪級数 代数方程式 母関数 陰関数",
+    "cost": "時間 O((D+1)M(N))、追加領域 O(N) と畳み込み領域。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((D+1)M(N))",
+        "tex": "O((D+1)M(N))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " と畳み込み領域。"
+      }
+    ]
+  },
+  "daily/math/TensorGridInterpolation.hpp": {
+    "problem": "各軸の標本点と直積上の値が与えられる。軸ごとの次数が標本数未満の補間多項式の値と勾配を求める。",
+    "statement": "各軸の標本点と直積上の値が与えられる。軸ごとの次数が標本数未満の補間多項式の値と勾配を求める。",
+    "how": "軸ごとに Lagrange 基底と導関数を評価し、直積上の値を重み付きで合成する。",
+    "search_how": "各変数を別個にサンプリングした値表から、多変数多項式の推定値と各変数方向の変化を求める。",
+    "tags": "tensor product Lagrange multivariate interpolation gradient 直積格子 多変数 多項式補間 偏微分",
+    "cost": "構築 O(V+Σᵢ nᵢ²)、照会 O(DV+Σᵢ nᵢ)、領域 O(V+Σᵢ nᵢ)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(V+Σᵢ nᵢ²)",
+        "tex": "O(V+\\sum_i n_i^2)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(DV+Σᵢ nᵢ)",
+        "tex": "O(DV+\\sum_i n_i)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(V+Σᵢ nᵢ)",
+        "tex": "O(V+\\sum_i n_i)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/PerfectPowerPairs.hpp": {
+    "problem": "符号付き整数列と正の整数 K が与えられる。積が整数の K 乗になる添字対 i<j を数える。",
+    "statement": "符号付き整数列と正の整数 K が与えられる。積が整数の K 乗になる添字対 i<j を数える。",
+    "how": "素因数の指数を K で割った余りを記録し、補い合う署名を照合する。",
+    "search_how": "二つの数を掛けて平方数・立方数などになる組を、積の符号やゼロを含めて数える。",
+    "tags": "perfect power pair kth power square cube factor exponent signature 平方数 完全冪 立方数 ペア 積",
+    "cost": "素因数分解を除く時間 O(N log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "素因数分解を除く時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/SparseMaximumWeightRectangle.hpp": {
+    "problem": "平面上の整数点と符号付き重みが与えられる。点を1個以上含む軸平行閉長方形のうち、重みの総和が最大のものを求める。",
+    "statement": "平面上の整数点と符号付き重みが与えられる。点を1個以上含む軸平行閉長方形のうち、重みの総和が最大のものを求める。",
+    "how": "座標数の少ない軸で区間を掃引し、もう一方の軸の最大部分和をセグメント木で保つ。",
+    "search_how": "点の得点に負値も含まれるとき、合計点が最大になる軸平行の領域を選ぶ。",
+    "tags": "最大和長方形 負重み 疎な点 座標圧縮 最大部分和 sparse weighted points maximum sum rectangle maximum weight box",
+    "cost": "時間 O(N log N + UN log(V+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + UN log(V+1))",
+        "tex": "O(N\\log N+UN\\log(V+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/WeightedCykParser.hpp": {
+    "problem": "トークン列と重み付き文脈自由文法に対して、区間を指定した非終端記号から生成する最小コストと構文木を求める。",
+    "statement": "トークン列と重み付き文脈自由文法に対して、区間を指定した非終端記号から生成する最小コストと構文木を求める。",
+    "how": "区間の全分割点と二分規則を列挙する CYK 法で最小コストを求め、採用した規則から構文木を復元する。",
+    "search_how": "複数の書き換え規則で同じ文字列を生成できるとき、葉から根までの規則コスト合計が最小の構文解析を見つける。",
+    "tags": "構文木 最小コスト CYK CKY 文脈自由文法 CNF チョムスキー標準形 CFG weighted grammar parsing interval DP",
+    "cost": "構築 O((N+1)² V + (N+1)T + (N+1)³ B)、照会 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O((N+1)² V + (N+1)T + (N+1)³ B)",
+        "tex": "O((N+1)^2V+(N+1)T+(N+1)^3B)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/DistinctLcsIndex.hpp": {
+    "problem": "2つの列に対して、異なる最長共通部分列の個数と辞書順での順位・順位選択を求める。異なる位置でも同じ内容の部分列は1通りと数える。",
+    "statement": "2つの列に対して、異なる最長共通部分列の個数と辞書順での順位・順位選択を求める。異なる位置でも同じ内容の部分列は1通りと数える。",
+    "how": "最長共通部分列の長さを求め、最初に現れる同じ記号への遷移で解を重複なく分割する。",
+    "search_how": "2つの文字列の LCS を辞書順に並べて種類数や K 番目を求める。位置の選び方が違うだけなら重複として除く。",
+    "tags": "最長共通部分列 異なる LCS 種類数 辞書順 k番目 distinct LCS word count rank select",
+    "cost": "ソート後の構築 O((N+1)(M+1)(σ+1))、順位・順位選択 O(Lσ)。",
+    "cost_parts": [
+      {
+        "text": "ソート後の構築 "
+      },
+      {
+        "text": "O((N+1)(M+1)(σ+1))",
+        "tex": "O((N+1)(M+1)(\\sigma+1))"
+      },
+      {
+        "text": "、順位・順位選択 "
+      },
+      {
+        "text": "O(Lσ)",
+        "tex": "O(L\\sigma)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
