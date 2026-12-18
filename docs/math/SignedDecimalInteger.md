@@ -7,13 +7,14 @@ documentation_of: ../../daily/math/SignedDecimalInteger.hpp
 
 ## API
 
-- `SignedDecimalInteger(s)` は先頭の符号と零を許す。非数字や数字のない入力は例外。
-- `str()` は正規化した10進表現。`+`、`-`、`*`、比較が可能。
-- `divmod(d)` は正の32ビットの $d$ で割った商と余り。商は零への丸め、余りの符号は被除数側。
+- `SignedDecimalInteger()` は0。`SignedDecimalInteger(s)` は `string_view` の10進文字列を読む。先頭の `+`・`-`、前置きの0を許す。
+  空白や桁区切りは無視しない。数字以外の文字や、数字がない入力には `std::invalid_argument`。
+- `str()` は先頭ゼロや正の符号を付けない10進表現。入力が `-0` でも出力は `"0"`。`+`、`-`、`*`、比較が可能。
+- `divmod(d)` は正の32ビットの $d$ で割った商と余り。商は零への丸め。余りは `int64_t` で、0でなければ被除数と同じ符号。$d=0$ は `std::invalid_argument`。多倍長の除数には対応しない。
 
 ## 計算量
 
-10進 $9$ 桁を1ワードとして保持する。長さを $N,M$ とすると、加減比較は $O(N+M)$、乗算は筆算で $O(NM)$、1ワード除算は $O(N)$。
+10進 $9$ 桁を1ワードとして保持する。ワード数を $N,M$ とすると、加減比較は $O(N+M)$、乗算は筆算で $O(NM)$、1ワード除算は $O(N)$。
 
 ~~~cpp
 #include "daily/math/SignedDecimalInteger.hpp"

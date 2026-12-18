@@ -3,8 +3,9 @@ title: 乗法的関数の商列累積和
 documentation_of: ../../daily/math/MultiplicativeFloorTable.hpp
 ---
 
-`daily/math/MultiplicativeFloorTable.hpp` は、
-固定した N に対する全ての異なる `floor(N/i)` で乗法的関数の累積和を求めます。
+## 問題
+
+整数 $N\ge0$ と乗法的関数 $f$ に対して、相異なる正の商 $v=\lfloor N/i\rfloor$ ごとに $\sum_{m=1}^{v} f(m)$ を求める。
 乗法性が必要なのは互いに素な引数同士だけです。素数冪の値は自由に指定できます。
 
 ## API
@@ -16,9 +17,10 @@ documentation_of: ../../daily/math/MultiplicativeFloorTable.hpp
   N・商・素数冪は符号なし64ビット。商数の上限は既定で400万、
   上限超過は `length_error`。N=0 の表は空です。
 - `size()`：表の件数。`quotient_at(i)`：0始まり・降順の第 i の商。
-  範囲外は例外です。
+  添字の範囲外は `std::out_of_range`。
 - `at(v)`：1から v までの累積和。`at(0)` は `zero`。
-  0でも表の商でもない v は例外です。
+  0でも表の商でもない $v$ は `std::out_of_range`。
+  `prime_prefix` の計算はライブラリが行うのではなく、呼び出し側で用意します。両コールバックの $p$ について `prime_power(p,1,p)` と `prime_prefix` の項が同じ重みを表す必要があります。
 
 先に素数だけの和を並べ、最小素因子を大きい方から順に加えます。
 素数冪と、より大きな素因子だけを持つ余因子を組み合わせるので、各合成数は1回だけ加わります。
@@ -40,5 +42,6 @@ int main() {
 }
 ```
 
-大きな N の素数の重み付き累積和には、
-[`PrimeFloorTable`](PrimeFloorTable.md) の結果を組み合わせて渡せます。
+素数上で同じ値をとる完全乗法的な重みが用意できる場合は、同じ $N$ の
+[`PrimeFloorTable`](PrimeFloorTable.md) を作り、`prime_prefix(v)` に `table.at(v)` を渡せます。
+このとき完全乗法性を課すのは `PrimeFloorTable` 側の補助重みだけで、`prime_power` 側には課しません。
