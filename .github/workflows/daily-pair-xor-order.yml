@@ -1,0 +1,24 @@
+name: Daily pair XOR ranks and witnesses
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/PairXorOrder.hpp'
+      - 'tests/daily_pair_xor_order.cpp'
+      - '.github/workflows/daily-pair-xor-order.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all-pairs XOR ranks and duplicate witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_pair_xor_order.cpp -o /tmp/daily-pair-xor
+          /tmp/daily-pair-xor
