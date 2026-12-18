@@ -10,6 +10,10 @@ data:
     path: daily/graph/DAGGrundyGame.hpp
     title: "DAG \u4E0A\u306E Grundy \u6570\u3068\u5FC5\u52DD\u624B (DAGGrundyGame)"
   - icon: ':warning:'
+    path: daily/graph/DAGMaximumWeightAntichain.hpp
+    title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u6700\u5927\u91CD\u307F\u53CD\u9396\
+      \ (DAGMaximumWeightAntichain)"
+  - icon: ':warning:'
     path: daily/graph/DAGPathCover.hpp
     title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
   - icon: ':warning:'
@@ -31,6 +35,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_dag_grundy_game.cpp
     title: tests/daily_dag_grundy_game.cpp
+  - icon: ':warning:'
+    path: tests/daily_dag_maximum_weight_antichain.cpp
+    title: tests/daily_dag_maximum_weight_antichain.cpp
   - icon: ':warning:'
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
@@ -114,6 +121,7 @@ data:
   - tests/daily_dag_grundy_game.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_constructive_graph.cpp
   - tests/daily_reduction_and_timetable.cpp
   - tests/daily_weighted_dag_path_cover.cpp
@@ -121,6 +129,7 @@ data:
   - daily/graph/DAGPathCover.hpp
   - daily/graph/DAGReachability.hpp
   - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
   - daily/graph/DAGGrundyGame.hpp
   - daily/graph/DAGTransitiveReduction.hpp
   - daily/graph/WeightedDAGPathCover.hpp

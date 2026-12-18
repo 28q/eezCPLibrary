@@ -27,6 +27,9 @@ data:
     path: tests/daily_counts_and_cg.cpp
     title: tests/daily_counts_and_cg.cpp
   - icon: ':warning:'
+    path: tests/daily_dimer_svd_and_annealing.cpp
+    title: tests/daily_dimer_svd_and_annealing.cpp
+  - icon: ':warning:'
     path: tests/daily_dynamic_tree_distance_moments.cpp
     title: tests/daily_dynamic_tree_distance_moments.cpp
   - icon: ':warning:'
@@ -95,6 +98,9 @@ data:
   - icon: ':warning:'
     path: verify/custom/atcoder-dp-m.cpp
     title: verify/custom/atcoder-dp-m.cpp
+  - icon: ':warning:'
+    path: verify/custom/cses-counting-tilings.cpp
+    title: verify/custom/cses-counting-tilings.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
@@ -180,6 +186,7 @@ data:
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_formal_and_tensor.cpp
+  - tests/daily_dimer_svd_and_annealing.cpp
   - tests/daily_capacity_and_euler.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
@@ -188,6 +195,7 @@ data:
   - tests/daily_banded_and_counting.cpp
   - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_temporal_rank_ranges.cpp
+  - verify/custom/cses-counting-tilings.cpp
   - verify/custom/atcoder-dp-m.cpp
   - verify/custom/atcoder-abc362-e.cpp
   - daily/math/ModInt.hpp

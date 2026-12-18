@@ -15,6 +15,10 @@ data:
     title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D\
       \u4ED8\u3051 (BoundedOutdegreeOrientation)"
   - icon: ':warning:'
+    path: daily/graph/DAGMaximumWeightAntichain.hpp
+    title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u6700\u5927\u91CD\u307F\u53CD\u9396\
+      \ (DAGMaximumWeightAntichain)"
+  - icon: ':warning:'
     path: daily/graph/DisjointDirectedPaths.hpp
     title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
       \u30B9\u306E\u6700\u5927\u96C6\u5408"
@@ -34,6 +38,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_classic_graph.cpp
     title: tests/daily_classic_graph.cpp
+  - icon: ':warning:'
+    path: tests/daily_dag_maximum_weight_antichain.cpp
+    title: tests/daily_dag_maximum_weight_antichain.cpp
   - icon: ':warning:'
     path: tests/daily_graph_cuts_paths_cycles.cpp
     title: tests/daily_graph_cuts_paths_cycles.cpp
@@ -178,10 +185,12 @@ data:
   - tests/daily_classic_graph.cpp
   - tests/daily_graph_games_and_forests.cpp
   - tests/daily_graph_pareto_and_moments.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_structured_graph.cpp
   - daily/graph/BipartiteWeightedVertexCover.hpp
   - daily/graph/DisjointDirectedPaths.hpp
   - daily/graph/GomoryHuTree.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
   - daily/graph/MaximumDensitySubgraph.hpp
   - daily/graph/BoundedFlow.hpp
   - daily/graph/BoundedOutdegreeOrientation.hpp

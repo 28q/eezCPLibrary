@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/PolarSectorIndex.hpp
+    title: "\u6247\u5F62\u5185\u306E\u70B9\u6570\u3068\u8DDD\u96E2\u306E\u9806\u4F4D\
+      \u9078\u629E"
+  - icon: ':warning:'
+    path: tests/daily_polar_sector_index.cpp
+    title: tests/daily_polar_sector_index.cpp
+  - icon: ':warning:'
     path: tests/daily_spatial_tools.cpp
     title: tests/daily_spatial_tools.cpp
   _extendedVerifiedWith:
@@ -40,7 +47,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/ArgumentSort.hpp
   requiredBy:
+  - tests/daily_polar_sector_index.cpp
   - tests/daily_spatial_tools.cpp
+  - daily/geometry/PolarSectorIndex.hpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

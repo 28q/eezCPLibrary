@@ -6,8 +6,15 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/ConstrainedAdjacentSwaps.hpp
+    title: "\u7981\u6B62\u7D44\u304C\u3042\u308B\u96A3\u63A5\u4EA4\u63DB\u306E\u6700\
+      \u5C0F\u56DE\u6570"
+  - icon: ':warning:'
     path: tests/daily_adjacent_swap_string_distance.cpp
     title: tests/daily_adjacent_swap_string_distance.cpp
+  - icon: ':warning:'
+    path: tests/daily_constrained_adjacent_swaps.cpp
+    title: tests/daily_constrained_adjacent_swaps.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -113,7 +120,9 @@ data:
   isVerificationFile: false
   path: daily/string/AdjacentSwapStringDistance.hpp
   requiredBy:
+  - tests/daily_constrained_adjacent_swaps.cpp
   - tests/daily_adjacent_swap_string_distance.cpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
   timestamp: '2026-12-19 02:36:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

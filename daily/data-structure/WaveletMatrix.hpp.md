@@ -3,9 +3,16 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/PolarSectorIndex.hpp
+    title: "\u6247\u5F62\u5185\u306E\u70B9\u6570\u3068\u8DDD\u96E2\u306E\u9806\u4F4D\
+      \u9078\u629E"
+  - icon: ':warning:'
     path: daily/string/SubstringDocumentFrequency.hpp
     title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
       \u7167\u4F1A"
+  - icon: ':warning:'
+    path: tests/daily_polar_sector_index.cpp
+    title: tests/daily_polar_sector_index.cpp
   - icon: ':warning:'
     path: tests/daily_range_queries_and_sets.cpp
     title: tests/daily_range_queries_and_sets.cpp
@@ -129,8 +136,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/WaveletMatrix.hpp
   requiredBy:
+  - tests/daily_polar_sector_index.cpp
   - tests/daily_substring_document_frequency.cpp
   - tests/daily_range_queries_and_sets.cpp
+  - daily/geometry/PolarSectorIndex.hpp
   - daily/string/SubstringDocumentFrequency.hpp
   timestamp: '2026-12-19 00:24:46+09:00'
   verificationStatus: LIBRARY_ALL_AC

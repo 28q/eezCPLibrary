@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/ColoredNearestNeighbors.hpp
+    title: "\u8272\u3092\u9664\u5916\u3059\u308B\u6700\u8FD1\u70B9\u3068\u7570\u8272\
+      \u6700\u8FD1\u70B9\u5BFE"
+  - icon: ':warning:'
     path: daily/geometry/ConvexEnclosingStrip.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
       \u884C\u5E2F"
@@ -86,6 +90,10 @@ data:
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
   - icon: ':warning:'
+    path: daily/geometry/PolarSectorIndex.hpp
+    title: "\u6247\u5F62\u5185\u306E\u70B9\u6570\u3068\u8DDD\u96E2\u306E\u9806\u4F4D\
+      \u9078\u629E"
+  - icon: ':warning:'
     path: daily/geometry/PolygonClosestPair.hpp
     title: "2\u3064\u306E\u591A\u89D2\u5F62\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u6700\
       \u8FD1\u70B9\u5BFE"
@@ -120,6 +128,9 @@ data:
     path: daily/geometry/TriangleAngleProfile.hpp
     title: "\u92ED\u89D2\u30FB\u76F4\u89D2\u30FB\u920D\u89D2\u4E09\u89D2\u5F62\u306E\
       \u500B\u6570"
+  - icon: ':warning:'
+    path: tests/daily_colored_nearest_neighbors.cpp
+    title: tests/daily_colored_nearest_neighbors.cpp
   - icon: ':warning:'
     path: tests/daily_convex_and_boundary.cpp
     title: tests/daily_convex_and_boundary.cpp
@@ -162,6 +173,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_point_multiset_congruence.cpp
     title: tests/daily_point_multiset_congruence.cpp
+  - icon: ':warning:'
+    path: tests/daily_polar_sector_index.cpp
+    title: tests/daily_polar_sector_index.cpp
   - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
@@ -235,6 +249,7 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
+  - tests/daily_polar_sector_index.cpp
   - tests/daily_triangle_angle_profile.cpp
   - tests/daily_convex_and_boundary.cpp
   - tests/daily_geometry_basics.cpp
@@ -253,6 +268,7 @@ data:
   - tests/daily_geometric_search.cpp
   - tests/daily_lattice_segment_union_count.cpp
   - tests/daily_convex_translation_contact.cpp
+  - tests/daily_colored_nearest_neighbors.cpp
   - tests/daily_curve_and_box.cpp
   - daily/geometry/MinimumAreaEnclosingRectangle.hpp
   - daily/geometry/SimplePolygon.hpp
@@ -282,6 +298,8 @@ data:
   - daily/geometry/DiscreteFrechet.hpp
   - daily/geometry/PointSetDiameter.hpp
   - daily/geometry/GridNeighborhood.hpp
+  - daily/geometry/ColoredNearestNeighbors.hpp
+  - daily/geometry/PolarSectorIndex.hpp
   - daily/geometry/ConvexMinkowski.hpp
   - daily/geometry/ManhattanNearest.hpp
   - daily/geometry/ConvexTranslationContact.hpp
