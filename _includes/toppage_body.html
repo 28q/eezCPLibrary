@@ -74,6 +74,12 @@
               data-kind="library"
               {% if guide %}
               data-tags="{{ guide.tags | escape }}{% for example in guide.examples %} {{ example[0] | escape }}{% endfor %}"
+              data-guide-problem="{{ guide.problem | escape }}"
+              data-guide-how="{{ guide.how | escape }}"
+              data-guide-cost="{{ guide.cost | escape }}"
+              data-guide-given="{{ guide.given | join: ' ' | escape }}"
+              data-guide-find="{{ guide.find | join: ' ' | escape }}"
+              data-guide-constraints="{{ guide.constraints | join: ' ' | escape }}"
               {% endif %}
               data-status="{{ item_status }}"
               data-category="{{ category.name | downcase | escape }}"
@@ -85,8 +91,7 @@
               <span class="library-card-copy">
                 <span class="library-card-title">{{ item.title }}</span>
                 {% if guide %}
-                  <span class="guide-problem">{{ guide.problem | escape }}</span>
-                  <span class="guide-how">{{ guide.how | escape }}</span>
+                  <span class="guide-problem">{{ guide.summary | default: guide.problem | escape }}</span>
                   <span class="guide-cost">{{ guide.cost | escape }}</span>
                 {% endif %}
                 <span class="library-card-path">{{ item.path }}</span>
