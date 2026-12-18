@@ -152,7 +152,7 @@ title: "\u68EE\u306E\u8CBB\u7528\u4ED8\u304D\u652F\u914D\u9802\u70B9\u96C6\u5408
 - `ForestDominationVertex{cost,must_be_covered,site}`。被覆要否の既定は真、設置ルールの既定は `DominationSite::Free`。
 - `site` は `Required`（必ず選ぶ）、`Forbidden`（選べない）も指定可能。選べない頂点も隣の頂点から被覆できる。must_be_covered=false でも選択可能で、Required なら選択必須。被覆義務だけを外す指定で、設置可否は site で決める。
 - `WeightedForestDomination{cost,selected}`: 最小費用と選んだ頂点 ID の昇順列。正しい森と指定で実現できない場合は `nullopt`。空の森は費用 0・空集合。森でない入力や未知の設置ルールは std::invalid_argument。
-- 負の費用も許す。被覆に不要な頂点でも、選ぶと最適費用が下がることがある。費用の絶対値の総和が `int64_t` に収まること。被覆距離は辺数 0 または 1。
+- 負の費用も許す。被覆に不要な頂点でも、選ぶと最適費用が下がることがある。費用の絶対値の総和が `int64_t` に収まること。設置を禁止した頂点もこの合計の対象で、超える場合は `std::overflow_error`。被覆距離は辺数 0 または 1。
 
 ## 計算量
 

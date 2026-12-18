@@ -7,11 +7,18 @@ data:
     title: "\u6247\u5F62\u5185\u306E\u70B9\u6570\u3068\u8DDD\u96E2\u306E\u9806\u4F4D\
       \u9078\u629E"
   - icon: ':warning:'
+    path: daily/geometry/TrianglePointContainmentCounts.hpp
+    title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u4E09\u89D2\u5F62\u306E\u5185\u5916\
+      \u30FB\u5883\u754C\u5225\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: tests/daily_polar_sector_index.cpp
     title: tests/daily_polar_sector_index.cpp
   - icon: ':warning:'
     path: tests/daily_spatial_tools.cpp
     title: tests/daily_spatial_tools.cpp
+  - icon: ':warning:'
+    path: tests/daily_triangle_point_containment_counts.cpp
+    title: tests/daily_triangle_point_containment_counts.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
@@ -47,9 +54,11 @@ data:
   isVerificationFile: false
   path: daily/geometry/ArgumentSort.hpp
   requiredBy:
-  - tests/daily_polar_sector_index.cpp
-  - tests/daily_spatial_tools.cpp
+  - daily/geometry/TrianglePointContainmentCounts.hpp
   - daily/geometry/PolarSectorIndex.hpp
+  - tests/daily_polar_sector_index.cpp
+  - tests/daily_triangle_point_containment_counts.cpp
+  - tests/daily_spatial_tools.cpp
   timestamp: '2026-12-19 00:34:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -285,11 +285,11 @@ title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04
 
 ## API
 
-`eez::fast::PrimePolynomial(p)`。試し割りで \(2\le p\le\texttt{INT_MAX}\) の素数であることを確認する。多項式は `Poly=std::vector<int>`、定数項から順に \([0,p)\) の正規化係数を並べ、最高次係数は 1。次数 4096 は**表現上の上限**であり、その次数での実用時間は保証しない。零多項式・負の試行上限・不正な係数と非モニック入力は対象外。
+`eez::fast::PrimePolynomial(p)`。試し割りで \(2\le p\le\texttt{INT_MAX}\) の素数であることを確認する。多項式は `Poly=std::vector<int>`、定数項から順に \([0,p)\) の正規化係数を並べ、最高次係数は 1。次数 4096 は**表現上の上限**であり、その次数での実用時間は保証しない。零多項式、負の試行上限、不正な係数、非モニック入力は `std::invalid_argument`。次数上限の超過は `std::length_error`。
 
-- `factor(f,seed,attempts=64)`: 相異なる `Factor{factor,multiplicity}` の配列を次数、次に係数の辞書順で返す。1 の分解は空配列。乱数種は分割候補にだけ使い、各非自明分割に最大 `attempts` 回を割り当てる。見つからなければ `nullopt`（部分結果を返さない）。
+- `factor(f,seed=0x88642064ca17581bULL,attempts=64)`: 相異なる `Factor{factor,multiplicity}` の配列を次数、次に係数の辞書順で返す。1 の分解は空配列。乱数種は分割候補にだけ使い、各非自明分割に最大 `attempts` 回を割り当てる。見つからなければ `std::nullopt`（部分結果を返さない）。予算0でも乱数分割を要しない入力なら成功し得る。
 - `irreducible(f)`: Rabin の既約判定。1 は false。
-- `verify(f,factors)`: 各因子の正の重複度、既約性、相異性、積の一致を決定的に確認する。因子の順不同。検証は乱数も分解の成否も使わない。
+- `verify(f,factors)`: 各因子の正の重複度、既約性、相異性、積の一致を決定的に確認する。因子の順序は問わない。分解候補が不正なら `false`、元の多項式 `f` が不正なら上記の例外。検証は乱数も分解の成否も使わない。
 
 ```cpp
 #include "fast/fps/PrimePolynomial.hpp"

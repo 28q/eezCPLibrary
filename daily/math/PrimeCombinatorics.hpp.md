@@ -85,10 +85,10 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
+  - daily/math/BinomialPrefixQueries.hpp
+  - verify/custom/atcoder-dp-y.cpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_integer_and_sparse_tools.cpp
-  - verify/custom/atcoder-dp-y.cpp
-  - daily/math/BinomialPrefixQueries.hpp
   timestamp: '2026-12-19 00:12:14+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

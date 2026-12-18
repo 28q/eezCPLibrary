@@ -77,13 +77,13 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
   requiredBy:
+  - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  - daily/data-structure/OfflineRangeMinGap.hpp
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_allocation_and_retro.cpp
   - tests/daily_partition_and_order.cpp
-  - daily/data-structure/OfflineRangeMinGap.hpp
-  - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/algorithm/OfflineRangeFrequencyProfile.hpp
   timestamp: '2026-12-19 00:38:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -103,8 +103,9 @@ title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8
   `add_left(i)` / `add_right(i)` は新たに含める添字、
   `remove_left(i)` / `remove_right(i)` は取り除く添字を受け取ります。
   `answer(id)` は各照会を一度ずつ呼びます。`id` は処理順の番号ではなく元の入力番号です。
-- `answer` は状態が表す区間を変えないこと。すべて答えた後にも `remove_left` が呼ばれ、最後の窓を空にします。
+- `answer` は状態が表す区間を変えないこと。すべて答えた後、最後の窓が非空なら `remove_left` で全要素を取り除きます。最後に表す区間は最後に処理した右端 $r$ の $[r,r)$ で、$[0,0)$ に座標を戻すコールバックはありません。
 
+負の列長や逆順・範囲外の端点は `assert` の対象で、例外による検査ではありません。
 削除を直接扱えない状態なら、スナップショットで戻す `RollbackMo` を参照。
 
 ## 計算量

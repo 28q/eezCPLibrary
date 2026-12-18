@@ -43,6 +43,10 @@ data:
       path: daily/algorithm/CoordinateCompression.hpp
       title: "\u5EA7\u6A19\u5727\u7E2E\u3068\u5883\u754C\u306E\u691C\u7D22"
     - icon: ':warning:'
+      path: daily/algorithm/InversionClassPermutations.hpp
+      title: "\u8EE2\u5012\u6570\u3092\u56FA\u5B9A\u3057\u305F\u9806\u5217\u306E\u500B\
+        \u6570\u30FB\u8F9E\u66F8\u9806\u9806\u4F4D"
+    - icon: ':warning:'
       path: daily/algorithm/InversionCount.hpp
       title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
     - icon: ':warning:'
@@ -139,6 +143,10 @@ data:
       path: daily/algorithm/SubarrayFoldRuns.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E GCD\u30FB\u30D3\u30C3\u30C8\u6F14\u7B97\
         \u306A\u3069\u3092\u7B49\u5024\u533A\u9593\u306B\u5727\u7E2E"
+    - icon: ':warning:'
+      path: daily/algorithm/SubarraySpreadOrder.hpp
+      title: "\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3067\u533A\u9593\
+        \u3092\u6570\u3048\u308B\u30FB\u9806\u4F4D\u4ED8\u3051\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/SubarraySumIndex.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
@@ -869,6 +877,10 @@ data:
       title: "3\u6B21\u5143\u306E\u7DDA\u5206\u540C\u58EB\u30FB\u70B9\u3068\u4E09\u89D2\
         \u5F62\u306E\u6700\u8FD1\u70B9"
     - icon: ':warning:'
+      path: daily/geometry/CollinearTripleCount.hpp
+      title: "\u540C\u4E00\u76F4\u7DDA\u4E0A\u306B\u3042\u308B\u4E09\u70B9\u7D44\u306E\
+        \u6570"
+    - icon: ':warning:'
       path: daily/geometry/ColoredNearestNeighbors.hpp
       title: "\u8272\u3092\u9664\u5916\u3059\u308B\u6700\u8FD1\u70B9\u3068\u7570\u8272\
         \u6700\u8FD1\u70B9\u5BFE"
@@ -1150,6 +1162,10 @@ data:
       title: "\u4E09\u89D2\u5F62\u30E1\u30C3\u30B7\u30E5\u306E\u8FBA\u30FB\u9762\u96A3\
         \u63A5\u3068\u5883\u754C\u8F2A\u90ED"
     - icon: ':warning:'
+      path: daily/geometry/TrianglePointContainmentCounts.hpp
+      title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u4E09\u89D2\u5F62\u306E\u5185\u5916\
+        \u30FB\u5883\u754C\u5225\u6570\u3048\u4E0A\u3052"
+    - icon: ':warning:'
       path: daily/geometry/WeightedManhattanMedian.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\
         \u548C\u306E\u6700\u5C0F\u5316"
@@ -1264,6 +1280,9 @@ data:
       path: daily/graph/DirectedReachabilityBatch.hpp
       title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027\u3092\
         \u4E00\u62EC\u5224\u5B9A"
+    - icon: ':warning:'
+      path: daily/graph/DirectedShortestCycles.hpp
+      title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
     - icon: ':heavy_check_mark:'
       path: daily/graph/DirectedSimpleCycles.hpp
       title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
@@ -1763,6 +1782,9 @@ data:
       path: daily/math/FiniteDifferenceSum.hpp
       title: "\u6709\u9650\u5DEE\u5206\u306B\u3088\u308B\u591A\u9805\u5F0F\u306E\u533A\
         \u9593\u548C"
+    - icon: ':warning:'
+      path: daily/math/FloatingInterval.hpp
+      title: "\u5916\u5074\u4E38\u3081\u533A\u9593\u6F14\u7B97"
     - icon: ':heavy_check_mark:'
       path: daily/math/FloorWordFold.hpp
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
@@ -1846,6 +1868,9 @@ data:
     - icon: ':warning:'
       path: daily/math/NonAdjacentForm.hpp
       title: "\u975E\u96A3\u63A5\u306A\u7B26\u53F7\u4ED8\u304D\u4E8C\u9032\u5C55\u958B"
+    - icon: ':warning:'
+      path: daily/math/OnlineWeightedCovariance.hpp
+      title: "\u30AA\u30F3\u30E9\u30A4\u30F3\u91CD\u307F\u4ED8\u304D\u5171\u5206\u6563"
     - icon: ':heavy_check_mark:'
       path: daily/math/PartialBellPolynomials.hpp
       title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
@@ -2157,6 +2182,10 @@ data:
       path: daily/string/CanonicalPrefixCode.hpp
       title: "\u7B26\u53F7\u9577\u304B\u3089\u6B63\u6E96\u63A5\u982D\u8F9E\u7B26\u53F7\
         \u3092\u69CB\u7BC9\u30FB\u7B26\u53F7\u5316"
+    - icon: ':warning:'
+      path: daily/string/CommonSubsequenceEmbeddings.hpp
+      title: "\u5171\u901A\u90E8\u5206\u5217\u3092\u4F5C\u308B\u6DFB\u5B57\u306E\u9078\
+        \u3073\u65B9\u306E\u6570\u3048\u4E0A\u3052"
     - icon: ':warning:'
       path: daily/string/ConstrainedAdjacentSwaps.hpp
       title: "\u7981\u6B62\u7D44\u304C\u3042\u308B\u96A3\u63A5\u4EA4\u63DB\u306E\u6700\
@@ -2612,6 +2641,9 @@ data:
       title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F\
         \u30DE\u30C3\u30C1\u30F3\u30B0"
     - icon: ':warning:'
+      path: daily/tree/TreePathColorCounts.hpp
+      title: "\u8272\u3054\u3068\u306E\u6728\u306E\u30D1\u30B9\u6570 (TreePathColorCounts)"
+    - icon: ':warning:'
       path: daily/tree/TreePathCoverageIndex.hpp
       title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
         \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
@@ -2629,6 +2661,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/tree/TreePathOrderStatistics.hpp
       title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
+    - icon: ':warning:'
+      path: daily/tree/TreePathPalindromeSubsequence.hpp
+      title: "\u6728\u30D1\u30B9\u4E0A\u306E\u6700\u9577\u56DE\u6587\u90E8\u5206\u5217\
+        \ (TreePathPalindromeSubsequence)"
     - icon: ':warning:'
       path: daily/tree/TreeRadiusCover.hpp
       title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
@@ -3268,8 +3304,14 @@ data:
       path: tests/daily_cluster_and_ranked_assignment.cpp
       title: tests/daily_cluster_and_ranked_assignment.cpp
     - icon: ':warning:'
+      path: tests/daily_collinear_triple_count.cpp
+      title: tests/daily_collinear_triple_count.cpp
+    - icon: ':warning:'
       path: tests/daily_colored_nearest_neighbors.cpp
       title: tests/daily_colored_nearest_neighbors.cpp
+    - icon: ':warning:'
+      path: tests/daily_common_subsequence_embeddings.cpp
+      title: tests/daily_common_subsequence_embeddings.cpp
     - icon: ':warning:'
       path: tests/daily_constrained_adjacent_swaps.cpp
       title: tests/daily_constrained_adjacent_swaps.cpp
@@ -3315,6 +3357,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_directed_core.cpp
       title: tests/daily_directed_core.cpp
+    - icon: ':warning:'
+      path: tests/daily_directed_shortest_cycles.cpp
+      title: tests/daily_directed_shortest_cycles.cpp
     - icon: ':warning:'
       path: tests/daily_directed_strong_bridges.cpp
       title: tests/daily_directed_strong_bridges.cpp
@@ -3384,6 +3429,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_factorial_coprime_and_chain.cpp
       title: tests/daily_factorial_coprime_and_chain.cpp
+    - icon: ':warning:'
+      path: tests/daily_floating_interval.cpp
+      title: tests/daily_floating_interval.cpp
     - icon: ':warning:'
       path: tests/daily_forest_labeling.cpp
       title: tests/daily_forest_labeling.cpp
@@ -3471,6 +3519,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_interval_majority_mo.cpp
       title: tests/daily_interval_majority_mo.cpp
+    - icon: ':warning:'
+      path: tests/daily_inversion_class_permutations.cpp
+      title: tests/daily_inversion_class_permutations.cpp
     - icon: ':warning:'
       path: tests/daily_key_versions_and_stabbing.cpp
       title: tests/daily_key_versions_and_stabbing.cpp
@@ -3564,6 +3615,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_online_range_record_index.cpp
       title: tests/daily_online_range_record_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_online_weighted_covariance.cpp
+      title: tests/daily_online_weighted_covariance.cpp
     - icon: ':warning:'
       path: tests/daily_ordered_query_structures.cpp
       title: tests/daily_ordered_query_structures.cpp
@@ -3784,6 +3838,9 @@ data:
       path: tests/daily_subarray_extrema_profile.cpp
       title: tests/daily_subarray_extrema_profile.cpp
     - icon: ':warning:'
+      path: tests/daily_subarray_spread_order.cpp
+      title: tests/daily_subarray_spread_order.cpp
+    - icon: ':warning:'
       path: tests/daily_subarray_xor_ending_index.cpp
       title: tests/daily_subarray_xor_ending_index.cpp
     - icon: ':warning:'
@@ -3850,11 +3907,20 @@ data:
       path: tests/daily_tree_edge_cut_metrics.cpp
       title: tests/daily_tree_edge_cut_metrics.cpp
     - icon: ':warning:'
+      path: tests/daily_tree_path_color_counts.cpp
+      title: tests/daily_tree_path_color_counts.cpp
+    - icon: ':warning:'
+      path: tests/daily_tree_path_palindrome_subsequence.cpp
+      title: tests/daily_tree_path_palindrome_subsequence.cpp
+    - icon: ':warning:'
       path: tests/daily_tree_terminal_multicut.cpp
       title: tests/daily_tree_terminal_multicut.cpp
     - icon: ':warning:'
       path: tests/daily_triangle_angle_profile.cpp
       title: tests/daily_triangle_angle_profile.cpp
+    - icon: ':warning:'
+      path: tests/daily_triangle_point_containment_counts.cpp
+      title: tests/daily_triangle_point_containment_counts.cpp
     - icon: ':warning:'
       path: tests/daily_unicyclic_graph_diameter.cpp
       title: tests/daily_unicyclic_graph_diameter.cpp

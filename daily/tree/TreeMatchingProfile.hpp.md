@@ -157,8 +157,8 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeMatchingProfile.hpp
   requiredBy:
-  - tests/tree_matching_profile.cpp
   - verify/custom/tree_matching_profile.cpp
+  - tests/tree_matching_profile.cpp
   timestamp: '2026-12-16 22:43:35+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -176,9 +176,9 @@ title: "\u68EE\u306E\u500B\u6570\u5225\u6700\u5C0F\u30FB\u6700\u5927\u91CD\u307F
 - `tree_matching_profile(n,edges,mode=TreeMatchingObjective::maximum)`：
   `TreeMatchingEdge{u,v,weight}` の重みは符号付き64ビット。
   最小化は `TreeMatchingObjective::minimum` を指定します。
-  頂点は `[0,n)`、自己ループ・平行辺・閉路は例外です。
+  頂点は `[0,n)`。範囲外の端点は `std::out_of_range`、自己ループ・平行辺・閉路は `std::invalid_argument`。
 - 戻り値の添字 $k$ は、ちょうど $k$ 本選んだ最適値。最大マッチングの本数を $R$ とすると、結果は $R+1$ 要素です。
-  先頭は常に $0$。選んだ辺番号は返しません。合計に符号付き 128 ビット整数（コンパイラの `__int128_t`）を使います。
+  先頭は常に $0$。空の森でも結果は長さ $1$ の列です。選んだ辺番号は返しません。合計に符号付き 128 ビット整数（コンパイラの `__int128_t`）を使います。
 
 重軽分解した鎖を分割し、軽い部分木を頂点でまとめます。
 境界頂点が使用禁止かどうかごとに、個数別の値を保持します。

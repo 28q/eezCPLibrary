@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/CollinearTripleCount.hpp
+    title: "\u540C\u4E00\u76F4\u7DDA\u4E0A\u306B\u3042\u308B\u4E09\u70B9\u7D44\u306E\
+      \u6570"
+  - icon: ':warning:'
     path: daily/geometry/ColoredNearestNeighbors.hpp
     title: "\u8272\u3092\u9664\u5916\u3059\u308B\u6700\u8FD1\u70B9\u3068\u7570\u8272\
       \u6700\u8FD1\u70B9\u5BFE"
@@ -145,6 +149,13 @@ data:
     title: "\u92ED\u89D2\u30FB\u76F4\u89D2\u30FB\u920D\u89D2\u4E09\u89D2\u5F62\u306E\
       \u500B\u6570"
   - icon: ':warning:'
+    path: daily/geometry/TrianglePointContainmentCounts.hpp
+    title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u4E09\u89D2\u5F62\u306E\u5185\u5916\
+      \u30FB\u5883\u754C\u5225\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: tests/daily_collinear_triple_count.cpp
+    title: tests/daily_collinear_triple_count.cpp
+  - icon: ':warning:'
     path: tests/daily_colored_nearest_neighbors.cpp
     title: tests/daily_colored_nearest_neighbors.cpp
   - icon: ':warning:'
@@ -219,6 +230,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_triangle_angle_profile.cpp
     title: tests/daily_triangle_angle_profile.cpp
+  - icon: ':warning:'
+    path: tests/daily_triangle_point_containment_counts.cpp
+    title: tests/daily_triangle_point_containment_counts.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
@@ -277,68 +291,72 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
-  - tests/daily_polar_sector_index.cpp
-  - tests/daily_point_line_cover.cpp
-  - tests/daily_triangle_angle_profile.cpp
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_geometry_checks.cpp
-  - tests/daily_minimum_positive_triangle.cpp
-  - tests/daily_disk_range_add_points.cpp
-  - tests/daily_point_multiset_congruence.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_regions_and_alignment.cpp
-  - tests/daily_grid_and_lattice.cpp
-  - tests/daily_mesh_and_incidence.cpp
-  - tests/daily_sweep_and_contours.cpp
-  - tests/daily_maximum_weight_half_plane.cpp
-  - tests/daily_geometry_metrics.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_geometric_search.cpp
-  - tests/daily_exact_planar_affine_map.cpp
-  - tests/daily_lattice_segment_union_count.cpp
-  - tests/daily_offline_ray_segment_hits.cpp
-  - tests/daily_convex_translation_contact.cpp
-  - tests/daily_colored_nearest_neighbors.cpp
-  - tests/daily_curve_and_box.cpp
-  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/MaximumCollinearPoints.hpp
+  - daily/geometry/PointMultisetCongruence.hpp
+  - daily/geometry/ParallelogramCount.hpp
+  - daily/geometry/MaximumWeightHalfPlane.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/SegmentBoxClip.hpp
+  - daily/geometry/PointKdTree.hpp
+  - daily/geometry/ConvexMinkowski.hpp
+  - daily/geometry/TrianglePointContainmentCounts.hpp
+  - daily/geometry/GridMetricDiameter.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/ManhattanNearest.hpp
+  - daily/geometry/ConvexMaxTriangle.hpp
+  - daily/geometry/DiskRangeAddPoints.hpp
+  - daily/geometry/ConvexHull.hpp
+  - daily/geometry/DiscreteFrechet.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/ConvexEnclosingStrip.hpp
+  - daily/geometry/TriangleAngleProfile.hpp
+  - daily/geometry/ColoredNearestNeighbors.hpp
+  - daily/geometry/MinimumPositiveTriangle.hpp
+  - daily/geometry/GridNeighborhood.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/SegmentIntersectionSweep.hpp
+  - daily/geometry/FixedRadiusDisk.hpp
+  - daily/geometry/PointLineCover.hpp
   - daily/geometry/SimplePolygon.hpp
   - daily/geometry/SquareCount2D.hpp
-  - daily/geometry/DiskRangeAddPoints.hpp
-  - daily/geometry/PolygonSimplicity.hpp
-  - daily/geometry/SegmentBoxClip.hpp
-  - daily/geometry/TriangleAngleProfile.hpp
-  - daily/geometry/ConvexHull.hpp
-  - daily/geometry/PolygonClosestPair.hpp
-  - daily/geometry/PointMultisetCongruence.hpp
-  - daily/geometry/OfflineRaySegmentHits.hpp
-  - daily/geometry/MaximumWeightHalfPlane.hpp
-  - daily/geometry/PointLineCover.hpp
-  - daily/geometry/LatticeSegmentUnionCount.hpp
-  - daily/geometry/GridMetricDiameter.hpp
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/PointKdTree.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
-  - daily/geometry/MaximumCollinearPoints.hpp
-  - daily/geometry/OrthogonalPolygonBoolean.hpp
-  - daily/geometry/ConvexEnclosingStrip.hpp
-  - daily/geometry/MonotonePolygonIndex.hpp
-  - daily/geometry/ParallelogramCount.hpp
-  - daily/geometry/PolygonTriangulation.hpp
-  - daily/geometry/FixedRadiusDisk.hpp
-  - daily/geometry/MinimumPositiveTriangle.hpp
-  - daily/geometry/SegmentIntersectionSweep.hpp
-  - daily/geometry/ConvexMaxTriangle.hpp
-  - daily/geometry/DiscreteFrechet.hpp
-  - daily/geometry/PointSetDiameter.hpp
-  - daily/geometry/GridNeighborhood.hpp
-  - daily/geometry/ColoredNearestNeighbors.hpp
   - daily/geometry/PolarSectorIndex.hpp
-  - daily/geometry/ConvexMinkowski.hpp
-  - daily/geometry/ManhattanNearest.hpp
+  - daily/geometry/OrthogonalPolygonBoolean.hpp
+  - daily/geometry/OfflineRaySegmentHits.hpp
+  - daily/geometry/CollinearTripleCount.hpp
+  - daily/geometry/PointSetDiameter.hpp
   - daily/geometry/ConvexTranslationContact.hpp
+  - daily/geometry/PolygonSimplicity.hpp
+  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
+  - daily/geometry/LatticeSegmentUnionCount.hpp
   - daily/geometry/ExactPlanarAffineMap.hpp
+  - daily/geometry/PolygonTriangulation.hpp
+  - tests/daily_polar_sector_index.cpp
+  - tests/daily_triangle_point_containment_counts.cpp
+  - tests/daily_offline_ray_segment_hits.cpp
+  - tests/daily_lattice_segment_union_count.cpp
+  - tests/daily_exact_planar_affine_map.cpp
+  - tests/daily_geometric_search.cpp
+  - tests/daily_geometry_metrics.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_mesh_and_incidence.cpp
+  - tests/daily_curve_and_box.cpp
+  - tests/daily_point_multiset_congruence.cpp
+  - tests/daily_convex_translation_contact.cpp
+  - tests/daily_colored_nearest_neighbors.cpp
+  - tests/daily_disk_range_add_points.cpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_triangle_angle_profile.cpp
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_collinear_triple_count.cpp
+  - tests/daily_minimum_positive_triangle.cpp
+  - tests/daily_maximum_weight_half_plane.cpp
+  - tests/daily_grid_and_lattice.cpp
+  - tests/daily_geometry_checks.cpp
+  - tests/daily_point_line_cover.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -121,9 +121,9 @@ title: "\u5C11\u6570\u306E\u76F4\u7DDA\u306B\u3088\u308B\u70B9\u96C6\u5408\u306E
 
 ## API
 
-- `eez::daily::point_line_cover(points, k)`：`IntPoint` の列を渡す。解がなければ `nullopt`。
+- `eez::daily::point_line_cover(points, k)`：`std::span<const IntPoint>` の列を渡す。結果は `std::optional<std::vector<PointCoverLine>>` で、覆えなければ `std::nullopt`。
 - 結果の各 `PointCoverLine{first, second}` は元の入力の0始まりの番号。番号が異なるときは2点を通る直線、同じときはその点を通る水平線。
-- 重複座標を許す。空入力は直線なしで覆える。最小本数や直線順は保証しない。
+- 重複座標を許し、同一座標の代表は最小の入力番号。空入力は空の直線列。最小本数、直線順、返す直線同士が異なることは保証しない。
 - 各座標は $[-10^9,10^9]$。範囲外は `invalid_argument`。
 
 ~~~cpp
@@ -144,7 +144,7 @@ int main() {
 覆えるなら、選んだ点のある2点が同じ直線に乗る。その候補を試し、直線上の全点を除いて再帰する。
 
 入力長 $N$、$K\ge 1$ として、時間 $O(N\log(N+1)+N\binom{K+1}{2}^{K})$、追加空間 $O(N\min(N,K+1))$。
-小さい $K$ 用。$K=0$ のときは座標検査と空入力判定のみ。
+小さい $K$ 用。残りが $m$ 点で $\lceil m/2\rceil$ 本以上使える場合は、点を順に2個ずつ結んで終了する。$K=0$ でも全座標を検査し、空入力のみ覆える。
 
 ## 検証問題
 

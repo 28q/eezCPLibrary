@@ -253,12 +253,14 @@ C++20以降を必要とする。
 ## 基本的な使い方
 
 ```cpp
+#include <cstdint>
 #include <iostream>
 #include "fast/math/modint998.hpp"
 
 int main() {
-    modint998 a, b;
-    std::cin >> a >> b;
+    std::int64_t x, y;
+    if (!(std::cin >> x >> y)) return 0;
+    const modint998 a(x), b(y);
 
     std::cout << a + b << '\n';
     std::cout << a * b << '\n';
@@ -266,7 +268,7 @@ int main() {
 }
 ```
 
-`mint998`は`modint998`の別名である。
+グローバル名前空間の `mint998` は `modint998` の別名。上の例は整数入力の成否を確認してから剰余型を構築する。
 
 ## コンストラクタ
 
@@ -279,7 +281,7 @@ modint998(T x);
 - 64 bit以下の符号付き・符号なし整数から構築可能
 - 入力値は自動的に$[0, 998244353)$へ正規化
 - 浮動小数点数からの構築は不可
-- ストリーム入力は符号付き64-bit整数の範囲に対応
+- ストリーム入力は符号付き64ビット整数として読み取れる場合に限る。不正な入力や EOF を扱う場合は、まず `std::int64_t` への読み取りの成否を確認してから構築する。現在の `operator>>` は失敗時の値の安全性を保証しない。
 
 ## 演算
 
@@ -292,7 +294,7 @@ a + b;   a - b;   a * b;   a / b;
 a == b;  a != b;
 ```
 
-除算は右辺の逆元との乗算である。右辺が$0$でないことが前提となる。
+除算は右辺の逆元との乗算である。右辺が0でないことが前提。デバッグビルドの `assert` で検査するが、例外は投げず、`NDEBUG` では検査されない。
 
 ## 値の取得
 
@@ -314,7 +316,7 @@ modint998 z = a.inv();
 modint998 w = a.inverse();
 ```
 
-- `pow(exponent)`：非負整数`exponent`乗
+- `pow(exponent)`：型は `std::uint64_t`、指数0は1。現在の実装は正規化前の語が0かだけを判定するため、別表現の零では正の指数を $\mathrm{MOD}-1$ で割り切れると1を返してしまう。正の指数で零底があり得るときは、先に `a.val()==0` を確認して零を返す。
 - `inv()` / `inverse()`：乗法逆元。呼び出し時に値が$0$でないことが前提
 - `inv()`は固定された加算鎖により35回のMontgomery乗算で計算
 
@@ -337,13 +339,13 @@ modint998 y = modint998::montgomery_raw(word);
 ```
 
 - `raw(value)`：`value`が$[0, MOD)$であることを前提に通常表現から生成
-- `montgomery_raw(word)`：有効な遅延Montgomery表現を直接格納
+- `montgomery_raw(word)`：有効な遅延 Montgomery 語（$0\le\mathrm{word}<2\mathrm{MOD}$）を直接格納
 
 どちらも入力範囲を検査しない。前提を満たせる特殊化コードでのみ用いる。
 
 ## 計算量
 
 - 加減乗算、比較、値の取得：$O(1)$
-- 除算、逆元：$O(1)$（固定35回のMontgomery乗算）
-- `pow(exponent)`：$O(\log exponent)$
+- 逆元：固定35回の Montgomery 乗算。除算はさらに乗算1回。いずれも $O(1)$
+- 既定の法では、`pow(exponent)` は指数を $\mathrm{MOD}-1$ で還元した後、最大30ビットの指数を処理する
 - 使用メモリ：1要素あたり4 byte

@@ -147,7 +147,7 @@ title: "\u68EE\u306E\u6B21\u6570\u5236\u7D04\u4ED8\u304D\u6700\u9069\u8FBA\u9078
 - `TreeDegreeObjective::Maximize` が既定。`Minimize` も指定できる。
 - `DegreeBoundedTreeSubgraph{weight,edges,degree}` は最適値、選んだ入力辺 ID の昇順列、各頂点の選択次数。
 - 妥当な森と次数上下限に解がなければ `nullopt`。例えば孤立頂点の下限が正なら実現不能。孤立頂点の上限は 0 を超えてもよい。
-  負の下限、上限が下限未満、森でない入力は std::invalid_argument。重みの絶対値総和は `int64_t` 以下。空の森なら費用 0、選択辺と次数列は空。
+  負の下限、上限が下限未満、森でない入力は std::invalid_argument。範囲外の辺端点は `std::out_of_range`。選択しない辺も含め、全辺の重みの絶対値総和が `int64_t` に収まらなければ `std::overflow_error`。空の森なら費用 0、選択辺と次数列は空。
 - 頂点ごとの上限だけで総重みを最大化する場合は [ABC259 F](https://atcoder.jp/contests/abc259/tasks/abc259_f) に対応。
 
 ## 計算量
