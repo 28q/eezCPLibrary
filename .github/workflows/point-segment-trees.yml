@@ -1,0 +1,45 @@
+name: Point Segment Trees
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/BitSegmentTree.hpp"
+      - "fast/data-structure/Int32MinTree.hpp"
+      - "tests/bit_segment_tree.cpp"
+      - "tests/int32_min_tree.cpp"
+      - "verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp"
+      - "verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp"
+      - "docs/data-structure/bit_segment_tree.md"
+      - "docs/data-structure/int32_min_tree.md"
+      - ".github/workflows/point-segment-trees.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  point-segment-trees:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test portable monoid tree and AVX2 int32 minimum tree
+        env:
+          CXX: "${{ matrix.cxx }}"
+        run: |
+          set -eu
+          for name in bit_segment_tree int32_min_tree; do
+            flags="-mno-avx -mno-avx2"
+            if [ "$name" = int32_min_tree ]; then flags="-mavx2"; fi
+            "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror $flags "tests/$name.cpp" -o "/tmp/$name"
+            "/tmp/$name"
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/data-structure/$name.md" | sed '1d;$d' > "/tmp/$name-example.cpp"
+            "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror $flags -I. "/tmp/$name-example.cpp" -o "/tmp/$name-example"
+            "/tmp/$name-example"
+          done
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 \
+            verify/verify-yosupo-ds/yosupo-point-set-range-composite-bit-segment.test.cpp -o /tmp/eez-composite
+          printf '2 1\n2 3\n4 5\n1 0 2 7\n' | /tmp/eez-composite | grep -qx 73
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -mavx2 \
+            verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp -o /tmp/eez-rmq
+          printf '3 1\n3 1 2\n0 3\n' | /tmp/eez-rmq | grep -qx 1
