@@ -1,0 +1,39 @@
+name: Daily convex translation contact
+on:
+  pull_request:
+    paths:
+      - "daily/geometry/ConvexTranslationContact.hpp"
+      - "daily/geometry/ConvexHull.hpp"
+      - "daily/geometry/ConvexMinkowski.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "docs/geometry/ConvexTranslationContact.md"
+      - "tests/daily_convex_translation_contact.cpp"
+      - ".github/workflows/daily-convex-translation-contact.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_convex_translation_contact.cpp -o /tmp/daily-convex-translation-contact
+          /tmp/daily-convex-translation-contact
+          for h in ConvexTranslationContact; do
+            printf '#include "daily/geometry/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/geometry/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done

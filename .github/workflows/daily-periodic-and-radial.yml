@@ -1,0 +1,51 @@
+name: Daily periods, radial transform, and Markov
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-periodic-and-radial.yml'
+      - 'daily/dp/SubtractionGameGrundy.hpp'
+      - 'daily/convolution/KrawtchoukTransform.hpp'
+      - 'daily/linear-algebra/SymmetricInertia.hpp'
+      - 'daily/math/AbsorbingMarkovChain.hpp'
+      - 'docs/dp/SubtractionGameGrundy.md'
+      - 'docs/convolution/KrawtchoukTransform.md'
+      - 'docs/linear-algebra/SymmetricInertia.md'
+      - 'docs/math/AbsorbingMarkovChain.md'
+      - 'tests/daily_periodic_and_radial.cpp'
+      - 'daily/convolution/WalshHadamard.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'verify/custom/atcoder-dp-k.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_periodic_and_radial.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in dp/SubtractionGameGrundy convolution/KrawtchoukTransform linear-algebra/SymmetricInertia math/AbsorbingMarkovChain; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/atcoder-dp-k.cpp -o /tmp/eez-dp-k
+          diff -u <(printf 'First\n') <(printf '2 4\n2 3\n' | /tmp/eez-dp-k)
+          diff -u <(printf 'Second\n') <(printf '2 5\n2 3\n' | /tmp/eez-dp-k)
+          diff -u <(printf 'First\n') <(printf '2 7\n2 3\n' | /tmp/eez-dp-k)
+          diff -u <(printf 'Second\n') <(printf '3 20\n1 2 3\n' | /tmp/eez-dp-k)
+          diff -u <(printf 'First\n') <(printf '3 21\n1 2 3\n' | /tmp/eez-dp-k)
+          diff -u <(printf 'Second\n') <(printf '1 100000\n1\n' | /tmp/eez-dp-k)

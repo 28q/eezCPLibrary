@@ -1,0 +1,55 @@
+name: Daily rank, carry, and convex search
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-rank-carry-and-convex.yml'
+      - 'daily/math/PermutationKthRoot.hpp'
+      - 'daily/math/BinomialValuationHistogram.hpp'
+      - 'daily/math/IntegerPartitionIndex.hpp'
+      - 'daily/optimization/DiscreteConvexMinimum.hpp'
+      - 'docs/math/PermutationKthRoot.md'
+      - 'docs/math/BinomialValuationHistogram.md'
+      - 'docs/math/IntegerPartitionIndex.md'
+      - 'docs/optimization/DiscreteConvexMinimum.md'
+      - 'tests/daily_rank_carry_and_convex.cpp'
+      - 'daily/math/Factor64.hpp'
+      - 'verify/custom/codeforces-612e.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_rank_carry_and_convex.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in math/PermutationKthRoot math/BinomialValuationHistogram math/IntegerPartitionIndex optimization/DiscreteConvexMinimum; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/codeforces-612e.cpp -o /tmp/eez-cf612e
+          python3 - <<'PY'
+          import subprocess
+          for p, possible in [([2,1,4,3],True),([2,1,3,4],False),([2,3,4,5,1],True)]:
+              s=f'{len(p)}\n'+' '.join(map(str,p))+'\n'
+              q=list(map(int,subprocess.check_output(['/tmp/eez-cf612e'],input=s,text=True).split()))
+              if possible:
+                  assert sorted(q)==list(range(1,len(p)+1))
+                  assert [q[i-1] for i in q]==p
+              else:
+                  assert q==[-1]
+          PY

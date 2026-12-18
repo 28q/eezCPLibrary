@@ -1,0 +1,37 @@
+---
+title: 二部グラフの重み付き最小辺被覆 (BipartiteMinimumWeightEdgeCover)
+documentation_of: ../../daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+---
+
+重み付き二部多重グラフが与えられる。すべての頂点が少なくとも一つの選択辺に接するように辺を選び、総重みを最小にする。
+
+## 問題例
+
+左右の各拠点が少なくとも一本の回線を持つよう、設置費用付きの回線候補から最小費用の組合せを求める。
+
+## API
+
+- `minimum_weight_bipartite_edge_cover(nl,nr,edges)`: 左右の頂点数と `WeightedEdgeCoverEdge{left,right,weight}`。左右の頂点 ID はそれぞれ 0 始まり。
+- `BipartiteMinimumWeightEdgeCover{weight,edges}`: 最小総重みと採用辺の入力 ID を昇順で返す。
+- 孤立頂点があれば `nullopt`。両側とも空なら重み $0$ の空集合。
+- 負重み・重み $0$・平行辺を許す。計算中のオーバーフローを避けるため、辺重みの絶対値の総和は `INT64_MAX / 8` 以下。
+- 頂点を選んで全辺を覆う「頂点被覆」ではなく、辺を選んで全頂点を覆う。
+
+## 計算量
+
+時間 $O((N+1)(N+M+1)\log(N+M+2))$、領域 $O(N+M+1)$。
+$N$ は左右の頂点数の和、$M$ は辺数です。最小費用流の総流量は $N$ 以下です。 C++20、AVX2 不要です。
+
+負重みの辺はすべて選び、残った頂点に必要な辺数の下限を最小費用循環で満たす。各入力辺の容量は 1。
+
+```cpp
+#include "daily/graph/BipartiteMinimumWeightEdgeCover.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const std::vector<WeightedEdgeCoverEdge> links{ {0, 0, 1}, {0, 1, 2}, {1, 0, 2}, {1, 1, 8} };
+    const auto result = minimum_weight_bipartite_edge_cover(2, 2, links);
+    assert(result && result->weight == 4 && result->edges.size() == 2);
+}
+```
