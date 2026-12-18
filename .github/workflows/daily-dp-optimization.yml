@@ -1,0 +1,33 @@
+name: Daily DP optimization
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-dp-optimization.yml'
+      - 'daily/dp/BoundedKnapsack.hpp'
+      - 'daily/dp/DivideConquerDP.hpp'
+      - 'daily/dp/KnuthOptimization.hpp'
+      - 'daily/optimization/MonotoneConvexHullTrick.hpp'
+      - 'tests/daily_dp_optimization.cpp'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-dp-optimization.yml'
+      - 'daily/dp/BoundedKnapsack.hpp'
+      - 'daily/dp/DivideConquerDP.hpp'
+      - 'daily/dp/KnuthOptimization.hpp'
+      - 'daily/optimization/MonotoneConvexHullTrick.hpp'
+      - 'tests/daily_dp_optimization.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare against independent DP and line-minimum oracles
+        run: |
+          "${{ matrix.cxx }}" -std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 tests/daily_dp_optimization.cpp -o /tmp/daily-dp-optimization
+          /tmp/daily-dp-optimization

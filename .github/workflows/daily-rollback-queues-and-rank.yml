@@ -1,0 +1,28 @@
+name: Daily rollback queues and rank
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/IndexedPriorityQueue.hpp'
+      - 'daily/data-structure/RadixHeap.hpp'
+      - 'daily/data-structure/RollbackFenwickTree.hpp'
+      - 'daily/data-structure/StampedArray.hpp'
+      - 'daily/data-structure/StaticBitVector.hpp'
+      - 'tests/daily_rollback_queues_and_rank.cpp'
+      - '.github/workflows/daily-rollback-queues-and-rank.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cross-check reset, rollback, ordering and bit queries
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags="-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_rollback_queues_and_rank.cpp -o /tmp/daily-rollback-queues
+          /tmp/daily-rollback-queues
