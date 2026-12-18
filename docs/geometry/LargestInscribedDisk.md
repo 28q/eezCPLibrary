@@ -8,8 +8,9 @@ documentation_of: ../../daily/geometry/LargestInscribedDisk.hpp
 ## API
 
 - `eez::daily::planar::largest_inscribed_disk(polygon,radius_gap,max_cells=100000)`：`center,radius` は現在の候補、`upper_estimate` は最大半径の上限の数値推定。
-- `converged` は推定上限と候補の差が正の許容値 `radius_gap` 以下になったことを表す。指定セル数に達した場合は未収束の候補を返す。
-- `evaluated_cells` は実際に評価した長方形の数。多角形は穴なし・非退化・周回順、各座標の絶対値は有限で $10^{12}$ 以下。
+- `converged` は推定上限と候補の差が正の許容値 `radius_gap` 以下になったことを表す。2個の子セルを評価する余裕がない場合や、丸めのため分割できない場合にも終了する。その時点で許容差を超えていれば `converged=false`。
+- `evaluated_cells` は実際に評価した長方形の数。最初の1セルの後は常に2個ずつ追加するので、予算を使い切るとは限らない。多角形は穴なし・非退化・周回順、各座標は有限で絶対値 $10^{12}$ 以下。頂点数3未満、範囲外の座標、有限で正でない許容差、または予算0は `std::invalid_argument`。
+  軸平行の外接矩形がつぶれている場合も例外。多角形の単純性や退化の一般的な検査を行うわけではない。
 
 符号付き境界距離が1-Lipschitzであることを使い、上限の大きい長方形を二分する。
 頂点数 $N$、評価したセル数 $K$ に対し時間 $O(K(N+\log(K+1)))$、追加領域 $O(K)$。

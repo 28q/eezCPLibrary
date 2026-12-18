@@ -11,14 +11,14 @@ documentation_of: ../../daily/tree/EqualDistanceTreeVertices.hpp
 
 ## API
 
-- `EqualDistanceTreeVertices(n,edges,initial={})`: `TreeLengthEdge` の無向木。辺長は非負で総和は符号付き 64 bit に収まること。初期重みの指定が空なら全頂点の重みは 1。
-- `query(u,v)`: 等距離の頂点数 `count` と重み合計 `mass`。`midpoint` は中点に対応する長さ 0 の成分の代表頂点。同じ成分にある二頂点のクエリ（全頂点が該当）と、該当頂点なしの場合は `nullopt`。
-- `set_mass(v,w)`: 頂点重みを置き換える。重みとその合計は `uint64_t` の範囲内。辺長の変更は扱わない。
+- `EqualDistanceTreeVertices(n,edges,initial={})`: `TreeLengthEdge` の無向木。辺長は非負で総和は符号付き 64 bit に収まること。初期重みの指定が空なら全頂点の重みは 1。空でなければ頂点数分の重みを指定する。
+- `query(u,v)`: 等距離の頂点数 `count` と重み合計 `mass`。`midpoint` は中点に対応する 0 長辺連結成分で最小の元の頂点 ID。二頂点が同じ 0 長辺連結成分にある場合は全頂点が該当し、`midpoint` のみ `nullopt`。該当頂点なしなら `{0,0,nullopt}`。
+- `set_mass(v,w)`: 頂点重みを置き換える。重みとその合計は `uint64_t` の範囲内。総重みが超過する場合は `std::overflow_error` で状態を保つ。辺長の変更は扱わない。
 
 ## 計算量
 
-構築 $O(N\alpha(N))$、クエリ $O(\log^2 N)$、重み更新 $O(\log N)$、領域 $O(N)$。
-$N$ は元の木の頂点数です。 C++20、AVX2 不要です。
+元の頂点数を $N$、0 長辺縮約後の頂点数を $C$ とする。非空木で構築 $O(N\alpha(N))$、領域 $O(N)$。
+照会 $O(1+\log^2(C+1))$、重み更新 $O(1+\log(C+1))$。同じ縮約頂点への照会は $O(1)$。空木には有効な頂点照会・更新はない。
 
 長さ 0 の辺を縮約する。二頂点間のパスの中点が頂点なら、そこから双方へ向かう二方向の成分を除く。中点が正長の辺の内部なら該当する頂点はない。
 
