@@ -12,17 +12,17 @@ documentation_of: ../../daily/tree/RerootMessages.hpp
 `eez::daily::reroot_messages(n, edges, identity, combine, send, finish)` を呼び出します。
 `edges` は 0-index の端点対の `std::span<const std::pair<int,int>>` です。
 空の森・孤立点・非連結を扱えます。範囲外の端点は `std::out_of_range`、
-負の頂点数や閉路を含む入力（自己ループ・並行辺を含む）は `std::invalid_argument` です。
+負の頂点数や閉路を含む入力（自己ループ・平行辺を含む）は `std::invalid_argument`。森として辺数が多すぎる場合は端点より先に拒否する。
 
-- `combine(left, right)`：コピー可能なモノイド値 M を順に結合します。結合律と単位元だけを仮定します。
+- `combine(left, right)`：コピー構築・代入が可能なモノイド値 M を順に結合する。結合律と単位元だけを仮定します。
 - `send(edge_id, from, to, acc_without_to)`：from に届くメッセージのうち、
   to から来た1本だけを除いて集約した値から、from→to のメッセージ M を作ります。
 - `finish(v, acc_all)`：v に届く全メッセージを集約した値から、頂点 v の答えを作ります。
-  戻り型は M と異なっていても構いません。孤立点の入力値は単位元です。
+  戻り型は M と異なってもよい。結果の型は戻り値を値型にしたもので、参照を返す場合も結果にはその値を保存する。孤立点に渡す値は単位元。
 - 結果の `vertices[v]` に各頂点の答え、`messages[i][0]` に入力辺 i の左端→右端、
   `messages[i][1]` に右端→左端のメッセージが入ります。
 
-コールバックに渡すモノイド値は読み取り専用です。呼び出し順で結果が変わらないよう定義してください。逆元やデフォルト構築は不要です。
+コールバックに渡すモノイド値は読み取り専用。内部の一時値を参照することがあるため、呼び出し後まで参照を保持しない。`finish` は頂点番号の昇順に呼ぶが、`send` の呼び出し順を答えの計算に使わない。逆元やデフォルト構築は不要です。
 
 ```cpp
 #include "daily/tree/RerootMessages.hpp"
