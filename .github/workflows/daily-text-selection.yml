@@ -1,0 +1,43 @@
+name: Daily text selection and segmentation
+on:
+  pull_request:
+    paths:
+      - "daily/string/DictionarySegmentation.hpp"
+      - "daily/string/DynamicParentheses.hpp"
+      - "daily/string/LexicographicQuotaSubsequence.hpp"
+      - "daily/data-structure/SegmentTree.hpp"
+      - "daily/string/MinimumSubsequenceWindow.hpp"
+      - "daily/string/AhoCorasick.hpp"
+      - "docs/string/DictionarySegmentation.md"
+      - "docs/string/DynamicParentheses.md"
+      - "docs/string/LexicographicQuotaSubsequence.md"
+      - "docs/string/MinimumSubsequenceWindow.md"
+      - "tests/daily_text_selection.cpp"
+      - ".github/workflows/daily-text-selection.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_text_selection.cpp -o /tmp/daily-text-selection
+          /tmp/daily-text-selection
+          for h in DictionarySegmentation DynamicParentheses LexicographicQuotaSubsequence MinimumSubsequenceWindow; do
+            printf '#include "daily/string/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/string/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done

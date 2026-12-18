@@ -1,0 +1,38 @@
+name: Daily q-binomial and Krylov
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-q-binomial-and-krylov.yml'
+      - 'daily/math/GaussianBinomial.hpp'
+      - 'daily/linear-algebra/MatrixKrylov.hpp'
+      - 'docs/math/GaussianBinomial.md'
+      - 'docs/linear-algebra/MatrixKrylov.md'
+      - 'tests/daily_q_binomial_and_krylov.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, documentation examples, and official adapter
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_q_binomial_and_krylov.cpp -o /tmp/eez-krylov-test
+          /tmp/eez-krylov-test
+          for h in math/GaussianBinomial linear-algebra/MatrixKrylov; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/eez-krylov-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-krylov-example.cpp -o /tmp/eez-krylov-example
+            /tmp/eez-krylov-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp -o /tmp/eez-q-binomial
+          diff -u <(printf '3\n0\n1\n1\n') <(printf '4 5 2\n2 1\n4 1\n5 1\n6 2\n' | /tmp/eez-q-binomial)

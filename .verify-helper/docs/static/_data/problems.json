@@ -10552,5 +10552,446 @@
         "tex": "O(N\\log N+N)"
       }
     ]
+  },
+  "daily/optimization/MaximumSumRectangle.hpp": {
+    "problem": "符号付き整数の行列に対して、要素の和が最大となる非空長方形を求める。",
+    "statement": "符号付き整数の行列に対して、要素の和が最大となる非空長方形を求める。",
+    "how": "短い辺の範囲を固定し、もう一方に沿う最大部分配列和を計算する。",
+    "cost": "時間 O(min(H,W)² max(H,W))、空間 O(max(H,W))。",
+    "tags": "最大和 長方形 行列 グリッド maximum sum rectangle",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(min(H,W)² max(H,W))",
+        "tex": "O(\\min(H,W)^2\\max(H,W))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(max(H,W))",
+        "tex": "O(\\max(H,W))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/IsotonicL1.hpp": {
+    "problem": "整数列に対して、絶対誤差の総和が最小となる広義増加列を求める。",
+    "statement": "整数列に対して、絶対誤差の総和が最小となる広義増加列を求める。",
+    "how": "接頭辞ごとの末尾を最大ヒープで求め、後ろから最適列を復元する。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "単調回帰 絶対誤差 isotonic regression L1",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/dp/FunctionalGraphIndependentSet.hpp": {
+    "problem": "各頂点に遷移先と重みがあるグラフに対して、隣接頂点を同時に選ばない最大重み集合を求める。",
+    "statement": "各頂点に遷移先と重みがあるグラフに対して、隣接頂点を同時に選ばない最大重み集合を求める。",
+    "how": "木部分を葉から集約し、閉路上の採用・不採用を DP する。",
+    "cost": "時間 O(N)、空間 O(N)。",
+    "tags": "関数グラフ functional graph 独立集合 木 サイクル",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/MinimumCapitalSchedule.hpp": {
+    "problem": "先払い額と直後の還元額がある取引列に対して、必要な初期資金が最小となる実施順を求める。",
+    "statement": "先払い額と直後の還元額がある取引列に対して、必要な初期資金が最小となる実施順を求める。",
+    "how": "残高が減らない取引は先払い額昇順、残高が減る取引は還元額降順に並べる。",
+    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "tags": "最小資金 残高 取引 初期 スケジュール minimum initial capital cashback",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log(N+1))",
+        "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/PolygonSimplicity.hpp": {
+    "problem": "多角形を表す点列に対して、単純性を判定し違反する辺を求める。",
+    "statement": "多角形を表す点列に対して、単純性を判定し違反する辺を求める。",
+    "how": "隣接辺と非隣接辺の全ての対について整数で交差・重なりを判定する。",
+    "cost": "O(N^2)。",
+    "cost_parts": [
+      {
+        "text": "O(N^2)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "単純多角形 自己交差 辺衝突 polygon simplicity crossing"
+  },
+  "daily/geometry/MinimumAreaEnclosingRectangle.hpp": {
+    "problem": "凸多角形に対して、覆う長方形のうち最小面積とその隅を求める。",
+    "statement": "凸多角形に対して、覆う長方形のうち最小面積とその隅を求める。",
+    "how": "凸包辺を底辺に選び、支持点を回転キャリパーで更新する。",
+    "cost": "O(N)。",
+    "cost_parts": [
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "最小面積 外接長方形 回転キャリパー oriented bounding rectangle"
+  },
+  "daily/string/DictionarySegmentation.hpp": {
+    "problem": "辞書とテキストに対して、各接頭辞の辞書語による区切り方の最小語数と個数を求める。",
+    "how": "Aho–Corasickで単語の終端を列挙し、分割の最小値と個数を更新する。",
+    "cost": "構築 O(D+SΣ)、照会 O(N+E+1)",
+    "tags": "dictionary segmentation word break minimum count Aho 単語 区切り 辞書",
+    "statement": "辞書とテキストに対して、各接頭辞の辞書語による区切り方の最小語数と個数を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(D+SΣ)",
+        "tex": "O(D+S\\Sigma)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(N+E+1)",
+        "tex": "O(N+E+1)"
+      }
+    ]
+  },
+  "daily/string/DynamicParentheses.hpp": {
+    "problem": "一点更新を受ける丸括弧列に対して、区間の正しさと対応しない数、各括弧の相手を求める。",
+    "how": "区間内で対応付け済みの括弧を消し、残る開閉の個数を結合する。",
+    "cost": "構築 O(N+1)、更新・照会 O(log(N+1))",
+    "tags": "dynamic parentheses bracket pairing balance unmatched segment tree 括弧列 対応 更新",
+    "statement": "一点更新を受ける丸括弧列に対して、区間の正しさと対応しない数、各括弧の相手を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+1)",
+        "tex": "O(N+1)"
+      },
+      {
+        "text": "、更新・照会 "
+      },
+      {
+        "text": "O(log(N+1))",
+        "tex": "O(\\log(N+1))"
+      }
+    ]
+  },
+  "daily/string/LexicographicQuotaSubsequence.hpp": {
+    "problem": "列と記号別の選択数に対して、指定回数を満たす辞書順最小部分列を求める。",
+    "how": "残りの出現数で必要数を補えるときだけ、より大きな末尾を単調スタックから外す。",
+    "cost": "O((N+Q) log(D+2))",
+    "tags": "lexicographic smallest subsequence exact quotas monotone stack 辞書順最小 部分列 個数制約",
+    "statement": "列と記号別の選択数に対して、指定回数を満たす辞書順最小部分列を求める。",
+    "cost_parts": [
+      {
+        "text": "O((N+Q) log(D+2))",
+        "tex": "O((N+Q)\\log(D+2))"
+      }
+    ]
+  },
+  "daily/string/MinimumSubsequenceWindow.hpp": {
+    "problem": "テキストとパターンに対して、パターンを部分列として含む最短の連続区間を求める。",
+    "how": "各パターン接頭辞について現在までに可能な最も右の開始位置を、有効なバイトの一致時だけ更新する。",
+    "cost": "O(N+M+C)",
+    "tags": "minimum window subsequence shortest containing substring shortest window 最短部分列区間",
+    "statement": "テキストとパターンに対して、パターンを部分列として含む最短の連続区間を求める。",
+    "cost_parts": [
+      {
+        "text": "O(N+M+C)",
+        "tex": "O(N+M+C)"
+      }
+    ]
+  },
+  "daily/data-structure/EliasFano.hpp": {
+    "problem": "非減少な符号なし整数列を圧縮し、位置・順位・前後の値を求める。",
+    "statement": "非減少な符号なし整数列を圧縮し、位置・順位・前後の値を求める。",
+    "how": "先頭からの差を上位の単項ビット列と幅固定の下位ビット列に分ける。元の値列は保持しない。",
+    "cost": "構築 O(N)、取得・照会 O(log N)、ビット領域 O(N(1+log(1+U/N)))。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、取得・照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、ビット領域 "
+      },
+      {
+        "text": "O(N(1+log(1+U/N)))",
+        "tex": "O(N(1+\\log(1+U/N)))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "elias fano monotone compressed integers rank select predecessor successor succinct 単調列 圧縮 順位 前後探索"
+  },
+  "daily/data-structure/DynamicInversionCount.hpp": {
+    "problem": "点代入がある数列に対して、全転倒数と指定位置を含む転倒の個数を求める。",
+    "statement": "点代入がある数列に対して、全転倒数と指定位置を含む転倒の個数を求める。",
+    "how": "位置と値の順位を管理し、更新する位置を含む転倒だけを数え直す。",
+    "cost": "構築 O(P log² P)、点代入・寄与 O(log² P)、全体 O(1)、領域 O(P log P)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(P log² P)",
+        "tex": "O(P\\log^2 P)"
+      },
+      {
+        "text": "、点代入・寄与 "
+      },
+      {
+        "text": "O(log² P)",
+        "tex": "O(\\log^2 P)"
+      },
+      {
+        "text": "、全体 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(P log P)",
+        "tex": "O(P\\log P)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "dynamic inversion count registered point replacement fenwick rectangle 更新あり 転倒数 点代入 二次元BIT"
+  },
+  "daily/data-structure/RegisteredRectangleAddSum.hpp": {
+    "problem": "登録済み長方形への加算に対して、任意の照会長方形内の格子点の値の総和を求める。",
+    "statement": "登録済み長方形への加算に対して、任意の照会長方形内の格子点の値の総和を求める。",
+    "how": "各更新を四隅の差分に直し、線形四項のモーメントで格子点の和を復元する。",
+    "cost": "前計算 O(P log P)、追加・照会 O(log² P)、領域 O(P log P)。",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(P log P)",
+        "tex": "O(P\\log P)"
+      },
+      {
+        "text": "、追加・照会 "
+      },
+      {
+        "text": "O(log² P)",
+        "tex": "O(\\log^2 P)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(P log P)",
+        "tex": "O(P\\log P)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "online registered rectangle add rectangle sum 2d fenwick moments 長方形加算 長方形和 格子点 登録",
+    "examples": {
+      "static_rectangle_add_rectangle_sum": "verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp"
+    }
+  },
+  "daily/graph/ExactGraphColoring.hpp": {
+    "problem": "無向グラフに対し、隣り合う頂点に異なる色を割り当てる最少色数と、それを達成する彩色を求める。",
+    "statement": "無向グラフに対し、隣り合う頂点に異なる色を割り当てる最少色数と、それを達成する彩色を求める。",
+    "how": "彩色済み隣接頂点の相異なる色数を優先して探索する。貪欲解とクリークの上下界で枝を刈る。",
+    "cost": "時間 O(N^(N+1))、領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N^(N+1))",
+        "tex": "O(N^{N+1})"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "tags": "最小 彩色 数 exact chromatic number graph coloring DSATUR"
+  },
+  "daily/graph/MinimumSpanningForestCount.hpp": {
+    "problem": "符号付き辺重みを持つ無向多重グラフに対し、各連結成分の全域木を選ぶ最小総重みの森の個数を求める。",
+    "statement": "符号付き辺重みを持つ無向多重グラフに対し、各連結成分の全域木を選ぶ最小総重みの森の個数を求める。",
+    "how": "同重みの辺群ごとに軽い成分を縮約し、行列木定理で各連結成分の選び方を数える。",
+    "cost": "時間 O(M log(M+2)+N+sum k_i^3)、領域 O(N+M+max k_i^2)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M log(M+2)+N+sum k_i^3)",
+        "tex": "O(M\\log(M+2)+N+\\sum_i k_i^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+max k_i^2)",
+        "tex": "O(N+M+\\max_i k_i^2)"
+      }
+    ],
+    "tags": "最小全域木 全域森 個数 同重み Kruskal matrix tree minimum spanning forest count"
+  },
+  "daily/graph/PosetChainDecomposition.hpp": {
+    "problem": "有向非巡回グラフに対し、到達関係で比較可能な頂点列への最小本数の分割と、比較不能な頂点の最大集合を求める。",
+    "statement": "有向非巡回グラフに対し、到達関係で比較可能な頂点列への最小本数の分割と、比較不能な頂点の最大集合を求める。",
+    "how": "到達閉包にある順序対で二部マッチングを解き、最小頂点被覆から反鎖も復元する。",
+    "cost": "時間 O(M log(M+2)+N^2+M ceil(N/64)+(N+C) sqrt(N))、領域 O(N+M+C+N ceil(N/64))",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(M log(M+2)+N^2+M ceil(N/64)+(N+C) sqrt(N))",
+        "tex": "O(M\\log(M+2)+N^2+M\\lceil N/64\\rceil+(N+C)\\sqrt N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+C+N ceil(N/64))",
+        "tex": "O(N+M+C+N\\lceil N/64\\rceil)"
+      }
+    ],
+    "tags": "半順序 鎖 分割 反鎖 Dilworth minimum chain cover maximum antichain DAG"
+  },
+  "daily/math/GaussianBinomial.hpp": {
+    "problem": "n・k・q に対して、ガウス二項係数（q 二項係数）を求める。",
+    "how": "任意の環では漸化式、素数法では q の位数と Lucas 則で計算する。",
+    "cost": "素数版の前計算 O(N+√p)、照会 O(1+logₚ(N+1))。",
+    "tags": "Gaussian binomial q Lucas subspaces ガウス二項係数 q二項係数 部分空間",
+    "statement": "n・k・q に対して、ガウス二項係数（q 二項係数）を求める。",
+    "cost_parts": [
+      {
+        "text": "素数版の前計算 "
+      },
+      {
+        "text": "O(N+√p)",
+        "tex": "O(N+\\sqrt p)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(1+logₚ(N+1))",
+        "tex": "O(1+\\log_p(N+1))"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "q_binomial_coefficient_prime_mod": "verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp"
+    }
+  },
+  "daily/linear-algebra/MatrixKrylov.hpp": {
+    "problem": "線形写像と初期ベクトルに対して、ベクトル列の最小漸化式と遠い項を求める。",
+    "how": "ベクトルを逐次消去し、最初の従属関係を利用して多項式剰余で累乗する。",
+    "cost": "構築 O(N(1+d²)) と写像 d 回、照会 O(d² log(k+1)+Nd+N)。",
+    "tags": "Krylov minimal polynomial matrix power action deterministic ベクトル列 線形写像 最小漸化式",
+    "statement": "線形写像と初期ベクトルに対して、ベクトル列の最小漸化式と遠い項を求める。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N(1+d²))",
+        "tex": "O(N(1+d^2))"
+      },
+      {
+        "text": " と写像 d 回、照会 "
+      },
+      {
+        "text": "O(d² log(k+1)+Nd+N)",
+        "tex": "O(d^2\\log(k+1)+Nd+N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

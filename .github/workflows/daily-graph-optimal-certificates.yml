@@ -1,0 +1,45 @@
+name: Daily optimal graph certificates
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/ExactGraphColoring.hpp'
+      - 'daily/graph/MinimumSpanningForestCount.hpp'
+      - 'daily/graph/PosetChainDecomposition.hpp'
+      - 'daily/graph/KruskalForest.hpp'
+      - 'daily/graph/BipartiteMatching.hpp'
+      - 'daily/graph/DAGReachability.hpp'
+      - 'daily/linear-algebra/FieldLinearSystem.hpp'
+      - 'docs/graph/ExactGraphColoring.md'
+      - 'docs/graph/MinimumSpanningForestCount.md'
+      - 'docs/graph/PosetChainDecomposition.md'
+      - 'tests/daily_graph_optimal_certificates.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp'
+      - '.github/workflows/daily-graph-optimal-certificates.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against independent oracles and run examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_graph_optimal_certificates.cpp -o /tmp/daily-graph-optimal-certificates
+          /tmp/daily-graph-optimal-certificates
+          for doc in docs/graph/{ExactGraphColoring,MinimumSpanningForestCount,PosetChainDecomposition}.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "$doc" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp -o /tmp/mst-count
+          "$CXX" "${flags[@]}" verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp -o /tmp/chromatic-number
+          test "$(printf '3 3\n0 1\n1 2\n2 0\n' | /tmp/mst-count)" = 3
+          test "$(printf '3 3\n0 1\n1 2\n2 0\n' | /tmp/chromatic-number)" = 3
