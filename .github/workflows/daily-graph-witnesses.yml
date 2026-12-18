@@ -1,0 +1,47 @@
+name: Daily graph witnesses and batched trees
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/BridgeAugmentation.hpp'
+      - 'daily/graph/NegativeCycle.hpp'
+      - 'daily/graph/StrongOrientation.hpp'
+      - 'daily/graph/Lowlink.hpp'
+      - 'daily/graph/BellmanFord.hpp'
+      - 'daily/tree/BinaryTreeReconstruction.hpp'
+      - 'daily/tree/OfflineLCA.hpp'
+      - 'daily/tree/TreePathIntersection.hpp'
+      - 'daily/tree/TreePathLift.hpp'
+      - 'docs/graph/BridgeAugmentation.md'
+      - 'docs/graph/NegativeCycle.md'
+      - 'docs/graph/StrongOrientation.md'
+      - 'docs/tree/BinaryTreeReconstruction.md'
+      - 'docs/tree/OfflineLCA.md'
+      - 'docs/tree/TreePathIntersection.md'
+      - 'tests/daily_graph_witnesses.cpp'
+      - 'verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp'
+      - '.github/workflows/daily-graph-witnesses.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test against independent oracles and run examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_graph_witnesses.cpp -o /tmp/daily-graph-witnesses
+          /tmp/daily-graph-witnesses
+          for doc in docs/graph/{BridgeAugmentation,NegativeCycle,StrongOrientation}.md docs/tree/{BinaryTreeReconstruction,OfflineLCA,TreePathIntersection}.md; do
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "$doc" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp -o /tmp/lca-offline
+          diff -u <(printf '0\n1\n2\n') <(printf '4 3\n0 0 1\n3 2\n1 3\n2 2\n' | /tmp/lca-offline)

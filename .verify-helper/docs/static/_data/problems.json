@@ -8781,5 +8781,317 @@
         "text": "。"
       }
     ]
+  },
+  "daily/tree/OfflineLCA.hpp": {
+    "problem": "親配列で表された根付き森と頂点対の列に対し、各対の最小共通祖先を入力順に求める。",
+    "statement": "親配列で表された根付き森と頂点対の列に対し、各対の最小共通祖先を入力順に求める。",
+    "how": "頂点数 $N$、質問数 $Q$ として時間 $O((N+Q)\\alpha(N))$、領域 $O(N+Q)$。Tarjan の木走査と Union–Find を用いる。深さに比例する再帰は使わない。",
+    "cost": "時間 O((N+Q) alpha(N))、領域 O(N+Q)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O((N+Q) alpha(N))",
+        "tex": "O((N+Q)\\alpha(N))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+Q)",
+        "tex": "O(N+Q)"
+      }
+    ],
+    "tags": "親配列 森 最小共通祖先 batch offline LCA Tarjan union find"
+  },
+  "daily/tree/BinaryTreeReconstruction.hpp": {
+    "problem": "相異なるラベルの中順走査と、前順走査または後順走査に対し、それらと一致する二分木を求める。",
+    "statement": "相異なるラベルの中順走査と、前順走査または後順走査に対し、それらと一致する二分木を求める。",
+    "how": "時間 $O(N\\log N)$、領域 $O(N)$。中順列の各区間を根で左右に分け、明示的スタックで処理する。",
+    "cost": "時間 O(N log N)、領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "tags": "二分木 復元 走査 中順 前順 後順 binary tree preorder inorder postorder"
+  },
+  "daily/tree/TreePathIntersection.hpp": {
+    "problem": "根付き森上の二つの単純パスに対し、共通部分の両端の頂点を求める。",
+    "statement": "根付き森上の二つの単純パスに対し、共通部分の両端の頂点を求める。",
+    "how": "1 回の照会は時間 $O(\\log N)$、追加領域 $O(1)$。4 端点とその各対の LCA から候補を列挙し、両パスに乗るもののうち第一のパスで最初と最後の頂点を選ぶ。",
+    "cost": "時間 O(log N)、領域 O(1)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      }
+    ],
+    "tags": "木 パス 交差 共通部分 tree path intersection LCA binary lifting"
+  },
+  "daily/graph/StrongOrientation.hpp": {
+    "problem": "無向多重グラフに対し、全ての辺に向きを付けて強連結になる向き付けを求める。",
+    "statement": "無向多重グラフに対し、全ての辺に向きを付けて強連結になる向き付けを求める。",
+    "how": "時間・領域ともに $O(N+M)$。Lowlink で橋と連結性を判定し、DFS 木の辺は親から子へ、残りは子孫から祖先へ向ける。",
+    "cost": "時間 O(N+M)、領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "tags": "強連結 向き付け 無向 多重グラフ strong orientation Robbins bridge"
+  },
+  "daily/graph/BridgeAugmentation.hpp": {
+    "problem": "連結な無向多重グラフに対し、追加後のグラフに橋が一本も残らないような最少本数の追加辺を求める。",
+    "statement": "連結な無向多重グラフに対し、追加後のグラフに橋が一本も残らないような最少本数の追加辺を求める。",
+    "how": "時間・領域ともに $O(N+M)$。辺二重連結成分を縮約し、橋の木の DFS 葉順を作る。葉の個数 $L$ が奇数なら最初の葉を末尾にも加えて、列の向かい側の葉を結ぶ。非自明な橋の木では $\\lceil L/2\\rceil$ 本が必要十分。",
+    "cost": "時間 O(N+M)、領域 O(N+M)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      }
+    ],
+    "tags": "橋 解消 追加 辺二重連結 bridge augmentation edge connectivity"
+  },
+  "daily/graph/NegativeCycle.hpp": {
+    "problem": "重み付き有向グラフに対し、全頂点を対象として重み和が負の有向閉路を一本求める。",
+    "statement": "重み付き有向グラフに対し、全頂点を対象として重み和が負の有向閉路を一本求める。",
+    "how": "時間 $O(NM+N)$、追加領域 $O(N)$。仮想始点を設け、$N$ 回目の緩和で更新した頂点から先行辺を遡って閉路を抽出する。",
+    "cost": "時間 O(NM+N)、領域 O(N)",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(NM+N)",
+        "tex": "O(NM+N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      }
+    ],
+    "tags": "負閉路 復元 negative cycle Bellman-Ford witness"
+  },
+  "daily/data-structure/FenwickTree2D.hpp": {
+    "problem": "点更新のある密な格子に対して、半開長方形の総和を求める。",
+    "statement": "点更新のある密な格子に対して、半開長方形の総和を求める。",
+    "how": "格子の全座標を使える。点の事前登録は不要で、初期格子から線形に構築する。",
+    "cost": "構築 O(HW)、更新・照会 O(log(H+1) log(W+1))、領域 O(HW)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(HW)",
+        "tex": "O(HW)"
+      },
+      {
+        "text": "、更新・照会 "
+      },
+      {
+        "text": "O(log(H+1) log(W+1))",
+        "tex": "O(\\log(H+1)\\log(W+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(HW)",
+        "tex": "O(HW)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "dense two dimensional bit point add rectangle sum 2次元 Fenwick 木 BIT 点加算 長方形和"
+  },
+  "daily/data-structure/CartesianTree.hpp": {
+    "problem": "数列に対して、添字順に並び各部分木が最小値を根とする Cartesian 木を求める。",
+    "statement": "数列に対して、添字順に並び各部分木が最小値を根とする Cartesian 木を求める。",
+    "how": "単調スタックで親と左右の子を構築する。同値の場合は左側を根にする。",
+    "cost": "構築 O(N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "cartesian tree monotonic stack interval minimum range minimum monotone カルテシアン木 単調スタック 区間最小",
+    "examples": {
+      "cartesian_tree": "verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp"
+    }
+  },
+  "daily/data-structure/RangeModeIndex.hpp": {
+    "problem": "静的な数列と半開区間に対して、その区間の最頻値と出現数を求める。",
+    "statement": "静的な数列と半開区間に対して、その区間の最頻値と出現数を求める。",
+    "how": "完全ブロックの最頻値を前計算し、両端の候補を出現位置列で調べる。照会は到着順で処理できる。",
+    "cost": "前計算 O(N√N)、照会 O(√N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N√N)",
+        "tex": "O(N\\sqrt N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(√N)",
+        "tex": "O(\\sqrt N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "static range mode online occurrence frequency sqrt decomposition 区間最頻値 最頻出 頻度 平方分割",
+    "examples": {
+      "static_range_mode_query": "verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp"
+    }
+  },
+  "daily/data-structure/BucketMultiset.hpp": {
+    "problem": "キーが増減する多重集合に対して、順位・選択・境界を求める。",
+    "statement": "キーが増減する多重集合に対して、順位・選択・境界を求める。",
+    "how": "整列済みのバケットを一定の大きさに保ち、事前に知らない比較可能キーでも順位を追う。",
+    "cost": "初期化 O(N log N)、照会 O(√N)、更新 償却 O(√N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "初期化 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(√N)",
+        "tex": "O(\\sqrt N)"
+      },
+      {
+        "text": "、更新 償却 "
+      },
+      {
+        "text": "O(√N)",
+        "tex": "O(\\sqrt N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "bucket multiset online sorted order statistic kth lower upper rank 平方分割 多重集合 順位 未登録キー"
+  },
+  "daily/data-structure/SegmentTreeBeats.hpp": {
+    "problem": "整数列への区間 chmin・chmax・加算に対して、区間和・最小値・最大値を求める。",
+    "statement": "整数列への区間 chmin・chmax・加算に対して、区間和・最小値・最大値を求める。",
+    "how": "最大値・最小値と第2極値を持ち、ちょうど一方の極値だけが変わる区間を一括更新する。",
+    "cost": "前計算 O(N)、操作列 O((N+Q) log² N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "前計算 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、操作列 "
+      },
+      {
+        "text": "O((N+Q) log² N)",
+        "tex": "O((N+Q)\\log^2 N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "segment tree beats range chmin chmax add sum min max 区間下限 上限 加算 区間和 セグメント木",
+    "examples": {
+      "range_chmin_chmax_add_range_sum": "verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp"
+    }
   }
 }

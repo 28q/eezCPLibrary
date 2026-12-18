@@ -1,0 +1,37 @@
+name: Daily dense range and collections
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/FenwickTree2D.hpp'
+      - 'daily/data-structure/CartesianTree.hpp'
+      - 'daily/data-structure/RangeModeIndex.hpp'
+      - 'daily/data-structure/BucketMultiset.hpp'
+      - 'daily/data-structure/SegmentTreeBeats.hpp'
+      - 'tests/daily_range_collections.cpp'
+      - 'verify/verify-yosupo-ds/yosupo-daily-*.test.cpp'
+      - 'verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp'
+      - '.github/workflows/daily-dense-range-collections.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run independent oracles and check Library Checker drivers
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_range_collections.cpp -o /tmp/collections
+          /tmp/collections
+          for driver in \
+            verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp \
+            verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp \
+            verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
+          do
+            "$CXX" "${flags[@]}" -DNDEBUG "$driver" -o /tmp/driver
+          done
