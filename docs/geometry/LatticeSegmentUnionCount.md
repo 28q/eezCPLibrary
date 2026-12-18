@@ -9,8 +9,9 @@ documentation_of: ../../daily/geometry/LatticeSegmentUnionCount.hpp
 
 ## API
 
-- `lattice_segment_union_count(segments)`：`LatticeSegment{a,b}` の列を渡す。各端点は `IntPoint`、座標は絶対値 $10^9$ 以下。結果は `uint64_t`。
-- 同一直線上での重なり、複数線分の同一点での交差、重複入力、点への退化をすべて扱う。格子点でない交点は個数に影響しない。
+- `lattice_segment_union_count(segments)`：`LatticeSegment{a,b}` の列を渡す。各端点は `IntPoint`、座標の絶対値が $10^9$ を超える場合は `std::out_of_range`。端点の並びは任意。
+  結果は `uint64_t`、空入力なら0。
+- 同一直線上での重なり、複数線分の同一点での交差、重複入力、点への退化をすべて扱う。格子点でない交点は個数に影響しない。長さ0の線分は1格子点として扱い、ほかの線分が通る点なら追加で数えない。
 
 ~~~cpp
 #include "daily/geometry/LatticeSegmentUnionCount.hpp"

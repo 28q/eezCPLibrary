@@ -7,9 +7,11 @@ documentation_of: ../../daily/linear-algebra/PolynomialMatrixDeterminant.hpp
 
 ## API
 
-- `polynomial_matrix_determinant(a,zero,one,inv)`：体上で計算する。各要素、戻り値とも低次係数から並べる。
-- 零多項式は空列、空行列の行列式は1。入力係数列の末尾の零は許す。
-- 行ごと・列ごとの最大次数の和の小さい方を $D$ として、体の標数は0または $D$ より大きいこと。`inv` は非零元を反転する。
+- `polynomial_matrix_determinant(a,zero,one,inv)`：外側から行・列・係数を並べた `vector<vector<vector<T>>>` を受け取り、体上で計算する。各要素、戻り値とも低次係数から並べる。
+  行列が正方形でなければ `std::invalid_argument`。
+- 零多項式は空列、空行列の行列式は1。入力係数列の末尾の零は許し、戻り値の末尾の零は取り除く。零多項式だけの行・列があれば補間せず空列を返す。
+- 行ごと・列ごとの最大次数の和の小さい方を $D$ として、標数は0または $D$ より大きいこと。補間点 $0,1,\ldots,D$ が必要なので、実際の行列式の次数が小さいだけでは十分ではない。
+  `inv` は検査済みの非零元の逆元そのものを返す。補間点が0に戻って重複すれば `std::invalid_argument`。
 
 ## 計算量
 

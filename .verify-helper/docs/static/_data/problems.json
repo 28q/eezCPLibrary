@@ -70,7 +70,7 @@
       }
     ],
     "constraints": [
-      "右列が上の行で左列より真に良ければ、下の行でも真に良いことが必要。比較は厳密で、同値の方向付けはしない。"
+      "各行の比較は狭義弱順序。上の行で右列が左列より真に良ければ下の行でも真に良い。同値の方向付けはせず、最左を返す。全単調性は検証しない。"
     ]
   },
   "daily/convolution/ConvexKernelMin.hpp": {
@@ -301,28 +301,21 @@
     ]
   },
   "daily/data-structure/PersistentFoldDeque.hpp": {
-    "problem": "過去の任意の状態から両端キューの操作をやり直したい",
+    "problem": "過去版を指定する両端キューの挿入・削除・反転に対し、新しい版や指定版の要素・順序付き集約を求める。",
     "how": "分岐元の版を指定して push_front や pop_back を行う。各版の列の順序を保った積も fold で取れる。",
-    "cost": "push・反転は償却 O(1)、累計 push 数 P で fold は O(log P)",
+    "cost": "push・反転は償却 O(1)、累計 push 数 P で fold は O(1+log(P+1))",
     "tags": "永続化 deque 履歴 両端キュー",
     "examples": {
       "persistent_queue": "verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp"
     },
-    "statement": "両端キューの版と両端への挿入・削除が指定されたとき、元の版を残したまま操作結果の版を求める。",
+    "statement": "過去版を指定する両端キューの挿入・削除・反転に対し、新しい版や指定版の要素・順序付き集約を求める。",
     "cost_parts": [
       {
-        "text": "push・反転は償却 "
+        "text": "push・反転は償却 O(1)、累計 push 数 P で fold は "
       },
       {
-        "text": "O(1)",
-        "tex": "\\mathrm{O}\\left(1\\right)"
-      },
-      {
-        "text": "、累計 push 数 P で fold は "
-      },
-      {
-        "text": "O(log P)",
-        "tex": "\\mathrm{O}\\left(\\log  P\\right)"
+        "text": "O(1+log(P+1))",
+        "tex": "O(1+\\log(P+1))"
       }
     ],
     "constraints": [
@@ -452,14 +445,14 @@
     ]
   },
   "daily/data-structure/RollbackPotentialDSU.hpp": {
-    "problem": "位置の差に関する制約を仮に追加して矛盾を調べたい",
-    "how": "rollback のトークンは変更履歴の深さ。冗長な制約は深さを増やさず、削除済み分岐のトークンを再利用してもその分岐には戻れない。",
+    "problem": "群の相対値の制約を追加・巻き戻ししながら、現在の連結性、矛盾の有無、指定二頂点の相対値を求める。",
+    "how": "impose は A_u=A_v*x の矛盾を拒否せず保持する。別成分なら矛盾済みでも併合する。rollback の深さは制約件数ではなく、過去の分岐は復元しない。",
     "cost": "制約追加・相対値 O(log(N+1)) 回の群演算、全体の矛盾判定 O(1)",
     "tags": "重み付き UnionFind DSU ポテンシャル 差分制約",
     "examples": {
       "unionfind_with_potential_non_commutative_group": "verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp"
     },
-    "statement": "変数間の差の制約に対し、仮の制約を追加した系に矛盾があるか判定する。",
+    "statement": "群の相対値の制約を追加・巻き戻ししながら、現在の連結性、矛盾の有無、指定二頂点の相対値を求める。",
     "cost_parts": [
       {
         "text": "制約追加・相対値 "
@@ -5880,7 +5873,7 @@
   },
   "daily/algorithm/MonotoneNeighbors.hpp": {
     "problem": "数列に対し、各位置より小さい要素の最近傍を求める。柱の高さの列に対しては、ヒストグラムに内接する最大長方形を求める。",
-    "how": "nearest_better は大きい側や同値を許す比較にも対応する。非負の柱高からは largest_histogram_rectangle で最大長方形を復元できる。",
+    "how": "nearest_better は比較上小さい側・大きい側を選べ、or_equal でも位置自身は含めず、見つからない添字は N。最大長方形の区間は半開で、最大面積 0 の結果は全フィールド 0。",
     "cost": "時間 O(N)、空間 O(N)",
     "tags": "単調スタック monotonic stack previous smaller next greater nearest less largest rectangle histogram 長方形",
     "statement": "数列に対し、各位置より小さい要素の最近傍を求める。柱の高さの列に対しては、ヒストグラムに内接する最大長方形を求める。",
@@ -7214,7 +7207,7 @@
   },
   "daily/data-structure/RollbackFenwickTree.hpp": {
     "problem": "ゼロ列に対して点加算と取り消しを行い、現在の列の区間和を求める。",
-    "how": "snapshot は現在の履歴の長さを記録する。rollback はその長さまで履歴を切り詰める。過去の枝は復元しない。",
+    "how": "snapshot は現在残っている点加算の件数。rollback は件数を基準に内部の複数のセルを復元する。過去の枝は復元せず、不正添字・深さはアサートで検査する。",
     "cost": "更新 償却 O(log N)、照会 O(log N)、K 件の取り消し O(K log N)（K > 0、N > 1）",
     "tags": "rollback Fenwick BIT point add range sum undo ロールバック フェニック木 区間和",
     "statement": "ゼロ列に対して点加算と取り消しを行い、現在の列の区間和を求める。",
@@ -9555,7 +9548,7 @@
     "problem": "可換環上の正方行列に対して、特性多項式の係数を求める。",
     "how": "末尾主小行列を順に拡張し、行ベクトルと行列冪と列ベクトルの積から更新する。除算は不要。",
     "cost": "計算 O(n⁴) 環演算、追加領域 O(n)。",
-    "tags": "characteristic polynomial Berkowitz commutative ring 特性多項式 除算不要",
+    "tags": "characteristic polynomial Berkowitz commutative ring 特性多項式 除算不要 characteristic row-major 形状 one 零因子",
     "statement": "可換環上の正方行列に対して、特性多項式の係数を求める。",
     "cost_parts": [
       {
@@ -10623,32 +10616,11 @@
   "daily/data-structure/DynamicPermutationCycles.hpp": {
     "problem": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
     "statement": "行き先を交換する置換に対して、巡回の分割・結合と k 回先の頂点を求める。",
-    "how": "置換の出辺の交換で同一巡回を分割、または異なる巡回を併合する。successor(v,0) は自分、k は64bitの範囲で巡回長により剰余化。",
-    "cost": "構築 期待 O(N log N)、更新・照会 期待 O(log N)、領域 O(N)。",
+    "how": "置換の出辺の交換で同一巡回を分割し、別巡回を併合する。同じ有効頂点の交換は無変更。successor(v,k) の k は巡回長で剰余化する。",
+    "cost": "構築 期待 O(1+N log(N+1))、個別照会・更新 期待 O(1+log(N+1))、巡回数 O(1)、領域 O(N+1)。",
     "cost_parts": [
       {
-        "text": "構築 期待 "
-      },
-      {
-        "text": "O(N log N)",
-        "tex": "O(N\\log N)"
-      },
-      {
-        "text": "、更新・照会 期待 "
-      },
-      {
-        "text": "O(log N)",
-        "tex": "O(\\log N)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "構築 期待 O(1+N log(N+1))、個別照会・更新 期待 O(1+log(N+1))、巡回数 O(1)、領域 O(N+1)。"
       }
     ],
     "tags": "dynamic permutation cycles swap successors split join orbit successor power implicit treap 動的置換 巡回 出辺交換"
@@ -11495,7 +11467,7 @@
     "problem": "線形写像と初期ベクトルに対して、ベクトル列の最小漸化式と遠い項を求める。",
     "how": "ベクトルを逐次消去し、最初の従属関係を利用して多項式剰余で累乗する。",
     "cost": "構築 O(N(1+d²)) と写像 d 回、照会 O(d² log(k+1)+Nd+N)。",
-    "tags": "Krylov minimal polynomial matrix power action deterministic ベクトル列 線形写像 最小漸化式",
+    "tags": "Krylov minimal polynomial matrix power action deterministic ベクトル列 線形写像 最小漸化式 recurrence 係数参照 次数 零初期値 コールバックの次元",
     "statement": "線形写像と初期ベクトルに対して、ベクトル列の最小漸化式と遠い項を求める。",
     "cost_parts": [
       {
@@ -11563,7 +11535,7 @@
         "text": "。"
       }
     ],
-    "tags": "平行四辺形 個数 対角線 中点 面積0除外 parallelogram count diagonal midpoint lattice"
+    "tags": "平行四辺形 個数 対角線 中点 面積0除外 parallelogram count diagonal midpoint lattice 対角線 中点 半整数 面積0 重複除外 overflow_error"
   },
   "daily/geometry/RectangleOverlapCount.hpp": {
     "problem": "軸平行長方形の列に対して、正面積で重なる組の数と各長方形の相手数を求める。",
@@ -12288,7 +12260,7 @@
         "text": "。"
       }
     ],
-    "tags": "正方形 個数 90度回転 斜め square count points rotated square"
+    "tags": "正方形 個数 90度回転 斜め square count points rotated square 90度 斜め 正方形 重複除外 overflow_error"
   },
   "daily/geometry/PolygonLineSection.hpp": {
     "problem": "単純多角形に対して、直線で切った内部・境界の区間を求める。",
@@ -12518,7 +12490,7 @@
     "problem": "多項式を要素とする正方行列に対して、行列式を多項式として求める。",
     "how": "次数上限を見積もり、行列式の点ごとの評価を有限差分で補間する。",
     "cost": "時間 O((D+1)(N³+S)+D²)、領域 O(N²+D)。",
-    "tags": "polynomial matrix determinant interpolation transfer matrix 多項式行列 行列式 補間",
+    "tags": "polynomial matrix determinant interpolation transfer matrix 多項式行列 行列式 補間 補間範囲 次数上界 標数 零行 determinant",
     "statement": "多項式を要素とする正方行列に対して、行列式を多項式として求める。",
     "cost_parts": [
       {
@@ -12951,7 +12923,7 @@
         "text": "。"
       }
     ],
-    "tags": "最大共線点 一直線 点群 最大公約数 傾き maximum collinear points max points on a line slope"
+    "tags": "最大共線点 一直線 点群 最大公約数 傾き maximum collinear points max points on a line slope line nullopt 同座標 多重度 0始まり 外積"
   },
   "daily/optimization/WeightedMatroidGreedy.hpp": {
     "problem": "マトロイドの要素重みと独立性オラクルに対して、最大重み独立集合・基底または指定ランクの最適解を求める。",
@@ -14474,7 +14446,7 @@
   },
   "daily/data-structure/PersistentMeldableHeap.hpp": {
     "problem": "過去の優先度付きキューへの追加・先頭削除・併合が与えられ、任意の版の先頭を求める。",
-    "how": "push、pop、meld は版を返す。併合対象は empty_version で同じアリーナから作る。",
+    "how": "push、pop、meld は版を返す。併合は同一アリーナの多重集合和で、空版との併合は追加ノードなし。最後のハンドルが失われるまで累積ノードを保持する。",
     "cost": "各更新 O(1+log(M+1)) 償却、先頭参照 O(1)",
     "tags": "永続ヒープ マージ可能優先度付きキュー 部分状態を併合 巻き戻し 過去の優先度付きキュー multiset merge persistent meldable leftist heap priority queue snapshot",
     "summary": "過去の優先度付きキューへの追加・先頭削除・併合が与えられ、任意の版の先頭を求める。",
@@ -14604,7 +14576,7 @@
     "statement": "円状に並ぶ n 人を先頭から数え、k 人目を除去する操作を繰り返す。最後に残る人の番号を求める。",
     "how": "一巡目で削除できる人数をまとめて除去し、短縮後の番号を逆に写す。",
     "search_how": "人数が非常に多く、数える歩幅が小さいときに、全員のリストを持たずに最後の番号を求める。",
-    "tags": "Josephus circular elimination survivor kth last 円環 勝ち残り 生存者",
+    "tags": "Josephus circular elimination survivor kth last 円環 勝ち残り 生存者 uint64_t 円環 歩幅 0始まり 縮約",
     "cost": "時間 O(n)、小さな k では O(k log(n/k+1)+k)。領域は縮約段数に比例。",
     "cost_parts": [
       {
@@ -14861,26 +14833,19 @@
   "daily/algorithm/MinimumMonotoneChainCover.hpp": {
     "problem": "列に対して、全要素を重複なく単調部分列に分ける最小本数と分割を求める。",
     "statement": "列に対して、全要素を重複なく単調部分列に分ける最小本数と分割を求める。",
-    "how": "元の添字順に、追加可能な末尾のうち比較順で最後の鎖へ割り当てる。逆向きの障害列の長さが最小本数の証拠。狭義では同値を同じ鎖に入れない。",
-    "cost": "時間 O(N log(N+1))、空間 O(N)。",
+    "how": "元の添字順に追加可能な末尾へ割り当てる。障害列の長さが最小本数。分割が狭義なら障害は広義、分割が広義なら障害は狭義。どちらも添字順。",
+    "cost": "列長 N、最小本数 C。時間 O(1+N log(C+1))、領域 O(N+1)。",
     "tags": "最小本数 単調列 列分割 Dilworth dual obstruction minimum monotone subsequence chain cover",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "列長 N、最小本数 C。時間 "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "O(N\\log(N+1))"
+        "text": "O(1+N log(C+1))",
+        "tex": "O(1+N\\log(C+1))"
       },
       {
-        "text": "、空間 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "、領域 O(N+1)。"
       }
     ],
     "search_how": "列を最少本数の昇順列に分ける、Dilworthの証拠列、minimum monotone subsequence chain cover。"
@@ -15630,7 +15595,7 @@
   },
   "daily/algorithm/LongestMonotoneSubsequenceCount.hpp": {
     "problem": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
-    "how": "全体に加え、各位置を必ず末尾に取る部分列の最長長と添字選択数を返す。狭義と広義を選べ、剰余型で個数が0でも長さは有効。",
+    "how": "全体と各末尾の最長長と添字選択数を返す。異なる添字列は別に数える。長さと件数を分けて持ち、剰余・one=0 で件数が 0 でも正の長さは有効。",
     "cost": "時間 O(N log(N+1))、領域 O(N)",
     "tags": "LISの数 LIS数え上げ 最長増加部分列の個数 広義増加 最長減少部分列 添字の選び方 最長単調部分列 LIS counting number of longest increasing subsequences",
     "summary": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
@@ -15641,7 +15606,7 @@
       "全体・各末尾の最大長および、達成する添字列の個数。"
     ],
     "constraints": [
-      "位置で区別する。既定値は uint64_t の法、別の加算型も指定できる。"
+      "既定の uint64_t は 2^64 を法とする。Count{} は加法の零、one は添字列一つの寄与。正確な個数では中間加算まで型に収める。"
     ],
     "statement": "比較規則を持つ列に対し、最長単調部分列の長さと位置の選び方の個数を求める。",
     "cost_parts": [
@@ -15861,7 +15826,7 @@
       "範囲内にある目標 GCD の部分配列の個数と最長長。"
     ],
     "constraints": [
-      "GCD 0 は全要素が 0 の部分配列。W はビット幅。"
+      "GCD 0 は全要素が 0 の部分配列。W はビット幅。longest の型は size_t、count の型は uint64_t。"
     ],
     "statement": "点代入と区間照会に対して、指定区間に内包される GCD が目標値の部分配列の個数と最長長を求める。",
     "cost_parts": [
@@ -15879,7 +15844,7 @@
   },
   "daily/data-structure/PersistentRadixMap.hpp": {
     "problem": "未登録の整数キーへの値の代入・削除を過去の版にも行い、各版の検索や版間の差分を求める。",
-    "how": "版の枝分かれを許し、差分ではこの版→相手版の値をキー昇順で返す。削除や古い版の破棄は、共有アリーナの過去の割当を回収しない。",
+    "how": "差分はこの版から相手版への値の変化をキーの昇順で通知する。値の有無は optional、渡す参照はコールバック中のみ有効。emit の返り値で打ち切らない。",
     "cost": "各更新・検索 O(W)、差分は共有ノードを飛ばし最悪 O(N+M)",
     "tags": "永続連想配列 永続辞書 事前圧縮なし 巻き戻し マップのスナップショット 差分 順位 persistent associative array keyed versions compressed Patricia radix map diff",
     "summary": "未登録の整数キーへの値の代入・削除を過去の版にも行い、各版の検索や版間の差分を求める。",
@@ -16587,7 +16552,7 @@
   },
   "daily/algorithm/MonotoneWindowFrontiers.hpp": {
     "problem": "条件が包含に対して単調な区間問題について、各左端の右端境界と、非空の適格区間の総数・最短・最長を求める。",
-    "how": "縮小で条件が保たれる場合は最大右端、拡大で保たれる場合は最小右端を得る。後者の該当なしは N+1。境界が空区間でも、件数・長さは非空だけ。",
+    "how": "小さい区間でも条件が成立するなら最大右端、大きい区間でも成立するなら最小右端。後者の N は有効な右端で N+1 が該当なし。件数と極値は非空区間のみ。",
     "cost": "状態操作 O(N) 回、結果の領域 O(N)",
     "tags": "尺取り法 しゃくとり法 可変長スライディングウィンドウ 全左端の右端境界 適格区間数 最短条件区間 two pointers monotone windows inclusion frontier",
     "summary": "条件が包含に対して単調な区間問題について、各左端の右端境界と、非空の適格区間の総数・最短・最長を求める。",
@@ -16907,8 +16872,8 @@
   },
   "daily/data-structure/DynamicSubsetSumMex.hpp": {
     "problem": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
-    "how": "正整数の出現を個別に一度まで使い、作れない最小の正整数を求める。seed で初期に使える連続範囲を加え、型を超える mex は nullopt。",
-    "cost": "変更・照会 O(W)、領域 O(D+1)",
+    "how": "各出現を一度まで選び、初期に使える連続範囲 [0,seed) を加える。minimum_seed は全出現を取り込める初期値だが、最小欠損値が型に収まるとは限らない。",
+    "cost": "ビット幅 W、値の種類数 D。変更・照会 O(1+min(W,D))、領域 O(D+1)。minimum_seed と distinct は O(1)。",
     "tags": "部分和のMEX 部分和で作れない最小値 作れない最小の金額 動的コイン 硬貨の追加削除 区間被覆 greedy dynamic subset sum mex missing coin sum smallest unrepresentable positive integer",
     "summary": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
     "given": [
@@ -16923,18 +16888,14 @@
     "statement": "動的な正整数多重集合に対し、部分和で作れない最小の正整数を求める。",
     "cost_parts": [
       {
-        "text": "変更・照会 "
+        "text": "ビット幅 W、値の種類数 D。変更・照会 "
       },
       {
-        "text": "O(W)",
-        "tex": "\\mathrm{O}(W)"
+        "text": "O(1+min(W,D))",
+        "tex": "O(1+\\min(W,D))"
       },
       {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(D+1)",
-        "tex": "\\mathrm{O}(D+1)"
+        "text": "、領域 O(D+1)。minimum_seed と distinct は O(1)。"
       }
     ]
   },
@@ -17105,7 +17066,7 @@
     "statement": "半環の要素 A と非負整数 n が与えられる。A^n、Σ(i<n) A^i、Σ(i<n) i A^i を求める。",
     "how": "二進累乗のブロックを連結し、後半の添字をずらした分も加える。",
     "search_how": "遷移行列から、長さが一定未満の歩道の総数と、その長さの総和を同時に求める。",
-    "tags": "semiring matrix power sum geometric series walk count length moment 半環 行列累乗 等比和 長さ付き",
+    "tags": "semiring matrix power sum geometric series walk count length moment 半環 行列累乗 等比和 長さ付き スケール 加法単位元 n=0 非可換 64ビット",
     "cost": "半環の乗算 O(log(n+2)) 回。scale を省略したときは加算 O(log²(n+2)) 回。領域は半環要素の定数個。",
     "cost_parts": [
       {
@@ -17270,7 +17231,7 @@
   },
   "daily/data-structure/DynamicArithmeticSubarrays.hpp": {
     "problem": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
-    "how": "点代入後の区間内で、等しい隣接差のランから等差部分配列を数える。最長区間の両端は元配列上の0始まり。差の比較は signed64 の差分に制限されない。",
+    "how": "等しい隣接差のランから部分配列を数える。最長区間は元配列上の半開区間で、同じ長さなら最左。空の照会では count=0、longest=nullopt。",
     "cost": "更新・区間照会 O(1+log(N+1))、領域 O(N)",
     "tags": "等差部分配列 等差数列の個数 最長の等差区間 点更新 連続部分列 隣接差 ABC369 C count arithmetic subarrays dynamic arithmetic progression contiguous longest difference runs",
     "summary": "整数列への点代入に対して、指定区間に含まれる等差部分配列の個数と、最長の等差部分配列の端点を求める。",
@@ -17360,7 +17321,7 @@
     "statement": "順列 p と非負整数 K が与えられる。q^K=p を満たす順列 q を求める。",
     "how": "同じ長さのサイクルを、K の素因数に基づく必要な個数ずつ交互配置する。",
     "search_how": "一度の並べ替えを繰り返して指定の並べ替えを作りたいとき、その一度分を復元する。",
-    "tags": "permutation kth root square root cycle decomposition 順列 K乗根 平方根 サイクル 復元",
+    "tags": "permutation kth root square root cycle decomposition 順列 K乗根 平方根 サイクル 復元 k=0 恒等順列 0始まり cycle invalid_argument",
     "cost": "固定 64 ビット幅で時間・領域 O(N)。",
     "cost_parts": [
       {
@@ -18262,7 +18223,7 @@
   },
   "daily/data-structure/ClampedWalkIndex.hpp": {
     "problem": "上下限付きの加減算操作列を点更新しながら、区間の操作後の状態や、出力条件を満たす初期状態の範囲を求める。",
-    "how": "操作列の各半開区間を値型の写像に合成する。数学上の加減算を上下限へ切り詰め、指定出力閉区間の逆像を取得できる。不正境界は空の逆像と区別する。",
+    "how": "操作列は加減算した後の切り詰めを順に適用する。単一操作も single で写像にでき、then は左の写像を先に適用する。妥当だが到達不能な逆像と、不正境界の例外を区別する。",
     "cost": "区間取得・更新 O(1+log(N+1))、写像の適用・逆像 O(1)",
     "tags": "飽和加減算 上下限付き合成 クランプ 電池残量 在庫 容量 フィルター 逆像 最終状態 ABC196 E clamped walk bounded shift add subtract clamp range composition preimage",
     "summary": "上下限付きの加減算操作列を点更新しながら、区間の操作後の状態や、出力条件を満たす初期状態の範囲を求める。",
@@ -18645,7 +18606,7 @@
     "statement": "整数座標を端点とする閉線分の集合に対して、少なくとも1本の線分上にある格子点の個数を重複なく求める。",
     "how": "同一直線上で重なる区間を統合し、線分ごとに最大公約数で格子点を数え、既出の格子交点を引く。",
     "search_how": "重なったり交差したりする線分を重ねたとき、整数座標の点を合計いくつ通るかを求める。",
-    "tags": "格子点 線分 和集合 交点 最大公約数 共線 lattice points union integer segments covered points CF1036E",
+    "tags": "格子点 線分 和集合 交点 最大公約数 共線 lattice points union integer segments covered points CF1036E 端点順 長さ0 閉線分 交点 out_of_range",
     "cost": "時間 O(N² log(N+1))、領域 O(N)。",
     "cost_parts": [
       {
@@ -18947,7 +18908,7 @@
     "statement": "二つの石の山が与えられる。一方から任意個、または両方から同じ正の個数を取るゲームで、負け局面か判定し必勝手を求める。",
     "how": "黄金比の床で決まる負け局面を、平方不等式を用いて整数演算だけで探索する。",
     "search_how": "二つの山を削る操作で、等量削る手と片方だけを減らす手のどちらで負け局面に移せるか求める。",
-    "tags": "Wythoff game Beatty golden ratio two heaps nim cold position ウィトフ ゲーム 二山 石取り 必勝手",
+    "tags": "Wythoff game Beatty golden ratio two heaps nim cold position ウィトフ ゲーム 二山 石取り 必勝手 cold position exact 通常ルール 負の山 中間積",
     "cost": "時間 O(log(a+b+2)) 回の整数演算、追加領域は定数個の整数。",
     "cost_parts": [
       {
@@ -19131,7 +19092,7 @@
     "statement": "半順序を表す関係の辺と要素ごとの値が与えられる。各要素の下集合・上集合での和、またはその逆変換を求める。",
     "how": "推移閉包をビット列で一度だけ作り、比較可能な組を重複なく使って加算・減算する。",
     "search_how": "依存関係で間接的につながった要素まで集計し、複数の経路で到達しても一度だけ数える。",
-    "tags": "poset zeta mobius inversion transitive closure general incidence algebra 半順序 推移閉包 逆変換",
+    "tags": "poset zeta mobius inversion transitive closure general incidence algebra 半順序 推移閉包 逆変換 strict reachability 推移閉包 向き 番号 lower_zeta upper_mobius",
     "cost": "構築 O((n+m)B)、変換ごと O(nB+P)、領域 O(nB)。",
     "cost_parts": [
       {
@@ -22357,7 +22318,7 @@
   },
   "daily/algorithm/LongestCommonMonotoneSubsequence.hpp": {
     "problem": "二つの列に対し、両方の部分列であり単調に並ぶ列の最長長、添字対の復元、または最長となる選び方の数を求める。",
-    "how": "二番目の列で採用する末尾位置ごとに最長長を維持し、一番目の列の次の値を照合して更新する。",
+    "how": "第 2 引数の各末尾位置で最長長を維持する。短い方を第 2 引数にすると作業領域を節約できる。lcms_count では個数の超過時も最長長は返り、第 2 要素だけ nullopt。",
     "cost": "時間 O(NM)、長さ・個数照会の領域 O(M)",
     "tags": "最長共通増加部分列 最長共通単調部分列 共通減少部分列 共通非減少部分列 個数 復元 LCIS LCMS longest common increasing subsequence longest common monotone subsequence embeddings Codeforces 10D",
     "summary": "二つの列に対し、両方の部分列であり単調に並ぶ列の最長長、添字対の復元、または最長となる選び方の数を求める。",
@@ -22393,7 +22354,7 @@
     "statement": "正整数 N に対して、積が N となる因子の非減少列の個数と辞書順の順位・k 番目の分割を求める。",
     "how": "残りの積と最小の次因子を状態として、約数を順に選ぶ分岐をメモ化する。",
     "search_how": "MultiplicativePartitionIndex(N,cap,max_states,max_trial) / from_prime_factors / count() / kth(k) / rank_of(parts) / unordered factorization",
-    "tags": "乗法分割 因数分解 場合の数 約数 辞書順 multiplicative partition factor multiset unordered factorization",
+    "tags": "乗法分割 因数分解 場合の数 約数 辞書順 multiplicative partition factor multiset unordered factorization 試し割り候補 max_trial state cap 順位打ち切り 既知素因数",
     "cost": "計数 O(SD log(S+1))、空間 O(D+S)",
     "cost_parts": [
       {
@@ -22415,41 +22376,20 @@
   "daily/graph/DynamicFunctionalGraph.hpp": {
     "problem": "各頂点の行き先を一つずつ持つ有向グラフが与えられる。一頂点の行き先を変更しながら、指定頂点から $K$ 回移動した先や、最初に入る閉路を求める。",
     "statement": "各頂点の行き先を一つずつ持つ有向グラフが与えられる。一頂点の行き先を変更しながら、指定頂点から $K$ 回移動した先や、最初に入る閉路を求める。",
-    "how": "各成分の閉路から一辺を外し、残りを根付き link-cut tree で持つ。行き先の変更で閉路が壊れたときは、外していた辺を木へ戻す。",
+    "how": "次の頂点の直接取得 next と同値への設定は定数時間。jump と orbit は補助木を変更する非 const 操作。",
     "search_how": "各部屋に一つの転送先があり、その設定が変わる。指定された部屋から転送を繰り返し、非常に大きい回数の後の部屋やループに入るまでの回数を答える。",
     "tags": "動的 関数グラフ 行き先 サイクル kth successor dynamic functional graph link cut tree orbit tail cycle",
-    "cost": "構築 O(Nlog(N+2))、更新・クエリ O(log(N+2))、領域 O(N)。",
+    "cost": "構築 O(1+N log(N+1))、実変更・jump・orbit 償却 O(1+log(N+1))、領域 O(N+1)。",
     "cost_parts": [
       {
-        "text": "構築 "
-      },
-      {
-        "text": "O(Nlog(N+2))",
-        "tex": "O(N\\log(N+2))"
-      },
-      {
-        "text": "、更新・クエリ "
-      },
-      {
-        "text": "O(log(N+2))",
-        "tex": "O(\\log(N+2))"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "。"
+        "text": "構築 O(1+N log(N+1))、実変更・jump・orbit 償却 O(1+log(N+1))、領域 O(N+1)。"
       }
     ]
   },
   "daily/tree/OfflineDynamicTreePathKth.hpp": {
     "problem": "木、頂点の初期値、頂点値の置換とパスの順位クエリからなる列が与えられる。各クエリの時点で、指定二頂点間のパスに含まれる値のうち小さい方から指定順位の値を求める。",
     "statement": "木、頂点の初期値、頂点値の置換とパスの順位クエリからなる列が与えられる。各クエリの時点で、指定二頂点間のパスに含まれる値のうち小さい方から指定順位の値を求める。",
-    "how": "値を圧縮し、順位クエリを値域で分割統治する。あるしきい値以下の頂点を部分木への加算に変え、LCA を使ってパス上の個数を Fenwick 木で集計する。",
+    "how": "時系列の操作を外部からまとめて渡す。パスの両端を含み、比較同値の頂点も件数に入れる。出力は圧縮した値の代表値で、その代表選択は未規定。",
     "search_how": "道路網が木で、各地点の測定値を変更できる。過去のイベント列が与えられたとき、各照会時点のパス上の中央値や下位分位点を答える。",
     "tags": "木 パス 順位 k番目 動的 頂点更新 オフライン dynamic tree path kth order statistics offline point assignments percentile",
     "cost": "時間 O((N+U)log(N+U+2)+(N+U+Q)log(V+2)log(N+2))、領域 O(N+U+Q)。",
@@ -22476,31 +22416,17 @@
   "daily/tree/LinkCutPathFold.hpp": {
     "problem": "各頂点に値を持つ無向森が与えられる。閉路を作らない辺追加、既存辺の削除、頂点値の変更の間に、二頂点間のパスの値を順に合成した結果を求める。",
     "statement": "各頂点に値を持つ無向森が与えられる。閉路を作らない辺追加、既存辺の削除、頂点値の変更の間に、二頂点間のパスの値を順に合成した結果を求める。",
-    "how": "link-cut tree の各補助木でパスの正順・逆順の集約を保持する。パスの向きを反転するときには二つの集約値も交換する。",
+    "how": "初期状態では全点が孤立。両端を含む頂点集約を指定方向で返し、非連結なら nullopt。辺値は初期化時に用意した中継頂点で表す。",
     "search_how": "木に辺の付け替えがあり、頂点の一次関数をパスに沿って出発点から順に合成する。[Library Checker: Dynamic Tree Vertex Set Path Composite](https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite) の形式。",
     "tags": "リンクカット 動的木 森 パス集約 非可換 パス順位 LCT link cut tree dynamic forest path fold path composite",
-    "cost": "初期化 O(N)、各操作 O(log(N+2))、領域 O(N)。",
+    "cost": "初期化・領域 O(N+1)、木操作 償却 O(1+log(N+1))。",
     "cost_parts": [
       {
-        "text": "初期化 "
+        "text": "初期化・領域 O(N+1)、木操作 償却 "
       },
       {
-        "text": "O(N)",
-        "tex": "O(N)"
-      },
-      {
-        "text": "、各操作 "
-      },
-      {
-        "text": "O(log(N+2))",
-        "tex": "O(\\log(N+2))"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(N)",
-        "tex": "O(N)"
+        "text": "O(1+log(N+1))",
+        "tex": "O(1+\\log(N+1))"
       },
       {
         "text": "。"
@@ -22509,7 +22435,7 @@
   },
   "daily/algorithm/OfflineRangeAbsoluteDifferences.hpp": {
     "problem": "点置換の列に対し、指定の置換時刻・区間における位置の全ペアの絶対差の総和、中央値、中央値への絶対差最小総和を求める。",
-    "how": "Mo の走査で値の個数と値の和を Fenwick 木に保持し、一位置が全ペア絶対差に寄与する量を増減する。",
+    "how": "Mo 法と Fenwick 木で全ペア絶対差、中央値、最小 L1 総和を求める。空区間は総和 0・中央値なし。照会なしの場合は検査だけ。",
     "cost": "Mo の各移動・照会 O(log(K+1))",
     "tags": "全ペア絶対差総和 区間ペア距離 点置換 区間中央値 変更付きMo スライドコスト 最小L1費用 ABC186 D CSES Sliding Window Cost range pairwise absolute differences dynamic medians minimum absolute deviation",
     "summary": "点置換の列に対し、指定の置換時刻・区間における位置の全ペアの絶対差の総和、中央値、中央値への絶対差最小総和を求める。",
@@ -22538,7 +22464,7 @@
     "statement": "末尾に要素を追加する列について、各長さの異なる部分列の値列を、上限付きで数える。",
     "how": "部分列を末尾値ごとに分け、新しく追加した値で終わる候補数を1文字短い全部分列の個数で置き換える。",
     "search_how": "指定の長さを持つ部分列の種類数を数える。位置が違っても値列が同じなら重複しない。",
-    "tags": "異なる部分列 長さ別 数え上げ 末尾追加 飽和 distinct subsequence lengths online count capped Codeforces 1183E",
+    "tags": "異なる部分列 長さ別 数え上げ 末尾追加 飽和 distinct subsequence lengths online count capped Codeforces 1183E compare 厳密弱順序 cap=0 最大管理長 同値",
     "cost": "追加 O(K+log(D+1)+1)、照会 O(1)、領域 O((K+1)(D+1))。",
     "cost_parts": [
       {
@@ -22572,7 +22498,7 @@
     "statement": "実行時に与えられる正の奇数法に対して、繰り返しの剰余積・べき乗・逆元を 64 ビット演算だけで求める。",
     "how": "Montgomery 表現に写し、二語で保持した積を法による除算なしに還元する。",
     "search_how": "Montgomery64(m) / encode(x) / encode_signed(x) / decode(r) / add / subtract / multiply / power / inverse / runtime 64-bit modulus",
-    "tags": "モンゴメリ乗算 64ビット 剰余算術 奇数法 逆元 Montgomery runtime modulus no uint128",
+    "tags": "モンゴメリ乗算 64ビット 剰余算術 奇数法 逆元 Montgomery runtime modulus no uint128 modulus residue 同法 タグなし exponent0 decode INT64_MIN",
     "cost": "加減乗算 O(1)、べき乗 O(1+log(k+1))、空間 O(1)",
     "cost_parts": [
       {
@@ -22632,8 +22558,8 @@
   },
   "daily/algorithm/OfflineSubarrayAggregateBands.hpp": {
     "problem": "静的な列と結合的な区間演算に対し、長さが指定範囲に入り、かつ区間集約値も指定範囲に入る非空連続区間の個数を照会ごとに求める。",
-    "how": "右端ごとの同値ランを長さ区間へ変換し、集約値を掃引しながら長さへの区間加算・区間和を行う。",
-    "cost": "時間 O(N+S+(B+Q) log(B+Q+N+1))",
+    "how": "同値ランを長さ区間に写し、集約値の比較順に掃引する。無効な長さの指定は例外、値の境界が逆または全ての長さが列長を超える照会は 0。",
+    "cost": "Q′ は有効な照会数。Q′>0 の時間 O(N+Q+S+(B+Q′) log(B+Q′+N+1))、Q′=0 は O(Q+1) で集約なし。",
     "tags": "部分配列 区間長制約 集約値範囲 区間個数 部分配列GCD 部分配列OR 部分配列AND 同値ラン 2次元掃引 Fenwick CF475D CGCDSSQ LeetCode 3209 offline subarray fold length band aggregate bounds gcd xor and or subarray counts",
     "summary": "静的な列と結合的な区間演算に対し、長さが指定範囲に入り、かつ区間集約値も指定範囲に入る非空連続区間の個数を照会ごとに求める。",
     "given": [
@@ -22648,11 +22574,14 @@
     "statement": "静的な列と結合的な区間演算に対し、長さが指定範囲に入り、かつ区間集約値も指定範囲に入る非空連続区間の個数を照会ごとに求める。",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "Q′ は有効な照会数。Q′>0 の時間 "
       },
       {
-        "text": "O(N+S+(B+Q) log(B+Q+N+1))",
-        "tex": "\\mathrm{O}(N+S+(B+Q)\\log(B+Q+N+1))"
+        "text": "O(N+Q+S+(B+Q′) log(B+Q′+N+1))",
+        "tex": "O(N+Q+S+(B+Q^\\prime)\\log(B+Q^\\prime+N+1))"
+      },
+      {
+        "text": "、Q′=0 は O(Q+1) で集約なし。"
       }
     ]
   },

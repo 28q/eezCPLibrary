@@ -11,8 +11,9 @@ documentation_of: ../../daily/math/PermutationKthRoot.hpp
 
 `permutation_kth_root(p,k)`
 
-\(p\) と戻り値は、0 始まりの各要素の行き先の列。入力が順列でなければ例外、根がなければ `nullopt`。
-指数 0 では、入力が恒等順列のときだけ根が存在する。
+入力は0始まりの行き先を並べた `span<const size_t>` と `uint64_t` の指数。解は同じ形式の `vector<size_t>`。
+行き先が範囲外、または重複すれば `std::invalid_argument`。根がなければ `nullopt`。空順列は有効で、根も空。
+指数0では入力が恒等順列のときだけ根が存在し、この実装は恒等順列を返す。指数1では入力のコピーを返す。
 長さごとに、互除法で \(K\) から該当の素因数をすべて除き、必要な束の大きさを求める。素因数分解は不要。
 
 [Codeforces 612E: Square Root of Permutation](https://codeforces.com/problemset/problem/612/E) は \(K=2\) の例。
