@@ -1,0 +1,45 @@
+name: Daily dimer covers, decomposition, and annealing
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-dimer-svd-and-annealing.yml'
+      - 'daily/linear-algebra/JacobiSVD.hpp'
+      - 'daily/math/MultipleUnionCounter.hpp'
+      - 'daily/dp/GridDimerCover.hpp'
+      - 'daily/optimization/SimulatedAnnealing.hpp'
+      - 'docs/linear-algebra/JacobiSVD.md'
+      - 'docs/math/MultipleUnionCounter.md'
+      - 'docs/dp/GridDimerCover.md'
+      - 'docs/optimization/SimulatedAnnealing.md'
+      - 'tests/daily_dimer_svd_and_annealing.cpp'
+      - 'daily/math/ModInt.hpp'
+      - 'verify/custom/cses-counting-tilings.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_dimer_svd_and_annealing.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in linear-algebra/JacobiSVD math/MultipleUnionCounter dp/GridDimerCover optimization/SimulatedAnnealing; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/custom/cses-counting-tilings.cpp -o /tmp/eez-cses-tilings
+          diff -u <(printf '781\n') <(printf '4 7\n' | /tmp/eez-cses-tilings)

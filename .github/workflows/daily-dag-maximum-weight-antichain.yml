@@ -1,0 +1,32 @@
+name: Daily DAG maximum weight antichain
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/DAGMaximumWeightAntichain.hpp'
+      - 'daily/graph/MaxFlow.hpp'
+      - 'daily/graph/TopologicalSort.hpp'
+      - 'docs/graph/DAGMaximumWeightAntichain.md'
+      - 'tests/daily_dag_maximum_weight_antichain.cpp'
+      - '.github/workflows/daily-dag-maximum-weight-antichain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_dag_maximum_weight_antichain.cpp -o /tmp/weight-antichain
+          /tmp/weight-antichain
+          printf '#include "daily/graph/DAGMaximumWeightAntichain.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/DAGMaximumWeightAntichain.md >/tmp/weight-antichain-example.cpp
+          $CXX $FLAGS -I. /tmp/weight-antichain-example.cpp -o /tmp/weight-antichain-example
+          /tmp/weight-antichain-example
