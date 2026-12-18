@@ -11,10 +11,13 @@ documentation_of: ../../daily/data-structure/ProgressionFenwick.hpp
 
 - `ProgressionFenwick<T>(n)`：全て 0 の長さ $N$ の列。
 - `add(l,r,first,step)`：$a_i$ に $first+(i-l)step$ を加える。
-- `prefix_sum(r)` / `sum(l,r)` / `get(i)`：前半和・区間和・点の値。
+- `prefix_sum(r)` / `sum(l,r)` / `get(i)`：$[0,r)$ の和・$[l,r)$ の和・第 $i$ 要素。`size()` は要素数。
 
-区間は $0$ 始まりの半開範囲。$T$ は整数から変換できる可換環で、累積する中間値を表せること。
-2 で割る操作は係数の整数計算で行うため、法が偶数の剰余型も使える。
+添字は 0 始まり。空区間（$l=r$）の加算は何もしない、和は 0。
+$0\le l\le r\le N$ に反する区間、または $i\ge N$ の点は `std::out_of_range`。
+$T$ は整数から変換できる可換環。Fenwick 木で使う加算代入も必要で、係数の積・符号反転・累積が $T$ の範囲に収まること。
+二項係数 $\binom{x}{2}$ の計算では、偶数の因子を整数として先に 2 で割る。
+環で 2 の逆元を求めないので、法が偶数の剰余型も使える。
 
 ## 計算量
 

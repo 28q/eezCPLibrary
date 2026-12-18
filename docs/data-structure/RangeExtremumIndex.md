@@ -3,8 +3,8 @@ title: 静的な区間の最小・最大位置
 documentation_of: ../../daily/data-structure/RangeExtremumIndex.hpp
 ---
 
-`daily/data-structure/RangeExtremumIndex.hpp` は配列を所有し、
-半開区間内の最適要素の**位置**を返します。同値のときに最左・最右のどちらを選ぶか指定できます。
+固定配列と半開区間に対し、比較順で最初の値を取る要素の位置を求める。
+同値なら最左または最右の位置を選べる。構築後の値の変更には対応しない。
 
 ## API
 
@@ -13,8 +13,9 @@ documentation_of: ../../daily/data-structure/RangeExtremumIndex.hpp
   `Compare` は厳密弱順序を表し、const 呼び出しできる必要があります。
   最右は `ExtremumTie::latest`。添字は `int`、`vector<bool>` は非対応です。
 - `arg_extremum(l,r)`：半開区間 `[l,r)` の最適位置。
-  空区間は `nullopt`、範囲外や逆転区間は例外です。
-- `extremum(l,r)`：同じ要素への読み取り専用ポインタ。空区間は `nullptr`。
+  空区間は `nullopt`、範囲外や逆転区間は `std::out_of_range`。空配列に対しても `[0,0)` は有効。
+- `extremum(l,r)`：位置照会と同じ要素への読み取り専用ポインタ。空区間は `nullptr`。
+  ポインタと `values()` のビューは、所有配列を破棄・置換した後に使わない。
 - `values()`：所有配列の読み取り専用ビュー。`size()`：配列長。
 
 各64要素ブロックの単調スタックをビット列で表し、

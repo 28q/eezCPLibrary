@@ -8,14 +8,15 @@ documentation_of: ../../daily/data-structure/RegisteredRectangleAddSum.hpp
 ## API
 
 - `RegisteredRectangleAddSum<T>(rectangles)`：更新に使う半開長方形を前登録。初期値は全て $0$。
-- `add(rect,value)`：登録長方形の各格子点に値を加算。未登録なら変更なしで `false`。
+- `add(rect,value)`：登録長方形の各格子点に値を加算。空でない長方形は 4 境界がすべて一致する登録が必要。未登録なら変更なしで `false`。
 - `sum(rect)`：照会領域の総和。`prefix(x,y)`：境界未満の格子点の総和。照会境界の登録は不要。
-- `Rectangle{left,bottom,right,top}`：$[left,right)\times[bottom,top)$。空領域の更新は何もしない。
+- `Rectangle{left,bottom,right,top}`：$[left,right)\times[bottom,top)$。等しい境界がある空領域の更新は、未登録でも何もせず `true`。空領域の和は `T{}`。
+  左右または上下が逆転している領域は空とはみなさず、登録・更新・照会のいずれも `std::invalid_argument`。
 
-座標型は `long long`。$T$ は座標から変換できる可換環で、全中間値がその型で表せること。剰余型も使える。
+座標型は `long long`。$T$ は座標から変換できる可換環で、座標と重みの積や符号反転も含む全中間値がその型で表せること。剰余型も使える。
 疎な既存点だけでなく、範囲内の全格子点に加算される。
 更新・照会の並べ替えは不要。更新には四つの境界が登録済みの長方形と一致するものだけを使う。
 
 ## 計算量
 
-登録長方形数 $P$。前計算・領域 $O(P\log P)$、更新と照会 $O(\log^2 P)$（各対数は最低 $1$）。
+登録入力数（重複や空領域を含む）を $P$ とすると、前計算・領域 $O(1+P\log(P+1))$、更新と照会 $O(1+\log^2(P+1))$。

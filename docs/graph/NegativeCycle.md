@@ -5,13 +5,15 @@ documentation_of: ../../daily/graph/NegativeCycle.hpp
 
 重み付き有向グラフに対し、全頂点を対象として重み和が負の有向閉路を一本求める。
 
-自己ループ・並行辺を許し、頂点番号は 0 始まり。始点は指定しない。ベルマン–フォード法の途中の最小距離が符号付き64ビット範囲を下回る場合は例外を投げる。
+自己ループ・並行辺を許し、頂点番号は 0 始まり。始点は指定しない。ベルマン–フォード法の緩和候補が符号付き64ビットの下限を下回ると、負閉路の有無にかかわらず例外。
+例えば重みが最小値と $-1$ の二辺をたどる DAG でも起こる。
 
 ## API
 
-`find_negative_cycle(n, edges)` の辺型は `BellmanFordEdge{from,to,cost}`。閉路がなければ `nullopt`。
+`find_negative_cycle(n, edges)` の辺型は `BellmanFordEdge{from,to,cost}`。負閉路がなければ `nullopt`。重みが非負の閉路の有無は問わない。空グラフでも `nullopt`。
 - `vertices`: 始点と終点が同じ閉路の頂点列。
-- `edges`: 同じ順序の入力辺番号列。
+- `edges`: 入力辺 ID 列。第 $i$ 辺は頂点列の第 $i$ 頂点から第 $i+1$ 頂点へ向かう。
+  頂点列は辺列より 1 要素長い。負の自己ループは辺 1 本、同じ頂点 2 個になる。
 - 負側の緩和が範囲外なら `std::overflow_error`。
 
 ## 計算量
