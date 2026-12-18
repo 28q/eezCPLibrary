@@ -1,24 +1,25 @@
 ---
 title: 適応 Simpson 法による数値積分
-documentation_of: //daily/math/AdaptiveSimpson.hpp
+documentation_of: ../../daily/math/AdaptiveSimpson.hpp
 ---
 
 ## 問題
 
-関数 \(f\)、端点 \(a,b\) と許容誤差が与えられる。定積分 \(\int_a^b f(x)\,dx\) の近似値を求める。
+関数・積分区間・絶対誤差の目標に対して、定積分の近似値と誤差の推定値を求める。 端点を $a,b$ とすると対象は $\int_a^b f(x)\,dx$。
 
 ## API
 
-`adaptive_simpson(f,a,b,eps,budget,depth)`
+`eez::daily::adaptive_simpson(f,a,b,eps,max_evaluations=100001,max_depth=40)`
 
-`value`、Richardson 差からの `estimated_error`、評価回数 `evaluations`、収束フラグ `converged` を返す。
-上限までに局所判定を通過できなければ `converged=false`。細分不能・評価回数の不足で未確認の区間があれば誤差推定を無限大とする。
+- `value` は `long double` の近似値、`evaluations` は実際に行った関数評価回数。`estimated_error` は Richardson 差の絶対値の和。
+- `converged` はすべての部分区間が局所的な誤差判定を通ったかを示す。深さ上限などで判定を通れなければ偽。評価回数不足や丸めによる細分不能で未確認の区間が残ると、誤差推定は $+\infty$。
+- 端点と `eps` は有限で、`eps` は正、評価回数上限は3以上。違反は `invalid_argument`。標本値が非有限なら `domain_error`、近似計算が有限値に収まらなければ `overflow_error`。
 滑らかで端点を含む評価が有限な関数向け。推定値は誤差の上界ではなく、狭いピークや振動を見逃しうる。既知の不連続点では呼出側で分割する。
-反転区間では符号を反転し、長さ 0 なら評価しない。
+$a>b$ なら向きを反転して値の符号を変える。$a=b$ では引数の検査後、関数を評価せず値0・誤差0・収束扱いを返す。
 
 ## 計算量
 
-関数評価 \(E\) 回と追加時間 \(O(E)\)、メモリ \(O(D+1)\)（\(D\) は深さ）。
+関数評価 $E$ 回に加え $O(E)$ 時間、追加領域は実際の最大細分深さ $D$ に対して $O(D+1)$。長さ0なら定数時間・空間。
 
 ## 使用例
 
