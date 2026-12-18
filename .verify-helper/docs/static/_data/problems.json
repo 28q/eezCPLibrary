@@ -5072,19 +5072,19 @@
   "daily/tree/CentroidDecomposition.hpp": {
     "problem": "無向森に対し、各頂点の重心木での親と深さ、必要に応じて元の森での各重心祖先までの距離を求める。",
     "how": "parent と level で重心祖先をたどる。距離を保存した場合は dist[v][level[a]] が祖先 a までの距離になる。",
-    "cost": "構築 O(N log(N+1))、空間は距離表なし O(N)・あり O(N log(N+1))",
+    "cost": "構築 O(N log N)、空間は距離表なし O(N)・あり O(N log N)（N ≤ 1 は定数）",
     "tags": "重心分解 重心木 centroid decomposition centroid ancestor tree distances",
     "statement": "無向森に対し、各頂点の重心木での親と深さ、必要に応じて元の森での各重心祖先までの距離を求める。",
     "constraints": [
-      "距離は辺数。距離表は必要な場合だけ構築する。"
+      "単純な無向森に限る。距離は辺数。距離表は指定した場合だけ構築する。"
     ],
     "cost_parts": [
       {
         "text": "構築 "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "O(N\\log(N+1))"
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
       },
       {
         "text": "、空間は距離表なし "
@@ -5097,8 +5097,11 @@
         "text": "・あり "
       },
       {
-        "text": "O(N log(N+1))",
-        "tex": "O(N\\log(N+1))"
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "（N ≤ 1 は定数）"
       }
     ]
   },
@@ -5394,7 +5397,7 @@
       "各頂点の成分番号、成分ごとの頂点列、重複辺を除いた縮約 DAG。"
     ],
     "constraints": [
-      "自己ループ・平行辺・空グラフを許す。成分間の辺は小さい番号から大きい番号へ向かう。"
+      "自己ループ・平行辺・空グラフを許す。成分間の辺は小さい番号から大きい番号に向かう。到達関係のない成分同士の順序は未規定。"
     ],
     "cost": "時間・領域 O(N+M)",
     "cost_parts": [
@@ -5422,7 +5425,7 @@
       "トポロジカル順序、その一意性、または順序の存在を妨げる閉路。"
     ],
     "constraints": [
-      "自己ループ・平行辺を許す。閉路のある場合、order は処理できた部分だけを含む。"
+      "自己ループ・平行辺を許す。閉路がある場合、order は処理できた頂点のみ。cycle は先頭頂点を末尾に繰り返さない。"
     ],
     "cost": "通常 O(N+M)、辞書順最小 O(M+N log N)、補助領域 O(N)",
     "cost_parts": [
@@ -5464,7 +5467,7 @@
       "ジャンプ先、初到達歩数、閉路の頂点列とそこまでの距離。"
     ],
     "constraints": [
-      "歩数は符号なし 64 ビット。閉路の外にある別の枝など、到達できない頂点への距離は −1。"
+      "ジャンプの歩数は uint64_t。到達不能なら距離は −1。閉路の頂点列は移動順で、先頭は規定しない。"
     ],
     "cost": "構築・領域 O(N)、ジャンプ・距離 O(log N)、閉路情報 O(1)",
     "cost_parts": [
@@ -5532,29 +5535,29 @@
     "statement": "非負重みの有向グラフと始点集合に対し、いずれかの始点から各頂点までの最短距離と経路を求める。",
     "how": "辺数を数える場合は bfs、辺長が 0 または 1 の場合は zero_one_bfs、一般の非負辺には dijkstra を使う。",
     "given": [
-      "頂点ごとに行き先と辺長を並べた隣接リスト、始点または始点集合。"
+      "頂点ごとの隣接リストと、始点または始点リスト。単位辺は行き先のみ、重み付き辺は行き先と辺長。"
     ],
     "find": [
       "最短距離と頂点列。到達不能または距離が表現範囲を超える場合は値なし。"
     ],
     "constraints": [
-      "辺長・距離の型は int64_t。負の辺は扱わない。距離がちょうど INT64_MAX の頂点は取得できる。"
+      "辺長・距離の型は int64_t。Dijkstra は非負辺、0–1 BFS は辺長 0 または 1 に限る。未探索の辺は検査しない。距離がちょうど INT64_MAX の頂点は取得できる。"
     ],
-    "cost": "Dijkstra O(S+(N+M) log(N+M))、BFS・0–1 BFS O(S+N+M)",
+    "cost": "Dijkstra O(S+(N+M) log(N+M+2))、BFS・0–1 BFS O(S+N+M)",
     "cost_parts": [
       {
         "text": "Dijkstra "
       },
       {
-        "text": "O(S+(N+M) log(N+M))",
-        "tex": "\\mathrm{O}(S+(N+M)\\log(N+M))"
+        "text": "O(S+(N+M) log(N+M+2))",
+        "tex": "O(S+(N+M)\\log(N+M+2))"
       },
       {
         "text": "、BFS・0–1 BFS "
       },
       {
         "text": "O(S+N+M)",
-        "tex": "\\mathrm{O}(S+N+M)"
+        "tex": "O(S+N+M)"
       }
     ],
     "tags": "Dijkstra ダイクストラ 0-1 BFS 01BFS 多始点 最短距離 経路復元 shortest path",
@@ -5610,7 +5613,7 @@
   },
   "daily/algorithm/LongestIncreasingSubsequence.hpp": {
     "problem": "大小比較できる列に対し、添字の順序を保つ最長の増加部分列を一つ求める。",
-    "how": "lis_length は長さを返す。longest_increasing_subsequence は選んだ添字と、各位置で終わる最長の長さも返す。",
+    "how": "lis_length は長さを返す。longest_increasing_subsequence は選んだ添字と、各位置を末尾に使う最長の長さを返す。狭義・同値を許す広義を選べる。",
     "cost": "時間 O(N log(L+1))、長さのみの空間 O(L)",
     "tags": "LIS LNDS 最長増加部分列 狭義 広義 非減少 復元 DP patience sorting",
     "statement": "大小比較できる列に対し、添字の順序を保つ最長の増加部分列を一つ求める。",
@@ -5682,8 +5685,8 @@
   },
   "daily/algorithm/LongestCommonSubsequence.hpp": {
     "problem": "二つの列に対し、両方の列から順序を保って取り出せる最長の部分列を一つ求める。",
-    "how": "lcs_length は長さだけを、lcs_indices は対応する添字対も返す。比較対象の型が異なる場合は照合関数を渡す。",
-    "cost": "時間 O(NM)、長さのみの空間 O(min(N,M))",
+    "how": "lcs_length は長さだけを、lcs_indices は対応する添字対を返す。照合関数は常に第 1 列、第 2 列の順で呼ばれる。",
+    "cost": "時間 O(NM)（空列は定数）、長さのみの空間 O(min(N,M))",
     "tags": "LCS 最長共通部分列 longest common subsequence Hirschberg ヒルシュベルグ 編集 diff 対応復元",
     "statement": "二つの列に対し、両方の列から順序を保って取り出せる最長の部分列を一つ求める。",
     "cost_parts": [
@@ -5695,7 +5698,7 @@
         "tex": "O(NM)"
       },
       {
-        "text": "、長さのみの空間 "
+        "text": "（空列は定数）、長さのみの空間 "
       },
       {
         "text": "O(min(N,M))",
@@ -5962,11 +5965,11 @@
     }
   },
   "daily/data-structure/IntervalSet.hpp": {
-    "problem": "整数区間を追加・削除した結果として、各点の所属と最大の連続区間を求める。",
-    "how": "add/erase で集合を更新し、component で点を含む区間を返す。",
+    "problem": "整数の半開区間を追加・削除する操作列に対し、指定点が現在の集合に属するかと、その点を含む最大の連続区間を求める。",
+    "how": "add と erase は半開区間を追加・削除する。component は指定点が属する最大区間、covers は指定区間全体の包含を返す。",
     "cost": "更新 O(log(M+1)+K)、照会 O(log(M+1))",
     "tags": "interval set range set union erase 区間集合 和集合 差集合",
-    "statement": "整数区間を追加・削除した結果として、各点の所属と最大の連続区間を求める。",
+    "statement": "整数の半開区間を追加・削除する操作列に対し、指定点が現在の集合に属するかと、その点を含む最大の連続区間を求める。",
     "cost_parts": [
       {
         "text": "更新 "
@@ -5985,11 +5988,11 @@
     ]
   },
   "daily/data-structure/KSmallestSum.hpp": {
-    "problem": "数値の挿入と削除がある多重集合に対して、小さい側の k 個の和を求める。",
+    "problem": "数値の挿入・削除と、非負整数 k の変更に対して、小さい方から min(k,N) 個の和を求める。N は重複を含む要素数。",
     "how": "insert、erase_one、set_k で要素・個数を更新し、sum で現在の和を得る。",
-    "cost": "挿入・削除 O(log(N+1))、和 O(1)",
+    "cost": "挿入・削除 O(log(N+1))、和 O(1)、個数変更 O(1+D log(N+1))（D は採用個数の変化量）",
     "tags": "k smallest sum multiset 小さい順 k個 和 上位 下位",
-    "statement": "数値の挿入と削除がある多重集合に対して、小さい側の k 個の和を求める。",
+    "statement": "数値の挿入・削除と、非負整数 k の変更に対して、小さい方から min(k,N) 個の和を求める。N は重複を含む要素数。",
     "cost_parts": [
       {
         "text": "挿入・削除 "
@@ -6004,6 +6007,16 @@
       {
         "text": "O(1)",
         "tex": "O(1)"
+      },
+      {
+        "text": "、個数変更 "
+      },
+      {
+        "text": "O(1+D log(N+1))",
+        "tex": "O(1+D\\log(N+1))"
+      },
+      {
+        "text": "（D は採用個数の変化量）"
       }
     ]
   },
@@ -7605,7 +7618,7 @@
   },
   "daily/data-structure/IntervalAssignMap.hpp": {
     "problem": "整数座標の区間に値を代入し、点の値や隣接位置で値が変わる座標を求める。",
-    "how": "assign(l,r,value) で上書きし、get と changes で点の値や変化点を取得する。",
+    "how": "assign(l,r,value) で半開区間を上書きする。get は点の値、changes は変化点を返す。同値判定を変えると、get の結果は代入値と同値な代表になることがある。",
     "cost": "更新 O(log(M+1)+K)、照会 O(log(M+1))",
     "tags": "interval map assign range piecewise constant change points 区間代入 区間マップ 変化点",
     "statement": "整数座標の区間に値を代入し、点の値や隣接位置で値が変わる座標を求める。",
@@ -7674,8 +7687,8 @@
   },
   "daily/algorithm/MoOrder.hpp": {
     "problem": "更新のない列の区間照会を、窓の左端・右端の追加と削除で処理する順に並べる。",
-    "how": "mo_order で順序を得るか、run_mo に状態と4方向の端の更新、answer を渡す。",
-    "cost": "整列 O(Qlog(Q+1))、窓の移動 O(N√Q)",
+    "how": "mo_order は照会の入力番号を処理順に並べる。run_mo は空状態を受け取り、4 方向の端の操作と answer を呼び、終了時に窓を空にする。",
+    "cost": "整列 O(Q log Q)（Q ≤ 1 は定数）、窓の移動 O(N√Q)",
     "tags": "Mo algorithm offline queries SQRT decomposition Moのアルゴリズム オフライン区間照会 スライディング窓",
     "statement": "更新のない列の区間照会を、窓の左端・右端の追加と削除で処理する順に並べる。",
     "cost_parts": [
@@ -7683,11 +7696,11 @@
         "text": "整列 "
       },
       {
-        "text": "O(Qlog(Q+1))",
-        "tex": "O(Q\\log(Q+1))"
+        "text": "O(Q log Q)",
+        "tex": "O(Q\\log Q)"
       },
       {
-        "text": "、窓の移動 "
+        "text": "（Q ≤ 1 は定数）、窓の移動 "
       },
       {
         "text": "O(N√Q)",
@@ -8626,14 +8639,24 @@
     }
   },
   "daily/geometry/LatticePolygon.hpp": {
-    "problem": "格子多角形に対して、境界・内部の格子点数を求める。",
-    "statement": "格子多角形に対して、境界・内部の格子点数を求める。",
+    "problem": "整数座標で与えられた外周と穴に対して、領域の内部・境界の格子点の個数と面積の2倍を求める。",
+    "statement": "整数座標で与えられた外周と穴に対して、領域の内部・境界の格子点の個数と面積の2倍を求める。",
     "how": "辺の格子点数と符号なし面積を求め、穴を含む Pick の定理を適用する。",
-    "cost": "O(N log(C+2))。",
+    "cost": "時間 O(N log(C+2))、追加領域 O(1)。",
     "cost_parts": [
+      {
+        "text": "時間 "
+      },
       {
         "text": "O(N log(C+2))",
         "tex": "O(N\\log(C+2))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
       },
       {
         "text": "。"
@@ -8770,16 +8793,16 @@
   "daily/algorithm/OfflineRangeInversions.hpp": {
     "problem": "列と半開区間列に対して、各区間内にある反転の数を求める。",
     "statement": "列と半開区間列に対して、各区間内にある反転の数を求める。",
-    "how": "Mo 法で窓を動かし、Fenwick 木で端点に関わる反転を数える。",
-    "cost": "時間 O(N log(N+1)+Q log(Q+1)+(N√Q+Q) log(N+1))、空間 O(N+Q)。",
+    "how": "Mo 法で窓を動かし、Fenwick 木で端点に関わる反転を数える。比較で同値な要素同士は数えない。",
+    "cost": "N,Q > 1 で時間 O(N√Q log N + Q log Q)、空間 O(N+Q)。",
     "tags": "転倒数 反転数 区間 Mo Fenwick inversions",
     "cost_parts": [
       {
-        "text": "時間 "
+        "text": "N,Q > 1 で時間 "
       },
       {
-        "text": "O(N log(N+1)+Q log(Q+1)+(N√Q+Q) log(N+1))",
-        "tex": "O(N\\log(N+1)+Q\\log(Q+1)+(N\\sqrt Q+Q)\\log(N+1))"
+        "text": "O(N√Q log N + Q log Q)",
+        "tex": "O(N\\sqrt Q\\log N+Q\\log Q)"
       },
       {
         "text": "、空間 "
@@ -9865,20 +9888,27 @@
     "tags": "円 多角形 共通面積 扇形 circle polygon intersection area"
   },
   "daily/geometry/PolygonBoundaryIndex.hpp": {
-    "problem": "多角形境界に対して、弧長位置の座標や問い合わせ点からの最近点を求める。",
-    "statement": "多角形境界に対して、弧長位置の座標や問い合わせ点からの最近点を求める。",
+    "problem": "頂点の周回順に対して、周長、指定弧長での座標、問い合わせ点から境界までの最近点を求める。",
+    "statement": "頂点の周回順に対して、周長、指定弧長での座標、問い合わせ点から境界までの最近点を求める。",
     "how": "累積周長を二分探索し、最近点は各辺への射影を比較する。",
-    "cost": "座標は O(log N)、最近点は O(N)。",
+    "cost": "構築 O(N)、指定弧長の座標 O(log N)、最近点 O(N)。",
     "cost_parts": [
       {
-        "text": "座標は "
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、指定弧長の座標 "
       },
       {
         "text": "O(log N)",
         "tex": "O(\\log N)"
       },
       {
-        "text": "、最近点は "
+        "text": "、最近点 "
       },
       {
         "text": "O(N)",
@@ -10977,14 +11007,21 @@
     "tags": "半順序 鎖 分割 反鎖 Dilworth minimum chain cover maximum antichain DAG"
   },
   "daily/math/GaussianBinomial.hpp": {
-    "problem": "n・k・q に対して、ガウス二項係数（q 二項係数）を求める。",
+    "problem": "n・k・q に対してガウス二項係数を求める。素数冪 q なら有限体の部分空間数を表す。",
     "how": "任意の環では漸化式、素数法では q の位数と Lucas 則で計算する。",
-    "cost": "素数版の前計算 O(N+√p)、照会 O(1+logₚ(N+1))。",
+    "cost": "行の計算 O(n(1+K))、素数法の前計算 O(N+√p)、照会 O(1+logₚ(N+1))。",
     "tags": "Gaussian binomial q Lucas subspaces ガウス二項係数 q二項係数 部分空間",
-    "statement": "n・k・q に対して、ガウス二項係数（q 二項係数）を求める。",
+    "statement": "n・k・q に対してガウス二項係数を求める。素数冪 q なら有限体の部分空間数を表す。",
     "cost_parts": [
       {
-        "text": "素数版の前計算 "
+        "text": "行の計算 "
+      },
+      {
+        "text": "O(n(1+K))",
+        "tex": "O(n(1+K))"
+      },
+      {
+        "text": "、素数法の前計算 "
       },
       {
         "text": "O(N+√p)",
@@ -13504,30 +13541,30 @@
     "search_how": "間隔がばらばらの校正点に対し、隣の校正値を飛び越えないよう途中の値を補間する。"
   },
   "daily/math/RencontresNumbers.hpp": {
-    "problem": "整数 n が与えられる。固定点を持たない順列の個数、または固定点がちょうど k 個の順列の個数を求める。",
+    "problem": "順列長 n に対して、長さごとの完全順列の個数、または長さ n を固定したときの固定点個数別の順列数を求める。",
     "how": "完全順列の漸化式と Pascal の加法を使う。",
-    "cost": "完全順列表は時間 O(n+1)、固定点個数別の表は O((n+1)^2)。メモリはいずれも O(n+1)。",
+    "cost": "完全順列表 O(n)、固定点個数別の表 O(n^2)。空間はいずれも O(n)。",
     "cost_parts": [
       {
-        "text": "完全順列表は時間 "
+        "text": "完全順列表 "
       },
       {
-        "text": "O(n+1)",
-        "tex": "O(n+1)"
+        "text": "O(n)",
+        "tex": "O(n)"
       },
       {
-        "text": "、固定点個数別の表は "
+        "text": "、固定点個数別の表 "
       },
       {
-        "text": "O((n+1)^2)",
-        "tex": "O((n+1)^2)"
+        "text": "O(n^2)",
+        "tex": "O(n^2)"
       },
       {
-        "text": "。メモリはいずれも "
+        "text": "。空間はいずれも "
       },
       {
-        "text": "O(n+1)",
-        "tex": "O(n+1)"
+        "text": "O(n)",
+        "tex": "O(n)"
       },
       {
         "text": "。"
@@ -13537,7 +13574,7 @@
     "examples": {
       "montmort_number_mod": "verify/verify-yosupo-math/yosupo-montmort-number.test.cpp"
     },
-    "statement": "整数 n が与えられる。固定点を持たない順列の個数、または固定点がちょうど k 個の順列の個数を求める。",
+    "statement": "順列長 n に対して、長さごとの完全順列の個数、または長さ n を固定したときの固定点個数別の順列数を求める。",
     "search_how": "席替えに対し、ちょうど K 人だけが以前と同じ席になる方法の数を合成数法で数える。"
   },
   "daily/graph/BatchEdgeFailureConnectivity.hpp": {
@@ -13658,7 +13695,13 @@
         "tex": "O(N+M)"
       }
     ],
-    "tags": "クリティカルパス PERT 工程表 余裕 CPM precedence scheduling earliest latest slack"
+    "tags": "クリティカルパス PERT 工程表 余裕 CPM precedence scheduling earliest latest slack",
+    "constraints": [
+      "作業番号は 0 始まり。時刻は uint64_t。表現範囲を超える時刻と先行制約の閉路は例外。機械数など同時実行の上限制約はない。"
+    ],
+    "find": [
+      "最短完了時刻、各作業の最早・最遅開始時刻とその差、最短完了時刻を決める作業列の一つ。"
+    ]
   },
   "daily/dp/MinDistinctWeightPartition.hpp": {
     "problem": "種類番号列と分割数に対して、区間ごとの異種重みの総和が最小となる区間分割を求める。",
@@ -13769,14 +13812,24 @@
     "search_how": "部分配列和のmod最大化、負数ありの区間最適化、maximum subarray sum modulo。"
   },
   "daily/geometry/HalfPlanePolygon.hpp": {
-    "problem": "半平面と箱に対して、切断後に残る正面積の凸多角形を有理数で求める。",
-    "statement": "半平面と箱に対して、切断後に残る正面積の凸多角形を有理数で求める。",
+    "problem": "整数係数の閉半平面と軸平行長方形に対して、共通部分の正面積の多角形を有理数頂点で求める。",
+    "statement": "整数係数の閉半平面と軸平行長方形に対して、共通部分の正面積の多角形を有理数頂点で求める。",
     "how": "方向順に並べた半平面から、両端キューで有効な支持辺を選ぶ。",
-    "cost": "O(N log(N+1))。",
+    "cost": "時間 O(N log(N+1))、領域 O(N)。",
     "cost_parts": [
+      {
+        "text": "時間 "
+      },
       {
         "text": "O(N log(N+1))",
         "tex": "O(N\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
       },
       {
         "text": "。"
@@ -14635,40 +14688,33 @@
     ]
   },
   "daily/math/DescentSetPermutationCount.hpp": {
-    "problem": "長さ n と、値が前の位置より小さくなる添字の集合が与えられる。その位置でのみ下降する順列の個数を求める。",
-    "statement": "長さ n と、値が前の位置より小さくなる添字の集合が与えられる。その位置でのみ下降する順列の個数を求める。",
+    "problem": "順列の長さ n と下降位置の集合に対して、その位置でのみ下降する順列の個数を求める。",
+    "statement": "順列の長さ n と下降位置の集合に対して、その位置でのみ下降する順列の個数を求める。",
     "how": "指定箇所の切れ目ごとに昇順ブロックに分け、最後のブロックに着目した包除を行う。",
     "search_how": "隣接比較の文字列が与えられ、すべての < と > を満たす 1 から n の順列を数える。",
     "tags": "descent set permutation inequalities up down alternating zigzag 順列 下降集合 増減 包除",
-    "cost": "照会付きは時間 O((d+1)^2) と二項係数照会、領域 O(d+1)。Pascal 版は追加時間 O((n+1)^2)、領域 O(n+1)。",
+    "cost": "下降位置 d>0 なら二項係数の照会 O(d^2) 回・追加時間 O(d^2)、Pascal 版 O(n^2)。",
     "cost_parts": [
       {
-        "text": "照会付きは時間 "
+        "text": "下降位置 d>0 なら二項係数の照会 "
       },
       {
-        "text": "O((d+1)^2)",
-        "tex": "O((d+1)^2)"
+        "text": "O(d^2)",
+        "tex": "O(d^2)"
       },
       {
-        "text": " と二項係数照会、領域 "
+        "text": " 回・追加時間 "
       },
       {
-        "text": "O(d+1)",
-        "tex": "O(d+1)"
+        "text": "O(d^2)",
+        "tex": "O(d^2)"
       },
       {
-        "text": "。Pascal 版は追加時間 "
+        "text": "、Pascal 版 "
       },
       {
-        "text": "O((n+1)^2)",
-        "tex": "O((n+1)^2)"
-      },
-      {
-        "text": "、領域 "
-      },
-      {
-        "text": "O(n+1)",
-        "tex": "O(n+1)"
+        "text": "O(n^2)",
+        "tex": "O(n^2)"
       },
       {
         "text": "。"

@@ -3,11 +3,16 @@ title: トポロジカル順序と有向閉路
 documentation_of: ../../daily/graph/TopologicalSort.hpp
 ---
 
+有向グラフに対して、すべての辺が前から後ろへ向かう頂点順序と、その一意性を求める。そのような順序が存在しなければ、閉路を一つ求める。
+
 ## API
 
-- `topological_sort(g, lexicographic=false)`：結果は `order`・`cycle`・`unique` を持つ。
+- `topological_sort(g, lexicographic=false)`：$0$ 始まりの隣接リストを渡す。
+  `order` は得られた頂点順序。DAG で `lexicographic=true` なら辞書順最小。
+  閉路があるとき、`order` は処理できた頂点のみを含み、全頂点の順序ではありません。
 - `acyclic()`：全頂点を並べられたか。`unique` は順序がちょうど一つのときのみ真（空グラフも真）。
-- `cycle`：閉路を順方向に並べた頂点列。先頭は末尾に繰り返さない。DAG なら空。
+- `cycle`：閉路を順方向に並べた頂点列。末尾から先頭への辺もあり、先頭を末尾に繰り返しません。
+  自己ループならその頂点一つ。DAG なら空です。
 
 ## 計算量
 

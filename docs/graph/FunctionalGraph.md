@@ -3,13 +3,15 @@ title: 関数グラフの閉路分解・ジャンプ・距離
 documentation_of: ../../daily/graph/FunctionalGraph.hpp
 ---
 
+各頂点の移動先が一つずつ定まった有向グラフに対して、指定回数進んだ先、指定頂点への初到達歩数、到達する閉路を求める。
+
 ## API
 
-- `FunctionalGraph(next)`：各 `next[v]` は有効な頂点。空列も可。
-- `jump(v, k)`：ちょうど $k$ 歩進んだ頂点。`distance(v, w)`：$w$ に初めて到達するまでの歩数（到達不能は −1）。
+- `FunctionalGraph(next)`：$0$ 始まりの移動先を並べた整数列を渡す。空列も可。
+- `jump(v, k)`：ちょうど $k$ 歩進んだ頂点。$k$ は `uint64_t`。`distance(v, w)`：$w$ に初めて到達するまでの歩数（到達不能は −1）。
 - `depth(v)` と `entry(v)`：最初に閉路に入るまでの歩数と、そのときの頂点。閉路上では 0 と自分自身。
 - `size()`、`cycle_count()` は頂点数・閉路数。`cycle_id(v)` で到達する閉路の番号を得る。
-- `cycle(id)` は移動順の `span<const int>`。寿命はグラフに従う。閉路長はその `size()`。
+- `cycle(id)` は移動順の `span<const int>`。寿命はグラフに従う。閉路長はその `size()`。返される列の先頭や閉路番号を、頂点番号順とは仮定しないでください。
 
 ## 計算量
 
