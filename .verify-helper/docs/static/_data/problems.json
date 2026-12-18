@@ -18720,5 +18720,295 @@
         "text": "。"
       }
     ]
+  },
+  "daily/graph/BoundedOutdegreeOrientation.hpp": {
+    "problem": "無向多重グラフと各頂点の出次数上限が与えられる。一部の方向が固定された辺を保ちつつ、すべての上限を満たす向き付けを求める。または最大出次数を最小にする。",
+    "statement": "無向多重グラフと各頂点の出次数上限が与えられる。一部の方向が固定された辺を保ちつつ、すべての上限を満たす向き付けを求める。または最大出次数を最小にする。",
+    "how": "初期の向きから出次数超過を流量として移動する。ある自由辺に 1 流したら向きを反転する。不可能な場合は最小カットから上限に収まらない頂点集合を得る。",
+    "search_how": "各仕事に二人の担当候補がいるとき、固定担当を守って各人の最大担当件数を最小にする。上限が達成できない場合は仕事が集中する担当者集合も求める。",
+    "tags": "出次数制約 最大出次数最小 向き付け 最大流 負荷分散 bounded outdegree orientation minimax degree orientation pseudoarboricity",
+    "cost": "構築 O(N+M)、上限判定 O((N+2)^2(N+M+1))、最小最大化 O((N+2)^2(N+M+1)log(M+2))、領域 O(N+M+1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、上限判定 "
+      },
+      {
+        "text": "O((N+2)^2(N+M+1))",
+        "tex": "O((N+2)^2(N+M+1))"
+      },
+      {
+        "text": "、最小最大化 "
+      },
+      {
+        "text": "O((N+2)^2(N+M+1)log(M+2))",
+        "tex": "O((N+2)^2(N+M+1)\\log(M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/RectangleUnionLatticeIndex.hpp": {
+    "problem": "半開長方形の和集合上の格子点に対して、総数、所属、辞書順での順位および第 K 位の点を求める。",
+    "statement": "半開長方形の和集合上の格子点に対して、総数、所属、辞書順での順位および第 K 位の点を求める。",
+    "how": "永続被覆区間木で掃引断面を保存し、累積点数から横座標と断面内の縦座標を順に求める。",
+    "search_how": "重なりのある軸平行長方形をまとめて、覆われた格子点を列挙せずに何番目かや総数を求める。",
+    "tags": "長方形和集合 格子点 辞書順 順位選択 永続区間木 rectangle union lattice rank kth select persistent coverage",
+    "cost": "構築・領域 O(N log N)、各照会 O(log N)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、各照会 "
+      },
+      {
+        "text": "O(log N)",
+        "tex": "O(\\log N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/data-structure/IndexedLinkedList.hpp": {
+    "problem": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
+    "how": "insert_before、insert_after、erase で安定整数ハンドルを付け外し、rotate_to や reverse で順を変える。",
+    "cost": "各編集・隣接照会 O(1)、領域 O(N)",
+    "tags": "双方向連結リスト 添字連結リスト 要素の直後に挿入 配列で連結リスト 削除再挿入 並べ替え O(1)反転 ABC344 E indexed doubly linked list stable handles insert or erase rotate",
+    "summary": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
+    "given": [
+      "容量と初期ハンドル列、ハンドルを指定する編集・照会。"
+    ],
+    "find": [
+      "現在の列の順序、または指定要素の前後。"
+    ],
+    "constraints": [
+      "値には独立したハンドルを割り当てる。N はハンドル容量。"
+    ],
+    "statement": "整数ハンドルの列に対し、任意要素の前後への挿入・削除・移動と全体反転を行い、現在の順序や隣接要素を求める。",
+    "cost_parts": [
+      {
+        "text": "各編集・隣接照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "\\mathrm{O}(1)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "\\mathrm{O}(N)"
+      }
+    ]
+  },
+  "daily/math/PrimeFactorialIndex.hpp": {
+    "problem": "素数 p と上限 N<p が与えられる。指定した n に対して n! mod p を求める。",
+    "statement": "素数 p と上限 N<p が与えられる。指定した n に対して n! mod p を求める。",
+    "how": "積をおよそ平方根長のブロックに分け、連続点上の多項式値をずらして一括計算する。",
+    "search_how": "全階乗を保存できない大きな素数法で、数件から数十件の階乗を素早く評価する。",
+    "tags": "prime factorial modulo sqrt block sampling point shift large factorial 素数法 階乗 ブロック前計算",
+    "cost": "前処理 O(M(B)+B)、補助領域 O(B) と畳み込み領域、照会 O(B)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(M(B)+B)",
+        "tex": "O(M(B)+B)"
+      },
+      {
+        "text": "、補助領域 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": " と畳み込み領域、照会 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "factorial": "verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp"
+    }
+  },
+  "daily/math/CoprimeRectangleCounter.hpp": {
+    "problem": "二つの正整数の区間が与えられる。gcd(x,y)=1 となる組を数える。",
+    "statement": "二つの正整数の区間が与えられる。gcd(x,y)=1 となる組を数える。",
+    "how": "Möbius の反転で互いに素の判定を約数の和にし、同じ商をまとめて数える。",
+    "search_how": "座標軸との最大公約数で約分できない格子点を、指定の長方形の中で数える。",
+    "tags": "coprime pairs rectangle Möbius Mertens summatory totient quotient block 互いに素 長方形 組数 Möbius和",
+    "cost": "構築 O(B)、照会 O(G+Σ sqrt(t))、領域 O(B+C)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(B)",
+        "tex": "O(B)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(G+Σ sqrt(t))",
+        "tex": "O(G+\\sum\\sqrt t)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(B+C)",
+        "tex": "O(B+C)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "examples": {
+      "sum_of_totient_function": "verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp"
+    }
+  },
+  "daily/dp/MatrixChainPlan.hpp": {
+    "problem": "積として連なる行列の寸法列が与えられる。スカラー乗算回数が最小になる括り方とその回数を求める。",
+    "statement": "積として連なる行列の寸法列が与えられる。スカラー乗算回数が最小になる括り方とその回数を求める。",
+    "how": "各区間の最後に掛け合わせる位置を全て調べ、区間 DP で最小コストと分割を記録する。",
+    "search_how": "細長い行列と横長の行列が入り混じる積について、計算量の小さい実行順を復元する。",
+    "tags": "matrix chain multiplication parenthesization interval DP split order 行列連鎖 括り方 分割順序",
+    "cost": "時間 O(n³)、領域 O(n²)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n³)",
+        "tex": "O(n^3)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n²)",
+        "tex": "O(n^2)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/WythoffGame.hpp": {
+    "problem": "二つの石の山が与えられる。一方から任意個、または両方から同じ正の個数を取るゲームで、負け局面か判定し必勝手を求める。",
+    "statement": "二つの石の山が与えられる。一方から任意個、または両方から同じ正の個数を取るゲームで、負け局面か判定し必勝手を求める。",
+    "how": "黄金比の床で決まる負け局面を、平方不等式を用いて整数演算だけで探索する。",
+    "search_how": "二つの山を削る操作で、等量削る手と片方だけを減らす手のどちらで負け局面に移せるか求める。",
+    "tags": "Wythoff game Beatty golden ratio two heaps nim cold position ウィトフ ゲーム 二山 石取り 必勝手",
+    "cost": "時間 O(log(a+b+2)) 回の整数演算、追加領域は定数個の整数。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(log(a+b+2))",
+        "tex": "O(\\log(a+b+2))"
+      },
+      {
+        "text": " 回の整数演算、追加領域は定数個の整数。"
+      }
+    ]
+  },
+  "daily/string/PalindromeAnagramIndex.hpp": {
+    "problem": "固定列について、並べ替えると回文になる連続部分列の個数と最長区間を求める。指定区間を並べ替え可能にする最小置換数にも答える。",
+    "statement": "固定列について、並べ替えると回文になる連続部分列の個数と最長区間を求める。指定区間を並べ替え可能にする最小置換数にも答える。",
+    "how": "奇数回出現する値を接頭辞 XOR で表し、0または1ビットだけ違う接頭辞の個数と最初の位置を集計する。",
+    "search_how": "文字の順序を問わず回文にできる部分文字列を数え、全種類が偶数回の部分文字列や必要な置換の最小個数も調べる。",
+    "tags": "回文 並べ替え 偶奇 奇数出現 XOR awesome wonderful substrings palindrome anagram ABC295D LeetCode 1915",
+    "cost": "区間照会 O(1)、全区間の集計は平均 O(N(σ+1))。",
+    "cost_parts": [
+      {
+        "text": "区間照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、全区間の集計は平均 "
+      },
+      {
+        "text": "O(N(σ+1))",
+        "tex": "O(N(\\sigma+1))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/ExactLengthWalk.hpp": {
+    "problem": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
+    "statement": "重み付き有向多重グラフが与えられる。指定した始点・終点に対し、ちょうど $K$ 本の辺を通る歩道の最小費用を求める。",
+    "how": "2 の冪本の辺を使う最小費用の表を min-plus 積で倍化し、問い合わせ本数の 2 進展開に従って連結する。復元では、各表の中継頂点をたどって入力辺 ID を得る。",
+    "search_how": "道路の通過回数が指定されたとき、同じ道路を繰り返し通ることも許して、最安の移動列を求める。",
+    "tags": "固定長 最短路 辺数制約 min-plus 行列累乗 exact-length walk fixed-edge-count shortest walk min-plus doubling",
+    "cost": "構築 O(M+N^3log(L+1))、構築領域 O(N^2log(L+1))、費用クエリ O(N+N^2log(K+1))、復元追加 O(K)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(M+N^3log(L+1))",
+        "tex": "O(M+N^3\\log(L+1))"
+      },
+      {
+        "text": "、構築領域 "
+      },
+      {
+        "text": "O(N^2log(L+1))",
+        "tex": "O(N^2\\log(L+1))"
+      },
+      {
+        "text": "、費用クエリ "
+      },
+      {
+        "text": "O(N+N^2log(K+1))",
+        "tex": "O(N+N^2\\log(K+1))"
+      },
+      {
+        "text": "、復元追加 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

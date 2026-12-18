@@ -1,0 +1,32 @@
+name: Daily bounded outdegree orientation
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/BoundedOutdegreeOrientation.hpp'
+      - 'daily/graph/OutdegreeParityOrientation.hpp'
+      - 'daily/graph/MaxFlow.hpp'
+      - 'docs/graph/BoundedOutdegreeOrientation.md'
+      - 'tests/daily_bounded_outdegree_orientation.cpp'
+      - '.github/workflows/daily-bounded-outdegree-orientation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_bounded_outdegree_orientation.cpp -o /tmp/outdegree-bound
+          /tmp/outdegree-bound
+          printf '#include "daily/graph/BoundedOutdegreeOrientation.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/BoundedOutdegreeOrientation.md >/tmp/outdegree-bound-example.cpp
+          $CXX $FLAGS -I. /tmp/outdegree-bound-example.cpp -o /tmp/outdegree-bound-example
+          /tmp/outdegree-bound-example

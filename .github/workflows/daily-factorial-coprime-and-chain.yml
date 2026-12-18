@@ -1,0 +1,53 @@
+name: Daily factorials, coprime counts, and plans
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-factorial-coprime-and-chain.yml'
+      - 'daily/math/PrimeFactorialIndex.hpp'
+      - 'daily/math/CoprimeRectangleCounter.hpp'
+      - 'daily/dp/MatrixChainPlan.hpp'
+      - 'daily/math/WythoffGame.hpp'
+      - 'docs/math/PrimeFactorialIndex.md'
+      - 'docs/math/CoprimeRectangleCounter.md'
+      - 'docs/dp/MatrixChainPlan.md'
+      - 'docs/math/WythoffGame.md'
+      - 'tests/daily_factorial_coprime_and_chain.cpp'
+      - 'daily/fps/ConsecutiveSampleShift.hpp'
+      - 'daily/convolution/ntt998.hpp'
+      - 'daily/math/PrimeSieve.hpp'
+      - 'daily/math/Factor64.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'daily/math/IntegerKthRoot.hpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_factorial_coprime_and_chain.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in math/PrimeFactorialIndex math/CoprimeRectangleCounter dp/MatrixChainPlan math/WythoffGame; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp -o /tmp/prime-factorial
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp -o /tmp/coprime-totient
+          diff -u <(printf '1\n120\n720\n') <(printf '3\n0\n5\n6\n' | /tmp/prime-factorial)
+          diff -u <(printf '10\n') <(printf '5\n' | /tmp/coprime-totient)
