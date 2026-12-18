@@ -1,0 +1,32 @@
+name: Daily directed strong bridges
+on:
+  pull_request:
+    paths:
+      - 'daily/graph/DirectedStrongBridges.hpp'
+      - 'daily/graph/DominatorTree.hpp'
+      - 'daily/graph/StronglyConnectedComponents.hpp'
+      - 'docs/graph/DirectedStrongBridges.md'
+      - 'tests/daily_directed_strong_bridges.cpp'
+      - '.github/workflows/daily-directed-strong-bridges.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict AVX-free checks
+        run: |
+          FLAGS="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          $CXX $FLAGS tests/daily_directed_strong_bridges.cpp -o /tmp/strong-bridges
+          /tmp/strong-bridges
+          printf '#include "daily/graph/DirectedStrongBridges.hpp"\n' | $CXX $FLAGS -I. -x c++ -fsyntax-only -
+          sed -n '/^```cpp$/,/^```$/ { /^```/d; p; }' docs/graph/DirectedStrongBridges.md >/tmp/strong-bridges-example.cpp
+          $CXX $FLAGS -I. /tmp/strong-bridges-example.cpp -o /tmp/strong-bridges-example
+          /tmp/strong-bridges-example

@@ -1,0 +1,36 @@
+name: Daily polygon mass properties
+on:
+  pull_request:
+    paths:
+      - "daily/geometry/PolygonMassProperties.hpp"
+      - "daily/geometry/PlanarProjection.hpp"
+      - "docs/geometry/PolygonMassProperties.md"
+      - "tests/daily_polygon_mass_properties.cpp"
+      - ".github/workflows/daily-polygon-mass-properties.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  text-toolbox:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test text tools and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_polygon_mass_properties.cpp -o /tmp/daily-polygon-mass-properties
+          /tmp/daily-polygon-mass-properties
+          for h in PolygonMassProperties; do
+            printf '#include "daily/geometry/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
+            "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/geometry/$h.md" | sed '1d;$d' > /tmp/text-example.cpp
+            "$CXX" $flags -I. /tmp/text-example.cpp -o /tmp/text-example
+            /tmp/text-example
+          done

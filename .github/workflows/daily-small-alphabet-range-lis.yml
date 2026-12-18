@@ -1,0 +1,27 @@
+name: Daily small-alphabet dynamic range LIS
+on:
+  pull_request:
+    paths:
+      - 'daily/data-structure/SmallAlphabetRangeLIS.hpp'
+      - 'daily/algorithm/LongestIncreasingSubsequence.hpp'
+      - 'tests/daily_small_alphabet_range_lis.cpp'
+      - 'benchmarks/small_alphabet_range_lis.cpp'
+      - '.github/workflows/daily-small-alphabet-range-lis.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test updates and bounded-alphabet range LIS
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_small_alphabet_range_lis.cpp -o /tmp/daily-range-lis
+          /tmp/daily-range-lis
+          "$CXX" "${flags[@]}" -DNDEBUG benchmarks/small_alphabet_range_lis.cpp -o /tmp/daily-lis-benchmark

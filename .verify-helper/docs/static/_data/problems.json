@@ -17598,5 +17598,399 @@
         "text": "。"
       }
     ]
+  },
+  "daily/data-structure/SmallAlphabetRangeLIS.hpp": {
+    "problem": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
+    "how": "set で点更新し、query で半開区間の最長長を求める。小アルファベットの max-plus 遷移をブロック単位で保持する。",
+    "cost": "区間照会 O(B S+S² log(M+1))、点代入 O(B S²+S³ log(M+1))",
+    "tags": "点更新あり区間LIS 動的LIS 最長増加部分列 最長非減少部分列 値域が小さい 小アルファベット max-plus matrix point set range LIS dynamic longest increasing subsequence",
+    "summary": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
+    "given": [
+      "小さい整数ランクの列と、点代入・区間照会。"
+    ],
+    "find": [
+      "区間内の最長の狭義増加または広義増加部分列の長さ。"
+    ],
+    "constraints": [
+      "値域は 32 種類以下。S は値域サイズに 1 を加えた値、B はブロック長、M はブロック数。"
+    ],
+    "statement": "小さい値域を持つ整数列への点代入に対し、各照会区間に含まれる最長増加部分列の長さを求める。",
+    "cost_parts": [
+      {
+        "text": "区間照会 "
+      },
+      {
+        "text": "O(B S+S² log(M+1))",
+        "tex": "\\mathrm{O}(BS+S^2\\log(M+1))"
+      },
+      {
+        "text": "、点代入 "
+      },
+      {
+        "text": "O(B S²+S³ log(M+1))",
+        "tex": "\\mathrm{O}(BS^2+S^3\\log(M+1))"
+      }
+    ]
+  },
+  "daily/geometry/PolygonMassProperties.hpp": {
+    "problem": "単純多角形の外周と穴に対して、面積、面積重心、重心を原点とする二次の面積モーメントを求める。",
+    "statement": "単純多角形の外周と穴に対して、面積、面積重心、重心を原点とする二次の面積モーメントを求める。",
+    "how": "符号付き三角形の積分を補償和で集め、重心に座標の原点を移した2回目の走査で二次モーメントを求める。",
+    "search_how": "穴のある薄い板の重心、形状の共分散、重心まわりの断面二次モーメントを計算する。",
+    "tags": "多角形 面積 重心 二次モーメント 慣性 穴 polygon centroid area moments inertia covariance holes",
+    "cost": "時間 O(N)、領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/DirectedStrongBridges.hpp": {
+    "problem": "有向多重グラフが与えられる。1 本削除すると強連結成分の個数が増える辺をすべて求める。",
+    "statement": "有向多重グラフが与えられる。1 本削除すると強連結成分の個数が増える辺をすべて求める。",
+    "how": "元の各強連結成分で正向き・逆向きの支配木を求め、ある頂点の支配部分木の外からその頂点に直接入る辺が一つだけのとき、その辺を記録する。",
+    "search_how": "一方向の通信回線を一つの故障で取り除いたとき、相互通信できていた端末が分断される回線を列挙する。",
+    "tags": "有向強橋 強連結性 辺除去 通信分断 支配木 directed strong bridge edge dominator directed edge failure SCC split",
+    "cost": "時間 O(N+Mlog(N+2))、領域 O(N+M)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+Mlog(N+2))",
+        "tex": "O(N+M\\log(N+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/StreamingSubstringEditDistance.hpp": {
+    "problem": "固定パターンと逐次入力されるバイト列に対して、入力の現在位置で終わる連続部分列との最小編集距離を求める。",
+    "statement": "固定パターンと逐次入力されるバイト列に対して、入力の現在位置で終わる連続部分列との最小編集距離を求める。",
+    "how": "Levenshtein DP の縦差分を Myers の多倍長ビットベクトルで更新する。本文の接尾部分列または全体を比較する。",
+    "search_how": "文字の挿入・削除・置換を許して、ストリーミング入力のどの末尾で固定パターンに近い部分が現れたか調べる。",
+    "tags": "編集距離 Levenshtein Myers bit vector semi-global streaming approximate pattern substring suffix",
+    "cost": "1バイト追加 O(W)、領域 O((A+1)W) ワード。",
+    "cost_parts": [
+      {
+        "text": "1バイト追加 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O((A+1)W)",
+        "tex": "O((A+1)W)"
+      },
+      {
+        "text": " ワード。"
+      }
+    ]
+  },
+  "daily/data-structure/GlobalRelabelArray.hpp": {
+    "problem": "配列全体で同じラベルを一括置換・交換し、点代入も行いながら各位置のラベルと出現数を求める。",
+    "how": "replace_all と swap_labels で全体を変更する。set、get、count、materialize で各位置や個数を扱う。",
+    "cost": "全体置換・交換・個数照会 O(1+log(D+1))、領域 O(N+G)",
+    "tags": "同じ文字を全部置き換える 一括リネーム 色の全体置換 全体色交換 点代入と一括変更 出現数 ABC342 C global relabel replace all color merge label swap DSU",
+    "summary": "配列全体で同じラベルを一括置換・交換し、点代入も行いながら各位置のラベルと出現数を求める。",
+    "given": [
+      "ラベル列と、全体のラベル置換・交換、点代入、照会。"
+    ],
+    "find": [
+      "各位置のラベル、ラベルごとの個数、または配列全体。"
+    ],
+    "constraints": [
+      "比較上同値のラベルは同じとする。D は現在の種類数、G は累積グループ数。"
+    ],
+    "statement": "配列全体で同じラベルを一括置換・交換し、点代入も行いながら各位置のラベルと出現数を求める。",
+    "cost_parts": [
+      {
+        "text": "全体置換・交換・個数照会 "
+      },
+      {
+        "text": "O(1+log(D+1))",
+        "tex": "\\mathrm{O}(1+\\log(D+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+G)",
+        "tex": "\\mathrm{O}(N+G)"
+      }
+    ]
+  },
+  "daily/tree/DynamicTreeDistanceMoments.hpp": {
+    "problem": "頂点に重みを持つ無向森が与えられる。頂点重みを更新しながら、指定頂点から同じ連結成分への重み付き距離和と距離の二乗和を求める。",
+    "statement": "頂点に重みを持つ無向森が与えられる。頂点重みを更新しながら、指定頂点から同じ連結成分への重み付き距離和と距離の二乗和を求める。",
+    "how": "重心祖先ごとに重み・重み付き距離・二乗距離を集計する。問い合わせ元と同じ枝を引き、重心からの距離を二項展開して足し戻す。",
+    "search_how": "各地点の人口が増減するとき、候補地点ごとの人口で重み付けした距離和と二乗距離和を問い合わせる。",
+    "tags": "木 距離和 距離二乗 頂点重み更新 動的重心分解 dynamic tree distance sum weighted distance moments vertex updates centroid decomposition",
+    "cost": "構築・領域 O(Nlog(N+2))、加算・代入・問い合わせ O(log(N+2))、頂点重みの取得 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築・領域 "
+      },
+      {
+        "text": "O(Nlog(N+2))",
+        "tex": "O(N\\log(N+2))"
+      },
+      {
+        "text": "、加算・代入・問い合わせ "
+      },
+      {
+        "text": "O(log(N+2))",
+        "tex": "O(\\log(N+2))"
+      },
+      {
+        "text": "、頂点重みの取得 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/geometry/LargestEmptyRectangle.hpp": {
+    "problem": "疎な整数点を障害物とし、枠内の軸平行長方形のうち、厳密な内部に点を含まないものの最大面積を求める。",
+    "statement": "疎な整数点を障害物とし、枠内の軸平行長方形のうち、厳密な内部に点を含まないものの最大面積を求める。",
+    "how": "一方の方向の辺を固定してもう片方を走査し、挟まれた障害物の縦座標の最大間隔を動的に保つ。",
+    "search_how": "障害点に触れてもよいが内部に入れてはいけないとき、枠に収まる最大の空き長方形の位置を求める。",
+    "tags": "最大空長方形 軸平行 障害点 疎な点 走査 largest empty rectangle point obstacles maximal gap",
+    "cost": "時間 O(N log N + U² + UN log(N+1))、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N + U² + UN log(N+1))",
+        "tex": "O(N\\log N+U^2+UN\\log(N+1))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/string/StreamingSubsequenceDictionary.hpp": {
+    "problem": "固定した複数のパターンに対して、逐次入力の本文中に各パターンが部分列として初めて現れる時点と対応添字列を求める。",
+    "statement": "固定した複数のパターンに対して、逐次入力の本文中に各パターンが部分列として初めて現れる時点と対応添字列を求める。",
+    "how": "辞書トライの各未実現接頭辞を次に待つバイトで分け、対応する入力バイトが来たときだけ有効化する。",
+    "search_how": "本文をすべて保存せずに、辞書のうち何語が飛び飛びの位置を使って読み取れるかを逐次数える。",
+    "tags": "部分列 辞書 オンライン 入力ストリーム 出現時点 トライ matching subsequences streaming dictionary buckets LeetCode 792",
+    "cost": "本文の処理合計 O(T+V+P)、領域 O(V+P)。",
+    "cost_parts": [
+      {
+        "text": "本文の処理合計 "
+      },
+      {
+        "text": "O(T+V+P)",
+        "tex": "O(T+V+P)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(V+P)",
+        "tex": "O(V+P)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/linear-algebra/LinearConsistencyPlan.hpp": {
+    "problem": "体上の同じ係数行列 A と複数の右辺 b が与えられる。各 Ax=b の一解、または矛盾を証明する線形結合を求める。",
+    "statement": "体上の同じ係数行列 A と複数の右辺 b が与えられる。各 Ax=b の一解、または矛盾を証明する線形結合を求める。",
+    "how": "行基本変形を係数行列と単位行列に施し、作った変換を各右辺に使い回す。",
+    "search_how": "係数が固定された校正式に新しい測定値を流し、矛盾するなら何を足し引きすると矛盾するか示す。",
+    "tags": "linear consistency certificate left nullspace right kernel repeated RHS row reduction 矛盾証明 連立方程式 核 基底",
+    "cost": "構築 O((r+1)m(m+n)+n)、照会 O(m²+n)、領域 O(m(m+n))。基底出力の領域は別。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O((r+1)m(m+n)+n)",
+        "tex": "O((r+1)m(m+n)+n)"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "O(m²+n)",
+        "tex": "O(m^2+n)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(m(m+n))",
+        "tex": "O(m(m+n)"
+      },
+      {
+        "text": "。基底出力の領域は別。"
+      }
+    ],
+    "examples": {
+      "system_of_linear_equations": "verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp"
+    }
+  },
+  "daily/fps/ReedSolomonDecode.hpp": {
+    "problem": "相異なる点での値の組が与えられる。最大 e 件の誤りを許し、次数が k 未満の多項式を復元する。",
+    "statement": "相異なる点での値の組が与えられる。最大 e 件の誤りを許し、次数が k 未満の多項式を復元する。",
+    "how": "誤り位置を零点とするモニック多項式を導入し、Berlekamp–Welch 法の線形系を解く。",
+    "search_how": "入力に数件の破損がある場合でも、余分な標本点から元の低次多項式と誤りの位置を得る。",
+    "tags": "Berlekamp Welch Reed Solomon interpolation corrupt samples decoding error correction 多項式復元 誤り訂正",
+    "cost": "時間 O(n²+n(k+2e)²)、領域 O(n(k+2e))。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(n²+n(k+2e)²)",
+        "tex": "O(n^2+n(k+2e)^2)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(n(k+2e))",
+        "tex": "O(n(k+2e))"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/optimization/LargeTargetCoinChange.hpp": {
+    "problem": "正の額面列と金額が与えられる。各額面を何枚でも使えるとき、指定の金額を作る最少枚数とその内訳を求める。",
+    "statement": "正の額面列と金額が与えられる。各額面を何枚でも使えるとき、指定の金額を作る最少枚数とその内訳を求める。",
+    "how": "最大額面を何枚か補える条件で、各剰余類の不足額を最短路で最小にする。",
+    "search_how": "最大額面が比較的小さく金額が非常に大きい場合に、全金額を DP せず最適な両替を求める。",
+    "tags": "unbounded coin change large target minimum number of coins residue deficit shortest path 両替 最少枚数 硬貨 剰余",
+    "cost": "構築 O(C log(C+1)+MC log(M+1)+LC)、領域 O(M+L+C)、枚数照会 O(1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(C log(C+1)+MC log(M+1)+LC)",
+        "tex": "O(C\\log(C+1)+MC\\log(M+1)+LC)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(M+L+C)",
+        "tex": "O(M+L+C)"
+      },
+      {
+        "text": "、枚数照会 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/math/NonAdjacentForm.hpp": {
+    "problem": "符号なし整数 n と窓幅 w が与えられる。非零の符号付き奇数桁が少なくとも w 位置離れた二進展開を求める。",
+    "statement": "符号なし整数 n と窓幅 w が与えられる。非零の符号付き奇数桁が少なくとも w 位置離れた二進展開を求める。",
+    "how": "下位 w ビットを中心化して符号付き桁に選び、繰り上がりを幅あふれなく処理する。",
+    "search_how": "繰り返し倍加を使う計算で、非零の桁の位置だけを列挙して加減算回数を抑える。",
+    "tags": "window non-adjacent form NAF signed digit binary exponent 稀疎二進展開 非隣接形式 符号付き桁",
+    "cost": "時間 O(log(n+2))、出力を除く領域 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(log(n+2))",
+        "tex": "O(\\log(n+2))"
+      },
+      {
+        "text": "、出力を除く領域 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
+  },
+  "daily/graph/WeightedDAGPathCover.hpp": {
+    "problem": "遷移費用と各頂点でのパス開始・終了費用を持つ DAG が与えられる。各頂点をちょうど一度使う頂点素パス被覆について、本数ごとに最小費用を求める。",
+    "statement": "遷移費用と各頂点でのパス開始・終了費用を持つ DAG が与えられる。各頂点をちょうど一度使う頂点素パス被覆について、本数ごとに最小費用を求める。",
+    "how": "全頂点を単独パスにした費用を基準とする。辺を選んでパスを接続するたびに、遷移費用を足し、対応する開始・終了費用を引く。頂点の左右コピー間の最小費用マッチングで接続数を制御する。",
+    "search_how": "各作業に引継ぎ費用、開始時の準備費用、終了時の撤収費用があるとき、指定人数で全作業を担当する最小費用と担当順を求める。",
+    "tags": "重み付きDAGパス被覆 パス本数固定 開始終了費用 費用プロファイル minimum cost DAG path cover fixed cardinality vertex disjoint paths weighted",
+    "cost": "構築 O(N+M)、各計算の時間 O((N+1)(N+M+1)log(N+M+2))、領域 O(N+M+1)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、各計算の時間 "
+      },
+      {
+        "text": "O((N+1)(N+M+1)log(N+M+2))",
+        "tex": "O((N+1)(N+M+1)\\log(N+M+2))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N+M+1)",
+        "tex": "O(N+M+1)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }

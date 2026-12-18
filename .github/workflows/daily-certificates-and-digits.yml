@@ -1,0 +1,48 @@
+name: Daily certificates and signed digits
+on:
+  pull_request: &events
+    paths:
+      - '.github/workflows/daily-certificates-and-digits.yml'
+      - 'daily/linear-algebra/LinearConsistencyPlan.hpp'
+      - 'daily/fps/ReedSolomonDecode.hpp'
+      - 'daily/optimization/LargeTargetCoinChange.hpp'
+      - 'daily/math/NonAdjacentForm.hpp'
+      - 'docs/linear-algebra/LinearConsistencyPlan.md'
+      - 'docs/fps/ReedSolomonDecode.md'
+      - 'docs/optimization/LargeTargetCoinChange.md'
+      - 'docs/math/NonAdjacentForm.md'
+      - 'tests/daily_certificates_and_digits.cpp'
+      - 'daily/convolution/ntt998.hpp'
+      - 'daily/linear-algebra/FieldLinearSystem.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp'
+  push: *events
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/daily_certificates_and_digits.cpp -o /tmp/exact-math
+          /tmp/exact-math
+          for h in linear-algebra/LinearConsistencyPlan fps/ReedSolomonDecode optimization/LargeTargetCoinChange math/NonAdjacentForm; do
+            printf '#include "%s"\nint main(){}\n' "daily/$h.hpp" > /tmp/exact-math-header.cpp
+            "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/exact-math-header.cpp
+            sed -n '/^~~~cpp$/,/^~~~$/p' "docs/$h.md" | sed '1d;$d' > /tmp/exact-math-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/exact-math-example.cpp -o /tmp/exact-math-example
+            /tmp/exact-math-example
+          done
+          "$CXX" "${flags[@]}" verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp -o /tmp/eez-linear-consistency
+          diff -u <(printf '0\n3\n') <(printf '1 1\n2\n6\n' | /tmp/eez-linear-consistency)
+          diff -u <(printf '%s\n' -1) <(printf '2 1\n1\n1\n2 3\n' | /tmp/eez-linear-consistency)
