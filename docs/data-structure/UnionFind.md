@@ -13,7 +13,7 @@ documentation_of: ../../daily/data-structure/UnionFind.hpp
 
 - 辺の削除は扱いません。頂点は初めにすべて孤立しています。
 - 追加を巻き戻す場合は `RollbackUnionFind`、旧版から枝分かれさせる場合は `PersistentUnionFind` を使います。
-- $0\le N\le 2^{31}-1$。頂点の範囲検査は行いません。
+- $0\le N\le 2^{31}-1$。頂点の範囲検査は行いません。`uint32_t` 型で渡した頂点数が上限を超える場合は `std::length_error`。
 
 ## API
 

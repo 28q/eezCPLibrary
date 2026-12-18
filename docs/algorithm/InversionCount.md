@@ -13,8 +13,8 @@ documentation_of: ../../daily/algorithm/InversionCount.hpp
 - `inversion_profile(a, less={})`：`total` は同じ総数。
   `greater_before[i]` は $i$ より左で `less(a[i],a[j])` が真となる $j$ の数、
   `smaller_after[i]` は $i$ より右で `less(a[j],a[i])` が真となる $j$ の数。
-- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。比較は狭義弱順序で、総数は `uint64_t` に収まること。
-- 列全体を昇順にする最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する場合は `OfflineRangeInversions` を参照。
+- 入力は変更しない。降順を基準に数えるには `std::greater<>{}` を渡す。比較は狭義弱順序。正確な総数には `uint64_t` に収まることが必要です。範囲を超えても検査や例外はなく、`total` や `inversion_count` は $2^{64}$ を法とする値になります。
+- 列全体を指定した比較順に整列する最小隣接交換回数は転倒数に等しい。多数の任意区間を照会する場合は `OfflineRangeInversions` を参照。
 
 ~~~cpp
 #include "daily/algorithm/InversionCount.hpp"

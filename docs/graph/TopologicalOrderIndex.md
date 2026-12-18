@@ -9,7 +9,7 @@ documentation_of: ../../daily/graph/TopologicalOrderIndex.hpp
 
 ## API
 
-`TopologicalOrderIndex(n, edges)` に有向辺を渡す。
+`TopologicalOrderIndex(n, edges)` に有向辺を渡す。$N$ が $0$ から $22$ の範囲外なら `std::invalid_argument`、辺の端点が範囲外なら `std::out_of_range`。
 - `count()` と `rank(order)` は `{value,excess}` を返す。真値が符号なし64ビットの最大値を超える場合のみ `excess=true` で、値を最大値に飽和させる。
 - `kth(k)`: 符号なし64ビット順位の順序。存在しなければ `nullopt`。
 - `rank` に有効な順序でない列を渡すと `std::invalid_argument`。
@@ -20,7 +20,7 @@ documentation_of: ../../daily/graph/TopologicalOrderIndex.hpp
 
 ## 計算量
 
-前処理は時間 $O(M+N2^N)$、領域 $O(2^N+N)$。個数照会は $O(1)$、順位と選択は各 $O(N^2)$。既に置いた頂点集合ごとの遷移で数える。
+前処理は時間 $O(M+N2^N)$、領域 $O(2^N+N)$。個数照会は $O(1)$、順位と選択は各 $O(N^2)$。既に置いた頂点集合ごとの遷移で数える。閉路があって順序数が $0$ の場合も、構築では全頂点集合の表を作ります。
 
 ```cpp
 #include "daily/graph/TopologicalOrderIndex.hpp"

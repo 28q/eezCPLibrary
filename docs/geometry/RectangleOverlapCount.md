@@ -7,11 +7,11 @@ documentation_of: ../../daily/geometry/RectangleOverlapCount.hpp
 
 ## API
 
-- `rectangle_overlap_count(rectangles)`：`pairs` に順序を区別しない組数、`by_rectangle` に入力順の隣接数を返す。
-- `OverlapRectangle{xl,xr,yl,yr}` は半開区間の直積。空の長方形は重なりなし。逆転した区間は例外。
+- `rectangle_overlap_count(rectangles)`：`pairs` に順序を区別しない組数、`by_rectangle[i]` に長方形 $i$ と重なる他の番号の数を返す。どちらも符号なし64ビットで、総組数の超過は `std::overflow_error`。
+- `OverlapRectangle{xl,xr,yl,yr}` は半開区間の直積。空の長方形は重なりなし。逆転区間は空扱いせず `std::invalid_argument`。
 - 座標は符号付き64ビットの全範囲。辺・頂点だけが接するときは数えない。同一長方形も入力番号が違えば区別する。
 
-座標を圧縮し、現在の区間とこれまでに現れた区間を走査線に沿って集計する。時間 $O(N\log(N+1))$、領域 $O(N)$。
+座標を圧縮し、現在の区間とこれまでに現れた区間を走査線に沿って集計する。同じ $x$ では終了を開始より先に処理して辺の接触を除く。入力 $N$ 件の検査と結果領域は $O(N)$。正の面積の長方形が $P\ge2$ 個なら、追加の掃引・整列は時間 $O(P\log P)$。
 
 ## 適用例
 

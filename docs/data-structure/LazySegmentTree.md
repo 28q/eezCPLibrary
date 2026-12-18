@@ -18,7 +18,7 @@ documentation_of: ../../daily/data-structure/LazySegmentTree.hpp
 - `compose(newer,older)` は **古い作用の後に新しい作用**。作用が可換である必要はありません。恒等作用の値を渡す必要はありません。
 - 空の集約に作用しても単位元です。区間和へのアフィン作用では、集約値に区間長を持たせます。
 - 境界探索の条件は単位元に対して真で、区間を広げたとき真から偽へ高々一度だけ変化します。
-  探索に渡す述語は `const` で呼び出せる必要があります。
+  探索に渡す述語は `const` で呼び出せる必要があります。単位元に対して偽なら `std::invalid_argument`。
 
 ## API
 
@@ -26,7 +26,8 @@ documentation_of: ../../daily/data-structure/LazySegmentTree.hpp
   長さも持つ区間和で値 $0$ の列を作る場合は、各葉を `{0,1}` とした配列を渡します（単位元 `{0,0}` とは別です）。
 - `apply(l,r,f)` / `apply(i,f)`：区間 / 1 点に作用します。
 - `set(i,x)` / `get(i)`：これまでの作用を反映した上で点代入・取得。
-- `fold(l,r)`、`all_fold()`、`max_right(l,pred)`、`min_left(r,pred)`：区間積、全体積、境界探索。照会時も遅延を伝播するため、全体積以外は非 const です。
+- `fold(l,r)`、`all_fold()`、`max_right(l,pred)`、`min_left(r,pred)`：区間積、全体積、境界探索。`max_right` は条件を満たす最大の右端、`min_left` は最小の左端です。
+  範囲外の端点は `std::out_of_range`。`fold`・`get`・境界探索は遅延を伝播するため非 `const` です。
 
 ```cpp
 #include "daily/data-structure/LazySegmentTree.hpp"

@@ -11,7 +11,7 @@ documentation_of: ../../daily/data-structure/PersistentUnionFind.hpp
 - `unite(v,x,y)`：版 $v$ に無向辺 $(x,y)$ を追加した版の番号を返す。連結済みでも新しい版番号を発行する。
 - `leader(v,x)` / `same(v,x,y)` / `component_size(v,x)`：版 $v$ の代表・連結性・成分サイズ。
 - `versions()`：初期版を含む版数。版番号は発行順の連続整数。`size()` は全頂点数。
-- 版・頂点が範囲外なら `std::out_of_range`。空グラフも作れますが頂点照会や併合はできません。
+- 負の頂点数は `std::invalid_argument`。版・頂点が範囲外なら `std::out_of_range`。追加ノードの添字が `uint32_t` の範囲を超える場合は `std::length_error`。空グラフも作れますが頂点照会や併合はできません。
 
 経路圧縮は行わず、成分サイズの小さい根を大きい根につなぐ。
 版ごとの親配列は永続セグメント木で共有します。任意の旧版を照会でき、そこから追加で分岐しても他の版は変わりません。
@@ -22,3 +22,4 @@ documentation_of: ../../daily/data-structure/PersistentUnionFind.hpp
 $N\ge 2$ で、照会は最悪 $O(\log^2 N)$、版作成は償却 $O(\log^2 N)$。$N=1$ ではそれぞれ定数時間（版作成は償却）。
 異なる成分をつないだ場合は $O(\log N)$ 個のノードを追加します。連結済みの場合にも、版ごとに根を一つ記録します。
 初期状態の構築・領域は $O(1)$。
+$U$ 回の版作成のうち $S$ 回が異なる成分の併合であれば、保持領域は $O(1+U+S\log N)$（$N\geq 2$）。

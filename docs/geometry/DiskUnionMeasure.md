@@ -7,11 +7,11 @@ documentation_of: ../../daily/geometry/DiskUnionMeasure.hpp
 
 ## API
 
-- `disk_union_measure(circles)`：`area, perimeter` を `long double` で返す。境界長は外周と穴の境界を含む。
-- `Circle{center,radius}` は `CircleIntersection.hpp` の型。有限な中心座標の絶対値と非負半径は $10^{12}$ 以下。半径0の円板は無視する。同じ円板の重複は一枚分だけ。
+- `eez::daily::disk_union_measure(circles)`：`std::span<const Circle>` を受け取り、面積 `area` と全境界長 `perimeter` を `long double` で返す。境界長は外周と穴の境界を含む。
+- `Circle{center,radius}` は `CircleIntersection.hpp` の型。中心の各座標成分は絶対値 $10^{12}$ 以下、半径は $[0,10^{12}]$。非有限値や範囲違反は `std::invalid_argument`。半径0でも入力を検査した後で無視し、正半径の入力がなければ面積・境界長とも0。同一の円板も一枚分だけを計上する。
 
 各円周から他円板が覆う弧を除き、残る弧の Green の公式への寄与を集計する。
-円板数 $N$ に対して時間 $O(N^2\log(N+1))$、領域 $O(N)$。丸め誤差を含み、ほぼ接する円板や極端な半径差を厳密には扱わない。
+入力円板数 $N$ の検査に $O(N)$、正半径の円板数 $P\ge2$ で残りは $O(P^2\log P)$ 時間と $O(P)$ 領域。正半径の入力が符号付き32ビットの最大値を超えると `std::length_error`。ほぼ接する円板や極端な半径差では、丸めにより境界の分類や値がずれることがある。
 
 ## 適用例
 

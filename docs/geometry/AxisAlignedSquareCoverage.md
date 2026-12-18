@@ -10,9 +10,9 @@ documentation_of: ../../daily/geometry/AxisAlignedSquareCoverage.hpp
 ## API
 
 - `AxisAlignedSquareCoverage(points)`：`Point{x,y}` の列。各座標は符号付き64ビット。同座標の点も個別に数える。
-- `max_covered(side)`：辺長 `side` で最大個数を達成する正方形を返す。
-- `minimum_cover(k)`：最小辺長の正方形を返す。 $K>N$ なら `nullopt`、 $K=0$ なら辺長0。
-- `Square{x,y,side,count}` の `x,y` は左下座標、`side` は符号なし64ビットの辺長、`count` はその正方形に含む実際の点数。右上を求める場合は64ビット型で直接足さない。
+- `max_covered(side)`：辺長 `side` で最大個数を達成する正方形の一例を返す。空集合では `{0,0,side,0}`。同点時に辞書順最小の左下座標を保証しない。
+- `minimum_cover(k)`：最小辺長の正方形を返す。 $K>N$ なら `std::nullopt`。`K<=1` かつ実現可能なら辺長0で最多点を含む正方形を返す。一般に `count` は要求値 $K$ と一致するとは限らない。
+- `Square{x,y,side,count}` の `x,y` は左下座標、`side` は符号なし64ビットの辺長、`count` はその正方形に含む実際の点数。境界上の点も数える。右上の座標は符号付き64ビットに収まるとは限らないので、必要なら十分な幅の整数型（例: 符号付き128ビット）で足す。
 
 ~~~cpp
 #include "daily/geometry/AxisAlignedSquareCoverage.hpp"
@@ -28,7 +28,7 @@ int main() {
 
 ## 計算量
 
-点数 $N$ に対して構築と固定辺長の照会は各 $O(N\log N)$、領域 $O(N)$。
+点数 $N\ge2$ に対して構築と固定辺長の照会は各 $O(N\log N)$、領域 $O(N)$。$N\le1$ は定数時間。
 座標の最大幅のビット数を $B$ とすると、最小辺長の照会は $O((B+1)N\log N)$（二分探索は最大64回）。
 
 候補となる左下の $y$ 座標ごとの点数を、$x$ 方向の幅が辺長以内となる窓を動かしながら区間加算で更新する。
