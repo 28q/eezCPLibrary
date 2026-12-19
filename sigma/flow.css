@@ -364,3 +364,11 @@
     min-block-size: 44px;
   }
 }
+
+.sigma-sample-scalar { margin-block-start: .7rem; padding: .55rem .7rem; border: 1px solid var(--flow-line); border-radius: .45rem; overflow-wrap: anywhere; }
+.sigma-sample-scalar summary { font-weight: 600; font-size: .85rem; }
+.sigma-sample-scalar-form { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.sigma-sample-scalar-form input { inline-size: min(20ch,100%); min-inline-size: 0; padding: .25rem .45rem; border: 1px solid var(--flow-line); border-radius: .35rem; font: inherit; }
+.sigma-sample-scalar dl { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: .7rem; margin-block: .4rem; }
+.sigma-sample-scalar dd { margin: 0; }
+@media (pointer: coarse) { .sigma-sample-scalar-form :is(input,button) { min-block-size: 44px; } }

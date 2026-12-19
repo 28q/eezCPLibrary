@@ -37,6 +37,14 @@ function filteredStride(lo,hi){
  return step!==null&&abs(step)>1n&&abs(step)<=cap&&[start,stop,lower,upper].every(bound)
   ?{start,stop,step,filter:{lower,upper}}:null;
 }
+function residueBounds(lo,hi){
+ if(lo.type!=='call'||hi.type!=='call'||lo.name!=='_sigma_residue_first'||hi.name!=='_sigma_residue_last'||
+    lo.args.length!==3||hi.args.length!==3)return null;
+ const [lower,M,R]=lo.args,[upper,m,r]=hi.args,modulus=literal(M),residue=literal(R);
+ if(modulus===null||residue===null||modulus<1n||modulus>E.residueCap||residue<0n||residue>=modulus||
+    literal(m)!==modulus||literal(r)!==residue||!bound(lower)||!bound(upper))return null;
+ return {lower,upper,modulus,residue};
+}
 function endpoint(a,env){
  const n=literal(a);if(n!==null)return n;
  const check=x=>{if(abs(x)>cap)throw Error('端点式の途中値と最終値の絶対値は10¹²以下です');return x;};
@@ -52,7 +60,8 @@ function match(ast) {
  if(ast.type!=='call'||ast.name!=='sum')return null;
  const [body,index,lo,hi]=ast.args,k=index.name,vars=E.freeVariables(ast);
  const stride=filteredStride(lo,hi)||(literal(lo)===0n?strideBound(hi):null),clipped=Boolean(stride?.filter)||isClip(lo)||isClip(hi);
- if(!stride&&(!bound(lo)||!bound(hi)))return null;
+ const residueFilter=residueBounds(lo,hi);
+ if(!stride&&!residueFilter&&(!bound(lo)||!bound(hi)))return null;
  const domain=[...vars,k],used=new Set(domain),factors=new Map();
  let period=1,serial=0;
  function factor(argument,m,sign){
@@ -87,7 +96,7 @@ function match(ast) {
   const left=normalize(a.left),right=normalize(a.right);
   return left&&right?{...a,left,right}:null;
  }
- const formal=normalize(body);if(!formal||(!factors.size&&!stride&&!clipped))return null;
+ const formal=normalize(body);if(!formal||(!factors.size&&!stride&&!clipped&&!residueFilter))return null;
  const terms=O.multivariate(formal,[...used]);
  if(!terms||terms.length>64||terms.some(({powers,coefficient})=>coefficient.b%BigInt(O.MOD)===0n||Object.values(powers).reduce((x,y)=>x+y,0)>maxDegree))return null;
  const degree=Math.max(0,...terms.map(({powers})=>Object.hasOwn(powers,k)?powers[k]:0));
@@ -97,11 +106,11 @@ function match(ast) {
   delete exponents[k];coefficients[d].push({powers:exponents,coefficient:t.coefficient});
  }
  const cutoff=period*Math.max(2,(degree+1)**2);
- return {id:'periodic-polynomial-sum',name:stride?(clipped?'刻み・条件付き範囲の多項式和 → 共通区間・差分':'刻み付き範囲の多項式和 → 添字変換・差分'):clipped?'条件付き範囲の多項式和 → 共通区間・差分':'周期付き多項式の区間和 → 剰余類・差分',
+ return {id:'periodic-polynomial-sum',name:residueFilter?'剰余条件付きの多項式和 → 等差数列・差分':stride?(clipped?'刻み・条件付き範囲の多項式和 → 共通区間・差分':'刻み付き範囲の多項式和 → 添字変換・差分'):clipped?'条件付き範囲の多項式和 → 共通区間・差分':'周期付き多項式の区間和 → 剰余類・差分',
   cost:'係数評価を除き、各クエリ O(min(W(d+1), P(d+1)²))、追加メモリ O(d+1)。Wは項数、dは添字次数、Pは周期。',
-  condition:'固定正の剰余法≤64、合成周期≤64、周期因子は整数アフィン式の剰余または (−1) の整数アフィン乗。多項式総次数≤8、単項式≤64。端点と端点式の途中値の絶対値≤10¹²。空区間は0。'+(stride?'range の刻みは '+stride.step+'、終点は含めない。':'')+(clipped?'range と if の共通部分のみ。両方の端点は整数。':''),
-  derivation:(stride?'k = 始点 + '+stride.step+'·t に置き換える。t は 0 から floor((向き付き距離−1)/|刻み|) まで。距離が0以下なら空。'+(stride.filter?'if の端点も t の下限・上限に直して交差を取る。':'')+'\n':'')+(clipped?'範囲を閉区間に変換し、下限の最大値と上限の最小値を取る。\n':'')+'周期 P='+period+' ごとの等差数列に分解。添字を k₀+Pi と置くと周期因子が定数になり、多項式の差分と Σ C(i,j)=C(個数,j+1) で一括加算。項数が '+cutoff+' 以下なら直接加算。',
-  lo,hi,stride,clipped,period,degree,cutoff,coefficients,factors:[...factors.values()],proven:true};
+  condition:'固定正の剰余法≤64、合成周期≤64、周期因子は整数アフィン式の剰余または (−1) の整数アフィン乗。多項式総次数≤8、単項式≤64。端点と端点式の途中値の絶対値≤10¹²。空区間は0。'+(stride?'range の刻みは '+stride.step+'、終点は含めない。':'')+ (clipped?'range と if の共通部分のみ。両方の端点は整数。':'')+(residueFilter?'剰余条件は法 '+residueFilter.modulus+'、剰余 '+residueFilter.residue+'。元の範囲の端点は整数。':''),
+  derivation:(residueFilter?'k = R + M·t と置き、ceil((L−R)/M) ≤ t ≤ floor((H−R)/M) に変換。\n':'')+(stride?'k = 始点 + '+stride.step+'·t に置き換える。t は 0 から floor((向き付き距離−1)/|刻み|) まで。距離が0以下なら空。'+(stride.filter?'if の端点も t の下限・上限に直して交差を取る。':'')+'\n':'')+(clipped?'範囲を閉区間に変換し、下限の最大値と上限の最小値を取る。\n':'')+'周期 P='+period+' ごとの等差数列に分解。添字を k₀+Pi と置くと周期因子が定数になり、多項式の差分と Σ C(i,j)=C(個数,j+1) で一括加算。項数が '+cutoff+' 以下なら直接加算。',
+  lo,hi,stride,clipped,residueFilter,period,degree,cutoff,coefficients,factors:[...factors.values()],proven:true};
 }
 function power(base,n){let r=one;for(;n;n>>=1,base=base.mul(base))if(n&1)r=r.mul(base);return r;}
 function evalCoefficients(p,env,k){
@@ -119,12 +128,16 @@ function evalCoefficients(p,env,k){
 }
 function horner(c,k){return c.reduceRight((x,a)=>x.mul(k).add(a),q(0));}
 function evaluate(p,env){
- const {stride}=p;
+ const {stride,residueFilter}=p;
  let lo,hi;
  if(stride){
   const a=endpoint(stride.start,env),b=endpoint(stride.stop,env),s=stride.step;
   if(stride.filter)[lo,hi]=E.strideClip(a,b,s,endpoint(stride.filter.lower,env),endpoint(stride.filter.upper,env));
   else{lo=0n;hi=E.strideLast(a,b,s);}
+ }else if(residueFilter){
+  const {lower,upper,modulus,residue}=residueFilter;
+  lo=E.residueOrdinal(endpoint(lower,env),modulus,residue,true);
+  hi=E.residueOrdinal(endpoint(upper,env),modulus,residue,false);
  }else{lo=endpoint(p.lo,env);hi=endpoint(p.hi,env);}
  const width=hi-lo+1n;
  let answer=q(0);if(width<=0n)return answer;
@@ -180,6 +193,10 @@ function cpp(p,{field,integer,lit,bindings}){
    body+='const long long sigma_near='+near+',sigma_far='+far+';if(sigma_l>sigma_r||sigma_far<0)continue;\n';
    body+='const long long lo=sigma_near<=0?0:(sigma_near+'+mag+'-1)/'+mag+',hi=min((sigma_distance-1)/'+mag+',sigma_far/'+mag+');if(lo>hi)continue;\n';
   }else body+='const long long lo=0,hi=(sigma_distance-1)/'+mag+';\n';
+ }else if(p.residueFilter){
+  const {lower,upper,modulus,residue}=p.residueFilter,m=modulus+'LL',r=residue+'LL';
+  body+='const long long sigma_low=checked_signed('+intBound(lower)+')-'+r+',sigma_high=checked_signed('+intBound(upper)+')-'+r+';\n';
+  body+='const long long lo=sigma_low/'+m+'+(sigma_low%'+m+'>0),hi=sigma_high/'+m+'-(sigma_high%'+m+'<0);if(lo>hi)continue;\n';
  }else body+='long long lo=checked_signed('+intBound(p.lo)+'),hi=checked_signed('+intBound(p.hi)+');if(lo>hi)continue;\n';
  body+='const auto set_coefficients=[&](long long k,mint (&coeff)['+(d+1)+']){'+phase+p.coefficients.map((terms,i)=>'coeff['+i+']='+ (terms.map(monomial).join('+')||'mint(0)')+';').join('')+'};\n';
  body+='mint coeff['+(d+1)+'];mint ans=0;long long width=hi-lo+1;\n';

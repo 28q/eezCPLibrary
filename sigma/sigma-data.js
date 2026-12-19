@@ -68,7 +68,7 @@ function inspect(text,{format='pairs',start=0}={}){
   out.rows=chosen.points.slice(0,previewLimit).map(({n,value})=>[String(n),String(value)]);
   out.ok=true;
   const min=chosen.points[0].n;
-  if(chosen.points.some((p,i)=>p.n!==min+i))out.warnings.push('添字に飛びがあります。多項式候補のみを探索します。');
+  if(chosen.points.some((p,i)=>p.n!==min+i))out.warnings.push('添字に飛びがあります。多項式・有理関数などは探索できますが、漸化式には連続した添字が必要です。');
  }else{
   out.errors.push(chosen.error);out.diagnostic=chosen.diagnostic;
   out.rowCount=format==='pairs'?entries.length:values.length;
@@ -90,10 +90,13 @@ function inspect(text,{format='pairs',start=0}={}){
   }
  }else if(looksLikePairs){
   const pairs=format==='pairs'?chosen:read(text,'pairs',0);
-  const list=format==='values'?chosen:read(text,'values',start);
-  if(pairs.points&&list.points){
+  // Each structurally valid pair contains exactly two nonempty tokens.
+  // Over-cap alternatives cannot parse, without normalizing any rationals.
+  const listFits=!(entries.length*2>S.maxPoints);
+  const listed=format==='values'?!!chosen.points:listFits&&!!read(text,'values',start).points;
+  if(pairs.points&&listed){
    out.warnings.push('2列のペアにも値だけの列にも読めます。現在選んでいる形式で解析します。');
-  }else if(pairs.points&&!list.points){
+  }else if(pairs.points&&!listed){
    out.recommendedFormat='pairs';
    out.recommendationReason='各行に非負整数の添字と値があり、添字付きの2列として読めます。';
   }
@@ -238,7 +241,7 @@ function planImport(text,filename,options){
  const alternative=preferred&&preferred!==current.format?inspectPaste(normalized,{...options,format:preferred}):null;
  return {text:normalized,current,alternative:alternative?.ok?alternative:null};
 }
-function guideSamples(result){
+function guideSamples(result,{format='pairs'}={}){
  if(!result?.samplePoints?.length||!['samples','samples-nd'].includes(result.mode))return null;
  const search=result.search??{},nd=result.mode==='samples-nd',covered=result.samplePoints.length;
  const fit=nd?!!result.candidate||Array.isArray(result.polynomialTerms):!!result.fast;
@@ -297,6 +300,17 @@ function guideSamples(result){
     else if(search.exponentialReason==='holdout-mismatch'){
      notes.push('指数型の候補は検算用の点と一致しませんでした。入力の対応を確認してください。');showChecks=true;
     }
+  }
+  const witness=search.disambiguation;
+  if(['periodic','exponential'].includes(witness?.kind)&&Number.isSafeInteger(witness.n)&&
+    witness.n>=0&&witness.n<=1000000&&!indices.includes(witness.n)&&Array.isArray(witness.alternatives)&&witness.alternatives.length===2){
+   // The summary already names the suggested index. Keep the card focused on
+   // the two differing predictions and how the user can add a measured value.
+   const values=witness.alternatives.map(String);
+   const compact=values[0]!==values[1]&&values.every(value=>value.length<=28&&/^[+-]?\d+(?:\/\d+)?$/.test(value));
+   const how=format==='values'?(witness.n===max+1?'末尾に実際の値を1件追加できます。':'値だけの形式では、途中の添字の値も順に入力します。'):
+    '実際の値を n と値の2列で1行追加できます。';
+   notes.unshift((compact?'この添字での候補値（未証明）：'+values.join(' と ')+'。':'この添字では候補同士の予測値が異なります。')+how);
   }
   if(missing&&!fit)notes.push('抜けている添字の厳密値を追加すると、連続した添字が必要な探索も使える場合があります。');
   else if(!notes.length&&search.train>0)notes.push('推定用 '+search.train+'件、検算用 '+search.holdout+'件。より長い連続区間の厳密値が得られる場合は追加してください。');

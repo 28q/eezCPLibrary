@@ -14,6 +14,13 @@ function pow(x,k){k=integer(k,-1000,1000);if(k<0)return one().div(pow(x,-k));let
 const strideLastName='_sigma_stride_last',strideCap=1000000000000n;
 const clipFns=Object.freeze({_sigma_clip_min:'min',_sigma_clip_max:'max'});
 const strideClipFns=Object.freeze({_sigma_stride_clip_first:0,_sigma_stride_clip_last:1});
+const residueFns=Object.freeze({_sigma_residue_first:true,_sigma_residue_last:false});
+const residueCap=64n;
+function residueOrdinal(endpoint,m,r,lower){
+ if(m<1n||m>residueCap||r<0n||r>=m)throw Error('剰余条件は 1 ≤ M ≤ 64、0 ≤ R < M の整数です');
+ const x=endpoint-r,rem=x%m;
+ return x/m+(lower?(rem>0n?1n:0n):(rem<0n?-1n:0n));
+}
 function strideLast(start,stop,step){
  if(step===0n||abs(step)>strideCap)throw Error('range の刻みは絶対値が 1〜10^12 の整数リテラルです');
  const distance=step>0n?stop-start:start-stop;
@@ -81,6 +88,10 @@ function fn(name,args,budget){if(name==='mahonian'){const MH=root.SigmaMahonian|
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
  }
+ if(Object.hasOwn(residueFns,name)){
+  if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range と剰余条件には整数が必要です');
+  return q(residueOrdinal(...args.map(x=>x.a),residueFns[name]));
+ }
  if(Object.hasOwn(strideClipFns,name)){
   if(args.length!==5||args.some(x=>x.b!==1n))throw Error('range と if の範囲端点には整数が必要です');
   return q(strideClip(...args.map(x=>x.a))[strideClipFns[name]]);
@@ -127,14 +138,14 @@ function parse(source,variables=['n']){
  if(typeof source!=='string')throw new TypeError('式は文字列で入力してください');
  function fail(pos,message){const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;throw err}
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
- const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns)]));
+ const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]));
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
  const commands={bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  const s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
- const lexer=/\s+|\\(?:[a-zA-Z]+|[,;:! ])|[<>]=|\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
+ const lexer=/\s+|\\(?:[a-zA-Z]+|[,;:! ])|[<>]=|==|\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
  for(let i=0;i<s.length;){
   lexer.lastIndex=i;const a=lexer.exec(s),raw=a[0],pos=i;i=lexer.lastIndex;
   if(/^\s/.test(raw))continue;
@@ -148,7 +159,7 @@ function parse(source,variables=['n']){
   else if(/^[A-Za-z_]/.test(raw)){v=raw.toLowerCase();kind='id'}
   else if(Object.hasOwn(symbols,raw))v=symbols[raw];
   else if(raw==='**')v='^';
-  else if(!['+','-','*','/','//','%','^','(',')','[',']','{','}',',','!','=','..','<','>','<=','>='].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
+  else if(!['+','-','*','/','//','%','^','(',')','[',']','{','}',',','!','=','==','..','<','>','<=','>='].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
   if(kind!=='sup'&&['sum','prod'].includes(v))kind='id';
   tokens.push({v,kind,pos});
  }
@@ -257,19 +268,32 @@ function parse(source,variables=['n']){
    eat(')');
    // The -1 case visits the same integer set in reverse. Addition and
    // multiplication of the exact scalar summands used here are commutative.
-   let bounds=step===1n?[lo,shiftIntegerBound(hi,-1,par.pos)]:step===-1n?[shiftIntegerBound(hi,1,par.pos),lo]:[lo,hi],filter=null;
+   let bounds=step===1n?[lo,shiftIntegerBound(hi,-1,par.pos)]:step===-1n?[shiftIntegerBound(hi,1,par.pos),lo]:[lo,hi],filter=null,residue=null;
    if(peek().v==='if'){
-    const at=take().pos,[,fl,fh]=chain(expr(),k.name);
-    if(abs(step)===1n)bounds=[callAt('_sigma_clip_max',[bounds[0],fl],at),callAt('_sigma_clip_min',[bounds[1],fh],at)];
-    else filter=[fl,fh];
+    const at=take().pos,left=expr();
+    if(peek().v==='=='){
+     take();const right=expr(),lhs=left.args?.[0],m=left.args?.[1];
+     if(abs(step)!==1n)fail(at,'剰余条件を付ける range の刻みは 1 または -1 です');
+     if(left.type!=='call'||left.name!=='mod'||left.args.length!==2||lhs.type!=='var'||lhs.name!==k.name)
+      fail(at,'剰余条件は、直前の添字を使って if k % M == R と指定してください');
+     if(m.type!=='num'||m.value.b!==1n||m.value.a<1n||m.value.a>residueCap)
+      fail(places.get(m)??at,'剰余条件の M は 1〜64 の整数リテラルです');
+     if(right.type!=='num'||right.value.b!==1n||right.value.a<0n||right.value.a>=m.value.a)
+      fail(places.get(right)??at,'剰余条件の R は 0 ≤ R < M の整数リテラルです');
+     residue={modulus:m,residue:right};
+    }else{
+     const [,fl,fh]=chain(left,k.name);
+     if(abs(step)===1n)bounds=[callAt('_sigma_clip_max',[bounds[0],fl],at),callAt('_sigma_clip_min',[bounds[1],fh],at)];
+     else filter=[fl,fh];
+    }
    }
-   specs.push({args:[k,...bounds],step,filter});
+   specs.push({args:[k,...bounds],step,filter,residue});
    if(specs.length>32)fail(first.pos,'range は 32 節までです');
   }while(isForClause());
   if(list)eat(']');eat(end);
-  return specs.reduceRight((inner,{args,step,filter})=>{
+  return specs.reduceRight((inner,{args,step,filter,residue})=>{
    const a=callAt(name,[inner,...args],first.pos);
-   if(abs(step)>1n){strides.set(a,{step,filter});hasStrides=true;}
+   if(abs(step)>1n||residue){strides.set(a,{step,filter,residue});hasStrides=true;}
    return a;
   },body);
  }
@@ -369,7 +393,7 @@ function parse(source,variables=['n']){
     validated(body,scope?new Set([...scope,k.name]):null,d+1)
    }else{
     if(!known.has(a.name))fail(pos,'未対応の関数: '+a.name);
-    const n=a.name===strideLastName?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
+    const n=a.name===strideLastName||Object.hasOwn(residueFns,a.name)?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
     for(const arg of a.args)validated(arg,scope,d+1);
    }
   }
@@ -396,13 +420,21 @@ function parse(source,variables=['n']){
    index=node({type:'var',name},places.get(v)??pos);replacement=index;
   }
   if(stride){
-   const n=node({type:'num',value:q(stride.step)},pos);
-   if(stride.filter){
-    const args=[start,stop,n,...stride.filter.map(E)];
-    first=callAt('_sigma_stride_clip_first',args,pos);last=callAt('_sigma_stride_clip_last',args,pos);
-   }else{first=number('0',pos);last=callAt(strideLastName,[start,stop,n],pos);}
+   let base,n;
+   if(stride.residue){
+    const {modulus,residue}=stride.residue;
+    first=callAt('_sigma_residue_first',[start,modulus,residue],pos);
+    last=callAt('_sigma_residue_last',[stop,modulus,residue],pos);
+    base=residue;n=modulus;
+   }else{
+    base=start;n=node({type:'num',value:q(stride.step)},pos);
+    if(stride.filter){
+     const args=[start,stop,n,...stride.filter.map(E)];
+     first=callAt('_sigma_stride_clip_first',args,pos);last=callAt('_sigma_stride_clip_last',args,pos);
+    }else{first=number('0',pos);last=callAt(strideLastName,[start,stop,n],pos);}
+   }
    const off=node({type:'bin',op:'*',left:n,right:index},pos);
-   replacement=node({type:'bin',op:'+',left:start,right:off},pos);
+   replacement=node({type:'bin',op:'+',left:base,right:off},pos);
   }
   return callAt(a.name,[lower(body,new Map(bindings).set(v.name,replacement),inStride||Boolean(stride)),index,first,last],pos);
  }
@@ -448,9 +480,9 @@ function evaluate(ast,n,budget={steps:0},env={n:q(n)}){if(++budget.steps>600000)
  if(ast.type==='num')return ast.value;if(ast.type==='var'){if(env[ast.name]===undefined)throw Error('変数 '+ast.name+' の値が必要です');return env[ast.name];}if(ast.type==='neg')return E(ast.x).neg();if(ast.type==='bin'){let a=E(ast.left),b=E(ast.right);return ast.op==='+'?a.add(b):ast.op==='-'?a.sub(b):ast.op==='*'?a.mul(b):ast.op==='/'?a.div(b):pow(a,b)}
  if(ast.name==='sum'||ast.name==='prod'){let [body,v,lo,hi]=ast.args,l=integer(E(lo),-512,512),h=integer(E(hi),-512,512);if(h-l>512)throw Error('和・積は 513 項までです');let r=q(ast.name==='sum'?0:1);for(let i=l;i<=h;i++){let x=evaluate(body,n,budget,{...env,[v.name]:q(i)});r=ast.name==='sum'?r.add(x):r.mul(x)}return r}return budget.functions&&budget.functions[ast.name]?budget.functions[ast.name](...ast.args.map(E)):fn(ast.name,ast.args.map(E),budget);
 }
-// The sequence path reparses this text after substituting parameters. A
-// signed/fractional literal or unary minus must remain one operand, e.g.
-// (-3)^2 and n/(1/2), not -3^2 or n/1/2.
+// Canonical text preserves grouping when parsed again: a signed/fractional
+// literal or unary minus must remain one operand, e.g. (-3)^2 and n/(1/2),
+// not -3^2 or n/1/2.
 function format(a){
  if(a.type==='num'){const v=a.value.toString();return a.value.a<0n||a.value.b!==1n?'('+v+')':v;}
  if(a.type==='var')return a.name;
@@ -480,6 +512,8 @@ function algebraicGF(seq){
  for(let dx=1;dx<=2;dx++){let cols=3*(dx+1);if(train<cols+4)continue;let row=n=>powers.flatMap(p=>Array.from({length:dx+1},(_,k)=>n<k?zero():p[n-k]));let c=nullVector(Array.from({length:train},(_,n)=>row(n)),cols);if(!c||c.slice(2*(dx+1)).every(x=>x.zero()))continue;let valid=true;for(let n=train;n<length;n++){let r=row(n).reduce((s,x,i)=>s.add(x.mul(c[i])),zero());if(!r.zero()){valid=false;break}}if(valid){let formula=[];for(let j=0;j<3;j++){let p=c.slice(j*(dx+1),(j+1)*(dx+1));if(p.every(x=>x.zero()))continue;formula.push('('+polyText(p,'x')+')'+(j?' G(x)'+(j===2?'²':''):''))}return {kind:'代数的な通常母関数（推測）',formula:formula.join(' + ')+' = 0',proven:false,algebraic:true,coefficients:Array.from({length:3},(_,j)=>c.slice(j*(dx+1),(j+1)*(dx+1)))}}}return null;
 }
 function generating(ast,g,seq){let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
-function analyze(source,{count=40,start=0,skipGuess=false}={}){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
-root.SigmaEngine={Q,q,strideLast,strideLastName,strideClip,strideClipFns,clipFns,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
+// A bound AST supplied internally by the query entry point has already passed
+// both input and normalized-tree validation. Only raw text needs parsing here.
+function analyze(source,{count=40,start=0,skipGuess=false}={},boundAst=null){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=boundAst??parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
+root.SigmaEngine={Q,q,strideLast,strideLastName,strideClip,strideClipFns,clipFns,residueFns,residueCap,residueOrdinal,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
 })(typeof globalThis!=='undefined'?globalThis:this);

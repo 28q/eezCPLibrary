@@ -38,6 +38,24 @@ function search(catalog, input, category='すべて'){
  }
  return ranked.sort((a,b)=>b.score-a.score).map(x=>x.item);
 }
+// Do not silently translate misspellings into functions. These are read-only
+// hints beside the original failed identifier, never parser aliases.
+function oneEdit(a,b){
+ if(a===b||Math.abs(a.length-b.length)>1)return false;
+ let i=0;
+ while(i<a.length&&a[i]===b[i])i++;
+ if(a.length===b.length){
+  return a.slice(i+1)===b.slice(i+1)||
+   (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+ }
+ return a.length<b.length?a.slice(i)===b.slice(i+1):a.slice(i+1)===b.slice(i);
+}
+function suggest(catalog,input,category='すべて'){
+ const term=norm(input).replace(/ /g,'');
+ if(!/^[a-z][a-z0-9]{2,39}$/.test(term))return [];
+ return catalog.filter(x=>(category==='すべて'||x.category===category)&&
+    oneEdit(term,norm(x.id).replace(/ /g,''))).slice(0,5);
+}
 function groups(items){
  const out=new Map();
  for(const item of items){
@@ -59,10 +77,12 @@ function snippet(example, selection, parse) {
  }
 }
 
-function show(doc,catalog,{insert}){
+function show(doc,catalog,{insert,readOnly=false}){
  const find=id=>doc.getElementById(id),field=find('function-search'),category=find('category'),holder=find('function-list');
  const info=find('dictionary-info'),error=find('dictionary-insert-error');
- const results=search(catalog,field.value,category.value);
+ const matches=search(catalog,field.value,category.value);
+ const close=readOnly&&!matches.length;
+ const results=close?suggest(catalog,field.value,category.value):matches;
  const el=(tag,text,cls)=>{
   const node=doc.createElement(tag);
   if(text)node.textContent=text;
@@ -70,7 +90,9 @@ function show(doc,catalog,{insert}){
   return node;
  };
  error.hidden=true;
- info.textContent=results.length+' / '+catalog.length+' 関数 · 選択していた式は、例の n の位置に入ります。';
+ info.textContent=results.length+' / '+catalog.length+' 関数'+(readOnly
+  ? (close&&results.length?' · 綴りの近い候補です。数式は自動で置き換わりません。':' · 数式の入力欄は変更しません。')
+  : ' · 選択していた式は、例の n の位置に入ります。');
  holder.replaceChildren();
  if(!results.length){holder.append(el('p','該当する関数がありません。別名を試すか、カテゴリを「すべて」にしてください。'));return;}
  for(const [key,items] of groups(results)){
@@ -78,30 +100,37 @@ function show(doc,catalog,{insert}){
   const cards=el('div',null,'function-dictionary-cards');
   for(const item of items){
    const card=el('article',null,'card function-card');
-   const button=el('button','数式に挿入','secondary');
-   button.type='button';
-   button.dataset.dictionaryFunction=item.id;
-   button.setAttribute('aria-label',item.name+'の例を数式に挿入');
-   button.addEventListener('click',()=>{
-    error.hidden=true;
-    try{insert(item.example);}
-    catch(e){error.textContent=e.message;error.hidden=false;}
-   });
-   card.append(el('h3',item.name),el('code',item.example),el('p',item.description),el('div',item.formula,'definition'),button);
+   card.append(el('h3',item.name),el('code',item.example),el('p',item.description),el('div',item.formula,'definition'));
+   if(readOnly){
+    card.dataset.dictionaryReading=item.id;
+    card.tabIndex=-1;
+    card.setAttribute('aria-label',item.name+' · '+item.example);
+   }else{
+    const button=el('button','数式に挿入','secondary');
+    button.type='button';
+    button.dataset.dictionaryFunction=item.id;
+    button.setAttribute('aria-label',item.name+'の例を数式に挿入');
+    button.addEventListener('click',()=>{
+     error.hidden=true;
+     try{insert(item.example);}
+     catch(e){error.textContent=e.message;error.hidden=false;}
+    });
+    card.append(button);
+   }
    cards.append(card);
   }
   section.append(title,cards);
   holder.append(section);
  }
 }
-const api={search,groups,snippet,show};
+const api={search,suggest,groups,snippet,show};
 root.SigmaFunctionSearch=api;
 if(typeof module!=='undefined')module.exports=api;
 if(typeof document!=='undefined'){
  const searchField=document.getElementById('function-search');
  searchField.addEventListener('keydown',e=>{
   if(e.isComposing||e.keyCode===229||e.key!=='ArrowDown')return;
-  const first=document.querySelector('#function-list [data-dictionary-function]');
+  const first=document.querySelector('#function-list [data-dictionary-function], #function-list [data-dictionary-reading]');
   if(first){e.preventDefault();first.focus();}
  });
 }
