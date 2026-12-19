@@ -667,12 +667,12 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialTools.hpp
   requiredBy:
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
   - tests/daily_fps_advanced.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/PartialFractions.hpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

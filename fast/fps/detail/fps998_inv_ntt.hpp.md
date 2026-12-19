@@ -151,8 +151,8 @@ data:
   requiredBy:
   - fast/fps/detail/fps998_inv.hpp
   - fast/fps/fps998.hpp
-  - fps/detail/fps998_inv_ntt.hpp
   - fps/detail/fps998_inv.hpp
+  - fps/detail/fps998_inv_ntt.hpp
   - fps/fps998.hpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_ALL_AC

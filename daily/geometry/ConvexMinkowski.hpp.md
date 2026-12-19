@@ -105,9 +105,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexMinkowski.hpp
   requiredBy:
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_convex_translation_contact.cpp
   - daily/geometry/ConvexTranslationContact.hpp
+  - tests/daily_convex_translation_contact.cpp
+  - tests/daily_convex_and_boundary.cpp
   timestamp: '2026-12-19 01:57:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

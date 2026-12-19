@@ -723,11 +723,11 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_moments.cpp
-  - daily/fps/LabeledStructures.hpp
   - daily/fps/GeometricMoments.hpp
+  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

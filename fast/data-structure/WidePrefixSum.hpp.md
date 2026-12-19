@@ -166,8 +166,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/WidePrefixSum.hpp
   requiredBy:
-  - tests/wide_prefix_sum.cpp
   - benchmarks/wide_prefix_sum.cpp
+  - tests/wide_prefix_sum.cpp
   timestamp: '2026-12-18 18:09:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

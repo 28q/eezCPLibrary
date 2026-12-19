@@ -2,14 +2,12 @@
 'use strict';
 
 const E = root.SigmaEngine || (typeof require !== 'undefined' ? require('./engine.js') : null);
-const O = root.SigmaOptimize || (typeof require !== 'undefined' ? require('./optimize.js') : null);
 const ID = 'binomial-weighted-range';
 const BUDGET = 4000000;
 const DEGREE_LIMIT = 6;
 const one = () => ({type:'num',value:E.q(1)});
 const flatten = a => a.type === 'neg' ? [{type:'num',value:E.q(-1)},...flatten(a.x)] :
  a.type === 'bin' && a.op === '*' ? [...flatten(a.left),...flatten(a.right)] : [a];
-const divideMod = x => x.b % BigInt(O.MOD) !== 0n;
 
 function fallingCoefficients(poly) {
  const values = poly.map((_,k) => poly.reduceRight((r,c) => r.mul(k).add(c),E.q(0)));
@@ -28,6 +26,10 @@ function match(ast, scalar) {
  if (ast.type !== 'call' || ast.name !== 'sum') return null;
  const [body, index, lo, hi] = ast.args;
  if (!scalar(lo) || !scalar(hi)) return null;
+ // Exact-count kernels also use this module. Installing the optimizer
+ // here keeps evaluating a sum from replacing the standalone analyzer.
+ const O = root.SigmaOptimize || (typeof require !== 'undefined' ? require('./optimize.js') : null);
+ const divideMod = x => x.b % BigInt(O.MOD) !== 0n;
  const isK = a => a.type === 'var' && a.name === index.name;
  let upper = null, base = E.q(1), w = one();
  for (const term of flatten(body)) {
@@ -277,16 +279,18 @@ function narExact(args,budget){
 function narEvaluate(plan,env){
  return narExact(plan.args.map(a=>a.type==='num'?a.value:E.q(env[a.name])));
 }
-function narCpp(plan,{integer,bindings}){
- const init='long long N=checked_signed('+integer(plan.args[0])+'),K=checked_signed('+integer(plan.args[1])+');';
- const defs=chooseHelpers+String.raw`
-mint nar_lucas(long long n,long long k,long long& budget){
+// Both guarded count families use exactly two base-MOD digits.
+const lucasHelpers=chooseHelpers+String.raw`
+mint bw_lucas(long long n,long long k,long long& budget){
  if(k<0||k>n)return 0;
  int uh=n/MOD,ul=n%MOD,vh=k/MOD,vl=k%MOD;
  if(vh>uh||vl>ul)return 0;
  return bw_choose(uh,vh,budget)*bw_choose(ul,vl,budget);
 }
 `;
+function narCpp(plan,{integer,bindings}){
+ const init='long long N=checked_signed('+integer(plan.args[0])+'),K=checked_signed('+integer(plan.args[1])+');';
+ const defs=lucasHelpers;
  const body='long long upto=-1,estimated=0,budget='+BUDGET+'LL;'+
  'for(auto q:qs){'+bindings+init+
  'if(N<0||K<0)throw runtime_error("Narayana requires N,K >= 0");if(N>(1LL<<21)||K<=1||K>=N)continue;'+
@@ -295,12 +299,80 @@ mint nar_lucas(long long n,long long k,long long& budget){
  'Comb comb;bool dense=upto>=0&&estimated>=2*(upto+1);if(dense)comb.ensure(upto);'+
  'for(auto q:qs){'+bindings+init+
  'if(!N){answer[q.id]=mint(!K);continue;}if(!K||K>N)continue;if(K==1||K==N){answer[q.id]=mint(1);continue;}'+
- 'long long m=N-1,r=K-1;auto choose=[&](long long j){return dense&&m<=upto?comb.choose(m,j):nar_lucas(m,j,budget);};'+
+ 'long long m=N-1,r=K-1;auto choose=[&](long long j){return dense&&m<=upto?comb.choose(m,j):bw_lucas(m,j,budget);};'+
  'mint c=choose(r),a=choose(r-1),b=choose(r+1);answer[q.id]=c*c-a*b;}';
  return {defs,body};
 }
 const narayana={ID:NARA_ID,match:narMatch,evalArgs:narExact,evalAt:narEvaluate,cpp:narCpp};
 
-root.SigmaBinomialRange={match,cpp,ID,subsetChain,narayana};
+// Full ordered p-ary trees satisfy T=1+zT^p. A forest of R ordered roots
+// has series T^R. For N>0 Lagrange inversion gives
+// R/(PN+R) C(PN+R,N), equivalently C(PN+R−1,N)−(P−1)C(PN+R−1,N−1).
+const RANEY_ID='raney-forests',RANEY_LIMIT=1000000000000n;
+const rInt=a=>a?.type==='num'&&a.value.b===1n?a.value.a:null;
+function rConvolution(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,lo,n]=ast.args;
+ if(k.type!=='var'||n.type!=='var'||n.name===k.name||rInt(lo)!==0n||body.type!=='bin'||body.op!=='*')return null;
+ const f=body.left,g=body.right;
+ if([f,g].some(t=>t.type!=='call'||t.name!=='raney'||t.args.length!==3))return null;
+ const isK=x=>x.type==='var'&&x.name===k.name;
+ const isNMK=x=>x.type==='bin'&&x.op==='-'&&x.left.type==='var'&&x.left.name===n.name&&isK(x.right);
+ if(!(isK(f.args[0])&&isNMK(g.args[0])||isK(g.args[0])&&isNMK(f.args[0])))return null;
+ const P=rInt(f.args[1]),Q=rInt(g.args[1]),A=rInt(f.args[2]),B=rInt(g.args[2]);
+ if(P===null||P<2n||P>16n||P!==Q||A===null||B===null||A<1n||B<1n||A+B>64n)return null;
+ return [n,f.args[1],{type:'num',value:E.q(A+B)}];
+}
+function rMatch(ast){
+ const convolved=rConvolution(ast);
+ const args=convolved|| (ast?.type==='call'&&ast.name==='raney'&&ast.args.length===3?ast.args:null);
+ if(!args)return null;
+ for(let i=0;i<3;i++){
+  if(args[i].type==='var')continue;
+  const a=rInt(args[i]),lo=[0n,2n,1n][i],hi=[RANEY_LIMIT,16n,64n][i];
+  if(a===null||a<lo||a>hi)return null;
+ }
+ // Grid coordinates start at zero; p or r equal to zero is not in this domain.
+ return {id:RANEY_ID,args,proven:true,grid:args[1].type!=='var'&&args[2].type!=='var',name:convolved?'順序森の畳み込み → 根の個数を足す':'完全 p 分木の順序森 → Raney 数',
+  cost:'表を使う場合 O(U+Q)、それ以外は O(Q+W)。U は二項係数表の最大行、W は Lucas の各桁での積の長さ。追加メモリ O(U)（表なし O(1)、入出力は除く）。',
+  condition:'0≤N≤10¹²、2≤P≤16、1≤R≤64。根の個数を分ける畳み込みは全区間0..N。同じ固定 P、固定の R₁,R₂≥1 と R₁+R₂≤64。法998244353。表の行は2²¹未満、表外の積は1呼び出し400万項まで。画面の厳密検算は N≤1024。',
+  definition:'各内部頂点がちょうど P 個の順序付きの子を持つ木 R 本の順序付きリストで、内部頂点の合計が N 個のものを数える。N=0 はすべての根が葉の1通り。',
+  derivation:(convolved?'初めの R₁ 本と続く R₂ 本を連結する。内部頂点を k 個と N−k 個に分ける全範囲の和は、根の個数 R₁+R₂ の森を数える。':'完全 P 分木は T=1+xT^P、順序森は T^R。')+' ラグランジュ反転で M=PN+R とすると C(M−1,N)−(P−1)C(M−1,N−1)。M で割らないため、M が法の倍数でも計算する。'};
+}
+function rExact(args,budget){
+ if(args.length!==3||args.some(x=>x.b!==1n))throw Error('raney(n,p,r) の引数は整数です');
+ const [N,P,R]=args.map(x=>x.a);
+ if(P<2n||P>16n||R<1n||R>64n||N < -RANEY_LIMIT||N>RANEY_LIMIT)throw Error('raney は 2 ≤ p ≤ 16、1 ≤ r ≤ 64、|n| ≤ 10¹² が必要です');
+ if(N<0n)return E.q(0); // same as the empty complete convolution
+ if(N>1024n)throw Error('Raney 数の厳密検算は n ≤ 1024 です');
+ if(budget&&(budget.steps+=Number(N))>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');
+ const M=P*N+R-1n;let c=1n;
+ for(let j=1n;j<=N;j++)c=c*(M-N+j)/j;
+ return E.q(c-(P-1n)*(c*N/(M-N+1n)));
+}
+function rEvalAt(plan,env){return rExact(plan.args.map(a=>a.type==='num'?a.value:E.q(env[a.name])));}
+function rCpp(plan,{integer,bindings}){
+ const [N,P,R]=plan.args.map(a=>'checked_signed('+integer(a)+')');
+ const init='long long N='+N+',P='+P+',R='+R+';';
+ const body='long long upto=-1,estimate=0,budget='+BUDGET+'LL;'+
+ 'for(auto q:qs){'+bindings+init+
+ 'if(N<0||P<2||P>16||R<1||R>64)throw runtime_error("Raney requires N>=0, 2<=P<=16 and 1<=R<=64");'+
+ 'long long M=P*N+R-1;if(!N||M>=(1LL<<21))continue;upto=max(upto,M);'+
+ 'if(estimate<2*(1LL<<21))estimate+=bw_seed_cost(M,N)+bw_seed_cost(M,N-1);}'+
+ 'Comb comb;bool dense=upto>=0&&estimate>=2*(upto+1);if(dense)comb.ensure(upto);'+
+ 'for(auto q:qs){'+bindings+init+
+ 'if(!N){answer[q.id]=mint(1);continue;}long long M=P*N+R-1;'+
+ 'auto choose=[&](long long j){return dense&&M<=upto?comb.choose(M,j):bw_lucas(M,j,budget);};'+
+ 'mint a=choose(N),b=choose(N-1);answer[q.id]=a-mint(P-1)*b;}';
+ return {defs:lucasHelpers,body};
+}
+function rSeries(ast){
+ if(ast?.type!=='call'||ast.name!=='raney'||ast.args.length!==3||ast.args[0].type!=='var'||ast.args[0].name!=='n')return null;
+ const p=rInt(ast.args[1]),r=rInt(ast.args[2]);
+ return p!==null&&p>=2n&&p<=16n&&r!==null&&r>=1n&&r<=64n?{p,r}:null;
+}
+const raney={ID:RANEY_ID,match:rMatch,convolution:rConvolution,series:rSeries,evalArgs:rExact,evalAt:rEvalAt,cpp:rCpp};
+
+root.SigmaBinomialRange={match,cpp,ID,subsetChain,narayana,raney};
 if (typeof module!=='undefined') module.exports=root.SigmaBinomialRange;
 })(typeof globalThis!=='undefined'?globalThis:this);
