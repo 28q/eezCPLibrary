@@ -29,6 +29,16 @@ For 1D data, the inferred quasipolynomial is a separate candidate per residue.
 Each residue is checked against data not used to fit or select the model. A
 match on the provided finite set never proves the extrapolation.
 
+On complete grids with at least `max(4, maxDegree + 2)` coordinates per
+axis, the maximum coordinate slices on every axis are untouched until
+validation. Sigma attempts a compact product of univariate polynomials
+before a dense total-degree fit, using the same training/holdout split.
+Each factor degree is capped by `maxDegree` and leaves at least one
+additional training coordinate. A factorized result can have total degree
+larger than `maxDegree`; generated C++ evaluates it in
+`O(dimension + sum of factor degrees)` field operations per point, without
+expanding the product. A failed holdout never triggers a second model fit.
+
 ## Proved fast-path regression matrix
 
 | Input family | Example | Strategy |

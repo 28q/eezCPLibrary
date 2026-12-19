@@ -18,7 +18,7 @@ for(const item of items){
  assert(filter(items,item.title).includes(item),item.title);
 }
 const titles=(search,kind)=>Array.from(filter(items,search,kind),x=>x.title);
-assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み']);
+assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み','床・天井関数の混合モーメント']);
 assert.deepEqual(titles('ふぃぼなっち'),['間引き Fibonacci の重み付き和']);
 assert.deepEqual(titles('VANDERMONDE 畳み込み'),['シフト付きVandermonde']);
 assert.deepEqual(titles('配列','number'),[]);

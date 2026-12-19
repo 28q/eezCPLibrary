@@ -82,7 +82,8 @@ function queries(result,id,target='queries',withMain=false,functionName){
  return assemble(raw,api,types,bridge,'return '+sym.ns+'::solve_impl('+(grid?'upper_bounds':(plan.array?'data, ':'')+'queries')+');',main,withMain);
 }
 function sampleND(result,withMain=false,functionName){
- if(result.mode!=='samples-nd'||!Array.isArray(result.polynomialTerms))throw Error('検算を通った多変数の多項式候補がありません。');
+ const factored=result.candidate?.kind==='separable';
+ if(result.mode!=='samples-nd'||(!factored&&!Array.isArray(result.polynomialTerms)))throw Error('検算を通った多変数の多項式候補がありません。');
  const names=result.variables;
  if(!Array.isArray(names)||![2,3].includes(names.length)||names.some(n=>!/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(n))||new Set(names).size!==names.length)
   throw Error('多変数データの入力列を確認してください。');
@@ -90,29 +91,52 @@ function sampleND(result,withMain=false,functionName){
  const sym=symbols(functionName),publicFields=fields(names),internalFields=names.map((_,i)=>'coordinate'+i);
  const args=publicFields.map(n=>'long long '+n).join(', '),internalArgs=internalFields.map(n=>'long long '+n).join(', ');
  const signature='int '+sym.name+'('+args+')';
- const max=names.map(()=>0),terms=[];
- for(const term of result.polynomialTerms){
-  const degrees=names.map(name=>Object.hasOwn(term.powers,name)?term.powers[name]:0);
-  if(degrees.some(k=>!Number.isInteger(k)||k<0||k>64)||Object.keys(term.powers).some(name=>!names.includes(name)))
-   throw Error('生成できない多項式の指数が含まれています。');
-  let coefficient;
-  try{coefficient=O.residue(term.coefficient);}
+ function coefficientMod(x){
+  try{return O.residue(x);}
   catch{throw Error('候補の係数の分母が 998244353 で割り切れるため、この法の C++ は生成できません。');}
-  if(coefficient===0n)continue;
-  degrees.forEach((k,i)=>max[i]=Math.max(max[i],k));terms.push({degrees,coefficient});
  }
  const constants='constexpr long long MOD=998244353LL;\n';
- const powers=max.map((k,i)=>k?'long long power'+i+'['+(k+1)+']; power'+i+'[0]=1; const long long base'+i+'=('+internalFields[i]+'%MOD+MOD)%MOD; for(int e=1;e<='+k+';++e)power'+i+'[e]=power'+i+'[e-1]*base'+i+'%MOD;':'(void)'+internalFields[i]+';').join('\n');
- const evaluation=terms.map(({coefficient,degrees})=>{
-  const expr=degrees.reduce((s,k,i)=>k?'('+s+'*power'+i+'['+k+']%MOD)':s,String(coefficient)+'LL');
-  return 'answer=(answer+'+expr+')%MOD;';
- }).join('\n');
- const bridge='int solve_impl('+internalArgs+'){\n'+constants+powers+'\nlong long answer=0;\n'+evaluation+'\nreturn int(answer);\n}';
- const description='Evaluates the inferred polynomial modulo 998244353 at one signed 64-bit coordinate tuple.';
+ let body='';
+ if(factored){
+  const {scale,factors}=result.candidate;
+  if(!Array.isArray(factors)||factors.length!==names.length||factors.some(p=>!Array.isArray(p)||!p.length||p.length>65))
+   throw Error('軸ごとの多項式候補を確認してください。');
+  body='long long answer='+coefficientMod(scale)+'LL;\n';
+  factors.forEach((p,i)=>{
+   const c=p.map(coefficientMod);while(c.length>1&&!c.at(-1))c.pop();
+   if(c.length===1){
+    body+='(void)'+internalFields[i]+';\n';
+    if(c[0]!==1n)body+='answer=answer*'+c[0]+'LL%MOD;\n';
+    return;
+   }
+   const x='base'+i,v='factor'+i;
+   body+='const long long '+x+'=('+internalFields[i]+'%MOD+MOD)%MOD;\nlong long '+v+'='+c.at(-1)+'LL;\n';
+   for(let j=c.length-2;j>=0;j--)body+=v+'=('+v+'*'+x+(c[j]?'+'+c[j]+'LL':'')+')%MOD;\n';
+   body+='answer=answer*'+v+'%MOD;\n';
+  });
+ }else{
+  const max=names.map(()=>0),terms=[];
+  for(const term of result.polynomialTerms){
+   const degrees=names.map(name=>Object.hasOwn(term.powers,name)?term.powers[name]:0);
+   if(degrees.some(k=>!Number.isInteger(k)||k<0||k>64)||Object.keys(term.powers).some(name=>!names.includes(name)))
+    throw Error('生成できない多項式の指数が含まれています。');
+   const coefficient=coefficientMod(term.coefficient);
+   if(coefficient===0n)continue;
+   degrees.forEach((k,i)=>max[i]=Math.max(max[i],k));terms.push({degrees,coefficient});
+  }
+  const powers=max.map((k,i)=>k?'long long power'+i+'['+(k+1)+']; power'+i+'[0]=1; const long long base'+i+'=('+internalFields[i]+'%MOD+MOD)%MOD; for(int e=1;e<='+k+';++e)power'+i+'[e]=power'+i+'[e-1]*base'+i+'%MOD;':'(void)'+internalFields[i]+';').join('\n');
+  const evaluation=terms.map(({coefficient,degrees})=>{
+   const expr=degrees.reduce((s,k,i)=>k?'('+s+'*power'+i+'['+k+']%MOD)':s,String(coefficient)+'LL');
+   return 'answer=(answer+'+expr+')%MOD;';
+  }).join('\n');
+  body=powers+'\nlong long answer=0;\n'+evaluation+'\n';
+ }
+ const bridge='int solve_impl('+internalArgs+'){\n'+constants+body+'return int(answer);\n}';
+ const description=factored?'Evaluates a product of univariate polynomials by Horner evaluation, modulo 998244353.':'Evaluates the inferred polynomial modulo 998244353 at one signed 64-bit coordinate tuple.';
  const checked=result.search?.holdout;
  const comment='// C++17 | modulo 998244353 | no external dependencies\n// GUESSED: NOT MATHEMATICALLY PROVEN. Unseen inputs may give different results.\n'+
   (Number.isSafeInteger(checked)&&checked>0?'// Matched '+checked+' held-out input points.\n':'')+
-  '// Input columns: '+names.join(', ')+'\n// '+description;
+  '// Input columns: '+names.join(', ')+'\n// '+description+(factored?'\n// Cost: O(number of coordinates + sum of factor degrees). Coordinates are signed 64-bit.':'');
  const api={symbols:sym,returnType:'int',args,signature,description,comment,
   example:'int answer = ::'+sym.name+'('+names.map((_,i)=>String(i+1)).join(', ')+');'};
  const main=internalFields.map(n=>'long long '+n+';').join(' ')+

@@ -33,15 +33,16 @@ function parse(text,names){
  return points;
 }
 function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
-function evaluator(result){
+function hasCandidate(result){
+ return Array.isArray(result.polynomialTerms)||result.candidate?.kind==='separable';
+}
+function exactPlan(result){
+ if(result.candidate?.kind==='separable'){
+  const N=root.SigmaSampleND||(typeof require==='function'?require('./sigma-samples-nd.js'):null);
+  return {denominator:result.candidate.scale.b,evaluate:coords=>N.evaluateCandidate(result,coords)};
+ }
  if(!Array.isArray(result.polynomialTerms))throw Error('独立検算に一致した候補がありません。');
- const {variables:names,samplePoints,polynomialTerms:terms}=result;
- const observed=new Set(samplePoints.map(p=>p.coords.join(',')));
- const bounds=names.map((_,i)=>{
-  const col=samplePoints.map(p=>p.coords[i]);
-  return [BigInt(Math.min(...col)),BigInt(Math.max(...col))];
- });
- const cap=names.map(()=>0);
+ const {variables:names,polynomialTerms:terms}=result,cap=names.map(()=>0);
  // One common denominator makes batch evaluation exact with just one rational reduction per tuple.
  const denominator=terms.reduce((d,t)=>d/gcd(d,t.coefficient.b)*t.coefficient.b,1n);
  const compiled=terms.map(t=>({
@@ -51,9 +52,7 @@ function evaluator(result){
    cap[i]=Math.max(cap[i],k);return k?[[i,k]]:[];
   })
  }));
- return {codeAvailable:denominator%mod!==0n,evaluate(coords){
-  const scope=observed.has(coords.join(','))?'observed':
-   coords.some((x,i)=>x<bounds[i][0]||x>bounds[i][1])?'extrapolation':'unobserved';
+ return {denominator,evaluate(coords){
   const powers=coords.map((x,i)=>{
    const p=[1n];
    for(let k=1;k<=cap[i];k++)p.push(p[k-1]*x);
@@ -61,7 +60,20 @@ function evaluator(result){
   });
   let numerator=0n;
   for(const t of compiled){let n=t.n;for(const [i,k] of t.powers)n*=powers[i][k];numerator+=n;}
-  const exact=new E.Q(numerator,denominator);
+  return new E.Q(numerator,denominator);
+ }};
+}
+function evaluator(result){
+ const plan=exactPlan(result),{variables:names,samplePoints}=result;
+ const observed=new Set(samplePoints.map(p=>p.coords.join(',')));
+ const bounds=names.map((_,i)=>{
+  const col=samplePoints.map(p=>p.coords[i]);
+  return [BigInt(Math.min(...col)),BigInt(Math.max(...col))];
+ });
+ return {codeAvailable:plan.denominator%mod!==0n,evaluate(coords){
+  const scope=observed.has(coords.join(','))?'observed':
+   coords.some((x,i)=>x<bounds[i][0]||x>bounds[i][1])?'extrapolation':'unobserved';
+  const exact=plan.evaluate(coords);
   // A point may cancel even if the symbolic coefficients prevent modular C++ generation.
   return {coords,scope,exact:String(exact),modular:exact.b%mod===0n?null:String(O.residue(exact))};
  }};
@@ -75,7 +87,7 @@ function csv(names,rows){
 }
 function mount(panel,result,download){
  panel.replaceChildren();
- panel.hidden=!Array.isArray(result.polynomialTerms);
+ panel.hidden=!hasCandidate(result);
  if(panel.hidden)return;
  const model=evaluator(result),names=result.variables;
  function element(tag,text='',className=''){
@@ -144,6 +156,6 @@ function mount(panel,result,download){
  details.append(message,table);
  panel.append(heading,line,note,details);evaluateSingle();
 }
-root.SigmaSampleEval={parse,evaluator,csv,mount};
+root.SigmaSampleEval={parse,evaluator,csv,mount,hasCandidate};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleEval;
 })(typeof globalThis!=='undefined'?globalThis:this);

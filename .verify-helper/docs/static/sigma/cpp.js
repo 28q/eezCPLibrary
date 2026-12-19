@@ -30,7 +30,7 @@ const defs=new Map(), catalog=new Map();
 function define(name,code,deps=[]){defs.set(name,{code,deps});}
 function builtin(id,arity,body,deps=[]){
  const name='fn_'+id;
- define(name,'inline Q '+name+'('+(arity===1?'const Q& x':'const Q& x,const Q& y')+'){'+body+'}',deps);
+ define(name,'inline Q '+name+'('+['x','y','s'].slice(0,arity).map(v=>'const Q& '+v).join(',')+'){'+body+'}',deps);
  catalog.set(id,{name,arity});
 }
 define('ix',`inline int ix(const Q& x,int lo,int hi){
@@ -54,6 +54,11 @@ builtin('abs',1,'return Q(az(x.a),x.b);');
 builtin('mod',2,'if(x.b!=1||y.b!=1||y.a<=0)throw runtime_error("mod requires integers and a positive modulus");Z r=x.a%y.a;if(r<0)r+=y.a;return Q(r,1);');
 builtin('floor',1,'return Q(Z(x.a/x.b-(x.a<0&&x.a%x.b!=0?1:0)),1);');
 builtin('ceil',1,'return Q(Z(x.a/x.b+(x.a>0&&x.a%x.b!=0?1:0)),1);');
+builtin('_sigma_stride_last',3,`if(x.b!=1||y.b!=1||s.b!=1||s.a==0||az(s.a)>1000000000000LL)
+ throw runtime_error("range endpoints and step must be integers, 1 <= abs(step) <= 10^12");
+ Z distance=s.a>0?y.a-x.a:x.a-y.a;
+ if(distance<=0)return Q(-1);
+ return Q(Z((distance-1)/az(s.a)),1);`);
 for(const name of ['min','max'])
  builtin(name,2,'return x.a*y.b'+(name==='min'?'<':'>')+'y.a*x.b?x:y;');
 for(const name of ['gcd','lcm'])

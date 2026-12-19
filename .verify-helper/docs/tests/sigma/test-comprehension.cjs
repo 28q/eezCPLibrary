@@ -16,7 +16,7 @@ for(const [a,b] of [
  ['n for x in range','n*for*x*in*range'],
 ]){const x=E.parse(a,null),y=E.parse(b,null);assert.equal(E.format(x),E.format(y),a);assert.deepEqual(E.freeVariables(x),E.freeVariables(y));++checked;}
 for(const [src,substr] of [
- ['sum(k for k in range(1,n,0))','0)'],['sum(k for k in range(1,n,2))','2)'],
+ ['sum(k for k in range(1,n,0))','0)'],['sum(k for k in range(1,n,2.5))','2.5)'],
  ['sum(k for k in range(1,n,d))','d)'],['sum(k for k in range())',')'],
  ['sum(k for k in range(n) if k)','if'],['sum([1,2,3])',','],
  ['sum([k for k in range(n))',')'],['sum(k for k in range(n+1) for j in range(m))','m)'],

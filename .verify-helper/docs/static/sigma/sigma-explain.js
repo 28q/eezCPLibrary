@@ -132,7 +132,7 @@ function sequence(result, options, target) {
   const prefix = target === 'fast-prefix' || target === 'prefix';
   const start = integer(plan.start) ?? 0n;
   let limit = I64_MAX;
-  if (prefix || !['rational', 'rational-values', 'polynomial', 'quasipolynomial', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
+  if (prefix || !['rational', 'rational-values', 'polynomial', 'quasipolynomial', 'eventual-periodic', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
   if (plan.kind === 'p-recursive' && !prefix) limit = MOD - 1n;
   const violation = (n !== null && (n < start || n > limit)) ? 'この添字は生成 C++ の対応範囲外です。' : '';
   let approach;
@@ -161,6 +161,13 @@ function sequence(result, options, target) {
     strategy: '剰余別の多項式を Horner 法で評価', selection: violation,
     cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'],
     conditions: '各係数の分母が法 998244353 で非零。',
+  };
+  else if (plan.kind === 'eventual-periodic') approach = {
+    strategy: '前置列または周期表を直接参照',
+    selection: violation || (n === null || prefix ? '' : forN(n, n < BigInt(plan.begin) ? '前置列' : '周期表')),
+    cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'],
+    conditions: '前置列・周期表の値の分母が法 998244353 で非零。',
+    detail: 'n = '+plan.begin+' から周期 '+plan.period+'。先頭の不規則部分と各剰余の値を訓練点だけから決定します。',
   };
   else if (plan.kind === 'p-recursive') approach = {
     strategy: prefix || plan.order > 4 ? '漸化式で順に計算' : '直接漸化式 / 多項式行列の BSGS',

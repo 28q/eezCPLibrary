@@ -127,7 +127,7 @@ function rig(source='',start=source.length,end=start) {
   assert.equal(r.input.value,'((3.75)/(2))+k');
   assert.equal(r.selected,'2');
   r.type('4');
-  assert.equal(E.format(E.parse(r.input.value,null)),'((15/4/4)+k)');
+  assert.equal(E.format(E.parse(r.input.value,null)),'(((15/4)/4)+k)');
   assert(!r.key('Tab',{ctrlKey:true}));
 }
 {
