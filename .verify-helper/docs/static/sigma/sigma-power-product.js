@@ -532,22 +532,43 @@ function affinePowerMatch(ast){
  const entries=m=>[...m.entries()];
  return {id:APS_ID,ends:ends.map(entries),a:entries(ab[1]),b:entries(ab[0]),exponent:entries(exponent),proven:true,
   name:'入力で指数が変わる一次式のべき和 → 周期・補間',
-  cost:'C++ は同じ有効指数 e をまとめる整列 O(Q log Q)。短い側を直接計算する場合 O(w log(e+2))。補間は指数ごとに O(e log(e+2)) 前処理、各行 O(e)、追加メモリ O(e+Q)。w は法 p 周期の端数とその補区間の短い側。',
+  cost:'C++ は同じ有効指数 e をまとめる整列 O(Q log Q)。短い側を直接計算する場合 O(w log(e+2))。補間は指数ごとに O(e log(e+2)) 前処理、各行 O(e)、追加メモリ O(e+Q)。w は周期・対称な項を除いた残りの長さ。対称性の検出には最大1回の法上の除算を使う。',
   condition:'∑[k=L..R] (Ak+B)^E。L,R,A,B は絶対値10¹²以下の入力の整数一次式、0≤E≤10¹²、空和は0、0^0=1。C++ は法998244353、有効指数 e=E mod (p−1)、補間は e<2¹⁹。1呼び出しで推定8千万演算まで。画面の厳密値は一般の区間 E≤64（4項以下・一定の底は4万bitまで）。',
   definition:'入力した整数指数を使い、区間内で一次式のべきを合計する。',
-  derivation:'法 p で傾きが非零なら1周期に全剰余が1度ずつ現れる。有効指数 e>0 の1周期の和は0、e=0 では元の指数が正なら零の底だけを除く。端数を直接足すか、ΔP(x)=x^e を満たす多項式 P を整数点から補間して端点の差を取る。'};
+  derivation:'法 p で傾きが非零なら1周期に全剰余が1度ずつ現れる。有効指数 e>0 の1周期の和は0、e=0 では元の指数が正なら零の底だけを除く。奇数指数では符号が反対の底を相殺する。残りを直接足すか、ΔP(x)=x^e を満たす多項式 P を整数点から補間して端点の差を取る。'};
 }
-function affinePowerEval(p,env){
+class AffinePowerDomainError extends RangeError {}
+function affinePowerInputs(p,env){
  const value=f=>{
   const x=f.reduce((v,[name,c])=>v+c*(name?BigInt(env[name]):1n),0n);
-  if(abs(x)>LIMIT)throw Error('端点・係数・指数の絶対値は10¹²以下です');
+  if(abs(x)>LIMIT)throw new AffinePowerDomainError('端点・係数・指数の絶対値は10¹²以下です');
   return x;
  };
  const [L,R]=p.ends.map(value);
+ if(L>R)return null;
+ const A=value(p.a),B=value(p.b),e=value(p.exponent);
+ if(e<0n)throw new AffinePowerDomainError('べき和の指数は非負整数が必要です');
+ return {L,R,A,B,e};
+}
+function affinePowerInputIssue(p,env){
+ try{affinePowerInputs(p,env);return '';}
+ catch(error){if(error instanceof AffinePowerDomainError)return error.message;throw error;}
+}
+function affinePowerEval(p,env){
+ const inputs=affinePowerInputs(p,env);
+ if(!inputs)return q(0);
+ let {L,R}=inputs;
+ const {A,B,e}=inputs;
+ if(!e)return q(R-L+1n);
+ if(A&&e%2n&&(-2n*B)%A===0n){
+  // Reflection k -> axis-k negates the affine base. Its intersection
+  // with the original interval touches an endpoint and cancels in pairs.
+  const axis=-2n*B/A,u=axis-R,v=axis-L;
+  const low=L>u?L:u,high=R<v?R:v;
+  if(low<=high){if(low===L)L=high+1n;else R=low-1n;}
+ }
  if(L>R)return q(0);
- const A=value(p.a),B=value(p.b),e=value(p.exponent),n=R-L+1n;
- if(e<0n)throw Error('べき和の指数は非負整数が必要です');
- if(!e)return q(n);
+ const n=R-L+1n;
  const fail=()=>Object.assign(new RangeError('画面の厳密べき和は一般の区間 E≤64、結果4万bitまでです。生成C++は別の上限です。'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});
  const cap=x=>{if(bits(x)>40000)throw fail();return q(x);};
  const pow=x=>x===0n?0n:abs(x)===1n?(x<0n&&e%2n?-1n:1n):exactPow(q(x),e).a;
@@ -591,7 +612,7 @@ function affinePowerCpp(p,{field,bindings}){
  const form=f=>'checked_signed('+(f.map(([name,c])=>'__int128('+c+'LL)'+(name?'*'+field(name):'')).join('+')||'0')+')';
  const [L,R]=p.ends.map(form);
  const body=String.raw`
-struct Row {int exponent, id;long long rest,length;mint slope,start;};
+struct Row {int exponent, id;long long length;mint slope,start;bool minus;};
 vector<Row> rows;
 for(auto q:qs){${bindings}
  const long long L=${L},R=${R};if(L>R)continue;
@@ -609,7 +630,22 @@ for(auto q:qs){${bindings}
   answer[q.id]=mint(W-W/MOD-(root<r));continue;
  }
  if(!r)continue;
- rows.push_back({e,q.id,r,min(r,static_cast<long long>(MOD)-r),a,x});
+ const bool minus=r>MOD/2;
+ long long length=minus?MOD-r:r;
+ mint start=minus?x+a*mint(r):x;
+ if((e&1)&&length>=16){
+  // The selected remainder or complement has length <= (p-1)/2.
+  // Opposite bases within it satisfy j+j'=c as integers, since
+  // j+j'<p. Its reflection overlap is one interval (and may be empty).
+  if(!(start+start+a*mint(length-1)).v)continue;
+  const long long c=start.v?((-start-start)/a).v:0;
+  if(c<=2*(length-1)){
+   const long long left=max(0LL,c-length+1),right=min(length-1,c);
+   if(left==0){start+=a*mint(right+1);length-=right+1;}
+   else length=left;
+  }
+ }
+ if(length)rows.push_back({e,q.id,length,a,start,minus});
 }
 const auto less=[](const Row& u,const Row& v){return u.exponent<v.exponent;};
 if(!is_sorted(rows.begin(),rows.end(),less))sort(rows.begin(),rows.end(),less);
@@ -636,22 +672,21 @@ for(size_t i=0;i<rows.size();){
   if(interpolate&&direct_cost(q)>per_query){
    aps_spend(per_query,budget);
    const mint v=q.start/q.slope;
-   const mint after=aps_eval(v+mint(q.rest),value,weight,prefix),before=aps_eval(v,value,weight,prefix);
-   answer[q.id]=q.slope.pow(e)*(after-before);
+   const mint after=aps_eval(v+mint(q.length),value,weight,prefix),before=aps_eval(v,value,weight,prefix);
+   const mint sum=q.slope.pow(e)*(after-before);
+   answer[q.id]=q.minus?-sum:sum;
   }else{
    aps_spend(direct_cost(q),budget);
-   const bool complement=q.rest!=q.length;
-   mint z=q.start;if(complement)z+=q.slope*mint(q.rest);
-   mint sum=0;
+   mint z=q.start,sum=0;
    for(long long j=0;j<q.length;j++,z+=q.slope)sum+=z.pow(e);
-   answer[q.id]=complement?-sum:sum;
+   answer[q.id]=q.minus?-sum:sum;
   }
  }
 }
 `;
  return {defs:affinePowerDefs,body};
 }
-const affinePowerSum={ID:APS_ID,match:affinePowerMatch,evalAt:affinePowerEval,cpp:affinePowerCpp};
+const affinePowerSum={ID:APS_ID,match:affinePowerMatch,evalAt:affinePowerEval,inputIssue:affinePowerInputIssue,cpp:affinePowerCpp};
 root.SigmaPowerProduct={match,evaluate,cpp,telescoping,reciprocal,affinePowerSum};
 if(typeof module!=='undefined')module.exports=root.SigmaPowerProduct;
 })(typeof globalThis!=='undefined'?globalThis:this);

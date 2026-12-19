@@ -61,9 +61,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const backend=p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:p.id==='rational-strip-lattice'?FM.rationalStrip:p.id==='clipped-affine-residue-sum'?FM.clippedResidue:p.id==='affine-radix-digit-sum'?FM.radixDigits:FM;
   const generated=backend.cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='rectangle-difference-kernel'){
+ if(p.id==='rectangle-difference-kernel'||p.id==='independent-interval-selector-sum'){
   const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);
-  const generated=RD.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='rectangle-difference-kernel'?RD:RD.latticeSelector).cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='periodic-finite-product'){
   const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);

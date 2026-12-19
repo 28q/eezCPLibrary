@@ -14,7 +14,7 @@ function integer(text){
  return n;
 }
 function rowError(line,message){return Object.assign(Error(line+'行目: '+message),{line});}
-function parse(text,names){
+function parseRows(text,names){
  if(text.length>24000)throw Error('座標一覧は24,000文字までです。');
  const points=[];
  let first=true;
@@ -28,10 +28,18 @@ function parse(text,names){
   first=false;
   if(points.length>=limit)throw rowError(i+1,'座標は'+limit+'件まで一度に評価できます。');
   if(cells.length!==names.length||cells.some(s=>!s))throw rowError(i+1,names.length+'個の座標（'+names.join('、')+'）を入力してください。');
-  try{points.push(cells.map(integer));}catch(err){throw rowError(i+1,err.message);}
+  try{points.push({coords:cells.map(integer),line:i+1});}catch(err){throw rowError(i+1,err.message);}
  }
  if(!points.length)throw Error('座標を1行以上入力してください。値そのものの列は不要です。');
  return points;
+}
+function parse(text,names){return parseRows(text,names).map(row=>row.coords);}
+function evaluateBatch(text,names,evaluate){
+ // Evaluation may reject a parsed point (e.g. on a different fixed-axis
+ // slice). Keep its physical line even when a header or blank rows were skipped.
+ return parseRows(text,names).map(({coords,line})=>{
+  try{return evaluate(coords);}catch(err){throw rowError(line,err.message);}
+ });
 }
 function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
 function hasCandidate(result){
@@ -149,7 +157,7 @@ function mount(panel,result,download){
  function runBatch(){
   clear();
   try{
-   const next=parse(input.value,names).map(model.evaluate);
+   const next=evaluateBatch(input.value,names,model.evaluate);
    const t=element('table'),head=t.createTHead().insertRow(),body=t.createTBody();
    for(const h of [...names,'候補の厳密値','mod 998244353','点の種類']){
     const th=element('th',h);th.scope='col';head.append(th);
@@ -252,6 +260,6 @@ function mountScalar(panel,result){
  });
  form.append(label,input,button);details.append(summary,help,form,message);panel.append(details);
 }
-root.SigmaSampleEval={parse,evaluator,csv,mount,hasCandidate,scalarEvaluator,mountScalar};
+root.SigmaSampleEval={parse,evaluateBatch,evaluator,csv,mount,hasCandidate,scalarEvaluator,mountScalar};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleEval;
 })(typeof globalThis!=='undefined'?globalThis:this);

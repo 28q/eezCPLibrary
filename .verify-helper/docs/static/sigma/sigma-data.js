@@ -270,7 +270,10 @@ function guideSamples(result,{format='pairs'}={}){
   if(fit)return {title,coverage,details,notes,showChecks:false};
   if(search.reason==='holdout-mismatch'){
    notes.push('推定用の点に合う式は、別に取っておいた検算用の点とは一致しませんでした。値や列順を確認してください。');
-   if(search.holdoutMode==='coordinate-slices')notes.push('今回は、いずれかの軸で最大の座標を取る点をまとめて検算用にしています。');
+   if(search.holdoutMode==='coordinate-slices'){
+    const axes=grid.axes.some(xs=>xs.length===1)?'いずれかの変化する軸':'いずれかの軸';
+    notes.push('今回は、'+axes+'で最大の座標を取る点をまとめて検算用にしています。');
+   }
    showChecks=search.holdout>0;
   }else if(search.reason==='arithmetic-budget'){
    notes.push('厳密値の計算が上限に達したため中止しました。式がないと確認したわけではありません。');
@@ -300,6 +303,10 @@ function guideSamples(result,{format='pairs'}={}){
     notes.push('切替前の2点と末尾側の未使用点を検算に取りました。検算用の行の添字と値を確認してください。');showChecks=true;break;
    case 'piecewise-ambiguous':
     notes.push('切替位置の候補によって予測が異なるため、1つを選んでC++を出力することはしません。');break;
+   case 'polynomial-rational-ambiguous':
+    for(const [i,model] of (search.disambiguation?.models??[]).entries())
+     notes.push((i===0?'多項式候補：':'有理関数候補：')+model.formula+'。');
+    break;
    case 'polynomial-holdout':
     notes.push('推定用の点に合う多項式が、末尾の検算用の点とは一致しませんでした。値の転記を確認してください。');showChecks=true;break;
    case 'quasipolynomial-ambiguous':
@@ -327,7 +334,7 @@ function guideSamples(result,{format='pairs'}={}){
     }
   }
   const witness=search.disambiguation;
-  if(['periodic','exponential','quasipolynomial'].includes(witness?.kind)&&Number.isSafeInteger(witness.n)&&
+  if(['periodic','exponential','quasipolynomial','polynomial-rational'].includes(witness?.kind)&&Number.isSafeInteger(witness.n)&&
     witness.n>=0&&witness.n<=1000000&&!indices.includes(witness.n)&&Array.isArray(witness.alternatives)&&witness.alternatives.length===2){
    // The summary already names the suggested index. Keep the card focused on
    // the two differing predictions and how the user can add a measured value.
@@ -335,7 +342,8 @@ function guideSamples(result,{format='pairs'}={}){
    const compact=values[0]!==values[1]&&values.every(value=>value.length<=28&&/^[+-]?\d+(?:\/\d+)?$/.test(value));
    const how=format==='values'?(witness.n===max+1?'末尾に実際の値を1件追加できます。':'値だけの形式では、途中の添字の値も順に入力します。'):
     '実際の値を n と値の2列で1行追加できます。';
-   notes.unshift((compact?'この添字での候補値（未証明）：'+values.join(' と ')+'。':'この添字では候補同士の予測値が異なります。')+how);
+   const comparison=witness.kind==='polynomial-rational'?'多項式 '+values[0]+'、有理関数 '+values[1]:values.join(' と ');
+   notes.unshift((compact?'この添字での候補値（未証明）：'+comparison+'。':'この添字では候補同士の予測値が異なります。')+how);
   }
   if(missing&&!fit)notes.push('抜けている添字の厳密値を追加すると、連続した添字が必要な探索も使える場合があります。');
   else if(!notes.length&&search.train>0)notes.push('推定用 '+search.train+'件、検算用 '+search.holdout+'件。より長い連続区間の厳密値が得られる場合は追加してください。');
