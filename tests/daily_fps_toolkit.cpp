@@ -84,6 +84,14 @@ static void counting() {
             for (int j=w; j<=s; ++j) z[j]+=z[j-w];
         }
         assert(subset_sum_count(a,s)==x);
+        a.push_back(0);
+        const mint take=rng()%7,skip=rng()%4;
+        P weighted(s+1);
+        weighted[0]=1;
+        for (int v:a) for (int j=s; j>=0; --j)
+            weighted[j]=weighted[j]*skip+(j>=v ? weighted[j-v]*take : mint(0));
+        assert(weighted_subset_sum_count(a,s,take,skip)==weighted);
+        a.pop_back();
         assert(bounded_subset_sum_count(a,cap,s)==y);
         assert(unbounded_subset_sum_count(a,s)==z);
     }
@@ -128,12 +136,15 @@ static void online() {
     P a=random_poly(n),b=random_poly(n);
     a[0]=2;
     b[0]=0;
+    OnlineSquare square;
+    auto expected_square=naive(a,a,n);
     OnlineInverse inv;
     OnlineExp exp;
     SemiRelaxedConvolution semi(b);
     auto xy=naive(a,b,n);
     P x,y;
     for (int i=0; i<n; ++i) {
+        assert(square.push(a[i])==expected_square[i]);
         assert(semi.push(a[i])==xy[i]);
         x.push_back(inv.push(a[i]));
         y.push_back(exp.push(b[i]));

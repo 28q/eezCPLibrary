@@ -62,13 +62,26 @@ private:
     }
 
     Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {
-        Poly g{F{1}};
+        Poly g{F{1}},h{F{1}};
         while(g.size()<n) {
-            const auto m=grow(g.size(),n);
-            auto correction=log_with(g,divisions,m);
-            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];
-            correction[0]=F{1};
-            g=multiply(g,correction,m);
+            const auto m=g.size(),next=grow(m,n),len=next-m;
+            // g = exp(a) mod x^m. Only the low len coefficients of 1/g
+            // are needed. Reuse the previous inverse and lift its high half.
+            if(h.size()<len) {
+                const auto k=h.size();
+                auto gh=multiply(g,h,m);
+                auto high=multiply(h,std::span<const F>(gh).subspan(k),m-k);
+                for(const auto& x:high) h.push_back(F{0}-x);
+            }
+            // D=x*d/dx. g*Da-Dg vanishes below x^m, and Dg has degree <m.
+            // The high block times h is D(a-log g), shifted right by m.
+            Poly da(std::min(next,a.size()),F{0});
+            for(std::size_t i=1;i<da.size();++i) da[i]=a[i]*static_cast<F>(i);
+            auto residual=multiply(g,da,next);
+            auto correction=multiply(h,std::span<const F>(residual).subspan(m),len);
+            for(std::size_t i=0;i<len;++i) correction[i]=correction[i]*divisions[m+i];
+            auto high=multiply(g,correction,len);
+            g.insert(g.end(),high.begin(),high.end());
         }
         return g;
     }

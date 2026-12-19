@@ -38,6 +38,31 @@ public:
 };
 
 using OnlineProduct=RelaxedConvolution<mint,decltype(&ntt998::convolution)>;
+// Symmetric off-diagonal blocks contribute twice. Diagonal blocks are squared.
+class OnlineSquare {
+    std::vector<mint> a,c;
+public:
+    mint push(mint x) {
+        a.push_back(x);
+        const usize p=a.size();
+        if (c.size()<p) c.resize(p);
+        c[p-1]+=a[0]*x*(p==1 ? 1 : 2);
+        for (usize w=1; w<=p/2 && p%w==0; w*=2) {
+            if (c.size()<p+2*w-1) c.resize(p+2*w-1);
+            const auto left=std::span(a).subspan(w,w),right=std::span(a).last(w);
+            const mint factor=(p==2*w ? 1 : 2);
+            if (w<=16) {
+                for (usize i=0; i<w; ++i)
+                    for (usize j=0; j<w; ++j) c[p+i+j]+=left[i]*right[j]*factor;
+            } else {
+                auto prod=ntt998::convolution(left,right);
+                for (usize j=0; j<prod.size(); ++j) c[p+j]+=prod[j]*factor;
+            }
+        }
+        return c[p-1];
+    }
+};
+
 class OnlineInverse {
     OnlineProduct product{0,ntt998::convolution};
     mint constant,prev;
