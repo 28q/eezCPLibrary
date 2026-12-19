@@ -5,12 +5,18 @@ on:
       - '.github/workflows/daily-fps-toolkit.yml'
       - 'daily/fps/**'
       - 'daily/convolution/ntt998.hpp'
+      - 'daily/convolution/ArbitraryModConvolution.hpp'
+      - 'daily/math/ModInt.hpp'
+      - 'daily/math/ExtendedGcd.hpp'
+      - 'docs/convolution/ArbitraryModConvolution.md'
       - 'daily/convolution/subset_convolution.hpp'
       - 'daily/convolution/RelaxedConvolution.hpp'
       - 'daily/math/ModularSquareRoots.hpp'
       - 'tests/daily_rational_queries.cpp'
       - 'tests/daily_fps_system.cpp'
       - 'tests/daily_fps_enumeration.cpp'
+      - 'tests/daily_fps_moments.cpp'
+      - 'tests/daily_mod_fps.cpp'
       - 'tests/daily_fps_matrix.cpp'
       - 'tests/daily_fps_toolkit.cpp'
       - 'tests/daily_fps_advanced.cpp'
@@ -45,7 +51,11 @@ jobs:
           /tmp/daily_fps_system
           "$CXX" "${flags[@]}" tests/daily_fps_enumeration.cpp -o /tmp/daily_fps_enumeration
           /tmp/daily_fps_enumeration
-          for h in SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
+          "$CXX" "${flags[@]}" tests/daily_fps_moments.cpp -o /tmp/daily_fps_moments
+          /tmp/daily_fps_moments
+          "$CXX" "${flags[@]}" tests/daily_mod_fps.cpp -o /tmp/daily_mod_fps
+          /tmp/daily_mod_fps
+          for h in ../convolution/ArbitraryModConvolution ModFPS GeometricMoments ProductTree SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             # Liquid parses fenced examples before Markdown, even on newly generated pages.
             if grep -nF -e '{{' -e '{%' /tmp/example.cpp; then
