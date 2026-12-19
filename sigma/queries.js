@@ -210,6 +210,7 @@ const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigm
 const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
 function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const nested=!terms&&N?.match(ast);if(nested)choices.push(nested);const boxTotal=N?.boxTotal?.match(ast);if(boxTotal)choices.unshift(boxTotal);const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
  const weightedV=VDM?.match(ast);if(weightedV)choices.unshift(weightedV);
+ const partialV=VDM?.partial?.match(ast);if(partialV)choices.unshift(partialV);
  const reversedV=VDM?.reverse?.match(ast);if(reversedV)choices.unshift(reversedV);
  const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
  const triangular=Tri?.match(ast);if(triangular)choices.unshift(triangular);
@@ -220,6 +221,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const periodicProduct=PP?.match(ast);if(periodicProduct)choices.unshift(periodicProduct);
  const powerProduct=POWP?.match(ast);if(powerProduct)choices.unshift(powerProduct);
  const telescoping=POWP?.telescoping?.match(ast);if(telescoping)choices.unshift(telescoping);
+ const reciprocal=POWP?.reciprocal?.match(ast);if(reciprocal)choices.unshift(reciprocal);
  const periodic=Periodic?.match(ast);if(periodic)choices.unshift(periodic);
  const arrayMoments=polynomialArrayMoments(ast);if(arrayMoments)choices.push(arrayMoments);
  if(ast.type==='call'&&['distinct','range_min','range_max','range_gcd'].includes(ast.name)&&isVar(ast.args[0],'n')&&isVar(ast.args[1],'m')){
@@ -316,6 +318,10 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const reciprocal=POWP?.reciprocal,rs=choices.find(p=>p.id===reciprocal?.ID);
+ if(rs)return env=>reciprocal.evalAt(rs,env);
+ const partialV=VDM?.partial,pv=choices.find(p=>p.id===partialV?.ID);
+ if(pv)return env=>partialV.evalAt(pv,env);
  const boxTotal=N?.boxTotal,box=choices.find(p=>p.id===boxTotal?.ID);
  if(box)return env=>boxTotal.evalAt(box,env);
  const telescope=POWP?.telescoping,tp=choices.find(p=>p.id===telescope?.ID);
@@ -354,7 +360,9 @@ function exactQueryTree(choices,data){
   'rectangle-difference-kernel':RD?.evaluate,
   'power-polynomial-product':POWP?.evaluate,
   'telescoping-rational-product':telescope?.evalAt,
+  'reciprocal-affine-progression-sum':reciprocal?.evalAt,
   'weighted-vandermonde':VDM?.evalAt,
+  'two-population-selection-range':partialV?.evalAt,
   'reversed-top-binomial-convolution':reversedV?.evalAt,
   'marked-subset-chain':subset?.evalAt,
   'narayana-peaks':nar?.evalAt,

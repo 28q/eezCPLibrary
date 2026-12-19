@@ -9,8 +9,20 @@ function equal(a,b){const p=O.multivariate(bin('-',a,b),[...new Set([...E.freeVa
 function le(a,b,domain){return equal(a,b)||!!nonnegative(bin('-',b,a),domain)}
 function fromTerms(ts){return join(ts.map(t=>join([num(t.coefficient),...Object.entries(t.powers).map(([x,k])=>k===1?v(x):bin('^',v(x),num(k)))])),'+')}
 function algebra(a){let p=O.multivariate(a,E.freeVariables(a));return p?basic(fromTerms(p)):basic(a)}
+// Arithmetic in the input language evaluates both operands, even for
+// 0 * expression. Limit discarded factors to conservative, total
+// rational expressions; a later division/domain error is observable.
+function discardableFactor(a){
+ if(a.type==='num'||a.type==='var')return true;
+ if(a.type==='neg')return discardableFactor(a.x);
+ if(a.type==='call')return ['abs','min','max','floor','ceil'].includes(a.name)&&a.args.every(discardableFactor);
+ if(a.type!=='bin'||!discardableFactor(a.left)||!discardableFactor(a.right))return false;
+ if(['+','-','*'].includes(a.op))return true;
+ if(a.op==='/')return a.right.type==='num'&&!a.right.value.zero();
+ return a.op==='^'&&a.right.type==='num'&&a.right.value.b===1n&&a.right.value.a>=0n&&a.right.value.a<=1000n;
+}
 function basic(a){if(a.type==='neg'){let x=basic(a.x);return x.type==='num'?num(x.value.neg()):x.type==='neg'?x.x:{...a,x}}if(a.type==='call')return {...a,args:a.args.map(basic)};if(a.type!=='bin')return a;let l=basic(a.left),r=basic(a.right);a={...a,left:l,right:r};if(l.type==='num'&&r.type==='num'){try{return num(E.evaluate(a,0))}catch{return a}}
- if(['+','*'].includes(a.op)){let c=q(a.op==='*'?1:0),rest=[];for(const f of flat(a,a.op)){if(f.type==='num')c=a.op==='*'?c.mul(f.value):c.add(f.value);else rest.push(f)}if(a.op==='*'&&c.zero())return num(0);rest.sort((a,b)=>E.format(a).localeCompare(E.format(b)));if(!c.eq(a.op==='*'?1:0)||!rest.length)rest.unshift(num(c));return join(rest,a.op)}if(a.op==='-'&&isnum(r,0)||a.op==='/'&&isnum(r,1)||a.op==='^'&&isnum(r,1))return l;return a;
+ if(['+','*'].includes(a.op)){let c=q(a.op==='*'?1:0),rest=[];for(const f of flat(a,a.op)){if(f.type==='num')c=a.op==='*'?c.mul(f.value):c.add(f.value);else rest.push(f)}if(a.op==='*'&&c.zero()&&rest.every(discardableFactor))return num(0);rest.sort((a,b)=>E.format(a).localeCompare(E.format(b)));if(!c.eq(a.op==='*'?1:0)||!rest.length)rest.unshift(num(c));return join(rest,a.op)}if(a.op==='-'&&isnum(r,0)||a.op==='/'&&isnum(r,1)||a.op==='^'&&isnum(r,1))return l;return a;
 }
 function affine(a,k){const ts=O.multivariate(a,E.freeVariables(a));if(!ts)return null;let slope=q(0),rest=[];for(const t of ts){let d=t.powers[k]||0;if(!d)rest.push(t);else if(d===1&&Object.keys(t.powers).length===1)slope=slope.add(t.coefficient);else return null}return {slope,offset:basic(fromTerms(rest))}}
 function everywhere(a,k,domain){if(a.type==='num'||a.type==='var')return true;if(a.type==='neg')return everywhere(a.x,k,domain);if(a.type==='bin')return everywhere(a.left,k,domain)&&everywhere(a.right,k,domain)&&(a.op!=='/'||a.right.type==='num'&&!a.right.value.zero())&&(a.op!=='^'||a.right.type==='num'&&a.right.value.b===1n&&a.right.value.a>=0n);return a.type==='call'&&(['min','max','abs','gcd','lcm'].includes(a.name)&&a.args.every(x=>everywhere(x,k,domain))||a.name==='binomial'&&nonnegative(a.args[0],domain)&&a.args.every(x=>everywhere(x,k,domain)));}
@@ -107,7 +119,8 @@ function normalize(ast){let steps=[],domain=new Set(E.freeVariables(ast)),budget
   const weighted=weightedMoment(a,scope);if(weighted)return note(a,weighted,'重み付き二項定理。多項式重みを下降階乗に展開し指数和を消去（底が 0 の場合を含む）');
   let vm=vandermonde(a,scope);if(vm)return note(a,vm,'Vandermonde（シフト・反転と二項係数の非零範囲を確認）');
   let moment=binomialMoment(a,scope);if(moment&&!moment.sign){const terms=moment.coeff.map((c,j)=>bin('*',c,bin('/',j?call('falling',hi,num(j)):num(1),num(2n**BigInt(j)))));return note(a,bin('*',bin('^',num(2),hi),join(terms,'+')),'k^dをStirling第二種×下降階乗へ展開し、重み付き二項和を消去')}
-  if(body.type==='bin'&&body.op==='-'&&equal(body.left,O.substitute(body.right,k.name,bin('+',k,num(1))))&&nonnegative(bin('-',hi,lo),scope))return note(a,bin('-',O.substitute(body.right,k.name,bin('+',hi,num(1))),O.substitute(body.right,k.name,lo)),'前進差分の望遠鏡和');
+  if(body.type==='bin'&&body.op==='-'&&equal(body.left,O.substitute(body.right,k.name,bin('+',k,num(1))))&&nonnegative(bin('-',hi,lo),scope)&&
+   O.noTelescopingPoles(body,inner))return note(a,bin('-',O.substitute(body.right,k.name,bin('+',hi,num(1))),O.substitute(body.right,k.name,lo)),'前進差分の望遠鏡和');
   if(nonnegative(lo,scope)&&nonnegative(bin('+',bin('-',hi,lo),num(1)),scope)){const anti=antidifference(body,k.name);if(anti)return note(a,bin('-',O.substitute(anti.ast,k.name,bin('+',hi,num(1))),O.substitute(anti.ast,k.name,lo)),'超幾何項の原始差分（次数12以下の多項式証明書）。'+anti.certificate)}
   const factors=flat(body),outside=factors.filter(f=>!O.free(f,k.name)),inside=factors.filter(f=>O.free(f,k.name));if(outside.length&&inside.length&&(nonnegative(bin('-',hi,lo),scope)||outside.every(f=>everywhere(f,k.name,scope))))return note(a,bin('*',join(outside),call('sum',join(inside),k,lo,hi)),'添字に依存しない因子を和の外へ移動');
   if(isnum(lo,0)&&hi.type==='call'&&hi.name==='min'&&everywhere(body,k.name,inner)){for(const upper of hi.args){const choose=factors.find(f=>f.type==='call'&&f.name==='binomial'&&equal(f.args[0],upper)&&equal(f.args[1],k));const other=hi.args.find(x=>x!==upper);if(choose&&nonnegative(upper,scope)&&nonnegative(other,scope))return note(a,call('sum',body,k,lo,other),'二項係数が上側添字より外で0になることを使って和の上限を拡大')}}

@@ -69,9 +69,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
   const generated=PP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='power-polynomial-product'||p.id==='telescoping-rational-product'){
+ if(['power-polynomial-product','telescoping-rational-product','reciprocal-affine-progression-sum'].includes(p.id)){
   const POWP=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
-  const generated=(p.id==='power-polynomial-product'?POWP:POWP.telescoping).cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+  const backend=p.id==='power-polynomial-product'?POWP:p.id==='telescoping-rational-product'?POWP.telescoping:POWP.reciprocal;
+  const generated=backend.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='nested-affine-clip'||p.id==='heterogeneous-box-total'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
@@ -89,9 +90,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
   const generated=G.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='weighted-vandermonde'||p.id==='reversed-top-binomial-convolution'){
+ if(['weighted-vandermonde','reversed-top-binomial-convolution','two-population-selection-range'].includes(p.id)){
   const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
-  const generated=(p.id==='weighted-vandermonde'?VDM:VDM.reverse).cpp(p,{integer,field,bindings,lit});defs+=generated.defs;body=generated.body;
+  const backend=p.id==='weighted-vandermonde'?VDM:p.id==='reversed-top-binomial-convolution'?VDM.reverse:VDM.partial;
+  const generated=backend.cpp(p,{integer,field,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-progression'){
   const BP=root.SigmaBinomialProgression||(typeof require!=='undefined'?require('./sigma-binomial-progression.js'):null);

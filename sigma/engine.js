@@ -362,8 +362,10 @@ function parse(source,variables=['n']){
  // as a unit-range comprehension, rather than introducing a predicate AST.
  function mathResidue(index){
   const k=variable(take()),pos=places.get(k);
+  // A second inequality is not a malformed residue on the wrong index.
+  // Diagnose its unsupported form before checking the residue binder.
+  eat('≡','添字の追加条件は k ≡ R (mod M) の固定合同条件だけです。複数の上下限は min / max でまとめてください');
   if(k.name!==index.name)fail(pos,'剰余条件には区間と同じ添字を指定してください');
-  eat('≡','剰余条件は k ≡ R (mod M) の形式で指定してください');
   function literal(label){
    const t=peek();
    if(t.kind!=='number')fail(t.pos,'剰余条件の '+label+' は整数リテラルです');

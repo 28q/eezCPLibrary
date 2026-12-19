@@ -103,16 +103,25 @@ function mount(panel,result,download){
   node.textContent=text;if(className)node.className=className;return node;
  }
  const line=element('div','','sample-nd-points'),note=element('output','','sample-nd-value');
+ note.id='sample-nd-single-status';
  const inputs=names.map((name,i)=>{
   const label=element('label',name),input=element('input');
-  input.type='text';input.size=9;
+  input.type='text';input.size=9;input.setAttribute('aria-errormessage',note.id);
   input.value=String(result.samplePoints[0].coords[i]);label.append(input);line.append(label);
   input.addEventListener('input',evaluateSingle);return input;
  });
  function evaluateSingle(){
+  const errors=[];
+  const coords=inputs.map((input,i)=>{
+   try{const value=integer(input.value);input.removeAttribute('aria-invalid');return value;}
+   catch(err){input.setAttribute('aria-invalid','true');errors.push(names[i]+'：'+err.message);return null;}
+  });
+  if(errors.length){note.textContent=errors.join(' ／ ');return;}
   try{
-   const row=model.evaluate(inputs.map(input=>integer(input.value)));
-   note.textContent=labels[row.scope]+' · 候補の厳密値: '+row.exact;
+   const row=model.evaluate(coords);
+   const residue=row.modular??'定義なし（既約分母が法の倍数）';
+   note.textContent=labels[row.scope]+' · 候補の厳密値: '+row.exact+' ／ mod 998244353: '+residue+
+    (model.codeAvailable?'':' ／ この法の C++ は生成不可');
   }catch(err){note.textContent=err.message;}
  }
  const heading=element('h4','1点で評価');
