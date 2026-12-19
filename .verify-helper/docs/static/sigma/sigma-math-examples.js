@@ -1,0 +1,111 @@
+(function (root) {
+'use strict';
+
+const kinds = {
+  all:'すべて', sequence:'数列・多項式', combinatorics:'組合せ',
+  number:'整数・区間', array:'配列', other:'その他'
+};
+// Extras are keyed by label so the order of app.js presets can change.
+// New presets still appear and can be searched by name and input formula.
+const details = new Map([
+  ['重み付き二項和',['combinatorics','二項係数べき重み モーメント binomial moments','二項係数を添字の3乗で重みづけし、0 から n までの和を求める。']],
+  ['シフト付きVandermonde',['combinatorics','ヴァンデルモンド バンデルモンド 二項係数 畳み込み','添字をずらした2つの二項係数の積を足し合わせる。']],
+  ['階乗の望遠鏡和',['sequence','階乗 テレスコーピング telescoping','各項を隣り合う階乗の差に変形し、0 から n までの和を求める。']],
+  ['多項式×等比数列',['sequence','等比 幾何級数 geometric','k² × 3ᵏ を 0 から n まで足し合わせる。']],
+  ['gcdの二重和',['number','最大公約数 二重和 totient 約数','1 ≤ i ≤ n、1 ≤ j ≤ m の各組について最大公約数を求め、その和を取る。']],
+  ['48未知係数の探索',['sequence','漸化式 多項式 係数 推測','(n+1)²³ の値から、次数23・階数1の漸化式候補を探索する。']],
+  ['符号付き floor_sum',['number','床和 floor sum 切り捨て','各 k で (a×k+b)/d を切り捨て、1 から n までの和を求める。d は正整数。']],
+  ['変数底の多項式×等比和',['sequence','等比 幾何級数 geometric','a を底とする等比項を多項式で重みづけし、l から r までの和を求める。']],
+  ['間引き Fibonacci の重み付き和',['sequence','フィボナッチ fibonacci べき重み','フィボナッチ数を添字 3k+2 で取り出し、k² で重みづけした和を求める。']],
+  ['Catalan の部分畳み込み',['combinatorics','カタラン catalan convolution','カタラン数の積 C(k)×C(n−k) を 0 から m まで足し合わせる。']],
+  ['商の区間分割・べき重み',['number','商 床和 floor sum quotient','⌊n/k⌋² を k² で重みづけし、1 から m までの和を求める。']],
+  ['配列の添字重み付き区間和',['array','累積和 部分和 prefix sum range','配列の閉区間 [l,r] を取り、左端からの1始まりの番号の2乗を重みとして和を取る。']],
+  ['二項係数の重み付き部分和',['combinatorics','二項係数 部分和 重み モーメント binomial','二項係数に (k²+1)×2ᵏ を掛け、l から r まで足し合わせる。']],
+  ['区間が空になる二重和',['number','格子点 二重和 空区間 affine','0 ≤ i ≤ n、2i ≤ j ≤ m+i を満たす整数の組 (i,j) の個数を求める。']],
+  ['周期付き多項式の区間和',['number','周期 余り mod periodic','k を7で割った余りに (k+1)² を掛け、l から r まで足し合わせる。']]
+]);
+
+const normalized = value => String(value).normalize('NFKC').toLowerCase()
+  .replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60))
+  .replace(/_/g,' ');
+function catalog(rows) {
+  return rows.map(([title,source,mode,input])=>{
+    const [kind,aliases,description] = details.get(title)||['other','',''];
+    const inputLabel=mode==='queries'?'複数変数のクエリ':'数列';
+    return {title,source,mode,input,kind,inputLabel,description,
+      search:normalized([title,source,kinds[kind],aliases,description,inputLabel].join(' '))};
+  });
+}
+function filter(items, search, kind='all') {
+  const tokens=normalized(search).split(/\s+/u).filter(Boolean);
+  return items.filter(x=>(kind==='all'||x.kind===kind)&&tokens.every(t=>x.search.includes(t)));
+}
+
+function mount(panel, rows, {renderMath,apply}) {
+  const doc=panel.ownerDocument, el=id=>doc.getElementById('sigma-example-'+id);
+  const items=catalog(rows), search=el('search'), list=el('list');
+  let kind='all', matches=[], selected=null;
+  const categories=Object.entries(kinds).filter(([key])=>key==='all'||items.some(x=>x.kind===key));
+  for(const [key,label] of categories){
+    const button=doc.createElement('button');
+    button.type='button'; button.className='secondary'; button.textContent=label;
+    button.addEventListener('click',()=>{
+      kind=key;
+      for(const btn of el('categories').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===button));
+      render();
+    });
+    button.setAttribute('aria-pressed',String(key===kind));
+    el('categories').append(button);
+  }
+  function select(item) {
+    selected=item;
+    for(const [i,button] of Array.from(list.querySelectorAll('button')).entries())
+      button.setAttribute('aria-pressed',String(matches[i]===item));
+    el('preview').hidden=!item;
+    el('placeholder').hidden=!!item;
+    if(!item)return;
+    el('title').textContent=item.title+' · '+item.inputLabel;
+    el('description').textContent=item.description;
+    el('description').hidden=!item.description;
+    el('code').textContent=item.source;
+    el('math').textContent='';
+    // Reuse the editor's escaping renderer; plain source remains if a preset
+    // uses syntax not available in this version of the browser bundle.
+    try{el('math').innerHTML=renderMath(item.source);}catch{}
+    el('input').textContent=item.mode==='queries'
+      ? (item.input?.array?'検算用のクエリと配列を付属。':'検算用のクエリを付属。')
+      : (item.input==='modular'?'階数・次数を固定した探索設定を付属。':'n = 0 からの数列を計算します。');
+  }
+  function render() {
+    matches=filter(items,search.value,kind);
+    el('count').textContent=matches.length?matches.length+'件 / '+items.length+'件':'条件に合う例はありません。';
+    list.replaceChildren();
+    for(const item of matches){
+      const row=doc.createElement('li'), button=doc.createElement('button'), type=doc.createElement('span');
+      button.type='button'; button.className='secondary'; type.textContent=item.inputLabel;
+      button.setAttribute('aria-controls','sigma-example-preview');
+      button.append(item.title,type);button.addEventListener('click',()=>select(item));
+      row.append(button);list.append(row);
+    }
+    list.hidden=!matches.length;
+    select(matches.includes(selected)?selected:null);
+  }
+  search.addEventListener('input',render);
+  search.addEventListener('keydown',event=>{
+    if(event.isComposing||event.keyCode===229)return;
+    if(event.key!=='ArrowDown')return;
+    const first=list.querySelector('button');
+    if(first){event.preventDefault();first.focus();}
+  });
+  el('apply').addEventListener('click',()=>{
+    if(!selected)return;
+    panel.open=false;
+    apply(selected);
+  });
+  render();
+}
+
+const api={catalog,filter,mount};
+if(typeof module!=='undefined')module.exports=api;
+root.SigmaMathExamples=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

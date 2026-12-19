@@ -323,5 +323,15 @@
 #sample-nd-formula { overflow-x: auto; }
 .sample-nd-points { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .6rem; }
 .sample-nd-points label { display: flex; align-items: center; gap: .35rem; }
-.sample-nd-points input { width: 9ch; }
 .sample-nd-value { display: block; overflow-wrap: anywhere; font-weight: 600; }
+
+#sample-nd-evaluate > h4 { margin: 1rem 0 .4rem; }
+.sample-nd-points label { overflow-wrap: anywhere; }
+.sample-nd-points input { width: 14ch; padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 5px; }
+.sample-nd-batch { border-top: 1px solid var(--line); margin-block-start: 1rem; padding-block-start: .75rem; font-size: .85rem; }
+.sample-nd-batch summary { font-weight: 600; }
+.sample-nd-batch textarea { margin: .4rem 0 .75rem; padding: .4rem .55rem; width: 100%; font-size: .85rem; }
+.sample-nd-batch-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.sample-nd-batch-actions button:disabled { cursor: default; }
+.sample-nd-batch .table-scroll { max-height: 320px; }
+.sample-nd-batch td:nth-last-child(3) { max-width: 30ch; white-space: normal; overflow-wrap: anywhere; }

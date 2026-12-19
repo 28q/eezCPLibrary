@@ -94,12 +94,12 @@ function parse(source,variables=['n']){
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
  const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod']));
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
- const symbols={'−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const symbols={'≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
+ const commands={le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  const s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
- const lexer=/\s+|\\(?:[a-zA-Z]+|[,;:! ])|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
+ const lexer=/\s+|\\(?:[a-zA-Z]+|[,;:! ])|[<>]=|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
  for(let i=0;i<s.length;){
   lexer.lastIndex=i;const a=lexer.exec(s),raw=a[0],pos=i;i=lexer.lastIndex;
   if(/^\s/.test(raw))continue;
@@ -113,7 +113,7 @@ function parse(source,variables=['n']){
   else if(/^[A-Za-z_]/.test(raw)){v=raw.toLowerCase();kind='id'}
   else if(Object.hasOwn(symbols,raw))v=symbols[raw];
   else if(raw==='**')v='^';
-  else if(!['+','-','*','/','^','(',')','[',']','{','}',',','!','=','..'].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
+  else if(!['+','-','*','/','^','(',')','[',']','{','}',',','!','=','..','<','>','<=','>='].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
   if(kind!=='sup'&&['sum','prod'].includes(v))kind='id';
   tokens.push({v,kind,pos});
  }
@@ -129,11 +129,34 @@ function parse(source,variables=['n']){
  function bounded(name,first){
   // TeX: braces make the summand boundary explicit. Without them the next
   // multiplicative term is consumed, e.g. ∑_{i=1}^n i² + 1.
-  eat('_');eat('{','下限は _{k=下限} の形式で入力してください');const k=variable(take());
-  eat('=');const lo=expr();eat('}');eat('^','上限を ^{上限} で指定してください');
+  eat('_');eat('{','下限は _{k=下限} または _{下限 ≤ k < 上限} の形式で入力してください');
+  if(peek().kind!=='id'||tokens[i+1]?.v!=='='){
+   const spec=chain(expr());eat('}');
+   const body=peek().v==='{'?group():expr(20);
+   return callAt(name,[body,...spec],first.pos);
+  }
+  const k=variable(take());eat('=');const lo=expr();eat('}');eat('^','上限を ^{上限} で指定してください');
   let hi;if(peek().v==='{')hi=group();else {const t=peek();if(t.kind==='number'){take();hi=number(t.v,t.pos)}else if(t.kind==='id'){hi=variable(take())}else fail(t.pos,'上限を { } で囲んでください')}
   let body=peek().v==='{'?group():expr(20);
   return callAt(name,[body,k,lo,hi],first.pos);
+ }
+ const relation=t=>['<','<=','>','>='].includes(t.v);
+ // Integer k: lo < k iff floor(lo)+1 <= k, and k < hi iff
+ // k <= ceil(hi)-1. Inclusive endpoints use ceil(lo), floor(hi).
+ // Keep rounding in the raw AST because fixed parameters can be rational.
+ function chain(left){
+  if(!relation(peek()))fail(peek().pos,'下限 ≤ k < 上限 のような2つの不等号が必要です');
+  const a=take(),k=variable(take()),b=peek();
+  if(!relation(b))fail(b.pos,'添字の両側を不等号で挟んでください');
+  if(a.v[0]!==b.v[0])fail(b.pos,'範囲の不等号は同じ向きにそろえてください');
+  take();const right=expr(),asc=a.v[0]==='<';
+  function endpoint(x,op,lower){
+   const inclusive=op.v.length===2,fn=lower===inclusive?'ceil':'floor';
+   let y=callAt(fn,[x],op.pos);y.rangeRound=true;
+   if(!inclusive){y=shiftIntegerBound(y,lower?1:-1,op.pos);y.rangeNudge=lower?1:-1;}
+   return y;
+  }
+  return [k,endpoint(asc?left:right,asc?a:b,true),endpoint(asc?right:left,asc?b:a,false)];
  }
  function iterSpec(){eat('{');const k=variable(take());eat(',');const lo=expr();eat(',');const hi=expr();eat('}');return [k,lo,hi]}
  // Python-style generator/list syntax is parsed as a finite aggregate, never
@@ -200,6 +223,7 @@ function parse(source,variables=['n']){
      return specs.reduceRight((body,spec)=>callAt(name,[body,...spec],first.pos),args[0]);
     }
     args.push(expr());
+    if(relation(peek())){const spec=chain(args[1]);eat(end);return callAt(name,[args[0],...spec],first.pos);}
     if(peek().v==='='){
      take();const lo=expr();eat('..','範囲は k=下限..上限 の形式で入力してください');const hi=expr();eat(end);
      return callAt(name,[args[0],args[1],lo,hi],first.pos);
@@ -278,6 +302,39 @@ function parse(source,variables=['n']){
  };
  validated(ast,variables===null?null:new Set(variables));return ast;
 }
+// At this Query boundary fixed rational parameters have already been bound.
+ // Remaining coordinates, and finite-sum/product indices, are integers.
+ // Remove only the implicit rounding we introduced for a range inequality;
+ // ordinary user-written floor/ceil expressions are *never* rewritten here.
+function specializeIntegerRanges(ast){
+ function integral(x){
+  if(x.type==='num')return x.value.b===1n;
+  if(x.type==='var')return true;
+  if(x.type==='neg')return integral(x.x);
+  if(x.type==='bin')return (['+','-','*'].includes(x.op)&&integral(x.left)&&integral(x.right))||
+   x.op==='^'&&integral(x.left)&&x.right.type==='num'&&x.right.value.b===1n&&x.right.value.a>=0n;
+  if(x.type==='call')return ['ceil','floor'].includes(x.name)||
+   ['min','max','abs'].includes(x.name)&&x.args.every(integral);
+  return false;
+ }
+ function visit(a){
+  if(a.type==='call'){
+   const args=a.args.map(visit),x=args[0];
+   if(a.rangeRound){if(x.type==='num')return {type:'num',value:fn(a.name,[x.value])};if(integral(x))return x;}
+   return args.every((v,j)=>v===a.args[j])?a:{...a,args};
+  }
+  if(a.type==='neg'){const x=visit(a.x);return x===a.x?a:{...a,x};}
+  if(a.type!=='bin')return a;
+  const left=visit(a.left),right=visit(a.right),n=a.rangeNudge;
+  if(n){
+   if(left.type==='num')return {type:'num',value:left.value.add(n)};
+   if(left.type==='bin'&&['+','-'].includes(left.op)&&left.right.type==='num'&&left.right.value.eq(left.op==='+'?-n:n))return left.left;
+   if(left.type==='bin'&&left.op==='+'&&left.left.type==='num'&&left.left.value.eq(-n))return left.right;
+  }
+  return left===a.left&&right===a.right?a:{...a,left,right};
+ }
+ return visit(ast);
+}
 function freeVariables(ast){const names=new Set();function visit(a,bound){if(a.type==='var'){if(!bound.has(a.name))names.add(a.name);}else if(a.type==='neg')visit(a.x,bound);else if(a.type==='bin'){visit(a.left,bound);visit(a.right,bound);}else if(a.type==='call'){if(a.name==='sum'||a.name==='prod'){if(a.args.length!==4||a.args[1].type!=='var')throw Error('和・積は4引数で添字変数を指定してください');visit(a.args[2],bound);visit(a.args[3],bound);visit(a.args[0],new Set([...bound,a.args[1].name]));}else for(const x of a.args)visit(x,bound);}}visit(ast,new Set());return [...names].sort((a,b)=>{const rank=x=>x==='n'?0:x==='m'?1:2;return rank(a)-rank(b)||a.localeCompare(b);});}
 function evaluate(ast,n,budget={steps:0},env={n:q(n)}){if(++budget.steps>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');let E=x=>evaluate(x,n,budget,env);
  if(ast.type==='num')return ast.value;if(ast.type==='var'){if(env[ast.name]===undefined)throw Error('変数 '+ast.name+' の値が必要です');return env[ast.name];}if(ast.type==='neg')return E(ast.x).neg();if(ast.type==='bin'){let a=E(ast.left),b=E(ast.right);return ast.op==='+'?a.add(b):ast.op==='-'?a.sub(b):ast.op==='*'?a.mul(b):ast.op==='/'?a.div(b):pow(a,b)}
@@ -307,5 +364,5 @@ function algebraicGF(seq){
 }
 function generating(ast,g,seq){let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
 function analyze(source,{count=40,start=0,skipGuess=false}={}){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
-root.SigmaEngine={Q,q,freeVariables,parse,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
+root.SigmaEngine={Q,q,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
 })(typeof globalThis!=='undefined'?globalThis:this);
