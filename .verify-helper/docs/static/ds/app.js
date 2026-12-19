@@ -129,7 +129,7 @@
   $("name").oninput = $("domain").onchange = $("small").onchange = refresh;
   $("expand").onclick = ()=>{expanded = !expanded; display();};
   for (const el of tabs) el.onclick = ()=>{tab = el.dataset.tab; display();};
-  new IntersectionObserver(([entry])=>$("jump").classList.toggle("show",!entry.isIntersecting && entry.boundingClientRect.top>0)).observe($("result"));
+  $("jump").onclick = ()=>$("result").scrollIntoView({block:"start"});
   function restore() {
     const params = new URLSearchParams(location.hash.slice(1));
     $("name").value = params.get("name") || "";
