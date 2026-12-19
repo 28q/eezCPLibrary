@@ -99,6 +99,9 @@ data:
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
   - icon: ':warning:'
+    path: tests/daily_rational_point_interpolation.cpp
+    title: tests/daily_rational_point_interpolation.cpp
+  - icon: ':warning:'
     path: tests/daily_ring_and_combinatorics.cpp
     title: tests/daily_ring_and_combinatorics.cpp
   - icon: ':warning:'
@@ -227,6 +230,7 @@ data:
   - tests/daily_exact_structure.cpp
   - tests/daily_bivariate_series_inverse.cpp
   - tests/daily_rook_polynomial.cpp
+  - tests/daily_rational_point_interpolation.cpp
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_lp_and_euclid.cpp

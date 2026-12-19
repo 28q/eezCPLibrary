@@ -1,6 +1,9 @@
 <section class="dashboard-hero" aria-labelledby="dashboard-title">
   <div class="dashboard-hero-copy">
-    <h1 class="dashboard-title" id="dashboard-title">{{ site.title }}</h1>
+    <div class="dashboard-title-row">
+      <h1 class="dashboard-title" id="dashboard-title">{{ site.title }}</h1>
+      <a class="sigma-launch" href="{{ '/sigma/' | relative_url }}"><span aria-hidden="true">∑</span> Sigma Calc</a>
+    </div>
     <p class="dashboard-description">
       競技プログラミング用のアルゴリズム・データ構造をまとめたライブラリです。<br>
       コピペ等、ご自由にお使いください。<br>

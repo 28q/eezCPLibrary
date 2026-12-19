@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/geometry/PolygonLatticeRows.hpp
+    title: "\u591A\u89D2\u5F62\u306E\u6C34\u5E73\u683C\u5B50\u884C\u3092\u6574\u6570\
+      \u533A\u9593\u3067\u53D6\u5F97"
+  - icon: ':warning:'
     path: daily/geometry/SimplePolygonVisibility.hpp
     title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048\
       \u308B\u9818\u57DF\u306E\u5883\u754C"
@@ -14,6 +18,9 @@ data:
     path: daily/optimization/WeightedCompletionSchedule.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5B8C\u4E86\u6642\u523B\u306E\u7DCF\u548C\u3092\
       \u6700\u5C0F\u306B\u3059\u308B\u9806\u5E8F"
+  - icon: ':warning:'
+    path: tests/daily_polygon_lattice_rows.cpp
+    title: tests/daily_polygon_lattice_rows.cpp
   - icon: ':warning:'
     path: tests/daily_ranked_schedules_and_matroids.cpp
     title: tests/daily_ranked_schedules_and_matroids.cpp
@@ -67,11 +74,13 @@ data:
   path: daily/math/RationalCompare.hpp
   requiredBy:
   - daily/optimization/WeightedCompletionSchedule.hpp
+  - daily/geometry/PolygonLatticeRows.hpp
   - daily/geometry/TriangleBoxSection3D.hpp
   - daily/geometry/SimplePolygonVisibility.hpp
   - tests/daily_ranked_schedules_and_matroids.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_triangle_box_section_3d.cpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS

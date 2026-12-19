@@ -48,6 +48,9 @@ data:
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
   - icon: ':warning:'
+    path: tests/daily_polygon_lattice_rows.cpp
+    title: tests/daily_polygon_lattice_rows.cpp
+  - icon: ':warning:'
     path: tests/daily_regions_and_alignment.cpp
     title: tests/daily_regions_and_alignment.cpp
   - icon: ':warning:'
@@ -136,6 +139,7 @@ data:
   - tests/daily_orthogonal_polygon_nesting.cpp
   - tests/daily_regions_and_alignment.cpp
   - tests/daily_polygon_algorithms.cpp
+  - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_grid_and_lattice.cpp
   timestamp: '2026-12-19 00:27:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS

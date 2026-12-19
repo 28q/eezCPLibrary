@@ -149,6 +149,10 @@ data:
     title: "\u591A\u89D2\u5F62\u306E\u9802\u70B9\u5217\u3092\u4FDD\u3064\u56DE\u8EE2\
       \u3068\u93E1\u6620"
   - icon: ':warning:'
+    path: daily/geometry/PolygonLatticeRows.hpp
+    title: "\u591A\u89D2\u5F62\u306E\u6C34\u5E73\u683C\u5B50\u884C\u3092\u6574\u6570\
+      \u533A\u9593\u3067\u53D6\u5F97"
+  - icon: ':warning:'
     path: daily/geometry/PolygonSimplicity.hpp
     title: "\u591A\u89D2\u5F62\u306E\u5358\u7D14\u6027\u5224\u5B9A\u3068\u4EA4\u5DEE\
       \u8FBA"
@@ -289,6 +293,9 @@ data:
     path: tests/daily_polygon_cycle_isometries.cpp
     title: tests/daily_polygon_cycle_isometries.cpp
   - icon: ':warning:'
+    path: tests/daily_polygon_lattice_rows.cpp
+    title: tests/daily_polygon_lattice_rows.cpp
+  - icon: ':warning:'
     path: tests/daily_rectangle_line_transversal.cpp
     title: tests/daily_rectangle_line_transversal.cpp
   - icon: ':warning:'
@@ -376,6 +383,7 @@ data:
   - daily/geometry/ParallelogramCount.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/MaximumWeightHalfPlane.hpp
+  - daily/geometry/PolygonLatticeRows.hpp
   - daily/geometry/LatticePolygon.hpp
   - daily/geometry/SegmentBoxClip.hpp
   - daily/geometry/PointKdTree.hpp
@@ -454,6 +462,7 @@ data:
   - tests/daily_collinear_triple_count.cpp
   - tests/daily_rectilinear_obstacle_path.cpp
   - tests/daily_rectangle_line_transversal.cpp
+  - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_minimum_positive_triangle.cpp
   - tests/daily_maximum_weight_half_plane.cpp
   - tests/daily_grid_and_lattice.cpp
