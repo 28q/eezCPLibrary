@@ -37,6 +37,11 @@ jobs:
           /tmp/fps-matrix
           for h in MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
+            # Liquid parses fenced examples before Markdown, even on newly generated pages.
+            if grep -nF -e '{{' -e '{%' /tmp/example.cpp; then
+              echo "Space adjacent braces in docs/fps/$h.md to avoid Liquid syntax"
+              exit 1
+            fi
             "$CXX" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
             /tmp/example
           done
