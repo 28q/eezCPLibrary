@@ -7,6 +7,12 @@ assert.deepEqual(V.parse('1 2\n1 2',['x','y']),[[1n,2n],[1n,2n]]);
 assert.throws(()=>V.parse('x,y\r\n\r\n3,\r\n4,1',['x','y']),e=>e.line===3&&/3行目/.test(e.message));
 assert.throws(()=>V.parse('x,y\n1,2,3',['x','y']),/2行目.+2個/);
 assert.throws(()=>V.parse('y,x\n1,2',['x','y']),/1行目/);
+for(const row of ['0\t\t2\t0','\t0\t2\t0','0\t2\t0\t','0\t \t2\t0','\t\t']){
+ assert.throws(()=>V.parse('u\tv\tw\r\n\r\n'+row,['u','v','w']),
+  e=>e.line===3&&/3行目: 空の座標欄.*u → v → w/.test(e.message));
+}
+assert.deepEqual(V.parse('u\tv\tw\n0   -2  0\n0\t-2\t0\n0\t,-2,0',['u','v','w']),
+ [[0n,-2n,0n],[0n,-2n,0n],[0n,-2n,0n]]);
 assert.throws(()=>V.parse('1,2\n'+(hi+1n)+' 0',['x','y']),e=>e.line===2&&/2行目.+64 bit/.test(e.message));
 assert.throws(()=>V.parse((lo-1n)+' 0',['x','y']),/1行目.+64 bit/);
 assert.throws(()=>V.parse('1.0,2',['x','y']),/1行目.+整数/);

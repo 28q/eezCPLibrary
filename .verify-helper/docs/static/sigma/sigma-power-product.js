@@ -437,18 +437,19 @@ function reciprocalMatch(ast){
  return {id:RS_ID,a:entries(a),b:entries(b),weight:entries(weight),ends:ends.map(entries),first,step,h:shifts.length,proven:true,
   name:'等間隔な一次式の逆数和 → 望遠鏡和と端点差分',
   cost:'1クエリ O(T + h·min(R−L+1,s) + log MOD) 回の剰余演算。T は入力一次式の評価量。追加メモリ O(h)。区間幅の全走査は不要。',
-  condition:'∑[k=L..R] c / (P(k)P(k+s)…P(k+(h−1)s))。P(k)=Ak+B、2≤h≤4、固定整数1≤s≤32、一次式の固定シフト可。L,R,A,B,c は入力の整数一次式で絶対値≤10¹²。L>R は0。元の分母に整数として0があれば未定義。C++ は法998244353、残った端点の分母因子が法上0の場合は対応外。',
+  condition:'∑[k=L..R] c / (P(k)P(k+s)…P(k+(h−1)s))。P(k)=Ak+B、2≤h≤4、固定整数1≤s≤32、一次式の固定シフト可。L,R,A,B,c は入力の整数一次式で絶対値≤10¹²。L>R は0。元の分母に整数として0があれば未定義。C++ は法998244353。残った各端点項の分母の法 p 因子は、共通係数 c·max(R−L+1,s) で約分できる場合のみ対応。端点項を足してからの約分には対応しない。',
   definition:'等間隔にずらした一次式の積を分母とする有理数の区間和を求める。',
   derivation:'分母の因子を1個減らした逆数の差を取り、重なる添字を相殺する。残った端点の積の差を1因子ずつ入れ替えて展開し、A を式の上で相殺する。A=0 でも同じ式が使える。'};
 }
-function reciprocalEval(p,env){
+class ReciprocalBoundError extends RangeError {}
+function reciprocalInputs(p,env){
  const value=f=>{
   const x=f.reduce((v,[name,c])=>v+c*(name?BigInt(env[name]):1n),0n);
-  if(abs(x)>LIMIT)throw Error('端点と一次式係数の絶対値は10¹²以下です');
+  if(abs(x)>LIMIT)throw new ReciprocalBoundError('端点と一次式係数の絶対値は10¹²以下です');
   return x;
  };
  const [L,R]=p.ends.map(value);
- if(L>R)return q(0);
+ if(L>R)return null;
  const a=value(p.a),b=value(p.b),h=p.h,step=p.step,start=L+p.first;
  if(!a&&!b)throw new TelescopeOriginalPole('元の和の分母が0になります');
  if(a&&b%a===0n){
@@ -459,8 +460,32 @@ function reciprocalEval(p,env){
   }
  }
  const weight=value(p.weight);
- if(!weight)return q(0);
  const width=R-L+1n,count=width<step?width:step,distance=width<step?step:width;
+ return {a,b,h,step,start,weight,count,distance};
+}
+function reciprocalInputIssue(p,env){
+ let x;
+ try{x=reciprocalInputs(p,env);}
+ catch(e){if(e instanceof ReciprocalBoundError||e instanceof TelescopeOriginalPole)return e.message;throw e;}
+ if(!x||!x.weight)return '';
+ const {a,b,h,step,start,weight,count,distance}=x;
+ // Every retained factor lies in one of the checked original denominator ranges.
+ const order=n=>{let k=0;while(n%MOD===0n){n/=MOD;k++;}return k;};
+ const common=order(weight*distance);
+ for(let i=0n;i<count;i++){
+  let den=0;
+  for(let j=0;j<h-1;j++){
+   const v=a*(start+i+BigInt(j)*step)+b;
+   den+=order(v)+order(v+a*distance);
+  }
+  if(den>common)return '端点項の分母の法998244353の因子が、共通係数だけでは約分しきれません';
+ }
+ return '';
+}
+function reciprocalEval(p,env){
+ const x=reciprocalInputs(p,env);
+ if(!x||!x.weight)return q(0);
+ const {a,b,h,step,start,weight,count,distance}=x;
  let out=q(0);
  for(let i=0n;i<count;i++){
   const left=[],pref=[1n];
@@ -493,7 +518,16 @@ for(auto q:qs){${bindings}
  }
  const long long weight=${form(p.weight)};if(!weight)continue;
  const long long width=R-L+1,count=min(width,step),distance=max(width,step);
- const mint offset=static_cast<long long>(__int128(a)*distance%MOD);
+ const __int128 shift=__int128(a)*distance;
+ const mint offset=static_cast<long long>(shift%MOD);
+ const auto unit=[](__int128 x,int& order){
+  if(!x)throw runtime_error("reciprocal sum: original denominator contains zero");
+  // The raw factors and scale have |x|<2.1*10^24, so p^3 never divides them.
+  while(x%MOD==0){x/=MOD;++order;}
+  return mint(static_cast<long long>(x%MOD));
+ };
+ int scale_order=0;
+ const mint scale_unit=unit(__int128(weight)*distance,scale_order);
  mint sum=0,total_den=1;
  for(long long i=0;i<count;i++){
   mint pref[h],left[h-1];pref[0]=1;
@@ -504,16 +538,27 @@ for(auto q:qs){${bindings}
   }
   mint suffix=1,numerator=0;
   for(int j=h-2;j>=0;j--){numerator+=pref[j]*suffix;suffix*=left[j];}
-  const mint denominator=pref[h-1]*suffix;
-  if(!denominator.v)throw runtime_error("reciprocal sum: retained denominator is zero modulo 998244353");
+  mint denominator=pref[h-1]*suffix;
+  int den_order=0;
+  if(!denominator.v){
+   denominator=1;
+   for(int j=0;j<h-1;j++){
+    const __int128 x=__int128(a)*(L+i+first+j*step)+b;
+    denominator*=unit(x,den_order);
+    denominator*=unit(x+shift,den_order);
+   }
+  }
+  // Cancel against the common scale in each term, not across the sum.
+  if(den_order>scale_order)throw runtime_error("reciprocal sum: retained denominator needs additional cancellation modulo 998244353");
+  if(den_order<scale_order)continue;
   sum=sum*denominator+numerator*total_den;total_den*=denominator;
  }
- answer[q.id]=mint(weight)*mint(distance)*inverse_scale*sum/total_den;
+ answer[q.id]=scale_unit*inverse_scale*sum/total_den;
 }
 `;
  return {defs:'',body};
 }
-const reciprocal={ID:RS_ID,match:reciprocalMatch,evalAt:reciprocalEval,cpp:reciprocalCpp};
+const reciprocal={ID:RS_ID,match:reciprocalMatch,evalAt:reciprocalEval,inputIssue:reciprocalInputIssue,cpp:reciprocalCpp};
 // Variable exponents are outside the fixed-degree AST polynomial elimination.
 const APS_ID='affine-input-power-sum';
 function affinePowerMatch(ast){

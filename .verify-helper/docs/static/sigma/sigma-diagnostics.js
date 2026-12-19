@@ -5,6 +5,8 @@
 function locate(source, error) {
   const start = error?.position;
   if (!Number.isInteger(start) || start < 0 || start > source.length || !source.trim()) return null;
+  const nativeEnd = error.positionEnd;
+  const knownSpan = Number.isInteger(nativeEnd) && nativeEnd > start && nativeEnd <= source.length;
   const stop = Math.min(source.length, start + 100);
   // Keep the full raw lexer token for click-to-correct, without normalizing.
   const rest = source.slice(start, stop);
@@ -12,7 +14,7 @@ function locate(source, error) {
   // selection still uses the original characters and whitespace.
   const sizedBar = /^[\\＼]/u.test(rest) && rest.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0))
     .match(/^\\[bB]igg?[lr]?\s*\|(?!\|)/u)?.[0];
-  const token = sizedBar ? rest.slice(0,sizedBar.length) : rest.match(/^(?:\\\\|\\[A-Za-z]+|\\[\[\](){}]|\$\$|[A-Za-z_Ａ-Ｚａ-ｚ＿][A-Za-z_0-9Ａ-Ｚａ-ｚ０-９＿]*|[0-9０-９]{1,3}(?:[\\＼][,，][0-9０-９]{3})+(?![0-9０-９]|[.．][0-9０-９]|[\\＼][,，][0-9０-９])|(?:[0-9０-９]+(?:[.．][0-9０-９]+)?|[.．][0-9０-９]+)|\*\*|\.\.|.)/u)?.[0] || '';
+  const token = knownSpan ? source.slice(start,nativeEnd) : sizedBar ? rest.slice(0,sizedBar.length) : rest.match(/^(?:\\\\|\\[A-Za-z]+|\\[\[\](){}]|\$\$|[A-Za-z_Ａ-Ｚａ-ｚ＿][A-Za-z_0-9Ａ-Ｚａ-ｚ０-９＿]*|[0-9０-９]{1,3}(?:[\\＼][,，][0-9０-９]{3})+(?![0-9０-９]|[.．][0-9０-９]|[\\＼][,，][0-9０-９])|(?:[0-9０-９]+(?:[.．][0-9０-９]+)?|[.．][0-9０-９]+)|\*\*|\.\.|.)/u)?.[0] || '';
   const end = start + token.length;
   const prefix = source.slice(0,start), lineStart = prefix.lastIndexOf('\n') + 1;
   return {
@@ -42,7 +44,11 @@ function repair(source, d, parse) {
 }
 function unknownFunction(d) {
   const name=d?.message?.match(/^未対応の関数:\s*([A-Za-z_][A-Za-z_0-9]*)$/)?.[1];
-  return name&&typeof d.token==='string'&&d.token.normalize('NFKC').toLowerCase()===name.toLowerCase()?d.token:null;
+  if(!name||typeof d.token!=='string')return null;
+  const ordinary=d.token.normalize('NFKC').toLowerCase(), identifier=ordinary.replace(/\\_/g,'_');
+  // Search and typo suggestions use the identifier; click-to-correct and
+  // returning to the editor continue to use the original source spelling.
+  return identifier===name.toLowerCase()?(ordinary===identifier?d.token:identifier):null;
 }
 function mount(doc, parse, {lookup}={}) {
   const get=id=>doc.getElementById(id),input=get('expression'), panel=get('sigma-diagnostic');

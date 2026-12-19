@@ -45,7 +45,11 @@ function publicName(input){
  if(isHeaderName(name))throw Error('標準ヘッダーと衝突する名前です。別の関数名を指定してください。');
  return name;
 }
-function fields(names){let used=new Set(names.filter(identifier));return names.map((x,i)=>{if(identifier(x))return x;let f='argument_'+i;while(used.has(f))f+='_';used.add(f);return f;});}
+function fields(names,avoidHeaderNames=false){
+ const valid=name=>identifier(name)&&(!avoidHeaderNames||!isHeaderName(name));
+ const used=new Set(names.filter(valid));
+ return names.map((x,i)=>{if(valid(x))return x;let f='argument_'+i;while(used.has(f))f+='_';used.add(f);return f;});
+}
 // Different names produce disjoint helper types; snippets can coexist in one source.
 function symbols(input){const name=publicName(input),keep=name==='solve',prefix='eez_sigma_'+name;
  return {name,ns:keep?'sigma_detail':prefix+'_detail',rational:keep?'Rational':prefix+'_rational',query:keep?'Query':prefix+'_query',grid:keep?'GridValue':prefix+'_grid_value'};
@@ -126,7 +130,9 @@ function sampleND(result,withMain=false,functionName){
  if(!Array.isArray(names)||![2,3].includes(names.length)||names.some(n=>!/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(n))||new Set(names).size!==names.length)
   throw Error('多変数データの入力列を確認してください。');
  const O=root.SigmaOptimize||(typeof require!=='undefined'?require('./optimize.js'):null);
- const sym=symbols(functionName),publicFields=fields(names),internalFields=names.map((_,i)=>'coordinate'+i);
+ // Preserve labels and order, but a generated C++ parameter cannot
+ // use a header macro such as errno. Use the existing collision-safe alias.
+ const sym=symbols(functionName),publicFields=fields(names,true),internalFields=names.map((_,i)=>'coordinate'+i);
  const args=publicFields.map(n=>'long long '+n).join(', '),internalArgs=internalFields.map(n=>'long long '+n).join(', ');
  const signature='int '+sym.name+'('+args+')';
  function coefficientMod(x){
