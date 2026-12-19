@@ -12,11 +12,25 @@ function containsArray(a){
  return a.type==='bin'&&(containsArray(a.left)||containsArray(a.right));
 }
 
+// Formula-only editor clients share a single read-only raw-source AST. Its
+// unrestricted scope is important: the worker still parses independently
+// with the session's actual bindings and validates all execution inputs.
+let lastSource,lastAst,lastError;
+function parsePreview(source){
+ if(typeof source!=='string'||source.length>3000)return E.parse(source,null);
+ if(source!==lastSource){
+  lastSource=source;lastAst=lastError=undefined;
+  try{lastAst=E.parse(source,null);}catch(error){lastError=error;}
+ }
+ if(lastError)throw lastError;
+ return lastAst;
+}
+
 // The parser decides what is free, including binder shadowing and free names
 // in a binder's limits. Reuse the query module for parameter and column rules.
 function inspect(source,{parameters='',variables='',mode='sequence'}={}){
  const params=Q.parameters(parameters);
- const ast=E.parse(source,null);
+ const ast=parsePreview(source);
  const freeVariables=E.freeVariables(ast).filter(name=>!Object.hasOwn(params,name));
  const requiresArray=containsArray(ast);
  const topLevelCombinatorialQuery=ast.type==='call'&&['bounded_walk','mahonian'].includes(ast.name);
@@ -83,7 +97,7 @@ function examplePoints(headers){
  return [headers,headers.map(()=>0),headers.map((_,i)=>i+1)].map(row=>row.join(' ')).join('\n');
 }
 
-const api={inspect,previewPoints,examplePoints};
+const api={inspect,parsePreview,previewPoints,examplePoints};
 root.SigmaInput=api;
 if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

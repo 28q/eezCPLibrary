@@ -99,7 +99,7 @@ function proposeEventual(training,holdoutCount,maxUnknowns){
   // Compare up to the end of both transients, plus a full common cycle.
   const end=Math.max(best.begin,a.begin)+best.period*a.period;
   for(let n=start;n<end;n++)if(!periodicValue(best,n).eq(periodicValue(a,n)))
-   return {plan:null,ambiguous:true};
+   return {plan:null,ambiguous:true,alternatives:[best,a]};
  }
  return {plan:best,ambiguous:false};
 }
@@ -217,7 +217,7 @@ function proposeExponential(training,last,maxAttempts){
    method:'固定整数底の指数和を推測 → 繰り返し二乗法または累乗の逐次更新'};
   if(!training.every(pt=>expValue(proposed,pt.n).eq(pt.value)))continue;
   const signature=constant+';'+terms.map(t=>t.base+':'+t.coefficient).join(',');
-  if(plan&&key!==signature)return {plan:null,reason:'ambiguous',attempts};
+  if(plan&&key!==signature)return {plan:null,reason:'ambiguous',attempts,alternatives:[plan,proposed]};
   plan=proposed;key=signature;
  }
  return {plan,reason:plan?'training-match':'no-match',attempts};
@@ -228,6 +228,40 @@ function exponentialGF(plan){
  const den=factors.reduce(mul,[q(1)]);
  const num=terms.map((t,i)=>factors.reduce((p,f,j)=>i===j?p:mul(p,f),[t.coefficient])).reduce(add,[q(0)]);
  return {kind:'通常母関数（推測）',formula:'('+E.polyText(num,'x')+') / ('+E.polyText(den,'x')+')',proven:false};
+}
+// Diagnostics may use coordinates of all input rows, but NEVER their
+// held-out values. Candidate pairs were found entirely on the training set.
+function nextDistinguishingPoint(kind,models,points){
+ if(!models)return null;
+ const [a,b]=models,seen=new Set(points.map(pt=>pt.n)),coordinateLimit=1000000;
+ const valueAt=kind==='periodic'?periodicValue:expValue;
+ function answer(n,values=[valueAt(a,n),valueAt(b,n)]){
+  return {kind,n,alternatives:values};
+ }
+ if(kind==='exponential'){
+  // Asking for a point outside this interval would disqualify the whole
+  // fixed-base inference on the next run. Bound the exact work as well.
+  const end=Math.min(coordinateLimit,a.start+expSpanLimit);
+  for(let n=a.start;n<=end;n++)if(!seen.has(n)){
+   const values=[valueAt(a,n),valueAt(b,n)];
+   if(!values[0].eq(values[1]))return answer(n,values);
+  }
+  return null;
+ }
+ const begin=Math.max(a.begin,b.begin);
+ for(let n=a.start;n<begin&&n<=coordinateLimit;n++)if(!seen.has(n)){
+  const values=[valueAt(a,n),valueAt(b,n)];
+  if(!values[0].eq(values[1]))return answer(n,values);
+ }
+ // The disagreement is periodic after both onsets. Find the first unseen
+ // index in each differing residue of a common cycle, then take the least.
+ const cycle=a.period*b.period;
+ let first=Infinity;
+ for(let n=begin;n<begin+cycle&&n<=coordinateLimit;n++)if(!valueAt(a,n).eq(valueAt(b,n))){
+  let novel=n;while(seen.has(novel))novel+=cycle;
+  if(novel<=coordinateLimit)first=Math.min(first,novel);
+ }
+ return first===Infinity?null:answer(first);
 }
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
@@ -245,10 +279,10 @@ function analyze(text,options={}){
  const supportedPolynomial=polynomialFit&&train>=polynomialFit.length+2?polynomialFit:null;
  const proposed=options.exactSearch||supportedPolynomial?null:proposeQuasi(training,degreeCap,maxUnknowns,holdout);
  const periodSearch=options.exactSearch||supportedPolynomial||proposed?{plan:null,ambiguous:false}:proposeEventual(training,holdout,maxUnknowns);
- const ratioSearch=options.exactSearch||supportedPolynomial||proposed||periodSearch.plan?{plan:null,attempts:0}:proposeRatio(training,degreeCap,maxUnknowns,maxAttempts);
- const expSearch=options.exactSearch||consecutive||supportedPolynomial||proposed||periodSearch.plan||ratioSearch.plan?
+ const ratioSearch=options.exactSearch||supportedPolynomial||proposed||periodSearch.plan||periodSearch.ambiguous?{plan:null,attempts:0}:proposeRatio(training,degreeCap,maxUnknowns,maxAttempts);
+ const expSearch=options.exactSearch||consecutive||supportedPolynomial||proposed||periodSearch.plan||periodSearch.ambiguous||ratioSearch.plan?
   {plan:null,reason:'skipped',attempts:0}:proposeExponential(training,points.at(-1).n,maxAttempts);
- const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
+ const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
  // Fix the model without looking at the held-out values. A failed test does
  // not promote another period, degree, or family (nor an uncovered class).
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
@@ -257,7 +291,11 @@ function analyze(text,options={}){
  const ratio=ratioSearch.plan&&ratioFit(ratioSearch.plan,test)?ratioSearch.plan:null;
  const exponential=expSearch.plan&&test.every(pt=>expValue(expSearch.plan,pt.n).eq(pt.value))?expSearch.plan:null;
  let g=null,attempts=0,deadline=Date.now()+60000;
- if(!ordinary&&!proposed&&!periodSearch.plan&&!ratioSearch.plan&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline});if(g)break outer;}}}
+ if(!ordinary&&!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline,trainOnly:true});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline,trainOnly:true});if(g)break outer;}}}
+ // A recurrence must determine the next value at every tested step, not
+ // just give a vanishing relation. No more shapes are tried after validation.
+ const recurrenceRejected=!!g&&!M.verify(g,seq,start,true);
+ if(recurrenceRejected)g=null;
  let fast=null,gf=null;if(p){fast={kind:'polynomial',p,start:0,proven:false,method:'データから多項式を推測 → Horner 法'};let rat=O.rationalGF(ast(p));gf={kind:'通常母関数（推測）',formula:'('+E.polyText(rat.a,'x')+') / ('+E.polyText(rat.b,'x')+')',proven:false};}
  else if(periodic){
   fast=periodic;
@@ -284,9 +322,13 @@ function analyze(text,options={}){
   proposed?'quasipolynomial-holdout':
   periodSearch.plan?'periodic-holdout':
   ratioSearch.plan?'ratio-holdout':
+  recurrenceRejected?'recurrence-holdout':
   ordinary?'polynomial-holdout':
   periodSearch.ambiguous?'periodic-ambiguous':
   options.exactSearch&&!consecutive?'nonconsecutive':'no-fit';
+ const disambiguation=periodSearch.ambiguous?nextDistinguishingPoint('periodic',periodSearch.alternatives,points):
+  expSearch.reason==='ambiguous'?nextDistinguishingPoint('exponential',expSearch.alternatives,points):null;
+ const hint=disambiguation?' n = '+disambiguation.n+' の値を追加すると、少なくとも2候補を区別できます。':'';
  const sampleNotice=quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':
   proposed?'訓練点に合う準多項式は、末尾の検算点で全剰余を確認できないか、一致しませんでした。別の周期での再試行はしていません。':
   periodic?'前置列のあと n = '+periodic.begin+' から周期 '+periodic.period+' の候補（未証明）。検算点が全剰余を覆い、全点で一致しました。周期の開始位置も推測です。':
@@ -295,15 +337,16 @@ function analyze(text,options={}){
   ratioSearch.plan?'訓練点に合う有理関数は、末尾の検算点で一致しないか、分母が 0 でした。検算結果を使った再試行はしていません。':
   exponential?'固定した整数底から求めた指数和の候補（未証明）。未使用の検算点で一致しました。':
   expSearch.plan?'訓練点に合う指数和は、末尾の検算点で一致しませんでした。底を変えた再試行はしていません。':
-  expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。':
+  expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。'+hint:
   expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
+  recurrenceRejected?'訓練点から選んだ漸化式は、検算点に一致しないか、その値を一意に定められませんでした。別の漸化式は再試行していません。':
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
-  periodSearch.ambiguous?'訓練点に一致するが異なる前置列・周期候補があり、絞り込めません。別の添字のデータを追加してください。':
+  periodSearch.ambiguous?'訓練点に一致するが異なる前置列・周期候補があり、絞り込めません。'+(hint||'別の添字のデータを追加してください。'):
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
   structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
-  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
+  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts?'no-fit':'skipped',disambiguation,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 root.SigmaSamples={parse,analyze,parseValue:value};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

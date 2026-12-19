@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=fs.existsSync(path.join(__dirname,'sigma-input.js'))?__dirname:path.join(__dirname,'../../static/sigma');
+const E=require(path.join(base,'engine.js')),I=require(path.join(base,'sigma-input.js'));
+const parse=E.parse;
+let count=0;
+E.parse=function(...args){count++;return parse(...args);};
+try{
+ const source='  sum(k*m,k,0,n)  ';
+ const first=I.parsePreview(source), second=I.parsePreview(source);
+ assert.equal(first,second);
+ const query=I.inspect(source),sequence=I.inspect(source,{parameters:'m=2'});
+ assert.equal(query.ast,first);assert.equal(sequence.ast,first);
+ assert.deepEqual(query.freeVariables,['n','m']);
+ assert.deepEqual(sequence.freeVariables,['n']);
+ assert.equal(E.format(sequence.ast),E.format(query.ast));
+ assert.equal(count,1);
+ assert.notEqual(I.parsePreview(source.trim()),first);
+ assert.equal(count,2,'whitespace is part of the diagnostic key');
+ const bad='  n+\n  @';
+ for(let i=0;i<3;i++)assert.throws(()=>I.parsePreview(bad),e=>e instanceof SyntaxError&&e.position===bad.indexOf('@'));
+ assert.equal(count,3,'failure is stable for the same raw source');
+ const next=I.parsePreview(source);
+ assert.notEqual(next,first);
+ assert.equal(E.format(next),E.format(first));
+ assert.equal(count,4,'only the latest source is retained');
+ assert.throws(()=>I.parsePreview('n'.repeat(3001)),e=>e instanceof SyntaxError&&e.position===3000);
+ assert.equal(I.parsePreview(source),next,'oversize inputs are never cached');
+}finally{E.parse=parse;}
+console.log('sigma raw editor AST sharing, exact syntax offsets, one-entry scope and current bindings');

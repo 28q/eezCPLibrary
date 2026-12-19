@@ -21,7 +21,12 @@ const rdiv=(x,y)=>rat(pmul(x.a,y.b),pmul(x.b,y.a));
 
 // Sparse multivariate polynomial arithmetic; all coefficients remain rational.
 function monomial(exps){return Object.entries(exps).filter(([,k])=>k).sort(([a],[b])=>a.localeCompare(b)).map(([x,k])=>x+':'+k).join(',')}
-function exponents(key){return Object.fromEntries(key?key.split(',').map(x=>{let [v,k]=x.split(':');return [v,+k]}):[])}
+function exponents(key){
+ // Missing coordinates have exponent 0, including names like constructor.
+ const out=Object.create(null);
+ if(key)for(const entry of key.split(',')){const [v,k]=entry.split(':');out[v]=+k;}
+ return out;
+}
 const constant=x=>new Map([['',q(x)]]);
 function madd(a,b){let c=new Map(a);for(let [key,x] of b)c.set(key,(c.get(key)||z()).add(x));for(let [k,c0] of c)if(c0.zero())c.delete(k);return c}
 function mscale(a,b){return new Map([...a].map(([k,c])=>[k,c.mul(b)]).filter(([,c])=>!c.zero()))}
@@ -235,7 +240,7 @@ function analyze(source,options={}){
  return res;
 }
 function differentialEquation(g,seq,start=0){if(!g)return null;const r=g.order,terms=[],rhs=Array.from({length:r},z);for(let j=0;j<=r;j++){let shifted=pshift(g.p[j],start-j);if(shifted.some(x=>!x.zero()))terms.push((r-j?'x'+(r-j===1?'':'^'+(r-j))+' ':'')+'['+E.polyText(shifted,'θ')+']');for(let t=0;t<j;t++)rhs[r-j+t]=rhs[r-j+t].add(polyEval(g.p[j],start+t-j).mul(seq[t]));}return {formula:'('+terms.join(' + ')+') G(x) = '+E.polyText(rhs,'x'),definition:'θ = x d/dx、G(x)=Σₖ≥₀ a('+start+'+k)x^k',proven:!!g.proven,terms:g.p.map((p,j)=>({xPower:r-j,theta:pshift(p,start-j)})),rhs};}
-function multivariate(ast,variables=['n','m']){try{let p=mpolynomial(ast,new Set(variables));if(!p)return null;return [...p].map(([key,c])=>({powers:exponents(key),coefficient:c}));}catch{return null}}
+function multivariate(ast,variables=['n','m']){try{let p=mpolynomial(ast,new Set(variables));if(!p)return null;return [...p].map(([key,c])=>({powers:{...exponents(key)},coefficient:c}));}catch{return null}}
 const API={complexity,differentialEquation,multivariate,substitute,free,analyze,simplify,polynomial,structure,berlekampMassey,certify,seriesPlan,rationalGF,residue,planFor,MOD:Number(MOD)};
 root.SigmaOptimize=API;E.analyze=analyze;if(typeof module!=='undefined')module.exports=API;
 })(typeof globalThis!=='undefined'?globalThis:this);
