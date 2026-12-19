@@ -131,6 +131,16 @@ function sequence(result, options, target) {
   const guessed = !plan.proven || result.mode === 'samples';
   const prefix = target === 'fast-prefix' || target === 'prefix';
   const start = integer(plan.start) ?? 0n;
+  if (plan.kind === 'stride-recurrence') {
+    if (prefix) return info('unavailable', '等間隔の部分列の列出力には対応していません。');
+    const h=BigInt(plan.stride), off=n!==null&&(n<start||n>I64_MAX||(n-start)%h!==0n);
+    const lead=fieldCoefficient(plan.Q[0]);
+    const available=!!(lead?.a&&lead.b)&&plan.seeds.every(seed=>!!fieldCoefficient(seed)?.b);
+    return info(available?'guessed':'unavailable','等間隔の部分列の定数係数漸化式',
+      !available?'法の上で最高ラグまたは初期値を使用できません。':off?'この添字は推測の適用範囲外です。':'',
+      'n = '+start+' + '+h+'k（k ≥ 0）、符号付き64 bit整数。ほかの添字は例外。',
+      plan.nthComplexity,sampleEvidence(result),plan.method);
+  }
   let limit = I64_MAX;
   if (prefix || !['rational', 'rational-values', 'polynomial', 'quasipolynomial', 'piecewise-polynomial', 'eventual-periodic', 'sparse-exponential-values', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
   if (plan.kind === 'p-recursive' && !prefix) limit = MOD - 1n;

@@ -51,7 +51,8 @@ try{
  assert.match(code,/sigma_rq_dense/);
  assert.doesNotMatch(code,/undefined field operations/);
  // Add markers only to the test binary: the exported code is silent.
- const instrumented=code.replace('return sigma_rq_dense::coefficients(static_cast<int>(end));','std::cerr<<"dense "<<end<<"\\n";return sigma_rq_dense::coefficients(static_cast<int>(end));')
+ const instrumented=code.replace('if(qs.size()==1){','if(qs.size()==1){std::cerr<<"single\\n";')
+    .replace('return sigma_rq_dense::coefficients(static_cast<int>(end));','std::cerr<<"dense "<<end<<"\\n";return sigma_rq_dense::coefficients(static_cast<int>(end));')
     .replace('value=mint(sigma_rq_nth::coefficient(last).v);','std::cerr<<"nth "<<last<<"\\n";value=mint(sigma_rq_nth::coefficient(last).v);');
  const exe=compile('adaptive',instrumented);
  const dense=Array.from({length:1550},(_,i)=>BigInt(1499-i%1500));
@@ -71,6 +72,17 @@ try{
   count+=rows.length;
  }
  assert.equal(send(exe,[]).stdout,'');
+ for(const n of [0n,37n,U]){
+  const one=send(exe,[n]);
+  assert.equal(one.status,0,one.stderr);
+  assert.equal(one.stderr.trim(),'single');
+  assert.equal(one.stdout.trim(),String(oracle(n)));
+ }
+ for(const n of [-1n,U+1n]){
+  const one=send(exe,[n]);
+  assert.equal(one.status,1);
+  assert.match(one.stderr,/coordinates must be in/);
+ }
  const over=send(exe,Array.from({length:60000},(_,i)=>U-BigInt(i)));
  assert.equal(over.status,1);
  assert.match(over.stderr,/sparse rational query work limit/);
