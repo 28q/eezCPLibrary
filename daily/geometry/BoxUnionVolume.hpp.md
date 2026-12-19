@@ -92,9 +92,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/BoxUnionVolume.hpp
   requiredBy:
-  - daily/geometry/BoxUnionSurfaceArea.hpp
-  - tests/daily_curve_and_box.cpp
   - tests/daily_box_union_surface_area.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/BoxUnionSurfaceArea.hpp
   timestamp: '2026-12-19 02:36:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

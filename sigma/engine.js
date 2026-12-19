@@ -167,7 +167,13 @@ function fn(name,args,budget){if(name==='fixed_points'){const F=fixedPointsModul
  */
 function parse(source,variables=['n']){
  if(typeof source!=='string')throw new TypeError('式は文字列で入力してください');
- function fail(pos,message){const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;throw err}
+ let operatorEnds;
+ function fail(pos,message){
+  const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;
+  const end=operatorEnds?.get(pos);
+  if(end!==undefined)err.positionEnd=end;
+  throw err;
+ }
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
  const catalogNames=new Set(CATALOG.map(x=>x.id));
  const known=new Set([...catalogNames,'sum','prod',strideLastName,factorialWeightPrefixName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
@@ -244,6 +250,9 @@ function parse(source,variables=['n']){
     texOperator.lastIndex=i;const match=texOperator.exec(s);
     if(!match)fail(pos,'\\operatorname{関数名} の形式で関数名を1つ指定してください');
     const at=i+match[1].length,name=functionName(match[2].toLowerCase().replace(/\\_/g,'_'));
+    // Include raw escaped underscores in errors at this identifier. Width
+    // folding above preserves source UTF-16 length.
+    (operatorEnds??=new Map()).set(at,at+match[2].length);
     if(!catalogNames.has(name))fail(at,'未対応の関数: '+name);
     tokens.push({v:name,kind:'texFunction',pos:at});i=texOperator.lastIndex;continue;
    }
