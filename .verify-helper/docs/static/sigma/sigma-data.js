@@ -89,6 +89,52 @@ function inspect(text,{format='pairs',start=0}={}){
  return out;
 }
 
-root.SigmaData={inspect};
+// The selected format remains authoritative. Detect table shapes by parsing them
+// with the same coordinate/value rules as the worker, never by fitting a model.
+function inspectPaste(text,{format='pairs',start=0}={}) {
+ const nd=root.SigmaSampleND||(typeof require==='function'?require('./sigma-samples-nd.js'):null);
+ const dimension=format==='table-2'?2:format==='table-3'?3:0;
+ if(typeof text!=='string'||text.length>textLimit||!['values','pairs','table-2','table-3'].includes(format)){
+  return {format,ok:false,headers:[],rows:[],rowCount:0,errors:['形式またはデータ量を確認してください（500,000文字まで）。'],warnings:[]};
+ }
+ const current=dimension?{format,ok:false,headers:[],rows:[],rowCount:0,errors:[],warnings:[]}:inspect(text,{format,start});
+ if(!text.trim())return current;
+ const first=text.trim().split(/\r?\n/,1)[0];
+ const named=/^[A-Za-z"]/.test(first);
+ // One row of plain numbers is usually an ordinary sequence. Do not suggest
+ // a multi-axis grid for it. Quoted headers (including f(x,y)) go through
+ // the real parser, which correctly handles quoted separators.
+ for(const k of dimension?[dimension,5-dimension]:[2,3]){
+  const isCurrent=k===dimension;
+  if(!isCurrent&&!named&&(!/\r?\n\s*\S/.test(text.trim())||first.split(/[\s,]+/).length!==k+1))continue;
+  let input;
+  try{input=nd.parse(text,{sampleDimensions:k})}catch(e){
+   if(isCurrent)current.errors.push(e.message);
+   continue;
+  }
+  const n=input.points.length, axes=input.grid.axes.map(a=>a.length).join(' × ');
+  if(isCurrent){
+   current.ok=n>=4;current.headers=[...input.variables,'値'];
+   current.rows=input.points.slice(0,previewLimit).map(p=>[...p.coords.map(String),String(p.value)]);
+   current.rowCount=n;current.truncated=n>current.rows.length;
+   if(!current.ok)current.errors.push('推定には4件以上の点が必要です。');
+   current.warnings.push(input.grid.complete?'完全な格子: '+axes:'散在点: '+axes+' 通りの座標のうち '+n+' 点。未入力の値は補いません。');
+   return current;
+  }
+  if(n<2&&!named)continue;
+  current.recommendedFormat='table-'+k;
+  current.recommendationReason=n+'点を '+input.variables.join(', ')+' と値の表として読み取れます。';
+  return current;
+ }
+ if(dimension) {
+  // A header is conclusive for pairs; plain 2-column data can also be a
+  // flattened sequence. Offer the explicit pair interpretation first.
+  const pairs=read(text,'pairs',0);
+  if(pairs.points){current.recommendedFormat='pairs';current.recommendationReason='各行を n と値のペアとして読み取れます。';}
+  else if((!text.trim().includes('\n') || !/[\s,]/.test(first)) && read(text,'values',Number(start)).points){current.recommendedFormat='values';current.recommendationReason='添字を順に振る値の列として読み取れます。';}
+ }
+ return current;
+}
+root.SigmaData={inspect,inspectPaste};
 if(typeof module!=='undefined')module.exports=root.SigmaData;
 })(typeof globalThis!=='undefined'?globalThis:this);

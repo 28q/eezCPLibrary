@@ -1,0 +1,71 @@
+(function(root){
+'use strict';
+// Position is the parser's UTF-16 offset into the original textarea, never a
+// normalized AST offset. Use code points for the human-readable column.
+function locate(source, error) {
+  const start = error?.position;
+  if (!Number.isInteger(start) || start < 0 || start > source.length || !source.trim()) return null;
+  const stop = Math.min(source.length, start + 100);
+  const rest = source.slice(start, stop), token = rest.match(/^(?:\\[A-Za-z]+|[A-Za-z_Ａ-Ｚａ-ｚ＿][A-Za-z_0-9Ａ-Ｚａ-ｚ０-９＿]*|\*\*|\.\.|.)/u)?.[0] || '';
+  const end = start + token.length;
+  const prefix = source.slice(0,start), lineStart = prefix.lastIndexOf('\n') + 1;
+  return {
+    start, end, line: prefix.split('\n').length,
+    column: [...source.slice(lineStart,start)].length + 1,
+    message: String(error.message).replace(/^\d+ 文字目:\s*/, ''),
+    token, eof: start === source.length
+  };
+}
+// Offer edits only for an unambiguous missing end delimiter, a mismatched
+// closer, or a redundant closer. Require the ENTIRE result to parse.
+function repair(source, d, parse) {
+  if (source.length>3000 || typeof parse!=='function') return null;
+  const expected = d.message.match(/^「([)\]}])」が必要です$/)?.[1]
+      || (/^床括弧を閉じてください/.test(d.message)?'⌋':null)
+      || (/^天井括弧を閉じてください/.test(d.message)?'⌉':null);
+  const closer = /^[)\]}⌋⌉）］｝]$/u.test(d.token);
+  let label, text;
+  if (expected && (d.eof || closer)) {
+    text=expected; label=d.eof?'末尾に '+text+' を追加':d.token+' を '+text+' に変更';
+  } else if (closer && d.message.startsWith('余分な「')) {
+    text=''; label='余分な '+d.token+' を削除';
+  } else return null;
+  const proposed=source.slice(0,d.start)+text+source.slice(d.end);
+  try { parse(proposed); } catch { return null; }
+  return {start:d.start,end:d.end,text,label};
+}
+function mount(doc, parse) {
+  const get=id=>doc.getElementById(id),input=get('expression'), panel=get('sigma-diagnostic');
+  const info=get('sigma-diagnostic-message'),jump=get('sigma-diagnostic-jump'),apply=get('sigma-diagnostic-fix');
+  let state=null;
+  const clear=()=>{
+    state=null; panel.hidden=true; apply.hidden=true;
+    input.removeAttribute('aria-invalid'); input.removeAttribute('aria-errormessage');
+  };
+  function show(error) {
+    clear();
+    const source=input.value, d=locate(source,error); if (!d) return false;
+    const fix=repair(source,d,parse); state={source,d,fix};
+    info.textContent=d.line+'行 '+d.column+'列'+(d.eof?'（式の末尾）':'')+'：'+d.message;
+    jump.textContent=d.eof?'式の末尾へ':'エラー箇所を選択';
+    apply.hidden=!fix; if(fix)apply.textContent=fix.label;
+    panel.hidden=false; input.setAttribute('aria-invalid','true'); input.setAttribute('aria-errormessage',info.id);
+    return true;
+  }
+  function focus() {
+    if(!state || state.source!==input.value) return false;
+    input.focus(); input.setSelectionRange(state.d.start,state.d.end); return true;
+  }
+  jump.addEventListener('click',focus);
+  apply.addEventListener('click',()=>{
+    if(!state || !state.fix || state.source!==input.value) return;
+    const {start,end,text}=state.fix;
+    input.setRangeText(text,start,end,'end');input.focus();
+    input.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));
+  });
+  return {clear,show,focus,hasCurrent:()=>!!state&&state.source===input.value};
+}
+const api={locate,repair,mount};
+if(typeof module!=='undefined') module.exports=api;
+root.SigmaFormulaDiagnostics=api;
+})(typeof globalThis!=='undefined'?globalThis:this);

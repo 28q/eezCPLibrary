@@ -25,6 +25,10 @@ held out from fitting, and the tool does not fill in missing grid points.
 Generated C++ evaluates the candidate modulo 998244353; exact rational
 values remain available in the browser.
 
+For 1D data, the inferred quasipolynomial is a separate candidate per residue.
+Each residue is checked against data not used to fit or select the model. A
+match on the provided finite set never proves the extrapolation.
+
 ## Proved fast-path regression matrix
 
 | Input family | Example | Strategy |
@@ -38,6 +42,8 @@ values remain available in the browser.
 | Affine double sums with empty inner intervals | `sum(sum(1,j,2*i,m+i),i,0,n)` | Clip by a linear inequality, then evaluate the polynomial antidifference. |
 | Periodic polynomial intervals | `sum((k+1)^2*mod(k,7),k,l,r)` | Short direct Horner evaluation or split into residue classes and sum forward differences. |
 | Weighted binomial intervals | `sum((k^2+1)*binomial(n,k)*2^k,k,l,r)` | Falling factorial weights and Lucas digit decomposition, with direct/short-complement selection and a documented work cap. |
+| Piecewise-affine polynomial intervals | `sum(abs(2*k-a)*max(0,k-b),k,l,r)` | Split only where affine branch choices change, then use exact polynomial differences. |
+| Weighted Vandermonde sums | `sum(k^2*C(n,k)*C(m,r-k),k,0,n)` | Convert polynomial weights to falling factorials and evaluate a bounded number of binomials. |
 
 Only the covered AST shapes use these proofs. Generated query code applies
 the displayed parameter and bounds contracts; choosing a different formula

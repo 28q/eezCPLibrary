@@ -5,6 +5,7 @@ const lit=x=>String(O.residue(x));
 // Runtime selection is deterministic and bounded; thresholds estimate cost, not wall time.
 function resolvePlan(result,id){
  const choices=result.choices||[],first=choices[0],has=x=>choices.some(p=>p.id===x);
+ if(id==='auto'){const pw=choices.find(p=>p.id==='piecewise-affine-polynomial');if(pw)return pw;}
  if(id==='auto'){const periodic=choices.find(p=>p.id==='periodic-polynomial-sum');if(periodic)return periodic;}
  if((id==='auto'||id==='auto-stirling2')&&has('stirling-fps')&&has('row-dp'))return {
   id:'auto-stirling2',name:'入力別に選択：行を共有する DP / 行ごとの畳み込み',
@@ -50,6 +51,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
   const generated=N.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
  }
+ if(p.id==='piecewise-affine-polynomial'){
+  const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);
+  const generated=PW.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='periodic-polynomial-sum'){
   const Periodic=root.SigmaPeriodic||(typeof require!=='undefined'?require('./sigma-periodic.js'):null);
   const generated=Periodic.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
@@ -57,6 +62,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  if(p.id==='geometric-moments'){
   const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
   const generated=G.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='weighted-vandermonde'){
+  const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
+  const generated=VDM.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-weighted-range'){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);

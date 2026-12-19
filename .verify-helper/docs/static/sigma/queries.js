@@ -121,6 +121,8 @@ function evaluateSignedAffineFloor(p,env){
  }
 }
 
+const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
+const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);
 const Periodic=root.SigmaPeriodic||(typeof require!=='undefined'?require('./sigma-periodic.js'):null);
 const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
 const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
@@ -177,6 +179,8 @@ function quotientMoments(ast) {
     definition:'連続区間の多項式重み和は、両端の累積和の差で求める。'+(!remainder&&exponent===1?' [1,A] をすべて含む場合は双曲線法を使う。':'')});
 }
 function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const nested=!terms&&N?.match(ast);if(nested)choices.push(nested);const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
+ const weightedV=VDM?.match(ast);if(weightedV)choices.unshift(weightedV);
+ const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
  const periodic=Periodic?.match(ast);if(periodic)choices.unshift(periodic);
  const arrayMoments=polynomialArrayMoments(ast);if(arrayMoments)choices.push(arrayMoments);
  if(ast.type==='call'&&['distinct','range_min','range_max','range_gcd'].includes(ast.name)&&isVar(ast.args[0],'n')&&isVar(ast.args[1],'m')){
@@ -263,11 +267,13 @@ function rawPlan(ast,depth=0){
  return choices;
 }
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
-function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),geo=choices.find(p=>p.id==='geometric-moments'),periodic=choices.find(p=>p.id==='periodic-polynomial-sum'),nested=choices.find(p=>p.id==='nested-affine-clip');let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{if(periodic)return {...env,coords,value:Periodic.evaluate(periodic,env),error:null};if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(nested)return {...env,coords,value:N.evaluate(nested,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
+function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),piecewise=choices.find(p=>p.id==='piecewise-affine-polynomial'),geo=choices.find(p=>p.id==='geometric-moments'),periodic=choices.find(p=>p.id==='periodic-polynomial-sum'),nested=choices.find(p=>p.id==='nested-affine-clip');let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{const weightedV=choices.find(p=>p.id==='weighted-vandermonde');if(weightedV)return {...env,coords,value:VDM.evalAt(weightedV,env),error:null};if(piecewise)return {...env,coords,value:PW.evaluate(piecewise,env),error:null};if(periodic)return {...env,coords,value:Periodic.evaluate(periodic,env),error:null};if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(nested)return {...env,coords,value:N.evaluate(nested,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
 
 const catalog=[
  ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
  ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],
+ ['絶対値・min/max の区間和','実装済み','整数直線の交点で区間を分け、多項式の差分和で計算。'],
+ ['重み付き Vandermonde 畳み込み','実装済み','二項係数2個の畳み込み・二乗和に多項式重みを付け、和を有限個の二項係数に変換。'],
  ['周期付き多項式の区間和','実装済み','固定周期の剰余や交代符号を含む和。長い区間は等差数列に分けて多項式の差分で処理。'],
  ['符号付き floor_sum','実装済み','整数アフィン式の床・天井関数の区間和。負の係数・分母を正規化し、ユークリッド法でまとめます。'],
  ['変数底の等比モーメント','実装済み','多項式で重み付けした等比和。底が0や1（またはmodで1）でも割り算せず、区間を二分累乗します。'],
