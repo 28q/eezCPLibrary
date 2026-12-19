@@ -8,6 +8,7 @@ const kinds = {
 // Extras are keyed by label so the order of app.js presets can change.
 // New presets still appear and can be searched by name and input formula.
 const details = new Map([
+  ['固定点を指定した順列の包除和',['combinatorics','rencontres 固定点 完全順列 derangement permutation inclusion exclusion','n 要素の順列で、元の位置に残る要素がちょうど k 個であるものを数える。']],
   ['降下数別の順列数（Eulerian 数）',['combinatorics','Eulerian オイラー数 降下数 順列 permutation descent Eulerian polynomial','長さ n の順列で、隣り合う値が減少する箇所が k 個のものを数える。']],
   ['完全 p 分木の順序森（Raney 数）',['combinatorics','Raney Fuss Catalan 一般化カタラン 多分木 木 森 forest','内部頂点がそれぞれ p 個の順序付きの子を持つ木を r 本並べる。内部頂点の合計が n 個となる順序森の個数を求める。']],
   ['順序森の畳み込み',['combinatorics','Raney Fuss Catalan 順序木 森 畳み込み convolution','完全3分木を2本と3本に分けて、内部頂点が合計 n 個となる森を数える。全範囲を足す代わりに、根を5本まとめて数える。']],

@@ -151,18 +151,22 @@ function sequence(result, options, target) {
   let approach;
   if (plan.kind === 'rational') approach = rational(plan, prefix, n, start, violation);
   else if (plan.kind === 'rational-values') {
-    const coeffs = plan.B.map(fieldCoefficient);
-    const unavailable = coeffs.every(x => x && x.a === 0n);
-    let zeroAtN = false;
-    if (!violation && n !== null && coeffs.every(x => x?.b === 1n))
-      zeroAtN = coeffs.reduceRight((v, x) => (v * (n % MOD) + x.a) % MOD, 0n) === 0n;
+    const F=root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null);
+    let domain;
+    try{domain=F.rationalValueDomain(plan);}
+    catch{domain=null;}
+    const firstPole=domain?.firstPole??null,originPole=prefix&&firstPole===0n;
+    const blocked=domain&&!violation&&n!==null&&(prefix&&firstPole!==null&&n>=firstPole||domain.poleAt(n));
     approach = {
       strategy: prefix ? '有理関数を Horner 法で評価し、一括逆元で列を計算' : '有理関数の分子と分母を Horner 法で評価',
-      selection: unavailable ? '法 998244353 で分母が零多項式のため、C++ は生成できません。'
-        : violation || (zeroAtN ? 'この添字では分母が法 998244353 で 0 です。' : ''),
-      conditions: '求める各添字で分母が法 998244353 で非零。失敗時は例外。',
+      selection: !domain?'係数の分母が法 998244353 で 0 のため、C++ は生成できません。':
+        domain.zero?'法 998244353 で分母が零多項式のため、C++ は生成できません。':
+        originPole?'n = 0 で分母が法 998244353 で 0 のため、列の C++ は生成できません。単項出力を選んでください。':
+        violation||(blocked?(prefix?'列に分母が 0 になる n = '+(firstPole??n)+' が含まれます。':'この添字では分母が法 998244353 で 0 です。'):''),
+      conditions: '求める各添字で分母が法 998244353 で非零。失敗時は例外。'+
+        (prefix&&firstPole!==null&&firstPole>0n?' この列は n < '+firstPole+' が必要。':''),
       cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'],
-      unavailable,
+      unavailable:!domain||domain.zero||originPole,
     };
   }
   else if (plan.kind === 'partition') approach = partition(n, start, prefix, violation);
@@ -246,22 +250,31 @@ function distinct(points, length, nIndex, mIndex) {
 }
 function stirling(rows) {
   const byN = new Map();
-  let u = 0, v = 0;
+  let maxColumn = 0;
   for (const [n, k] of rows) {
     if (k === n || k > n || k <= 1) continue;
     byN.set(n, Math.max(k, byN.get(n) || 0));
-    u = Math.max(u, n); v = Math.max(v, k);
+    maxColumn = Math.max(maxColumn, k);
   }
   if (!byN.size) return '表示中のクエリはすべて境界値だけで答えられます。';
-  if (v >= PREFIX_LIMIT) return 'この最大列は生成 C++ の前計算上限を超えます。';
-  const dp = (u + 1) * (v + 1);
-  let conv = 0;
-  // The generator compares long doubles in row order. Refuse to name a
-  // branch close to the floating-point crossover instead of guessing.
-  for (const [n, k] of [...byN].sort((a, b) => a[0] - b[0]))
+  if (maxColumn >= PREFIX_LIMIT) return 'この最大列は生成 C++ の前計算上限を超えます。';
+  const groups = [...byN].sort((a, b) => a[0] - b[0]);
+  let cut = 0, width = 0, conv = 0, bestSaving = 0;
+  // Match the generated auto-stirling2's best complete prefix of rows.
+  // The generator uses long double; do not claim a particular split near a tie.
+  for (const [i, [n, k]] of groups.entries()) {
+    width = Math.max(width, k);
+    const dp = (n + 1) * (width + 1);
+    if (dp > 30000000) break; // Later prefixes are at least as large.
     conv += (k + 1) * (8 * (2 + Math.log2(k + 1)) + 2 * Math.log2(n + 1));
-  if (dp <= 30000000 && Math.abs(dp - conv) <= Math.max(dp, conv) * 1e-9) return FP_DEPENDENT;
-  return '表示中のクエリでは ' + (dp <= 30000000 && dp <= conv ? '行を共有する DP' : '行ごとの畳み込み') + ' を使います。';
+    const saving = conv - dp;
+    if (Math.abs(saving - bestSaving) <= Math.max(dp, conv, bestSaving) * 1e-9) return FP_DEPENDENT;
+    if (saving > bestSaving) { bestSaving = saving; cut = i + 1; }
+  }
+  const route = cut === 0 ? '行ごとの畳み込み'
+    : cut === groups.length ? '行を共有する DP'
+    : 'n ≤ ' + groups[cut - 1][0] + ' の行は DP、残りは行ごとの畳み込み';
+  return '表示中のクエリでは、境界値を除き ' + route + ' を使う見込みです。';
 }
 function queries(result, options, target) {
   const Q = root.SigmaQueryCPP || (typeof require === 'function' ? require('./query-cpp.js') : null);
