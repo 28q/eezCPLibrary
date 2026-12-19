@@ -56,9 +56,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const Tri=root.SigmaTriGeometric||(typeof require!=='undefined'?require('./sigma-tri-geometric.js'):null);
   const generated=Tri.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='affine-floor-moments'){
+ if(p.id==='affine-floor-moments'||p.id==='clipped-half-plane-lattice'){
   const FM=root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null);
-  const generated=FM.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:FM).cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='rectangle-difference-kernel'){
   const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);

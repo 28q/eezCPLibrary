@@ -49,8 +49,13 @@ function inspect(text,{format='pairs',start=0}={}){
   out.errors.push('データが大きすぎます（500,000文字まで）');
   return out;
  }
- start=typeof start==='string'?Number(start):start;
- if(!text.trim()) return out;
+ // A cleared number field is not a deliberate start of zero.
+ start=typeof start==='string'?(start.trim()?Number(start):NaN):start;
+ if(format==='values'&&(!Number.isInteger(start)||start<0||start>1000000))out.startInvalid=true;
+ if(!text.trim()){
+  if(out.startInvalid)out.errors.push('開始添字は0〜1000000の整数です');
+  return out;
+ }
 
  const lines=text.split(/\r?\n/).filter(line=>line.trim());
  let first=0;

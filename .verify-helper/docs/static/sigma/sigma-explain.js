@@ -121,7 +121,7 @@ function sequence(result, options, target) {
     const start = integer(result.start) ?? 0n, max = direct ? 256n : BigInt(C.exactRecurrenceEnd(result));
     const guessed = !direct && (!g.proven || result.mode === 'samples');
     const out = n !== null && (n < start || n > max);
-    const pole = direct ? null : C.exactRecurrencePole(result);
+    const pole = direct ? null : C.exactRecurrencePole(result)??integer(result.search?.recurrenceForecastPoles?.exact);
     const blocked = pole !== null && n !== null && n >= pole;
     return info(guessed ? 'guessed' : 'conditional',
       direct ? '入力式を直接評価' : '漸化式で直接計算',
@@ -199,12 +199,15 @@ function sequence(result, options, target) {
     conditions: '係数の分母が法 998244353 で非零。',
     detail: '連続していない訓練点から、事前に固定した底の組と係数だけを選びます。',
   };
-  else if (plan.kind === 'p-recursive') approach = {
-    strategy: prefix || plan.order > 4 ? '漸化式で順に計算' : '直接漸化式 / 多項式行列の BSGS',
-    selection: violation || (!prefix && plan.order <= 4 ? INPUT_DEPENDENT : ''),
-    conditions: '漸化式評価時に法 998244353 で分母が非零。',
-    cost: prefix || plan.order > 4 ? plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '' : '',
-  };
+  else if (plan.kind === 'p-recursive'){
+    const pole=integer(result.search?.recurrenceForecastPoles?.modular);
+    approach = {
+      strategy: prefix || plan.order > 4 ? '漸化式で順に計算' : '直接漸化式 / 多項式行列の BSGS',
+      selection: violation || (pole!==null&&n!==null&&n>=pole?'n = '+pole+' の特異点を越えられません。':!prefix&&plan.order<=4?INPUT_DEPENDENT:''),
+      conditions: '漸化式評価時に法 998244353 で分母が非零。'+(pole!==null?' n = '+pole+' 以降は例外。':''),
+      cost: prefix || plan.order > 4 ? plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '' : '',
+    };
+  }
   else approach = {
     strategy: plan.method || '母関数の係数列を展開', selection: violation,
     cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '',

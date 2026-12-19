@@ -49,7 +49,8 @@
   }
   function dataPreview() {
     if (mode.value !== 'samples' || !globalThis.SigmaData) return;
-    const current = el('sample-format').value,info=inspectSampleData();
+    const current = el('sample-format').value,info=inspectSampleData(),start=el('sample-start');
+    if(info.startInvalid)start.setAttribute('aria-invalid','true');else start.removeAttribute('aria-invalid');
     sampleRowError(info.diagnostic);
     table(el('sigma-data-preview'),info.headers,(info.rows||[]).map(r=>Array.isArray(r)?r:r.values));
     const suggest = el('sigma-use-suggested-format');
@@ -238,7 +239,10 @@
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
     const data=redraw({forceMode:true});
     if(mode.value==='samples'&&!data.ok){
-      if(data.diagnostic){
+      if(data.startInvalid){
+        invalidate();el('error').hidden=true;
+        el('sample-start').focus();
+      }else if(data.diagnostic){
         invalidate();
         el('error').hidden=true;
         focusSampleLine(data.diagnostic.line);

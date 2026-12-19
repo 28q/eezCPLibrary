@@ -153,8 +153,8 @@ function parse(source,variables=['n']){
  const catalogNames=new Set(CATALOG.map(x=>x.id));
  const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
- const symbols={'∈':'∈','≡':'≡','≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={min:'min',max:'max','{':'\\{','}':'\\}',lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',dbinom:'binom2',tbinom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const symbols={'∈':'∈','≡':'≡','≤':'<=','≦':'<=','⩽':'<=','≥':'>=','≧':'>=','⩾':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
+ const commands={min:'min',max:'max','{':'\\{','}':'\\}',lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',leqslant:'<=',lt:'<',ge:'>=',geq:'>=',geqslant:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',dbinom:'binom2',tbinom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.

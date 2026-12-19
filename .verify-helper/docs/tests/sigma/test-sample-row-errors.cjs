@@ -36,6 +36,15 @@ check(values,'values',2,' 1',/768件/);
 assert.equal(D.lineRange('α🌱\r\n  ﬁ  \nend',2).start,'α🌱\r\n'.length);
 assert.deepEqual(D.lineRange('a\n',2),{start:2,end:2});
 assert.equal(D.lineRange('a',2),null);assert.equal(D.lineRange('a',0),null);
+for(const start of ['', '  ', NaN, -1, '2.5', '1000001']){
+ const unset=D.inspect('0 1 2 3',{format:'values',start});
+ assert.equal(unset.ok,false);assert.equal(unset.startInvalid,true);
+ assert.match(unset.errors[0],/開始添字/);
+ assert.deepEqual(unset.rows.map(r=>r[0]),Array(4).fill('—'));
+}
+assert.equal(D.inspect('',{format:'values',start:''}).startInvalid,true);
+assert.equal(D.inspect('0 1 2 3',{format:'values',start:'0'}).ok,true);
+assert.equal(D.inspect('0 1\n1 2\n2 3\n3 4',{format:'pairs',start:''}).ok,true);
 assert.equal(D.inspect('0 1 2 3',{format:'values'}).diagnostic,null);
 assert.equal(D.inspect('0 1 2',{format:'values'}).diagnostic,null); // global count error
 assert.equal(D.inspectPaste('0 0 1\n1 1 2',{format:'table-2'}).diagnostic,null);
