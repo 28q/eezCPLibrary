@@ -15,3 +15,19 @@ cp .verify-helper/docs/static/sigma/*.js .verify-helper/docs/tests/sigma/*.cjs "
 
 The emitted URL identifies the library source. Check the current contest rules
 before relying on any external tool or submitting generated code.
+
+## Proved fast-path regression matrix
+
+| Input family | Example | Strategy |
+|---|---|---|
+| Signed affine floors/ceilings | `sum(ceil((-3*k+a)/(2*m-1)),k,-n,n+2)` | Normalize the sign and starting index, then apply Euclidean floor-sum; throws for a nonempty zero-divisor interval. |
+| Polynomially weighted geometric intervals | `sum((k+1)^3*a^k,k,l,r)` | Direct Horner evaluation on short intervals, otherwise division-free block doubling; works even when the base is 0 or 1 modulo the output modulus. |
+| Strided Fibonacci/Lucas, with weights | `sum(k^2*fibonacci(3*k+2),k,5,n)` | Proved rational generating function, then the existing exact modular recurrence/Bostan–Mori dispatcher. Exact browser preview retains its original limits. |
+| Partial Catalan convolution | `sum(catalan(k)*catalan(n-k),k,0,m)` | Telescoping numerator with shared preprocessing to the largest n; O(1) per query, for 0 ≤ m ≤ n < 2²¹. |
+| Quotient moments and summatory divisor functions | `sum(k^2*floor(n/k)^2,k,1,m)` | Group equal quotients; use the hyperbola identity on the supported summatory aliases. |
+| Polynomial array range queries | `sum((k-l+1)^2*array(k),k,l,r)` | Short-query direct loop or static prefix moments, with one recycled buffer. |
+
+Only the covered AST shapes use these proofs. Generated query code applies
+the displayed parameter and bounds contracts; choosing a different formula
+does not imply a fast path. A verified browser value is not a proof for an
+inferred recurrence.
