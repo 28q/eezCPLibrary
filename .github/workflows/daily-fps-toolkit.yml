@@ -8,6 +8,7 @@ on:
       - 'daily/convolution/RelaxedConvolution.hpp'
       - 'daily/math/ModularSquareRoots.hpp'
       - 'tests/daily_fps_toolkit.cpp'
+      - 'tests/daily_fps_advanced.cpp'
       - 'docs/fps/**'
   push: *events
 
@@ -29,7 +30,9 @@ jobs:
           flags=(-std=c++20 -pedantic-errors -Wall -Wextra -Werror -O2 -mno-avx -mno-avx2)
           "$CXX" "${flags[@]}" tests/daily_fps_toolkit.cpp -o /tmp/fps-toolkit
           /tmp/fps-toolkit
-          for h in FPS CountingSeries OnlineSeries; do
+          "$CXX" "${flags[@]}" tests/daily_fps_advanced.cpp -o /tmp/fps-advanced
+          /tmp/fps-advanced
+          for h in FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             "$CXX" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
             /tmp/example
