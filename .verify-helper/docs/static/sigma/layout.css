@@ -94,3 +94,24 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .function-dictionary-cards code,.function-dictionary-cards .definition{overflow-wrap:anywhere}
 #dictionary-insert-error{border-inline-start:3px solid #ab552d;padding:4px 8px;font-size:13px;color:#713011}
 @media(max-width:650px){.function-dictionary-cards{grid-template-columns:minmax(0,1fr)}.function-dictionary-cards button{min-height:44px}}
+
+#query-points{white-space:pre;overflow:auto;tab-size:4}
+#sigma-query-diagnostic{margin:8px 0;scroll-margin-top:10px}
+#sigma-query-diagnostic-message{color:inherit;margin:0 0 4px}
+@media(max-width:650px){#sigma-query-diagnostic button{min-height:44px}}
+
+.dictionary-diagnostic-context{margin:0 0 9px;padding:8px 10px;border-inline-start:3px solid #ab552d;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dictionary-diagnostic-context p{margin:0;font-size:12px;color:var(--muted)}
+.function-dictionary-cards article[tabindex]:focus{outline:2px solid #508d77;outline-offset:2px}
+@media(max-width:650px){.dictionary-diagnostic-context button{min-height:44px}}
+
+.sigma-query-fixture{margin:8px 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;color:var(--ink)}
+.sigma-query-fixture summary{font-weight:650}
+.sigma-query-fixture-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sigma-query-fixture-fields label{display:block;font-size:12px;color:var(--muted)}
+.sigma-query-fixture-fields textarea{width:100%;margin:4px 0 6px;padding:6px 8px;font-size:12px;white-space:pre;overflow:auto}
+#sigma-query-fixture-status:empty{display:none}
+@media(max-width:650px){.sigma-query-fixture-fields{grid-template-columns:minmax(0,1fr)}.sigma-query-fixture-fields button{min-height:44px}}
+
+#cancel-calculation{margin-inline-start:7px;min-height:34px}
+@media(max-width:650px){#cancel-calculation{min-height:44px}}

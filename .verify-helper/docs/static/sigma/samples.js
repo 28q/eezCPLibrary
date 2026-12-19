@@ -8,13 +8,14 @@ function inputError(line,message,relatedLine){
  if(relatedLine!==undefined)err.relatedLine=relatedLine;
  return err;
 }
+const maxPoints=768;
 function parse(text,format='pairs',start=0){
  if(typeof text!=='string'||text.length>500000)throw Error('データが大きすぎます');
  if(format!=='pairs'&&format!=='values')throw Error('未知のデータ形式です');
  if(format==='values'&&(!Number.isInteger(start)||start<0||start>1000000))throw Error('開始添字は0〜1000000の整数です');
  const points=[],seen=new Map();
  function append(n,token,line){
-  if(points.length>=768)throw inputError(line,'データは768件までです');
+  if(points.length>=maxPoints)throw inputError(line,'データは'+maxPoints+'件までです');
   if(!Number.isSafeInteger(n)||n>1000000)throw inputError(line,'添字は0〜1000000です');
   if(seen.has(n))throw inputError(line,'添字 '+n+' が重複しています',seen.get(n));
   let v;
@@ -154,13 +155,14 @@ function ratioValue(plan,n){
  const d=E.polyEval(plan.B,n);return d.zero()?null:E.polyEval(plan.A,n).div(d);
 }
 function ratioFit(plan,points){return points.every(pt=>ratioValue(plan,pt.n)?.eq(pt.value)===true);}
-function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts){
+function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts,shortAsymmetric=false){
  const cap=Math.min(6,degreeCap),maxCols=Math.min(2*cap+2,maxUnknowns,training.length-1);
  if(cap<1||maxCols<3)return {plan:null,attempts:0};
+ const eligible=(a,b)=>Math.abs(a-b)>=2&&training.length<2*(Math.max(a,b)+1)+2;
  let attempts=0,deadline=Date.now()+3000;
  const basis=ratioRows(training.slice(0,maxCols+1),cap);
- for(let cols=3;cols<=maxCols;cols++)for(let d=1;d<=cap;d++){
-  const aSize=cols-d-1;if(aSize<1||aSize>cap+1)continue;
+ for(let cols=3;cols<=maxCols;cols++)for(let d=shortAsymmetric?0:1;d<=cap;d++){
+  const aSize=cols-d-1;if(aSize<1||aSize>cap+1||shortAsymmetric&&!eligible(aSize-1,d))continue;
   if(attempts>=maxAttempts||Date.now()>deadline)return {plan:null,attempts};
   attempts++;
   // A true fit of these degrees is uniquely identified up to scale by its
@@ -174,9 +176,24 @@ function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts){
    method:'データから有理関数を推測 → Horner 法で分子・分母を評価'};
   // Cross multiplication can accept bogus values at a shared zero. Recheck
   // using the reduced rational function so removable zeros do not mask data.
-  if(plan.B.length>1&&ratioFit(plan,training))return {plan,attempts};
+  const degreesOK=shortAsymmetric?eligible(plan.A.length-1,plan.B.length-1):plan.B.length>1;
+  if(degreesOK&&ratioFit(plan,training))return {plan,attempts};
  }
  return {plan:null,attempts};
+}
+function fitShortHypergeometric(points,maxDegree,maxUnknowns,maxAttempts,holdout){
+ if(maxAttempts<=0||maxDegree<2||points.some(pt=>pt.value.zero()))return {g:null,attempts:0};
+ // Only consecutive training points occur here. The ordinary d-degree
+ // order-one template uses 2(d+1) columns even when the two actual
+ // degrees are quite different. Try exact A/B only for settings that
+ // could not meet that template's sample count; reuse the same recurrence.
+ const ratios=points.slice(0,-1).map((pt,i)=>({n:pt.n,value:points[i+1].value.div(pt.value)}));
+ const {plan,attempts}=proposeRatio(ratios,maxDegree,maxUnknowns,maxAttempts,true);
+ if(!plan)return {g:null,attempts};
+ const ratioDegrees=[plan.A.length-1,plan.B.length-1];
+ return {g:{family:'short-hypergeometric',order:1,degree:Math.max(...ratioDegrees),ratioDegrees,
+  p:[plan.A.map(a=>a.neg()),plan.B],train:points.length,holdout,
+  method:'連続2項の有理比を厳密に推定',proven:false},attempts};
 }
 // Fixed bases, not arbitrary exponential fitting. Index span and number of
 // basis templates are bounded independently of any extrapolated index.
@@ -292,9 +309,15 @@ function analyze(text,options={}){
  const exponential=expSearch.plan&&test.every(pt=>expValue(expSearch.plan,pt.n).eq(pt.value))?expSearch.plan:null;
  let g=null,attempts=0,deadline=Date.now()+60000;
  if(!ordinary&&!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline,trainOnly:true});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline,trainOnly:true});if(g)break outer;}}}
+ let hypergeometricAttempts=0;
+ if(!g&&attempts>0&&!options.exactSearch&&consecutive){
+  const extra=fitShortHypergeometric(training,degreeCap,maxUnknowns,maxAttempts-attempts,holdout);
+  g=extra.g;hypergeometricAttempts=extra.attempts;
+ }
+ const hypergeometric=g?.family==='short-hypergeometric';
  // A recurrence must determine the next value at every tested step, not
  // just give a vanishing relation. No more shapes are tried after validation.
- const recurrenceRejected=!!g&&!M.verify(g,seq,start,true);
+ const recurrenceRejected=!!g&&(hypergeometric&&test.some(pt=>pt.value.zero())||!M.verify(g,seq,start,true));
  if(recurrenceRejected)g=null;
  let fast=null,gf=null;if(p){fast={kind:'polynomial',p,start:0,proven:false,method:'データから多項式を推測 → Horner 法'};let rat=O.rationalGF(ast(p));gf={kind:'通常母関数（推測）',formula:'('+E.polyText(rat.a,'x')+') / ('+E.polyText(rat.b,'x')+')',proven:false};}
  else if(periodic){
@@ -305,7 +328,7 @@ function analyze(text,options={}){
  }
  else if(quasi||ratio)fast=quasi||ratio;
  else if(exponential){fast=exponential;gf=exponentialGF(exponential);}
- else if(g){g.proven=false;if(g.degree===0){let Q=g.p.map(x=>x[0]).reverse(),P=trim(mul(seq.slice(0,g.order),Q).slice(0,g.order));fast={kind:'rational',P,Q,start,proven:false,method:'データから定数係数漸化式を推測 → Bostan–Mori / FPS inverse'};gf={kind:'通常母関数（推測）',formula:'('+E.polyText(P,'x')+') / ('+E.polyText(Q,'x')+')',proven:false};}else fast={kind:'p-recursive',p:g.p,order:g.order,degree:g.degree,seeds:seq,start,proven:false,method:'データからP-recursiveを推測 → 専用漸化式'};}
+ else if(g){g.proven=false;if(g.degree===0){let Q=g.p.map(x=>x[0]).reverse(),P=trim(mul(seq.slice(0,g.order),Q).slice(0,g.order));fast={kind:'rational',P,Q,start,proven:false,method:'データから定数係数漸化式を推測 → Bostan–Mori / FPS inverse'};gf={kind:'通常母関数（推測）',formula:'('+E.polyText(P,'x')+') / ('+E.polyText(Q,'x')+')',proven:false};}else fast={kind:'p-recursive',p:g.p,order:g.order,degree:g.degree,seeds:seq,start,proven:false,method:hypergeometric?'有理比から階数1の漸化式を推測 → 専用漸化式':'データからP-recursiveを推測 → 専用漸化式'};}
  if(fast){
   fast.nthComplexity=exponential?'O(k log(N−START+2))、k は底の個数':periodic?'O(1)':ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
   fast.prefixComplexity=exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
@@ -340,13 +363,73 @@ function analyze(text,options={}){
   expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。'+hint:
   expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
   recurrenceRejected?'訓練点から選んだ漸化式は、検算点に一致しないか、その値を一意に定められませんでした。別の漸化式は再試行していません。':
+  g&&hypergeometric?'連続2項の有理比から求めた階数1の漸化式候補（分子次数 '+g.ratioDegrees[0]+'、分母次数 '+g.ratioDegrees[1]+'）。未使用の検算点で一致した未証明の候補です。':
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
   periodSearch.ambiguous?'訓練点に一致するが異なる前置列・周期候補があり、絞り込めません。'+(hint||'別の添字のデータを追加してください。'):
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
   structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
-  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts?'no-fit':'skipped',disambiguation,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
+  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
-root.SigmaSamples={parse,analyze,parseValue:value};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
+const evaluationMod=998244353n,evaluationMax=(1n<<63n)-1n;
+function evaluationError(code,message){return Object.assign(Error(message),{code});}
+function evaluationIndex(input,start){
+ let n;
+ if(typeof input==='bigint')n=input;
+ else if(typeof input==='number'&&Number.isSafeInteger(input))n=BigInt(input);
+ else if(typeof input==='string'&&input.length<=24&&/^[+-]?\d{1,19}$/.test(input.trim()))n=BigInt(input.trim());
+ else throw evaluationError('invalid-index','添字は正確な整数で指定してください。大きい数は10進文字列が必要です。');
+ if(n<start||n>evaluationMax)throw evaluationError('index-out-of-range','添字は START = '+start+' 以上、符号付き64 bit整数の範囲で指定してください。');
+ return n;
+}
+// Pure point evaluation for independent-value sample models. The returned
+// function reuses modular coefficients, with the same availability as the
+// generated nth snippet. This does not expand a recurrence or extrapolate
+// an exponential sequence in the browser.
+function candidateEvaluator(result,arithmetic='exact'){
+ if(arithmetic!=='exact'&&arithmetic!=='modular')throw evaluationError('bad-arithmetic','exact または modular を指定してください。');
+ if(result?.mode!=='samples')throw evaluationError('not-sample-result','1変数のデータ推測の結果を指定してください。');
+ const plan=result.fast;
+ if(!plan){
+  const search=result.search;
+  if(search?.disambiguation||search?.exponentialReason==='ambiguous'||search?.sampleReason==='periodic-ambiguous')
+   throw evaluationError('ambiguous','独立検算に進める候補を一つに絞れません。');
+  throw evaluationError('no-candidate','独立検算に一致した候補がありません。');
+ }
+ if(!['polynomial','quasipolynomial','eventual-periodic','rational-values'].includes(plan.kind))
+  throw evaluationError('unsupported-model','この候補は、ブラウザーでの任意添字の直接評価に対応していません。');
+ const start=BigInt(plan.start||0),field=arithmetic==='modular',mod=evaluationMod;
+ function coefficient(x){
+  if(!field)return x;
+  try{return O.residue(x);}catch(e){throw evaluationError('field-coefficients','係数の分母が法 998244353 で 0 です。');}
+ }
+ const horner=field?(p,n)=>{const x=n%mod;return p.reduceRight((r,a)=>(r*x+a)%mod,0n);}:E.polyEval;
+ let point;
+ if(plan.kind==='polynomial'){
+  const p=plan.p.map(coefficient);point=n=>horner(p,n);
+ }else if(plan.kind==='quasipolynomial'){
+  const p=plan.branches.map(row=>row.map(coefficient)),period=BigInt(plan.period);
+  point=n=>horner(p[Number(n%period)],n);
+ }else if(plan.kind==='eventual-periodic'){
+  const seeds=plan.seeds.map(coefficient),tail=plan.tail.map(coefficient),begin=BigInt(plan.begin),period=BigInt(plan.period);
+  point=n=>n<begin?seeds[Number(n-start)]:tail[Number((n-begin)%period)];
+ }else{
+  const a=plan.A.map(coefficient),b=plan.B.map(coefficient);
+  if(field&&b.every(x=>x===0n))throw evaluationError('field-zero-denominator','法 998244353 で分母が零多項式です。');
+  point=n=>{
+   const den=horner(b,n);
+   if(field){
+    // Do not cancel using exact integer evaluations. Generated C++ requires
+    // the reduced symbolic denominator itself to be a unit at this n.
+    if(!den)throw evaluationError('field-pole','この添字では分母が法 998244353 で 0 です。');
+    return horner(a,n)*O.residue(new E.Q(1n,den))%mod;
+   }
+   if(den.zero())throw evaluationError('exact-pole','この添字では分母が 0 のため、厳密値は未定義です。');
+   return horner(a,n).div(den);
+  };
+ }
+ return input=>point(evaluationIndex(input,start));
+}
+root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

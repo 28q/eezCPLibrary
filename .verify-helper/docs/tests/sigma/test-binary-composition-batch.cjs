@@ -17,6 +17,9 @@ A.equal(sample.choices[0]?.id,'bounded-composition');
 const source=C.queries(sample,'auto','queries',false,'binary_batch').code;
 A.match(source,/bc_binomial_cost/);
 const main='int main(){for(auto x:binary_batch({ROWS}))std::cout<<x<<"\\n";'+
+ 'for(auto x:binary_batch({ORDERED_ROWS}))std::cout<<x<<"\\n";'+
+ 'std::vector<eez_sigma_binary_batch_query> repeated;for(int i=0;i<1024;i++)repeated.push_back({200000,2,i%2?90000:110000});'+
+ 'for(auto x:binary_batch(repeated))std::cout<<x<<"\\n";'+
  'bool rejected=false;try{binary_batch({{0,2,0}});}catch(const std::runtime_error&){rejected=true;}if(!rejected)return 2;}';
 // Moderate N: the old sparse implementation attempted >12M independent
 // multiplication steps for this workload. Half the targets are mirrored,
@@ -40,10 +43,12 @@ ordered.push([[Number(P)-1,2,150000001],P-1n],[[Number(P)-1,2,150000002],1n],
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'sigma-binary-composition-batch-'));
 try{
  const file=path.join(dir,'g.cpp'),exe=path.join(dir,'g');
- const args=ordered.map(([row])=>'{'+row.map(x=>x+'LL').join(',')+'}').join(',');
- fs.writeFileSync(file,source+'\n'+main.replace('ROWS',args));
+ const target=([n,f,t])=>Math.min(t,n*(f-1)-t);
+ const sorted=[...ordered].sort(([a],[b])=>a[0]-b[0]||a[1]-b[1]||target(a)-target(b));
+ const args=items=>items.map(([row])=>'{'+row.map(x=>x+'LL').join(',')+'}').join(',');
+ fs.writeFileSync(file,source+'\n'+main.replace('ORDERED_ROWS',args(sorted)).replace('ROWS',args(ordered)));
  cp.execFileSync(process.env.CXX||'g++',['-std=c++17','-O2',file,'-o',exe],{stdio:'inherit'});
  const actual=cp.execFileSync(exe,[],{encoding:'utf8'}).trim().split(/\s+/);
- A.deepEqual(actual,ordered.map(([,v])=>String(v)));
- console.log('PASS binary composition batching:',actual.length,'values; adjacent and sparse branches, modulo boundary and guard');
+ A.deepEqual(actual,[...ordered,...sorted].map(([,v])=>String(v)).concat(Array(1024).fill(String(c200k(90000)))));
+ console.log('PASS binary composition batching:',actual.length,'values; ordered and shuffled batches, adjacent and sparse branches, modulo boundary and guard');
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

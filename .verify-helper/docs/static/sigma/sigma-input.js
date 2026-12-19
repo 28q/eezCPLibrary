@@ -47,11 +47,25 @@ function inspect(source,{parameters='',variables='',mode='sequence'}={}){
  return {ast,freeVariables,headers,mode:suggestedMode,switchSuggested,requiresArray,columnError,warning};
 }
 
-function splitRow(line){
- // Preserve empty fields from CSV/TSV; treating them as spaces could shift values.
- if(line.includes(','))return line.split(',').map(cell=>cell.trim());
- if(line.includes('\t'))return line.split('\t').map(cell=>cell.trim());
- return line.trim().split(/\s+/);
+// The range is a UTF-16 textarea selection, including blank CSV/TSV cells.
+// Do not normalize line endings or collapse empty cells before finding it.
+function physicalLines(source){
+ const rows=[];let start=0;
+ function add(end){rows.push({line:rows.length+1,start,end,content:source.slice(start,end)});}
+ for(const newline of source.matchAll(/\r\n?|\n/g)){add(newline.index);start=newline.index+newline[0].length;}
+ add(source.length);
+ return rows;
+}
+function splitCells(row){
+ const {content,start}=row,separator=content.includes(',')?',':content.includes('\t')?'\t':null;
+ if(!separator)return Array.from(content.matchAll(/\S+/gu),m=>({text:m[0],start:start+m.index,end:start+m.index+m[0].length}));
+ const cells=[];let offset=start;
+ for(const raw of content.split(separator)){
+  const text=raw.trim(),first=offset+(raw.length-raw.trimStart().length);
+  cells.push({text,start:first,end:first+text.length});
+  offset+=raw.length+1;
+ }
+ return cells;
 }
 
 // A name header is optional. Its order must match the active column order.
@@ -60,36 +74,51 @@ function splitRow(line){
 function previewPoints(text,headers,{limit=6}={}){
  if(!Array.isArray(headers)||!headers.length||headers.some(n=>!NAME.test(n))||new Set(headers).size!==headers.length)
   throw Error('列名を確認してください');
+ const source=String(text??''),physical=physicalLines(source),lines=physical.filter(x=>x.content.trim());
  const rows=[],points=[],errors=[];
- const lines=String(text??'').split(/\r\n?|\n/).map((content,i)=>({content,line:i+1})).filter(x=>x.content.trim());
- let header=null;
+ let header=null,diagnostic=null;
+ function note(row,message,kind,cell,column){
+  errors.push({line:row.line,message});
+  if(!diagnostic)diagnostic={line:row.line,message,kind,column:column??null,
+      start:cell?.start??row.start,end:cell?.end??row.end};
+ }
+ const rowEnd=row=>({start:row.end,end:row.end});
  if(lines.length){
-  const columns=splitRow(lines[0].content);
+  const cells=splitCells(lines[0]),columns=cells.map(cell=>cell.text);
   if(columns.every(name=>NAME.test(name))){
-   const {line}=lines.shift();
-   header={line,columns:columns.map(name=>name.toLowerCase())};
-   if(header.columns.length!==headers.length||header.columns.some((name,i)=>name!==headers[i]))
-    errors.push({line,message:'列名は「'+headers.join(' ')+'」の順にしてください。'});
+   const row=lines.shift();
+   header={line:row.line,columns:columns.map(name=>name.toLowerCase())};
+   const different=headers.findIndex((name,i)=>name!==header.columns[i]);
+   if(different>=0||header.columns.length!==headers.length){
+    const index=different>=0?different:headers.length;
+    note(row,'列名は「'+headers.join(' ')+'」の順にしてください。','header',cells[index]??rowEnd(row),headers[index]);
+   }
   }
  }
- if(!lines.length)errors.push({line:header?header.line+1:1,message:'検算点を1行以上入力してください。'});
- if(lines.length>MAX_POINTS)errors.push({line:lines[MAX_POINTS].line,message:'検算点は'+MAX_POINTS+'行までです。'});
+ if(!lines.length){
+  const line=header?header.line+1:1,offset=physical[line-1]?.start??source.length;
+  note({line,start:offset,end:offset},'検算点を1行以上入力してください。','empty');
+ }
+ if(lines.length>MAX_POINTS)note(lines[MAX_POINTS],'検算点は'+MAX_POINTS+'行までです。','count');
  const shown=Number.isSafeInteger(limit)?Math.min(MAX_POINTS,Math.max(0,limit)):6;
- for(const {content,line} of lines.slice(0,MAX_POINTS)){
-  const columns=splitRow(content);
+ for(const row of lines.slice(0,MAX_POINTS)){
+  const cells=splitCells(row),columns=cells.map(cell=>cell.text);
   let values=null,error=null;
-  if(columns.length!==headers.length)error=headers.length+'列必要です（'+headers.join('、')+'）。';
-  else {
+  if(columns.length!==headers.length){
+   error=headers.length+'列必要です（'+headers.join('、')+'）。';
+   note(row,error,'width',cells[headers.length]??rowEnd(row),headers[columns.length]);
+  }else{
    const bad=columns.findIndex(cell=>!/^[0-9]+$/.test(cell)||Number(cell)>MAX_COORDINATE);
-   if(bad>=0)error='「'+headers[bad]+'」に 0〜10^12 の整数を入力してください。';
-   else values=columns.map(Number);
+   if(bad>=0){
+    error='「'+headers[bad]+'」に 0〜10^12 の整数を入力してください。';
+    note(row,error,'value',cells[bad],headers[bad]);
+   }else values=columns.map(Number);
   }
-  if(error)errors.push({line,message:error});
-  else points.push(values);
-  if(rows.length<shown)rows.push({line,values,error});
+  if(!error)points.push(values);
+  if(rows.length<shown)rows.push({line:row.line,values,error});
  }
  const valid=errors.length===0;
- return {headers:headers.slice(),header,rows,points,errors,valid,total:lines.length,
+ return {headers:headers.slice(),header,rows,points,errors,diagnostic,valid,total:lines.length,
          normalized:valid?points.map(row=>row.join(' ')).join('\n'):null};
 }
 

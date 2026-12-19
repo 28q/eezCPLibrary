@@ -34,21 +34,27 @@ function repair(source, d, parse) {
   try { parse(proposed); } catch { return null; }
   return {start:d.start,end:d.end,text,label};
 }
-function mount(doc, parse) {
+function unknownFunction(d) {
+  const name=d?.message?.match(/^未対応の関数:\s*([A-Za-z_][A-Za-z_0-9]*)$/)?.[1];
+  return name&&typeof d.token==='string'&&d.token.normalize('NFKC').toLowerCase()===name.toLowerCase()?d.token:null;
+}
+function mount(doc, parse, {lookup}={}) {
   const get=id=>doc.getElementById(id),input=get('expression'), panel=get('sigma-diagnostic');
   const info=get('sigma-diagnostic-message'),jump=get('sigma-diagnostic-jump'),apply=get('sigma-diagnostic-fix');
+  const find=get('sigma-diagnostic-lookup');
   let state=null;
   const clear=()=>{
-    state=null; panel.hidden=true; apply.hidden=true;
+    state=null; panel.hidden=true; apply.hidden=true; if(find)find.hidden=true;
     input.removeAttribute('aria-invalid'); input.removeAttribute('aria-errormessage');
   };
   function show(error) {
     clear();
     const source=input.value, d=locate(source,error); if (!d) return false;
-    const fix=repair(source,d,parse); state={source,d,fix};
+    const fix=repair(source,d,parse), term=unknownFunction(d); state={source,d,fix,term};
     info.textContent=d.line+'行 '+d.column+'列'+(d.eof?'（式の末尾）':'')+'：'+d.message;
     jump.textContent=d.eof?'式の末尾へ':'エラー箇所を選択';
     apply.hidden=!fix; if(fix)apply.textContent=fix.label;
+    if(find)find.hidden=!(term&&typeof lookup==='function');
     panel.hidden=false; input.setAttribute('aria-invalid','true'); input.setAttribute('aria-errormessage',info.id);
     return true;
   }
@@ -57,6 +63,9 @@ function mount(doc, parse) {
     input.focus(); input.setSelectionRange(state.d.start,state.d.end); return true;
   }
   jump.addEventListener('click',focus);
+  find?.addEventListener('click',()=>{
+    if(state?.term&&state.source===input.value)lookup?.(state.term);
+  });
   apply.addEventListener('click',()=>{
     if(!state || !state.fix || state.source!==input.value) return;
     const {start,end,text}=state.fix;
@@ -65,7 +74,7 @@ function mount(doc, parse) {
   });
   return {clear,show,focus,hasCurrent:()=>!!state&&state.source===input.value};
 }
-const api={locate,repair,mount};
+const api={locate,repair,unknownFunction,mount};
 if(typeof module!=='undefined') module.exports=api;
 root.SigmaFormulaDiagnostics=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
