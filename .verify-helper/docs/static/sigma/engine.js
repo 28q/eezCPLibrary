@@ -189,6 +189,13 @@ function parse(source,variables=['n']){
   let v=raw,kind='sym',texAggregateEnd;
   if(raw[0]==='\\'){
    const cmd=raw.slice(1);if([',',';',':','!',' '].includes(cmd))continue;
+   if(cmd==='displaystyle'){
+    // A whole-formula display style prefix, not a scoped TeX declaration.
+    // Outer math delimiters have already been masked without changing offsets.
+    if(s.slice(0,pos).trim())fail(pos,'\\displaystyle は数式の先頭で1回だけ指定してください');
+    if(!s.slice(i,endPosition).trim())fail(endPosition,'\\displaystyle の後に数式を入力してください');
+    continue;
+   }
    if(cmd==='sum'||cmd==='prod')texAggregateEnd=i;
    if(cmd==='limits'){
     const last=tokens.at(-1)?.texAggregateEnd;

@@ -9,7 +9,7 @@ function inputError(line,message,relatedLine){
  return err;
 }
 const maxPoints=768;
-function splitValueRow(row){return row.split(',').flatMap(part=>part.trim().split(/\s+/));}
+function splitValueRow(row){return row.split(row.includes(',')?',':'\t').flatMap(part=>part.trim().split(/\s+/));}
 function parse(text,format='pairs',start=0){
  if(typeof text!=='string'||text.length>500000)throw Error('データが大きすぎます');
  if(format!=='pairs'&&format!=='values')throw Error('未知のデータ形式です');
@@ -25,9 +25,10 @@ function parse(text,format='pairs',start=0){
  }
  for(const [i,row] of text.split(/\r?\n/).entries()){
   const body=row.trim(),line=i+1;
-  if(!body)continue;
+  if(!body&&(format!=='values'||!row.includes('\t')))continue;
   if(format==='values'){
-   for(const token of splitValueRow(body)){
+   // Tabs and commas are positional delimiters; trim only individual cells.
+   for(const token of splitValueRow(row)){
     if(!token)throw inputError(line,'値の列に空欄があります。添字を飛ばすには「n と値の2列」を使ってください。');
     append(start+points.length,token,line);
    }

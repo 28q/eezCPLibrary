@@ -64,7 +64,6 @@ function inspect(text,{format='pairs',start=0}={}){
  const body=lines.slice(first), entries=body.map(pairCells);
  const missingCSV=entries.some(row=>row.some(cell=>!cell));
  const looksLikePairs=entries.length>0&&entries.every(row=>row.length===2&&digits.test(row[0]));
- const values=format==='values'?lines.flatMap(S.splitValueRow):null;
 
  const chosen=read(text,format,start);
  if(chosen.points){
@@ -75,6 +74,7 @@ function inspect(text,{format='pairs',start=0}={}){
   if(chosen.points.some((p,i)=>p.n!==min+i))out.warnings.push('添字に飛びがあります。多項式・有理関数などは探索できますが、漸化式には連続した添字が必要です。');
  }else{
   out.errors.push(chosen.error);out.diagnostic=chosen.diagnostic;
+  const values=format==='values'?text.split(/\r?\n/).filter(line=>line.trim()||line.includes('\t')).flatMap(S.splitValueRow):null;
   out.rowCount=format==='pairs'?entries.length:values.length;
   if(format==='pairs')out.rows=entries.slice(0,previewLimit).map(row=>[
    digits.test(row[0])&&Number(row[0])<=1000000?String(Number(row[0])):'—',
