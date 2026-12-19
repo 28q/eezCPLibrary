@@ -25057,5 +25057,41 @@
         "tex": "\\mathrm{O}(S+M\\log(S+1))"
       }
     ]
+  },
+  "daily/data-structure/DynamicBitset.hpp": {
+    "problem": "実行時に長さが決まるビット列で、集合演算・左右シフト・立っているビットの列挙を行う。",
+    "statement": "実行時に長さが決まるビット列で、集合演算・左右シフト・立っているビットの列挙を行う。",
+    "summary": "実行時に長さが決まるビット列で、集合演算・左右シフト・立っているビットの列挙を行う。",
+    "how": "64 ビットずつ処理する。部分和 DP では or_shift_left でシフトと OR を一時コピーなしで行い、共通の隣接頂点数は count_and で数える。",
+    "cost": "点操作 O(1)、集合演算・シフト・全体の個数 O(W)。",
+    "tags": "動的bitset 動的ビットセット 可変長ビット集合 ビット列 動的ビット列 ビット並列 集合積 共通要素 部分和 ナップサック 到達可能性 隣接行列 dynamic bitset dynamic_bitset popcount find_first find_next find_prev count_and shift or subset sum",
+    "given": [
+      "長さ N のビット列と、点更新・集合演算・シフトなどの操作。"
+    ],
+    "find": [
+      "更新後のビット列、1 の個数、指定位置の前後にある 1 の位置。"
+    ],
+    "constraints": [
+      "W は N ビットを格納する 64 ビットワード数。二項集合演算の長さは等しくする。シフトで範囲外に出たビットは捨てる。"
+    ],
+    "cost_parts": [
+      {
+        "text": "点操作 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "、集合演算・シフト・全体の個数 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "。"
+      }
+    ]
   }
 }
