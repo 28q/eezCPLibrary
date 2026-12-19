@@ -317,6 +317,20 @@
       manual.focus();manual.select();
     }
   };
+  const holdoutOnly=el('sigma-values-holdout'),holdoutStatus=el('sigma-values-holdout-status');
+  function showSampleValues(only){
+    const tbody=el('value-rows'),rows=tbody.rows;
+    let held=0;
+    for(const row of rows){
+      const reserved=row.classList.contains('holdout');
+      if(reserved)held++;
+      row.hidden=only&&!reserved;
+    }
+    holdoutOnly.checked=only;holdoutStatus.hidden=!only;
+    holdoutStatus.textContent=only?'検算用の行'+held+'件を表示。CSVには全'+rows.length+'件が含まれます。':'';
+    tbody.closest('.table-scroll').scrollTop=0;
+  }
+  holdoutOnly.addEventListener('change',()=>showSampleValues(holdoutOnly.checked));
   function renderSampleGuide(result){
     const guide=globalThis.SigmaData?.guideSamples(result,{format:el('sample-format').value});
     for(const id of ['sigma-sample-guide','sigma-sample-nd-guide']){
@@ -332,7 +346,9 @@
       }
       if(guide.showChecks){
         const button=item('button','検算用の点を数値テーブルで確認');
-        button.type='button';button.className='secondary';button.dataset.tab='values';host.append(button);
+        button.type='button';button.className='secondary';
+        button.onclick=()=>{showSampleValues(true);tab('values');holdoutOnly.focus();};
+        host.append(button);
       }
     }
   }
@@ -344,7 +360,12 @@
     }
     if(panel)globalThis.SigmaSampleEval?.mountScalar(panel,result);
   }
-  function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);renderSampleScalar(result);}
+  function renderResult(result){
+    lastResult=result;resultN=null;
+    el('sigma-values-filter').hidden=!['samples','samples-nd'].includes(result.mode)||!result.search?.holdout;
+    if(holdoutOnly.checked)showSampleValues(false);
+    resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);renderSampleScalar(result);
+  }
   for(const id of ['query-algorithm','query-output','code-mode','function-name']) el(id).addEventListener(id==='function-name'?'input':'change',()=>{if(lastResult){resultCard(lastResult);explain(lastResult);}});
   const templateEditor=globalThis.SigmaFormulaEdit?.mount(el('expression'),el('sigma-template-toolbar'));
   const nextSlot=el('sigma-template-next');

@@ -124,6 +124,7 @@ function evaluateSignedAffineFloor(p,env){
  }
 }
 
+const Eulerian=root.SigmaEulerianCoefficients||(typeof require!=='undefined'?require('./sigma-eulerian-coefficients.js'):null);
 const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
 const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
 const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);
@@ -238,7 +239,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
    let [cell,j]=body.args;const jn=j.name;if(!O.free(cell,'n')&&!O.free(cell,'m')){
     let left=[],right=[],separable=true;for(let f of flatten(cell)){if(!O.free(f,jn))left.push(f);else if(!O.free(f,kn))right.push(f);else separable=false;}
     if(separable){let a=sequence(product(left),kn),b=sequence(product(right),jn);if(a&&b)choices.push(choice('separable','変数分離＋一次元累積和','数列生成＋O(U+V+Q)、メモリ O(U+V)','被加数が f(i)g(j) に分離できる矩形和。',{left:a,right:b}));}
-    cell=O.substitute(O.substitute(cell,kn,v('_row')),jn,v('_col'));cell=O.substitute(O.substitute(cell,'_row',v('i')),'_col',v('j'));if(direct(cell))choices.push(choice('prefix2d','二次元累積和','前処理 O(UV × セル評価)、クエリ O(1)','矩形 [0,n]×[0,m]。最大4,000,000セル。',{cell}));
+    cell=O.substitute(O.substitute(cell,kn,v('_row')),jn,v('_col'));cell=O.substitute(O.substitute(cell,'_row',v('i')),'_col',v('j'));if(direct(cell))choices.push(choice('prefix2d','二次元累積和 → 要求矩形の和集合','O(Q+C × セル評価)。Q はクエリ数、C は計算するセル数。追加メモリは通常 O(C)、階段状なら O(Q+U+V)（U,V は最大添字）。','矩形 [0,n]×[0,m]。余白を含め最大4,000,000セル。',{cell,derivation:'大きな階段状の和集合では、後続のクエリに必要な幅だけを各行で計算し、累積和を1行分ずつ更新する。小さい矩形や右上隅まで必要な場合は通常の二次元累積和。'}));
    }
   }
  }
@@ -252,6 +253,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const subset=BW?.subsetChain?.match(ast);if(subset)choices.push(subset);
  const peaks=BW?.narayana?.match(ast);if(peaks)choices.push(peaks);
  const forest=BW?.raney?.match(ast);if(forest)choices.push(forest);
+ const desc=Eulerian?.match(ast);if(desc)choices.unshift(desc);
  return choices;
 }
 function minBinomial(ast){
@@ -294,6 +296,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const desc=choices.find(p=>p.id===Eulerian?.ID);
+ if(desc)return env=>Eulerian.evalAt(desc,env);
  const raney=BW?.raney,forest=choices.find(p=>p.id===raney?.ID);
  if(forest)return env=>raney.evalAt(forest,env);
  const nar=BW?.narayana,peaks=choices.find(p=>p.id===nar?.ID);
@@ -318,6 +322,7 @@ function exactQueryTree(choices,data){
   'marked-subset-chain':subset?.evalAt,
   'narayana-peaks':nar?.evalAt,
   'raney-forests':raney?.evalAt,
+  'eulerian-coefficients':Eulerian?.evalAt,
   'binomial-progression':BP?.evalAt,
   'bounded-composition':BC?.evalAt,
   'bounded-walk':BWALK?.evalAt,
@@ -341,6 +346,7 @@ const catalog=[
  ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
  ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],
  ['絶対値・min/max の区間和','実装済み','整数直線の交点で区間を分け、多項式の差分和で計算。'],
+ ['降下数別の順列数','実装済み','Eulerian 数を交代二項和として計算し、同じ長さをまとめて係数列を共有します。'],
  ['完全 p 分木の順序森','実装済み','各内部頂点に p 個の子を持つ森を、内部頂点数と根の個数を指定して数えます。森の畳み込みも処理します。'],
  ['山の個数を指定した Dyck 路','実装済み','上り・下りの区切り位置の二項係数から、山の個数を指定して数えます。'],
  ['使えるサイズを指定した順序付き分割','実装済み','正の固定サイズを何度でも使い、合計が指定された順序付きの列を数えます。通常母関数の係数を抽出します。'],

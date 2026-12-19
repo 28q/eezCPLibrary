@@ -217,4 +217,14 @@ function rig(source='',start=source.length,end=start) {
   assert(r.editor.move(1));assert.equal(r.status.slot,'residue');
   assert.equal(r.input.value,raw);assert.equal(r.changes,1);
 }
+{
+  const r=rig('n+2',0,1);
+  r.input.ownerDocument.execCommand=(action,showUI,value)=>{
+    assert.equal(action,'insertText');assert.equal(showUI,false);assert.equal(r.selected,'n');
+    r.type(value); // Native insertion emits a real input event (mocked here).
+  };
+  assert(r.click('fraction'));
+  assert.equal(r.input.value,'((n)/(2))+2');assert.equal(r.selected,'2');
+  assert.equal(r.status.slot,'denominator');assert.equal(r.changes,1);
+}
 console.log('PASS formula editor: insertion, selection wrap, slots, nesting, escape, IME, precedence, lifecycle');
