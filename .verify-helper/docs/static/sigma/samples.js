@@ -169,6 +169,32 @@ function ratioValue(plan,n){
  const d=E.polyEval(plan.B,n);return d.zero()?null:E.polyEval(plan.A,n).div(d);
 }
 function ratioFit(plan,points){return points.every(pt=>ratioValue(plan,pt.n)?.eq(pt.value)===true);}
+// A directly certified cross-family alias, not a general search. If a
+// nonconstant P predicts only ±v at every supplied coordinate, v²/P
+// gives exactly the same predictions and is a supported rational shape.
+// Only coordinates, never values, are read from the reserved rows.
+function polynomialReciprocalAlias(p,points,degreeCap,maxUnknowns){
+ const d=p.length-1;
+ if(d<1||d>Math.min(6,degreeCap)||d+2>maxUnknowns||points.length>2*d)return null;
+ const v=E.polyEval(p,points[0].n);
+ if(v.zero())return null;
+ const opposite=v.neg();
+ if(!points.every(({n})=>{const x=E.polyEval(p,n);return x.eq(v)||x.eq(opposite);}))return null;
+ const scale=v.mul(v),seen=new Set(points.map(({n})=>n)),length=points.length+3*d+1;
+ // P(P-v)(P+v) is nonzero of degree 3d. In this window at least
+ // one coordinate is novel, nonzero and gives different predictions.
+ const start=Math.min(points[0].n,1000001-length);
+ for(let n=start;n<start+length;n++){
+  if(seen.has(n))continue;
+  const value=E.polyEval(p,n);
+  if(value.zero()||value.eq(v)||value.eq(opposite))continue;
+  return {kind:'polynomial-rational',n,alternatives:[value,scale.div(value)],models:[
+   {kind:'polynomial',p,formula:'a(n) = P(n)、P(n) = '+E.polyText(p)},
+   {kind:'rational-values',A:[scale],B:p,formula:'a(n) = '+scale+' / P(n)'},
+  ]};
+ }
+ return null;
+}
 function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts,shortAsymmetric=false){
  const cap=Math.min(6,degreeCap),maxCols=Math.min(2*cap+2,maxUnknowns,training.length-1);
  if(cap<1||maxCols<3)return {plan:null,attempts:0};
@@ -480,7 +506,8 @@ function analyze(text,options={}){
   proposeStride(training,test,holdout,orderCap,maxUnknowns,maxAttempts-ratioSearch.attempts-expSearch.attempts);
  const strideCheck=strided?validateStride(strided,training,test,seq):null;
  const stride=strideCheck?.tail?strided:null;
- const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
+ const reciprocalAlias=ordinary&&supportedPolynomial?polynomialReciprocalAlias(ordinary,points,degreeCap,maxUnknowns):null;
+ const p=ordinary&&!reciprocalAlias&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
  const quasiAmbiguous=!!proposed?.alternatives;
  const quasi=proposed&&!quasiAmbiguous&&validateQuasi(proposed,test)?proposed:null;
  const periodic=periodSearch.plan&&validateEventual(periodSearch.plan,test)?periodSearch.plan:null;
@@ -539,12 +566,13 @@ function analyze(text,options={}){
   ratioSearch.plan?'ratio-holdout':
   strided?strideCheck.reason:
   recurrenceRejected?'recurrence-holdout':
+  reciprocalAlias?'polynomial-rational-ambiguous':
   ordinary?'polynomial-holdout':
   periodSearch.ambiguous?'periodic-ambiguous':
   options.exactSearch&&!consecutive?'nonconsecutive':'no-fit';
- const disambiguation=quasiAmbiguous?nextDistinguishingPoint('quasipolynomial',proposed.alternatives,points):
+ const disambiguation=reciprocalAlias||(quasiAmbiguous?nextDistinguishingPoint('quasipolynomial',proposed.alternatives,points):
   periodSearch.ambiguous?nextDistinguishingPoint('periodic',periodSearch.alternatives,points):
-  expSearch.reason==='ambiguous'?nextDistinguishingPoint('exponential',expSearch.alternatives,points):null;
+  expSearch.reason==='ambiguous'?nextDistinguishingPoint('exponential',expSearch.alternatives,points):null);
  const hint=disambiguation?' n = '+disambiguation.n+' の値を追加すると、少なくとも2候補を区別できます。':'';
  const sampleNotice=quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':
   quasiAmbiguous?'周期 '+proposed.period+' と '+proposed.alternatives[1].period+' の準多項式が訓練点に合いますが、未入力の添字で予測が異なります。C++ は生成しません。'+hint:
@@ -562,6 +590,7 @@ function analyze(text,options={}){
    (strideCheck.gaps?'入力されていない格子点 '+strideCheck.gaps+' 件は漸化式の予測値だけで進めました。':'')+'格子外の添字の値は推測しません。':
   strideCheck?.reason==='stride-holdout-budget'?'等間隔の部分列の独立検算が計算上限に達したため、候補は採用しません。':
   strided?'等間隔の部分列に対する候補が、末尾の独立検算点で一致しませんでした。間隔・階数などを変えて再試行しません。':
+  reciprocalAlias?'多項式と有理関数の未証明の候補が、入力済みのすべての添字で同じ値を予測します。候補を区別できないため、C++ は生成しません。'+hint:
   recurrenceRejected?'訓練点から選んだ漸化式は、検算点に一致しないか、その値を一意に定められませんでした。別の漸化式は再試行していません。':
   g&&hypergeometric?'連続2項の有理比から求めた階数1の漸化式候補（分子次数 '+g.ratioDegrees[0]+'、分母次数 '+g.ratioDegrees[1]+'）。未使用の検算点で一致した未証明の候補です。':
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
@@ -569,7 +598,7 @@ function analyze(text,options={}){
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
  // All result paths reserve the holdout, but ambiguity or no training fit
  // never uses its values. The UI must not claim otherwise.
- const ambiguous=quasiAmbiguous||periodSearch.ambiguous||expSearch.reason==='ambiguous';
+ const ambiguous=!!reciprocalAlias||quasiAmbiguous||periodSearch.ambiguous||expSearch.reason==='ambiguous';
  const checked=ordinary||proposed||periodSearch.plan||ratioSearch.plan||expSearch.plan||strided||g||recurrenceRejected;
  const splitInfo=ambiguous?train+'件の推定点だけでは候補を絞れないため、残り'+holdout+'件での検算には進んでいません。':
   count+'件中、'+train+'件を推定用に、残り'+holdout+'件を検算用に分けました。'+

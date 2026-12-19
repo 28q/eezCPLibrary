@@ -15,6 +15,18 @@ const plan=s=>G.match(E.parse(s,null));
 for(const [kind,s] of [['min',minSum],['excess',excess],['distance',distance],['circle',circle],['min',reversed],['min',negMod],['min',overflow]])
  A.equal(plan(s)?.kind,kind);
 A.equal(plan(original),null);
+const Grid=load('query-cpp.js');
+for(const text of [minSum,excess,distance,circle,negMod]){
+ const p=plan(text);
+ A.equal(Grid.supportsGrid(p),false);
+ A.match(p.gridReason,/全座標0の点/);
+}
+for(const text of [minSum.replace(',m)',',m+1)'),minSum.replace('i,-l,r','i,l+1,r')]){
+ const p=plan(text);
+ A.equal(Grid.supportsGrid(p),true);
+ A.equal(p.gridReason,'');
+}
+
 for(const s of [
  minSum.replace('min','max'),minSum.replace('t-c','t-c+i'),
  minSum.replace('(a-d)*i','(a-d)*i*i'),minSum.replace('(a-d)*i','a*d*i'),

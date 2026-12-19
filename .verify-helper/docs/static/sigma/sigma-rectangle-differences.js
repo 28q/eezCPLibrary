@@ -331,6 +331,170 @@ for(const auto& q:qs){
 `;
  return {defs,body};
 }
-root.SigmaRectangleDifferences={match,evaluate,cpp};
+// For t integral, min(u,v)<=t is OR and max(u,v)<=t is AND.
+// Each truth assignment fixes independent interval counts, giving a
+// polynomial CDF on the pieces between endpoint/cap thresholds.
+const SEL_ID='independent-interval-selector-sum';
+function selectorMatch(ast){
+ const axes=[];
+ let cell=ast;
+ while(isSum(cell)&&cell.args.length===4){
+  const [body,k,L,R]=cell.args;
+  if(k.type!=='var'||axes.length===6)return null;
+  axes.push({k:k.name,L,R});cell=body;
+ }
+ if(axes.length<3)return null;
+ const names=axes.map(x=>x.k),vars=E.freeVariables(ast);
+ const safe=name=>!Object.hasOwn(Object.prototype,name)&&name!=='prototype';
+ if(vars.length>8||new Set(names).size!==names.length||names.some(k=>vars.includes(k))||
+    ![...vars,...names].every(safe))return null;
+ const external=x=>E.freeVariables(x).every(k=>vars.includes(k));
+ if(!axes.every(({L,R})=>external(L)&&external(R)&&endpoint(L)&&endpoint(R)))return null;
+ const constants=[],used=new Set();let remaining=63;
+ function walk(x){
+  if(--remaining<0)return null;
+  if(x.type==='var'&&names.includes(x.name)){
+   const at=names.indexOf(x.name);used.add(at);return {kind:'axis',at};
+  }
+  if(external(x)&&endpoint(x)){
+   const key=E.format(x);let at=constants.findIndex(y=>E.format(y)===key);
+   if(at<0){if(constants.length===3)return null;at=constants.length;constants.push(x);}
+   return {kind:'constant',at};
+  }
+  if(x.type!=='call'||!['min','max'].includes(x.name)||x.args.length!==2)return null;
+  const left=walk(x.args[0]),right=walk(x.args[1]);
+  return left&&right?{kind:x.name,left,right}:null;
+ }
+ const tree=walk(cell);
+ if(!tree||used.size<2)return null;
+ const d=axes.length;
+ function truth(t,mask){
+  if(t.kind==='axis')return Boolean(mask&(1<<t.at));
+  if(t.kind==='constant')return Boolean(mask&(1<<(d+t.at)));
+  return t.kind==='min'?truth(t.left,mask)||truth(t.right,mask):truth(t.left,mask)&&truth(t.right,mask);
+ }
+ const accepted=Array(1<<constants.length).fill(0n);
+ for(let c=0;c<accepted.length;c++)for(let i=0;i<(1<<d);i++){
+  if(truth(tree,(c<<d)|i))accepted[c]|=1n<<BigInt(i);
+ }
+ return {id:SEL_ID,axes,constants,tree,accepted,proven:true,
+  name:'独立区間上の min／max・順序統計量の和 → 閾値別の数え上げ',
+  cost:'1クエリ O(T+(D+C+1)(D+1)·2^D) 回の整数演算、追加メモリ O(D+C+2^D)。D は次元、C は定数側の式の数、T は端点・定数式の評価量（63節点以下の選択式）。区間幅の全走査はしない。',
+  condition:'3≤D≤6 の独立な閉区間。スコアは座標と最大3個の座標非依存の式を min/max だけで組み合わせたもの（2座標以上、63節点以下）。整数の端点・定数側の式は途中値も絶対値10¹²以下。空区間なら0。C++ は法998244353、1呼出し推定5000万マスク集計単位まで。',
+  definition:'各区間から整数をひとつずつ選び、指定の min/max 式（最大値、中央値など）を全組について合計する。',
+  derivation:'スコア≤t を表す真偽式は min を OR、max を AND としたもの。各真偽配置の選び方を掛け合わせる。端点・定数をまたがない位置では累積個数は次数D以下の多項式なので有限差分で合計できる。'};
+}
+function selectorEval(p,env){
+ const bound=a=>{
+  const x=endValue(a,env);
+  if(abs(x)>LIMIT)throw Error('端点と定数の絶対値は10^12以下です');
+  return x;
+ };
+ const L=[],U=[],width=[];let volume=1n;
+ for(const {L:a,R:b} of p.axes){
+  const x=bound(a),y=bound(b);
+  if(x>y)return q(0);
+  L.push(x);U.push(y);width.push(y-x+1n);volume*=width.at(-1);
+ }
+ const constants=p.constants.map(bound);
+ function score(tree,at){
+  if(tree.kind==='constant')return constants[tree.at];
+  if(tree.kind==='axis')return at[tree.at];
+  return (tree.kind==='min'?min:max)(score(tree.left,at),score(tree.right,at));
+ }
+ const low=score(p.tree,L),high=score(p.tree,U);
+ if(low===high)return q(volume*low);
+ const d=p.axes.length,states=1<<d,full=(1n<<BigInt(states))-1n;
+ const cuts=[...new Set([low,high,...L,...U,...constants].filter(x=>low<=x&&x<=high))].sort((x,y)=>x<y?-1:x>y?1:0);
+ function cdf(t){
+  let mask=0;for(const [j,c] of constants.entries())if(c<=t)mask|=1<<j;
+  const accepted=p.accepted[mask];
+  if(!accepted)return 0n;
+  if(accepted===full)return volume;
+  const ways=[1n];
+  for(let j=0;j<d;j++){
+   const inner=min(width[j],max(0n,t-L[j]+1n)),outer=width[j]-inner;
+   for(let k=0;k<1<<j;k++){ways[k+(1<<j)]=ways[k]*inner;ways[k]*=outer;}
+  }
+  return ways.reduce((v,w,j)=>v+((accepted>>BigInt(j))&1n?w:0n),0n);
+ }
+ let less=0n;
+ for(let i=1;i<cuts.length;i++){
+  const a=cuts[i-1],w=cuts[i]-a,n=Number(min(w,BigInt(d+1)));
+  const values=Array.from({length:n},(_,j)=>cdf(a+BigInt(j)));
+  if(w<=BigInt(d+1)){for(const v of values)less+=v;continue;}
+  let choose=1n;
+  for(let j=0;j<=d;j++){
+   choose=choose*(w-BigInt(j))/BigInt(j+1);less+=choose*values[0];
+   for(let k=0;k<d-j;k++)values[k]=values[k+1]-values[k];
+  }
+ }
+ return q(high*volume-less);
+}
+function selectorCpp(p,{field,integer,bindings,lit}){
+ const d=p.axes.length,c=p.constants.length;
+ const endpoints=p.axes.map(({L,R},i)=>`L[${i}]=checked_signed(${integer(L)});U[${i}]=checked_signed(${integer(R)});
+ if(L[${i}]>U[${i}])continue; width[${i}]=U[${i}]-L[${i}]+1;volume*=mint(width[${i}]);`).join('\n');
+ const fixed=p.constants.map(x=>'checked_signed('+integer(x)+')').join(',')||'0';
+ function expr(t){
+  if(t.kind==='axis')return 'v['+t.at+']';
+  if(t.kind==='constant')return 'cap['+t.at+']';
+  return t.kind+'('+expr(t.left)+','+expr(t.right)+')';
+ }
+ const mask=p.accepted.map(x=>'0x'+x.toString(16)+'ULL').join(',');
+ const inv=Array.from({length:d+1},(_,i)=>lit(new E.Q(1,i+1))).join(',');
+ const body=String.raw`
+constexpr int D=${d},C=${c},states=1<<D;
+constexpr unsigned long long accepted[1<<C]={${mask}};
+constexpr unsigned long long full=~0ULL>>(64-states);
+constexpr int inverse[]={${inv}};
+long long budget=50000000;
+for(auto q:qs){${bindings}
+ long long L[D],U[D],width[D];mint volume=1;
+ ${endpoints}
+ const long long cap[${Math.max(1,c)}]={${fixed}};
+ const auto score=[&](const long long* v){return ${expr(p.tree)};};
+ const long long low=score(L),high=score(U);
+ if(low==high){answer[q.id]=volume*mint(low);continue;}
+ long long cuts[2*D+C+2]={low,high};int used=2;
+ const auto split=[&](long long x){if(low<x&&x<high)cuts[used++]=x;};
+ for(int j=0;j<D;j++){split(L[j]);split(U[j]);}
+ for(int j=0;j<C;j++)split(cap[j]);
+ sort(cuts,cuts+used);used=int(unique(cuts,cuts+used)-cuts);
+ const auto cdf=[&](long long t)->mint{
+  int mask=0;for(int j=0;j<C;j++)if(cap[j]<=t)mask|=1<<j;
+  const auto accept=accepted[mask];
+  if(!accept)return 0;
+  if(accept==full)return volume;
+  mint ways[states];ways[0]=1;
+  for(int j=0;j<D;j++){
+   const long long count=min(width[j],max(0LL,t-L[j]+1));
+   const mint inside=count,outside=width[j]-count;
+   for(int k=0;k<(1<<j);k++){ways[k+(1<<j)]=ways[k]*inside;ways[k]*=outside;}
+  }
+  mint sum=0;for(int j=0;j<states;++j)if((accept>>j)&1ULL)sum+=ways[j];
+  return sum;
+ };
+ mint less=0;
+ for(int i=1;i<used;i++){
+  const long long left=cuts[i-1],w=cuts[i]-left;
+  const int n=int(min(w,static_cast<long long>(D+1)));
+  if(n*states>budget)throw runtime_error("interval selector exceeds 50000000 estimated mask states");
+  budget-=n*states;
+  if(w<=D+1){for(int k=0;k<n;k++)less+=cdf(left+k);continue;}
+  mint delta[D+1];for(int j=0;j<=D;j++)delta[j]=cdf(left+j);
+  mint binom=1;
+  for(int j=0;j<=D;j++){
+   binom*=mint(w-j)*mint(inverse[j]);less+=binom*delta[0];
+   for(int k=0;k<D-j;k++)delta[k]=delta[k+1]-delta[k];
+  }
+ }
+ answer[q.id]=mint(high)*volume-less;
+}
+`;
+ return {defs:'',body};
+}
+const latticeSelector={ID:SEL_ID,match:selectorMatch,evalAt:selectorEval,cpp:selectorCpp};
+root.SigmaRectangleDifferences={match,evaluate,cpp,latticeSelector};
 if(typeof module!=='undefined')module.exports=root.SigmaRectangleDifferences;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -33,6 +33,11 @@ const b=fit(['x','y','z'],rows.map(([,y,v])=>[-1_000_000,y,1_000_000,v]));
 assert.deepEqual(b.fixedAxes,[{axis:0,value:-1_000_000},{axis:2,value:1_000_000}]);
 const bv=V.evaluator(b);
 assert.equal(bv.evaluate([-1000000n,100n,1000000n]).exact,'10001');
+const batch='x,y,z\r\n-1000000,7,1000000\r\n\r\n-1000000,8,1000001';
+assert.throws(()=>V.evaluateBatch(batch,b.variables,bv.evaluate),
+ e=>e.line===4&&/^4行目: 固定軸 z は 1000000/.test(e.message));
+assert.deepEqual(V.evaluateBatch(batch.replace('1000001','1000000'),b.variables,bv.evaluate)
+ .map(p=>p.exact),['50','65']);
 for(const pt of [[-999999n,100n,1000000n],[-1000000n,100n,1000001n]])
  assert.throws(()=>bv.evaluate(pt),/固定軸/);
 const normal=fit(['x','y'],Array.from({length:16},(_,i)=>[i%4,i>>2,2*(i%4)+(i>>2)]));

@@ -18,11 +18,26 @@ for(const item of items){
  assert(filter(items,item.title).includes(item),item.title);
 }
 const titles=(search,kind)=>Array.from(filter(items,search,kind),x=>x.title);
-assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み','床・天井関数の混合モーメント','長方形と斜めの境界の格子点']);
+assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み','床・天井関数の混合モーメント','長方形と斜めの境界の格子点','等差数列の桁和']);
 assert.deepEqual(titles('ふぃぼなっち'),['間引き Fibonacci の重み付き和','有理母関数の離散クエリ']);
 assert.deepEqual(titles('VANDERMONDE 畳み込み'),['シフト付きVandermonde']);
 assert.deepEqual(titles('配列','number'),[]);
 assert.deepEqual(titles('階乗   telescoping'),['階乗の望遠鏡和']);
+assert.deepEqual(titles('ＤＩＧＩＴ＿ＣＯＵＮＴ 進法','number'),['等差数列の桁和']);
+assert.deepEqual(titles('変数指数 べき和','sequence'),['入力指数のべき和']);
+assert.deepEqual(titles('affine power sum'),['入力指数のべき和']);
+const Q=require(path.join(base,'queries.js'));
+for(const [title,plan,exact] of [
+ ['等差数列の桁和','affine-radix-digit-sum',['2','4','15']],
+ ['入力指数のべき和','affine-input-power-sum',['152','4','165']]
+]){
+ const item=items.find(x=>x.title===title);
+ assert.equal(item.mode,'queries');
+ const [variables,...data]=item.input.split('\n');
+ const result=Q.run(item.source,{mode:item.mode,variables,queries:data.join('\n')});
+ assert.equal(result.choices[0].id,plan,title);
+ assert.deepEqual(result.values.map(row=>String(row.value)),exact,title);
+}
 assert.deepEqual(titles('未登録の検索'),[]);
 assert.equal(filter(items,' ').length,items.length);
 const future=catalog([['追加例','sum(k,k,1,n)','sequence']]);

@@ -220,6 +220,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const halfPlane=FM?.clippedHalfPlane?.match(ast);if(halfPlane)choices.unshift(halfPlane);
  const strip=FM?.rationalStrip?.match(ast);if(strip)choices.unshift(strip);
  const rectangle=RD?.match(ast);if(rectangle)choices.unshift(rectangle);
+ const selector=RD?.latticeSelector?.match(ast);if(selector)choices.unshift(selector);
  const periodicProduct=PP?.match(ast);if(periodicProduct)choices.unshift(periodicProduct);
  const powerProduct=POWP?.match(ast);if(powerProduct)choices.unshift(powerProduct);
  const telescoping=POWP?.telescoping?.match(ast);if(telescoping)choices.unshift(telescoping);
@@ -321,6 +322,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const selector=RD?.latticeSelector,sl=choices.find(p=>p.id===selector?.ID);
+ if(sl)return env=>selector.evalAt(sl,env);
  const powerSum=POWP?.affinePowerSum,aps=choices.find(p=>p.id===powerSum?.ID);
  if(aps)return env=>powerSum.evalAt(aps,env);
  const digits=FM?.radixDigits,dr=choices.find(p=>p.id===digits?.ID);
@@ -369,6 +372,7 @@ function exactQueryTree(choices,data){
   'clipped-affine-residue-sum':residues?.evalAt,
   'affine-radix-digit-sum':digits?.evalAt,
   'rectangle-difference-kernel':RD?.evaluate,
+  'independent-interval-selector-sum':selector?.evalAt,
   'power-polynomial-product':POWP?.evaluate,
   'telescoping-rational-product':telescope?.evalAt,
   'reciprocal-affine-progression-sum':reciprocal?.evalAt,
