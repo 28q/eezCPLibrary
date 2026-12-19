@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),Q=require('./queries.js');
+const narrow=Q.run('sum(k^k,k,1,n)',{mode:'queries',queries:'1\n257'});
+assert.equal(narrow.choices.length,0);
+assert.equal(String(narrow.values[0].value),'1');
+assert.equal(narrow.values[1].value,null);
+assert.match(narrow.values[1].error,/各座標256以下.*対応する生成 C\+\+ はありません/);
+const modular=Q.run('stirling2(n,m)',{mode:'queries',queries:'4 2\n300 2'});
+assert.ok(modular.choices.length>0);
+assert.equal(String(modular.values[0].value),'7');
+assert.equal(modular.values[1].value,null);
+assert.match(modular.values[1].error,/各座標256以下.*生成 C\+\+ の範囲は選んだ手法の適用条件/);
+console.log('PASS direct exact preview cap distinguishes formulas with and without a modular C++ plan');

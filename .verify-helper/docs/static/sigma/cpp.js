@@ -91,6 +91,14 @@ define('central_trinomial',`inline Q central_trinomial(const Q& x){
  int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
  for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
 }`,['ix']);
+builtin('narayana',2,`if(x.b!=1||y.b!=1||x.a<0||y.a<0||x.a>1000000000000LL||y.a>1000000000000LL)
+ throw runtime_error("narayana requires integers 0 <= n,k <= 10^12");
+ long long n=x.a.convert_to<long long>(),k=y.a.convert_to<long long>();
+ if(!n)return Q(!k);if(!k||k>n)return Q(0);if(k==1||k==n)return Q(1);
+ long long m=n-1,r=k-1,t=r<m-r?r:m-r;
+ if(t>1024)throw runtime_error("narayana exact short edge exceeds 1024");
+ Z c=1;for(long long j=1;j<=t;++j){c*=m-t+j;c/=j;}Z a=c*r/(m-r+1),b=c*(m-r)/(r+1);
+ return Q(Z(c*c-a*b),1);`);
 define('ordered_compositions',`inline Q ordered_compositions(const Q& x,std::initializer_list<Q> values){
  int n=ix(x,0,1024);bool seen[25]={};std::vector<int> parts;
  if(values.size()==0||values.size()>24)throw runtime_error("compositions requires 1..24 distinct parts");

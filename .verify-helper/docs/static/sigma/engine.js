@@ -39,6 +39,7 @@ const memo=new Map();
 function fact(n){let r=one();for(let i=2;i<=n;i++)r=r.mul(i);return r}
 function choose(n,k){if(k<0)return zero();if(n>=0&&k>n)return zero();let r=one();for(let i=1;i<=k;i++)r=r.mul(n-i+1).div(i);return r}
 const CATALOG=[
+ ['narayana','山の個数を指定した Dyck 路','narayana(n,k)','0 から出発し、負の高さに下りず 2n 歩で 0 に戻る ±1 の歩道で、+1 の直後に −1 が来る位置が k 個のものを数える。','組合せ','narayana(n,k) = binomial(n−1,k−1)^2 − binomial(n−1,k−2) binomial(n−1,k)（n≥1）'],
  ['compositions','使える部分サイズを指定した順序付き分割','compositions(n,1,3,4)','指定した相異なるサイズ（1〜24）を何度でも使い、合計が n になる順序付きの列の個数。n=0 では空列を1通りと数える。','組合せ','compositions(n,s1,...,sk) = [x^n] 1 / (1 − (x^s1 + ... + x^sk))'],
  ['franel','Franel 数（二項係数の三乗和）','franel(n)','要素数 n の集合の部分集合を順番に3つ選び、3つの大きさが等しくなる組の数。','組合せ','franel(n) = Σ[k=0..n] binomial(n,k)^3'],
  ['mahonian','転倒数が指定された順列数','mahonian(n,k)','長さ n の順列で、転倒する添字の組 (i,j) が k 個となるものを数えます。','組合せ','mahonian(n,k) = [x^k] ∏ (1+x+…+x^(j−1))'],
@@ -83,13 +84,13 @@ const CATALOG=[
  ['min','最小値','min(n,3)','二つの有理数の小さい方。','基本','min(a,b)'],
  ['max','最大値','max(n,3)','二つの有理数の大きい方。','基本','max(a,b)']
 ].map(([id,name,example,description,category,formula])=>({id,name,example,description,category,formula}));
-const two=new Set(['mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
+const two=new Set(['narayana','mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
 const aliases={choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
 function squareModule(){return root.SigmaWeightedSquares||(typeof require!=='undefined'?require('./sigma-weighted-squares.js'):null);}
 function trinomialModule(){return root.SigmaCentralTrinomial||(typeof require!=='undefined'?require('./sigma-central-trinomial.js'):null);}
 function compositionModule(){return root.SigmaOrderedCompositions||(typeof require!=='undefined'?require('./sigma-ordered-compositions.js'):null);}
 function franelModule(){return root.SigmaFranel||(typeof require!=='undefined'?require('./sigma-franel.js'):null);}
-function fn(name,args,budget){if(name==='compositions'){const O=compositionModule();if(!O)throw Error('順序付き分割の計算モジュールを読み込めません');return O.exact(args,budget);}if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
+function fn(name,args,budget){if(name==='narayana'){const B=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);if(!B?.narayana)throw Error('Narayana 数の計算モジュールを読み込めません');return B.narayana.evalArgs(args,budget);}if(name==='compositions'){const O=compositionModule();if(!O)throw Error('順序付き分割の計算モジュールを読み込めません');return O.exact(args,budget);}if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
  if(name===strideLastName){
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
@@ -157,8 +158,24 @@ function parse(source,variables=['n']){
  const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
- const s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
- const lexer=/\s+|\\\\|\\(?:[a-zA-Z]+|[,;:! ])|[<>]=|==|\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
+ let s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)),endPosition=source.length;
+ // Whole-input TeX math delimiters, not an inner expression syntax. Mask
+ // the delimiters without shifting offsets or changing the caller's source.
+ const start=source.search(/\S/u);
+ if(start>=0){
+  const pair=[['\\[','\\]'],['\\(','\\)'],['$$','$$'],['$','$']].find(([open])=>source.startsWith(open,start));
+  if(pair){
+   const [open,close]=pair,begin=start+open.length,end=source.trimEnd().length,bodyEnd=end-close.length;
+   if(bodyEnd<begin||!source.startsWith(close,bodyEnd)||(close==='$'&&bodyEnd>begin&&source[bodyEnd-1]==='$')){
+    const wrong=['\\]','\\)','$$','$'].find(mark=>end-mark.length>=begin&&source.startsWith(mark,end-mark.length));
+    fail(wrong?end-wrong.length:source.length,'数式全体を '+open+' と '+close+' で囲んでください');
+   }
+   if(!source.slice(begin,bodyEnd).trim())fail(bodyEnd,'囲みの中に数式を入力してください');
+   s=s.slice(0,start)+' '.repeat(open.length)+s.slice(begin,bodyEnd)+' '.repeat(close.length)+s.slice(end);
+   endPosition=bodyEnd;
+  }
+ }
+ const lexer=/\s+|\\\\|\\(?:[a-zA-Z]+|[,;:! \[\]()])|[<>]=|==|\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
  for(let i=0;i<s.length;){
   lexer.lastIndex=i;const a=lexer.exec(s),raw=a[0],pos=i;i=lexer.lastIndex;
   if(/^\s/.test(raw))continue;
@@ -190,7 +207,7 @@ function parse(source,variables=['n']){
   if(kind!=='sup'&&['sum','prod'].includes(v))kind='id';
   tokens.push({v,kind,pos});
  }
- tokens.push({v:'<end>',kind:'end',pos:source.length});let i=0,depth=0;
+ tokens.push({v:'<end>',kind:'end',pos:endPosition});let i=0,depth=0;
  const peek=()=>tokens[i],take=()=>tokens[i++],eat=(t,msg)=>{if(peek().v!==t)fail(peek().pos,msg||('「'+t+'」が必要です'));return take()};
  const node=(value,pos)=>{places.set(value,pos);return value};
  const callAt=(name,args,pos)=>node({type:'call',name,args},pos);
