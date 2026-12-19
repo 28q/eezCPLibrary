@@ -119,7 +119,7 @@ function match(ast){
  return {id:ID,name:'多項式指数の区間積 → 指数の差分和と1回の累乗',
   cost:'1クエリ O(T+(d+1)²+log MOD) 回の剰余演算。T は展開後の係数評価量、d は添字次数。区間幅には依存しない。',
   condition:'∏[k=L..R] a^P(k)。底 a は入力の整数アフィン式または有理定数。P は整数係数多項式（添字次数≤6、総次数≤8、展開後64項以下）。端点の途中値の絶対値≤10¹²、空積は1。底が0（C++ は法上の0を含む）の場合、全指数の非負性をアフィン式・偶数乗・和と積で証明できる区間のみ。',
-  derivation:'積の共通の底 a を外に出し、指数の区間和を先頭の有限差分と二項係数で求める。C++ では a が可逆なら指数だけを法−1で計算。小さい二項係数の分母で割るために一時的に法を拡張し、法−1 上の逆元は使わない。',
+  derivation:'積の共通の底 a を外に出し、指数の区間和を先頭の有限差分と二項係数で求める。C++ では a が可逆なら指数だけを法−1で計算。小さい二項係数をまとめて求めるため、分母で割り切れる共通の法に拡張し、法−1 上の逆元は使わない。',
   definition:'q=Σ P(k)、答えは a^q。全指数が非負の場合に限り、a=0 では正の指数が1個でもあれば0、なければ1。0^0=1。',
   proven:true,base,lo:l,hi:r,degree,sign,coefficients:coefficients.slice(0,degree+1)};
 }
@@ -173,6 +173,7 @@ function evaluate(p,env){
 }
 function cpp(p,{field,integer,lit,bindings}){
  const d=p.degree;
+ let factorial=1;const factorials=Array.from({length:d+1},(_,i)=>factorial*=i+1);
  const affineCpp=(f,k)=>'__int128('+f.c+'LL)'+(f.slope?' + __int128('+f.slope+'LL)*'+k:'')+
   f.terms.map(([name,c])=>' + __int128('+c+'LL)*'+field(name)).join('');
  function nonnegativeCpp(cert){
@@ -206,14 +207,6 @@ long long gp_coord(long long x,int e){
  for(int i=0;i<e;++i)r=r*x%gp_period;
  return r;
 }
-// If n divided by f is integral, n/f mod m = (n mod (m*f))/f.
-long long gp_choose(long long width,int count){
- long long f=1;for(int k=2;k<=count;++k)f*=k;
- const long long lifted=gp_period*f;
- long long number=1;
- for(int k=0;k<count;++k)number=static_cast<long long>(__int128(number)*(width-k)%lifted);
- return number/f;
-}
 `;
  const body=String.raw`
 for(const auto& q:qs){
@@ -236,8 +229,17 @@ for(const auto& q:qs){
  }else{
   long long delta[${d+1}];
   for(int j=0;j<=${d};++j)delta[j]=at(L+j);
+  // The common lift is divisible by every (j+1)!; the reduced
+  // falling product can therefore be divided by each factorial exactly.
+  constexpr uint64_t factorial[]={${factorials.join(',')}};
+  constexpr uint64_t lift=gp_period*factorial[${d}];
+  const bool narrow=uint64_t(width)<=(~uint64_t(0))/(lift-1);
+  uint64_t falling=1;
   for(int j=0;j<=${d};++j){
-   total=gp_residue(total+delta[0]*gp_choose(width,j+1));
+   const uint64_t factor=width-j;
+   falling=narrow?falling*factor%lift:uint64_t(__uint128_t(falling)*factor%lift);
+   const long long choose=(falling/factorial[j])%gp_period;
+   total=gp_residue(total+delta[0]*choose);
    for(int i=0;i<${d}-j;++i)delta[i]=gp_residue(delta[i+1]-delta[i]);
   }
  }
@@ -387,6 +389,131 @@ for(auto q:qs){${bindings}
 }
 const telescoping={ID:TP_ID,match:telescopeMatch,evalAt:telescopeEval,cpp:telescopeCpp,
  isOriginalPole:error=>error instanceof TelescopeOriginalPole};
-root.SigmaPowerProduct={match,evaluate,cpp,telescoping};
+// Let g(k) be the reciprocal of the first h−1 factors. Then
+// g(k)-g(k+s)=A*s*(h−1)/(P(k)...P(k+(h−1)*s)).
+// Pair surviving endpoints after range cancellation and expand the
+// product difference, canceling A algebraically (including A=0).
+const RS_ID='reciprocal-affine-progression-sum';
+const RS_STEP=32n,RS_MAX=4;
+function reciprocalMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,lo,hi]=ast.args;
+ if(k.type!=='var'||body.type!=='bin'||body.op!=='/')return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(x=>Object.hasOwn(Object.prototype,x)||x==='prototype'))return null;
+ const fixed=x=>E.freeVariables(x).every(k=>vars.includes(k))?telescopeForm(x,vars)?.[0]:null;
+ const ends=[fixed(lo),fixed(hi)],weight=fixed(body.left);
+ if(!weight||ends.some(x=>!x))return null;
+ const stack=[body.right],den=[];
+ while(stack.length){
+  const x=stack.pop();
+  if(x.type==='bin'&&x.op==='*')stack.push(x.right,x.left);
+  else{
+   const line=telescopeForm(x,vars,k.name);
+   if(!line||den.length>=RS_MAX)return null;
+   den.push(line);
+  }
+ }
+ if(den.length<2)return null;
+ const [b,a]=den[0];
+ if(!a.size)return null; // A may vanish numerically; its symbolic form is nonzero.
+ const get=(p,k)=>p.get(k)??0n;
+ const [pivot,slope]=a.entries().next().value;
+ const shifts=[];
+ for(const [value,gradient] of den){
+  if(gradient.size!==a.size||[...a].some(([k,c])=>get(gradient,k)!==c))return null;
+  const delta=get(value,pivot)-get(b,pivot);
+  if(delta%slope)return null;
+  const s=delta/slope;
+  if(abs(s)>BigInt(RS_MAX-1)*RS_STEP||
+     [...new Set([...value.keys(),...b.keys(),...a.keys()])].some(k=>get(value,k)-get(b,k)!==s*get(a,k)))return null;
+  shifts.push(s);
+ }
+ shifts.sort((a,b)=>a<b?-1:a>b?1:0);
+ const step=shifts[1]-shifts[0],first=shifts[0];
+ if(step<1n||step>RS_STEP||shifts.some((s,i)=>s!==first+step*BigInt(i)))return null;
+ const entries=m=>[...m.entries()];
+ return {id:RS_ID,a:entries(a),b:entries(b),weight:entries(weight),ends:ends.map(entries),first,step,h:shifts.length,proven:true,
+  name:'等間隔な一次式の逆数和 → 望遠鏡和と端点差分',
+  cost:'1クエリ O(T + h·min(R−L+1,s) + log MOD) 回の剰余演算。T は入力一次式の評価量。追加メモリ O(h)。区間幅の全走査は不要。',
+  condition:'∑[k=L..R] c / (P(k)P(k+s)…P(k+(h−1)s))。P(k)=Ak+B、2≤h≤4、固定整数1≤s≤32、一次式の固定シフト可。L,R,A,B,c は入力の整数一次式で絶対値≤10¹²。L>R は0。元の分母に整数として0があれば未定義。C++ は法998244353、残った端点の分母因子が法上0の場合は対応外。',
+  definition:'等間隔にずらした一次式の積を分母とする有理数の区間和を求める。',
+  derivation:'分母の因子を1個減らした逆数の差を取り、重なる添字を相殺する。残った端点の積の差を1因子ずつ入れ替えて展開し、A を式の上で相殺する。A=0 でも同じ式が使える。'};
+}
+function reciprocalEval(p,env){
+ const value=f=>{
+  const x=f.reduce((v,[name,c])=>v+c*(name?BigInt(env[name]):1n),0n);
+  if(abs(x)>LIMIT)throw Error('端点と一次式係数の絶対値は10¹²以下です');
+  return x;
+ };
+ const [L,R]=p.ends.map(value);
+ if(L>R)return q(0);
+ const a=value(p.a),b=value(p.b),h=p.h,step=p.step,start=L+p.first;
+ if(!a&&!b)throw new TelescopeOriginalPole('元の和の分母が0になります');
+ if(a&&b%a===0n){
+  const root=-b/a;
+  for(let j=0;j<h;j++){
+   const s=p.first+BigInt(j)*step;
+   if(L+s<=root&&root<=R+s)throw new TelescopeOriginalPole('元の和の分母が0になります');
+  }
+ }
+ const weight=value(p.weight);
+ if(!weight)return q(0);
+ const width=R-L+1n,count=width<step?width:step,distance=width<step?step:width;
+ let out=q(0);
+ for(let i=0n;i<count;i++){
+  const left=[],pref=[1n];
+  for(let j=0;j<h-1;j++){
+   const x=a*(start+i+BigInt(j)*step)+b;
+   left.push(x);pref.push(pref[j]*(x+a*distance));
+  }
+  let suffix=1n,numerator=0n;
+  for(let j=h-2;j>=0;j--){numerator+=pref[j]*suffix;suffix*=left[j];}
+  out=out.add(new E.Q(numerator,pref[h-1]*suffix));
+ }
+ return out.mul(new E.Q(weight*distance,step*BigInt(h-1)));
+}
+function reciprocalCpp(p,{field,bindings}){
+ const form=f=>'checked_signed('+(f.map(([name,c])=>'__int128('+c+'LL)'+(name?'*'+field(name):'')).join('+')||'0')+')';
+ const [L,R]=p.ends.map(form),h=p.h,M=h-1,s=p.step,f=p.first;
+ const body=String.raw`
+constexpr long long step=${s},first=${f};constexpr int h=${h};
+const mint inverse_scale=mint(step*(h-1)).inv();
+for(auto q:qs){${bindings}
+ const long long L=${L},R=${R};if(L>R)continue;
+ const long long a=${form(p.a)},b=${form(p.b)};
+ if(!a&&!b)throw runtime_error("reciprocal sum: original denominator contains zero");
+ if(a&&b%a==0){
+  const long long root=-b/a;
+  for(int j=0;j<h;j++){
+   const long long shift=first+j*step;
+   if(L+shift<=root&&root<=R+shift)throw runtime_error("reciprocal sum: original denominator contains zero");
+  }
+ }
+ const long long weight=${form(p.weight)};if(!weight)continue;
+ const long long width=R-L+1,count=min(width,step),distance=max(width,step);
+ const mint offset=static_cast<long long>(__int128(a)*distance%MOD);
+ mint sum=0,total_den=1;
+ for(long long i=0;i<count;i++){
+  mint pref[h],left[h-1];pref[0]=1;
+  for(int j=0;j<h-1;j++){
+   // |L+i+first+j*step| < 10^12+128, so the raw affine value fits __int128.
+   left[j]=static_cast<long long>((__int128(a)*(L+i+first+j*step)+b)%MOD);
+   pref[j+1]=pref[j]*(left[j]+offset);
+  }
+  mint suffix=1,numerator=0;
+  for(int j=h-2;j>=0;j--){numerator+=pref[j]*suffix;suffix*=left[j];}
+  const mint denominator=pref[h-1]*suffix;
+  if(!denominator.v)throw runtime_error("reciprocal sum: retained denominator is zero modulo 998244353");
+  sum=sum*denominator+numerator*total_den;total_den*=denominator;
+ }
+ answer[q.id]=mint(weight)*mint(distance)*inverse_scale*sum/total_den;
+}
+`;
+ return {defs:'',body};
+}
+const reciprocal={ID:RS_ID,match:reciprocalMatch,evalAt:reciprocalEval,cpp:reciprocalCpp};
+root.SigmaPowerProduct={match,evaluate,cpp,telescoping,reciprocal};
 if(typeof module!=='undefined')module.exports=root.SigmaPowerProduct;
 })(typeof globalThis!=='undefined'?globalThis:this);

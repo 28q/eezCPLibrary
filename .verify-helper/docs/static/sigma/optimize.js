@@ -52,6 +52,37 @@ function mpolynomial(ast,domain=new Set(['n'])){
  }return null;
 }
 function polynomial(ast){try{let p=mpolynomial(ast);if(!p||[...p.keys()].some(k=>Object.keys(exponents(k)).some(x=>x!=='n')))return null;let a=[z()];for(let [key,c] of p){let k=exponents(key).n||0;while(a.length<=k)a.push(z());a[k]=a[k].add(c)}return trim(a)}catch{return null}}
+// Endpoint cancellation must not hide a zero denominator in an
+// intermediate term. Certify only a strict sign, never from samples.
+function telescopingSign(a,domain){
+ if(a.type==='neg')return -telescopingSign(a.x,domain);
+ if(a.type==='bin'&&a.op==='*')return telescopingSign(a.left,domain)*telescopingSign(a.right,domain);
+ if(a.type==='bin'&&a.op==='+'){
+  // Preserve definite denominators such as 1+(k-c)^2 without expanding
+  // the square into mixed-sign monomials.
+  for(const [c,p] of [[a.left,a.right],[a.right,a.left]])
+   if(c.type==='num'&&c.value.a>0n&&p.type==='bin'&&p.op==='^'&&p.right.type==='num'&&
+    p.right.value.b===1n&&p.right.value.a>=0n&&p.right.value.a<=1000n&&p.right.value.a%2n===0n)return 1;
+ }
+ try{
+  const p=mpolynomial(a,domain),constant=p?.get('');
+  if(!constant||constant.zero())return 0;
+  const positive=constant.a>0n;
+  return [...p].every(([key,c])=>(c.a>0n)===positive&&
+   Object.entries(exponents(key)).every(([name,power])=>domain.has(name)||power%2===0))?(positive?1:-1):0;
+ }catch{return 0;}
+}
+function noTelescopingPoles(a,domain){
+ if(a.type==='num'||a.type==='var')return true;
+ if(a.type==='neg')return noTelescopingPoles(a.x,domain);
+ if(a.type==='bin')return noTelescopingPoles(a.left,domain)&&noTelescopingPoles(a.right,domain)&&
+  (a.op!=='/'||telescopingSign(a.right,domain)!==0);
+ if(a.name==='sum'||a.name==='prod'){
+  const [body,index,lo,hi]=a.args,inner=new Set(domain);inner.delete(index.name);
+  return noTelescopingPoles(lo,domain)&&noTelescopingPoles(hi,domain)&&noTelescopingPoles(body,inner);
+ }
+ return a.args.every(x=>noTelescopingPoles(x,domain));
+}
 function polynomialAST(p){let a=null;p.forEach((c,k)=>{if(c.zero())return;let term=k===0?num(c):k===1?v('n'):bin('^',v('n'),num(k));if(k&&!c.eq(1))term=bin('*',num(c),term);a=a?bin('+',a,term):term});return a||num(0)}
 function substitute(a,name,b){
  if(a.type==='var')return a.name===name?b:a;
@@ -100,7 +131,8 @@ function simplify(ast,steps=[]){
  let factors=flatten(body),choose=factors.find(f=>f.type==='call'&&f.name==='binomial'&&isn(f.args[0])&&same(f.args[1],k));
  if(choose){let rest=factors.filter(f=>f!==choose),left=q(1),right=q(1),valid=true;for(let f of rest){if(f.type!=='bin'||f.op!=='^'){valid=false;break}let c=constantValue(f.left);if(!c){valid=false;break}if(same(f.right,k))left=left.mul(c);else if(f.right.type==='bin'&&f.right.op==='-'&&isn(f.right.left)&&same(f.right.right,k))right=right.mul(c);else {valid=false;break}}if(valid)b=bin('^',num(left.add(right)),v('n'));}
  if(factors.length===2&&factors.every(f=>f.type==='call'&&f.name==='binomial')){for(let [f,g] of [[factors[0],factors[1]],[factors[1],factors[0]]]){let nk=bin('-',v('n'),k);if(same(f.args[1],k)&&same(g.args[1],nk)&&!free(f.args[0],k.name)&&!free(g.args[0],k.name)){let x=polynomial(f.args[0]),y=polynomial(g.args[0]);if(x&&y&&[...x,...y].every(c=>c.b===1n&&c.a>=0n))b=call('binomial',bin('+',f.args[0],g.args[0]),v('n'))}}}
- if(body.type==='bin'&&body.op==='-'&&same(body.left,substitute(body.right,k.name,bin('+',k,num(1)))))b=bin('-',substitute(body.right,k.name,bin('+',v('n'),num(1))),substitute(body.right,k.name,num(0)));
+ if(body.type==='bin'&&body.op==='-'&&same(body.left,substitute(body.right,k.name,bin('+',k,num(1))))&&
+  noTelescopingPoles(body,new Set(['n',k.name])))b=bin('-',substitute(body.right,k.name,bin('+',v('n'),num(1))),substitute(body.right,k.name,num(0)));
  if(b){b=E.simplify(b);steps.push(format(a)+' → '+format(b)+' （恒等式）');return b}return a;
 }
 
@@ -325,6 +357,6 @@ function analyze(source,options={},boundAst=null){
 }
 function differentialEquation(g,seq,start=0){if(!g)return null;const r=g.order,terms=[],rhs=Array.from({length:r},z);for(let j=0;j<=r;j++){let shifted=pshift(g.p[j],start-j);if(shifted.some(x=>!x.zero()))terms.push((r-j?'x'+(r-j===1?'':'^'+(r-j))+' ':'')+'['+E.polyText(shifted,'θ')+']');for(let t=0;t<j;t++)rhs[r-j+t]=rhs[r-j+t].add(polyEval(g.p[j],start+t-j).mul(seq[t]));}return {formula:'('+terms.join(' + ')+') G(x) = '+E.polyText(rhs,'x'),definition:'θ = x d/dx、G(x)=Σₖ≥₀ a('+start+'+k)x^k',proven:!!g.proven,terms:g.p.map((p,j)=>({xPower:r-j,theta:pshift(p,start-j)})),rhs};}
 function multivariate(ast,variables=['n','m']){try{let p=mpolynomial(ast,new Set(variables));if(!p)return null;return [...p].map(([key,c])=>({powers:{...exponents(key)},coefficient:c}));}catch{return null}}
-const API={complexity,differentialEquation,multivariate,substitute,free,analyze,simplify,polynomial,structure,berlekampMassey,certify,seriesPlan,rationalGF,residue,planFor,MOD:Number(MOD)};
+const API={complexity,differentialEquation,multivariate,substitute,free,noTelescopingPoles,analyze,simplify,polynomial,structure,berlekampMassey,certify,seriesPlan,rationalGF,residue,planFor,MOD:Number(MOD)};
 root.SigmaOptimize=API;E.analyze=analyze;if(typeof module!=='undefined')module.exports=API;
 })(typeof globalThis!=='undefined'?globalThis:this);

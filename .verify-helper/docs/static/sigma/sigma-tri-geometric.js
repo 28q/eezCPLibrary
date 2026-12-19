@@ -33,6 +33,11 @@ function affine(a,names,outer){
  }
  return {c,s,terms:termsByName};
 }
+function fixedBases(a,b){
+ if(a.terms.length||b.terms.length)return null;
+ const A=O.residue(a.c),B=O.residue(b.c);
+ return A>1n&&B?{A,B,AB:A*B%MOD}:null;
+}
 // Recognize W * b^i * a^j on a triangle or a clipped, shifted triangle.
 // b^i may be written inside or outside the inner sum.
 function match(ast){
@@ -60,11 +65,14 @@ function match(ast){
  if(!aForm||!bForm||!shape(weight,false)||E.freeVariables(weight).some(x=>!vars.includes(x)))return null;
  const terms=O.multivariate(weight,vars);
  if(!terms||terms.some(x=>x.coefficient.b%MOD===0n||Object.values(x.powers).reduce((s,k)=>s+k,0)>4))return null;
+ const fixed=fixedBases(aForm,bForm);
  return {
-  id:ID,name:'三角形の二重等比和 → 区間の倍化',
+  id:ID,name:fixed?'三角形の二重等比和 → 固定底の等比和':'三角形の二重等比和 → 区間の倍化',
   cost:'1クエリ O(T + log(U+2)) 回の算術演算、計算用メモリ O(1)。T は端点・底・重みの展開後の項数、U は非空区間での最大添字。',
   condition:'Σ[i=L..R] Σ[j=l..i+c] W·b^i·a^j。端点 L,R,l,c と底 a,b は入力の整数アフィン式。W は入力の有理多項式（総次数≤4、分母は法998244353で可逆）。端点式の値は絶対値10¹²以下。空でない区間の添字は0〜10¹²。空区間は0、0^0=1。',
-  derivation:'最初に i+c≥l を満たす外側の区間だけを残す。共通する長方形と、幅が1ずつ増える残りの三角形を分ける。区間を連結する際に、右側の等比和と三角形和を左の長さだけずらす。a−1 や b−1 で割らない。',
+  derivation:'最初に i+c≥l を満たす外側の区間だけを残す。'+(fixed?
+   '固定底の生成 C++ では内側の等比和を先に計算し、外側を底 b と ab の等比和に分ける。底が1の和は項数に等しく、べき乗には共通の表を使う。':
+   '共通する長方形と幅が1ずつ増える三角形を分け、区間を連結して右側の和を左の長さだけずらす。a−1 や b−1 で割らない。'),
   definition:'G_a(t)=Σ[0≤j<t] a^j、T(t)=Σ[0≤i<t] b^i G_a(i)。T(x+y)=T(x)+b^x G_a(x)G_b(y)+(ab)^x T(y)。',
   proven:true,lower,upper,innerLower,shift:innerUpper,aForm,bForm,terms
  };
@@ -122,11 +130,44 @@ function evaluate(p,env){
 function cpp(p,{field,lit}){
  const form=f=>'__int128('+f.c+'LL)'+f.terms.map(([name,k])=>'+__int128('+k+'LL)*query.'+field(name)).join('');
  const poly=p.terms.map(({coefficient,powers})=>'mint('+lit(coefficient)+')'+Object.entries(powers).map(([x,k])=>'*mint(query.'+field(x)+').pow('+k+')').join('')).join('+')||'mint(0)';
- const defs=String.raw`
+ const bound=String.raw`
 long long sigma_tri_bound(__int128 x) {
  if(x < -1000000000000LL || x > 1000000000000LL) throw runtime_error("triangular geometric bound exceeds 10^12");
  return static_cast<long long>(x);
 }
+`;
+ const fixed=fixedBases(p.aForm,p.bForm);
+ let defs=bound;
+ if(fixed){
+  const {A,B,AB}=fixed;
+  const inv=x=>String(O.residue(q(1).div(x)));
+  const geom=(v,table)=>v===1n?'mint(n)':'('+table+'(n)-mint(1))*mint('+inv(v-1n)+')';
+  defs+=String.raw`
+struct SigmaTriPower {
+ int window[10][16]{};
+ constexpr explicit SigmaTriPower(int a){
+  for(int i=0;i<10;++i){
+   window[i][0]=1;
+   for(int j=1;j<16;++j)window[i][j]=int(1LL*window[i][j-1]*a%MOD);
+   a=int(1LL*window[i][15]*a%MOD);
+  }
+ }
+ mint operator()(long long n)const{
+  // All exponents are nonnegative and at most 10^12+1 < 2^40.
+  uint64_t r=1;
+  for(int i=0;n;n>>=4,++i)if(n&15)r=r*window[i][n&15]%MOD;
+  mint value;value.v=int(r);return value;
+ }
+};
+mint sigma_tri_fixed(long long L,long long R,long long l,long long c){
+ static constexpr SigmaTriPower a(${A}),b(${B}),ab(${AB});
+ const long long n=R-L+1;
+ const mint gb=${geom(B,'b')},gab=${geom(AB,'ab')};
+ // Sum the inner progression first, then sum bases b and ab.
+ return ${B===1n?'mint(1)':'b(L)'}*(a(L+c+1)*gab-a(l)*gb)*mint(${inv(A-1n)});
+}
+`;
+ }else defs+=String.raw`
 pair<mint,mint> sigma_tri_geometric(mint a,long long n) {
  if(n<=8){
   mint power=1,sum=0;
@@ -175,8 +216,8 @@ for(const auto& query:qs){
  L=max(L,l-c);
  if(L>R)continue;
  if(l<0||R+c>1000000000000LL)throw runtime_error("nonempty inner interval requires indices in [0,10^12]");
- const mint a=static_cast<long long>((${form(p.aForm)})%MOD),b=static_cast<long long>((${form(p.bForm)})%MOD);
- answer[query.id]=(${poly})*sigma_tri_value(a,b,L,R,l,c);
+ ${fixed?'':'const mint a=static_cast<long long>(('+form(p.aForm)+')%MOD),b=static_cast<long long>(('+form(p.bForm)+')%MOD);'}
+ answer[query.id]=(${poly})*${fixed?'sigma_tri_fixed(L,R,l,c)':'sigma_tri_value(a,b,L,R,l,c)'};
 }
 `;
  return {defs,body};

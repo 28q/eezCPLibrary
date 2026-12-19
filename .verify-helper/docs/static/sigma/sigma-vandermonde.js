@@ -251,5 +251,186 @@ for(auto q:qs){
  return {defs:chooseDefs,body};
 }
 const reverse={ID:REVERSE_ID,match:reverseMatch,evalAt:reverseEval,cpp:reverseCpp};
-const api={ID,match,evalAt,cpp,reverse};root.SigmaVandermonde=api;if(typeof module!=='undefined')module.exports=api;
+// A partial fixed-top Vandermonde sum is not a full Vandermonde identity.
+// Lucas separates a large input into high/low digits, with one borrow in K−j.
+const PARTIAL_ID='two-population-selection-range';
+function partialMatch(ast){
+ if(!is(ast,'sum')||ast.args.length!==4)return null;
+ const [body,k,lower,upper]=ast.args;
+ if(k.type!=='var'||keyBad(k.name)||body.type!=='bin'||body.op!=='*'||
+    !is(body.left,'binomial')||!is(body.right,'binomial'))return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||vars.some(keyBad))return null;
+ const form=a=>{
+  if(!reverseInt(a)||O.free(a,k.name))return null;
+  const p=O.multivariate(a,vars);
+  return p&&!p.some(t=>t.coefficient.b!==1n||t.coefficient.a < -LIMIT||t.coefficient.a > LIMIT||
+   Object.values(t.powers).reduce((a,b)=>a+b,0)>1)?p:null;
+ };
+ const left=same(body.left.args[1],k)?body.left:body.right,right=left===body.left?body.right:body.left;
+ const neg=right.args[1];
+ if(!same(left.args[1],k)||neg.type!=='bin'||neg.op!=='-'||!same(neg.right,k))return null;
+ const A=left.args[0],B=right.args[0],K=neg.left;
+ const floor=[num(0),bin('-',K,B)],ceil=[A,K];
+ // The existing kernel intersects [L,R] with the nonzero support anyway.
+ // Recover a single affine L or R only from a same-direction explicit clip
+ // by the proven support endpoints; retain that original bound's checks.
+ function unclip(x,op,allowed,wrongSide){
+  if(!is(x,op))return x;
+  const seen=new Set(),todo=[x];let bound=null;
+  while(todo.length){
+   const a=todo.pop();
+   if(is(a,op)){
+    if(a.args.length!==2)return null;
+    todo.push(...a.args);continue;
+   }
+   const index=allowed.findIndex(t=>same(a,t));
+   if(index>=0){
+    if(seen.has(index))return null;
+    seen.add(index);
+   }else{
+    if(bound||wrongSide.some(t=>same(a,t)))return null;
+    bound=a;
+   }
+  }
+  return seen.size?bound:null;
+ }
+ const L=unclip(lower,'max',floor,ceil),R=unclip(upper,'min',ceil,floor);
+ if(!L||!R)return null;
+ // Leave established whole-support expressions to the existing rewrites.
+ if((integer(L,0)||same(L,floor[1]))&&(same(R,A)||same(R,K)))return null;
+ const bounds=[L,R,A,B,K].map(form);
+ if(bounds.some(p=>!p))return null;
+ return {id:PARTIAL_ID,bounds,proven:true,
+  name:'2グループの選び方・個数範囲つき → Lucas 分解と隣接項比',
+  cost:'1クエリ O(T+J+W) 回の法演算（固定法）。T は入力一次式の評価量、J は高位桁の走査長、W は低位桁と二項係数の積の長さ。低位桁は区間を直接足すか、全和から短い外側を引く。高位桁は1002以下、追加メモリ O(1)（入力上限固定）。',
+  condition:'0≤A,B,K≤10¹²、L,R の絶対値は10¹²以下の整数一次式。空区間は0。C++ は法998244353、1呼び出しにつき積・走査の約400万ステップまで。画面の厳密値は走査4096項・二項係数の短い辺1024・結果4万bitまで。',
+  definition:'大きさ A,B の2グループから合計 K 個を選び、第1グループから選ぶ個数が [L,R] に入る方法の数を求める。',
+  derivation:'選ぶ個数 j と K−j の法 p での桁を分ける。K−j で借りる場合と借りない場合を分けると、同じ高位桁ブロックに低位の区間和を共有できる。低位区間の係数は隣接比を共通分母のまま更新する。'};
+}
+function partialEval(p,env){
+ const read=terms=>{
+  const x=terms.reduce((acc,t)=>acc+t.coefficient.a*Object.keys(t.powers).reduce((v,k)=>v*BigInt(env[k]),1n),0n);
+  if(x < -LIMIT||x>LIMIT)throw Error('選択個数と区間端点の絶対値は10¹²以下です');
+  return x;
+ };
+ let [l,r]=p.bounds.slice(0,2).map(read);
+ if(l>r)return q(0);
+ const [a,b,k]=p.bounds.slice(2).map(read);
+ if(a<0n||b<0n||k<0n)throw Error('A,B,K は非負整数が必要です');
+ const max=(x,y)=>x>y?x:y,min=(x,y)=>x<y?x:y;
+ const low=max(0n,k-b),high=min(a,k);
+ l=max(l,low);r=min(r,high);
+ if(l>r)return q(0);
+ const fail=()=>Object.assign(new RangeError('厳密値の検算上限（走査4096項、二項係数の短い辺1024、4万bit）です。生成C++の計算法を参照してください。'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});
+ const cap=x=>{if(x.toString(2).length>40000)throw fail();return x;};
+ const side=(n,k)=>min(k,n-k);
+ function choose(n,k){
+  const t=side(n,k);if(t>1024n)throw fail();
+  let v=1n;for(let j=1n;j<=t;j++)v=v*(n-t+j)/j;
+  return cap(v);
+ }
+ const scanCost=(l,r)=>l>r?0n:r-l+1n>4096n||side(a,l)>1024n||side(b,k-l)>1024n?LIMIT:
+  r-l+1n+side(a,l)+side(b,k-l);
+ const totalCost=side(a+b,k);
+ const direct=scanCost(l,r),outside=totalCost+scanCost(low,l-1n)+scanCost(r+1n,high);
+ function scan(l,r){
+  if(l>r)return 0n;
+  let v=cap(choose(a,l)*choose(b,k-l)),sum=v;
+  for(let i=l;i<r;i++){
+   v=cap(v*(a-i)*(k-i)/((i+1n)*(b-k+i+1n)));
+   sum+=v;
+  }
+  return cap(sum);
+ }
+ if(l===low&&r===high)return q(choose(a+b,k));
+ if(totalCost<=1024n&&outside<direct&&l-low+high-r<=4096n)
+  return q(cap(choose(a+b,k)-scan(low,l-1n)-scan(r+1n,high)));
+ if(direct>=LIMIT)throw fail();
+ return q(scan(l,r));
+}
+const partialDefs=chooseDefs+String.raw`
+void hfd_spend(long long steps,long long& left){
+ if(steps>left)throw runtime_error("two-population selection exceeds 4000000 steps");
+ left-=steps;
+}
+long long hfd_cost(long long a,long long b,long long k,long long l,long long r){
+ return l>r?0:r-l+1+vdm_cost(a,l)+vdm_cost(b,k-l);
+}
+mint hfd_stream(long long a,long long b,long long k,long long l,long long r,long long& left){
+ if(l>r)return 0;
+ hfd_spend(r-l+1,left);
+ const mint initial=vdm_sparse_choose(a,l,left)*vdm_sparse_choose(b,k-l,left);
+ if(l==r)return initial;
+ // Inside the low-digit support, both denominator factors lie in [1,MOD-1].
+ // p_i/q_i is the current term divided by the initial term. Sum over one
+ // common denominator q_i, so there is no per-step inversion.
+ mint term=1,den=1,sum=1;
+ for(long long j=l;j<r;j++){
+  const mint up=mint(a-j)*mint(k-j),down=mint(j+1)*mint(b-k+j+1);
+  term*=up;den*=down;sum=sum*down+term;
+ }
+ return initial*sum/den;
+}
+mint hfd_low(long long a,long long b,long long k,long long l,long long r,long long& left){
+ const long long low=max(0LL,k-b),high=min(a,k);
+ l=max(l,low);r=min(r,high);
+ if(l>r)return 0;
+ if(l==low&&r==high)return vdm_sparse_choose(a+b,k,left);
+ const long long whole=vdm_cost(a+b,k);
+ const long long tail=whole+hfd_cost(a,b,k,low,l-1)+hfd_cost(a,b,k,r+1,high);
+ if(tail<hfd_cost(a,b,k,l,r)){
+  const mint all=vdm_sparse_choose(a+b,k,left);
+  const mint before=hfd_stream(a,b,k,low,l-1,left),after=hfd_stream(a,b,k,r+1,high,left);
+  return all-before-after;
+ }
+ return hfd_stream(a,b,k,l,r,left);
+}
+mint hfd_high(long long a,long long b,long long k,long long l,long long r,Comb& comb,long long& left){
+ l=max({0LL,l,k-b});r=min({a,r,k});
+ if(l>r)return 0;
+ hfd_spend(r-l+1,left);
+ mint sum=0;
+ for(long long j=l;j<=r;j++)sum+=comb.choose(a,j)*comb.choose(b,k-j);
+ return sum;
+}
+mint hfd_choose_range(long long a,long long b,long long k,long long l,long long r,Comb& comb,long long& left){
+ const long long low=max(0LL,k-b),high=min(a,k);
+ l=max(l,low);r=min(r,high);
+ if(l>r)return 0;
+ if(l==low&&r==high)return vdm_sparse_choose(a+b,k,left);
+ const long long a0=a%MOD,b0=b%MOD,k0=k%MOD,a1=a/MOD,b1=b/MOD,k1=k/MOD;
+ const long long L=l/MOD,R=r/MOD,x=l%MOD,y=r%MOD;
+ mint out=0;
+ const auto block=[&](long long from,long long to,long long l0,long long r0){
+  if(from>to)return;
+  for(int c=0;c<2;c++){
+   const long long m=k0+c*static_cast<long long>(MOD);
+   if(max({l0,0LL,m-b0})>min({r0,a0,m}))continue;
+   const mint high=hfd_high(a1,b1,k1-c,from,to,comb,left);
+   if(high.v)out+=high*hfd_low(a0,b0,m,l0,r0,left);
+  }
+ };
+ if(L==R)block(L,L,x,y);
+ else{block(L,L,x,MOD-1);block(L+1,R-1,0,MOD-1);block(R,R,0,y);}
+ return out;
+}
+`;
+function partialCpp(p,{field,bindings}){
+ const form=terms=>'checked_signed('+(
+  terms.map(t=>'__int128('+t.coefficient.a+'LL)'+Object.keys(t.powers).map(k=>'*'+field(k)).join('')).join('+')||'0')+')';
+ const [L,R,A,B,K]=p.bounds.map(form);
+ const body=String.raw`
+Comb comb;long long left=4000000;
+for(auto q:qs){${bindings}
+ const long long l=${L},r=${R};if(l>r)continue;
+ const long long a=${A},b=${B},k=${K};
+ if(a<0||b<0||k<0)throw runtime_error("two-population selection requires nonnegative A,B,K");
+ answer[q.id]=hfd_choose_range(a,b,k,l,r,comb,left);
+}
+`;
+ return {defs:partialDefs,body};
+}
+const partial={ID:PARTIAL_ID,match:partialMatch,evalAt:partialEval,cpp:partialCpp};
+const api={ID,match,evalAt,cpp,reverse,partial};root.SigmaVandermonde=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
