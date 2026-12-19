@@ -280,6 +280,51 @@ function nextDistinguishingPoint(kind,models,points){
  }
  return first===Infinity?null:answer(first);
 }
+function piecewiseValue(plan,n){
+ return E.polyEval(n<plan.threshold?plan.left:plan.right,n);
+}
+function tryPiecewise(points,holdout,degreeCap,maxUnknowns,maxAttempts){
+ const d=Math.min(4,Math.floor(degreeCap)),need=d+3,cut=points.length-holdout;
+ if(d<1||points.length>256||cut<2*need+2)return null;
+ // These four or more rows are fixed by sorted index positions. Neither
+ // endpoint interpolation, priority checks, nor threshold selection sees
+ // y at these positions. Indices 1 and 3 are necessarily on the left of
+ // any candidate with enough left training observations.
+ const holdoutRows=[1,3,...Array.from({length:holdout},(_,i)=>cut+i)];
+ const train=points.slice(0,cut).filter((_,i)=>i!==1&&i!==3);
+ const a=train.slice(0,d+1),b=train.slice(-d-1);
+ const left=polynomial(a,a.length,d),right=polynomial(b,b.length,d);
+ if(!left||!right||left.length+right.length+1>maxUnknowns||(left.length===1&&right.length===1))return null;
+ // With a(n)=L(n) for n<t and a(n)=R(n) for n>=t, each left mismatch
+ // imposes t<=n and each right mismatch imposes t>n. Intersect all
+ // constraints; do not use sample-count restrictions to fake uniqueness.
+ let lo=-Infinity,hi=Infinity;
+ for(const pt of train){
+  if(!E.polyEval(left,pt.n).eq(pt.value))hi=Math.min(hi,pt.n);
+  if(!E.polyEval(right,pt.n).eq(pt.value))lo=Math.max(lo,pt.n+1);
+ }
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||lo<=train[need-1].n||hi>train.at(-need).n)return null;
+ // If an older model is already supported, leave its pipeline unchanged.
+ // This check also uses only the (smaller) piecewise training set.
+ const ordinary=polynomial(train,train.length,Math.min(32,degreeCap));
+ if((ordinary&&train.length>=ordinary.length+2)||
+    proposeQuasi(train,degreeCap,maxUnknowns,holdout))return null;
+ const periodic=proposeEventual(train,holdout,maxUnknowns);
+ if(periodic.plan||periodic.ambiguous||proposeRatio(train,degreeCap,maxUnknowns,maxAttempts).plan)return null;
+ const interval=[lo,hi],base={interval,holdoutRows,train:train.length};
+ // Distinct adjacent choices can only differ on [lo,hi). If a nonzero
+ // degree-d difference vanishes at d+1 points it would be identically 0.
+ for(let n=lo;n<hi&&n<=lo+d;++n){
+  if(!E.polyEval(left,n).eq(E.polyEval(right,n)))
+   return {...base,plan:null,reason:'piecewise-ambiguous',witness:n};
+ }
+ const plan={kind:'piecewise-polynomial',start:points[0].n,threshold:lo,interval,left,right,proven:false,
+  method:'切替前後の多項式を推測 → 2つの Horner 法から選択',
+  nthComplexity:'O(d+1)（d は両側の次数の最大）',prefixComplexity:'O((N−START+1)(d+1))',modulus:998244353};
+ if(!holdoutRows.every(i=>piecewiseValue(plan,points[i].n).eq(points[i].value)))
+  return {...base,plan:null,reason:'piecewise-holdout'};
+ return {...base,plan,reason:'holdout-match'};
+}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
@@ -289,6 +334,23 @@ function analyze(text,options={}){
  }
  const points=parse(text,options.sampleFormat||'pairs',Number(options.sampleStart)||0),seq=points.map(p=>p.value),start=points[0].n,count=seq.length,holdout=Math.min(8,Math.max(2,Math.floor(count/4))),train=count-holdout,consecutive=points.every((p,i)=>p.n===start+i);
  const orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree))),maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96));
+ const piece=options.exactSearch?null:tryPiecewise(points,holdout,degreeCap,maxUnknowns,maxAttempts);
+ if(piece){
+  const {plan,interval:[lo,hi]}=piece;
+  const notice=plan?(lo===hi?'切替添字 n = '+lo+' の候補。':'切替添字 '+lo+'〜'+hi+' は予測が同じで、位置は一意ではありません。')+
+    '両側の未使用の検算点で一致しました。未証明の候補です。':
+   piece.reason==='piecewise-ambiguous'?'訓練点に合う切替添字 '+lo+'〜'+hi+' で予測が分かれます。n = '+piece.witness+' の実測値を追加してください。C++ は生成しません。':
+   '訓練点から選んだ区分多項式が、独立した検算点で一致しませんでした。切替位置や手法を変えて再試行しません。';
+  const predictions=plan?Array.from({length:5},(_,i)=>{
+   const n=points.at(-1).n+i+1;return {n,value:piecewiseValue(plan,n)};
+  }):[];
+  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
+   simple:null,steps:[],g:null,gf:null,fast:plan,polynomial:null,predictions,differential:null,
+   structure:{type:'切替1回の区分多項式の推測',reason:piece.train+'件の推定点と、左2件・右'+holdout+'件の独立した検算用データ。'},
+   search:{maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts:0,train:piece.train,holdout:piece.holdoutRows.length,
+    holdoutRows:piece.holdoutRows,changeInterval:piece.interval,sampleReason:piece.reason,
+    sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice:notice};
+ }
  const training=points.slice(0,train),test=points.slice(train);
  const polynomialFit=options.exactSearch?null:polynomial(training,train,Math.min(32,degreeCap));
  // Do not prioritize an exact-fit interpolant without redundant evidence
@@ -393,11 +455,11 @@ function candidateEvaluator(result,arithmetic='exact'){
  const plan=result.fast;
  if(!plan){
   const search=result.search;
-  if(search?.disambiguation||search?.exponentialReason==='ambiguous'||search?.sampleReason==='periodic-ambiguous')
+  if(search?.disambiguation||search?.exponentialReason==='ambiguous'||['periodic-ambiguous','piecewise-ambiguous'].includes(search?.sampleReason))
    throw evaluationError('ambiguous','独立検算に進める候補を一つに絞れません。');
   throw evaluationError('no-candidate','独立検算に一致した候補がありません。');
  }
- if(!['polynomial','quasipolynomial','eventual-periodic','rational-values'].includes(plan.kind))
+ if(!['polynomial','quasipolynomial','eventual-periodic','rational-values','piecewise-polynomial'].includes(plan.kind))
   throw evaluationError('unsupported-model','この候補は、ブラウザーでの任意添字の直接評価に対応していません。');
  const start=BigInt(plan.start||0),field=arithmetic==='modular',mod=evaluationMod;
  function coefficient(x){
@@ -411,6 +473,9 @@ function candidateEvaluator(result,arithmetic='exact'){
  }else if(plan.kind==='quasipolynomial'){
   const p=plan.branches.map(row=>row.map(coefficient)),period=BigInt(plan.period);
   point=n=>horner(p[Number(n%period)],n);
+ }else if(plan.kind==='piecewise-polynomial'){
+  const left=plan.left.map(coefficient),right=plan.right.map(coefficient),threshold=BigInt(plan.threshold);
+  point=n=>horner(n<threshold?left:right,n);
  }else if(plan.kind==='eventual-periodic'){
   const seeds=plan.seeds.map(coefficient),tail=plan.tail.map(coefficient),begin=BigInt(plan.begin),period=BigInt(plan.period);
   point=n=>n<begin?seeds[Number(n-start)]:tail[Number((n-begin)%period)];

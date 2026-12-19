@@ -86,6 +86,8 @@ for(const name of ['rising','falling'])
  builtin(name,2,'int k=ix(y,0,256);Q r(1);for(int i=0;i<k;i++)r=r*(x'+(name==='rising'?'+':'-')+'Q(i));return r;',['ix']);
 builtin('binomial',2,'return Q(choose(ix(x,-512,512),ix(y,-512,512)),1);',['ix','choose']);
 builtin('catalan',1,'int n=ix(x,0,256);return Q(choose(2*n,n)/(n+1),1);',['ix','choose']);
+builtin('franel',1,`int n=ix(x,0,1024);if(n==0)return Q(1);Z before=1,now=2;
+for(long long k=1;k<n;++k){Z next=((7*k*(k+1)+2)*now+8*k*k*before)/((k+1)*(k+1));before=now;now=next;}return Q(now,1);`,['ix']);
 builtin('factorial',1,'return Q(fact(ix(x,0,256)),1);',['ix','fact']);
 builtin('doublefactorial',1,'Z r=1;for(int i=ix(x,-1,256);i>0;i-=2)r*=i;return Q(r,1);',['ix']);
 builtin('lah',2,'int n=ix(x,0,256),k=ix(y,-256,256);if(n==0)return Q(k==0);if(k<=0||k>n)return Q(0);return Q(choose(n-1,k-1)*fact(n)/fact(k),1);',['ix','fact','choose']);

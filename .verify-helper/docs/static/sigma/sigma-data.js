@@ -277,6 +277,10 @@ function guideSamples(result,{format='pairs'}={}){
   details=missing?'この範囲で未入力の添字：'+missing+'件。最初の未入力は n = '+(beforeGap+1)+'。':'この範囲の添字はすべて入力されています。';
   if(fit)return {title,coverage,details,notes:['入力にない添字での一致は保証されません。'],showChecks:false};
   switch(search.sampleReason){
+   case 'piecewise-holdout':
+    notes.push('切替前の2点と末尾側の未使用点を検算に取りました。検算用の行の添字と値を確認してください。');showChecks=true;break;
+   case 'piecewise-ambiguous':
+    notes.push('切替位置の候補によって予測が異なるため、1つを選んでC++を出力することはしません。');break;
    case 'polynomial-holdout':
     notes.push('推定用の点に合う多項式が、末尾の検算用の点とは一致しませんでした。値の転記を確認してください。');showChecks=true;break;
    case 'quasipolynomial-holdout':

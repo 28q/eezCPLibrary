@@ -261,6 +261,10 @@ mint sigma_signed_affine_floor_sum(long long lo,long long hi,long long a,long lo
  }
  if(p.id==='separable'){const a=seq(p.left),b=seq(p.right);body=maxcoord+'check_prefix(U);check_prefix(V);Poly left='+a('int(U)')+',right='+b('int(V)')+';for(int i=1;i<=U;i++)left[i]+=left[i-1];for(int j=1;j<=V;j++)right[j]+=right[j-1];for(auto q:qs)answer[q.id]=left[q.n]*right[q.m];';}
  if(p.id==='prefix2d'){aliases={...mapping,i:'i',j:'j'};body=maxcoord+'if((__int128(U)+2)*(V+2)>4000000)throw runtime_error("2D table exceeds 4000000 cells");Comb comb;int stride=int(V)+2;Poly pref((U+2)*stride);for(int i=0;i<=U;i++)for(int j=0;j<=V;j++)pref[(i+1)*stride+j+1]='+expr(p.cell)+'+pref[i*stride+j+1]+pref[(i+1)*stride+j]-pref[i*stride+j];for(auto q:qs)answer[q.id]=pref[(q.n+1)*stride+q.m+1];';}
+ if(p.id==='adaptive-rational-query'){
+  const RQ=root.SigmaRationalQuery||(typeof require!=='undefined'?require('./sigma-rational-query.js'):null);
+  const generated=RQ.cpp(p,{field});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='sequence-expression'){
   let pre='',serial=0,lookups=new Set();function emit(node){if(node.kind==='direct')return expr(node.ast);if(node.kind==='constant')return 'mint('+lit(node.value)+')';if(node.kind==='neg')return '(-'+emit(node.child)+')';if(node.kind==='combine')return '('+emit(node.left)+node.op+emit(node.right)+')';let name='cached_'+serial++,make=seq(node.sequence),limit='maximum_'+mapping[node.variable];lookups.add(mapping[node.variable]);pre+='Poly '+name+'='+make('int('+limit+')')+';';return name+'[q.'+mapping[node.variable]+']';}
   let expression=emit(p.expression);body=[...lookups].map(f=>'long long maximum_'+f+'=0;for(auto q:qs)maximum_'+f+'=max(maximum_'+f+',q.'+f+');check_prefix(maximum_'+f+');').join('')+pre+(/\bcomb\b/.test(expression)?'Comb comb;':'')+'for(auto q:qs){'+bindings+'answer[q.id]='+expression+';}';
