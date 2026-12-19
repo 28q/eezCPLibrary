@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma10';
+const BUILD='20261220-sigma11';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -170,7 +170,9 @@ function render(){if(result.mode==='queries'){renderQueries();return;}
  $('results').removeAttribute('data-samples-nd');$('sample-nd-overview').hidden=true;
  if(returnToSequenceSamples)tab('overview');
  $('value-columns').innerHTML='<th scope="col">n</th><th scope="col">a(n) · 厳密値</th><th scope="col">用途</th>';
- $('query-results').hidden=true;const isData=result.mode==='samples';$('sample-summary').hidden=!isData;$('identity-badge').className='badge '+(isData?'amber':'green');$('identity-title').textContent=isData?'データに一致する多項式候補':'式の簡約';if(isData){$('sample-notice').textContent=result.sampleNotice;$('sample-predictions').textContent=result.predictions.length?'次の値の予測（未証明）: '+result.predictions.map(p=>'a('+p.n+')'+(p.value===null?' は未定義（分母 0）':' = '+p.value)).join('、'):'';}let {simple,steps,seq,g,gf,start,count}=result;$('results').hidden=false;$('terms-badge').textContent=count;$('simplified').innerHTML=simple?math(simple):'—';$('identity-badge').textContent=steps.length?'恒等式で変形':'入力の定義';$('identity-note').textContent=steps.length?'n ≥ 0 の整数で成り立つ、登録済みの変形規則を適用しました。':'登録済みの簡約規則では、これ以上変形できませんでした。';if(isData){$('identity-badge').textContent=simple?'推測・未証明':'未検出';$('identity-note').textContent=result.sampleNotice;}$('steps').hidden=!steps.length;$('step-list').innerHTML=steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('');
+ $('query-results').hidden=true;const isData=result.mode==='samples';const heldRows=isData&&Array.isArray(result.search.holdoutRows)?new Set(result.search.holdoutRows):null;
+ const held=i=>isData?(heldRows?heldRows.has(i):i>=result.search.train):(result.g&&i>=result.g.train);
+ $('sample-summary').hidden=!isData;$('identity-badge').className='badge '+(isData?'amber':'green');$('identity-title').textContent=isData?'データに一致する多項式候補':'式の簡約';if(isData){$('sample-notice').textContent=result.sampleNotice;$('sample-predictions').textContent=result.predictions.length?'次の値の予測（未証明）: '+result.predictions.map(p=>'a('+p.n+')'+(p.value===null?' は未定義（分母 0）':' = '+p.value)).join('、'):'';}let {simple,steps,seq,g,gf,start,count}=result;$('results').hidden=false;$('terms-badge').textContent=count;$('simplified').innerHTML=simple?math(simple):'—';$('identity-badge').textContent=steps.length?'恒等式で変形':'入力の定義';$('identity-note').textContent=steps.length?'n ≥ 0 の整数で成り立つ、登録済みの変形規則を適用しました。':'登録済みの簡約規則では、これ以上変形できませんでした。';if(isData){$('identity-badge').textContent=simple?'推測・未証明':'未検出';$('identity-note').textContent=result.sampleNotice;}$('steps').hidden=!steps.length;$('step-list').innerHTML=steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('');
  if(isData&&result.fast?.kind==='quasipolynomial'){
   const plan=result.fast;
   $('identity-title').textContent='剰余別の多項式候補：周期 '+plan.period;
@@ -206,9 +208,18 @@ function render(){if(result.mode==='queries'){renderQueries();return;}
    '('+coefficient+') · ('+base+')^('+offset+')'));
   $('simplified').textContent='a(n) = '+text.join(' + ');
  }
+ if(isData&&result.fast?.kind==='piecewise-polynomial'){
+  const plan=result.fast;
+  $('identity-title').textContent='切替1回の区分多項式候補';
+  $('identity-badge').textContent='推測・未証明';
+  const rows=['n < '+plan.threshold+'：'+E.polyText(plan.left),'n ≥ '+plan.threshold+'：'+E.polyText(plan.right)].map(line=>{
+   const row=document.createElement('div');row.textContent=line;return row;
+  });
+  $('simplified').replaceChildren(...rows);
+ }
  $('gf-formula').textContent=gf?gf.formula:'—';$('gf-badge').textContent=gf?(gf.proven?'既知の '+(gf.kind.includes('指数')?'EGF':'OGF'):'推測・未証明'):'未検出';$('gf-note').textContent=isData&&gf?'入力データから得た未証明の候補。G(x)=Σ a('+(result.fast.kind==='polynomial'?0:start)+'+k)x^k。':gf?(gf.kind+' · '+(gf.proven?'定義・既知の公式から取得。':gf.algebraic?'G(x)=Σ a(n)xⁿ。最後の8係数で独立検算。枝は初期係数で選択。':'定数係数の漸化式候補から構成。')):(start!==0?'母関数を調べるには開始 n を 0 にしてください。':'登録公式・有理型候補では検出できませんでした。存在しないことを意味しません。');
  $('recurrence').textContent=g?E.recurrenceText(g):'探索範囲内に、検算を通過する候補はありません。';$('rec-badge').textContent=g?(g.proven?'記号的検証済み':'推測・未証明'):'未検出';$('rec-note').textContent=g?'階数 '+g.order+' · 係数の次数 '+g.degree+' · '+g.train+' 項から推測 / 未使用の '+g.holdout+' 項で一致。'+g.method+(g.primes?'（'+g.primes.length+'素数、未知係数'+g.unknowns+'）':'')+'。'+(g.proven?g.certificate:'有限個の一致は証明ではありません。'):'階数 ≤ '+result.search.maxOrder+'、次数 ≤ '+result.search.maxDegree+'、未知係数 ≤ '+result.search.maxUnknowns+'、探索した候補 '+result.search.attempts+'。指定範囲の必要項数の目安は '+result.search.sampleRequirement+' 項です。見つからないことは不存在の証明ではありません。';
- $('differential-panel').hidden=!result.differential;if(result.differential){$('differential-formula').textContent=result.differential.formula;$('differential-definition').textContent=result.differential.definition;$('differential-status').textContent=result.differential.proven?'PROVEN — 証明済み漸化式から形式的に導出':'GUESSED — 未証明の漸化式候補に依存します';}$('sequence-label').textContent='n = '+start+' … '+(isData?result.samplePoints[Math.min(7,seq.length-1)].n:start+Math.min(7,seq.length-1));$('sequence').innerHTML=seq.slice(0,8).map((x,i)=>'<div><small>n = '+(isData?result.samplePoints[i].n:start+i)+'</small><b title="'+x+'">'+x+'</b></div>').join('');$('value-rows').innerHTML=seq.map((x,i)=>'<tr class="'+((g||isData)&&i>=(isData?result.search.train:g.train)?'holdout':'')+'"><td>'+(isData?result.samplePoints[i].n:start+i)+'</td><td>'+x+'</td><td>'+(isData?(i<result.search.train?'入力値・推定用':result.fast?'入力値・検算一致':'入力値・検算用'):g?(i<g.train?'係数の推定':'独立検算 ✓'):'厳密評価')+'</td></tr>').join('');document.querySelector('#code-mode option[value="direct"]').disabled=isData;document.querySelector('#code-mode option[value="recurrence"]').disabled=!g;if(isData&&$('code-mode').value==='direct')$('code-mode').value='fast-nth';if(isData&&!g)$('rec-note').textContent=result.polynomial?'多項式候補を検出しました。 '+result.search.train+'件で決定し、残り'+result.search.holdout+'件で検算しています。':result.sampleNotice;if(!g&&$('code-mode').value==='recurrence')$('code-mode').value='fast-nth';$('structure-note').textContent=result.structure.type+'：'+result.structure.reason;$('algorithm-note').textContent=result.fast?result.fast.method+' ／ '+(result.fast.proven?'恒等式・記号的検証に基づく':'推測に基づく・未証明'):'対応する高速計算法は未検出です。項数・探索上限の変更や厳密値モードを利用してください。';$('complexity-note').textContent=result.fast?'第N項: '+result.fast.nthComplexity+' ／ 列: '+result.fast.prefixComplexity+'。M(t)=O(t log t)。':'';renderCode();}
+ $('differential-panel').hidden=!result.differential;if(result.differential){$('differential-formula').textContent=result.differential.formula;$('differential-definition').textContent=result.differential.definition;$('differential-status').textContent=result.differential.proven?'PROVEN — 証明済み漸化式から形式的に導出':'GUESSED — 未証明の漸化式候補に依存します';}$('sequence-label').textContent='n = '+start+' … '+(isData?result.samplePoints[Math.min(7,seq.length-1)].n:start+Math.min(7,seq.length-1));$('sequence').innerHTML=seq.slice(0,8).map((x,i)=>'<div><small>n = '+(isData?result.samplePoints[i].n:start+i)+'</small><b title="'+x+'">'+x+'</b></div>').join('');$('value-rows').innerHTML=seq.map((x,i)=>'<tr class="'+(held(i)?'holdout':'')+'"><td>'+(isData?result.samplePoints[i].n:start+i)+'</td><td>'+x+'</td><td>'+(isData?(!held(i)?'入力値・推定用':result.fast?'入力値・検算一致':'入力値・検算用'):g?(i<g.train?'係数の推定':'独立検算 ✓'):'厳密評価')+'</td></tr>').join('');document.querySelector('#code-mode option[value="direct"]').disabled=isData;document.querySelector('#code-mode option[value="recurrence"]').disabled=!g;if(isData&&$('code-mode').value==='direct')$('code-mode').value='fast-nth';if(isData&&!g)$('rec-note').textContent=result.polynomial?'多項式候補を検出しました。 '+result.search.train+'件で決定し、残り'+result.search.holdout+'件で検算しています。':result.sampleNotice;if(!g&&$('code-mode').value==='recurrence')$('code-mode').value='fast-nth';$('structure-note').textContent=result.structure.type+'：'+result.structure.reason;$('algorithm-note').textContent=result.fast?result.fast.method+' ／ '+(result.fast.proven?'恒等式・記号的検証に基づく':'推測に基づく・未証明'):'対応する高速計算法は未検出です。項数・探索上限の変更や厳密値モードを利用してください。';$('complexity-note').textContent=result.fast?'第N項: '+result.fast.nthComplexity+' ／ 列: '+result.fast.prefixComplexity+'。M(t)=O(t log t)。':'';renderCode();}
 function renderSampleND(){
  const r=result,names=r.variables,found=SigmaSampleEval.hasCandidate(r);
  $('results').setAttribute('data-samples-nd','');$('results').hidden=false;$('query-results').hidden=true;
@@ -280,7 +291,7 @@ $('download-code').addEventListener('click',()=>{if(result)download(generatedCod
  }if(result)download('n,a(n)\r\n'+result.seq.map((x,i)=>(result.mode==='samples'?result.samplePoints[i].n:result.start+i)+','+x).join('\r\n'),'sigma-values.csv','text/csv;charset=utf-8')});$('copy-code').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cpp-code').textContent);toast('C++ コードをコピーしました')}catch{toast('コピーできませんでした。.cpp を保存してください')}});
 const queryExamples=[['二項部分和 / Mo','sum(binomial(n,k),k,0,m)'],['スターリング / DP・NTT','stirling2(n,m)'],['二変数多項式','sum(2*k*k+3*m*k,k,0,n)'],['矩形和','sum(sum(gcd(i,j),j,0,m),i,0,n)'],['floor_sum','sum(floor((3*k+2)/m),k,0,n-1)'],['互いに素な組数','sum(mobius(k)*floor(n/k)*floor(m/k),k,1,min(n,m))'],['配列の区間和','sum(array(k),k,n,m)'],['配列のdistinct','distinct(n,m)'],['配列の最小値','range_min(n,m)'],['二項係数×min / Mo','sum(sum(binomial(n,i)*binomial(m,j)*min(i,j),i,0,n),j,0,n)'],['4変数 / 部分式の合成','sum(binomial(n,i),i,0,m)+a*bell(r)'],['3次元累積和','sum(sum(sum(gcd(i,j)+k,k,0,c),j,0,b),i,0,a)']];
 function invalidate(){result=null;globalThis.SigmaQueryFixture?.update?.(null);job++;cancelWorker();setCalculating(false);$('results').hidden=true;$('query-results').hidden=true;}
-function modeChanged(){invalidate();const query=$('input-mode').value==='queries';sampleLayout();$('query-inputs').hidden=!query;$('sequence-search').hidden=query||($('input-mode').value==='samples'&&sampleDataOptions().sampleFormat==='table');$('sequence-settings').hidden=query||$('input-mode').value==='samples';if(result){$('results').hidden=true;$('query-results').hidden=true;}preview();}
+function modeChanged(){invalidate();const query=$('input-mode').value==='queries';sampleLayout();$('query-inputs').hidden=!query;$('sequence-settings').hidden=query||$('input-mode').value==='samples';if(result){$('results').hidden=true;$('query-results').hidden=true;}preview();}
 function renderQueries(){ $('results').hidden=true;$('query-results').hidden=false;$('query-formula').innerHTML=math(result.ast);$('query-algorithm').innerHTML=(result.choices.length?'<option value="auto">自動（推奨）</option>':'')+result.choices.map(p=>'<option value="'+p.id+'">'+escapeHTML(p.name)+'</option>').join('')||'<option value="">対応手法は未検出</option>';$('query-columns').innerHTML=result.variables.map(x=>'<th>'+escapeHTML(x)+'</th>').join('')+'<th>厳密値 / 検算範囲</th><th>mod 998244353</th>';$('query-values').innerHTML=result.values.map(x=>'<tr>'+x.coords.map(v=>'<td>'+v+'</td>').join('')+'<td>'+escapeHTML(x.error||x.value)+'</td><td>'+(x.value!==null&&x.value.b%998244353n!==0n?String(SigmaOptimize.residue(x.value)):'—')+'</td></tr>').join('');renderQueryCode();}
 function renderQueryCode(){if(!result||result.mode!=='queries')return;let p=SigmaQueryCPP.resolvePlan(result,$('query-algorithm').value);const grid=$('query-output').querySelector('option[value="grid"]');grid.disabled=!!p&&!SigmaQueryCPP.supportsGrid(p);grid.textContent=grid.disabled?'全表（この手法はクエリ列のみ）':'各変数の上限までの全表';if(grid.disabled&&$('query-output').value==='grid')$('query-output').value='queries';globalThis.SigmaPlanCompare?.update?.(result);$('query-code-proof').hidden=!p;$('query-cost').textContent=p?p.cost:'式の形に適用できる実装済みの高速化がありません。計算法・対応状況を確認してください。';$('query-condition').textContent=p?p.condition:'';function explain(p){return [p.name,p.cost,p.derivation,p.definition,p.condition,...(p.parts||[]).map(x=>E.format(x.ast)+'\n'+explain(x.choice))].filter(Boolean).join('\n');}$('query-derivation').hidden=!(p&&(p.derivation||p.parts));$('query-rewrite-details').hidden=$('query-derivation').hidden;$('query-derivation').textContent=p&&p.parts?explain(p):p?[p.derivation,p.definition].filter(Boolean).join('\n'):'';try{const output=queryOutput();showCode('query-code',output.code);$('query-api').hidden=false;$('query-solve-signature').textContent=output.signature;$('query-solve-example').textContent=output.example;$('query-solve-description').textContent=$('query-output').value==='grid'?'各座標と値をまとめて返します。各上限を含み、最後の座標から順に変化します。':'Query の座標順: '+result.variables.join(', ')+'。入力した順序で答えを返します。各値は mod 998244353 の整数です。'+(p.array?' data は0始まりの配列です。':'');$('query-code-note').textContent='C++17 / GCC・Clang / mod 998244353 / 外部ライブラリ不要。mainを付ける場合の入力: '+($('query-output').value==='grid'?result.variables.join('・')+' の上限（それぞれ0から含む）':(p.array?'L、L個の配列値、':'')+'Q、Q行の '+result.variables.join(' '))+'。関数は入力順の答えを返します。計算量の記号と制約は選択した手法の説明を参照してください。';$('query-copy').disabled=false;$('query-download').disabled=false;
  globalThis.SigmaQueryFixture?.update?.(result,{plan:p,target:$('query-output').value,withMain:$('query-include-main').checked,arrayText:inspectedQueryArrays.get(result)});
@@ -314,6 +325,7 @@ const mathExamples=[
  ["区間どうしの二重和・重なり", "sum(sum(max(0,min(i+a,j+b)-max(i,j)+1)^2,j,0,m),i,0,n)", "queries", "n m a b\n3 4 2 3\n1000000000000 1000000000000 0 0"],
  ["周期付きの区間積", "prod((a-3*mod(k,2))^2/2,k,l,r)", "queries", "a l r\n2 1 3\n2 0 1000000000000\n0 0 1000000000000"],
  ["多項式指数の区間積", "prod((a-1)^(k^2+1),k,l,r)", "queries", "a l r\n3 0 3\n2 0 1000000000000\n1 0 1000000000000"],
+ ["有理母関数の離散クエリ", "sum(fibonacci(2*k+1)*lucas(3*(n-k)+2),k,0,n)", "queries", "n\n0\n5\n1000000000000"],
  ["区間が空になる二重和", "sum(sum(1,j,2*i,m+i),i,0,n)", "queries", "n m\n0 0\n3 4\n8 1\n1000000000000 1000000000000"],
  ["周期付き多項式の区間和", "sum((k+1)^2*mod(k,7),k,l,r)", "queries", "l r\n0 11\n7 18\n0 1000000000000"],
  ["絶対値・min/max の区間和", "sum(abs(2*k-a)*max(0,k-b),k,l,r)", "queries", "a b l r\n3 4 0 15\n6 0 1 1000000000000"],
@@ -327,7 +339,8 @@ const mathExamples=[
  ["高さ制限付きの歩道", "bounded_walk(n,h,a,b)", "queries", "n a b h\n4 0 0 2\n8 0 0 3"],
  ["転倒数を指定した順列数", "mahonian(n,k)", "queries", "n k\n4 3\n5 3"],
  ["範囲を絞った内包表記", "sum(k^2 for k in range(n+1) if l<=k<r)", "queries", "n l r\n10 2 6\n20 3 9"],
- ["剰余で絞る内包表記", "sum(k^2 for k in range(l,r+1) if k % 3 == 1)", "queries", "l r\n1 10\n0 100"]
+ ["剰余で絞る内包表記", "sum(k^2 for k in range(l,r+1) if k % 3 == 1)", "queries", "l r\n1 10\n0 100"],
+ ["二項係数の三乗和（Franel 数）", "sum(C(n,k)^3,k,0,n)", "sequence"]
 ];
 SigmaMathExamples.mount($('sigma-math-examples'), mathExamples, {
  renderMath: source=>math(E.parse(source,null)),
@@ -356,14 +369,38 @@ $('function-count').textContent=E.CATALOG.length;$('palette-count').textContent=
 
 $('include-main').addEventListener('change',renderCode);$('query-include-main').addEventListener('change',renderQueryCode);
 
-function sampleLayout(){const on=$('input-mode').value==='samples';$('editor-title').textContent=on?'入出力データを入力':'数式を入力';$('parameter-label').hidden=on;$('sample-inputs').hidden=!on;$('formula-inputs').hidden=on;$('sample-calculate').hidden=!on;$('function-palette').hidden=on;$('parameters').disabled=on;$('sample-start-label').hidden=$('sample-format').value!=='values';if(on)$('sequence-settings').hidden=true;document.querySelector('.editor-layout').classList.toggle('sample-layout',on);}
+function showSearchSettings(){
+ const input=$('input-mode').value,nd=input==='samples'&&sampleDataOptions().sampleFormat==='table';
+ const degree=$('max-degree'),unknown=$('max-unknowns'),settings=$('sequence-search');
+ // Data preview runs on each edit. Update this panel only if its controls or mode changed.
+ const layout=nd?'nd:'+degree.value+':'+unknown.value:input;
+ if(settings.dataset.searchLayout===layout)return;
+ settings.dataset.searchLayout=layout;
+ settings.hidden=input==='queries';
+ $('sigma-search-title').textContent=nd?'多変数多項式の探索設定':input==='samples'?'データ推測の探索設定':'漸化式の探索設定';
+ $('sigma-search-degree-label').textContent=nd?'次数上限':'係数の次数上限';
+ settings.querySelectorAll('[data-one-dimensional-search]').forEach(e=>{e.hidden=nd;});
+ $('sigma-nd-search-note').hidden=!nd;
+ if(nd){
+  const limits=SigmaSampleND.searchLimits({maxDegree:Number(degree.value),maxUnknowns:Number(unknown.value)});
+  degree.min=limits.degreeMin;degree.max=limits.degreeMax;
+  unknown.min=limits.unknownMin;unknown.max=limits.unknownMax;
+  $('sigma-nd-search-applied').textContent='実際に適用する上限：次数 '+limits.maxDegree+'・未知係数 '+limits.maxUnknowns+
+   '。指定範囲は次数 '+limits.degreeMin+'〜'+limits.degreeMax+'、未知係数 '+limits.unknownMin+'〜'+limits.unknownMax+'（範囲外でも入力欄は書き換えません）。';
+ }else{
+  degree.min=0;degree.max=255;unknown.min=4;unknown.max=512;
+  $('sigma-nd-search-applied').textContent='';
+ }
+}
+for(const id of ['max-degree','max-unknowns'])$(id).addEventListener('input',showSearchSettings);
+function sampleLayout(){showSearchSettings();const on=$('input-mode').value==='samples';$('editor-title').textContent=on?'入出力データを入力':'数式を入力';$('parameter-label').hidden=on;$('sample-inputs').hidden=!on;$('formula-inputs').hidden=on;$('sample-calculate').hidden=!on;$('function-palette').hidden=on;$('parameters').disabled=on;$('sample-start-label').hidden=$('sample-format').value!=='values';if(on)$('sequence-settings').hidden=true;document.querySelector('.editor-layout').classList.toggle('sample-layout',on);}
 function sampleDataOptions(){
  const selection=$('sample-format').value;
  if(selection==='table-2'||selection==='table-3')return {sampleFormat:'table',sampleDimensions:Number(selection.at(-1))};
  return {sampleFormat:selection};
 }
 function samplePreview(){
- sampleLayout();$('sequence-search').hidden=$('input-mode').value==='queries'||sampleDataOptions().sampleFormat==='table';
+ sampleLayout();
  if(globalThis.SigmaFlow)return SigmaFlow.dataPreview();
  try{
   const opt=sampleDataOptions(),text=$('sample-data').value;

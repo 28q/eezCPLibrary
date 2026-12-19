@@ -39,6 +39,7 @@ const memo=new Map();
 function fact(n){let r=one();for(let i=2;i<=n;i++)r=r.mul(i);return r}
 function choose(n,k){if(k<0)return zero();if(n>=0&&k>n)return zero();let r=one();for(let i=1;i<=k;i++)r=r.mul(n-i+1).div(i);return r}
 const CATALOG=[
+ ['franel','Franel 数（二項係数の三乗和）','franel(n)','要素数 n の集合の部分集合を順番に3つ選び、3つの大きさが等しくなる組の数。','組合せ','franel(n) = Σ[k=0..n] binomial(n,k)^3'],
  ['mahonian','転倒数が指定された順列数','mahonian(n,k)','長さ n の順列で、転倒する添字の組 (i,j) が k 個となるものを数えます。','組合せ','mahonian(n,k) = [x^k] ∏ (1+x+…+x^(j−1))'],
  ['bounded_walk','高さ制限付きの歩道','bounded_walk(n,3,0,0)','高さ 0..h の範囲内だけを通る、n 歩の ±1 歩道を数えます。引数の順は (歩数, 高さ上限, 開始, 終了)。','組合せ','bounded_walk(n,h,a,b) = 高さ a から b に到達する歩道の数'],
  ['array','配列要素','array(n)','クエリモードで入力した配列の0始まりの要素。','配列','array(i) = A[i]'],
@@ -83,7 +84,8 @@ const CATALOG=[
 ].map(([id,name,example,description,category,formula])=>({id,name,example,description,category,formula}));
 const two=new Set(['mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
 const aliases={choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
-function fn(name,args,budget){if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
+function franelModule(){return root.SigmaFranel||(typeof require!=='undefined'?require('./sigma-franel.js'):null);}
+function fn(name,args,budget){if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
  if(name===strideLastName){
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
@@ -140,8 +142,8 @@ function parse(source,variables=['n']){
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
  const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]));
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
- const symbols={'≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const symbols={'≡':'≡','≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
+ const commands={equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  const s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
@@ -177,9 +179,10 @@ function parse(source,variables=['n']){
   // multiplicative term is consumed, e.g. ∑_{i=1}^n i² + 1.
   eat('_');eat('{','下限は _{k=下限} または _{下限 ≤ k < 上限} の形式で入力してください');
   if(peek().kind!=='id'||tokens[i+1]?.v!=='='){
-   const spec=chain(expr());eat('}');
-   const body=peek().v==='{'?group():expr(20);
-   return callAt(name,[body,...spec],first.pos);
+   const spec=chain(expr()),residue=peek().v===','?(take(),mathResidue(spec[0])):null;
+   eat('}');const body=peek().v==='{'?group():expr(20),a=callAt(name,[body,...spec],first.pos);
+   if(residue){strides.set(a,{step:1n,filter:null,residue});hasStrides=true;}
+   return a;
   }
   const k=variable(take());eat('=');const lo=expr();eat('}');eat('^','上限を ^{上限} で指定してください');
   let hi;if(peek().v==='{')hi=group();else {const t=peek();if(t.kind==='number'){take();hi=number(t.v,t.pos)}else if(t.kind==='id'){hi=variable(take())}else fail(t.pos,'上限を { } で囲んでください')}
@@ -251,6 +254,35 @@ function parse(source,variables=['n']){
  }
  const strides=new WeakMap();
  let hasStrides=false;
+ function checkedResidue(modulus,residue,pos){
+  if(modulus.type!=='num'||modulus.value.b!==1n||modulus.value.a<1n||modulus.value.a>residueCap)
+   fail(places.get(modulus)??pos,'剰余条件の M は 1〜64 の整数リテラルです');
+  if(residue.type!=='num'||residue.value.b!==1n||residue.value.a<0n||residue.value.a>=modulus.value.a)
+   fail(places.get(residue)??pos,'剰余条件の R は 0 ≤ R < M の整数リテラルです');
+  return {modulus,residue};
+ }
+ // One interval and one fixed residue in a Sigma/Pi subscript. The interval
+ // already supplies closed integer bounds; reuse the same ordinal lowering
+ // as a unit-range comprehension, rather than introducing a predicate AST.
+ function mathResidue(index){
+  const k=variable(take()),pos=places.get(k);
+  if(k.name!==index.name)fail(pos,'剰余条件には区間と同じ添字を指定してください');
+  eat('≡','剰余条件は k ≡ R (mod M) の形式で指定してください');
+  function literal(label){
+   const t=peek();
+   if(t.kind!=='number')fail(t.pos,'剰余条件の '+label+' は整数リテラルです');
+   return number(take().v,t.pos);
+  }
+  const r=literal('R');let m;
+  if(peek().v==='pmodTag'){
+   take();eat('{','法は \\pmod{M} の形式で指定してください');m=literal('M');eat('}');
+  }else{
+   eat('(','R は整数リテラルで、その直後に (mod M) または \\pmod{M} を指定してください');
+   eat('mod','法は (mod M) の形式で指定してください');
+   m=literal('M');eat(')');
+  }
+  return checkedResidue(m,r,pos);
+ }
  function comprehension(name,first,body,list,end){
   const specs=[];
   do {
@@ -276,11 +308,7 @@ function parse(source,variables=['n']){
      if(abs(step)!==1n)fail(at,'剰余条件を付ける range の刻みは 1 または -1 です');
      if(left.type!=='call'||left.name!=='mod'||left.args.length!==2||lhs.type!=='var'||lhs.name!==k.name)
       fail(at,'剰余条件は、直前の添字を使って if k % M == R と指定してください');
-     if(m.type!=='num'||m.value.b!==1n||m.value.a<1n||m.value.a>residueCap)
-      fail(places.get(m)??at,'剰余条件の M は 1〜64 の整数リテラルです');
-     if(right.type!=='num'||right.value.b!==1n||right.value.a<0n||right.value.a>=m.value.a)
-      fail(places.get(right)??at,'剰余条件の R は 0 ≤ R < M の整数リテラルです');
-     residue={modulus:m,residue:right};
+     residue=checkedResidue(m,right,at);
     }else{
      const [,fl,fh]=chain(left,k.name);
      if(abs(step)===1n)bounds=[callAt('_sigma_clip_max',[bounds[0],fl],at),callAt('_sigma_clip_min',[bounds[1],fh],at)];
@@ -412,7 +440,7 @@ function parse(source,variables=['n']){
   if(a.type==='neg')return node({...a,x:E(a.x)},pos);
   if(a.type==='bin')return node({...a,left:E(a.left),right:E(a.right)},pos);
   if(a.type!=='call')return a;
-  if(a.name!=='sum'&&a.name!=='prod')return callAt(a.name,a.args.map(E),pos);
+  if(a.name!=='sum'&&a.name!=='prod')return node({...a,args:a.args.map(E)},pos); // keep implicit range rounding metadata
   const [body,v,lo,hi]=a.args,start=E(lo),stop=E(hi),stride=strides.get(a);
   let index=v,first=start,last=stop,replacement=v;
   if(stride||inStride){
@@ -478,6 +506,7 @@ function specializeIntegerRanges(ast){
 function freeVariables(ast){const names=new Set();function visit(a,bound){if(a.type==='var'){if(!bound.has(a.name))names.add(a.name);}else if(a.type==='neg')visit(a.x,bound);else if(a.type==='bin'){visit(a.left,bound);visit(a.right,bound);}else if(a.type==='call'){if(a.name==='sum'||a.name==='prod'){if(a.args.length!==4||a.args[1].type!=='var')throw Error('和・積は4引数で添字変数を指定してください');visit(a.args[2],bound);visit(a.args[3],bound);visit(a.args[0],new Set([...bound,a.args[1].name]));}else for(const x of a.args)visit(x,bound);}}visit(ast,new Set());return [...names].sort((a,b)=>{const rank=x=>x==='n'?0:x==='m'?1:2;return rank(a)-rank(b)||a.localeCompare(b);});}
 function evaluate(ast,n,budget={steps:0},env={n:q(n)}){if(++budget.steps>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');let E=x=>evaluate(x,n,budget,env);
  if(ast.type==='num')return ast.value;if(ast.type==='var'){if(env[ast.name]===undefined)throw Error('変数 '+ast.name+' の値が必要です');return env[ast.name];}if(ast.type==='neg')return E(ast.x).neg();if(ast.type==='bin'){let a=E(ast.left),b=E(ast.right);return ast.op==='+'?a.add(b):ast.op==='-'?a.sub(b):ast.op==='*'?a.mul(b):ast.op==='/'?a.div(b):pow(a,b)}
+ if(ast.name==='sum'){const F=franelModule();if(F?.isFullRow(ast))return F.exact(E(ast.args[3]),budget,true);}
  if(ast.name==='sum'||ast.name==='prod'){let [body,v,lo,hi]=ast.args,l=integer(E(lo),-512,512),h=integer(E(hi),-512,512);if(h-l>512)throw Error('和・積は 513 項までです');let r=q(ast.name==='sum'?0:1);for(let i=l;i<=h;i++){let x=evaluate(body,n,budget,{...env,[v.name]:q(i)});r=ast.name==='sum'?r.add(x):r.mul(x)}return r}return budget.functions&&budget.functions[ast.name]?budget.functions[ast.name](...ast.args.map(E)):fn(ast.name,ast.args.map(E),budget);
 }
 // Canonical text preserves grouping when parsed again: a signed/fractional
@@ -495,6 +524,7 @@ function simplify(a,steps=[],allowIdentities=true){let old=format(a);if(a.type==
  if(a.type==='bin'){a={...a,left:simplify(a.left,steps,allowIdentities),right:simplify(a.right,steps,allowIdentities)};let l=a.left,r=a.right;if(l.type==='num'&&r.type==='num')a=num(evaluate(a,0));else if((a.op==='+'||a.op==='-')&&r.type==='num'&&r.value.zero())a=l;else if(a.op==='*'&&r.type==='num'&&r.value.eq(1))a=l;else if(a.op==='*'&&l.type==='num'&&l.value.eq(1))a=r;else if(a.op==='/'&&r.type==='num'&&r.value.eq(1))a=l}
  if(a.type==='call'){a={...a,args:a.args.map((x,i)=>simplify(x,steps,allowIdentities&&!(i===0&&(a.name==='sum'||a.name==='prod')&&a.args[1].name==='n')))};if(a.name==='sum'||a.name==='prod'){let [body,k,lo,hi]=a.args,N=v('n');let bounds=allowIdentities&&k.name!=='n'&&lo.type==='num'&&hi.type==='var'&&hi.name==='n';if(bounds&&lo.value.eq(0)&&a.name==='sum'&&body.type==='call'&&body.args.length===2&&format(body.args[0])==='n'&&format(body.args[1])===format(k)){if(body.name==='binomial')a=bin('^',num(2),N);if(body.name==='stirling2')a=call('bell',N);if(body.name==='stirling1')a=call('factorial',N)}
  if(bounds&&lo.value.eq(0)&&a.name==='sum'&&body.type==='bin'&&body.op==='^'&&format(body.right)==='2'&&body.left.type==='call'&&body.left.name==='binomial'&&format(body.left.args[0])==='n'&&format(body.left.args[1])===format(k))a=call('binomial',bin('*',num(2),N),N);
+ if(bounds&&a.name==='sum'&&franelModule()?.isFullRow(a))a=call('franel',N);
  if(bounds&&lo.value.eq(1)&&format(body)===format(k)&&a.name==='prod')a=call('factorial',N);
  if(bounds&&lo.value.eq(1)&&format(body)===format(k)&&a.name==='sum')a=bin('/',bin('*',N,bin('+',N,num(1))),num(2));
  }}if(format(a)!==old)steps.push(old+' → '+format(a));return a;

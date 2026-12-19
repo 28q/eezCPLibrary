@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 const E=root.SigmaEngine||(typeof require==='function'?require('./engine.js'):null),q=E.q;
-const dimensions=[2,3], coordLimit=1000000, pointLimit=768, degreeLimit=6;
+const dimensions=[2,3], coordLimit=1000000, pointLimit=768, degreeLimit=6, unknownLimit=96;
 const sizeLimit=1n<<16000n, integer=/^[+-]?\d+$/;
 const label=/^(?:value|output|result|値|f|f\([^]*\)|a\([^]*\))$/i;
 const variable=/^[A-Za-z][\w]{0,31}$/;
@@ -190,6 +190,10 @@ function intOption(x,def,min,max){
  x=Number(x??def);
  return Number.isFinite(x)?Math.max(min,Math.min(max,Math.trunc(x))):def;
 }
+function searchLimits({maxDegree,maxUnknowns}={}){
+ return {degreeMin:0,degreeMax:degreeLimit,unknownMin:1,unknownMax:unknownLimit,
+  maxDegree:intOption(maxDegree,4,0,degreeLimit),maxUnknowns:intOption(maxUnknowns,unknownLimit,1,unknownLimit)};
+}
 function checked(v){bounded(v.a);bounded(v.b);return v;}
 function primitiveFactor(coeffs){
  const gcd=(x,y)=>{if(x<0n)x=-x;if(y<0n)y=-y;while(y)[x,y]=[y,x%y];return x;};
@@ -290,8 +294,7 @@ function factorExpr(c,variables){
 function analyze(text,options={}){
  const {variables,dimension,points,grid}=parse(text,options),count=points.length;
  if(count<4)throw Error('候補の決定と独立検算には4件以上のデータが必要です');
- const maxDegree=intOption(options.maxDegree,4,0,degreeLimit);
- const maxUnknowns=intOption(options.maxUnknowns,96,1,96);
+ const {maxDegree,maxUnknowns}=searchLimits(options);
  let holdoutCount=Math.min(8,Math.max(2,Math.floor(count/4))),trainCount=count-holdoutCount;
  const caps=grid.complete?grid.axes.map(a=>Math.min(maxDegree,a.length-1)):variables.map(()=>maxDegree);
  const ordered=points.map((_,i)=>i).sort((i,j)=>{
@@ -401,6 +404,6 @@ function analyze(text,options={}){
  return result(candidate,reason,attempts,largest.degree);
 }
 
-root.SigmaSampleND={parse,analyze,evaluateCandidate};
+root.SigmaSampleND={parse,analyze,evaluateCandidate,searchLimits};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleND;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -372,3 +372,12 @@
 .sigma-sample-scalar dl { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: .7rem; margin-block: .4rem; }
 .sigma-sample-scalar dd { margin: 0; }
 @media (pointer: coarse) { .sigma-sample-scalar-form :is(input,button) { min-block-size: 44px; } }
+
+.sigma-nd-search-note { flex: 1 0 100%; min-inline-size: 0; font-size: .8rem; color: var(--flow-muted); overflow-wrap: anywhere; }
+.sigma-nd-search-note p { margin: .15rem 0; }
+
+.sigma-range-template-note{color:var(--muted);font-size:12px;margin:0 0 6px}
+.sigma-template-guidance{display:flex;align-items:center;gap:6px;min-width:0}
+.sigma-template-guidance #sigma-template-hint{flex:1;min-width:0}
+#sigma-template-next{display:none;flex:none;min-height:44px;margin-bottom:6px}
+@media(max-width:650px){#sigma-template-next:not([hidden]){display:inline-block}}

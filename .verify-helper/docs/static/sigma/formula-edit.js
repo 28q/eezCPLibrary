@@ -16,7 +16,12 @@ const definitions = {
     ['index-inner','内側の添字','j'], ',', ['lower-inner','内側の下限','1'], ',', ['upper-inner','内側の上限','m'],
     '),', ['index-outer','外側の添字','i'], ',', ['lower-outer','外側の下限','1'], ',', ['upper-outer','外側の上限','n'], ')']},
   'floor-sum': {label:'床和', parts:['sum(floor((', ['numerator','分子','3*k+2'], ')/(',
-    ['divisor','分母','m'], ')),', ['index','添字','k'], ',', ['lower','下限','0'], ',', ['upper','上限','n-1'], ')']}
+    ['divisor','分母','m'], ')),', ['index','添字','k'], ',', ['lower','下限','0'], ',', ['upper','上限','n-1'], ')']},
+  'strided-sum': {label:'刻み付き和', parts:['sum(', ['body','被加数（添字 k）','k^2'], ' for k in range(',
+    ['start','開始値（含む）','1'], ',', ['stop','終了値（含まない）','n+1'], ',', ['step','刻み（整数リテラル、0 < |d| ≤ 10¹²）','2'], '))']},
+  'residue-sum': {label:'剰余で絞る和', parts:['sum(', ['body','被加数（添字 k）','k^2'], ' for k in range(',
+    ['start','開始値（含む）','1'], ',', ['stop','終了値（含まない）','n+1'], ') if k%',
+    ['modulus','法 M（1〜64の整数リテラル）','3'], '==', ['residue','剰余 R（0 ≤ R < M）','1'], ')']}
 };
 const contains = (range, start, end) => range.start <= start && end <= range.end;
 
@@ -28,8 +33,8 @@ function mount(input, toolbar) {
   let lastFrame, lastIndex;
   const win = input.ownerDocument.defaultView;
   const active = () => frames[frames.length - 1];
-  const announce = () => {
-    const frame = active(), slot = frame && frame.slots[frame.index];
+  const announce = (offSlot = false) => {
+    const frame = offSlot ? undefined : active(), slot = frame && frame.slots[frame.index];
     if (frame === lastFrame && frame?.index === lastIndex) return;
     lastFrame = frame;
     lastIndex = frame?.index;
@@ -154,38 +159,55 @@ function mount(input, toolbar) {
   }
   function compositionStart() { composing = true; }
   function compositionEnd() { composing = false; sync(); }
+  function trackSelection() {
+    if (composing || !active()) return;
+    sync();
+    const index = locate(input.selectionStart,input.selectionEnd);
+    // Hide guidance while the caret is on delimiters, without losing editable
+    // slots if the user taps a field again.
+    if (index < 0) { announce(true); return; }
+    active().index = index;
+    announce();
+  }
+  function move(direction=1) {
+    if ((direction!==1&&direction!==-1)||composing||input.disabled||input.readOnly) return false;
+    sync();
+    if (!active()) return false;
+    const index = locate(input.selectionStart,input.selectionEnd);
+    if (index < 0) { finish(); return false; } // Normal Tab navigation outside a slot.
+    const frame = active(), next = index + direction;
+    if (next >= 0 && next < frame.slots.length) select(frame,next);
+    else {
+      const caret = direction < 0 ? frame.start : frame.end;
+      frames.pop();
+      input.focus();
+      input.setSelectionRange(caret,caret);
+      announce();
+    }
+    return true;
+  }
   function keydown(event) {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing) return;
     if (event.key !== 'Tab' && event.key !== 'Escape') return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    sync();
-    if (!active()) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      finish(input.selectionEnd);
+    if (event.key === 'Tab') {
+      if(move(event.shiftKey ? -1 : 1))event.preventDefault();
       return;
     }
-    const index = locate(input.selectionStart,input.selectionEnd);
-    if (index < 0) { finish(); return; } // Normal Tab navigation outside a slot.
-    const frame = active();
+    sync();
+    if(!active())return;
     event.preventDefault();
-    const next = index + (event.shiftKey ? -1 : 1);
-    if (next >= 0 && next < frame.slots.length) select(frame,next);
-    else {
-      const caret = event.shiftKey ? frame.start : frame.end;
-      frames.pop();
-      input.setSelectionRange(caret,caret);
-      announce();
-    }
+    finish(input.selectionEnd);
   }
 
   const events = [
     [toolbar,'click',click], [input,'keydown',keydown],
     [input,'beforeinput',beforeInput], [input,'input',sync],
+    [input,'selectionchange',trackSelection],
     [input,'compositionstart',compositionStart], [input,'compositionend',compositionEnd]
   ];
   for (const [target,type,handler] of events) target.addEventListener(type,handler);
-  return {destroy() {
+  return {move,destroy() {
     for (const [target,type,handler] of events) target.removeEventListener(type,handler);
     finish();
   }};

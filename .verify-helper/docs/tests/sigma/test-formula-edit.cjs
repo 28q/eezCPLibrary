@@ -174,4 +174,47 @@ function rig(source='',start=source.length,end=start) {
   assert.equal(r.selected,'m');
   assert.equal(String(E.evaluate(E.parse(r.input.value,null),0,{steps:0},{n:E.q(5),m:E.q(4)})),'8');
 }
+{
+  const r=rig('2+k*k',2,5);
+  assert(r.click('strided-sum'));
+  assert.equal(r.input.value,'2+sum(k*k for k in range(1,n+1,2))');
+  assert.equal(r.selected,'1');
+  assert.equal(r.status.slot,'start');
+  r.type('n');
+  assert(r.editor.move(1));assert.equal(r.selected,'n+1');
+  r.type('0');
+  assert(r.key('Tab'));assert.equal(r.selected,'2');
+  r.type('-2');
+  assert(r.editor.move(1));assert.equal(r.status,null);
+  assert(!r.editor.move(1));assert.equal(r.changes,4);
+  assert.equal(String(E.evaluate(E.parse(r.input.value),5)),'37');
+}
+{
+  const r=rig();
+  assert(r.click('residue-sum'));
+  assert.equal(r.input.value,'sum(k^2 for k in range(1,n+1) if k%3==1)');
+  assert.equal(r.selected,'k^2');
+  assert(r.editor.move(1));assert.equal(r.status.slot,'start');
+  r.type('-4');
+  assert(r.editor.move(1));assert.equal(r.status.slot,'stop');
+  assert(r.editor.move(1));assert.equal(r.status.slot,'modulus');
+  r.type('2');
+  assert(r.editor.move(1));assert.equal(r.selected,'1');
+  assert(r.editor.move(1));assert.equal(r.status,null);assert.equal(r.changes,3);
+  assert.equal(String(E.evaluate(E.parse(r.input.value),5)),'45');
+}
+{
+  const r=rig();
+  assert(r.click('residue-sum'));
+  const raw=r.input.value, mod=raw.indexOf('%')+1;
+  const seek=(pos)=>{
+    r.input.setSelectionRange(pos,pos);
+    r.input.dispatchEvent(new Event('selectionchange'));
+  };
+  seek(mod);assert.equal(r.status.slot,'modulus');
+  seek(0);assert.equal(r.status,null);
+  seek(mod);assert.equal(r.status.slot,'modulus');
+  assert(r.editor.move(1));assert.equal(r.status.slot,'residue');
+  assert.equal(r.input.value,raw);assert.equal(r.changes,1);
+}
 console.log('PASS formula editor: insertion, selection wrap, slots, nesting, escape, IME, precedence, lifecycle');
