@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/SetSeries.hpp
+    title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
+      \u5408\u6210\u30FB\u3079\u304D\u5C04\u5F71\u3068\u96C6\u5408\u5206\u5272"
+  - icon: ':warning:'
+    path: tests/daily_fps_enumeration.cpp
+    title: tests/daily_fps_enumeration.cpp
+  - icon: ':warning:'
     path: tests/subset_convolution.cpp
     title: tests/subset_convolution.cpp
   _extendedVerifiedWith:
@@ -82,7 +89,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/subset_convolution.hpp
   requiredBy:
+  - daily/fps/SetSeries.hpp
   - tests/subset_convolution.cpp
+  - tests/daily_fps_enumeration.cpp
   timestamp: '2026-12-15 22:45:15+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

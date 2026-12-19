@@ -133,6 +133,7 @@ const FM=root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-
 const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);
 const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
 const POWP=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
+const RQ=root.SigmaRationalQuery||(typeof require!=='undefined'?require('./sigma-rational-query.js'):null);
 const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
 // Weighted floor-quotient moments; recognize remainders by their exact
 // identity A-k*floor(A/k), not by evaluating examples.
@@ -240,7 +241,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
    }
   }
  }
- const independent=independentSeries(ast);if(independent&&!choices.length&&!direct(ast))choices.push(choice('sequence-expression','独立な数列の一括生成＋参照','各数列の生成コスト＋O(Q × 式の大きさ)','各変数だけに依存する部分式をFPS等で前計算。各最大添字 < 2²¹。',{expression:independent}));
+ const independent=independentSeries(ast);if(independent&&!choices.length&&!direct(ast)){const rationalQuery=RQ?.match(independent);if(rationalQuery)choices.push(rationalQuery);choices.push(choice('sequence-expression','独立な数列の一括生成＋参照','各数列の生成コスト＋O(Q × 式の大きさ)','各変数だけに依存する部分式をFPS等で前計算。各最大添字 < 2²¹。',{expression:independent}));}
  if(direct(ast)&&!choices.some(x=>x.id==='polynomial'))choices.push(choice('direct','式専用の算術・階乗テーブル','前処理 O(F)、1クエリは式の演算数（累乗はlog）','階乗表 F < 2²¹。二項係数の上側が負なら C(n,k)=(−1)^k C(k−n−1,k) を使用。階乗・上昇／下降階乗は非負整数。',{expression:ast}));
  const progression=BP?.match(ast);if(progression)choices.unshift(progression);
  const composition=BC?.match(ast);if(composition)choices.unshift(composition);
@@ -323,6 +324,7 @@ const catalog=[
  ['区間どうしの二重和・重なり','実装済み','位置の差が同じ組をまとめ、重なりの長さや距離を両区間の幅に依存せず足します。'],
  ['周期付きの区間積','実装済み','周期の積と余った先頭部分の積に分けて二分累乗。0を含む周期や負の添字にも対応。'],
  ['多項式指数の区間積','実装済み','共通の底を持つ指数の積を、指数の差分和と1回の累乗に変換。'],
+ ['有理母関数の離散クエリ','実装済み','疎な添字は Bostan–Mori / 漸化式で直接求め、密な添字は係数列を前計算します。'],
  ['三角形の二重等比和','実装済み','底が0や1でも割り算せず、長方形と三角形に分けて二分累乗で計算。'],
  ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
  ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],

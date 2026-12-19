@@ -32,6 +32,14 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/LabeledStructures.hpp
+    title: "\u9023\u7D50\u30B0\u30E9\u30D5\u30FBDAG\u30FB\u5199\u50CF\u30FB\u8449\u306E\
+      \u6570\u5225\u306E\u6728\u3068\u30E9\u30D9\u30EB\u4ED8\u304D\u69CB\u9020\u306E\
+      \u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: tests/daily_fps_enumeration.cpp
+    title: tests/daily_fps_enumeration.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
   _extendedVerifiedWith: []
@@ -670,6 +678,8 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
+  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -25,6 +25,14 @@
     return SigmaData.inspectPaste(el('sample-data').value,{format:el('sample-format').value,start:el('sample-start').value});
   }
   const sampleFormats={pairs:'n と値の2列',values:'値だけの列','table-2':'2変数の表','table-3':'3変数の表'};
+  function focusSampleLine(line){
+    const field=el('sample-data'),range=SigmaData.lineRange(field.value,line);
+    if(!range)return;
+    field.focus({preventScroll:true});field.setSelectionRange(range.start,range.end);
+    const style=getComputedStyle(field),lineHeight=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.5;
+    field.scrollTop=Math.max(0,(line-.5)*lineHeight+parseFloat(style.paddingTop)-field.clientHeight/2);
+    field.scrollLeft=0;field.scrollIntoView({block:'nearest'});
+  }
   function sampleRowError(diagnostic){
     const holder=el('sigma-sample-error'),field=el('sample-data');
     holder.replaceChildren();holder.hidden=!diagnostic;
@@ -33,13 +41,7 @@
     const message=document.createElement('p');message.textContent=diagnostic.message;holder.append(message);
     function jumpButton(line,label){
       const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;
-      button.onclick=()=>{
-        const range=SigmaData.lineRange(field.value,line);if(!range)return;
-        field.focus({preventScroll:true});field.setSelectionRange(range.start,range.end);
-        const style=getComputedStyle(field),lineHeight=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.5;
-        field.scrollTop=Math.max(0,(line-.5)*lineHeight+parseFloat(style.paddingTop)-field.clientHeight/2);
-        field.scrollLeft=0;field.scrollIntoView({block:'nearest'});
-      };
+      button.onclick=()=>focusSampleLine(line);
       holder.append(button);
     }
     jumpButton(diagnostic.line,diagnostic.line+'行目を選択');
@@ -232,8 +234,16 @@
     // Preset buttons set query mode explicitly before invoking run().
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
     const data=redraw({forceMode:true});
-    if(mode.value==='samples'){
-      if(!data.ok){error(data.errors[0]||'先に値のデータを入力してください。');el('sample-data').focus();return false;}
+    if(mode.value==='samples'&&!data.ok){
+      if(data.diagnostic){
+        invalidate();
+        el('error').hidden=true;
+        focusSampleLine(data.diagnostic.line);
+      }else{
+        error(data.errors[0]||'先に値のデータを入力してください。');
+        el('sample-data').focus();
+      }
+      return false;
     }
     if(mode.value==='queries'&&queryPreview&&!queryPreview.valid){
       if(queryPreview.diagnostic){
@@ -333,9 +343,16 @@
   }
   function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);renderSampleScalar(result);}
   for(const id of ['query-algorithm','query-output','code-mode','function-name']) el(id).addEventListener(id==='function-name'?'input':'change',()=>{if(lastResult){resultCard(lastResult);explain(lastResult);}});
-  if(globalThis.SigmaFormulaEdit) SigmaFormulaEdit.mount(el('expression'),el('sigma-template-toolbar'));
+  const templateEditor=globalThis.SigmaFormulaEdit?.mount(el('expression'),el('sigma-template-toolbar'));
+  const nextSlot=el('sigma-template-next');
+  nextSlot?.addEventListener('click',()=>templateEditor?.move(1));
   el('expression').addEventListener('sigma-template-change',e=>{
-    el('sigma-template-hint').textContent=e.detail ? e.detail.templateLabel+'：'+e.detail.label+'（'+(e.detail.index+1)+' / '+e.detail.total+'）'+' · Tabで次の欄、Escで終了' : templateHint;
+    const slot=e.detail;
+    el('sigma-template-hint').textContent=slot ? slot.templateLabel+'：'+slot.label+'（'+(slot.index+1)+' / '+slot.total+'）'+' · Tabで次の欄、Escで終了' : templateHint;
+    if(nextSlot){
+      nextSlot.hidden=slot?.template!=='strided-sum'&&slot?.template!=='residue-sum';
+      if(slot)nextSlot.textContent=slot.index+1===slot.total?'入力欄を終了':'次の欄';
+    }
   });
   globalThis.SigmaFlow={beforeRun,normalizedQueries,renderResult,dataPreview,setChoice(mode){choice=mode==='queries'?'list':'auto';queryPreview=null;lastResult=null;}};
   choice=mode.value==='queries'?'list':'auto'; redraw({forceMode:true});

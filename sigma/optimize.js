@@ -96,6 +96,8 @@ function berlekampMassey(sequence){let s=sequence.map(residue),C=[1n],B=[1n],L=0
 function verifyRec(g,seq,start,from=0){for(let i=from;i<seq.length-g.order;i++){let s=z();for(let j=0;j<=g.order;j++)s=s.add(polyEval(g.p[j],start+i).mul(seq[i+j]));if(!s.zero())return false}return true}
 function fit(seq,start,order,degree,options={}){const modular=root.SigmaModular||(typeof require!=='undefined'?require('./modular.js'):null);if(modular)return modular.fit(seq,start,order,degree,options);let train=seq.length-8,cols=(order+1)*(degree+1);if(train-order<cols+2)return null;let rows=[];for(let i=0;i<Math.min(train-order,cols+3);i++){let row=[];for(let j=0;j<=order;j++)for(let k=0;k<=degree;k++)row.push(seq[i+j].mul(q(start+i).a**BigInt(k)));rows.push(row)}let x=E.nullVector(rows,cols);if(!x)return null;let p=Array.from({length:order+1},(_,j)=>trim(x.slice(j*(degree+1),(j+1)*(degree+1))));if(p[order].every(c=>c.zero()))return null;let g={order,degree,p,train,holdout:8,method:'有理数係数の線形方程式'};return verifyRec(g,seq,start,0)?g:null}
 const KNOWN={
+ // Franel recurrence for the states F(n), F(n+1), F(n+2), see the checked certificate.
+ franel:{p:[[-8,-16,-8],[-16,-21,-7],[4,4,1]],init:[1,2]},
  fibonacci:{p:[[-1],[-1],[1]],init:[0,1]},lucas:{p:[[-1],[-1],[1]],init:[2,1]},factorial:{p:[[-1,-1],[1]],init:[1]},
  catalan:{p:[[-2,-4],[2,1]],init:[1]},central:{p:[[-2,-4],[1,1]],init:[1]},
  motzkin:{p:[[-3,-3],[-5,-2],[4,1]],init:[1,1]},schroeder:{p:[[0,1],[-9,-6],[3,1]],init:[1,2]},

@@ -20,6 +20,11 @@ data:
     title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
       \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
   - icon: ':warning:'
+    path: daily/fps/LabeledStructures.hpp
+    title: "\u9023\u7D50\u30B0\u30E9\u30D5\u30FBDAG\u30FB\u5199\u50CF\u30FB\u8449\u306E\
+      \u6570\u5225\u306E\u6728\u3068\u30E9\u30D9\u30EB\u4ED8\u304D\u69CB\u9020\u306E\
+      \u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: daily/fps/MatrixSeries.hpp
     title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
       \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
@@ -50,8 +55,15 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u524D\u9032\u30E2\u30FC\u30C9\
       \u81EA\u52D5\u5FAE\u5206\u30FB\u65B9\u5411\u5FAE\u5206"
   - icon: ':warning:'
+    path: daily/fps/SetSeries.hpp
+    title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
+      \u5408\u6210\u30FB\u3079\u304D\u5C04\u5F71\u3068\u96C6\u5408\u5206\u5272"
+  - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_enumeration.cpp
+    title: tests/daily_fps_enumeration.cpp
   - icon: ':warning:'
     path: tests/daily_fps_matrix.cpp
     title: tests/daily_fps_matrix.cpp
@@ -233,6 +245,7 @@ data:
   isVerificationFile: false
   path: daily/fps/SparseFormalPowerSeries.hpp
   requiredBy:
+  - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
   - daily/fps/DifferentialSeries.hpp
   - daily/fps/PolynomialTools.hpp
@@ -243,9 +256,11 @@ data:
   - daily/fps/RationalQueries.hpp
   - daily/fps/PartialFractions.hpp
   - daily/fps/CountingSeries.hpp
+  - daily/fps/LabeledStructures.hpp
   - daily/fps/FPS.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/daily_sparse_and_spectrum.cpp
