@@ -184,8 +184,20 @@ function sparsePrefix(P,taps){
  }
  return init+'const int lag[]='+literal(taps.map(t=>t[0]))+'; const mint weight[]='+literal(taps.map(t=>t[1]))+';for(int n=1;n<=N;++n){for(int j=0;j<'+taps.length+'&&lag[j]<=n;++j)a[n]+=weight[j]*a[n-lag[j]];}return a;';
 }
-function ratioLiterals(plan){
- if(!plan.B.some(x=>O.residue(x)!==0n))throw Error('法 998244353 で分母が零多項式のため、C++ は生成できません。');
+function rationalValueDomain(plan){
+ const mod=BigInt(O.MOD),b=plan.B.map(O.residue);
+ while(b.length>1&&b.at(-1)===0n)b.pop();
+ const zero=b.every(x=>x===0n);
+ let firstPole=null;
+ if(!b[0])firstPole=0n;
+ else if(b.length===2){
+  let inv=1n,x=b[1];for(let k=mod-2n;k;k>>=1n,x=x*x%mod)if(k&1n)inv=inv*x%mod;
+  firstPole=(mod-b[0])*inv%mod;
+ }
+ return {zero,firstPole,poleAt(n){const x=BigInt(n)%mod;return b.reduceRight((v,c)=>(v*x+c)%mod,0n)===0n;}};
+}
+function ratioLiterals(plan,domain=rationalValueDomain(plan)){
+ if(domain.zero)throw Error('法 998244353 で分母が零多項式のため、C++ は生成できません。');
  return 'static const Poly A='+poly(plan.A)+',B='+poly(plan.B)+';';
 }
 function generate(result,target='nth'){
@@ -216,7 +228,10 @@ function generate(result,target='nth'){
   else if(p.kind==='rational-values'){
    // Batch inverse with one exponentiation. Reject any zero denominator
    // in the requested prefix, even if the numerator vanishes modulo MOD.
-   body=ratioLiterals(p)+'Poly a(N+1),den(N+1);mint prod=1;for(int n=0;n<=N;++n){den[n]=eval(B,n);if(!den[n].v)throw runtime_error("noninvertible denominator modulo 998244353 in prefix");prod*=den[n];a[n]=prod;}mint inv=prod.inv();for(int n=N;n>=0;--n){a[n]=eval(A,n)*inv*(n?a[n-1]:mint(1));inv*=den[n];}return a;';
+   const domain=rationalValueDomain(p);
+   if(!domain.zero&&domain.firstPole===0n)throw Error('法 998244353 で n = 0 の分母が 0 のため、0 から始まる列の C++ は生成できません。単項出力を選んでください。');
+   const guard=domain.firstPole===null?'':'if(N>='+domain.firstPole+')throw runtime_error("noninvertible denominator modulo 998244353 in prefix");';
+   body=ratioLiterals(p,domain)+guard+'Poly a(N+1),den(N+1);mint prod=1;for(int n=0;n<=N;++n){den[n]=eval(B,n);if(!den[n].v)throw runtime_error("noninvertible denominator modulo 998244353 in prefix");prod*=den[n];a[n]=prod;}mint inv=prod.inv();for(int n=N;n>=0;--n){a[n]=eval(A,n)*inv*(n?a[n-1]:mint(1));inv*=den[n];}return a;';
   }
   else if(p.kind==='rational'){
    const {P,Q,taps}=rationalData(p);body=taps.length?sparsePrefix(P,taps):finitePrefix(P);
@@ -287,5 +302,5 @@ function generate(result,target='nth'){
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
-root.SigmaFastCPP={generate,library,rationalData};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
+root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

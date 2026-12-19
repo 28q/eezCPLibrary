@@ -91,6 +91,15 @@ define('central_trinomial',`inline Q central_trinomial(const Q& x){
  int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
  for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
 }`,['ix']);
+builtin('fixed_points',2,`if(x.b!=1||y.b!=1||x.a<0||x.a>1000000000000LL||y.a < -1000000000000LL||y.a>1000000000000LL)
+ throw runtime_error("fixed_points requires integers 0 <= n <= 10^12 and |k| <= 10^12");
+ long long n=x.a.convert_to<long long>(),k=y.a.convert_to<long long>();
+ if(k<0||k>n)return Q(0);long long m=n-k;
+ if(m>1024)throw runtime_error("fixed_points exact requires n-k <= 1024");
+ Z d=1;for(long long i=1;i<=m;++i){d*=i;d+=(i&1)?-1:1;}
+ long long t=k<m?k:m;Z c=1;
+ for(long long j=1;j<=t;++j){c*=n-t+j;c/=j;}
+ return Q(Z(c*d),1);`);
 builtin('eulerian',2,`if(x.b!=1||y.b!=1||x.a<0||x.a>1000000000000LL||y.a < -1000000000000LL||y.a>1000000000000LL)
  throw runtime_error("eulerian requires 0 <= n <= 10^12 and integer |k| <= 10^12");
  long long n=x.a.convert_to<long long>(),k=y.a.convert_to<long long>();
@@ -181,6 +190,12 @@ function literal(q){
 }
 function emit(a,needed,scope=new Map([['n','n']]),depth=0){
  const E=x=>emit(x,needed,scope,depth);
+ if(a.name==='sum'||a.type==='bin'&&a.op==='*'&&(a.left.name==='sum'||a.right.name==='sum')){
+  const B=root.SigmaBinomialRange||(typeof require==='function'?require('./sigma-binomial-range.js'):null),args=B?.fixedPoints?.sigmaArgs(a);
+  if(args&&args.every(x=>x.type==='num'||scope.get(x.name)==='n')){
+   const fn=catalog.get('fixed_points');needed.add(fn.name);return fn.name+'('+args.map(E).join(',')+')';
+  }
+ }
  if(a.type==='num')return literal(a.value);
  if(a.type==='var'){if(!scope.has(a.name))throw Error('未定義の変数: '+a.name);return scope.get(a.name);}
  if(a.type==='neg')return '(-'+E(a.x)+')';

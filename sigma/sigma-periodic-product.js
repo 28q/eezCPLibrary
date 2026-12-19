@@ -118,13 +118,17 @@ function match(ast){
  const factors=[...byName.values()].filter(f=>live.has(f.name)),groups=[...groupMap.values()];
  let period=1n;for(const f of factors)period=period/gcd(period,f.period)*f.period;
  if(period>BigInt(MAX_PERIOD))return null;
+ const fixed=factors.every(f=>!f.slopeByCoord.length&&f.terms.every(([name])=>name===null))&&
+  groups.every(g=>g.poly.every(t=>!t.coords.length));
  return {
   id:ID,name:'周期付きの区間積 → 1周期の積を二分累乗',
-  cost:'1クエリ O(T + S·min(W,P) + log(1+W/P)) 回の算術演算。T は係数の項数、S は剰余・べき因子の評価量、W は項数、P は周期。C++では連続する同一入力の結果を再利用。作業メモリ O(T+S)。',
+  cost:fixed?'1クエリ O(1+log(1+W/P))。生成時に O(P) 個の表を埋め込む。W は項数、P は周期。':
+   '1クエリ O(T + S·min(W,P) + log(1+W/P)) 回の算術演算。T は係数の項数、S は剰余・べき因子の評価量、W は項数、P は周期。C++では連続する同一入力の結果を再利用。作業メモリ O(T+S)。',
   condition:'固定剰余法・合成周期≤64。添字は mod(Ak+B,m) または (−1)^(Ak+B) の中だけに現れ、A・B は入力の整数アフィン式。各因子はその値と入力の有理多項式（総次数≤8、展開後64項以下、分母は法998244353で可逆）。端点式の途中値の絶対値≤10¹²。空区間の積は1。'+(stride?'range の終点は含まない。':''),
-  derivation:'先頭から1周期だけ各因子を評価する。全周期の積を繰り返し回数だけ累乗し、余った先頭部分の積を掛ける。0を含む周期も逆元を使わず計算する。',
+  derivation:fixed?'因子は端点に依存しない。1周期の累積積と次の零因子までの距離をC++生成時に埋め込み、余り区間の積を定数時間で取得する。逆元は零因子を除いた積にだけ使う。':
+   '先頭から1周期だけ各因子を評価する。全周期の積を繰り返し回数だけ累乗し、余った先頭部分の積を掛ける。0を含む周期も逆元を使わず計算する。',
   definition:'W=P·q+r のとき、答えは周期全体の積の q 乗 × 先頭 r 項の積。',
-  lo,hi,stride,period,denominator,groups,factors,inputs:vars,proven:true
+  lo,hi,stride,period,denominator,groups,factors,fixed,inputs:vars,proven:true
  };
 }
 const pow=(x,d)=>x**BigInt(d);
@@ -172,6 +176,50 @@ function evaluate(p,env){
  const [c,d]=reduce(tail,pow(p.denominator,extra));
  return exactProduct(a,b,repeats,c,d);
 }
+function fixedCpp(p,{bindings,bounds,duplicate}){
+ const {period,factor}=prepare(p,{});
+ const len=Number(period),inverse=O.residue(new E.Q(1n,p.denominator));
+ const values=Array.from({length:len},(_,i)=>mod(inverse*factor(BigInt(i)),MOD));
+ const prefix=[1n],reciprocal=[],zeroLimit=[];
+ // Ignore zero in the products; the independent zero-distance table
+ // determines precisely whether the interval's product is zero modulo MOD.
+ for(const x of values)prefix.push(prefix.at(-1)*(x||1n)%MOD);
+ const cycle=prefix[len];
+ reciprocal[len]=O.residue(new E.Q(1n,cycle));
+ for(let i=len;i>0;--i)reciprocal[i-1]=reciprocal[i]*(values[i-1]||1n)%MOD;
+ const hasZero=values.includes(0n);
+ if(hasZero){
+  let distance=len;
+  for(let i=2*len-1;i>=0;--i){
+   distance=values[i%len]?Math.min(len,distance+1):0;
+   if(i<len)zeroLimit[i]=distance;
+  }
+ }
+ const defs=String.raw`
+constexpr int sigma_fixed_period=${len};
+constexpr int sigma_fixed_prefix[]={${prefix.join(',')}};
+constexpr int sigma_fixed_reciprocal[]={${reciprocal.slice(0,len).join(',')}};
+${hasZero?'constexpr int sigma_fixed_until_zero[]={'+zeroLimit.join(',')+'};':''}
+`;
+ const body=String.raw`
+for(const auto& q:qs){
+ ${duplicate}
+ ${bindings}
+ ${bounds}
+ const long long width=hi-lo+1,repeats=width/sigma_fixed_period;
+ int cursor=int(lo%sigma_fixed_period);if(cursor<0)cursor+=sigma_fixed_period;
+ ${hasZero?'if(width>sigma_fixed_until_zero[cursor]){answer[q.id]=0;continue;}':''}
+ const int end=cursor+int(width%sigma_fixed_period);
+ const mint cycle=sigma_fixed_prefix[sigma_fixed_period];
+ mint tail=sigma_fixed_reciprocal[cursor];
+ if(end>sigma_fixed_period)tail*=cycle*mint(sigma_fixed_prefix[end-sigma_fixed_period]);
+ else tail*=mint(sigma_fixed_prefix[end]);
+ answer[q.id]=!repeats||cycle.v==1?tail:repeats==1?cycle*tail:
+              cycle.v==MOD-1?(repeats%2?-tail:tail):cycle.pow(repeats)*tail;
+}
+`;
+ return {defs,body};
+}
 function cpp(p,{field,integer,lit,bindings}){
  const symbols=new Map(p.factors.map((f,i)=>[f.name,'phase_'+i]));
  const power=(symbol,n)=>n===1?symbol:symbol+'.pow('+n+')';
@@ -207,6 +255,7 @@ function cpp(p,{field,integer,lit,bindings}){
    answer[q.id]=answer[q.id-1];continue;
   }
  }`:'';
+ if(p.fixed)return fixedCpp(p,{bindings,bounds,duplicate});
  const body=String.raw`
 for(const auto& q:qs){
  ${duplicate}

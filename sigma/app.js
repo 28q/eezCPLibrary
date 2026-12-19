@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma19';
+const BUILD='20261220-sigma20';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -387,6 +387,7 @@ const mathExamples=[
  ["転倒数を指定した順列数", "mahonian(n,k)", "queries", "n k\n4 3\n5 3"],
  ["範囲を絞った内包表記", "sum(k^2 for k in range(n+1) if l<=k<r)", "queries", "n l r\n10 2 6\n20 3 9"],
  ["剰余で絞る内包表記", "sum(k^2 for k in range(l,r+1) if k % 3 == 1)", "queries", "l r\n1 10\n0 100"],
+ ["固定点を指定した順列の包除和","C(n,k)*sum((-1)^j*C(n-k,j)*factorial(n-k-j),j,0,n-k)","queries","n k\n0 0\n6 2\n9 3\n998244360 5"],
  ["降下数別の順列数（Eulerian 数）","sum((-1)^j*C(n+1,j)*(k+1-j)^n,j,0,k)","queries","n k\n0 0\n5 2\n10 4\n1000000000000 3"],
  ["完全 p 分木の順序森（Raney 数）","raney(n,p,r)","queries","n p r\n0 3 2\n5 3 2\n7 2 1"],
  ["順序森の畳み込み","sum(raney(k,3,2)*raney(n-k,3,3),k,0,n)","queries","n\n0\n5\n8"],
@@ -466,9 +467,29 @@ function samplePreview(){
   }
  }catch(e){$('sample-info').textContent=e.message;}
 }
-for(const id of ['sample-data','sample-format','sample-start'])$(id).addEventListener('input',()=>{invalidate();samplePreview()});
+let sampleExampleBackup=null;
+function forgetSampleExample(){
+ sampleExampleBackup=null;
+ $('sigma-restore-sample-example').hidden=true;
+}
+for(const id of ['sample-data','sample-format','sample-start'])$(id).addEventListener('input',()=>{forgetSampleExample();invalidate();samplePreview()});
+$('exact-search').addEventListener('change',forgetSampleExample);
+$('sigma-restore-sample-example').addEventListener('click',()=>{
+ const before=sampleExampleBackup;if(!before)return;
+ const field=$('sample-data');
+ field.value=before.text;$('sample-format').value=before.format;$('exact-search').checked=before.exact;
+ forgetSampleExample();invalidate();samplePreview();
+ field.focus({preventScroll:true});field.setSelectionRange(before.start,before.end);
+ field.scrollTop=before.scrollTop;field.scrollLeft=before.scrollLeft;field.scrollIntoView({block:'nearest'});
+});
 $('sample-inputs').addEventListener('click',event=>{
  const button=event.target.closest('[data-sample-example]');if(!button)return;
+ const field=$('sample-data');
+ if(!sampleExampleBackup&&field.value.trim()){
+  sampleExampleBackup={text:field.value,format:$('sample-format').value,exact:$('exact-search').checked,
+   start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop,scrollLeft:field.scrollLeft};
+  $('sigma-restore-sample-example').hidden=false;
+ }
  const example=button.dataset.sampleExample;
  if(example==='table-2'||example==='table-3'){
   const d=Number(example.at(-1)),lines=[d===2?'x,y,value':'x,y,z,value'];

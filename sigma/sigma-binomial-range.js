@@ -451,6 +451,100 @@ function rSeries(ast){
 }
 const raney={ID:RANEY_ID,match:rMatch,convolution:rConvolution,series:rSeries,evalArgs:rExact,evalAt:rEvalAt,cpp:rCpp};
 
-root.SigmaBinomialRange={match,cpp,ID,subsetChain,narayana,raney};
+// Choose K fixed positions, then derange the other N−K positions.
+// Inclusion–exclusion gives D_m=Σ_{j=0}^m (−1)^j C(m,j)(m−j)!.
+// D_m=mD_(m−1)+(−1)^m implies D_(q·p+r)≡(−1)^(q·p)D_r (mod p).
+const FIXED_ID='fixed-point-permutations',FIXED_LIMIT=1000000000000n;
+const fpNatural=a=>a?.type==='var'||a?.type==='num'&&a.value.b===1n&&a.value.a>=0n&&a.value.a<=FIXED_LIMIT;
+function fpSigma(ast){
+ let sum=ast,head=null;
+ if(ast?.type==='bin'&&ast.op==='*'){
+  const parts=[ast.left,ast.right];
+  sum=parts.find(a=>a.type==='call'&&a.name==='sum');
+  head=parts.find(a=>a!==sum);
+ }
+ if(sum?.type!=='call'||sum.name!=='sum'||sum.args.length!==4)return null;
+ const [body,j,L,M]=sum.args;
+ if(j.type!=='var'||scLiteral(L)!==0n||M.type!=='bin'||M.op!=='-')return null;
+ const N=M.left,K=M.right,isJ=a=>a?.type==='var'&&a.name===j.name;
+ if(!fpNatural(N)||!fpNatural(K)||isJ(N)||isJ(K))return null;
+ const same=(a,b)=>E.format(a)===E.format(b);
+ const isHead=a=>a?.type==='call'&&a.name==='binomial'&&same(a.args[0],N)&&same(a.args[1],K);
+ const fs=flatten(body);
+ if(head){if(!isHead(head)||fs.length!==3)return null;}
+ else {
+  if(fs.length!==4)return null;
+  head=fs.find(isHead);if(!head)return null;
+ }
+ const inner=fs.filter(a=>a!==head);
+ if(inner.length!==3)return null;
+ const sign=inner.find(a=>a.type==='bin'&&a.op==='^'&&scLiteral(a.left)===-1n&&isJ(a.right));
+ const choose=inner.find(a=>a.type==='call'&&a.name==='binomial'&&same(a.args[0],M)&&isJ(a.args[1]));
+ const fact=inner.find(a=>a.type==='call'&&a.name==='factorial'&&a.args[0].type==='bin'&&a.args[0].op==='-'&&
+  same(a.args[0].left,M)&&isJ(a.args[0].right));
+ return sign&&choose&&fact?[N,K]:null;
+}
+function fpMatch(ast){
+ const sum=fpSigma(ast);
+ const args=sum||(ast?.type==='call'&&ast.name==='fixed_points'&&ast.args.length===2&&ast.args.every(fpNatural)?ast.args:null);
+ if(!args)return null;
+ return {id:FIXED_ID,args,proven:true,name:sum?'包除和 → 固定点を指定した順列数':'固定点を指定した順列数（Rencontres）',
+  cost:'O(U+V+W+Q)。U は完全順列の累積計算の末尾、V は使う二項係数表の最大行、W は表外で Lucas の各桁の積を求める長さの合計。追加メモリ O(U+V+Q)。',
+  condition:'0≤N,K≤10¹²。K>N なら0、K=N なら1。法 p=998244353。二項係数が0のものを除き、(N−K) mod p < 2²¹。表外の二項係数の積は合計400万項まで。画面の非自明な厳密値は N−K≤1024 と4万bitまで。',
+  definition:'N 要素の順列で、p[i]=i となる場所がちょうど K 個あるものの個数。N=0,K=0 では空の順列を1通りと数える。',
+  derivation:'固定する位置を先に K 個選び、残りは完全順列にする。包除の全和は D_m=mD_(m−1)+(−1)^m（m=N−K、D₀=1）。法 p の倍数で漸化式がリセットされるので、残りの添字だけで D_m を計算する。'};
+}
+const fpTerms=[1n,0n];
+function fpExact(args,budget){
+ if(args.length!==2||args.some(x=>x.b!==1n)||args[0].a<0n||args[0].a>FIXED_LIMIT||
+    args[1].a < -FIXED_LIMIT||args[1].a>FIXED_LIMIT)
+  throw Error('fixed_points は整数 0 ≤ n ≤ 10¹²、|k| ≤ 10¹² が必要です');
+ const [N,K]=args.map(x=>x.a);
+ if(K<0n||K>N)return E.q(0);
+ const M=N-K;
+ if(M===0n)return E.q(1);if(M===1n)return E.q(0);
+ if(M>1024n)throw Error('固定点を指定した順列数の厳密検算は n−k≤1024 です');
+ const m=Number(M),missing=Math.max(0,m+1-fpTerms.length),t=K<M?K:M;
+ if(budget&&(budget.steps+=missing+Number(t))>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');
+ for(let i=fpTerms.length;i<=m;i++)fpTerms.push(BigInt(i)*fpTerms[i-1]+(i%2?-1n:1n));
+ let c=1n;for(let j=1n;j<=t;j++)c=c*(N-t+j)/j;
+ return E.q(c*fpTerms[m]);
+}
+function fpEvalAt(plan,env){return fpExact(plan.args.map(x=>x.type==='num'?x.value:E.q(env[x.name])));}
+function fpCpp(plan,{integer,bindings}){
+ const [n,k]=plan.args.map(x=>'checked_nonnegative('+integer(x)+')');
+ const body=String.raw`
+long long budget=${BUDGET}LL,upto=-1,estimate=0;
+int maximum=0;
+struct FixedRow {long long n,k;int r,id;};
+vector<FixedRow> rows;
+for(auto q:qs){${bindings}long long N=${n},K=${k};
+ if(K>N)continue;if(K==N){answer[q.id]=mint(1);continue;}
+ long long M=N-K;
+ // A zero binomial coefficient needs no derangement prefix.
+ if(K%MOD>N%MOD)continue;
+ int r=M%MOD;
+ if(r==1)continue;
+ if(r>=(1<<21))throw runtime_error("fixed point derangement residue must be < 2^21");
+ maximum=max(maximum,r);
+ rows.push_back({N,K,r,q.id});
+ if(N<(1LL<<21)){upto=max(upto,N);if(estimate<2*(1LL<<21))estimate+=bw_seed_cost(N,K);}
+}
+if(rows.empty())return answer;
+Poly d(maximum+1);d[0]=1;
+for(int i=1;i<=maximum;++i)d[i]=mint(i)*d[i-1]+mint(i&1?-1:1);
+Comb comb;const bool dense=upto>=0&&estimate>=2*(upto+1);if(dense)comb.ensure(upto);
+for(const auto& q:rows){
+ mint x=d[q.r];if(!x.v)continue;
+ if((q.n-q.k-q.r)&1)x=-x;
+ const mint c=dense&&q.n<=upto?comb.choose(q.n,q.k):bw_lucas(q.n,q.k,budget);
+ answer[q.id]=c*x;
+}
+`;
+ return {defs:lucasHelpers,body};
+}
+const fixedPoints={ID:FIXED_ID,match:fpMatch,sigmaArgs:fpSigma,evalArgs:fpExact,evalAt:fpEvalAt,cpp:fpCpp,LIMIT:FIXED_LIMIT};
+
+root.SigmaBinomialRange={match,cpp,ID,subsetChain,narayana,raney,fixedPoints};
 if (typeof module!=='undefined') module.exports=root.SigmaBinomialRange;
 })(typeof globalThis!=='undefined'?globalThis:this);
