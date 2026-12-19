@@ -20,6 +20,22 @@ for(const [s,word,line,col,fixed] of cases){
  const r=D.repair(s,d,parse);const proposed=r?s.slice(0,r.start)+r.text+s.slice(r.end):null;
  assert.equal(proposed,fixed,s);if(proposed!==null) assert.doesNotThrow(()=>parse(proposed));count++;
 }
+const slash=String.fromCharCode(92), br=slash+slash;
+for(const [condition,word] of [
+ ['k'+slash+'equiv ５.５'+slash+'pmod{9}','５.５'],
+ ['k'+slash+'equiv 2'+slash+'pmod{６５}','６５'],
+ ['k'+slash+'equiv 2'+slash+'pmod{5}'+br+' k<5',br]
+]){
+ const line='  '+condition, source='ｎ² +'+String.fromCharCode(10)+slash+'sum_{'+slash+'substack{０'+slash+'le k<n+1'+br+String.fromCharCode(10)+line+'}}{k²}';
+ const start=source.lastIndexOf(word);
+ assert.throws(()=>parse(source),error=>{
+  const d=D.locate(source,error);
+  assert.equal(d.start,start);assert.equal(d.end,start+word.length);
+  assert.equal(d.token,word);assert.equal(d.line,3);assert.equal(d.column,[...line.slice(0,line.lastIndexOf(word))].length+1);
+  return true;
+ });
+ count++;
+}
 for(const d of [null,{position:-1},{position:4},{position:0.5},new Error('no source offset')]){
  assert.equal(D.locate('a+b',d),null);count++;
 }
