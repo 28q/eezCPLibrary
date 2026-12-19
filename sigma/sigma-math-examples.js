@@ -8,6 +8,7 @@ const kinds = {
 // Extras are keyed by label so the order of app.js presets can change.
 // New presets still appear and can be searched by name and input formula.
 const details = new Map([
+  ['印付き部分集合の区間和',['combinatorics','入れ子 部分集合 マーク 包含 二項係数 marked subset absorption binomial','n 要素の集合から大きさが l〜r の部分集合を選び、その中のちょうど m 要素に印を付ける。選び方の総数を求める。']],
   ['中央三項係数（±1・0 の歩道）',['combinatorics','central trinomial coefficient 三項係数 散歩 歩道 一次元 歩数','位置 0 から出発し、各ステップで −1・0・+1 のいずれかを選ぶ。n 歩後に位置 0 に戻る列の個数を求める。']],
   ['中央 Delannoy 数（等比重み付き二項二乗和）',['combinatorics','デラノイ 格子経路 二項二乗 geometric weight diagonal lattice paths','右・上・右上に1歩ずつ進んで (0,0) から (n,n) に至る経路の個数を求める。']],
   ['重み付き二項和',['combinatorics','二項係数べき重み モーメント binomial moments','二項係数を添字の3乗で重みづけし、0 から n までの和を求める。']],

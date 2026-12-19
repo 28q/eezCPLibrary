@@ -7,6 +7,11 @@ data:
     title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
       \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
   - icon: ':warning:'
+    path: daily/fps/OnlineFunctions.hpp
+    title: "\u9010\u6B21\u5165\u529B\u306E FPS \u9664\u7B97\u30FB\u5BFE\u6570\u30FB\
+      \u4E00\u822C\u5316\u51AA\u30FB\u5E73\u65B9\u6839\u30FB\u6B63\u5F26\u3068\u4F59\
+      \u5F26"
+  - icon: ':warning:'
     path: daily/fps/OnlineSeries.hpp
     title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB\
       \u30AA\u30F3\u30E9\u30A4\u30F3\u9006\u5143\u3068\u6307\u6570\u30FB\u30B0\u30E9\
@@ -17,6 +22,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_functions.cpp
+    title: tests/daily_online_functions.cpp
   - icon: ':warning:'
     path: tests/relaxed_convolution.cpp
     title: tests/relaxed_convolution.cpp
@@ -96,11 +104,13 @@ data:
   isVerificationFile: false
   path: daily/convolution/RelaxedConvolution.hpp
   requiredBy:
+  - daily/fps/OnlineFunctions.hpp
   - daily/fps/ImplicitSystem.hpp
   - daily/fps/OnlineSeries.hpp
   - tests/relaxed_convolution.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-15 23:47:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

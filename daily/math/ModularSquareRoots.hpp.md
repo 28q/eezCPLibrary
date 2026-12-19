@@ -7,6 +7,10 @@ data:
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/BivariateRational.hpp
+    title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
+      \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
+  - icon: ':warning:'
     path: daily/fps/CountingSeries.hpp
     title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirling\
       \ \u6570\u30FBBell \u6570\u3068\u6BCD\u95A2\u6570"
@@ -47,6 +51,11 @@ data:
       \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
       \u51AA"
   - icon: ':warning:'
+    path: daily/fps/OnlineFunctions.hpp
+    title: "\u9010\u6B21\u5165\u529B\u306E FPS \u9664\u7B97\u30FB\u5BFE\u6570\u30FB\
+      \u4E00\u822C\u5316\u51AA\u30FB\u5E73\u65B9\u6839\u30FB\u6B63\u5F26\u3068\u4F59\
+      \u5F26"
+  - icon: ':warning:'
     path: daily/fps/PartialFractions.hpp
     title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
       \u89E3\u3068\u518D\u5408\u6210"
@@ -60,6 +69,10 @@ data:
     title: "\u5168\u56E0\u5B50\u306E\u9664\u5916\u7A4D\u306E\u6307\u5B9A\u4FC2\u6570\
       \u30FB\u591A\u9805\u5F0F\u7A4D\u306E\u4FC2\u6570\u306B\u95A2\u3059\u308B\u504F\
       \u5FAE\u5206"
+  - icon: ':warning:'
+    path: daily/fps/RationalHadamard.hpp
+    title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E Hadamard \u7A4D\u30FB\u7D2F\u7A4D\
+      \u548C\u30FB\u968E\u5DEE\u3068\u6DFB\u5B57\u91CD\u307F"
   - icon: ':warning:'
     path: daily/fps/RationalQueries.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
@@ -92,6 +105,9 @@ data:
     path: tests/daily_fps_moments.cpp
     title: tests/daily_fps_moments.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_rational_algebra.cpp
+    title: tests/daily_fps_rational_algebra.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
@@ -100,6 +116,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_mod_fps.cpp
     title: tests/daily_mod_fps.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_functions.cpp
+    title: tests/daily_online_functions.cpp
   - icon: ':warning:'
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
@@ -327,15 +346,18 @@ data:
   isVerificationFile: false
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
+  - daily/fps/OnlineFunctions.hpp
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
   - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
   - daily/fps/DifferentialSeries.hpp
   - daily/fps/PolynomialTools.hpp
   - daily/fps/MatrixSeries.hpp
   - daily/fps/ModFPS.hpp
   - daily/fps/MultivariateSeries.hpp
   - daily/fps/SeriesComposition.hpp
+  - daily/fps/BivariateRational.hpp
   - daily/fps/ImplicitSystem.hpp
   - daily/fps/ProductTree.hpp
   - daily/fps/RationalQueries.hpp
@@ -354,6 +376,8 @@ data:
   - tests/modular_square_roots.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/daily_rational_queries.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-16 01:14:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

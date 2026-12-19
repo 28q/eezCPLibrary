@@ -14,11 +14,19 @@ data:
     title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
       \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
   - icon: ':warning:'
+    path: daily/fps/OnlineFunctions.hpp
+    title: "\u9010\u6B21\u5165\u529B\u306E FPS \u9664\u7B97\u30FB\u5BFE\u6570\u30FB\
+      \u4E00\u822C\u5316\u51AA\u30FB\u5E73\u65B9\u6839\u30FB\u6B63\u5F26\u3068\u4F59\
+      \u5F26"
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_functions.cpp
+    title: tests/daily_online_functions.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -246,9 +254,11 @@ data:
   isVerificationFile: false
   path: daily/fps/OnlineSeries.hpp
   requiredBy:
+  - daily/fps/OnlineFunctions.hpp
   - daily/fps/ImplicitSystem.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -29,10 +29,10 @@ function match(expression){
  const growth=degree===1?'O(H+1+K log(U+2)+Q)':'O((H+L+1)·(t+1)+K·s² log(U+2)+Q)';
  const symbols=degree===1?'':' L は遠方で漸化式を進める項数、t は非零ラグ数、s は分子・分母の係数列の大きい方の長さ。';
  return {...common,
-  name:degree===1?'等比型の係数を累乗 / 一括前計算':'有理母関数のクエリ列 → 係数の単項計算 / 一括前計算',
-  cost:'整列 O(Q log Q)（入力順が昇順なら O(Q)）。密な先頭区間と疎な残りに分け、'+growth+'。Q はクエリ数、U は最大添字、H は前計算の末尾（なしなら −1）、K は単項計算する異なる添字数。'+symbols,
-  condition:'証明済みの一変数の有理母関数。分母次数≤24、分子の係数列の長さ≤32。前計算の末尾 H は 2²¹ 未満、疎計算は推定1.2億演算まで。'+domain,
-  derivation:'クエリを添字で整列して同じ添字をまとめる。推定演算量を比べ、密な先頭区間だけを一度前計算する。'+(degree===1?'残りは初期係数を参照するか、二分累乗で等比型の末尾の係数を求める。':'残りは Bostan–Mori / 漸化式で取り出す。2²¹ 以上の添字が連続するときは、分母次数ぶんの項だけを求め、その先は厳密な漸化式で進める。')+'結果は入力順に戻す。'
+  name:degree===1?'等比型の係数を累乗 / 一括前計算':'有理母関数 → 前計算・単項計算・漸化式',
+  cost:'整列 O(Q log Q)（すでに非減少順なら O(Q)）。整列を除いて '+growth+'。Q はクエリ数、U は最大添字、H は前計算の末尾（なしなら −1）、K は単項計算する異なる添字数。'+symbols,
+  condition:'証明済みの一変数の有理母関数。分母次数≤24、分子の係数列の長さ≤32。前計算の末尾 H は 2²¹ 未満。前計算しない添字の推定演算量は計1.2億まで。'+domain,
+  derivation:'先頭を前計算する場合は、添字 0 から H までを一度だけ計算する。'+(degree===1?'残りは初期係数を参照するか、二分累乗で等比型の末尾の係数を求める。':'残りの添字は Bostan–Mori / 漸化式で単項計算する。2²¹ 以上で連続する添字が分母次数より多いときは、最初の分母次数ぶんだけ単項計算し、以降を漸化式で求める。')+'同じ添字は一度だけ計算し、答えを入力順に返す。'
  };
 }
 function cpp(plan,{field}){
@@ -87,7 +87,7 @@ for(const auto& query:qs)upper=max(upper,${coordinate});
 constexpr long long prefix_max=(1LL<<21)-1;
 constexpr unsigned long long sparse_budget=${SPARSE_BUDGET}ULL;
 const auto emit_prefix=[&](long long end){return sigma_rq_dense::coefficients(static_cast<int>(end));};
-// A tiny dense batch is cheaper to answer directly than to sort.
+// Skip sorting for a batch confined to a tiny index range.
 if(upper<=64 && qs.size()>=4){
  const auto prefix=emit_prefix(upper);
  for(const auto& query:qs)answer[query.id]=mint(prefix[${coordinate}].v);
@@ -105,7 +105,9 @@ for(const auto& query:qs)if(${coordinate}!=last){
   if(dense_work<=work && work-dense_work>=best_saving){best_saving=work-dense_work;split=last;covered_work=work;}
  }
 }
-if(work-covered_work>sparse_budget)throw runtime_error("sparse rational query work limit exceeded (120000000 estimated operations)");
+// Charge only work outside the selected prefix: distinct nth lookups
+// (including each far run's seeds) plus recurrence advances.
+if(work-covered_work>sparse_budget)throw runtime_error("rational query work estimate exceeds ${SPARSE_BUDGET} outside the selected prefix; split the query batch");
 // Minimize estimated total work: prefix work + tail nth calls + recurrence steps.
 const auto prefix=split<0?sigma_rq_dense::Poly{}:emit_prefix(split);
 last=-1;

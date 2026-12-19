@@ -153,6 +153,94 @@ function cpp(plan,{integer,lit,bindings}) {
  };
 }
 
-root.SigmaBinomialRange={match,cpp,ID};
+// Marked-subset absorption:
+// C(N,k) C(k,M) = C(N,M) C(N-M,k-M). Choose the M marks first,
+// then choose the remaining k−M elements. For negative k the first
+// factor is 0 and for k>N it is 0; M>N makes the whole sum empty.
+const SC_ID='marked-subset-chain',SC_LIMIT=1000000000000n,SC_EXACT=2048n;
+function scLiteral(a){
+ if(a?.type==='num'&&a.value.b===1n)return a.value.a;
+ if(a?.type==='neg'&&a.x.type==='num'&&a.x.value.b===1n)return -a.x.value.a;
+ return null;
+}
+function scMatch(ast) {
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,lo,hi]=ast.args;
+ const same=(a,b)=>E.format(a)===E.format(b),isK=x=>x?.type==='var'&&x.name===k.name;
+ const arg=x=>x?.type==='var'&&!isK(x)||scLiteral(x)!==null&&scLiteral(x)>=-SC_LIMIT&&scLiteral(x)<=SC_LIMIT;
+ const endpoint=x=>arg(x)||x?.type==='neg'&&x.x.type==='var'&&!isK(x.x);
+ if(k.type!=='var'||!endpoint(lo)||!endpoint(hi))return null;
+ const factors=flatten(body),picks=factors.filter(x=>x.type==='call'&&x.name==='binomial'&&x.args.length===2);
+ if(picks.length!==2||factors.length>3)return null;
+ const others=factors.filter(x=>!picks.includes(x));
+ if(others.length&&!others.every(x=>x.type==='bin'&&x.op==='^'&&scLiteral(x.left)===-1n&&isK(x.right)))return null;
+ function pair(a,b){
+  const N=a.args[0],ank=a.args[1],bkm=b.args[1];
+  if(!arg(N)||!isK(b.args[0]))return null;
+  if(!(isK(ank)||ank.type==='bin'&&ank.op==='-'&&same(ank.left,N)&&isK(ank.right)))return null;
+  const M=bkm.type==='bin'&&bkm.op==='-'&&isK(bkm.left)?bkm.right:bkm;
+  if(!arg(M))return null;
+  const fixed=scLiteral(M);
+  // Small fixed ordinary orders are already served by polynomial-weighted binomial range.
+  if(fixed!==null&&(fixed<0n||fixed<=BigInt(DEGREE_LIMIT)&&isK(ank)&&bkm===M))return null;
+  const alternating=others.length===1;
+  return {id:SC_ID,upper:N,marked:M,lo,hi,alternating,proven:true,
+   name:alternating?'印付き部分集合の交代和（Pascal の恒等式）':'印付き部分集合の区間和',
+   cost:'O(W+Q log(U+2))、追加メモリ O(1)（入出力を除く）。W は Lucas の各桁の走査・初期係数構築の合計、U は最大の N。全範囲は区間走査なし。',
+   condition:'0≤N,M≤10¹²、区間は両端を含み、端点の絶対値も10¹²以下。L>R または M>N なら0。法998244353、呼び出し全体で走査・初期係数構築は400万ステップまで。画面の厳密値は1行2048ステップと4万bitまで。',
+   definition:'N 要素の集合から大きさ k∈[L,R] の部分集合を選び、その中から M 要素に印を付ける。'+(alternating?'選んだ k が奇数なら −1、偶数なら +1 を足す。':'すべての選び方を数える。'),
+   derivation:'印付き M 要素を先に選び、残りの N−M 要素から k−M 要素を選ぶ。C(N,k)C(k,M)=C(N,M)C(N−M,k−M)。'+(alternating?'許される各桁では Σⱼ₌₀ʰ(−1)ʲC(U,j)=(−1)ʰC(U−1,h)（U>0）で区間をまとめる。':'全範囲なら残りの選び方は 2^(N−M)。部分範囲は二項係数の区間和。')};
+ }
+ return pair(picks[0],picks[1])||pair(picks[1],picks[0]);
+}
+function scExact(plan,env) {
+ const read=a=>a.type==='var'?BigInt(env[a.name]):a.type==='neg'&&a.x.type==='var'?-BigInt(env[a.x.name]):scLiteral(a);
+ const N=read(plan.upper),M=read(plan.marked),L=read(plan.lo),R=read(plan.hi);
+ if(N<0n||M<0n||[N,M,L,R].some(x=>x < -SC_LIMIT||x>SC_LIMIT))throw Error('0 ≤ N,M ≤ 10¹² と、端点の絶対値10¹²以下が必要です');
+ const U=N-M,lo=L<M?0n:L-M,hi=R>N?U:R-M;
+ if(M>N||lo>hi)return E.q(0);
+ let left=SC_EXACT;
+ const side=(n,k)=>k<n-k?k:n-k;
+ const spend=x=>{if((left-=x)<0n)throw Error('画面での厳密検算は係数構築と走査が1行2048ステップまでです');};
+ const choose=(n,k)=>{
+  if(k<0n||k>n)return 0n;
+  let ans=1n;k=side(n,k);spend(k);
+  for(let i=1n;i<=k;i++)ans=ans*(n-k+i)/i;
+  return ans;
+ };
+ const head=choose(N,M);
+ if(plan.alternating){
+  const prefix=x=>x<0n?0n:U===0n?1n:x>=U?0n:(x&1n?-1n:1n)*choose(U-1n,x);
+  return E.q((M&1n?-head:head)*(prefix(hi)-prefix(lo-1n)));
+ }
+ if(lo===0n&&hi===U){
+  if(U>=40000n)throw Error('画面の厳密値は4万bitまで。生成C++では法998244353で計算します');
+  return E.q(head*(1n<<U));
+ }
+ spend(hi-lo);
+ let tail=0n;
+ if(side(U,lo)<=side(U,hi)){
+  let z=choose(U,lo);
+  for(let k=lo;k<=hi;k++){tail+=z;if(k<hi)z=z*(U-k)/(k+1n);}
+ }else{
+  let z=choose(U,hi);
+  for(let k=hi;k>=lo;k--){tail+=z;if(k>lo)z=z*k/(U-k+1n);}
+ }
+ return E.q(head*tail);
+}
+function scCpp(plan,{integer,bindings}) {
+ const arg=a=>'checked_signed('+integer(a)+')';
+ const init='long long N='+arg(plan.upper)+',M='+arg(plan.marked)+',L='+arg(plan.lo)+',R='+arg(plan.hi)+';';
+ return {defs:helpers,body:'long long budget='+BUDGET+'LL;for(auto q:qs){'+bindings+init+
+  'if(N<0||M<0)throw runtime_error("marked subset counts require N,M >= 0");'+
+  'if(M>N||L>R||R<M||L>N)continue;'+
+  'int nh=N/MOD,nl=N%MOD,mh=M/MOD,ml=M%MOD;if(mh>nh||ml>nl)continue;'+
+  'mint head=bw_choose(nh,mh,budget)*bw_choose(nl,ml,budget);'+
+  (plan.alternating?'if(M&1)head=-head;':'')+
+  'answer[q.id]=head*bw_range(N-M,L-M,R-M,mint('+(plan.alternating?'MOD-1':'1')+'),budget);}'};
+}
+const subsetChain={ID:SC_ID,match:scMatch,evalAt:scExact,cpp:scCpp};
+
+root.SigmaBinomialRange={match,cpp,ID,subsetChain};
 if (typeof module!=='undefined') module.exports=root.SigmaBinomialRange;
 })(typeof globalThis!=='undefined'?globalThis:this);

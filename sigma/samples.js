@@ -490,9 +490,16 @@ function analyze(text,options={}){
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
   periodSearch.ambiguous?'訓練点に一致するが異なる前置列・周期候補があり、絞り込めません。'+(hint||'別の添字のデータを追加してください。'):
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
+ // All result paths reserve the holdout, but ambiguity or no training fit
+ // never uses its values. The UI must not claim otherwise.
+ const ambiguous=quasiAmbiguous||periodSearch.ambiguous||expSearch.reason==='ambiguous';
+ const checked=ordinary||proposed||periodSearch.plan||ratioSearch.plan||expSearch.plan||strided||g||recurrenceRejected;
+ const splitInfo=ambiguous?train+'件の推定点だけでは候補を絞れないため、残り'+holdout+'件での検算には進んでいません。':
+  count+'件中、'+train+'件を推定用に、残り'+holdout+'件を検算用に分けました。'+
+  (checked?'':'推定できる候補がなかったため、検算には進んでいません。');
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
-  structure:{type:'データからの推測',reason:quasiAmbiguous?train+'件の推定点だけでは候補を絞れないため、残り'+holdout+'件での検算には進んでいません。':count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
+  structure:{type:'データからの推測',reason:splitInfo+(ambiguous?'':consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
   differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,strideDomain:strided?{start:strided.start,step:strided.stride,order:strided.g.order}:null,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 const evaluationMod=998244353n,evaluationMax=(1n<<63n)-1n;

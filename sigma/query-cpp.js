@@ -107,9 +107,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
   const generated=MH.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='binomial-weighted-range'){
+ if(p.id==='binomial-weighted-range'||p.id==='marked-subset-chain'){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
-  const generated=BW.cpp(p,{integer,lit,bindings});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='marked-subset-chain'?BW.subsetChain:BW).cpp(p,{integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  const maxcoord='long long U=0,V=0;for(auto q:qs){U=max(U,q.n);V=max(V,q.m);}';
  if(p.id==='polynomial'){const terms=p.terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([x,k])=>'*mint('+field(x)+').pow('+k+')').join(''));body='for(auto q:qs){'+bindings+'answer[q.id]='+ (terms.join('+')||'mint(0)')+';}';}

@@ -41,6 +41,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_functions.cpp
+    title: tests/daily_online_functions.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -568,6 +571,7 @@ data:
   - daily/fps/ImplicitSystem.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

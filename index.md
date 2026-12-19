@@ -874,6 +874,10 @@ data:
       title: daily/ntt998.hpp
   - name: daily/fps
     pages:
+    - icon: ':warning:'
+      path: daily/fps/BivariateRational.hpp
+      title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\
+        \u884C\u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
     - icon: ':heavy_check_mark:'
       path: daily/fps/BivariateSeriesInverse.hpp
       title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
@@ -947,6 +951,11 @@ data:
       title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\
         \u4E92\u5909\u63DB"
     - icon: ':warning:'
+      path: daily/fps/OnlineFunctions.hpp
+      title: "\u9010\u6B21\u5165\u529B\u306E FPS \u9664\u7B97\u30FB\u5BFE\u6570\u30FB\
+        \u4E00\u822C\u5316\u51AA\u30FB\u5E73\u65B9\u6839\u30FB\u6B63\u5F26\u3068\u4F59\
+        \u5F26"
+    - icon: ':warning:'
       path: daily/fps/OnlineSeries.hpp
       title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB\
         \u30AA\u30F3\u30E9\u30A4\u30F3\u9006\u5143\u3068\u6307\u6570\u30FB\u30B0\u30E9\
@@ -986,6 +995,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/fps/RationalFunctionCoefficient.hpp
       title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
+    - icon: ':warning:'
+      path: daily/fps/RationalHadamard.hpp
+      title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E Hadamard \u7A4D\u30FB\u7D2F\u7A4D\
+        \u548C\u30FB\u968E\u5DEE\u3068\u6DFB\u5B57\u91CD\u307F"
     - icon: ':warning:'
       path: daily/fps/RationalPointInterpolation.hpp
       title: "\u6709\u7406\u95A2\u6570\u306E\u70B9\u88DC\u9593"
@@ -4100,6 +4113,9 @@ data:
       path: tests/daily_fps_moments.cpp
       title: tests/daily_fps_moments.cpp
     - icon: ':warning:'
+      path: tests/daily_fps_rational_algebra.cpp
+      title: tests/daily_fps_rational_algebra.cpp
+    - icon: ':warning:'
       path: tests/daily_fps_system.cpp
       title: tests/daily_fps_system.cpp
     - icon: ':warning:'
@@ -4384,6 +4400,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_online_deletable_line_minimum.cpp
       title: tests/daily_online_deletable_line_minimum.cpp
+    - icon: ':warning:'
+      path: tests/daily_online_functions.cpp
+      title: tests/daily_online_functions.cpp
     - icon: ':warning:'
       path: tests/daily_online_incremental_scc.cpp
       title: tests/daily_online_incremental_scc.cpp

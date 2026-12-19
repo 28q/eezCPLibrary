@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/fps/BivariateRational.hpp
+    title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
+      \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
   - icon: ':heavy_check_mark:'
     path: daily/fps/BivariateSeriesInverse.hpp
     title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
@@ -64,6 +68,10 @@ data:
       \u30FB\u591A\u9805\u5F0F\u7A4D\u306E\u4FC2\u6570\u306B\u95A2\u3059\u308B\u504F\
       \u5FAE\u5206"
   - icon: ':warning:'
+    path: daily/fps/RationalHadamard.hpp
+    title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E Hadamard \u7A4D\u30FB\u7D2F\u7A4D\
+      \u548C\u30FB\u968E\u5DEE\u3068\u6DFB\u5B57\u91CD\u307F"
+  - icon: ':warning:'
     path: daily/fps/RationalQueries.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
       Mori\u30FB\u7B49\u9593\u9694\u306E\u9805\u306E\u62BD\u51FA"
@@ -105,6 +113,9 @@ data:
     path: tests/daily_fps_moments.cpp
     title: tests/daily_fps_moments.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_rational_algebra.cpp
+    title: tests/daily_fps_rational_algebra.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
@@ -113,6 +124,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_mod_fps.cpp
     title: tests/daily_mod_fps.cpp
+  - icon: ':warning:'
+    path: tests/daily_online_functions.cpp
+    title: tests/daily_online_functions.cpp
   - icon: ':warning:'
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
@@ -310,12 +324,14 @@ data:
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
   - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
   - daily/fps/DifferentialSeries.hpp
   - daily/fps/PolynomialTools.hpp
   - daily/fps/MatrixSeries.hpp
   - daily/fps/ModFPS.hpp
   - daily/fps/MultivariateSeries.hpp
   - daily/fps/SeriesComposition.hpp
+  - daily/fps/BivariateRational.hpp
   - daily/fps/ImplicitSystem.hpp
   - daily/fps/BivariateSeriesInverse.hpp
   - daily/fps/ProductTree.hpp
@@ -336,6 +352,8 @@ data:
   - tests/daily_bivariate_series_inverse.cpp
   - tests/daily_counts_and_cg.cpp
   - tests/daily_rational_queries.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
