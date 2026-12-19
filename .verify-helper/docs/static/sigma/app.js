@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma14';
+const BUILD='20261220-sigma15';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -251,8 +251,9 @@ function renderSampleND(){
  renderCode();tab('overview');
 }
 function renderSampleNDCode(){
- const hasCandidate=SigmaSampleEval.hasCandidate(result);
- $('code-proof').textContent=hasCandidate?'GUESSED — 未証明の多項式候補です。未入力点に対する正しさは保証しません。':'候補なし — 独立検算に一致した候補はありません。';
+ const hasCandidate=SigmaSampleEval.hasCandidate(result),ambiguous=result.search.reason==='coordinate-ambiguous';
+ $('code-proof').textContent=ambiguous?'入力座標だけでは候補を区別できません。':
+  hasCandidate?'GUESSED — 未証明の多項式候補です。未入力点に対する正しさは保証しません。':'候補なし — 独立検算に一致した候補はありません。';
  $('code-proof').className=hasCandidate?'proof-banner guessed':'proof-banner';
  $('arithmetic-note').textContent='C++17 / 1点の候補値 mod 998244353 / 外部ライブラリ不要';
  try{
@@ -263,7 +264,7 @@ function renderSampleNDCode(){
   $('download-code').disabled=$('copy-code').disabled=false;
  }catch(e){
   $('cpp-code').replaceChildren();$('sequence-api').hidden=true;
-  $('code-note').textContent=e.message;$('download-code').disabled=$('copy-code').disabled=true;
+  $('code-note').textContent=ambiguous?result.sampleNotice:e.message;$('download-code').disabled=$('copy-code').disabled=true;
  }
 }
 function sequenceOutput(){if(result.mode==='samples-nd')return SigmaCodeOutput.sampleND(result,$('include-main').checked,$('function-name').value);return SigmaCodeOutput.sequence(result,$('code-mode').value,$('include-main').checked,$('function-name').value)}
@@ -350,6 +351,7 @@ const mathExamples=[
  ["転倒数を指定した順列数", "mahonian(n,k)", "queries", "n k\n4 3\n5 3"],
  ["範囲を絞った内包表記", "sum(k^2 for k in range(n+1) if l<=k<r)", "queries", "n l r\n10 2 6\n20 3 9"],
  ["剰余で絞る内包表記", "sum(k^2 for k in range(l,r+1) if k % 3 == 1)", "queries", "l r\n1 10\n0 100"],
+ ["使えるサイズを指定した順序付き分割","compositions(n,1,3,4)","sequence"],
  ["印付き部分集合の区間和", "sum(C(n,k)*C(k,m),k,l,r)", "queries", "n m l r\n8 2 3 5\n12 4 0 12\n1000000000000 2 4 7"],
  ["中央三項係数（±1・0 の歩道）","sum(C(n,2*k)*C(2*k,k),k,0,floor(n/2))","sequence"],
  ["中央 Delannoy 数（等比重み付き二項二乗和）", "sum(C(n,k)^2*2^k,k,0,n)", "sequence"],

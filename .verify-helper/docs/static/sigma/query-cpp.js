@@ -237,16 +237,31 @@ mint sigma_signed_affine_floor_sum(long long lo,long long hi,long long a,long lo
     'while((t+1)*(t+1)<=A)++t;while(t*t>A)--t;mint ans=0;'+
     (unit?'for(long long d=1;d<=t;++d)ans+=mint(A/d);return quotient_moment_term(0)*(mint(2)*ans-mint(t)*mint(t));':
       'for(long long d=1;d<=t;++d){long long c=A/d;ans+=quotient_moment_term(d)*mint(c)+quotient_moment_prefix(c);}return ans-mint(t)*quotient_moment_prefix(t);')+'}\n';
+   defs+=String.raw`
+struct QuotientFullCache {
+ static constexpr unsigned bits=6,size=1U<<bits;
+ u64 key[size]{};
+ mint value[size]{};
+ mint get(long long n) {
+  // Only cache the expensive full sums. A collision replaces one entry.
+  if(n<4096)return quotient_moment_full(n);
+  const u64 k=n;
+  const auto i=(k*u64(11400714819323198485ULL))>>(64-bits);
+  if(key[i]!=k){value[i]=quotient_moment_full(n);key[i]=k;}
+  return value[i];
+ }
+};
+`;
   }
   const endpoints='long long L=checked_signed('+integer(p.lo)+'),R=checked_signed('+integer(p.hi)+');'+
    'if(L>R)continue;if(L<1)throw runtime_error("quotient moments require L >= 1");';
-  if(p.divisorAggregate)body='for(auto q:qs){'+bindings+endpoints+
-   'answer[q.id]=quotient_moment_full(R)-quotient_moment_full(L-1);}';
+  if(p.divisorAggregate)body='QuotientFullCache full;for(auto q:qs){'+bindings+endpoints+
+   'const mint before=full.get(L-1);answer[q.id]=full.get(R)-before;}';
   else{
    const value=['','c','c*c','c*c*c','(c*c)*(c*c)'][p.exponent||1];
-   body='for(auto q:qs){'+bindings+endpoints+
+   body=(hyperbola?'QuotientFullCache full;':'')+'for(auto q:qs){'+bindings+endpoints+
     'long long A=checked_signed('+integer(p.numerator)+');if(A<0)throw runtime_error("quotient moments require A >= 0");'+
-    (hyperbola?'if(L==1&&R>=A){answer[q.id]=quotient_moment_full(A);continue;}':'')+
+    (hyperbola?'if(L==1&&R>=A){answer[q.id]=full.get(A);continue;}':'')+
     (p.remainder?'mint ans=mint(A)*(remainder_weight_prefix(R)-remainder_weight_prefix(L-1));':'mint ans=0;')+
     // floor(A/k) is zero for k>A. A positive quotient q>=k gives a
     // one-element block, so skip both the second division and Faulhaber there.

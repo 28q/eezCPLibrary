@@ -129,6 +129,43 @@ function chooseRows(rows,indices,columns){
  }
  return null;
 }
+// A small exact certificate for scattered samples. A nonzero polynomial
+// H vanishing at all supplied coordinates makes F and F+H indistinguishable
+// there, regardless of the reserved values. Modular rank is only a screen.
+function coordinateAlias(rows,ordered,exponents,axes,first,limit){
+ for(let m=first;m<=limit;++m){
+  if(chooseRows(rows,ordered,m))continue;
+  const coeffs=E.nullVector(rows.map(row=>row.slice(0,m)),m);
+  if(!coeffs)continue;
+  // E.nullVector returns a primitive integral vector. Check its entire
+  // residual exactly so a modular rank deficiency alone proves nothing.
+  const ints=coeffs.map(c=>c.a);
+  if(!ints.some(Boolean)||coeffs.some(c=>c.b!==1n)||
+   !rows.every(row=>ints.reduce((v,c,j)=>v+c*row[j],0n)===0n))continue;
+  const degree=Math.max(...exponents.slice(0,m).map((e,i)=>ints[i]?e.reduce((a,b)=>a+b,0):0));
+  const searchAxes=axes.map(xs=>{
+   const values=xs.slice(0,degree+1),x=xs[0];
+   for(let j=1;values.length<=degree&&j<=degree;++j)
+    for(const n of [x-j,x+j])if(values.length<=degree&&Math.abs(n)<=coordLimit&&!values.includes(n))values.push(n);
+   return values;
+  });
+  // A nonzero polynomial of total degree at most two cannot vanish on
+  // a Cartesian product with degree+1 distinct points on every axis.
+  function pick(axis,coords){
+   if(axis<searchAxes.length){
+    for(const x of searchAxes[axis]){
+     const result=pick(axis+1,[...coords,x]);if(result)return result;
+    }
+    return null;
+   }
+   const value=ints.reduce((a,c,j)=>c?a+c*exponents[j].reduce((v,k,i)=>v*BigInt(coords[i])**BigInt(k),1n):a,0n);
+   return value!==0n?coords:null;
+  }
+  const coords=pick(0,[]);
+  if(coords)return {degree,coords};
+ }
+ return null;
+}
 function bounded(x){
  if(x>=sizeLimit||x<=-sizeLimit)throw RangeError('有理数計算が大きすぎます');
  return x;
@@ -315,20 +352,22 @@ function analyze(text,options={}){
  let lowRankStatus='skipped';
  const scope=sliceMode?'各軸で最大の座標をもつ面をすべて検算専用にします。':
   grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
- function result(candidate,reason,attempts,rankDegree){
+ function result(candidate,reason,attempts,rankDegree,ambiguity=null){
   const factored=candidate?.kind==='separable', lowRank=candidate?.kind==='low-rank',terms=candidate?.terms??null;
   const simple=factored?factorExpr(candidate,variables):lowRank?
    candidate.products.map(p=>factorExpr(p,variables)).reduce((a,b)=>bin('+',a,b)):terms?expr(terms):null;
   const notice=factored?'軸ごとの多項式の積が、各軸の未使用の検算面を含む全点に一致しました。未証明の候補です。':
    lowRank?'ランク '+candidate.rank+' の積の和が、両軸の未使用の検算線を含む全点に一致しました。未証明の候補です。':
    candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
+   ambiguity?'設定した次数上限の範囲で、推定点に合う次数 '+ambiguity.maxCandidateDegree+' 以下の異なる候補を、入力済みの座標では区別できません。C++ は生成しません。'+
+    ' ('+ambiguity.coords.map((x,i)=>variables[i]+' = '+x).join(', ')+') の実測値を追加すると、一部の候補を区別できます。':
    reason==='holdout-mismatch'?'学習データに一致した候補は独立検算に不一致でした。候補は表示しません。':
    reason==='arithmetic-budget'?'厳密な有理数計算の上限を超えたため、推定を中止しました。':
    '学習点に一致し、係数を一意に決められる候補がありません。独立な座標の追加や次数設定を試してください。';
   return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
    samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms:terms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
-   structure:{type:factored?'変数ごとの積の推定':lowRank?'低ランクの積の和の推定':'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
-   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',lowRankStatus,maxDegree,maxUnknowns,attempts,rankDegree,reason},
+   structure:{type:factored?'変数ごとの積の推定':lowRank?'低ランクの積の和の推定':'多変数多項式の推定',reason:ambiguity?trainCount+'件の推定点だけでは候補が決まらないため、残り'+holdoutCount+'件の値は検算に使っていません。'+scope:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
+   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',lowRankStatus,maxDegree,maxUnknowns,attempts,rankDegree,reason,...(ambiguity?{coordinateAmbiguity:ambiguity}:{})},
    sampleNotice:notice};
  }
  if(sliceMode){
@@ -381,6 +420,7 @@ function analyze(text,options={}){
   const check=new Set(holdout);
   train=ordered.filter(i=>!check.has(i));
  }
+ const aliasLimit=!grid.complete?lengths.filter(x=>x.degree<=2&&x.cols>largest.cols).at(-1):null;
  let candidate=null,attempts=0,reason='fit-unavailable';
  try{
   for(const {degree,cols} of lengths){
@@ -390,6 +430,10 @@ function analyze(text,options={}){
    ++attempts;
    const c=solve(rows,points,keys,cols);
    if(!agrees(rows,points,train,c))continue;
+   if(aliasLimit){
+    const alias=coordinateAlias(rows,ordered,exps,grid.axes,largest.cols+1,aliasLimit.cols);
+    if(alias)return result(null,'coordinate-ambiguous',attempts,largest.degree,{...alias,maxCandidateDegree:Math.max(degree,alias.degree)});
+   }
    if(!agrees(rows,points,holdout,c)){reason='holdout-mismatch';break;}
    const terms=c.flatMap((coefficient,j)=>coefficient.zero()?[]:[{
     coefficient,powers:Object.fromEntries(exps[j].flatMap((k,i)=>k?[[variables[i],k]]:[]))

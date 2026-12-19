@@ -15,6 +15,14 @@ assert(!JSON.stringify(D.inspectPaste('0 0\n1 <invalid>\n2 4\n3 9',{format:'pair
 const holes=check('0,0\n1,,1\n2,4\n3,9','pairs',2,'1,,1',/空のCSV列/);
 assert.equal(holes.recommendedFormat,null);assert.equal(holes.rows[1][1],'—');
 check('0,0\n1,1\n2,4\n1000001,9','pairs',4,'1000001,9',/1000000/);
+const gap=check('10,,30\n40,50','values',1,'10,,30',/空欄.*n と値の2列/,null,null,10);
+assert.equal(gap.recommendedFormat,null);
+assert.deepEqual(gap.rows,[['10','10'],['11','—'],['12','30'],['13','40'],['14','50']]);
+for(const [line,csv] of [[1,',10,20,30,40'],[2,'10,20\r\n30,40, '],[2,'10,20\n,\n30,40']]){
+ assert.throws(()=>S.parse(csv,'values'),e=>e.line===line&&/空欄/.test(e.message));
+}
+assert.deepEqual(S.parse(' 10 20, 30\n\n40\t50 ','values',10).map(p=>[p.n,String(p.value)]),
+ [['10','10'],['11','20'],['12','30'],['13','40'],['14','50']].map(([n,v])=>[Number(n),v]));
 check('1 4\n\n 😀 \n16 25','values',3,' 😀 ',/整数・小数・分数/);
 check('1 4\n\n 16 25','values',3,' 16 25',/1000000/,null,null,999998);
 check('uv,y,value\r\n0,0,1\r\n\r\n0,1,2\r\n+0,-0,3\r\n1,0,4','table-2',5,'+0,-0,3',/座標の組 \(0,0\) が重複/,2,'0,0,1');

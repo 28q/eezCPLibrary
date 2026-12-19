@@ -148,7 +148,7 @@ function quotientMoments(ast) {
    'O(√R+1)、追加メモリ O(1)。',
    '空でない区間は 1 ≤ L ≤ R ≤ 10¹²。法 998244353。',
    {lo,hi,divisorAggregate:true,exponent:1,coefficients:weighted?[E.q(0),E.q(1)]:[E.q(1)],
-    derivation:'d·q が R 以下の整数対を、d≤⌊√R⌋ または q≤⌊√R⌋ に分け、重複分を引く。L−1 でも同様に計算し差を取る。',
+    derivation:'d·q が R 以下の整数対を、d≤⌊√R⌋ または q≤⌊√R⌋ に分け、重複分を引く。L−1 でも同様に計算し差を取る。1回の C++ 関数呼び出し内では、引数が4096以上の全和を64枠のキャッシュで再利用する。',
     definition:weighted?'各整数対の重みは d。':'各整数対の重みは 1。'});
  }
 
@@ -186,7 +186,7 @@ function quotientMoments(ast) {
    'A ≥ 0。空でない区間は 1 ≤ L ≤ R。整数式の値は絶対値 10¹² 以下。重み w(k) は4次以下。法 998244353。',
    {numerator,lo,hi,exponent,remainder,coefficients,
     derivation:remainder?'A mod k = A − k⌊A/k⌋ を使い、重み w(k) と k w(k) を足し上げる。':'q=⌊A/l⌋ が正なら、r=min(R,⌊A/q⌋) まで q が共通。区間の重み和に q の累乗を掛ける。',
-    definition:'連続区間の多項式重み和は、両端の累積和の差で求める。'+(!remainder&&exponent===1?' [1,A] をすべて含む場合は双曲線法を使う。':'')});
+    definition:'連続区間の多項式重み和は、両端の累積和の差で求める。'+(!remainder&&exponent===1?' [1,A] をすべて含む場合は双曲線法を使う。1回の C++ 関数呼び出し内では、引数が4096以上の全和を64枠のキャッシュで再利用する。':'')});
 }
 const BP=root.SigmaBinomialProgression||(typeof require!=='undefined'?require('./sigma-binomial-progression.js'):null);
 const BC=root.SigmaBoundedComposition||(typeof require!=='undefined'?require('./sigma-bounded-composition.js'):null);
@@ -333,6 +333,7 @@ const catalog=[
  ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
  ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],
  ['絶対値・min/max の区間和','実装済み','整数直線の交点で区間を分け、多項式の差分和で計算。'],
+ ['使えるサイズを指定した順序付き分割','実装済み','正の固定サイズを何度でも使い、合計が指定された順序付きの列を数えます。通常母関数の係数を抽出します。'],
  ['印付き部分集合の区間和','実装済み','印を付ける要素を先に選び、残りを通常または交代二項和で数えます。'],
  ['重み付き Vandermonde 畳み込み','実装済み','二項係数2個の畳み込み・二乗和に多項式重みを付け、和を有限個の二項係数に変換。'],
  ['周期付き多項式の区間和','実装済み','固定周期の剰余や交代符号を含む和。長い区間は等差数列に分けて多項式の差分で処理。'],

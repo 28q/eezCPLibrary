@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const E=root.SigmaEngine||(typeof require!=='undefined'?require('./engine.js'):null),{q,format,evaluate,parse,polyEval}=E;
+const CP=()=>root.SigmaOrderedCompositions||(typeof require==='function'?require('./sigma-ordered-compositions.js'):null);
 const MOD=998244353n, norm=x=>(x%MOD+MOD)%MOD;
 function mpow(a,n){let r=1n;for(a=norm(a);n;n>>=1n,a=a*a%MOD)if(n&1n)r=r*a%MOD;return r}
 function residue(x){x=q(x);let b=norm(x.b);if(!b)throw Error('分母が 998244353 の倍数です');return norm(x.a)*mpow(b,MOD-2n)%MOD}
@@ -126,7 +127,7 @@ function affineFibonacci(a){
  return {name:a.name+'('+d+'n+'+b+')',p:[[d%2?-1:1],[-trace],[1]],init:[term(b),term(b+d)]};
 }
 function leaf(a){const T=root.SigmaCentralTrinomial||(typeof require==='function'?require('./sigma-central-trinomial.js'):null);if(T?.match(a))return T.known;const W=root.SigmaWeightedSquares||(typeof require==='function'?require('./sigma-weighted-squares.js'):null),w=W?.match(a);if(w)return W.leaf(...w);let affine=affineFibonacci(a);if(affine)return affine;if(a.type==='call'&&a.args.length===1&&KNOWN[a.name]){let shift=polynomial(a.args[0]);if(shift&&shift.length===2&&shift[1].eq(1)&&shift[0].b===1n&&shift[0].a>0n&&shift[0].a<=32n){let offset=Number(shift[0].a),known=KNOWN[a.name];return {name:a.name+'(n+'+offset+')',p:known.p.map(p=>pshift(p.map(q),offset)),init:known.init.map((_,i)=>E.fn(a.name,[q(offset+i)]))};}} if(a.type==='call'&&a.args.length===1&&isn(a.args[0])&&KNOWN[a.name])return {name:a.name,...KNOWN[a.name]};if(a.type==='call'&&a.name==='binomial'&&isn(a.args[1])){let p=polynomial(a.args[0]);if(p&&p.length===2&&p[0].zero()&&p[1].eq(2))return {name:'central',...KNOWN.central}}return null}
-function structure(a){let p=polynomial(a);if(p)return {type:'C-finite',order:p.length,degree:0,reason:'n の '+(p.length-1)+' 次多項式。差分の '+p.length+' 回反復で 0。'};let l=leaf(a);if(l)return {type:l.p.every(p=>p.length===1)?'C-finite':'P-recursive',order:l.p.length-1,degree:Math.max(...l.p.map(p=>p.length-1)),reason:l.name+' の既知の漸化式。'};
+function structure(a){if(CP()?.partSet(a))return {type:'母関数',reason:'最後の部分サイズで分けると F(0)=1、F(n)=Σ F(n−s)。固定サイズ s に対応する項を集め、通常母関数の分母を作ります。'};let p=polynomial(a);if(p)return {type:'C-finite',order:p.length,degree:0,reason:'n の '+(p.length-1)+' 次多項式。差分の '+p.length+' 回反復で 0。'};let l=leaf(a);if(l)return {type:l.p.every(p=>p.length===1)?'C-finite':'P-recursive',order:l.p.length-1,degree:Math.max(...l.p.map(p=>p.length-1)),reason:l.name+' の既知の漸化式。'};
  if(a.type==='bin'&&a.op==='^'&&isn(a.right)&&constantValue(a.left))return {type:'C-finite',order:1,degree:0,reason:'定数の n 乗。1階の定数係数漸化式。'};
  if(a.type==='neg')return structure(a.x);
  if(a.type==='bin'&&['+','-','*'].includes(a.op)){let x=structure(a.left),y=structure(a.right);if(x.order&&y.order){let order=a.op==='*'?x.order*y.order:x.order+y.order;return {type:x.type==='C-finite'&&y.type==='C-finite'?'C-finite':'P-recursive',order:Number.isSafeInteger(order)?order:undefined,degree:null,reason:(a.op==='*'?'項ごとの積':'和・差')+'の閉性から階数 ≤ '+order+'。多項式係数の次数は別途探索。'}}}
@@ -185,7 +186,7 @@ function fixedLowerPrefixGF(ast){
  }
  return rat(padd(gf.a,pscale(pmul(gf.b,first),-1)),pmul(gf.b,[one(),q(-1)]));
 }
-function rationalGF(ast){const rewrite=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null),finite=rewrite&&rewrite.finiteDifference(ast);if(finite)return rat(finite.P,finite.Q);let rounded=roundedAffineGF(ast);if(rounded)return rounded;let p=polynomial(ast);if(p){let d=p.length,seq=Array.from({length:d},(_,n)=>polyEval(p,n)),den=[one()];for(let k=0;k<d;k++)den=pmul(den,[one(),q(-1)]);return rat(pmul(seq,den).slice(0,d),den)}let l=leaf(ast);if(l&&l.p.every(p=>p.length===1)){let den=l.p.map(p=>q(p[0])).reverse(),seq=l.init.map(q);return rat(pmul(seq,den).slice(0,seq.length),den)}
+function rationalGF(ast){const C=CP(),parts=C?.partSet(ast);if(parts)return {a:[one()],b:C.denominator(parts)};const rewrite=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null),finite=rewrite&&rewrite.finiteDifference(ast);if(finite)return rat(finite.P,finite.Q);let rounded=roundedAffineGF(ast);if(rounded)return rounded;let p=polynomial(ast);if(p){let d=p.length,seq=Array.from({length:d},(_,n)=>polyEval(p,n)),den=[one()];for(let k=0;k<d;k++)den=pmul(den,[one(),q(-1)]);return rat(pmul(seq,den).slice(0,d),den)}let l=leaf(ast);if(l&&l.p.every(p=>p.length===1)){let den=l.p.map(p=>q(p[0])).reverse(),seq=l.init.map(q);return rat(pmul(seq,den).slice(0,seq.length),den)}
  if(ast.type==='bin'&&ast.op==='^'&&isn(ast.right)){let c=constantValue(ast.left);if(c)return rat([one()],[one(),c.neg()])}
  if(ast.type==='neg'){let x=rationalGF(ast.x);return x&&rneg(x)}
  if(ast.type==='bin'&&['+','-'].includes(ast.op)){let x=rationalGF(ast.left),y=rationalGF(ast.right);if(x&&y)return radd(x,ast.op==='-'?rneg(y):y)}

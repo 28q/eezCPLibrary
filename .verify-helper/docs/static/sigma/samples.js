@@ -9,6 +9,7 @@ function inputError(line,message,relatedLine){
  return err;
 }
 const maxPoints=768;
+function splitValueRow(row){return row.split(',').flatMap(part=>part.trim().split(/\s+/));}
 function parse(text,format='pairs',start=0){
  if(typeof text!=='string'||text.length>500000)throw Error('データが大きすぎます');
  if(format!=='pairs'&&format!=='values')throw Error('未知のデータ形式です');
@@ -26,7 +27,10 @@ function parse(text,format='pairs',start=0){
   const body=row.trim(),line=i+1;
   if(!body)continue;
   if(format==='values'){
-   for(const token of body.split(/[\s,]+/).filter(Boolean))append(start+points.length,token,line);
+   for(const token of splitValueRow(body)){
+    if(!token)throw inputError(line,'値の列に空欄があります。添字を飛ばすには「n と値の2列」を使ってください。');
+    append(start+points.length,token,line);
+   }
    continue;
   }
   if(!points.length&&/^n(?:[\s]*,[\s]*|\s+)(?:a\(n\)|value|output)$/i.test(body))continue;
@@ -564,5 +568,5 @@ function candidateEvaluator(result,arithmetic='exact'){
  }
  return input=>point(evaluationIndex(input,start));
 }
-root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
+root.SigmaSamples={parse,analyze,parseValue:value,maxPoints,candidateEvaluator,splitValueRow};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

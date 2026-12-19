@@ -350,7 +350,7 @@
     const slot=e.detail;
     el('sigma-template-hint').textContent=slot ? slot.templateLabel+'：'+slot.label+'（'+(slot.index+1)+' / '+slot.total+'）'+' · Tabで次の欄、Escで終了' : templateHint;
     if(nextSlot){
-      nextSlot.hidden=slot?.template!=='strided-sum'&&slot?.template!=='residue-sum';
+      nextSlot.hidden=!slot;
       if(slot)nextSlot.textContent=slot.index+1===slot.total?'入力欄を終了':'次の欄';
     }
   });
