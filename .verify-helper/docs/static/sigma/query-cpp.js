@@ -17,6 +17,10 @@ function resolvePlan(result,id){
   condition:'静的配列、0 ≤ n ≤ m < L。区間幅の合計が max(64, L/2) 以下なら区間ごとに直接数える。'};
  return !id||id==='auto'?first:choices.find(p=>p.id===id);
 }
+function supportsGrid(plan){
+ const blocked=x=>x.grid===false||x.parts?.some(k=>blocked(k.choice));
+ return !!plan&&!plan.array&&!blocked(plan)&&!['prefix','product-prefix','floor-sum'].includes(plan.id);
+}
 // Interpolate an exact rational polynomial for P(t)=sum_{k=1}^t w(k)
 // by forward differences at 0,1,...,d+1; embed only its modular Horner coefficients.
 function quotientMomentPrefix(w){
@@ -43,7 +47,7 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  const names=result.variables||['n','m'],legacy=names.length===2&&names.includes('n')&&names.includes('m'),fields=names.map((x,i)=>legacy?x:'coordinate_'+i),mapping=Object.fromEntries(names.map((x,i)=>[x,fields[i]]));let aliases={...mapping};const field=x=>{if(!aliases[x])throw Error('未束縛の変数: '+x);return aliases[x]},bindings=fields.map(f=>'auto '+f+'=q.'+f+';').join('');
  function embed(ast,choice,variables){let code=generate({source:E.format(ast),ast,choices:[choice],variables,params:result.params},choice.id).split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');let name='subquery_'+seqSerial++;defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return {name,fields:variables.length===2&&variables[0]==='n'&&variables[1]==='m'?variables:variables.map((_,i)=>'coordinate_'+i)};}
 
- const useNTT=['stirling-fps','auto-stirling2'].includes(p.id),library=F.library(useNTT?['ntt','factorials']:['mod']);
+ const useNTT=['stirling-fps','auto-stirling2'].includes(p.id),library=F.library(p.id==='mahonian-inversions'?['exp']:useNTT?['ntt','factorials']:['mod']);
  function seq(plan){const name='sequence_'+seqSerial++;const code=F.generate({source:'required sequence',fast:{...plan,start:0,method:'Sequence precomputation',nthComplexity:'see caller',prefixComplexity:'see caller'}},'prefix').split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return N=>'[&](){auto tmp='+name+'::coefficients('+N+'); Poly out;out.reserve(tmp.size());for(auto x:tmp)out.push_back(mint(x.v));return out;}()';}
  function integer(a){if(a.type==='num'&&a.value.b===1n){if(a.value.a < -1000000000000n||a.value.a>1000000000000n)throw Error('整数引数の定数は絶対値10^12以下です');return '(__int128('+a.value.a+'))';}if(a.type==='var')return '(__int128('+field(a.name)+'))';if(a.type==='neg')return '(-'+integer(a.x)+')';if(a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2)return 'std::'+a.name+'('+a.args.map(integer).join(',')+')';if(a.type==='bin'&&['+','-','*'].includes(a.op))return '(__int128(checked_signed('+integer(a.left)+a.op+integer(a.right)+')))';throw Error('整数の添字に変換できません: '+E.format(a));}
  function expr(a){if(a.type==='num')return 'mint('+lit(a.value)+')';if(a.type==='var')return 'mint('+field(a.name)+')';if(a.type==='neg')return '(-'+expr(a.x)+')';if(a.type==='bin'){if(a.op==='^')return '('+expr(a.left)+').pow(checked_nonnegative('+integer(a.right)+'))';return '('+expr(a.left)+a.op+expr(a.right)+')'}let args=a.args.map(integer),small=args.map(x=>'checked_signed('+x+')');switch(a.name){case 'factorial':return 'comb.factorial('+small[0]+')';case 'binomial':return 'comb.choose('+small.join(',')+')';case 'rising':return 'comb.rising('+small.join(',')+')';case 'falling':return 'comb.falling('+small.join(',')+')';case 'gcd':return 'mint(std::gcd('+small.join(',')+'))';case 'lcm':return 'lcm_mod('+small.join(',')+')';case 'mod':return 'sigma_euclidean_mod('+small.join(',')+')';case 'min':case 'max':return 'mint(std::'+a.name+'('+small.join(',')+'))';case 'abs':return 'mint(llabs('+small[0]+'))';default:throw Error('セルの高速評価は未対応です: '+a.name)}}
@@ -58,6 +62,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  if(p.id==='rectangle-difference-kernel'){
   const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);
   const generated=RD.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='periodic-finite-product'){
+  const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
+  const generated=PP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='nested-affine-clip'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
@@ -90,6 +98,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  if(p.id==='bounded-walk'){
   const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);
   const generated=BWALK.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='mahonian-inversions'){
+  const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
+  const generated=MH.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-weighted-range'){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
@@ -294,8 +306,7 @@ vector<mint> binomial_prefix_queries(vector<PrefixQuery> qs,Comb& comb,long long
  let helpers=common.replace('long long n,m;','long long '+fields.join(',')+';');if(!legacy){helpers=helpers.replace(/^void validate_ranges.*\n/m,'');helpers=helpers.replace('q.n<0||q.m<0||q.n>1000000000000LL||q.m>1000000000000LL',fields.map(f=>'q.'+f+'<0||q.'+f+'>1000000000000LL').join('||'));}if(!/\bcomb\b/.test(body))helpers=helpers.replace(/^struct Comb .*\n/m,'');if(!/sigma_euclidean_mod\(/.test(body))helpers=helpers.replace(/^mint sigma_euclidean_mod.*\n/m,'');if(!/lcm_mod\(/.test(body))helpers=helpers.replace(/^mint lcm_mod.*\n/m,'');if(!/checked_signed\(/.test(body))helpers=helpers.replace(/^long long checked_signed.*\n/m,'');if(!/checked_nonnegative\(/.test(body))helpers=helpers.replace(/^u64 checked_nonnegative.*\n/m,'');
  let output=comment+'#include <climits>\n#include <cmath>\n#include <numeric>\n#include <utility>\n'+library+'\n'+helpers+'\n'+defs+'\nvector<mint> solve_queries(vector<Query> qs,const vector<long long>& data={}){validate_queries(qs);if(data.size()>=(1<<21))throw runtime_error("array length limit");for(auto x:data)if(x < -1000000000000LL||x>1000000000000LL)throw runtime_error("array value out of range");vector<mint> answer(qs.size());if(qs.empty())return answer;'+body+'return answer;}\n#ifndef SIGMA_NO_MAIN\nint main(){try{vector<long long> data;'+(p.array?'int L;if(!(cin>>L)||L<=0||L>=(1<<21))throw runtime_error("invalid array length");data.resize(L);for(auto& x:data)if(!(cin>>x)||x < -1000000000000LL||x>1000000000000LL)throw runtime_error("invalid array value");':'')+'int Q;if(!(cin>>Q)||Q<0||Q>1000000)throw runtime_error("invalid Q");vector<Query> qs(Q);for(int i=0;i<Q;i++){if(!(cin>>'+fields.map(f=>'qs[i].'+f).join('>>')+'))throw runtime_error("invalid query");qs[i].id=i;}for(auto x:solve_queries(qs,data))cout<<x.v<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
  if(target==='grid'){
-  const blocksGrid=x=>x.grid===false||x.parts?.some(k=>blocksGrid(k.choice));
-  if(p.array||blocksGrid(p)||['prefix','product-prefix','floor-sum'].includes(p.id))throw Error('この手法は0始まりの矩形全表に対応しません。クエリ列を選択してください。');
+  if(!supportsGrid(p))throw Error('この手法は0始まりの矩形全表に対応しません。クエリ列を選択してください。');
   output=output.split('#ifndef SIGMA_NO_MAIN')[0]+'#ifndef SIGMA_NO_MAIN\nint main(){try{vector<long long> limit('+names.length+'),stride('+names.length+');long long total=1;for(auto& x:limit)if(!(cin>>x)||x<0||x>=1000000)throw runtime_error("invalid grid limit");for(int d='+names.length+'-1;d>=0;d--){if(limit[d]+1>1000000/total)throw runtime_error("table limit: 1000000 cells");stride[d]=total;total*=limit[d]+1;}vector<Query> qs;for(int flat=0;flat<total;flat++)qs.push_back({'+fields.map((f,i)=>'(flat/stride['+i+'])%(limit['+i+']+1)').join(',')+',flat});auto a=solve_queries(qs);for(size_t i=0;i<a.size();i++)cout'+fields.map(f=>'<<qs[i].'+f+'<<" "').join('')+'<<a[i].v<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
  }
  return output.replace(/\n{3,}/g,'\n\n');
@@ -315,5 +326,5 @@ const fenwick=String.raw`struct Fenwick {int length;Poly t;Fenwick(const vector<
 `;
 const sieve=String.raw`Poly arithmetic_sieve(int N,bool phi){vector<int> primes,least(N+1),f(N+1);if(N)f[1]=1;for(int i=2;i<=N;i++){if(!least[i]){least[i]=i;primes.push_back(i);f[i]=phi?i-1:-1;}for(int p:primes){if(1LL*i*p>N)break;least[i*p]=p;if(i%p==0){f[i*p]=phi?f[i]*p:0;break;}f[i*p]=phi?f[i]*(p-1):-f[i];}}Poly out(N+1);for(int i=1;i<=N;i++)out[i]=f[i];return out;}
 `;
-root.SigmaQueryCPP={generate,resolvePlan};if(typeof module!=='undefined')module.exports=root.SigmaQueryCPP;
+root.SigmaQueryCPP={generate,resolvePlan,supportsGrid};if(typeof module!=='undefined')module.exports=root.SigmaQueryCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

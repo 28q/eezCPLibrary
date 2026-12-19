@@ -45,7 +45,7 @@ for(const [axes,coef,num,den,degree,names] of [
  assert.deepEqual(unstable.search.holdoutRows,r.search.holdoutRows);
 }
 const axes=[[-3,-2,-1,0,1,2,3],[-3,-2,-1,0,1,2,3]],pts=grid(axes),names=['x','y'];
-const general=([x,y])=>x*x+2n*x*y+y**3n;
+const general=([x,y])=>x**3n+x*x*y+x*y*y+y**3n;
 const dense=N.analyze(make(pts,general,names),{sampleDimensions:2});
 assert.equal(dense.candidate.kind,'polynomial');assert.equal(dense.search.holdoutMode,'coordinate-slices');
 assert.equal(String(N.evaluateCandidate(dense,[8n,-3n])),String(general([8n,-3n])));

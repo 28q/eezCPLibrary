@@ -39,6 +39,13 @@ larger than `maxDegree`; generated C++ evaluates it in
 `O(dimension + sum of factor degrees)` field operations per point, without
 expanding the product. A failed holdout never triggers a second model fit.
 
+For complete 2D grids with the same split, Sigma can also infer a sum
+of two or three products. Exact elimination certifies the training matrix
+rank; each univariate factor is interpolated on its axis with spare training
+coordinates. The degree setting applies to individual factors, and their
+sum is evaluated in `O(rank + sum of all factor degrees)` field operations.
+The unseen-coordinate formula is still only a conjecture.
+
 ## Proved fast-path regression matrix
 
 | Input family | Example | Strategy |

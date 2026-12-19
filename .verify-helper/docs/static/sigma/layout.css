@@ -74,3 +74,23 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .sigma-binding-help,#sigma-binding-status{color:var(--muted);margin:4px 0;font-size:12px}
 #sigma-binding-status:empty{display:none}
 @media(max-width:650px){.sigma-binding-list button,.sigma-binding-editor button{min-height:44px}}
+
+.query-plan-comparison{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;color:var(--ink)}
+.query-plan-comparison summary{font-weight:650}
+#query-plan-comparison-list{display:grid;gap:6px;padding:0;margin:7px 0;list-style:none}
+#query-plan-comparison-list li{padding:7px 9px;border:1px solid var(--line);border-radius:7px}
+#query-plan-comparison-list li.is-selected{border-color:#c8764e;background:var(--mint)}
+#query-plan-comparison-list h4{margin:0;color:var(--ink);font-size:13px}
+#query-plan-comparison-list dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 8px;margin:4px 0;color:var(--muted);font-size:12px}
+#query-plan-comparison-list dt{font-weight:650}
+#query-plan-comparison-list dd{margin:0;overflow-wrap:anywhere}
+#query-plan-comparison-list button{min-height:32px}
+@media(max-width:650px){#query-plan-comparison-list button{min-height:44px}}
+
+#function-list{display:block}
+.function-dictionary-group{margin:12px 0 18px}
+.function-dictionary-group h2{margin:0 0 6px}
+.function-dictionary-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.function-dictionary-cards code,.function-dictionary-cards .definition{overflow-wrap:anywhere}
+#dictionary-insert-error{border-inline-start:3px solid #ab552d;padding:4px 8px;font-size:13px;color:#713011}
+@media(max-width:650px){.function-dictionary-cards{grid-template-columns:minmax(0,1fr)}.function-dictionary-cards button{min-height:44px}}
