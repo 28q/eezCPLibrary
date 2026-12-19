@@ -32,10 +32,18 @@ data:
       \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
       \u51AA"
   - icon: ':warning:'
+    path: daily/fps/PartialFractions.hpp
+    title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
+      \u89E3\u3068\u518D\u5408\u6210"
+  - icon: ':warning:'
     path: daily/fps/PolynomialTools.hpp
     title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
       \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
       \u4E57\u548C"
+  - icon: ':warning:'
+    path: daily/fps/RationalQueries.hpp
+    title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
+      Mori\u30FB\u7B49\u9593\u9694\u306E\u9805\u306E\u62BD\u51FA"
   - icon: ':warning:'
     path: daily/fps/SeriesComposition.hpp
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
@@ -62,6 +70,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_rational_queries.cpp
+    title: tests/daily_rational_queries.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
@@ -252,31 +263,34 @@ data:
   isVerificationFile: false
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
-  - daily/fps/ImplicitAlgebraicSeries.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/BivariateSeriesInverse.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/FPS.hpp
-  - daily/math/PartialBellPolynomials.hpp
-  - tests/daily_formal_and_tensor.cpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_matrix.cpp
   - tests/daily_fps_toolkit.cpp
-  - tests/daily_bivariate_series_inverse.cpp
+  - tests/daily_fps_advanced.cpp
   - tests/daily_counts_and_cg.cpp
+  - tests/daily_rational_queries.cpp
+  - tests/daily_formal_and_tensor.cpp
+  - tests/daily_bivariate_series_inverse.cpp
+  - tests/daily_fps_matrix.cpp
+  - daily/math/PartialBellPolynomials.hpp
+  - daily/fps/BivariateSeriesInverse.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/ImplicitAlgebraicSeries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
 documentation_of: daily/fps/FormalPowerSeries.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\u30FB\

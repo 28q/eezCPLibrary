@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PartialFractions.hpp
+    title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
+      \u89E3\u3068\u518D\u5408\u6210"
+  - icon: ':warning:'
+    path: tests/daily_rational_queries.cpp
+    title: tests/daily_rational_queries.cpp
+  - icon: ':warning:'
     path: tests/hermite_point_tree.cpp
     title: tests/hermite_point_tree.cpp
   _extendedVerifiedWith:
@@ -233,11 +240,13 @@ data:
   path: daily/fps/HermitePointTree.hpp
   requiredBy:
   - tests/hermite_point_tree.cpp
+  - tests/daily_rational_queries.cpp
+  - daily/fps/PartialFractions.hpp
   timestamp: '2026-12-16 03:46:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
   - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
+  - verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
 documentation_of: daily/fps/HermitePointTree.hpp
 layout: document
 title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"

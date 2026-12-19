@@ -49,9 +49,9 @@ data:
   isVerificationFile: false
   path: daily/graph/detail/WideGraphSum.hpp
   requiredBy:
+  - tests/daily_graph_constrained_spanning.cpp
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/graph/KBestSpanningTrees.hpp
-  - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-19 02:33:59+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

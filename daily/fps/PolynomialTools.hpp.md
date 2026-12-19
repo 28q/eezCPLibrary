@@ -32,8 +32,19 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PartialFractions.hpp
+    title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
+      \u89E3\u3068\u518D\u5408\u6210"
+  - icon: ':warning:'
+    path: daily/fps/RationalQueries.hpp
+    title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
+      Mori\u30FB\u7B49\u9593\u9694\u306E\u9805\u306E\u62BD\u51FA"
+  - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_rational_queries.cpp
+    title: tests/daily_rational_queries.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -613,6 +624,9 @@ data:
   path: daily/fps/PolynomialTools.hpp
   requiredBy:
   - tests/daily_fps_advanced.cpp
+  - tests/daily_rational_queries.cpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

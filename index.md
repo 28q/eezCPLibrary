@@ -932,6 +932,10 @@ data:
     - icon: ':warning:'
       path: daily/fps/PadeApproximant.hpp
       title: "Pad\xE9 \u8FD1\u4F3C"
+    - icon: ':warning:'
+      path: daily/fps/PartialFractions.hpp
+      title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
+        \u89E3\u3068\u518D\u5408\u6210"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
@@ -958,6 +962,10 @@ data:
     - icon: ':warning:'
       path: daily/fps/RationalPointInterpolation.hpp
       title: "\u6709\u7406\u95A2\u6570\u306E\u70B9\u88DC\u9593"
+    - icon: ':warning:'
+      path: daily/fps/RationalQueries.hpp
+      title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
+        Mori\u30FB\u7B49\u9593\u9694\u306E\u9805\u306E\u62BD\u51FA"
     - icon: ':warning:'
       path: daily/fps/ReedSolomonDecode.hpp
       title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
@@ -4476,6 +4484,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_rational_point_interpolation.cpp
       title: tests/daily_rational_point_interpolation.cpp
+    - icon: ':warning:'
+      path: tests/daily_rational_queries.cpp
+      title: tests/daily_rational_queries.cpp
     - icon: ':warning:'
       path: tests/daily_rectangle_intersection_pairs.cpp
       title: tests/daily_rectangle_intersection_pairs.cpp
