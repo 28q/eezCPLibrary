@@ -80,6 +80,46 @@ function queries(result,id,target='queries',withMain=false,functionName){
  else{main=plan.array?'int length;if(!(std::cin>>length)||length<=0||length>=(1<<21))throw std::runtime_error("invalid array length");std::vector<long long> data(length);for(auto& value:data)if(!(std::cin>>value))throw std::runtime_error("expected array value");':'';main+='int count;if(!(std::cin>>count)||count<0||count>1000000)throw std::runtime_error("invalid query count");std::vector<'+sym.query+'> queries(count);for(auto& query:queries)if(!(std::cin>>'+fs.map(f=>'query.'+f).join('>>')+'))throw std::runtime_error("expected query coordinates");for(auto answer : ::'+name+'('+(plan.array?'data, ':'')+'queries))std::cout<<answer<<"\\n";';}
  return assemble(raw,api,types,bridge,'return '+sym.ns+'::solve_impl('+(grid?'upper_bounds':(plan.array?'data, ':'')+'queries')+');',main,withMain);
 }
+function sampleND(result,withMain=false,functionName){
+ if(result.mode!=='samples-nd'||!Array.isArray(result.polynomialTerms))throw Error('検算を通った多変数の多項式候補がありません。');
+ const names=result.variables;
+ if(!Array.isArray(names)||![2,3].includes(names.length)||names.some(n=>!/^[a-zA-Z_][a-zA-Z_0-9]*$/.test(n))||new Set(names).size!==names.length)
+  throw Error('多変数データの入力列を確認してください。');
+ const O=root.SigmaOptimize||(typeof require!=='undefined'?require('./optimize.js'):null);
+ const sym=symbols(functionName),publicFields=fields(names),internalFields=names.map((_,i)=>'coordinate'+i);
+ const args=publicFields.map(n=>'long long '+n).join(', '),internalArgs=internalFields.map(n=>'long long '+n).join(', ');
+ const signature='int '+sym.name+'('+args+')';
+ const max=names.map(()=>0),terms=[];
+ for(const term of result.polynomialTerms){
+  const degrees=names.map(name=>Object.hasOwn(term.powers,name)?term.powers[name]:0);
+  if(degrees.some(k=>!Number.isInteger(k)||k<0||k>64)||Object.keys(term.powers).some(name=>!names.includes(name)))
+   throw Error('生成できない多項式の指数が含まれています。');
+  let coefficient;
+  try{coefficient=O.residue(term.coefficient);}
+  catch{throw Error('候補の係数の分母が 998244353 で割り切れるため、この法の C++ は生成できません。');}
+  if(coefficient===0n)continue;
+  degrees.forEach((k,i)=>max[i]=Math.max(max[i],k));terms.push({degrees,coefficient});
+ }
+ const constants='constexpr long long MOD=998244353LL;\n';
+ const powers=max.map((k,i)=>k?'long long power'+i+'['+(k+1)+']; power'+i+'[0]=1; const long long base'+i+'=('+internalFields[i]+'%MOD+MOD)%MOD; for(int e=1;e<='+k+';++e)power'+i+'[e]=power'+i+'[e-1]*base'+i+'%MOD;':'(void)'+internalFields[i]+';').join('\n');
+ const evaluation=terms.map(({coefficient,degrees})=>{
+  const expr=degrees.reduce((s,k,i)=>k?'('+s+'*power'+i+'['+k+']%MOD)':s,String(coefficient)+'LL');
+  return 'answer=(answer+'+expr+')%MOD;';
+ }).join('\n');
+ const bridge='int solve_impl('+internalArgs+'){\n'+constants+powers+'\nlong long answer=0;\n'+evaluation+'\nreturn int(answer);\n}';
+ const description='Evaluates the inferred polynomial modulo 998244353 at one signed 64-bit coordinate tuple.';
+ const checked=result.search?.holdout;
+ const comment='// C++17 | modulo 998244353 | no external dependencies\n// GUESSED: NOT MATHEMATICALLY PROVEN. Unseen inputs may give different results.\n'+
+  (Number.isSafeInteger(checked)&&checked>0?'// Matched '+checked+' held-out input points.\n':'')+
+  '// Input columns: '+names.join(', ')+'\n// '+description;
+ const api={symbols:sym,returnType:'int',args,signature,description,comment,
+  example:'int answer = ::'+sym.name+'('+names.map((_,i)=>String(i+1)).join(', ')+');'};
+ const main=internalFields.map(n=>'long long '+n+';').join(' ')+
+  ' if(!(std::cin >> '+internalFields.join(' >> ')+')) throw std::runtime_error("expected one coordinate tuple");'+
+  ' std::cout << ::'+sym.name+'('+internalFields.join(', ')+') << "\\n";';
+ return assemble('#include <iostream>\n#include <stdexcept>\n',api,'',bridge,
+  'return '+sym.ns+'::solve_impl('+publicFields.join(', ')+');',main,withMain);
+}
 function highlight(source){const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return source.replace(/\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:int|long|const|auto|return|if|else|for|while|struct|namespace|using|void|bool|throw|try|catch|static|constexpr|template|typename|class|sizeof|false|true)\b|\b\d+(?:ULL|LL)?\b|[&<>]/g,t=>{let kind=t.startsWith('//')?'comment':/^["']/.test(t)?'string':/^\d/.test(t)?'number':/^[a-z]/.test(t)?'keyword':'';return kind?'<span class="syntax-'+kind+'">'+escape(t)+'</span>':escape(t);});}
-root.SigmaCodeOutput={sequence,queries,format,tokens,highlight,fields,publicName,SOURCE_URL};if(typeof module!=='undefined')module.exports=root.SigmaCodeOutput;
+root.SigmaCodeOutput={sequence,queries,sampleND,format,tokens,highlight,fields,publicName,SOURCE_URL};if(typeof module!=='undefined')module.exports=root.SigmaCodeOutput;
 })(typeof globalThis!=='undefined'?globalThis:this);

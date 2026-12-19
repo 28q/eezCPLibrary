@@ -17,7 +17,6 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .editor .toolbar{padding:0 20px 9px}
 .sigma-input{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #c95e26;border-radius:12px;margin:0 20px;padding:6px 7px 6px 14px;box-shadow:0 4px 16px #9a370d12}
 .sigma-input:focus-within{box-shadow:0 0 0 3px #c55e2626}
-.sigma-input>span{font-size:26px;line-height:1;color:#ad4314}
 .sigma-input #expression{min-width:0;width:100%;min-height:46px;margin:0;padding:10px 2px;border:0;background:#fff;resize:vertical;font-size:15px;color:var(--ink)}
 .sigma-input #expression:focus{outline:0}
 .sigma-input .primary{flex:none;min-height:44px;font-weight:700;background:#a33007;color:white;border-color:#a33007}

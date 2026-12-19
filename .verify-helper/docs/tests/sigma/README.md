@@ -16,6 +16,15 @@ cp .verify-helper/docs/static/sigma/*.js .verify-helper/docs/tests/sigma/*.cjs "
 The emitted URL identifies the library source. Check the current contest rules
 before relying on any external tool or submitting generated code.
 
+## Data inference
+
+1D accepts a column of ordered values or `n,value` rows. 2D and 3D
+accept a header such as `x,y,z,value`, then one point per row. Inferred
+multivariate polynomials are candidates only. At least two points are
+held out from fitting, and the tool does not fill in missing grid points.
+Generated C++ evaluates the candidate modulo 998244353; exact rational
+values remain available in the browser.
+
 ## Proved fast-path regression matrix
 
 | Input family | Example | Strategy |
@@ -26,6 +35,9 @@ before relying on any external tool or submitting generated code.
 | Partial Catalan convolution | `sum(catalan(k)*catalan(n-k),k,0,m)` | Telescoping numerator with shared preprocessing to the largest n; O(1) per query, for 0 ≤ m ≤ n < 2²¹. |
 | Quotient moments and summatory divisor functions | `sum(k^2*floor(n/k)^2,k,1,m)` | Group equal quotients; use the hyperbola identity on the supported summatory aliases. |
 | Polynomial array range queries | `sum((k-l+1)^2*array(k),k,l,r)` | Short-query direct loop or static prefix moments, with one recycled buffer. |
+| Affine double sums with empty inner intervals | `sum(sum(1,j,2*i,m+i),i,0,n)` | Clip by a linear inequality, then evaluate the polynomial antidifference. |
+| Periodic polynomial intervals | `sum((k+1)^2*mod(k,7),k,l,r)` | Short direct Horner evaluation or split into residue classes and sum forward differences. |
+| Weighted binomial intervals | `sum((k^2+1)*binomial(n,k)*2^k,k,l,r)` | Falling factorial weights and Lucas digit decomposition, with direct/short-complement selection and a documented work cap. |
 
 Only the covered AST shapes use these proofs. Generated query code applies
 the displayed parameter and bounds contracts; choosing a different formula
