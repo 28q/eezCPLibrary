@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DS Builder · eez CP Library</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script><script defer src="fixed.js"></script>
+  <script defer src="trees.js"></script><script defer src="blocks.js"></script>
+  <script defer src="wavelet.js"></script><script defer src="wm-source.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="../" class="brand"><span>←</span> eez CP Library</a>
+  <a href="../sigma/">∑ &nbsp;Sigma Calc</a>
+  <button id="link" type="button">設定を共有</button>
+</nav></header>
+<main>
+  <div class="intro">
+    <div><h1>DS Builder</h1><p>使いたい操作を選ぶと、数列を扱う C++20 のクラスを生成します。</p></div>
+    <div id="presets" aria-label="プリセット"></div>
+  </div>
+  <div class="panes">
+    <section class="options">
+      <div class="row"><h2>操作を選択 <span id="amount"></span></h2><button id="reset">すべて解除</button></div>
+      <div id="groups"></div>
+      <div class="settings">
+        <label>クラス名<input id="name" placeholder="Sequence" maxlength="48" spellcheck="false" autocomplete="off"></label>
+        <label id="domain-label">WM の値域<select id="domain"></select></label>
+        <label class="small"><input type="checkbox" id="small">短い列向けに配列を直接走査する</label>
+      </div>
+    </section>
+    <section class="output">
+      <div id="message" role="status" hidden></div>
+      <div id="result">
+        <div class="summary">
+          <div class="row"><span class="eyebrow">選択されたデータ構造</span><span id="lines"></span></div>
+          <h2 id="title" aria-live="polite"></h2>
+          <p id="why"></p>
+          <div id="cost"></div>
+        </div>
+        <div class="tools">
+          <div id="tabs"><button data-tab="code" aria-pressed="true">C++</button><button data-tab="api">API・計算量</button><button data-tab="usage">使用例</button></div>
+          <button id="save" aria-label="ヘッダを保存" title="ヘッダを保存">↓ .hpp</button>
+          <button id="copy"><svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M3 12H2V2H12V3"/></svg>コピー</button>
+        </div>
+        <div id="preview">
+          <button id="expand" hidden></button>
+          <pre tabindex="0"><code id="code"></code></pre>
+        </div>
+        <div id="api" hidden></div>
+        <div class="note"><b>0-indexed</b>　区間は <b>[l, r)</b>、順位は <b>0 ≤ k &lt; r − l</b>。<br>初期列は std::vector&lt;long long&gt;。添字は int、値・和・途中計算は long long に収まる範囲で使用してください。<span id="limits"></span></div>
+      </div>
+    </section>
+  </div>
+  <footer>選択は操作と値域に基づく目安です。実行時間は入力分布・CPU・コンパイルオプションに依存します。<a href="https://github.com/28q/eezCPLibrary">GitHub ↗</a></footer>
+</main>
+<a id="jump" href="#result">生成結果へ ↓</a>
+<div id="toast" role="status" hidden></div>
+</body></html>

@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml"]
 
 permissions:
   contents: read
@@ -84,6 +84,12 @@ jobs:
         with:
           source: ./preview
           destination: ./_site
+      - name: Check DS Builder and compile its generated C++ classes
+        run: |
+          test -f _site/ds/index.html
+          grep -q '/ds/' _site/index.html
+          for file in _site/ds/*.js; do node --check "$file"; done
+          DS_SITE="$PWD/_site/ds" node .verify-helper/docs/tests/ds/test.cjs
       - name: Install headers for exact C++ output tests
         run: sudo apt-get update && sudo apt-get install -y libboost-dev
       - name: Check Sigma Calc integration
