@@ -7,6 +7,7 @@ on:
       - 'daily/convolution/ntt998.hpp'
       - 'daily/convolution/RelaxedConvolution.hpp'
       - 'daily/math/ModularSquareRoots.hpp'
+      - 'tests/daily_rational_queries.cpp'
       - 'tests/daily_fps_matrix.cpp'
       - 'tests/daily_fps_toolkit.cpp'
       - 'tests/daily_fps_advanced.cpp'
@@ -35,7 +36,9 @@ jobs:
           /tmp/fps-advanced
           "$CXX" "${flags[@]}" tests/daily_fps_matrix.cpp -o /tmp/fps-matrix
           /tmp/fps-matrix
-          for h in MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
+          "$CXX" "${flags[@]}" tests/daily_rational_queries.cpp -o /tmp/daily_rational_queries
+          /tmp/daily_rational_queries
+          for h in RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             # Liquid parses fenced examples before Markdown, even on newly generated pages.
             if grep -nF -e '{{' -e '{%' /tmp/example.cpp; then
