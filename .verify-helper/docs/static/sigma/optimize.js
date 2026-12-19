@@ -77,7 +77,19 @@ const same=(a,b)=>format(a)===format(b),isnum=(a,n)=>a.type==='num'&&a.value.eq(
 function flatten(a){return a.type==='bin'&&a.op==='*'?[...flatten(a.left),...flatten(a.right)]:[a]}
 function product(a){return a.reduce((x,y)=>x?bin('*',x,y):y,null)||num(1)}
 function simplify(ast,steps=[]){
- let a=E.simplify(ast,steps),p=polynomial(a);if(p){let b=polynomialAST(p);if(!same(a,b)){steps.push(format(a)+' → '+format(b)+' （多項式の展開・有限和の厳密消去）');return b}return a}
+ let a=E.simplify(ast,steps);
+ // Preserve the joint inclusion–exclusion before an outer C(n,K) with
+ // fixed K is expanded into its polynomial. Here n is the nonnegative
+ // sequence coordinate; arbitrary scoped or signed evaluations stay raw.
+ if(a.name==='sum'||a.type==='bin'&&a.op==='*'&&(a.left.name==='sum'||a.right.name==='sum')){
+  const B=root.SigmaBinomialRange||(typeof require==='function'?require('./sigma-binomial-range.js'):null);
+  const hit=B?.fixedPoints?.sigmaArgs(a);
+  if(hit&&hit.every(x=>x.type==='num'||isn(x))){
+   const fixed=call('fixed_points',...hit);
+   steps.push(format(a)+' → '+format(fixed)+' （固定する位置を先に選び、残りを完全順列にする）');return fixed;
+  }
+ }
+ let p=polynomial(a);if(p){let b=polynomialAST(p);if(!same(a,b)){steps.push(format(a)+' → '+format(b)+' （多項式の展開・有限和の厳密消去）');return b}return a}
  if(a.type==='bin')a={...a,left:simplify(a.left,steps),right:simplify(a.right,steps)};
  if(a.type==='neg')a={...a,x:simplify(a.x,steps)};
  // Only whole sums with n free are transformed here; bound-variable domains stay explicit.

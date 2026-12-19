@@ -47,6 +47,7 @@ assert.equal(explain(a,{planId:'invalid'}).status,'unavailable');
 a = Q.analyze('stirling2(n,m)',{variables:'m n',queries:'2 5'});
 assert.match(explain(a,{planId:'auto'}).selection,/DP/);
 assert.match(explain(a,{planId:'auto',queries:[[50,10000]]}).selection,/畳み込み/);
+assert.match(explain(a,{planId:'auto',queries:[[3,1000000000000],[3,7],[2,7],[0,1000000000000]]}).selection,/n ≤ 7.*DP.*残り.*畳み込み/);
 assert.match(explain(a,{planId:'auto',queries:[[1,10000],[0,2],[10000,10000]]}).selection,/境界値/);
 assert.match(explain(a,{planId:'auto',queries:[[2097152,4000000]]}).selection,/上限/);
 assert.match(explain(a,{planId:'auto',target:'grid',upperBounds:[2000,2000]}).selection,/100 万セル/);
