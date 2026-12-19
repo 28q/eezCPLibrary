@@ -7,7 +7,7 @@ function locate(source, error) {
   if (!Number.isInteger(start) || start < 0 || start > source.length || !source.trim()) return null;
   const stop = Math.min(source.length, start + 100);
   // Keep the full raw lexer token for click-to-correct, without normalizing.
-  const rest = source.slice(start, stop), token = rest.match(/^(?:\\\\|\\[A-Za-z]+|[A-Za-z_Ａ-Ｚａ-ｚ＿][A-Za-z_0-9Ａ-Ｚａ-ｚ０-９＿]*|(?:[0-9０-９]+(?:[.．][0-9０-９]+)?|[.．][0-9０-９]+)|\*\*|\.\.|.)/u)?.[0] || '';
+  const rest = source.slice(start, stop), token = rest.match(/^(?:\\\\|\\[A-Za-z]+|\\[\[\]()]|\$\$|[A-Za-z_Ａ-Ｚａ-ｚ＿][A-Za-z_0-9Ａ-Ｚａ-ｚ０-９＿]*|(?:[0-9０-９]+(?:[.．][0-9０-９]+)?|[.．][0-9０-９]+)|\*\*|\.\.|.)/u)?.[0] || '';
   const end = start + token.length;
   const prefix = source.slice(0,start), lineStart = prefix.lastIndexOf('\n') + 1;
   return {

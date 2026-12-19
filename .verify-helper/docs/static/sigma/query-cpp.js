@@ -8,9 +8,10 @@ function resolvePlan(result,id){
  if(id==='auto'){const pw=choices.find(p=>p.id==='piecewise-affine-polynomial');if(pw)return pw;}
  if(id==='auto'){const periodic=choices.find(p=>p.id==='periodic-polynomial-sum');if(periodic)return periodic;}
  if((id==='auto'||id==='auto-stirling2')&&has('stirling-fps')&&has('row-dp'))return {
-  id:'auto-stirling2',name:'入力別に選択：行を共有する DP / 行ごとの畳み込み',
-  cost:'整列 O(Q log Q)。DP は O(UV)、畳み込みは O(Σ (Kᵣ+1)(log(Kᵣ+2)+log(r+2)))。メモリ O(Q+V)。',
-  condition:'0 ≤ n,k ≤ 10¹²。自明な値を除き U=max n、V=max k、Kᵣ は行 r で必要な最大列。V < 2²¹。DP は 3×10⁷ セル以内で、推定コストが低いときのみ。'};
+  id:'auto-stirling2',name:'第二種 Stirling 数 → DP と行ごとの畳み込みを併用',
+  cost:'整列 O(Q log Q)。先頭の DP は O(UV)、残りの畳み込みは O(Σ (Kᵣ+1)(log(Kᵣ+2)+log(r+2)))。U,V は DP 部分の最大行・列、Kᵣ は残りの行 r の最大列。追加メモリ O(Q+最大列)。',
+  condition:'0 ≤ n,k ≤ 10¹²。自明な値を除き、列 k は 2²¹ 未満。DP は 3×10⁷ セル以内。全行とも畳み込みの場合も含め、見積もりが最小の位置で分ける。',
+  derivation:'n の小さい行をまとめる場合は、1つの DP 列を順に更新する。残りは、各行で包除原理の係数を畳み込み、必要な列を取り出す。答えは入力順に返す。'};
  if((id==='auto'||id==='auto-distinct')&&has('distinct-fenwick'))return {
   id:'auto-distinct',name:'入力別に選択：区間内の整列 / オフライン Fenwick 木',array:true,
   cost:'幅 w の短い区間だけなら O(L+Q+Σ w log(w+1))、それ以外は O((L+Q) log(L+Q))。メモリ O(L+Q)。',
@@ -107,9 +108,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
   const generated=MH.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='binomial-weighted-range'||p.id==='marked-subset-chain'){
+ if(['binomial-weighted-range','marked-subset-chain','narayana-peaks'].includes(p.id)){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
-  const generated=(p.id==='marked-subset-chain'?BW.subsetChain:BW).cpp(p,{integer,lit,bindings});defs+=generated.defs;body=generated.body;
+  const backend=p.id==='marked-subset-chain'?BW.subsetChain:p.id==='narayana-peaks'?BW.narayana:BW;
+  const generated=backend.cpp(p,{integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  const maxcoord='long long U=0,V=0;for(auto q:qs){U=max(U,q.n);V=max(V,q.m);}';
  if(p.id==='polynomial'){const terms=p.terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([x,k])=>'*mint('+field(x)+').pow('+k+')').join(''));body='for(auto q:qs){'+bindings+'answer[q.id]='+ (terms.join('+')||'mint(0)')+';}';}
@@ -168,21 +170,42 @@ qs.erase(remove_if(qs.begin(),qs.end(),[&](const Query& q) {
 }),qs.end());
 if(qs.empty())return answer;
 sort(qs.begin(),qs.end(),[](const Query& a,const Query& b){return a.n<b.n;});
-long long U=qs.back().n,V=0;long double transform_cost=0;
-for(size_t i=0;i<qs.size();){size_t j=i;long long K=0;
+long long V=0,dp_width=0;size_t dp_end=0;
+long double transform_cost=0,best_saving=0;
+// Compare every complete prefix of rows with solving those rows by convolution.
+// Later large n or k then cannot force otherwise cheap early rows off DP.
+for(size_t i=0;i<qs.size();){
+ size_t j=i;long long K=0;
  while(j<qs.size()&&qs[j].n==qs[i].n){K=max(K,qs[j].m);++j;}
- V=max(V,K);transform_cost+=(K+1)*(8.0L*(2+log2((long double)K+1))+2*log2((long double)qs[i].n+1));i=j;
+ V=max(V,K);
+ transform_cost+=(K+1)*(8.0L*(2+log2((long double)K+1))+2*log2((long double)qs[i].n+1));
+ const long double dp_cost=((long double)qs[i].n+1)*(V+1);
+ if(dp_cost<=30000000 && transform_cost-dp_cost>=best_saving){
+  best_saving=transform_cost-dp_cost;dp_end=j;dp_width=V;
+ }
+ i=j;
 }
 check_prefix(V);
-long double dp_cost=((long double)U+1)*(V+1);
-if(dp_cost<=30000000&&dp_cost<=transform_cost){
- Poly row(V+1);row[0]=1;long long n=0;
- for(auto q:qs){while(n<q.n){++n;for(long long k=min(n,V);k>0;--k)row[k]=row[k-1]+mint(k)*row[k];row[0]=0;}answer[q.id]=row[q.m];}
-}else{
- Poly fac,ifac;factorial_tables(int(V),fac,ifac);
- for(size_t i=0;i<qs.size();){size_t j=i;long long n=qs[i].n,K=0;while(j<qs.size()&&qs[j].n==n){K=max(K,qs[j].m);++j;}
- Poly a(K+1),b(K+1);for(int k=0;k<=K;++k){a[k]=mint(k).pow(n)*ifac[k];b[k]=(k%2?-ifac[k]:ifac[k]);}
- Poly row=mul(a,b);for(size_t t=i;t<j;++t)answer[qs[t].id]=row[qs[t].m];i=j;}
+if(dp_end){
+ // dp_width <= V; restate its bound so the inner-loop range is visible.
+ check_prefix(dp_width);
+ Poly row(dp_width+1);row[0]=1;long long n=0;
+ for(size_t i=0;i<dp_end;++i){
+  const auto& q=qs[i];
+  while(n<q.n){++n;for(long long k=min(n,dp_width);k>0;--k)row[k]=row[k-1]+mint(k)*row[k];row[0]=0;}
+  answer[q.id]=row[q.m];
+ }
+}
+if(dp_end==qs.size())return answer;
+long long tail_width=V;
+if(dp_end){tail_width=0;for(size_t i=dp_end;i<qs.size();++i)tail_width=max(tail_width,qs[i].m);}
+Poly fac,ifac;factorial_tables(int(tail_width),fac,ifac);
+for(size_t i=dp_end;i<qs.size();){
+ size_t j=i;long long n=qs[i].n,K=0;
+ while(j<qs.size()&&qs[j].n==n){K=max(K,qs[j].m);++j;}
+ Poly a(K+1),b(K+1);
+ for(int k=0;k<=K;++k){a[k]=mint(k).pow(n)*ifac[k];b[k]=(k%2?-ifac[k]:ifac[k]);}
+ Poly row=mul(a,b);for(size_t t=i;t<j;++t)answer[qs[t].id]=row[qs[t].m];i=j;
 }
 `;
  if(p.id==='floor-sum'){

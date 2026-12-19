@@ -211,7 +211,19 @@ function fitShortHypergeometric(points,maxDegree,maxUnknowns,maxAttempts,holdout
 // Fixed bases, not arbitrary exponential fitting. Index span and number of
 // basis templates are bounded independently of any extrapolated index.
 const expBases=[-10,-8,-5,-4,-3,-2,2,3,4,5,8,10];
-const expSpanLimit=256;
+const expSpanLimit=256,expTemplateCount=expBases.length*(expBases.length+1)/2;
+function constantExponentialAlias(training,last,constant,maxAttempts){
+ if(training.length<7||last-training[0].n>expSpanLimit||maxAttempts<expTemplateCount)return null;
+ const start=training[0].n;
+ if(training.some(({n})=>(n-start)%2))return null;
+ // The (+2)^k and (−2)^k columns coincide on sampled even offsets.
+ // Const and Const+(2^k−(−2)^k)/4 are indistinguishable on training,
+ // but differ at unseen odd offsets. No held-out value is needed.
+ const scale=new E.Q(1n,4n);
+ return {plan:null,reason:'ambiguous',attempts:0,alternatives:[
+  {start,constant,terms:[]},{start,constant,terms:[{base:-2,coefficient:scale.neg()},{base:2,coefficient:scale}]},
+ ]};
+}
 function expValue(plan,n){
  const t=BigInt(n-plan.start);
  return plan.terms.reduce((x,{base,coefficient})=>x.add(coefficient.mul(BigInt(base)**t)),plan.constant);
@@ -219,8 +231,7 @@ function expValue(plan,n){
 function proposeExponential(training,last,maxAttempts){
  const start=training[0].n,span=last-start;
  if(training.length<7||span>expSpanLimit)return {plan:null,reason:'ineligible',attempts:0};
- const templates=expBases.length*(expBases.length+1)/2;
- if(maxAttempts<templates)return {plan:null,reason:'budget',attempts:0};
+ if(maxAttempts<expTemplateCount)return {plan:null,reason:'budget',attempts:0};
  const powers=training.map(({n,value})=>{
   const t=BigInt(n-start);
   return [value.b,expBases.map(b=>value.b*BigInt(b)**t),-value.a];
@@ -407,9 +418,12 @@ function analyze(text,options={}){
  const proposed=options.exactSearch||supportedPolynomial?null:proposeQuasi(training,degreeCap,maxUnknowns,holdout);
  const periodSearch=options.exactSearch||supportedPolynomial||proposed?{plan:null,ambiguous:false}:proposeEventual(training,holdout,maxUnknowns);
  const ratioSearch=options.exactSearch||supportedPolynomial||proposed||periodSearch.plan||periodSearch.ambiguous?{plan:null,attempts:0}:proposeRatio(training,degreeCap,maxUnknowns,maxAttempts);
- const expSearch=options.exactSearch||consecutive||supportedPolynomial||proposed||periodSearch.plan||periodSearch.ambiguous||ratioSearch.plan?
-  {plan:null,reason:'skipped',attempts:0}:proposeExponential(training,points.at(-1).n,maxAttempts);
- const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
+ const constantAlias=supportedPolynomial?.length===1&&!consecutive?
+  constantExponentialAlias(training,points.at(-1).n,supportedPolynomial[0],maxAttempts):null;
+ const expSearch=constantAlias||(options.exactSearch||consecutive||supportedPolynomial||proposed||periodSearch.plan||periodSearch.ambiguous||ratioSearch.plan?
+  {plan:null,reason:'skipped',attempts:0}:proposeExponential(training,points.at(-1).n,maxAttempts));
+ const ordinary=constantAlias?null:supportedPolynomial||
+  (!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
  // Fix the model without looking at the held-out values. A failed test does
  // not promote another period, degree, or family (nor an uncovered class).
  const strided=options.exactSearch||consecutive||ordinary||proposed||periodSearch.plan||periodSearch.ambiguous||
@@ -485,6 +499,7 @@ function analyze(text,options={}){
   ratioSearch.plan?'訓練点に合う有理関数は、末尾の検算点で一致しないか、分母が 0 でした。検算結果を使った再試行はしていません。':
   exponential?'固定した整数底から求めた指数和の候補（未証明）。未使用の検算点で一致しました。':
   expSearch.plan?'訓練点に合う指数和は、末尾の検算点で一致しませんでした。底を変えた再試行はしていません。':
+  constantAlias?'推定用の添字が同じ偶奇だけなので、定数と、未入力の添字で定数から外れる指数和を区別できません。C++ は生成しません。'+hint:
   expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。'+hint:
   expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
   stride?'n = '+stride.start+' + '+stride.stride+'k（k ≥ 0）の部分列だけの候補（未証明）。未使用の検算点で一致しました。間の添字の値は推測しません。':

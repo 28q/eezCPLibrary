@@ -217,8 +217,11 @@
     if(key==='list'&&!el('query-inputs').hidden)el('query-points').focus();
   };
   el('sigma-use-suggested-format').onclick=()=>{
-    el('sample-format').value=el('sigma-use-suggested-format').dataset.format;
+    const suggestion=el('sigma-use-suggested-format'),wasFocused=document.activeElement===suggestion;
+    el('sample-format').value=suggestion.dataset.format;
     el('sample-format').dispatchEvent(new Event('input',{bubbles:true}));
+    // The now-obsolete suggestion disappears; keep keyboard navigation in the data editor.
+    if(wasFocused&&suggestion.hidden)el('sample-data').focus();
   };
   for (const id of ['expression','parameters','query-variables','query-points','query-array']) el(id).addEventListener('input',changed);
   el('sigma-run-values').onclick=()=>run();
