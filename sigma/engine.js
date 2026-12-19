@@ -151,7 +151,7 @@ function parse(source,variables=['n']){
  const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'∈':'∈','≡':'≡','≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={'\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const commands={lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
@@ -159,6 +159,7 @@ function parse(source,variables=['n']){
  // A named TeX operator contains one catalogue name, not a TeX expression.
  // Optional escaped underscores are interpreted only inside these braces.
  const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
+ const texAbsoluteBar=/\s*\|(?!\|)/y;
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  let s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)),endPosition=source.length;
@@ -178,7 +179,7 @@ function parse(source,variables=['n']){
    endPosition=bodyEnd;
   }
  }
- const lexer=/\s+|\\\\|\\(?:[a-zA-Z]+|[,;:! \[\]()])|[<>]=|==|\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
+ const lexer=/\s+|\\\\|\\(?:[a-zA-Z]+|[,;:! \[\]()])|[<>]=|==|\|\||\/\/|\*\*|\.\.|(?:\d+(?:\.\d+)?|\.\d+)|(?:[Ss][Uu][Mm]|[Pp][Rr][Oo][Dd])(?=_[{])|[A-Za-z_][A-Za-z_0-9]*|[⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|./guy;
  for(let i=0;i<s.length;){
   lexer.lastIndex=i;const a=lexer.exec(s),raw=a[0],pos=i;i=lexer.lastIndex;
   if(/^\s/.test(raw))continue;
@@ -205,13 +206,17 @@ function parse(source,variables=['n']){
     tokens.push({v:name,kind:'texFunction',pos:at});i=texOperator.lastIndex;continue;
    }
    if(!Object.hasOwn(commands,cmd))fail(pos,'未対応の TeX コマンド: '+raw);
-   v=commands[cmd];if(!v)continue;
+   if(cmd==='left'||cmd==='right'){
+    texAbsoluteBar.lastIndex=i;
+    if(texAbsoluteBar.test(s)){v=cmd==='left'?'absLeft':'absRight';i=texAbsoluteBar.lastIndex;}
+    else continue; // Keep the existing grouping behavior for other delimiters.
+   }else v=commands[cmd];
   }else if(/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/.test(raw)){v=Array.from(raw,c=>c==='⁻'?'-':c==='⁺'?'+':String(supers.indexOf(c))).join('');kind='sup'}
   else if(/^(?:\d|\.\d)/.test(raw)){kind='number'}
   else if(/^[A-Za-z_]/.test(raw)){v=raw.toLowerCase();kind='id'}
   else if(Object.hasOwn(symbols,raw))v=symbols[raw];
   else if(raw==='**')v='^';
-  else if(!['+','-','*','/','//','%','^','(',')','[',']','{','}',',','!','=','==','..','<','>','<=','>='].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
+  else if(!['+','-','*','/','//','%','^','(',')','[',']','{','}',',','!','=','==','..','<','>','<=','>=','|'].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
   if(kind!=='sup'&&['sum','prod'].includes(v))kind='id';
   tokens.push(texAggregateEnd===undefined?{v,kind,pos}:{v,kind,pos,texAggregateEnd});
  }
@@ -221,7 +226,10 @@ function parse(source,variables=['n']){
  const callAt=(name,args,pos)=>node({type:'call',name,args},pos);
  const variable=t=>{if(t.kind!=='id'||t.v==='_')fail(t.pos,'添字変数を指定してください');return node({type:'var',name:t.v},t.pos)};
  const number=(v,pos)=>{const [whole,dec='']=v.split('.');return node({type:'num',value:new Q((whole||'0')+dec,10n**BigInt(dec.length))},pos)};
- const close={'(':')','[':']','{':'}'},starts=t=>t.kind==='number'||t.kind==='id'||t.kind==='texFunction'||['(','{','floorOpen','ceilOpen','frac2','binom2'].includes(t.v);
+ const close={'(':')','[':']','{':'}'},starts=t=>t.kind==='number'||t.kind==='id'||t.kind==='texFunction'||['(','{','floorOpen','ceilOpen','frac2','binom2','absOpen','absLeft'].includes(t.v);
+ // Raw bars denote absolute value only at an operand start. Do not infer
+ // multiplication around them (a|b|c can mean a divisibility chain).
+ const bareBarEnds=new WeakSet();let inBareAbs=false;
  function group(){const open=take();const x=expr();eat(close[open.v]);return x}
  function requiredGroup(label){if(peek().v!=='{')fail(peek().pos,label+'は { } で囲んでください');return group()}
  function bounded(name,first){
@@ -316,8 +324,8 @@ function parse(source,variables=['n']){
   let nested=0;
   for(let j=i;j<tokens.length;j++){
    const z=tokens[j];
-   if(['(','[','{','floorOpen','ceilOpen'].includes(z.v))nested++;
-   else if([')',']','}','floorClose','ceilClose'].includes(z.v)){if(!nested)break;nested--;}
+   if(['(','[','{','floorOpen','ceilOpen','absOpen','absLeft'].includes(z.v))nested++;
+   else if([')',']','}','floorClose','ceilClose','absClose','absRight'].includes(z.v)){if(!nested)break;nested--;}
    else if(!nested&&z.v==='for'&&tokens[j+1]?.kind==='id'&&tokens[j+2]?.v==='in'&&
            tokens[j+3]?.v==='range'&&tokens[j+4]?.v==='(')forClauses.add(z);
   }
@@ -444,6 +452,15 @@ function parse(source,variables=['n']){
   else if(t.kind==='number'){take();x=number(t.v,t.pos)}
   else if(t.v==='floorOpen'||t.v==='ceilOpen'){
    take();const floor=t.v==='floorOpen';x=callAt(floor?'floor':'ceil',[expr()],t.pos);eat(floor?'floorClose':'ceilClose',floor?'床括弧を閉じてください（⌋）':'天井括弧を閉じてください（⌉）')
+  }else if(t.v==='|'||t.v==='absOpen'||t.v==='absLeft'){
+   take();const bare=t.v==='|',end=bare?'|':t.v==='absOpen'?'absClose':'absRight';
+   if(bare&&inBareAbs)fail(t.pos,'縦線の絶対値を入れ子にする場合は内側を abs(式) で指定してください');
+   if(bare)inBareAbs=true;
+   const val=expr();
+   if(bare)inBareAbs=false;
+   const right=eat(end,'絶対値の閉じ記号 '+(bare?'|':t.v==='absOpen'?'\\rvert':'\\right|')+' が必要です');
+   if(bare)bareBarEnds.add(right);
+   x=callAt('abs',[val],t.pos);
   }else if(t.kind==='sym'&&(t.v==='frac2'||t.v==='binom2')){
    take();const a=requiredGroup('第1引数'),b=requiredGroup('第2引数');
    x=t.v==='frac2'?node({type:'bin',op:'/',left:a,right:b},t.pos):callAt('binomial',[a,b],t.pos);
@@ -475,6 +492,7 @@ function parse(source,variables=['n']){
    const prec={'+':10,'-':10,'*':20,'/':20,'//':20,'%':20,'^':30};let p,op=z.v,implicit=false;
    if(Object.hasOwn(prec,op))p=prec[op];
    else if(starts(z)&&!wordStop.has(z.v)&&!isForClause()){
+    if(bareBarEnds.has(tokens[i-1]))fail(z.pos,'縦線の絶対値と隣の式の間に * を指定してください');
     if(z.kind==='number'&&tokens[i-1].kind==='number')fail(z.pos,'数の間には演算子が必要です');
     op='*';p=20;implicit=true;
    }else break;
