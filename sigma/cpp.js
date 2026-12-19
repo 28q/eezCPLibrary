@@ -91,6 +91,12 @@ define('central_trinomial',`inline Q central_trinomial(const Q& x){
  int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
  for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
 }`,['ix']);
+define('ordered_compositions',`inline Q ordered_compositions(const Q& x,std::initializer_list<Q> values){
+ int n=ix(x,0,1024);bool seen[25]={};std::vector<int> parts;
+ if(values.size()==0||values.size()>24)throw runtime_error("compositions requires 1..24 distinct parts");
+ for(const Q& v:values){int p=ix(v,1,24);if(seen[p])throw runtime_error("duplicate composition part size");seen[p]=true;parts.push_back(p);}
+ std::vector<Z> f(n+1);f[0]=1;for(int i=1;i<=n;i++)for(int p:parts)if(p<=i)f[i]+=f[i-p];return Q(f[n],1);
+}`,['ix']);
 define('weighted_binomial_square',`inline Q weighted_binomial_square(const Q& x,long long a,long long b){
  if(x.b!=1)throw runtime_error("integer index required");if(x.a<0)return Q(0);
  int n=ix(x,0,1024);if(!n)return Q(1);long long s=a+b;
@@ -162,6 +168,7 @@ function emit(a,needed,scope=new Map([['n','n']]),depth=0){
   return '('+E(a.left)+a.op+E(a.right)+')';
  }
  if(a.type!=='call')throw Error('未対応の式です');
+ if(a.name==='compositions'){needed.add('ordered_compositions');return 'ordered_compositions('+E(a.args[0])+',{'+a.args.slice(1).map(E).join(',')+'})';}
  if(a.name==='sum'||a.name==='prod'){
   const T=root.SigmaCentralTrinomial||(typeof require==='function'?require('./sigma-central-trinomial.js'):null);
   const tn=T?.match(a);if(tn){needed.add('central_trinomial');return 'central_trinomial('+E(tn)+')';}
@@ -207,6 +214,7 @@ function build(result,mode,compact){
  const needed=new Set(),expression=emit(result.simple,needed),support=helpers(compact?needed:defs.keys());
  let source='// C++17 | exact rational arithmetic | Boost headers required\n';
  if(support.includes('vector<'))source+='#include <vector>\n';
+ if(support.includes('initializer_list<'))source+='#include <initializer_list>\n';
  source+=basic+support+'\nQ direct(Q n){return '+expression+';}\n';
  return source+'int main(){try{int N;if(!(cin>>N)||N<'+result.start+'||N>256)throw runtime_error("N out of range");for(int n='+result.start+';n<=N;n++)cout<<n<<" "<<direct(Q(n)).str()<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n';
 }

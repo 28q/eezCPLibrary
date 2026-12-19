@@ -115,6 +115,9 @@ data:
     path: tests/daily_fps_rational_algebra.cpp
     title: tests/daily_fps_rational_algebra.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_shortcuts.cpp
+    title: tests/daily_fps_shortcuts.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
@@ -360,9 +363,10 @@ data:
     \        c.resize(n,F{0});\n        return c;\n    }\n\n    Poly inverse(std::span<const\
     \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty()) throw\
     \ std::invalid_argument(\"FPS inverse needs a unit constant\");\n        Poly\
-    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto m=grow(g.size(),n);\n\
-    \            auto correction=multiply(a,g,m);\n            for(auto& x:correction)\
-    \ x=F{0}-x;\n            correction[0]=correction[0]+F{2};\n            g=multiply(g,correction,m);\n\
+    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto k=g.size(),m=grow(k,n);\n\
+    \            // ag = 1 + x^k e. The low k coefficients of g stay unchanged.\n\
+    \            auto ag=multiply(a,g,m);\n            auto high=multiply(g,std::span<const\
+    \ F>(ag).subspan(k),m-k);\n            for(const auto& x:high) g.push_back(F{0}-x);\n\
     \        }\n        return g;\n    }\n\n    Poly logarithm(std::span<const F>\
     \ a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty() || !(a[0]==F{1}))\
     \ throw std::invalid_argument(\"FPS log needs constant one\");\n        return\
@@ -493,8 +497,8 @@ data:
     \            if(reflected.size()-i<=2) break;\n            i+=2;\n        }\n\
     \        p=extract(conv(p,reflected),n&1);\n        q=extract(conv(q,reflected),0);\n\
     \        n>>=1;\n    }\n    return p.empty() ? zero : p[0]*inv(q[0]);\n}\n\n}\
-    \ // namespace eez::daily\n#line 10 \"daily/fps/FPS.hpp\"\n#include <string_view>\n\
-    #line 12 \"daily/fps/FPS.hpp\"\n\nnamespace eez::daily {\n\n// Low coefficients\
+    \ // namespace eez::daily\n#line 11 \"daily/fps/FPS.hpp\"\n#include <string_view>\n\
+    #line 13 \"daily/fps/FPS.hpp\"\n\nnamespace eez::daily {\n\n// Low coefficients\
     \ first. Explicit precision is a length, including any zero padding.\ntemplate<class\
     \ F = ntt998::mint, auto Conv = ntt998::convolution>\nclass FPS : public std::vector<F>\
     \ {\n    using Vec = std::vector<F>;\n    using Size = std::size_t;\n    using\
@@ -503,9 +507,15 @@ data:
     \ Sparse::Term> terms;\n        for (Size i=0; i<std::min(n,this->size()); ++i)\
     \ if ((*this)[i]!=F(0)) {\n            if (terms.size()==16) return std::nullopt;\n\
     \            terms.emplace_back(i,(*this)[i]);\n        }\n        return Sparse(terms);\n\
-    \    }\n    FPS parity(Size bit) const {\n        FPS r;\n        r.reserve((size()+1-bit)/2);\n\
-    \        for (Size i=bit; i<size(); i+=2) r.push_back((*this)[i]);\n        return\
-    \ r;\n    }\npublic:\n    using Vec::Vec;\n    using Vec::size;\n    using Vec::begin;\n\
+    \    }\n    struct Support {\n        std::array<Size,16> index{};\n        Size\
+    \ count=0;\n    };\n    // Stop at the seventeenth term, so dense inputs usually\
+    \ cost just a short scan.\n    static std::optional<Support> support(std::span<const\
+    \ F> f) {\n        Support s;\n        for (Size i=0; i<f.size(); ++i) if (f[i]!=F(0))\
+    \ {\n            if (s.count==s.index.size()) return std::nullopt;\n         \
+    \   s.index[s.count++]=i;\n        }\n        return s;\n    }\n    FPS parity(Size\
+    \ bit) const {\n        FPS r;\n        r.reserve((size()+1-bit)/2);\n       \
+    \ for (Size i=bit; i<size(); i+=2) r.push_back((*this)[i]);\n        return r;\n\
+    \    }\npublic:\n    using Vec::Vec;\n    using Vec::size;\n    using Vec::begin;\n\
     \    using Vec::end;\n    FPS() = default;\n    FPS(Vec v) : Vec(std::move(v))\
     \ {}\n\n    F coeff(Size i) const { return i<size() ? (*this)[i] : F(0); }\n \
     \   void trim() { while (size() && this->back()==F(0)) this->pop_back(); }\n \
@@ -519,33 +529,58 @@ data:
     \ this->resize(g.size());\n        for (Size i=0; i<g.size(); ++i) (*this)[i]+=g[i];\n\
     \        return *this;\n    }\n    FPS& operator-=(const FPS& g) {\n        if\
     \ (size()<g.size()) this->resize(g.size());\n        for (Size i=0; i<g.size();\
-    \ ++i) (*this)[i]-=g[i];\n        return *this;\n    }\n    FPS& operator*=(F\
-    \ c) { for (F& x:*this) x*=c; return *this; }\n    FPS& operator/=(F c) { return\
-    \ *this *= c.inv(); }\n    FPS& operator*=(const FPS& g) { return *this = *this\
-    \ * g; }\n    FPS& operator/=(const FPS& g) { return *this = div(g,size()); }\n\
-    \    FPS operator-() const { return *this * F(-1); }\n    friend FPS operator+(FPS\
+    \ ++i) (*this)[i]-=g[i];\n        return *this;\n    }\n    FPS& operator+=(F\
+    \ c) {\n        if (!size()) this->resize(1);\n        (*this)[0]+=c;\n      \
+    \  return *this;\n    }\n    FPS& operator-=(F c) { return *this+=-c; }\n    FPS&\
+    \ operator*=(F c) { for (F& x:*this) x*=c; return *this; }\n    FPS& operator/=(F\
+    \ c) { return *this *= c.inv(); }\n    FPS& operator*=(const FPS& g) { return\
+    \ *this = *this * g; }\n    FPS& operator/=(const FPS& g) { return *this = div(g,size());\
+    \ }\n    FPS operator-() const { return *this * F(-1); }\n    friend FPS operator+(FPS\
     \ f,const FPS& g) { f+=g; return f; }\n    friend FPS operator-(FPS f,const FPS&\
-    \ g) { f-=g; return f; }\n    friend FPS operator*(FPS f,F c) { f*=c; return f;\
-    \ }\n    friend FPS operator*(F c,FPS f) { f*=c; return f; }\n    friend FPS operator/(FPS\
-    \ f,F c) { f/=c; return f; }\n    friend FPS operator*(const FPS& f,const FPS&\
-    \ g) {\n        if (!f.size() || !g.size()) return {};\n        FPS r=Conv(f,g);\n\
-    \        r.resize(f.size()+g.size()-1);\n        return r;\n    }\n    // Series\
-    \ division at the precision of the numerator. Polynomial division uses divmod.\n\
-    \    friend FPS operator/(const FPS& f,const FPS& g) { return f.div(g,f.size());\
-    \ }\n    FPS mul(const FPS& g,Size n) const { return dense().multiply(*this,g,n);\
-    \ }\n    FPS div(const FPS& g,Size n) const { return mul(g.inv(n),n); }\n\n  \
-    \  FPS diff() const {\n        FPS r(size() ? size()-1 : 0);\n        for (Size\
-    \ i=1; i<size(); ++i) r[i-1]=(*this)[i]*F(i);\n        return r;\n    }\n    FPS\
-    \ integral() const {\n        FPS r(size()+1);\n        F fact=1;\n        for\
-    \ (Size i=1; i<=size(); ++i) { r[i]=fact; fact*=F(i); }\n        F a=fact.inv();\n\
-    \        for (Size i=size(); i; --i) { r[i]*=a*(*this)[i-1]; a*=F(i); }\n    \
-    \    return r;\n    }\n    F eval(F x) const {\n        F r=0;\n        for (Size\
-    \ i=size(); i; --i) r=r*x+(*this)[i-1];\n        return r;\n    }\n    FPS scale(F\
-    \ x) const {\n        FPS r=*this;\n        F p=1;\n        for (auto& a:r) {\
-    \ a*=p; p*=x; }\n        return r;\n    }\n    FPS shift(F c) const {\n      \
-    \  return taylor_shift<F>(*this,c,0,1,Conv,[](F x){ return x.inv(); });\n    }\n\
-    \    FPS substitute_power(Size k) const {\n        if (!size()) return {};\n \
-    \       if (!k) return FPS{eval(1)};\n        if (size()-1>(this->max_size()-1)/k)\
+    \ g) { f-=g; return f; }\n    friend FPS operator+(FPS f,F c) { f+=c; return f;\
+    \ }\n    friend FPS operator+(F c,FPS f) { f+=c; return f; }\n    friend FPS operator-(FPS\
+    \ f,F c) { f-=c; return f; }\n    friend FPS operator-(F c,FPS f) { f*=F(-1);\
+    \ f+=c; return f; }\n    friend FPS operator/(F c,const FPS& f) { return f.inv(f.size())*c;\
+    \ }\n    friend FPS operator*(FPS f,F c) { f*=c; return f; }\n    friend FPS operator*(F\
+    \ c,FPS f) { f*=c; return f; }\n    friend FPS operator/(FPS f,F c) { f/=c; return\
+    \ f; }\n    friend FPS operator*(const FPS& f,const FPS& g) {\n        if (!f.size()\
+    \ || !g.size()) return {};\n        return f.mul(g,f.size()+g.size()-1);\n   \
+    \ }\n    // Series division at the precision of the numerator. Polynomial division\
+    \ uses divmod.\n    friend FPS operator/(const FPS& f,const FPS& g) { return f.div(g,f.size());\
+    \ }\n    FPS mul(const FPS& g,Size n) const {\n        std::span<const F> a(this->data(),std::min(n,size()));\n\
+    \        std::span<const F> b(g.data(),std::min(n,g.size()));\n        while (!a.empty()\
+    \ && a.back()==F(0)) a=a.first(a.size()-1);\n        while (!b.empty() && b.back()==F(0))\
+    \ b=b.first(b.size()-1);\n        if (a.empty() || b.empty()) return FPS(n);\n\
+    \        if (std::min(a.size(),b.size())>32) {\n            auto s=support(a);\n\
+    \            const bool left=bool(s);\n            if (!left) s=support(b);\n\
+    \            if (s) {\n                FPS r(n);\n                auto u=left\
+    \ ? a : b;\n                auto v=left ? b : a;\n                for (Size t=0;\
+    \ t<s->count; ++t) {\n                    const Size i=s->index[t],len=std::min(v.size(),n-i);\n\
+    \                    const F x=u[i];\n                    for (Size j=0; j<len;\
+    \ ++j) r[i+j]+=(left ? x*v[j] : v[j]*x);\n                }\n                return\
+    \ r;\n            }\n        }\n        return dense().multiply(a,b,n);\n    }\n\
+    \    FPS div(const FPS& g,Size n) const {\n        if (!n) return {};\n      \
+    \  if (g.coeff(0)==F(0)) throw std::domain_error(\"zero FPS denominator\");\n\
+    \        if (auto s=support(std::span<const F>(g.data(),std::min(n,g.size()))))\
+    \ {\n            // g[0] is nonzero, hence its index is the first support entry.\n\
+    \            const F inv0=g[0].inv();\n            if (inv0*g[0]!=F(1)) throw\
+    \ std::domain_error(\"nonunit FPS denominator\");\n            FPS r=pre(n);\n\
+    \            for (Size i=0; i<n; ++i) {\n                for (Size j=1; j<s->count\
+    \ && s->index[j]<=i; ++j) {\n                    auto k=s->index[j];\n       \
+    \             r[i]-=g[k]*r[i-k];\n                }\n                r[i]*=inv0;\n\
+    \            }\n            return r;\n        }\n        return mul(g.inv(n),n);\n\
+    \    }\n\n    FPS diff() const {\n        FPS r(size() ? size()-1 : 0);\n    \
+    \    for (Size i=1; i<size(); ++i) r[i-1]=(*this)[i]*F(i);\n        return r;\n\
+    \    }\n    FPS integral() const {\n        FPS r(size()+1);\n        F fact=1;\n\
+    \        for (Size i=1; i<=size(); ++i) { r[i]=fact; fact*=F(i); }\n        F\
+    \ a=fact.inv();\n        for (Size i=size(); i; --i) { r[i]*=a*(*this)[i-1]; a*=F(i);\
+    \ }\n        return r;\n    }\n    F eval(F x) const {\n        F r=0;\n     \
+    \   for (Size i=size(); i; --i) r=r*x+(*this)[i-1];\n        return r;\n    }\n\
+    \    FPS scale(F x) const {\n        FPS r=*this;\n        F p=1;\n        for\
+    \ (auto& a:r) { a*=p; p*=x; }\n        return r;\n    }\n    FPS shift(F c) const\
+    \ {\n        return taylor_shift<F>(*this,c,0,1,Conv,[](F x){ return x.inv();\
+    \ });\n    }\n    FPS substitute_power(Size k) const {\n        if (!size()) return\
+    \ {};\n        if (!k) return FPS{eval(1)};\n        if (size()-1>(this->max_size()-1)/k)\
     \ throw std::length_error(\"FPS substitution\");\n        FPS r((size()-1)*k+1);\n\
     \        for (Size i=0; i<size(); ++i) r[i*k]=(*this)[i];\n        return r;\n\
     \    }\n\n    FPS inv(Size n) const {\n        if (auto s=sparse(n)) return s->inverse(n);\n\
@@ -577,12 +612,17 @@ data:
     \        return dense().square_root(*this,n,choose);\n    }\n    std::optional<FPS>\
     \ sqrt(Size n) const requires std::same_as<F,ntt998::mint> {\n        return sqrt(n,[](F\
     \ a)->std::optional<F> {\n            if (auto r=modular_sqrt_prime(a.val(),ntt998::mod))\
-    \ return F(*r);\n            return std::nullopt;\n        });\n    }\n\n    std::pair<FPS,FPS>\
-    \ divmod(FPS g) const {\n        g.trim();\n        if (!g.size()) throw std::domain_error(\"\
-    zero polynomial divisor\");\n        FPS r=*this;\n        r.trim();\n       \
-    \ if (r.size()<g.size()) return {{},std::move(r)};\n        Size n=r.size()-g.size()+1;\n\
-    \        FPS q=r.rev().div(g.rev(),n).rev();\n        r-=q*g;\n        r.trim();\n\
-    \        return {std::move(q),std::move(r)};\n    }\n    friend FPS operator%(const\
+    \ return F(*r);\n            return std::nullopt;\n        });\n    }\n\n    //\
+    \ Omitting the precision preserves the input length.\n    FPS inv() const { return\
+    \ inv(size()); }\n    FPS log() const { return log(size()); }\n    FPS exp() const\
+    \ { return exp(size()); }\n    template<class K> FPS pow(K k) const { return pow(k,size());\
+    \ }\n    std::optional<FPS> sqrt() const requires std::same_as<F,ntt998::mint>\
+    \ { return sqrt(size()); }\n\n    std::pair<FPS,FPS> divmod(FPS g) const {\n \
+    \       g.trim();\n        if (!g.size()) throw std::domain_error(\"zero polynomial\
+    \ divisor\");\n        FPS r=*this;\n        r.trim();\n        if (r.size()<g.size())\
+    \ return {{},std::move(r)};\n        Size n=r.size()-g.size()+1;\n        FPS\
+    \ q=r.rev().div(g.rev(),n).rev();\n        r-=q*g;\n        r.trim();\n      \
+    \  return {std::move(q),std::move(r)};\n    }\n    friend FPS operator%(const\
     \ FPS& f,const FPS& g) { return f.divmod(g).second; }\n    F nth(const FPS& denominator,std::uint64_t\
     \ k) const {\n        return rational_function_coefficient<F>(*this,denominator,k,F(0),Conv,[](F\
     \ a){ return a.inv(); });\n    }\n};\n\nnamespace fps998 { using Series=FPS<ntt998::mint>;\
@@ -591,58 +631,89 @@ data:
     \ \"../convolution/ntt998.hpp\"\n#include \"../math/ModularSquareRoots.hpp\"\n\
     #include \"FormalPowerSeries.hpp\"\n#include \"SparseFormalPowerSeries.hpp\"\n\
     #include \"TaylorShift.hpp\"\n#include \"RationalFunctionCoefficient.hpp\"\n#include\
-    \ <concepts>\n#include <string_view>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Low coefficients first. Explicit precision is a length, including any\
-    \ zero padding.\ntemplate<class F = ntt998::mint, auto Conv = ntt998::convolution>\n\
+    \ <array>\n#include <concepts>\n#include <string_view>\n#include <utility>\n\n\
+    namespace eez::daily {\n\n// Low coefficients first. Explicit precision is a length,\
+    \ including any zero padding.\ntemplate<class F = ntt998::mint, auto Conv = ntt998::convolution>\n\
     class FPS : public std::vector<F> {\n    using Vec = std::vector<F>;\n    using\
     \ Size = std::size_t;\n    using Sparse = SparseFormalPowerSeries<F>;\n    static\
     \ auto dense() { return FormalPowerSeries<F,decltype(Conv)>(Conv); }\n\n    std::optional<Sparse>\
     \ sparse(Size n) const {\n        std::vector<typename Sparse::Term> terms;\n\
     \        for (Size i=0; i<std::min(n,this->size()); ++i) if ((*this)[i]!=F(0))\
     \ {\n            if (terms.size()==16) return std::nullopt;\n            terms.emplace_back(i,(*this)[i]);\n\
-    \        }\n        return Sparse(terms);\n    }\n    FPS parity(Size bit) const\
-    \ {\n        FPS r;\n        r.reserve((size()+1-bit)/2);\n        for (Size i=bit;\
-    \ i<size(); i+=2) r.push_back((*this)[i]);\n        return r;\n    }\npublic:\n\
-    \    using Vec::Vec;\n    using Vec::size;\n    using Vec::begin;\n    using Vec::end;\n\
-    \    FPS() = default;\n    FPS(Vec v) : Vec(std::move(v)) {}\n\n    F coeff(Size\
-    \ i) const { return i<size() ? (*this)[i] : F(0); }\n    void trim() { while (size()\
-    \ && this->back()==F(0)) this->pop_back(); }\n    FPS pre(Size n) const {\n  \
-    \      FPS r(begin(),begin()+std::min(n,size()));\n        r.resize(n);\n    \
-    \    return r;\n    }\n    FPS rev() const { return FPS(this->rbegin(),this->rend());\
-    \ }\n    FPS even() const { return parity(0); }\n    FPS odd() const { return\
-    \ parity(1); }\n    FPS operator>>(Size k) const { return FPS(begin()+std::min(size(),k),end());\
-    \ }\n    FPS operator<<(Size k) const {\n        FPS r(k);\n        r.insert(r.end(),begin(),end());\n\
-    \        return r;\n    }\n    FPS& operator+=(const FPS& g) {\n        if (size()<g.size())\
+    \        }\n        return Sparse(terms);\n    }\n    struct Support {\n     \
+    \   std::array<Size,16> index{};\n        Size count=0;\n    };\n    // Stop at\
+    \ the seventeenth term, so dense inputs usually cost just a short scan.\n    static\
+    \ std::optional<Support> support(std::span<const F> f) {\n        Support s;\n\
+    \        for (Size i=0; i<f.size(); ++i) if (f[i]!=F(0)) {\n            if (s.count==s.index.size())\
+    \ return std::nullopt;\n            s.index[s.count++]=i;\n        }\n       \
+    \ return s;\n    }\n    FPS parity(Size bit) const {\n        FPS r;\n       \
+    \ r.reserve((size()+1-bit)/2);\n        for (Size i=bit; i<size(); i+=2) r.push_back((*this)[i]);\n\
+    \        return r;\n    }\npublic:\n    using Vec::Vec;\n    using Vec::size;\n\
+    \    using Vec::begin;\n    using Vec::end;\n    FPS() = default;\n    FPS(Vec\
+    \ v) : Vec(std::move(v)) {}\n\n    F coeff(Size i) const { return i<size() ? (*this)[i]\
+    \ : F(0); }\n    void trim() { while (size() && this->back()==F(0)) this->pop_back();\
+    \ }\n    FPS pre(Size n) const {\n        FPS r(begin(),begin()+std::min(n,size()));\n\
+    \        r.resize(n);\n        return r;\n    }\n    FPS rev() const { return\
+    \ FPS(this->rbegin(),this->rend()); }\n    FPS even() const { return parity(0);\
+    \ }\n    FPS odd() const { return parity(1); }\n    FPS operator>>(Size k) const\
+    \ { return FPS(begin()+std::min(size(),k),end()); }\n    FPS operator<<(Size k)\
+    \ const {\n        FPS r(k);\n        r.insert(r.end(),begin(),end());\n     \
+    \   return r;\n    }\n    FPS& operator+=(const FPS& g) {\n        if (size()<g.size())\
     \ this->resize(g.size());\n        for (Size i=0; i<g.size(); ++i) (*this)[i]+=g[i];\n\
     \        return *this;\n    }\n    FPS& operator-=(const FPS& g) {\n        if\
     \ (size()<g.size()) this->resize(g.size());\n        for (Size i=0; i<g.size();\
-    \ ++i) (*this)[i]-=g[i];\n        return *this;\n    }\n    FPS& operator*=(F\
-    \ c) { for (F& x:*this) x*=c; return *this; }\n    FPS& operator/=(F c) { return\
-    \ *this *= c.inv(); }\n    FPS& operator*=(const FPS& g) { return *this = *this\
-    \ * g; }\n    FPS& operator/=(const FPS& g) { return *this = div(g,size()); }\n\
-    \    FPS operator-() const { return *this * F(-1); }\n    friend FPS operator+(FPS\
+    \ ++i) (*this)[i]-=g[i];\n        return *this;\n    }\n    FPS& operator+=(F\
+    \ c) {\n        if (!size()) this->resize(1);\n        (*this)[0]+=c;\n      \
+    \  return *this;\n    }\n    FPS& operator-=(F c) { return *this+=-c; }\n    FPS&\
+    \ operator*=(F c) { for (F& x:*this) x*=c; return *this; }\n    FPS& operator/=(F\
+    \ c) { return *this *= c.inv(); }\n    FPS& operator*=(const FPS& g) { return\
+    \ *this = *this * g; }\n    FPS& operator/=(const FPS& g) { return *this = div(g,size());\
+    \ }\n    FPS operator-() const { return *this * F(-1); }\n    friend FPS operator+(FPS\
     \ f,const FPS& g) { f+=g; return f; }\n    friend FPS operator-(FPS f,const FPS&\
-    \ g) { f-=g; return f; }\n    friend FPS operator*(FPS f,F c) { f*=c; return f;\
-    \ }\n    friend FPS operator*(F c,FPS f) { f*=c; return f; }\n    friend FPS operator/(FPS\
-    \ f,F c) { f/=c; return f; }\n    friend FPS operator*(const FPS& f,const FPS&\
-    \ g) {\n        if (!f.size() || !g.size()) return {};\n        FPS r=Conv(f,g);\n\
-    \        r.resize(f.size()+g.size()-1);\n        return r;\n    }\n    // Series\
-    \ division at the precision of the numerator. Polynomial division uses divmod.\n\
-    \    friend FPS operator/(const FPS& f,const FPS& g) { return f.div(g,f.size());\
-    \ }\n    FPS mul(const FPS& g,Size n) const { return dense().multiply(*this,g,n);\
-    \ }\n    FPS div(const FPS& g,Size n) const { return mul(g.inv(n),n); }\n\n  \
-    \  FPS diff() const {\n        FPS r(size() ? size()-1 : 0);\n        for (Size\
-    \ i=1; i<size(); ++i) r[i-1]=(*this)[i]*F(i);\n        return r;\n    }\n    FPS\
-    \ integral() const {\n        FPS r(size()+1);\n        F fact=1;\n        for\
-    \ (Size i=1; i<=size(); ++i) { r[i]=fact; fact*=F(i); }\n        F a=fact.inv();\n\
-    \        for (Size i=size(); i; --i) { r[i]*=a*(*this)[i-1]; a*=F(i); }\n    \
-    \    return r;\n    }\n    F eval(F x) const {\n        F r=0;\n        for (Size\
-    \ i=size(); i; --i) r=r*x+(*this)[i-1];\n        return r;\n    }\n    FPS scale(F\
-    \ x) const {\n        FPS r=*this;\n        F p=1;\n        for (auto& a:r) {\
-    \ a*=p; p*=x; }\n        return r;\n    }\n    FPS shift(F c) const {\n      \
-    \  return taylor_shift<F>(*this,c,0,1,Conv,[](F x){ return x.inv(); });\n    }\n\
-    \    FPS substitute_power(Size k) const {\n        if (!size()) return {};\n \
-    \       if (!k) return FPS{eval(1)};\n        if (size()-1>(this->max_size()-1)/k)\
+    \ g) { f-=g; return f; }\n    friend FPS operator+(FPS f,F c) { f+=c; return f;\
+    \ }\n    friend FPS operator+(F c,FPS f) { f+=c; return f; }\n    friend FPS operator-(FPS\
+    \ f,F c) { f-=c; return f; }\n    friend FPS operator-(F c,FPS f) { f*=F(-1);\
+    \ f+=c; return f; }\n    friend FPS operator/(F c,const FPS& f) { return f.inv(f.size())*c;\
+    \ }\n    friend FPS operator*(FPS f,F c) { f*=c; return f; }\n    friend FPS operator*(F\
+    \ c,FPS f) { f*=c; return f; }\n    friend FPS operator/(FPS f,F c) { f/=c; return\
+    \ f; }\n    friend FPS operator*(const FPS& f,const FPS& g) {\n        if (!f.size()\
+    \ || !g.size()) return {};\n        return f.mul(g,f.size()+g.size()-1);\n   \
+    \ }\n    // Series division at the precision of the numerator. Polynomial division\
+    \ uses divmod.\n    friend FPS operator/(const FPS& f,const FPS& g) { return f.div(g,f.size());\
+    \ }\n    FPS mul(const FPS& g,Size n) const {\n        std::span<const F> a(this->data(),std::min(n,size()));\n\
+    \        std::span<const F> b(g.data(),std::min(n,g.size()));\n        while (!a.empty()\
+    \ && a.back()==F(0)) a=a.first(a.size()-1);\n        while (!b.empty() && b.back()==F(0))\
+    \ b=b.first(b.size()-1);\n        if (a.empty() || b.empty()) return FPS(n);\n\
+    \        if (std::min(a.size(),b.size())>32) {\n            auto s=support(a);\n\
+    \            const bool left=bool(s);\n            if (!left) s=support(b);\n\
+    \            if (s) {\n                FPS r(n);\n                auto u=left\
+    \ ? a : b;\n                auto v=left ? b : a;\n                for (Size t=0;\
+    \ t<s->count; ++t) {\n                    const Size i=s->index[t],len=std::min(v.size(),n-i);\n\
+    \                    const F x=u[i];\n                    for (Size j=0; j<len;\
+    \ ++j) r[i+j]+=(left ? x*v[j] : v[j]*x);\n                }\n                return\
+    \ r;\n            }\n        }\n        return dense().multiply(a,b,n);\n    }\n\
+    \    FPS div(const FPS& g,Size n) const {\n        if (!n) return {};\n      \
+    \  if (g.coeff(0)==F(0)) throw std::domain_error(\"zero FPS denominator\");\n\
+    \        if (auto s=support(std::span<const F>(g.data(),std::min(n,g.size()))))\
+    \ {\n            // g[0] is nonzero, hence its index is the first support entry.\n\
+    \            const F inv0=g[0].inv();\n            if (inv0*g[0]!=F(1)) throw\
+    \ std::domain_error(\"nonunit FPS denominator\");\n            FPS r=pre(n);\n\
+    \            for (Size i=0; i<n; ++i) {\n                for (Size j=1; j<s->count\
+    \ && s->index[j]<=i; ++j) {\n                    auto k=s->index[j];\n       \
+    \             r[i]-=g[k]*r[i-k];\n                }\n                r[i]*=inv0;\n\
+    \            }\n            return r;\n        }\n        return mul(g.inv(n),n);\n\
+    \    }\n\n    FPS diff() const {\n        FPS r(size() ? size()-1 : 0);\n    \
+    \    for (Size i=1; i<size(); ++i) r[i-1]=(*this)[i]*F(i);\n        return r;\n\
+    \    }\n    FPS integral() const {\n        FPS r(size()+1);\n        F fact=1;\n\
+    \        for (Size i=1; i<=size(); ++i) { r[i]=fact; fact*=F(i); }\n        F\
+    \ a=fact.inv();\n        for (Size i=size(); i; --i) { r[i]*=a*(*this)[i-1]; a*=F(i);\
+    \ }\n        return r;\n    }\n    F eval(F x) const {\n        F r=0;\n     \
+    \   for (Size i=size(); i; --i) r=r*x+(*this)[i-1];\n        return r;\n    }\n\
+    \    FPS scale(F x) const {\n        FPS r=*this;\n        F p=1;\n        for\
+    \ (auto& a:r) { a*=p; p*=x; }\n        return r;\n    }\n    FPS shift(F c) const\
+    \ {\n        return taylor_shift<F>(*this,c,0,1,Conv,[](F x){ return x.inv();\
+    \ });\n    }\n    FPS substitute_power(Size k) const {\n        if (!size()) return\
+    \ {};\n        if (!k) return FPS{eval(1)};\n        if (size()-1>(this->max_size()-1)/k)\
     \ throw std::length_error(\"FPS substitution\");\n        FPS r((size()-1)*k+1);\n\
     \        for (Size i=0; i<size(); ++i) r[i*k]=(*this)[i];\n        return r;\n\
     \    }\n\n    FPS inv(Size n) const {\n        if (auto s=sparse(n)) return s->inverse(n);\n\
@@ -674,12 +745,17 @@ data:
     \        return dense().square_root(*this,n,choose);\n    }\n    std::optional<FPS>\
     \ sqrt(Size n) const requires std::same_as<F,ntt998::mint> {\n        return sqrt(n,[](F\
     \ a)->std::optional<F> {\n            if (auto r=modular_sqrt_prime(a.val(),ntt998::mod))\
-    \ return F(*r);\n            return std::nullopt;\n        });\n    }\n\n    std::pair<FPS,FPS>\
-    \ divmod(FPS g) const {\n        g.trim();\n        if (!g.size()) throw std::domain_error(\"\
-    zero polynomial divisor\");\n        FPS r=*this;\n        r.trim();\n       \
-    \ if (r.size()<g.size()) return {{},std::move(r)};\n        Size n=r.size()-g.size()+1;\n\
-    \        FPS q=r.rev().div(g.rev(),n).rev();\n        r-=q*g;\n        r.trim();\n\
-    \        return {std::move(q),std::move(r)};\n    }\n    friend FPS operator%(const\
+    \ return F(*r);\n            return std::nullopt;\n        });\n    }\n\n    //\
+    \ Omitting the precision preserves the input length.\n    FPS inv() const { return\
+    \ inv(size()); }\n    FPS log() const { return log(size()); }\n    FPS exp() const\
+    \ { return exp(size()); }\n    template<class K> FPS pow(K k) const { return pow(k,size());\
+    \ }\n    std::optional<FPS> sqrt() const requires std::same_as<F,ntt998::mint>\
+    \ { return sqrt(size()); }\n\n    std::pair<FPS,FPS> divmod(FPS g) const {\n \
+    \       g.trim();\n        if (!g.size()) throw std::domain_error(\"zero polynomial\
+    \ divisor\");\n        FPS r=*this;\n        r.trim();\n        if (r.size()<g.size())\
+    \ return {{},std::move(r)};\n        Size n=r.size()-g.size()+1;\n        FPS\
+    \ q=r.rev().div(g.rev(),n).rev();\n        r-=q*g;\n        r.trim();\n      \
+    \  return {std::move(q),std::move(r)};\n    }\n    friend FPS operator%(const\
     \ FPS& f,const FPS& g) { return f.divmod(g).second; }\n    F nth(const FPS& denominator,std::uint64_t\
     \ k) const {\n        return rational_function_coefficient<F>(*this,denominator,k,F(0),Conv,[](F\
     \ a){ return a.inv(); });\n    }\n};\n\nnamespace fps998 { using Series=FPS<ntt998::mint>;\
@@ -714,6 +790,7 @@ data:
   - daily/fps/LabeledStructures.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_shortcuts.cpp
   - tests/daily_fps_moments.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
@@ -722,7 +799,7 @@ data:
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-20 02:32:20+09:00'
+  timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/FPS.hpp
@@ -740,12 +817,12 @@ title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB
 ## API
 
 - `f.pre(n)` は切り詰め・零埋め、`f.coeff(i)` は範囲外なら 0。`f.trim()` は末尾の 0 を破壊的に除く。
-- `f + g, f - g, f * g` は係数列の和・差・積。スカラー倍、スカラー除算、複合代入も可能。
+- `f + g, f - g, f * g` は係数列の和・差・積。スカラーとの四則演算、複合代入も可能。`1-f` は定数項から引き、`c/f` の長さは f に合わせる。
 - `f.mul(g,n), f.div(g,n)` は積・商の先頭 n 項。`f / g` の長さは f の長さ。商には g の定数項が非零であることが必要。高次が必要なら最初から `div(g,n)` に指定する。
 - `f.divmod(g)` は多項式の商と余りの組、`f % g` は余り。g は非零多項式。両方とも末尾の零を除く。零多項式は空列。
 - `f.diff(), f.integral()` は微分と定数項 0 の積分。`f.eval(c), f.scale(c), f.shift(c)` はそれぞれ f(c)、f(cx)、f(x+c)。
 - `f << k, f >> k` は次数の上げ下げ。`rev(), even(), odd()` は反転、偶数・奇数次数の抜き出し。`substitute_power(k)` は $f(x^k)$。
-- `inv(n), log(n), exp(n)` は定数項がそれぞれ非零、1、0 のときに使う。`sqrt(n)` は存在すれば平方根の一つ、存在しなければ `std::nullopt`。
+- `inv(n), log(n), exp(n)` は定数項がそれぞれ非零、1、0 のときに使う。`inv(), log(), exp(), pow(k), sqrt()` のように精度を省くと入力と同じ長さになる。`sqrt(n)` は存在すれば平方根の一つ、存在しなければ `std::nullopt`。
 - `pow(k,n)` は 64 ビット以下の整数または符号付き十進文字列。0 乗は 1、負の冪は定数項非零が必要。係数型の k を渡すと定数項 1 の級数に対して $\\exp(k\\log f)$ を求める。
 - `f.nth(g,k)` は有理母関数 f/g の第 k 係数。g の定数項は非零。
 - 別の体では `FPS<F,conv>` を使う。F は四則のうち加減乗算と複合代入、整数からの構築、比較、`.inv()` に対応させる。conv は span 2 本に対する通常の全長積。自動平方根と十進文字列は標準の係数型用。別の体での平方根は `sqrt(n,choose)` で先頭係数の根を optional で返す。
@@ -755,6 +832,7 @@ title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB
 標準の法では微積分・反転・次数操作・評価・加減算は入出力長に線形。
 積、級数除算、平行移動、多項式除算、逆元、対数、指数、冪、平方根は対象長 N に対して $O(N\\log N)$、領域 $O(N)$。
 冪には指数の桁数に線形の処理が加わる。非零項が 16 個以下なら逆元・対数・指数・整数冪・平方根は疎な漸化式を使う。
+積は末尾の零を除いて計算し、必要な長さに戻す。長い積で片方の非零項が 16 個以下、または級数除算で分母の非零項が 16 個以下の場合は、非零項数 S に対して $O((S+1)N)$ 時間の直接計算を使う。
 nth は最大入力長 D に対し $O(D\\log D\\log(k+2))$。
 各畳み込みの全長は $2^{23}$ 以下。微積分等で除算する整数は可逆であること。
 
@@ -771,5 +849,7 @@ int main() {
     assert(f.pow("998244353",5)==Series{1}.pre(5));
     auto [q,r]=f.divmod(g);
     assert(q*g+r==f);
+    Series x{0,1,0,0};
+    assert(1/(1-x)==Series({1,1,1,1}));
 }
 ~~~

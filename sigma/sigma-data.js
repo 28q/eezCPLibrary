@@ -4,7 +4,6 @@ const S=root.SigmaSamples||(typeof require==='function'?require('./samples.js'):
 const textLimit=500000, previewLimit=8;
 const header=/^\s*n(?:[\s]*,[\s]*|\s+)(?:a\(n\)|value|output)\s*$/i;
 const decimal=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+|[0-9]+\/[+-]?\d+)$/;
-const cells=text=>text.trim().split(/[\s,]+/);
 const pairCells=line=>line.includes(',')?line.split(',').map(s=>s.trim()):line.trim().split(/\s+/);
 const digits=/^\d+$/;
 const safeValue=token=>token&&token.length<=600&&decimal.test(token)?token:'—';
@@ -60,7 +59,7 @@ function inspect(text,{format='pairs',start=0}={}){
  const body=lines.slice(first), entries=body.map(pairCells);
  const missingCSV=entries.some(row=>row.some(cell=>!cell));
  const looksLikePairs=entries.length>0&&entries.every(row=>row.length===2&&digits.test(row[0]));
- const values=format==='values'?cells(text).filter(Boolean):null;
+ const values=format==='values'?lines.flatMap(S.splitValueRow):null;
 
  const chosen=read(text,format,start);
  if(chosen.points){
@@ -262,6 +261,8 @@ function guideSamples(result,{format='pairs'}={}){
   }else if(search.reason==='arithmetic-budget'){
    notes.push('厳密値の計算が上限に達したため中止しました。式がないと確認したわけではありません。');
    if(search.maxDegree>0)notes.push('候補の次数上限を下げるか、桁数が小さい別の座標の厳密値で試してください。');
+  }else if(search.reason==='coordinate-ambiguous'){
+   notes.push('今の座標で同じ値になる候補が複数あります。案内された未入力の座標に実測値を1件追加すると、区別できる場合があります。');
   }else if(search.reason==='fit-unavailable'){
    notes.push('推定用の'+search.train+'点から、係数が一意に決まり全点に一致する候補を見つけられませんでした。');
    if(Number.isInteger(search.rankDegree)&&search.rankDegree<search.maxDegree)

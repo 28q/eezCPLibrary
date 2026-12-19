@@ -14,6 +14,9 @@ data:
     title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
       \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':warning:'
+    path: tests/daily_fps_shortcuts.cpp
+    title: tests/daily_fps_shortcuts.cpp
+  - icon: ':warning:'
     path: tests/daily_mod_fps.cpp
     title: tests/daily_mod_fps.cpp
   _extendedVerifiedWith: []
@@ -169,6 +172,7 @@ data:
   path: daily/convolution/ArbitraryModConvolution.hpp
   requiredBy:
   - daily/fps/ModFPS.hpp
+  - tests/daily_fps_shortcuts.cpp
   - tests/daily_mod_fps.cpp
   timestamp: '2026-12-20 03:32:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS

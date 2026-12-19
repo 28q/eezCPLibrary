@@ -96,6 +96,9 @@ data:
     path: tests/daily_fps_rational_algebra.cpp
     title: tests/daily_fps_rational_algebra.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_shortcuts.cpp
+    title: tests/daily_fps_shortcuts.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
@@ -184,6 +187,7 @@ data:
   - daily/fps/FPS.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_shortcuts.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_fps_moments.cpp
   - tests/daily_fps_enumeration.cpp

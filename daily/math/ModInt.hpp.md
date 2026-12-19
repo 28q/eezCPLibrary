@@ -66,6 +66,9 @@ data:
     path: tests/daily_fornberg_stencil.cpp
     title: tests/daily_fornberg_stencil.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_shortcuts.cpp
+    title: tests/daily_fps_shortcuts.cpp
+  - icon: ':warning:'
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
@@ -265,6 +268,7 @@ data:
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_alias_bernstein.cpp
+  - tests/daily_fps_shortcuts.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_dynamic_tree_distance_moments.cpp

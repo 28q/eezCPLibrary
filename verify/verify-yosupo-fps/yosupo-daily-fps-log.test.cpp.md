@@ -123,9 +123,10 @@ data:
     \        c.resize(n,F{0});\n        return c;\n    }\n\n    Poly inverse(std::span<const\
     \ F> a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty()) throw\
     \ std::invalid_argument(\"FPS inverse needs a unit constant\");\n        Poly\
-    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto m=grow(g.size(),n);\n\
-    \            auto correction=multiply(a,g,m);\n            for(auto& x:correction)\
-    \ x=F{0}-x;\n            correction[0]=correction[0]+F{2};\n            g=multiply(g,correction,m);\n\
+    \ g{inv_unit(a[0])};\n        while(g.size()<n) {\n            const auto k=g.size(),m=grow(k,n);\n\
+    \            // ag = 1 + x^k e. The low k coefficients of g stay unchanged.\n\
+    \            auto ag=multiply(a,g,m);\n            auto high=multiply(g,std::span<const\
+    \ F>(ag).subspan(k),m-k);\n            for(const auto& x:high) g.push_back(F{0}-x);\n\
     \        }\n        return g;\n    }\n\n    Poly logarithm(std::span<const F>\
     \ a,std::size_t n) {\n        if(!n) return {};\n        if(a.empty() || !(a[0]==F{1}))\
     \ throw std::invalid_argument(\"FPS log needs constant one\");\n        return\
@@ -177,7 +178,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
   requiredBy: []
-  timestamp: '2026-12-20 02:32:20+09:00'
+  timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
