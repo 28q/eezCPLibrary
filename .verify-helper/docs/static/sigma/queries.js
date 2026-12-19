@@ -15,7 +15,7 @@ function evaluate(ast,n,m,data=[]){return evaluateAt(ast,{n,m},data);}
 function flatten(a){return a.type==='bin'&&a.op==='*'?[...flatten(a.left),...flatten(a.right)]:[a]}
 const product=a=>a.reduce((x,y)=>x?bin('*',x,y):y,null)||num(1);
 function scalar(a){return a.type==='num'&&a.value.b===1n||a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2&&a.args.every(scalar)||a.type==='var'||a.type==='neg'&&scalar(a.x)||a.type==='bin'&&['+','-','*'].includes(a.op)&&scalar(a.left)&&scalar(a.right);}
-function direct(a){if(a.type==='num'||a.type==='var')return true;if(a.type==='neg')return direct(a.x);if(a.type==='bin')return direct(a.left)&&direct(a.right)&&(a.op!=='^'||scalar(a.right));return a.type==='call'&&['binomial','factorial','rising','falling','gcd','lcm','min','max','abs'].includes(a.name)&&a.args.every(scalar);}
+function direct(a){if(a.type==='num'||a.type==='var')return true;if(a.type==='neg')return direct(a.x);if(a.type==='bin')return direct(a.left)&&direct(a.right)&&(a.op!=='^'||scalar(a.right));return a.type==='call'&&['binomial','factorial','rising','falling','gcd','lcm','min','max','abs','mod'].includes(a.name)&&a.args.every(scalar);}
 function sequence(ast,index){let a=O.substitute(ast,index,v('n'));try{return O.seriesPlan(O.simplify(a))}catch{return null}}
 const choice=(id,name,cost,condition,extra={})=>({id,name,cost,condition,...extra});
 function independentSeries(a){
@@ -121,7 +121,9 @@ function evaluateSignedAffineFloor(p,env){
  }
 }
 
+const Periodic=root.SigmaPeriodic||(typeof require!=='undefined'?require('./sigma-periodic.js'):null);
 const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
+const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
 // Weighted floor-quotient moments; recognize remainders by their exact
 // identity A-k*floor(A/k), not by evaluating examples.
 function quotientMoments(ast) {
@@ -174,7 +176,8 @@ function quotientMoments(ast) {
     derivation:remainder?'A mod k = A − k⌊A/k⌋ を使い、重み w(k) と k w(k) を足し上げる。':'q=⌊A/l⌋ が正なら、r=min(R,⌊A/q⌋) まで q が共通。区間の重み和に q の累乗を掛ける。',
     definition:'連続区間の多項式重み和は、両端の累積和の差で求める。'+(!remainder&&exponent===1?' [1,A] をすべて含む場合は双曲線法を使う。':'')});
 }
-function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
+function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const nested=!terms&&N?.match(ast);if(nested)choices.push(nested);const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
+ const periodic=Periodic?.match(ast);if(periodic)choices.unshift(periodic);
  const arrayMoments=polynomialArrayMoments(ast);if(arrayMoments)choices.push(arrayMoments);
  if(ast.type==='call'&&['distinct','range_min','range_max','range_gcd'].includes(ast.name)&&isVar(ast.args[0],'n')&&isVar(ast.args[1],'m')){
   if(ast.name==='distinct'){
@@ -218,6 +221,8 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  }
  const independent=independentSeries(ast);if(independent&&!choices.length&&!direct(ast))choices.push(choice('sequence-expression','独立な数列の一括生成＋参照','各数列の生成コスト＋O(Q × 式の大きさ)','各変数だけに依存する部分式をFPS等で前計算。各最大添字 < 2²¹。',{expression:independent}));
  if(direct(ast)&&!choices.some(x=>x.id==='polynomial'))choices.push(choice('direct','式専用の算術・階乗テーブル','前処理 O(F)、1クエリは式の演算数（累乗はlog）','階乗表 F < 2²¹。二項係数の上側が負なら C(n,k)=(−1)^k C(k−n−1,k) を使用。階乗・上昇／下降階乗は非負整数。',{expression:ast}));
+ const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
+ const binomialRange=BW?.match(ast,scalar);if(binomialRange)choices.push(binomialRange);
  return choices;
 }
 function minBinomial(ast){
@@ -258,9 +263,12 @@ function rawPlan(ast,depth=0){
  return choices;
 }
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
-function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),geo=choices.find(p=>p.id==='geometric-moments');let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
+function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),geo=choices.find(p=>p.id==='geometric-moments'),periodic=choices.find(p=>p.id==='periodic-polynomial-sum'),nested=choices.find(p=>p.id==='nested-affine-clip');let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{if(periodic)return {...env,coords,value:Periodic.evaluate(periodic,env),error:null};if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(nested)return {...env,coords,value:N.evaluate(nested,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
 
 const catalog=[
+ ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
+ ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],
+ ['周期付き多項式の区間和','実装済み','固定周期の剰余や交代符号を含む和。長い区間は等差数列に分けて多項式の差分で処理。'],
  ['符号付き floor_sum','実装済み','整数アフィン式の床・天井関数の区間和。負の係数・分母を正規化し、ユークリッド法でまとめます。'],
  ['変数底の等比モーメント','実装済み','多項式で重み付けした等比和。底が0や1（またはmodで1）でも割り算せず、区間を二分累乗します。'],
  ['間引き Fibonacci／Lucas','実装済み','非負固定ストライドと多項式重みから、証明済みの有理型母関数を構成。大きい第N項はBostan–Moriなど。'],

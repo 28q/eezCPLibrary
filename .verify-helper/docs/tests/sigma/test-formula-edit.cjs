@@ -130,4 +130,48 @@ function rig(source='',start=source.length,end=start) {
   assert.equal(E.format(E.parse(r.input.value,null)),'((15/4/4)+k)');
   assert(!r.key('Tab',{ctrlKey:true}));
 }
+{
+  const cases=[
+    ['binomial','binomial(n,2)','n',10],
+    ['floor','floor(n/2)','n/2',2],
+    ['ceil','ceil(n/2)','n/2',3],
+    ['absolute','abs(n-3)','n-3',2],
+    ['min','min(n,3)','n',3],
+    ['max','max(n,3)','n',5]
+  ];
+  for(const [template,raw,first,value] of cases){
+    const r=rig();
+    assert(r.click(template));
+    assert.equal(r.input.value,raw);
+    assert.equal(r.selected,first);
+    assert.equal(String(E.evaluate(E.parse(raw),5)),String(value));
+  }
+}
+{
+  const r=rig('1+n/3',2,5);
+  assert(r.click('ceil'));
+  assert.equal(r.input.value,'1+ceil(n/3)');
+  assert.equal(r.status,null);
+  assert.equal(r.position,r.input.value.length);
+  assert(!r.key('Tab'));
+}
+{
+  const r=rig();
+  assert(r.click('double-sum'));
+  assert.deepEqual(E.freeVariables(E.parse(r.input.value,null)),['n','m']);
+  for(const slot of ['body','index-inner','lower-inner','upper-inner','index-outer','lower-outer','upper-outer']){
+    assert.equal(r.status.slot,slot);
+    assert(r.key('Tab'));
+  }
+  assert.equal(r.status,null);
+  assert.equal(String(E.evaluate(E.parse(r.input.value,null),0,{steps:0},{n:E.q(2),m:E.q(3)})),'21');
+}
+{
+  const r=rig();
+  assert(r.click('floor-sum'));
+  assert.equal(r.selected,'3*k+2');
+  assert(r.key('Tab'));
+  assert.equal(r.selected,'m');
+  assert.equal(String(E.evaluate(E.parse(r.input.value,null),0,{steps:0},{n:E.q(5),m:E.q(4)})),'8');
+}
 console.log('PASS formula editor: insertion, selection wrap, slots, nesting, escape, IME, precedence, lifecycle');
