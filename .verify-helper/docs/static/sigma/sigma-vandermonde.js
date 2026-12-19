@@ -76,7 +76,7 @@ function evalAt(p,env){
  }
  return result;
 }
-const defs=String.raw`
+const chooseDefs=String.raw`
 long long vdm_cost(long long n,long long k) {
  if(k<0||k>n)return 0;
  long long work=0;
@@ -90,12 +90,14 @@ mint vdm_sparse_choose(long long n,long long k,long long& left){
  mint numerator=1,denominator=1;
  for(int i=0;i<2;i++){
   int t=min(b[i],a[i]-b[i]);
-  if(t>left)throw runtime_error("weighted Vandermonde: sparse product exceeds 4000000 terms");
+  if(t>left)throw runtime_error("Vandermonde: sparse product exceeds 4000000 terms");
   left-=t;
   for(int h=1;h<=t;h++){numerator*=a[i]-t+h;denominator*=h;}
  }
  return numerator/denominator;
 }
+`;
+const defs=chooseDefs+String.raw`
 constexpr int VDM_REUSE_FLOOR=32;
 struct VdmSparseChain {
  int previous=-1;
@@ -109,7 +111,7 @@ struct VdmSparseChain {
    previous=j;
    if(!value.v||(k+gap)%MOD<gap)return value=0;
    if(reuse){
-    if(gap>left)throw runtime_error("weighted Vandermonde: sparse product exceeds 4000000 terms");
+    if(gap>left)throw runtime_error("Vandermonde: sparse product exceeds 4000000 terms");
     left-=gap;
     mint num=1,den=1;
     for(int h=1;h<=gap;++h){num*=mint(k+h);den*=mint(n+h);}
@@ -154,5 +156,100 @@ else{
 `+'}';
  return {defs,body};
 }
-const api={ID,match,evalAt,cpp};root.SigmaVandermonde=api;if(typeof module!=='undefined')module.exports=api;
+// Unlike fixed-top Vandermonde, both of these upper indices vary with k.
+// First form: choose the (r+1)-st item of an (r+s+1)-subset as the pivot.
+// Second form: join weak compositions of k-L and R-k with r+1 and s+1 parts.
+const REVERSE_ID='reversed-top-binomial-convolution',LIMIT=1000000000000n;
+function reverseInt(a){
+ if(a.type==='num')return a.value.b===1n&&a.value.a>=-LIMIT&&a.value.a<=LIMIT;
+ if(a.type==='var')return !keyBad(a.name);
+ if(a.type==='neg')return reverseInt(a.x);
+ return a.type==='bin'&&['+','-','*'].includes(a.op)&&reverseInt(a.left)&&reverseInt(a.right);
+}
+function reverseMatch(ast){
+ if(!is(ast,'sum')||ast.args.length!==4)return null;
+ const [body,k,L,R]=ast.args;
+ if(k.type!=='var'||keyBad(k.name)||body.type!=='bin'||body.op!=='*'||
+    !is(body.left,'binomial')||!is(body.right,'binomial'))return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||vars.some(keyBad))return null;
+ function form(a,nonnegative=false){
+  if(!reverseInt(a)||O.free(a,k.name))return null;
+  const p=O.multivariate(a,vars);
+  if(!p||p.some(t=>t.coefficient.b!==1n||t.coefficient.a < -LIMIT||t.coefficient.a > LIMIT||
+      Object.values(t.powers).reduce((a,b)=>a+b,0)>1))return null;
+  if(nonnegative&&p.length===1&&!Object.keys(p[0].powers).length&&p[0].coefficient.a<0n)return null;
+  return p;
+ }
+ const endpoints=[form(L),form(R)];
+ if(endpoints.some(t=>!t))return null;
+ const [ka,kr]=body.left.args,[kb,ks]=body.right.args;
+ const supports=[form(kr,true),form(ks,true)];
+ if(supports.some(t=>!t)||!reverseInt(ka)||!reverseInt(kb))return null;
+ const equal=(x,y)=>O.multivariate(bin('-',x,y),[...vars,k.name])?.length===0;
+ const left=bin('-',k,L),right=bin('-',R,k);
+ for(const swap of [false,true]){
+  const [ta,tb,ra,rb]=swap?[kb,ka,ks,kr]:[ka,kb,kr,ks];
+  const weak=equal(ta,bin('+',left,ra))&&equal(tb,bin('+',right,rb));
+  if(!(weak||equal(ta,left)&&equal(tb,right)))continue;
+  return {id:REVERSE_ID,endpoints,supports,weak,proven:true,
+   name:weak?'2つの弱組成の畳み込み → 仕切りの数え上げ':'2つの二項係数の畳み込み → 選択集合の境界点',
+   cost:'階乗表を使う行は前処理 O(U)、各クエリ O(1)。表を使わない行は各クエリ O(1+W)、W は Lucas の各桁で掛ける項数。入力一次式の評価コストは別。追加メモリは表 O(U)、表なし O(1)。',
+   condition:'L,R,r,s は絶対値10¹²以下の整数一次式。L>R は0で r,s を評価しない。それ以外では r,s≥0。階乗表 U<2²¹。C++ は法998244353、表外の積は1呼出し合計400万項まで。画面の厳密値は二項係数の短い側1024以下。',
+   definition:weak?'区間 k∈[L,R] で、C(k−L+r,r)C(R−k+s,s) を合計する。':'区間 k∈[L,R] で、C(k−L,r)C(R−k,s) を合計する。',
+   derivation:weak?'k−L を r+1 個、R−k を s+1 個の非負整数へ分け、連結した弱組成を数える。仕切りの数え上げより C(R−L+r+s+1,r+s+1)。':'区間 [L,R] から r+s+1 個を選び、昇順で r+1 番目の位置を k とする。k より左から r 個、右から s 個を選ぶため、和は C(R−L+1,r+s+1)。'};
+ }
+ return null;
+}
+function reverseEval(plan,env){
+ const read=terms=>{
+  const x=terms.reduce((acc,t)=>acc+t.coefficient.a*Object.keys(t.powers).reduce((v,k)=>v*BigInt(env[k]),1n),0n);
+  if(x < -LIMIT||x>LIMIT)throw Error('二項畳み込みの各引数の絶対値は10¹²以下です');
+  return x;
+ };
+ const [L,R]=plan.endpoints.map(read);
+ if(L>R)return q(0);
+ const [r,s]=plan.supports.map(read);
+ if(r<0n||s<0n)throw Error('二項畳み込みでは r,s は非負整数が必要です');
+ const k=r+s+1n,n=R-L+(plan.weak?k:1n);
+ if(k>n)return q(0);
+ const side=k<n-k?k:n-k;
+ if(side>1024n)throw Error('画面の厳密二項係数は短い辺1024以下です。生成C++の上限は計算法を参照してください');
+ let x=1n;
+ for(let i=1n;i<=side;i++)x=x*(n-side+i)/i;
+ return q(x);
+}
+function reverseCpp(plan,{field,bindings}){
+ const expr=terms=>'checked_signed('+(
+  terms.map(t=>'__int128('+t.coefficient.a+'LL)'+Object.keys(t.powers).map(k=>'*'+field(k)).join('')).join('+')||'0')+')';
+ const [L,R]=plan.endpoints.map(expr),[r,s]=plan.supports.map(expr);
+ const body=String.raw`
+const auto size_args=[&](Query q)->pair<long long,long long>{
+ ${bindings}
+ const long long L=${L},R=${R};
+ if(L>R)return {0,1};
+ const long long r=${r},s=${s};
+ if(r<0||s<0)throw runtime_error("reversed-top binomial convolution requires nonnegative r and s");
+ // Each individual argument is bounded by 10^12; hence n <= 4*10^12+1 and k < MOD^2.
+ const long long k=r+s+1,n=R-L+${plan.weak?'k':'1'};
+ return {n,k};
+};
+long long upto=0,estimated=0,budget=4000000;
+for(auto q:qs){
+ const auto [n,k]=size_args(q);
+ if(k>n||n>=(1LL<<21))continue;
+ upto=max(upto,n);if(estimated<(1LL<<21))estimated+=vdm_cost(n,k);
+}
+Comb comb;const bool dense=upto>0&&estimated>=max(1LL,upto/3);
+if(dense)comb.ensure(upto);
+for(auto q:qs){
+ const auto [n,k]=size_args(q);
+ if(k>n)continue;
+ answer[q.id]=dense&&n<=upto?comb.choose(n,k):vdm_sparse_choose(n,k,budget);
+}
+`;
+ return {defs:chooseDefs,body};
+}
+const reverse={ID:REVERSE_ID,match:reverseMatch,evalAt:reverseEval,cpp:reverseCpp};
+const api={ID,match,evalAt,cpp,reverse};root.SigmaVandermonde=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

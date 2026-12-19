@@ -89,17 +89,17 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
   const generated=G.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='weighted-vandermonde'){
+ if(p.id==='weighted-vandermonde'||p.id==='reversed-top-binomial-convolution'){
   const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
-  const generated=VDM.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='weighted-vandermonde'?VDM:VDM.reverse).cpp(p,{integer,field,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-progression'){
   const BP=root.SigmaBinomialProgression||(typeof require!=='undefined'?require('./sigma-binomial-progression.js'):null);
   const generated=BP.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='bounded-composition'){
+ if(p.id==='bounded-composition'||p.id==='bounded-composition-prefix'){
   const BC=root.SigmaBoundedComposition||(typeof require!=='undefined'?require('./sigma-bounded-composition.js'):null);
-  const generated=BC.cpp(p,{integer,field,bindings});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='bounded-composition-prefix'?BC.prefix:BC).cpp(p,{integer,field,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='bounded-walk'){
   const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);

@@ -77,7 +77,8 @@
       el('sigma-import-apply').hidden=el('sigma-import-alternative').hidden=true;
       return null;
     }
-    const {current,alternative}=plan,preview=alternative||current;
+    // Preview the primary action; use the alternative only if it is the sole valid format.
+    const {current,alternative}=plan,preview=current.ok?current:(alternative||current);
     el('sigma-import-apply').hidden=!current.ok;
     const other=el('sigma-import-alternative');
     other.hidden=!alternative;
@@ -203,9 +204,17 @@
       summary.textContent='変数を確定できません。式と固定パラメータを確認してください。';
     }
   }
-  function changed() { lastResult=null; redraw({forceMode:true}); }
+  function clearParameterError() {
+    const field=el('parameters');
+    if(field.getAttribute('aria-errormessage')!=='error')return;
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-errormessage');
+    el('error').hidden=true;
+  }
+  function changed() { clearParameterError(); lastResult=null; redraw({forceMode:true}); }
   function sourceMode(samples) {
     if (samples === (mode.value==='samples')) return;
+    clearParameterError();
     lastResult=null;
     mode.value=samples?'samples':'sequence';
     modeChanged(); redraw({forceMode:true});
@@ -235,6 +244,18 @@
     // the next successful run replaces it and input edits invalidate it.
     const source=el('expression').value.trim();
     if (mode.value!=='samples'&&!source) { error('先に数式を入力してください。'); el('expression').focus(); return false; }
+    if (mode.value!=='samples') {
+      clearParameterError();
+      const field=el('parameters');
+      try { SigmaQueries.parameters(field.value); }
+      catch(e) {
+        error(e.message);
+        field.setAttribute('aria-invalid','true');
+        field.setAttribute('aria-errormessage','error');
+        field.focus();
+        return false;
+      }
+    }
     // Preset buttons set query mode explicitly before invoking run().
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
     const data=redraw({forceMode:true});

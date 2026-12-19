@@ -176,16 +176,22 @@ function sampleND(result,withMain=false,functionName){
   }).join('\n');
   body=powers+'\nlong long answer=0;\n'+evaluation+'\n';
  }
- const bridge='int solve_impl('+internalArgs+'){\n'+constants+body+'return int(answer);\n}';
+ const fixedAxes=result.fixedAxes??[];
+ const domain=fixedAxes.map(({axis,value})=>names[axis]+' = '+value).join(', ');
+ // Check signed inputs before reduction: a congruent coordinate outside
+ // the observed slice is not an eligible input.
+ const guard=fixedAxes.map(({axis,value})=>'if('+internalFields[axis]+'!='+value+'LL) throw std::invalid_argument("fixed sample axis: '+names[axis]+' = '+value+'");\n').join('');
+ const bridge='int solve_impl('+internalArgs+'){\n'+guard+constants+body+'return int(answer);\n}';
  const description=lowRank?'Evaluates a low-rank sum of products by Horner evaluation, modulo 998244353.':
   factored?'Evaluates a product of univariate polynomials by Horner evaluation, modulo 998244353.':'Evaluates the inferred polynomial modulo 998244353 at one signed 64-bit coordinate tuple.';
  const checked=result.search?.holdout;
  const comment='// C++17 | modulo 998244353 | no external dependencies\n// GUESSED: NOT MATHEMATICALLY PROVEN. Unseen inputs may give different results.\n'+
   (Number.isSafeInteger(checked)&&checked>0?'// Matched '+checked+' held-out input points.\n':'')+
-  '// Input columns: '+names.join(', ')+'\n// '+description+(lowRank?'\n// Certified training matrix rank: '+result.candidate.rank+'. Factorization at unseen coordinates is guessed.\n// Cost: O(rank + sum of all factor degrees). Coordinates are signed 64-bit.':
+  '// Input columns: '+names.join(', ')+'\n'+(domain?'// Fixed sample axes (outside this slice is unsupported): '+domain+'\n':'')+'// '+description+(lowRank?'\n// Certified training matrix rank: '+result.candidate.rank+'. Factorization at unseen coordinates is guessed.\n// Cost: O(rank + sum of all factor degrees). Coordinates are signed 64-bit.':
    factored?'\n// Cost: O(number of coordinates + sum of factor degrees). Coordinates are signed 64-bit.':'');
+ const exampleCoords=domain?result.samplePoints[result.search.holdoutRows?.[0]??0].coords:names.map((_,i)=>i+1);
  const api={symbols:sym,returnType:'int',args,signature,description,comment,
-  example:'int answer = ::'+sym.name+'('+names.map((_,i)=>String(i+1)).join(', ')+');'};
+  example:'int answer = ::'+sym.name+'('+exampleCoords.join(', ')+');'};
  const main=internalFields.map(n=>'long long '+n+';').join(' ')+
   ' if(!(std::cin >> '+internalFields.join(' >> ')+')) throw std::runtime_error("expected one coordinate tuple");'+
   ' std::cout << ::'+sym.name+'('+internalFields.join(', ')+') << "\\n";';

@@ -7,14 +7,28 @@ const label=/^(?:value|output|result|値|f|f\([^]*\)|a\([^]*\))$/i;
 const variable=/^[A-Za-z][\w]{0,31}$/;
 const reserved=new Set(['constructor','prototype','__proto__']);
 
-// Line-based CSV (including quoted cells) or whitespace-separated fields.
-// Do not coalesce comma separators: an empty column must be reported.
+// CSV and TSV can both have quoted cells. Find the delimiter before a
+// comma inside a TSV output label such as f(x, y).
+function columnSeparator(line){
+ let quoted=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"')quoted=!quoted;
+  else if(!quoted&&c===',')return ',';
+  else if(!quoted&&c==='\t'){
+   let next=i+1;
+   while(next<line.length&&/\s/.test(line[next]))next++;
+   return line[next]===','?',':'\t'; // keep tolerating CSV padding
+  }
+ }
+ return ',';
+}
 function split(line){
  if(!line.includes(',')&&!line.includes('"'))return line.trim().split(/\s+/);
- const cells=[];
+ const separator=columnSeparator(line),kind=separator===','?'CSV':'TSV',cells=[];
  for(let i=0;i<=line.length;){
   if(i===line.length){cells.push('');break;}
-  while(i<line.length&&/\s/.test(line[i]))i++;
+  while(i<line.length&&line[i]!==separator&&/\s/.test(line[i]))i++;
   let value='';
   if(line[i]==='"'){
    ++i;let closed=false;
@@ -23,13 +37,13 @@ function split(line){
     else if(line[i+1]==='"'){value+='"';i+=2;}
     else{++i;closed=true;break;}
    }
-   if(!closed)throw Error('CSV の引用符が閉じていません');
-   while(i<line.length&&/\s/.test(line[i]))++i;
-   if(i<line.length&&line[i]!==',')throw Error('CSV の列の区切りはカンマです');
+   if(!closed)throw Error(kind+' の引用符が閉じていません');
+   while(i<line.length&&line[i]!==separator&&/\s/.test(line[i]))++i;
+   if(i<line.length&&line[i]!==separator)throw Error(kind+' の列の区切りは'+(separator===','?'カンマ':'タブ')+'です');
   }else{
-   const j=line.indexOf(',',i),end=j<0?line.length:j;
+   const j=line.indexOf(separator,i),end=j<0?line.length:j;
    value=line.slice(i,end);i=end;
-   if(value.includes('"'))throw Error('CSV の引用符は列全体を囲んでください');
+   if(value.includes('"'))throw Error(kind+' の引用符は列全体を囲んでください');
   }
   cells.push(value.trim());
   if(i===line.length)break;
@@ -242,9 +256,16 @@ function primitiveFactor(coeffs){
 function factorValue(c,coords){
  return c.factors.reduce((v,p,i)=>checked(v.mul(checked(E.polyEval(p,coords[i])))),c.scale);
 }
+function checkFixedAxes(result,coords){
+ for(const {axis,value} of result.fixedAxes??[]){
+  if(BigInt(coords[axis])!==BigInt(value))
+   throw Error('固定軸 '+result.variables[axis]+' は '+value+' の点だけ評価できます。');
+ }
+}
 function evaluateCandidate(result,coords){
  const c=result.candidate;
  if(!c||!Array.isArray(coords)||coords.length!==result.variables.length)throw Error('候補と座標の列数を確認してください。');
+ checkFixedAxes(result,coords);
  if(c.kind==='separable')return factorValue(c,coords);
  if(c.kind==='low-rank')return c.products.reduce((a,p)=>checked(a.add(factorValue(p,coords))),q(0));
  const env=Object.fromEntries(result.variables.map((v,i)=>[v,q(coords[i])]));
@@ -352,7 +373,8 @@ function analyze(text,options={}){
  let lowRankStatus='skipped';
  const scope=sliceMode?'各軸で最大の座標をもつ面をすべて検算専用にします。':
   grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
- function result(candidate,reason,attempts,rankDegree,ambiguity=null){
+ function result(candidate,reason,attempts,rankDegree,ambiguity=null,checkingHoldout=false){
+  const holdoutStatus=reason==='holdout-match'?'matched':reason==='holdout-mismatch'?'mismatch':checkingHoldout?'interrupted':'not-run';
   const factored=candidate?.kind==='separable', lowRank=candidate?.kind==='low-rank',terms=candidate?.terms??null;
   const simple=factored?factorExpr(candidate,variables):lowRank?
    candidate.products.map(p=>factorExpr(p,variables)).reduce((a,b)=>bin('+',a,b)):terms?expr(terms):null;
@@ -362,13 +384,26 @@ function analyze(text,options={}){
    ambiguity?'設定した次数上限の範囲で、推定点に合う次数 '+ambiguity.maxCandidateDegree+' 以下の異なる候補を、入力済みの座標では区別できません。C++ は生成しません。'+
     ' ('+ambiguity.coords.map((x,i)=>variables[i]+' = '+x).join(', ')+') の実測値を追加すると、一部の候補を区別できます。':
    reason==='holdout-mismatch'?'学習データに一致した候補は独立検算に不一致でした。候補は表示しません。':
-   reason==='arithmetic-budget'?'厳密な有理数計算の上限を超えたため、推定を中止しました。':
-   '学習点に一致し、係数を一意に決められる候補がありません。独立な座標の追加や次数設定を試してください。';
-  return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
+   reason==='arithmetic-budget'?(holdoutStatus==='interrupted'?
+    '厳密な有理数計算の上限に達し、独立検算を途中で中止しました。':
+    '推定中に厳密な有理数計算の上限に達したため、独立検算には進んでいません。'):
+   '推定用の点に一致し、係数を一意に決められる候補が見つからなかったため、独立検算には進んでいません。別の座標を追加するか、次数の設定を変更してください。';
+  const split=trainCount+'件を推定用、別の'+holdoutCount+'件を検算用に分けました。';
+  const checked=holdoutStatus==='matched'?'すべての検算点に厳密に一致しました。':
+   holdoutStatus==='mismatch'?'独立検算で一致しない点がありました。':
+   holdoutStatus==='interrupted'?'独立検算は計算上限に達して完了していません。':
+   ambiguity?'候補を絞れないため、検算用の値は検算に使っていません。':
+   '独立検算には進んでいません。';
+  // A singleton axis was eliminated by the complete-grid degree cap.
+  // The held-out values cannot distinguish F from F+(x-fixed) away from
+  // this slice. Retain the inferred function only on observed fixed axes.
+  const fixedAxes=candidate&&grid.complete?grid.axes.flatMap((xs,axis)=>xs.length===1?[{axis,value:xs[0]}]:[]):[];
+  const fixedNote=fixedAxes.length?' 座標が1種類の軸（'+fixedAxes.map(({axis,value})=>variables[axis]+' = '+value).join('、')+'）は固定し、その外を推定しません。':'';
+  return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,fixedAxes,
    samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms:terms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
-   structure:{type:factored?'変数ごとの積の推定':lowRank?'低ランクの積の和の推定':'多変数多項式の推定',reason:ambiguity?trainCount+'件の推定点だけでは候補が決まらないため、残り'+holdoutCount+'件の値は検算に使っていません。'+scope:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
-   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',lowRankStatus,maxDegree,maxUnknowns,attempts,rankDegree,reason,...(ambiguity?{coordinateAmbiguity:ambiguity}:{})},
-   sampleNotice:notice};
+   structure:{type:factored?'変数ごとの積の推定':lowRank?'低ランクの積の和の推定':'多変数多項式の推定',reason:split+checked+scope},
+   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',holdoutStatus,lowRankStatus,maxDegree,maxUnknowns,attempts,rankDegree,reason,...(ambiguity?{coordinateAmbiguity:ambiguity}:{})},
+   sampleNotice:notice+fixedNote};
  }
  if(sliceMode){
   let candidate,checkingHoldout=false;
@@ -393,7 +428,7 @@ function analyze(text,options={}){
    }
   }catch(err){
    if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
-   if(checkingHoldout)return result(null,'arithmetic-budget',1,null);
+   if(checkingHoldout)return result(null,'arithmetic-budget',1,null,null,true);
    // A training-stage budget failure exposes no holdout values; the dense
    // representation may still be feasible under the same fixed split.
   }
@@ -421,7 +456,7 @@ function analyze(text,options={}){
   train=ordered.filter(i=>!check.has(i));
  }
  const aliasLimit=!grid.complete?lengths.filter(x=>x.degree<=2&&x.cols>largest.cols).at(-1):null;
- let candidate=null,attempts=0,reason='fit-unavailable';
+ let candidate=null,attempts=0,reason='fit-unavailable',checkingHoldout=false;
  try{
   for(const {degree,cols} of lengths){
    if(cols>largest.cols)break;
@@ -434,7 +469,9 @@ function analyze(text,options={}){
     const alias=coordinateAlias(rows,ordered,exps,grid.axes,largest.cols+1,aliasLimit.cols);
     if(alias)return result(null,'coordinate-ambiguous',attempts,largest.degree,{...alias,maxCandidateDegree:Math.max(degree,alias.degree)});
    }
+   checkingHoldout=true;
    if(!agrees(rows,points,holdout,c)){reason='holdout-mismatch';break;}
+   checkingHoldout=false;
    const terms=c.flatMap((coefficient,j)=>coefficient.zero()?[]:[{
     coefficient,powers:Object.fromEntries(exps[j].flatMap((k,i)=>k?[[variables[i],k]]:[]))
    }]);
@@ -445,9 +482,9 @@ function analyze(text,options={}){
   if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
   reason='arithmetic-budget';
  }
- return result(candidate,reason,attempts,largest.degree);
+ return result(candidate,reason,attempts,largest.degree,null,checkingHoldout);
 }
 
-root.SigmaSampleND={parse,analyze,evaluateCandidate,searchLimits};
+root.SigmaSampleND={parse,analyze,evaluateCandidate,checkFixedAxes,searchLimits};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleND;
 })(typeof globalThis!=='undefined'?globalThis:this);

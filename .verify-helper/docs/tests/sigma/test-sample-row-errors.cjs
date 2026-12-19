@@ -56,4 +56,15 @@ assert.equal(D.inspect('0 1 2',{format:'values'}).diagnostic,null); // global co
 assert.equal(D.inspectPaste('0 0 1\n1 1 2',{format:'table-2'}).diagnostic,null);
 assert.deepEqual(S.parse('n, value\n2 4\n0,0\n3 9\n1 1').map(p=>Object.keys(p)),Array(4).fill(['n','value']));
 assert.equal(N.parse('x,y,value\n0,0,1\n1,1,2',{sampleDimensions:2}).points.length,2);
+for(const [text,format,names] of [
+ ['height\twidth\tf(height, width)\n0\t0\t-1/7\n0\t1\t-1/7\n1\t0\t-1/7\n1\t1\t-1/7','table-2',['height','width']],
+ ['"u"\t"v"\t"w"\t"f(u, v, w)"\r\n"0"\t"0"\t"0"\t"-1/7"\r\n0\t0\t1\t-1/7\r\n0\t1\t0\t-1/7\r\n1\t0\t0\t-1/7','table-3',['u','v','w']],
+ ['x\t,\ty,\t"f(x, y)"\n0,\t0,\t-1/7\n0,\t1,\t-1/7\n1,\t0,\t-1/7\n1,\t1,\t-1/7','table-2',['x','y']]
+]){
+ const preview=D.inspectPaste(text,{format});
+ assert.equal(preview.ok,true);assert.deepEqual(preview.headers,[...names,'値']);
+ assert.equal(preview.rows[0].at(-1),'-1/7');
+}
+check('x\ty\tf(x,y)\n0\t0\t2\n0\t1\t"2\n1\t0\t2','table-2',3,'0\t1\t"2',/TSV の引用符/);
+
 console.log('PASS data row diagnostics: physical UTF-16/CRLF ranges, duplicates with original rows, blank CSV fields, bounds, private-token redaction, unchanged valid contracts');

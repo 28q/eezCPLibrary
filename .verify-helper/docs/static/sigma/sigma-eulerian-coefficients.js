@@ -38,7 +38,7 @@ function match(ast){
   cost:'整列 O(Q log Q)。同じ N では長さ H+1 の係数列を共有。係数準備 O((H+1) log(N+2))。残りは異なる K の有限和、または O(H log(H+2)) の畳み込み。追加メモリ O(Q+H)。',
   condition:'0≤N,K≤10¹²。空の順列は K=0 で1通り。N>0 では K≥N の値は0。対称性で K←min(K,N−1−K) とした後 K<2¹⁸。C++ の推定作業量は呼び出し全体で1.2億まで。画面の非自明な厳密値は N≤4096、縮めた K≤512。',
   definition:'N 要素の順列で、隣接する p[i]>p[i+1] をちょうど K 個持つものを数える。',
-  derivation:'通常母関数 (1−x)^(N+1) Σᵢ(i+1)^N xⁱ の x^K の係数。小さい入力では有限和、多数の K では畳み込みを使う。順列の大小を反転すると降下数 K と N−1−K が入れ替わる。'};
+  derivation:'通常母関数 (1−x)^(N+1) Σᵢ(i+1)^N xⁱ の x^K の係数。小さい入力では有限和、多数の K では畳み込みを使う。長い係数列のべき乗は、素数の結果から積で再利用する。順列の大小を反転すると降下数 K と N−1−K が入れ替わる。'};
 }
 function exact(args,budget){
  if(args.length!==2||args.some(x=>x.b!==1n)||args[0].a<0n||args[0].a>LIMIT||args[1].a < -LIMIT||args[1].a>LIMIT)
@@ -62,11 +62,25 @@ function evalAt(plan,env){return exact(plan.args.map(x=>x.type==='num'?x.value:E
 
 const defs=String.raw`
 int eu_bits(long long n){int b=0;for(;n;n>>=1)++b;return b;}
+struct EuFactor {int p=0,q=0;};
+vector<EuFactor> eu_factors(int limit){
+ vector<EuFactor> f(limit+1);vector<int> primes;
+ for(int i=2;i<=limit;++i){
+  if(!f[i].p){f[i].p=i;primes.push_back(i);}
+  const int room=limit/i;
+  for(int p:primes){
+   if(p>room)break;
+   f[i*p]={p,i};
+   if(p==f[i].p)break;
+  }
+ }
+ return f;
+}
 `;
 function cpp(plan,{integer,bindings}){
  const [n,k]=plan.args.map(x=>'checked_nonnegative('+integer(x)+')');
  const body=String.raw`
-constexpr int E_KMAX=${KMAX};long long budget=${BUDGET}LL;
+constexpr int E_KMAX=${KMAX},E_SIEVE_MIN=512;long long budget=${BUDGET}LL;
 struct Row {long long n;int k,id;};
 vector<Row> rows;rows.reserve(qs.size());
 for(auto q:qs){${bindings}long long N=${n},K=${k};
@@ -80,7 +94,7 @@ for(auto q:qs){${bindings}long long N=${n},K=${k};
 auto compare=[](const Row& a,const Row& b){return a.n!=b.n?a.n<b.n:a.k<b.k;};
 if(!is_sorted(rows.begin(),rows.end(),compare))sort(rows.begin(),rows.end(),compare);
 struct Batch {size_t i,end;int h,cap;bool use_ntt;};
-vector<Batch> batches;
+vector<Batch> batches;int factor_limit=0;
 for(size_t i=0;i<rows.size();){
  const long long N=rows[i].n;size_t end=i+1;
  while(end<rows.size()&&rows[end].n==N)++end;
@@ -98,8 +112,10 @@ for(size_t i=0;i<rows.size();){
  const long long work=(cap?h+1LL:sparse)*(2*eu_bits(N)+1)+4LL*(cap+1)+(use_ntt?dense:sparse);
  if(work>budget)throw runtime_error("Eulerian batch exceeds 120000000 estimated operations");
  budget-=work;
+ if(cap&&h>=E_SIEVE_MIN)factor_limit=max(factor_limit,h+1);
  batches.push_back({i,end,h,cap,use_ntt});i=end;
 }
+const auto factors=factor_limit?eu_factors(factor_limit):vector<EuFactor>{};
 Poly inverse{0,1};
 for(const Batch& batch:batches){
  const auto [i,end,h,cap,use_ntt]=batch;
@@ -117,7 +133,17 @@ for(const Batch& batch:batches){
  for(int j=old;j<=cap;++j)inverse[j]=-mint(MOD/j)*inverse[MOD%j];
  Poly choose(cap+1),powers(h+1);choose[0]=1;
  for(int j=1;j<=cap;++j)choose[j]=-choose[j-1]*mint(N+2-j)*inverse[j];
- for(int j=0;j<=h;++j)powers[j]=mint(j+1).pow(N);
+ if(h<E_SIEVE_MIN){
+  for(int j=0;j<=h;++j)powers[j]=mint(j+1).pow(N);
+ }else{
+  // (pq)^N=p^N*q^N. Linear-sieve factors are smaller than pq;
+  // the same factor table works for every exponent N in this batch.
+  powers[0]=1;
+  for(int j=2;j<=h+1;++j){
+   const auto [p,q]=factors[j];
+   powers[j-1]=q?powers[p-1]*powers[q-1]:mint(j).pow(N);
+  }
+ }
  if(use_ntt){
   Poly coefficients=mul(std::move(choose),std::move(powers));
   for(size_t j=i;j<end;++j)answer[rows[j].id]=coefficients[rows[j].k];
