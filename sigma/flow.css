@@ -112,6 +112,16 @@
   overflow-wrap: anywhere;
 }
 
+#sample-inputs .sigma-sample-error { padding: .55rem .75rem; margin-block: .4rem .65rem; border-inline-start: 3px solid #a34e38; background: #fbefea; }
+#sample-inputs .sigma-sample-error p { margin: 0 0 .4rem; color: #7c3527; overflow-wrap: anywhere; }
+#sample-inputs .sigma-sample-error button { margin: 0 .35rem .2rem 0; }
+
+.sigma-sample-import { padding: .6rem; margin-block: .7rem; border: 1px dashed var(--flow-line); border-radius: .5rem; }
+.sigma-sample-import > span { margin-inline-start: .35rem; color: var(--flow-muted); font-size: .75rem; }
+.sigma-sample-import #sigma-import-status { margin: .4rem 0; overflow-wrap: anywhere; }
+.sigma-sample-import #sigma-import-status:empty { display: none; }
+.sigma-import-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-block-start: .45rem; }
+
 .sigma-step .sigma-variable-summary {
   margin-block: .3rem .65rem;
 }

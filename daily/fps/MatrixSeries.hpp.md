@@ -622,7 +622,7 @@ title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
 #include <cassert>
 int main() {
     using namespace eez::daily::fps998;
-    SeriesMatrix a{{{1},{0,-1}},{{0,-1},{1}}};
+    SeriesMatrix a{ { {1}, {0,-1} }, { {0,-1}, {1} } };
     auto g=matrix_inv(a,5);
     assert(g[0][0]==Series({1,0,1,0,1}));
     assert(g[0][1]==Series({0,1,0,1,0}));
