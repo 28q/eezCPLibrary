@@ -142,13 +142,17 @@ function parse(source,variables=['n']){
  if(typeof source!=='string')throw new TypeError('式は文字列で入力してください');
  function fail(pos,message){const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;throw err}
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
- const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]));
+ const catalogNames=new Set(CATALOG.map(x=>x.id));
+ const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'≡':'≡','≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
  const commands={'\\':'substackBreak',substack:'substackOpen',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
  const sizedDelimiter=/\s*(\(|\)|\[|\]|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
+ // A named TeX operator contains one catalogue name, not a TeX expression.
+ // Optional escaped underscores are interpreted only inside these braces.
+ const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  const s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0));
@@ -165,6 +169,13 @@ function parse(source,variables=['n']){
     if(!delim||(cmd.endsWith('l')&&!opens)||(cmd.endsWith('r')&&opens))
      fail(pos,raw+' は対応する向きの括弧、床・天井の区切りの直前に指定してください');
     continue;
+   }
+   if(cmd==='operatorname'){
+    texOperator.lastIndex=i;const match=texOperator.exec(s);
+    if(!match)fail(pos,'\\operatorname{関数名} の形式で関数名を1つ指定してください');
+    const at=i+match[1].length,name=functionName(match[2].toLowerCase().replace(/\\_/g,'_'));
+    if(!catalogNames.has(name))fail(at,'未対応の関数: '+name);
+    tokens.push({v:name,kind:'texFunction',pos:at});i=texOperator.lastIndex;continue;
    }
    if(!Object.hasOwn(commands,cmd))fail(pos,'未対応の TeX コマンド: '+raw);
    v=commands[cmd];if(!v)continue;
@@ -183,7 +194,7 @@ function parse(source,variables=['n']){
  const callAt=(name,args,pos)=>node({type:'call',name,args},pos);
  const variable=t=>{if(t.kind!=='id'||t.v==='_')fail(t.pos,'添字変数を指定してください');return node({type:'var',name:t.v},t.pos)};
  const number=(v,pos)=>{const [whole,dec='']=v.split('.');return node({type:'num',value:new Q((whole||'0')+dec,10n**BigInt(dec.length))},pos)};
- const close={'(':')','[':']','{':'}'},starts=t=>t.kind==='number'||t.kind==='id'||['(','{','floorOpen','ceilOpen','frac2','binom2'].includes(t.v);
+ const close={'(':')','[':']','{':'}'},starts=t=>t.kind==='number'||t.kind==='id'||t.kind==='texFunction'||['(','{','floorOpen','ceilOpen','frac2','binom2'].includes(t.v);
  function group(){const open=take();const x=expr();eat(close[open.v]);return x}
  function requiredGroup(label){if(peek().v!=='{')fail(peek().pos,label+'は { } で囲んでください');return group()}
  function bounded(name,first){
@@ -395,6 +406,10 @@ function parse(source,variables=['n']){
   }else if(t.kind==='sym'&&(t.v==='frac2'||t.v==='binom2')){
    take();const a=requiredGroup('第1引数'),b=requiredGroup('第2引数');
    x=t.v==='frac2'?node({type:'bin',op:'/',left:a,right:b},t.pos):callAt('binomial',[a,b],t.pos);
+  }else if(t.kind==='texFunction'){
+   take();
+   if(peek().v!=='('&&peek().v!=='[')fail(peek().pos,'関数の引数を ( ) または [ ] で囲んでください');
+   x=application(t.v,t);
   }else if(t.kind==='id'){
    take();const name=functionName(t.v),isAgg=name==='sum'||name==='prod';
    if(isAgg&&peek().v==='_')x=bounded(name,t);

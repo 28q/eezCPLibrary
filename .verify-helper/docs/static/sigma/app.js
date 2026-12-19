@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma13';
+const BUILD='20261220-sigma14';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -350,6 +350,7 @@ const mathExamples=[
  ["転倒数を指定した順列数", "mahonian(n,k)", "queries", "n k\n4 3\n5 3"],
  ["範囲を絞った内包表記", "sum(k^2 for k in range(n+1) if l<=k<r)", "queries", "n l r\n10 2 6\n20 3 9"],
  ["剰余で絞る内包表記", "sum(k^2 for k in range(l,r+1) if k % 3 == 1)", "queries", "l r\n1 10\n0 100"],
+ ["印付き部分集合の区間和", "sum(C(n,k)*C(k,m),k,l,r)", "queries", "n m l r\n8 2 3 5\n12 4 0 12\n1000000000000 2 4 7"],
  ["中央三項係数（±1・0 の歩道）","sum(C(n,2*k)*C(2*k,k),k,0,floor(n/2))","sequence"],
  ["中央 Delannoy 数（等比重み付き二項二乗和）", "sum(C(n,k)^2*2^k,k,0,n)", "sequence"],
  ["二項係数の三乗和（Franel 数）", "sum(C(n,k)^3,k,0,n)", "sequence"]

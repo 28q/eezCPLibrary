@@ -10,6 +10,7 @@ function verify(result,rows,kind,n,alts){
  assert(d);assert.equal(d.kind,kind);assert.equal(d.n,n);
  assert(!rows.some(([i])=>i===n));assert.deepEqual(d.alternatives.map(String).sort((a,b)=>Number(a)-Number(b)),alts.map(String));
  assert.match(result.sampleNotice,new RegExp('n = '+n+' の値を追加'));
+ assert.match(result.structure.reason,/検算には進んでいません/);
  assert.throws(()=>C.sequence(result,'fast-nth',false,'disabled'),/高速計算方法/);
  return d;
 }

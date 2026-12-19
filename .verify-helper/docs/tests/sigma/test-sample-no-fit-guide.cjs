@@ -20,11 +20,13 @@ for(let x=0;x<7;x++)for(let y=0;y<7;y++)ndRows.push([x,y,x===6&&y===6?911:(x**4+
 const slice=f(ndRows.join('\n'));assert.equal(slice.search.reason,'holdout-mismatch');assert.equal(slice.search.holdoutMode,'coordinate-slices');
 guide=D.guideSamples(slice);assert.match(guide.notes.join(''),/軸で最大/);assert(guide.showChecks);
 const gaps=S.analyze('1 1\n3 3\n4 7\n6 5',{exactSearch:true});
-assert.equal(gaps.search.sampleReason,'nonconsecutive');guide=D.guideSamples(gaps);
+assert.equal(gaps.search.sampleReason,'nonconsecutive');
+assert.match(gaps.structure.reason,/候補がなかったため、検算には進んでいません/);guide=D.guideSamples(gaps);
 assert.equal(guide.details,'この範囲で未入力の添字：2件。最初の未入力は n = 2。');
 assert.match(guide.notes.join(''),/連続した添字/);
 const scalarWrong=S.analyze('0 0\n1 0\n2 0\n3 0\n4 100\n5 200');
 assert.equal(scalarWrong.search.sampleReason,'polynomial-holdout');
+assert.doesNotMatch(scalarWrong.structure.reason,/検算には進んでいません/);
 guide=D.guideSamples(scalarWrong);assert(guide.showChecks);assert.match(guide.notes.join(''),/多項式が、末尾の検算用/);
 const exp=Array.from({length:18},(_,j)=>2*j).concat([37,39,41,43,45,47]).map(n=>n+' '+2n**BigInt(n)).join('\n');
 const ambiguous=S.analyze(exp);

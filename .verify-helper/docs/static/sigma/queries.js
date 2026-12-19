@@ -124,6 +124,7 @@ function evaluateSignedAffineFloor(p,env){
  }
 }
 
+const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
 const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
 const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);
 const Periodic=root.SigmaPeriodic||(typeof require!=='undefined'?require('./sigma-periodic.js'):null);
@@ -247,8 +248,8 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const composition=BC?.match(ast);if(composition)choices.unshift(composition);
  const boundedWalk=BWALK?.match(ast,scalar);if(boundedWalk)choices.unshift(boundedWalk);
  const mahonian=MH?.match(ast,scalar);if(mahonian)choices.unshift(mahonian);
- const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
  const binomialRange=BW?.match(ast,scalar);if(binomialRange)choices.push(binomialRange);
+ const subset=BW?.subsetChain?.match(ast);if(subset)choices.push(subset);
  return choices;
 }
 function minBinomial(ast){
@@ -291,6 +292,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const subset=BW?.subsetChain,marked=choices.find(p=>p.id===subset?.ID);
+ if(marked)return env=>subset.evalAt(marked,env);
  // Reuse the same certified point kernels as the standalone query plans.
  const array=ExactTree?.arrayProduct(data);
  return ExactTree?.compile(choices,{
@@ -306,6 +309,7 @@ function exactQueryTree(choices,data){
   'rectangle-difference-kernel':RD?.evaluate,
   'power-polynomial-product':POWP?.evaluate,
   'weighted-vandermonde':VDM?.evalAt,
+  'marked-subset-chain':subset?.evalAt,
   'binomial-progression':BP?.evalAt,
   'bounded-composition':BC?.evalAt,
   'bounded-walk':BWALK?.evalAt,
@@ -324,11 +328,12 @@ const catalog=[
  ['区間どうしの二重和・重なり','実装済み','位置の差が同じ組をまとめ、重なりの長さや距離を両区間の幅に依存せず足します。'],
  ['周期付きの区間積','実装済み','周期の積と余った先頭部分の積に分けて二分累乗。0を含む周期や負の添字にも対応。'],
  ['多項式指数の区間積','実装済み','共通の底を持つ指数の積を、指数の差分和と1回の累乗に変換。'],
- ['有理母関数の離散クエリ','実装済み','疎な添字は Bostan–Mori / 漸化式で直接求め、密な添字は係数列を前計算します。'],
+ ['有理母関数の離散クエリ','実装済み','先頭の係数列の前計算・飛び飛びの添字の単項計算を使い分けます。遠方で十分に長い連続区間は、初期項を求めて漸化式で進めます。'],
  ['三角形の二重等比和','実装済み','底が0や1でも割り算せず、長方形と三角形に分けて二分累乗で計算。'],
  ['区間が空になる二重和','実装済み','内側が空になる点を不等式で除き、多項式の原始差分で区間をまとめます。'],
  ['重み付き二項係数の区間和','実装済み','多項式・固定の等比重みを下降階乗と Lucas 分解で処理。短い区間と補集合を使い分けます。'],
  ['絶対値・min/max の区間和','実装済み','整数直線の交点で区間を分け、多項式の差分和で計算。'],
+ ['印付き部分集合の区間和','実装済み','印を付ける要素を先に選び、残りを通常または交代二項和で数えます。'],
  ['重み付き Vandermonde 畳み込み','実装済み','二項係数2個の畳み込み・二乗和に多項式重みを付け、和を有限個の二項係数に変換。'],
  ['周期付き多項式の区間和','実装済み','固定周期の剰余や交代符号を含む和。長い区間は等差数列に分けて多項式の差分で処理。'],
  ['符号付き floor_sum','実装済み','整数アフィン式の床・天井関数の区間和。負の係数・分母を正規化し、ユークリッド法でまとめます。'],
