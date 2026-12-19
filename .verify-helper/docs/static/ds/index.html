@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DS Builder · eez CP Library</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="engine.js"></script><script defer src="fixed.js"></script>
   <script defer src="trees.js"></script><script defer src="blocks.js"></script>
   <script defer src="wavelet.js"></script><script defer src="wm-source.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
 <header><nav>
@@ -23,7 +23,7 @@
   </div>
   <div class="panes">
     <section class="options">
-      <div class="row"><h2>操作を選択 <span id="amount"></span></h2><button id="reset">すべて解除</button></div>
+      <div class="row"><h2>操作を選択 <span id="amount"></span></h2><button id="jump" type="button">生成結果へ ↓</button><button id="reset">すべて解除</button></div>
       <div id="groups"></div>
       <div class="settings">
         <label>クラス名<input id="name" placeholder="Sequence" maxlength="48" spellcheck="false" autocomplete="off"></label>
@@ -56,6 +56,5 @@
   </div>
   <footer>選択は操作と値域に基づく目安です。実行時間は入力分布・CPU・コンパイルオプションに依存します。<a href="https://github.com/28q/eezCPLibrary">GitHub ↗</a></footer>
 </main>
-<a id="jump" href="#result">生成結果へ ↓</a>
 <div id="toast" role="status" hidden></div>
 </body></html>
