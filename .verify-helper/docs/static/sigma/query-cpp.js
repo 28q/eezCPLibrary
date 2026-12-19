@@ -15,6 +15,28 @@ function resolvePlan(result,id){
   condition:'静的配列、0 ≤ n ≤ m < L。区間幅の合計が max(64, L/2) 以下なら区間ごとに直接数える。'};
  return !id||id==='auto'?first:choices.find(p=>p.id===id);
 }
+// Interpolate an exact rational polynomial for P(t)=sum_{k=1}^t w(k)
+// by forward differences at 0,1,...,d+1; embed only its modular Horner coefficients.
+function quotientMomentPrefix(w){
+ const q=E.q, d=w.length, values=[q(0)];
+ for(let x=1;x<=d;++x)values.push(values[x-1].add(w.reduceRight((r,c)=>r.mul(x).add(c),q(0))));
+ const out=Array.from({length:d+1},()=>q(0));let basis=[q(1)];
+ for(let k=0;k<=d;++k){
+  for(let j=0;j<basis.length;++j)out[j]=out[j].add(basis[j].mul(values[0]));
+  for(let j=0;j<d-k;++j)values[j]=values[j+1].sub(values[j]);
+  if(k===d)break;
+  const next=Array.from({length:k+2},()=>q(0));
+  for(let j=0;j<basis.length;++j){next[j]=next[j].sub(basis[j].mul(k).div(k+1));next[j+1]=next[j+1].add(basis[j].div(k+1));}
+  basis=next;
+ }
+ return out;
+}
+function quotientMomentHorner(w){
+ const coefficients=w.map(lit);while(coefficients.length>1&&coefficients[coefficients.length-1]==='0')coefficients.pop();
+ let out='mint('+coefficients.pop()+')';
+ while(coefficients.length){const c=coefficients.pop();out='('+out+'*x'+(c==='0'?'':'+mint('+c+')')+')';}
+ return out;
+}
 function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(!p)throw Error('この式に対するクエリ高速化は未検出です。対応例・適用条件を確認してください。');let defs='',body='',seqSerial=0;
  const names=result.variables||['n','m'],legacy=names.length===2&&names.includes('n')&&names.includes('m'),fields=names.map((x,i)=>legacy?x:'coordinate_'+i),mapping=Object.fromEntries(names.map((x,i)=>[x,fields[i]]));let aliases={...mapping};const field=x=>{if(!aliases[x])throw Error('未束縛の変数: '+x);return aliases[x]},bindings=fields.map(f=>'auto '+f+'=q.'+f+';').join('');
  function embed(ast,choice,variables){let code=generate({source:E.format(ast),ast,choices:[choice],variables,params:result.params},choice.id).split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');let name='subquery_'+seqSerial++;defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return {name,fields:variables.length===2&&variables[0]==='n'&&variables[1]==='m'?variables:variables.map((_,i)=>'coordinate_'+i)};}
@@ -23,6 +45,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  function seq(plan){const name='sequence_'+seqSerial++;const code=F.generate({source:'required sequence',fast:{...plan,start:0,method:'Sequence precomputation',nthComplexity:'see caller',prefixComplexity:'see caller'}},'prefix').split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return N=>'[&](){auto tmp='+name+'::coefficients('+N+'); Poly out;out.reserve(tmp.size());for(auto x:tmp)out.push_back(mint(x.v));return out;}()';}
  function integer(a){if(a.type==='num'&&a.value.b===1n){if(a.value.a < -1000000000000n||a.value.a>1000000000000n)throw Error('整数引数の定数は絶対値10^12以下です');return '(__int128('+a.value.a+'))';}if(a.type==='var')return '(__int128('+field(a.name)+'))';if(a.type==='neg')return '(-'+integer(a.x)+')';if(a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2)return 'std::'+a.name+'('+a.args.map(integer).join(',')+')';if(a.type==='bin'&&['+','-','*'].includes(a.op))return '(__int128(checked_signed('+integer(a.left)+a.op+integer(a.right)+')))';throw Error('整数の添字に変換できません: '+E.format(a));}
  function expr(a){if(a.type==='num')return 'mint('+lit(a.value)+')';if(a.type==='var')return 'mint('+field(a.name)+')';if(a.type==='neg')return '(-'+expr(a.x)+')';if(a.type==='bin'){if(a.op==='^')return '('+expr(a.left)+').pow(checked_nonnegative('+integer(a.right)+'))';return '('+expr(a.left)+a.op+expr(a.right)+')'}let args=a.args.map(integer),small=args.map(x=>'checked_signed('+x+')');switch(a.name){case 'factorial':return 'comb.factorial('+small[0]+')';case 'binomial':return 'comb.choose('+small.join(',')+')';case 'rising':return 'comb.rising('+small.join(',')+')';case 'falling':return 'comb.falling('+small.join(',')+')';case 'gcd':return 'mint(std::gcd('+small.join(',')+'))';case 'lcm':return 'lcm_mod('+small.join(',')+')';case 'min':case 'max':return 'mint(std::'+a.name+'('+small.join(',')+'))';case 'abs':return 'mint(llabs('+small[0]+'))';default:throw Error('セルの高速評価は未対応です: '+a.name)}}
+ if(p.id==='geometric-moments'){
+  const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
+  const generated=G.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
+ }
  const maxcoord='long long U=0,V=0;for(auto q:qs){U=max(U,q.n);V=max(V,q.m);}';
  if(p.id==='polynomial'){const terms=p.terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([x,k])=>'*mint('+field(x)+').pow('+k+')').join(''));body='for(auto q:qs){'+bindings+'answer[q.id]='+ (terms.join('+')||'mint(0)')+';}';}
  if(p.id==='direct')body='Comb comb;for(auto q:qs){'+bindings+'answer[q.id]='+expr(p.expression)+';}';
@@ -46,6 +72,28 @@ if(work<=max(64LL,(long long)L/2)){vector<long long> slice;for(auto q:qs){slice.
   }
  }
  if(p.id==='binomial-mo')body=maxcoord+'check_prefix(U);Comb comb;comb.ensure(U);for(auto& q:qs)q.m=min(q.m,q.n);int B=max(1,int((U+1)/sqrt(max(1,int(qs.size())))));sort(qs.begin(),qs.end(),[&](Query a,Query b){int x=a.n/B,y=b.n/B;return x!=y?x<y:(x&1?a.m>b.m:a.m<b.m);});long long n=0,m=0;mint value=1,half=mint(2).inv();for(auto q:qs){while(n<q.n){value=mint(2)*value-comb.choose(n,m);n++;}while(n>q.n){n--;value=(value+comb.choose(n,m))*half;}while(m<q.m){m++;value+=comb.choose(n,m);}while(m>q.m){value-=comb.choose(n,m);m--;}answer[q.id]=value;}';
+ if(p.id==='catalan-convolution-prefix')body=String.raw`
+long long U=0;
+for(const auto& q:qs){
+ if(q.m>q.n)throw runtime_error("Catalan convolution requires 0 <= m <= n");
+ U=max(U,q.n);
+}
+check_prefix(U);
+// C_0=1 and C_i/C_(i-1)=(4i-2)/(i+1); all denominators are below MOD.
+Poly catalan(U+1,1),inverse(U+3,1);
+for(int i=2;i<=U+2;++i)inverse[i]=-mint(MOD/i)*inverse[MOD%i];
+for(int i=1;i<=U;++i)catalan[i]=catalan[i-1]*mint(4*i-2)*inverse[i+1];
+for(const auto& q:qs){
+ long long n=q.n,m=q.m;
+ if(!m){answer[q.id]=catalan[n];continue;}
+ mint full=catalan[n]*mint(4*n+2)*inverse[n+2];
+ if(m==n){answer[q.id]=full;continue;}
+ if(m==n-1){answer[q.id]=full-catalan[n];continue;}
+ mint border=mint(2*m+1)*mint(n-m+1)*mint(2*m-n+1)*catalan[m]*catalan[n-m];
+ const mint half=(MOD+1)/2;
+ answer[q.id]=full*half+border*inverse[n+1]*inverse[n+2];
+}
+`;
  if(p.id==='row-dp'){
   let formula=p.function==='stirling2'?'prev[j-1]+mint(j)*prev[j]':p.function==='stirling1'?'prev[j-1]+mint(i-1)*prev[j]':p.function==='stirling1s'?'prev[j-1]-mint(i-1)*prev[j]':'mint(j+1)*prev[j]+mint(i-j)*prev[j-1]';
   body=maxcoord+'V=min(U,V);if((__int128(U)+1)*(V+1)>30000000)throw runtime_error("DP work limit exceeded; select NTT for Stirling second kind");sort(qs.begin(),qs.end(),[](Query a,Query b){return a.n<b.n;});Poly prev(V+1);prev[0]=1;long long i=0;for(auto q:qs){while(i<q.n){i++;Poly next(V+1);'+(p.function==='eulerian'?'next[0]=1;':'')+'for(int j=1;j<=min(i,V);j++)next[j]='+formula+';prev=move(next);}answer[q.id]=q.m>V?mint(0):prev[q.m];}';
@@ -79,6 +127,72 @@ if(dp_cost<=30000000&&dp_cost<=transform_cost){
   defs+=`mint floor_sum_mod(unsigned long long n,unsigned long long m,unsigned long long a,unsigned long long b){if(!m)throw runtime_error("m must be positive");using Wide=unsigned __int128;Wide answer=0;for(;;){if(a>=m){answer+=Wide(n)*(n? n-1:0)/2*(a/m);a%=m;}if(b>=m){answer+=Wide(n)*(b/m);b%=m;}Wide top=Wide(a)*n+b;if(top<m)break;n=(unsigned long long)(top/m);b=(unsigned long long)(top%m);swap(a,m);}return mint((long long)(answer%MOD));}\n`;
   body='for(auto q:qs)answer[q.id]=floor_sum_mod(q.n,q.m,'+p.a.a+'ULL,'+p.b.a+'ULL);';
  }
+ if(p.id==='signed-affine-floor-sum'){
+  // Only affine forms are emitted. With at most 64 signed terms and validated
+  // coordinates, evaluation fits in Wide; checked values fit in signed 64-bit.
+  const affine=f=>['(__int128('+f.constant+'))',...f.coefficients.map(t=>'__int128('+t.coefficient+')*'+field(t.name))].join('+');
+  defs+=`// For |lo|, |hi|, |a|, |b|, |m| <= 1e12, all exact Wide intermediates fit.
+long long sigma_checked_affine(__int128 x) {
+ if(x < -1000000000000LL || x > 1000000000000LL)
+  throw runtime_error("affine floor-sum parameters must have absolute value <= 10^12");
+ return (long long)x;
+}
+mint sigma_signed_affine_floor_sum(long long lo,long long hi,long long a,long long b,long long m,bool ceil_mode) {
+ if(!m)throw runtime_error("floor-sum denominator must be nonzero");
+ using Wide=__int128;
+ const int sign=ceil_mode?-1:1;
+ if(m<0){m=-m;a=-a;b=-b;}
+ Wide A=Wide(a)*sign,B=Wide(b)*sign+A*lo,M=m,N=Wide(hi)-lo+1,ans=0;
+ for(;;) {
+  Wide ar=A%M,br=B%M;
+  if(ar<0)ar+=M;
+  if(br<0)br+=M;
+  ans+=N*(N-1)/2*((A-ar)/M)+N*((B-br)/M);
+  const Wide top=ar*N+br;
+  if(top<M)return mint((long long)((sign*ans)%MOD));
+  N=top/M;B=top%M;A=M;M=ar;
+ }
+}
+`;
+  body='for(auto q:qs){'+bindings+
+   'long long lower=sigma_checked_affine('+affine(p.lower)+'),upper=sigma_checked_affine('+affine(p.upper)+');'+
+   'if(lower>upper){answer[q.id]=mint(0);continue;}'+
+   'answer[q.id]=sigma_signed_affine_floor_sum(lower,upper,'+
+   [p.slope,p.offset,p.divisor].map(x=>'sigma_checked_affine('+affine(x)+')').join(',')+
+   ','+(p.rounding==='ceil'?'true':'false')+');}';
+ }
+ if(p.id==='quotient-moments'){
+  const w=p.coefficients, sourceWeight=p.remainder?[E.q(0),...w]:w;
+  defs+='mint quotient_moment_term(mint x){return '+quotientMomentHorner(sourceWeight)+';}\n';
+  defs+='mint quotient_moment_prefix(mint x){return '+quotientMomentHorner(quotientMomentPrefix(sourceWeight))+';}\n';
+  if(p.remainder)defs+='mint remainder_weight_prefix(mint x){return '+quotientMomentHorner(quotientMomentPrefix(w))+';}\n';
+  // The full first moment has a faster hyperbola split; for arbitrary
+  // subintervals use quotient blocks rather than computing two full sums.
+  const hyperbola=p.exponent===1&&!p.remainder;
+  if(hyperbola){
+   const unit=w.length===1;
+   defs+='mint quotient_moment_full(long long A){long long t=(long long)sqrt(double(A));'+
+    'while((t+1)*(t+1)<=A)++t;while(t*t>A)--t;mint ans=0;'+
+    (unit?'for(long long d=1;d<=t;++d)ans+=mint(A/d);return quotient_moment_term(0)*(mint(2)*ans-mint(t)*mint(t));':
+      'for(long long d=1;d<=t;++d){long long c=A/d;ans+=quotient_moment_term(d)*mint(c)+quotient_moment_prefix(c);}return ans-mint(t)*quotient_moment_prefix(t);')+'}\n';
+  }
+  const endpoints='long long L=checked_signed('+integer(p.lo)+'),R=checked_signed('+integer(p.hi)+');'+
+   'if(L>R)continue;if(L<1)throw runtime_error("quotient moments require L >= 1");';
+  if(p.divisorAggregate)body='for(auto q:qs){'+bindings+endpoints+
+   'answer[q.id]=quotient_moment_full(R)-quotient_moment_full(L-1);}';
+  else{
+   const value=['','c','c*c','c*c*c','(c*c)*(c*c)'][p.exponent||1];
+   body='for(auto q:qs){'+bindings+endpoints+
+    'long long A=checked_signed('+integer(p.numerator)+');if(A<0)throw runtime_error("quotient moments require A >= 0");'+
+    (hyperbola?'if(L==1&&R>=A){answer[q.id]=quotient_moment_full(A);continue;}':'')+
+    (p.remainder?'mint ans=mint(A)*(remainder_weight_prefix(R)-remainder_weight_prefix(L-1));':'mint ans=0;')+
+    // floor(A/k) is zero for k>A. A positive quotient q>=k gives a
+    // one-element block, so skip both the second division and Faulhaber there.
+    'R=min(R,A);for(long long l=L;l<=R;){long long quotient=A/l;mint c=quotient;long long r=quotient>=l?l:min(R,A/quotient);'+
+    'mint weight=l==r?quotient_moment_term(l):quotient_moment_prefix(r)-quotient_moment_prefix(l-1);'+
+    'ans'+(p.remainder?'-=':'+=')+'weight*('+value+');l=r+1;}answer[q.id]=ans;}';
+  }
+ }
  if(p.id==='quotient'){
   if(p.weight!=='one'){defs+=sieve;body='long long U=0;for(auto q:qs)U=max(U,min(q.n,q.m));check_prefix(U);auto weights=arithmetic_sieve(int(U),'+(p.weight==='totient'?'true':'false')+');Poly pref(U+1);for(int i=1;i<=U;i++)pref[i]=pref[i-1]+weights[i];';}
   body+='for(auto q:qs){mint value=0;long long limit=min(q.n,q.m);for(long long l=1,r;l<=limit;l=r+1){long long a=q.n/l,b=q.m/l;r=min(q.n/a,q.m/b);mint weight='+(p.weight==='one'?'mint(r-l+1)':'pref[r]-pref[l-1]')+';value+=weight*mint(a)*mint(b);}answer[q.id]=value;}';
@@ -109,6 +223,22 @@ vector<mint> binomial_prefix_queries(vector<PrefixQuery> qs,Comb& comb,long long
   const values=p.parts.map((part,i)=>{const c=embed(part.ast,part.choice,part.variables);body+='vector<'+c.name+'::Query> sub'+i+';for(auto q:qs)sub'+i+'.push_back({'+part.variables.map(x=>mapping[x]?'q.'+mapping[x]:'0').join(',')+',q.id});auto values'+i+'='+c.name+'::solve_queries(sub'+i+',data);';return 'mint(values'+i+'[i].v)'});
   body+='for(size_t i=0;i<qs.size();i++)answer[i]='+ (p.op==='neg'?'-'+values[0]:values.join(p.op))+';';
  }
+ if(p.id==='array-polynomial-moments'){
+  // A single prefix buffer is amortized across moment groups. Allow empty intervals
+  // before checking data bounds: the summand was never evaluated in that case.
+  body='vector<pair<int,int>> ranges(qs.size());int upper=0;long long work=0;for(auto q:qs){'+bindings+'long long left=checked_signed('+integer(p.lo)+'),right=checked_signed('+integer(p.hi)+');if(left>right)continue;if(left<0||right>=static_cast<long long>(data.size()))throw runtime_error("array range outside data");ranges[q.id]={int(left),int(right+1)};upper=max(upper,int(right+1));work+=right-left+1;}if(!upper)return answer;';
+  const power=(base,p)=>p===0?'mint(1)':p===1?'mint('+base+')':'mint('+base+').pow('+p+')';
+  if(p.moments.some(g=>g.indexPower||g.valuePower))body+='const bool small=work<=upper;Poly prefix;if(!small)prefix.resize(upper+1);';
+  for(const {indexPower,valuePower,terms} of p.moments){
+   const coefficient=terms.map(t=>['mint('+lit(t.coefficient)+')',...Object.entries(t.powers).map(([x,d])=>power(field(x),d))].join('*')).join('+');
+   body+='{';
+   if(indexPower||valuePower){
+    const moment=[indexPower?power('k',indexPower):null,valuePower?power('data[k]',valuePower):null].filter(Boolean).join('*');
+    body+='const auto term=[&](int k){return '+moment+';};if(!small)for(int k=0;k<upper;++k)prefix[k+1]=prefix[k]+term(k);';
+   }
+   body+='for(auto q:qs){'+bindings+'auto [l,r]=ranges[q.id];if(l==r)continue;mint coefficient='+coefficient+';if(coefficient.v==0)continue;'+(indexPower||valuePower?'mint value=0;if(small){for(int k=l;k<r;++k)value+=term(k);}else value=prefix[r]-prefix[l];':'mint value=r-l;')+'answer[q.id]+=coefficient*value;}}';
+  }
+ }
  if(p.id==='prefix-nd'){
   const D=p.axes.length;aliases={...mapping,...Object.fromEntries(p.indices.map((x,i)=>[x,'cell_'+i]))};
   body='vector<long long> dims('+D+',1),stride('+D+',1);for(auto q:qs){'+p.axes.map((x,i)=>'dims['+i+']=max(dims['+i+'],q.'+mapping[x]+'+1);').join('')+'}long long total=1;for(int d='+D+'-1;d>=0;d--){if(dims[d]>4000000/total)throw runtime_error("ND table exceeds 4000000 cells");stride[d]=total;total*=dims[d];}Comb comb;Poly pref(total);for(long long flat=0;flat<total;flat++){'+p.indices.map((x,i)=>'long long cell_'+i+'=(flat/stride['+i+'])%dims['+i+'];').join('')+'pref[flat]='+expr(p.cell)+';}for(int d=0;d<'+D+';d++)for(long long flat=0;flat<total;flat++)if((flat/stride[d])%dims[d])pref[flat]+=pref[flat-stride[d]];for(auto q:qs)answer[q.id]=pref['+p.axes.map((x,i)=>'q.'+mapping[x]+'*stride['+i+']').join('+')+'];';
@@ -118,7 +248,8 @@ vector<mint> binomial_prefix_queries(vector<PrefixQuery> qs,Comb& comb,long long
  let helpers=common.replace('long long n,m;','long long '+fields.join(',')+';');if(!legacy){helpers=helpers.replace(/^void validate_ranges.*\n/m,'');helpers=helpers.replace('q.n<0||q.m<0||q.n>1000000000000LL||q.m>1000000000000LL',fields.map(f=>'q.'+f+'<0||q.'+f+'>1000000000000LL').join('||'));}if(!/\bcomb\b/.test(body))helpers=helpers.replace(/^struct Comb .*\n/m,'');if(!/lcm_mod\(/.test(body))helpers=helpers.replace(/^mint lcm_mod.*\n/m,'');if(!/checked_signed\(/.test(body))helpers=helpers.replace(/^long long checked_signed.*\n/m,'');if(!/checked_nonnegative\(/.test(body))helpers=helpers.replace(/^u64 checked_nonnegative.*\n/m,'');
  let output=comment+'#include <climits>\n#include <cmath>\n#include <numeric>\n#include <utility>\n'+library+'\n'+helpers+'\n'+defs+'\nvector<mint> solve_queries(vector<Query> qs,const vector<long long>& data={}){validate_queries(qs);if(data.size()>=(1<<21))throw runtime_error("array length limit");for(auto x:data)if(x < -1000000000000LL||x>1000000000000LL)throw runtime_error("array value out of range");vector<mint> answer(qs.size());if(qs.empty())return answer;'+body+'return answer;}\n#ifndef SIGMA_NO_MAIN\nint main(){try{vector<long long> data;'+(p.array?'int L;if(!(cin>>L)||L<=0||L>=(1<<21))throw runtime_error("invalid array length");data.resize(L);for(auto& x:data)if(!(cin>>x)||x < -1000000000000LL||x>1000000000000LL)throw runtime_error("invalid array value");':'')+'int Q;if(!(cin>>Q)||Q<0||Q>1000000)throw runtime_error("invalid Q");vector<Query> qs(Q);for(int i=0;i<Q;i++){if(!(cin>>'+fields.map(f=>'qs[i].'+f).join('>>')+'))throw runtime_error("invalid query");qs[i].id=i;}for(auto x:solve_queries(qs,data))cout<<x.v<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
  if(target==='grid'){
-  if(p.array||['prefix','product-prefix','floor-sum'].includes(p.id))throw Error('この手法は0始まりの矩形全表に対応しません。クエリ列を選択してください。');
+  const blocksGrid=x=>x.grid===false||x.parts?.some(k=>blocksGrid(k.choice));
+  if(p.array||blocksGrid(p)||['prefix','product-prefix','floor-sum'].includes(p.id))throw Error('この手法は0始まりの矩形全表に対応しません。クエリ列を選択してください。');
   output=output.split('#ifndef SIGMA_NO_MAIN')[0]+'#ifndef SIGMA_NO_MAIN\nint main(){try{vector<long long> limit('+names.length+'),stride('+names.length+');long long total=1;for(auto& x:limit)if(!(cin>>x)||x<0||x>=1000000)throw runtime_error("invalid grid limit");for(int d='+names.length+'-1;d>=0;d--){if(limit[d]+1>1000000/total)throw runtime_error("table limit: 1000000 cells");stride[d]=total;total*=limit[d]+1;}vector<Query> qs;for(int flat=0;flat<total;flat++)qs.push_back({'+fields.map((f,i)=>'(flat/stride['+i+'])%(limit['+i+']+1)').join(',')+',flat});auto a=solve_queries(qs);for(size_t i=0;i<a.size();i++)cout'+fields.map(f=>'<<qs[i].'+f+'<<" "').join('')+'<<a[i].v<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
  }
  return output.replace(/\n{3,}/g,'\n\n');

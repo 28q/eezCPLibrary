@@ -146,6 +146,6 @@
   el('expression').addEventListener('sigma-template-change',e=>{
     el('sigma-template-hint').textContent=e.detail ? e.detail.templateLabel+'：'+e.detail.label+'（'+(e.detail.index+1)+' / '+e.detail.total+'）'+' · Tabで次の欄、Escで終了' : templateHint;
   });
-  globalThis.SigmaFlow={beforeRun,normalizedQueries,renderResult};
+  globalThis.SigmaFlow={beforeRun,normalizedQueries,renderResult,setChoice(mode){choice=mode==='queries'?'list':'auto';queryPreview=null;lastResult=null;}};
   choice=mode.value==='queries'?'list':'auto'; redraw({forceMode:true});
 })();
