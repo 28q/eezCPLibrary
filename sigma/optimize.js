@@ -96,7 +96,29 @@ const KNOWN={
  motzkin:{p:[[-3,-3],[-5,-2],[4,1]],init:[1,1]},schroeder:{p:[[0,1],[-9,-6],[3,1]],init:[1,2]},
  derangement:{p:[[-1,-1],[-1,-1],[1]],init:[1,0]},harmonic:{p:[[1,1],[-3,-2],[2,1]],init:[0,1]}
 };
-function leaf(a){if(a.type==='call'&&a.args.length===1&&KNOWN[a.name]){let shift=polynomial(a.args[0]);if(shift&&shift.length===2&&shift[1].eq(1)&&shift[0].b===1n&&shift[0].a>0n&&shift[0].a<=32n){let offset=Number(shift[0].a),known=KNOWN[a.name];return {name:a.name+'(n+'+offset+')',p:known.p.map(p=>pshift(p.map(q),offset)),init:known.init.map((_,i)=>E.fn(a.name,[q(offset+i)]))};}} if(a.type==='call'&&a.args.length===1&&isn(a.args[0])&&KNOWN[a.name])return {name:a.name,...KNOWN[a.name]};if(a.type==='call'&&a.name==='binomial'&&isn(a.args[1])){let p=polynomial(a.args[0]);if(p&&p.length===2&&p[0].zero()&&p[1].eq(2))return {name:'central',...KNOWN.central}}return null}
+// Positive affine subsequences of F or L have transition T^stride, with
+// trace L_stride and determinant (-1)^stride. Cayley–Hamilton then gives
+// c[n+2] = L_stride*c[n+1] - (-1)^stride*c[n].
+function fibPair(n){
+ if(n===0)return [0n,1n];
+ const [f,g]=fibPair(Math.floor(n/2)),a=f*(2n*g-f),b=f*f+g*g;
+ return n%2?[b,a+b]:[a,b];
+}
+function affineFibonacci(a){
+ if(a.type!=='call'||!['fibonacci','lucas'].includes(a.name)||a.args.length!==1)return null;
+ const p=polynomial(a.args[0]);
+ if(!p||p.length!==2)return null;
+ const [offset,stride]=p;
+ if(offset.b!==1n||offset.a<0n||stride.b!==1n||stride.a<1n)return null;
+ // Limit exact integer coefficients in the generated plan; no extrapolation.
+ if(offset.a+stride.a>4096n)return null;
+ const b=Number(offset.a),d=Number(stride.a);
+ if(b===0&&d===1&&isn(a.args[0]))return null; // retain the direct leaf and its canonical name
+ const [f,g]=fibPair(d),trace=2n*g-f;
+ const term=i=>{const [x,y]=fibPair(i);return a.name==='fibonacci'?x:2n*y-x};
+ return {name:a.name+'('+d+'n+'+b+')',p:[[d%2?-1:1],[-trace],[1]],init:[term(b),term(b+d)]};
+}
+function leaf(a){let affine=affineFibonacci(a);if(affine)return affine;if(a.type==='call'&&a.args.length===1&&KNOWN[a.name]){let shift=polynomial(a.args[0]);if(shift&&shift.length===2&&shift[1].eq(1)&&shift[0].b===1n&&shift[0].a>0n&&shift[0].a<=32n){let offset=Number(shift[0].a),known=KNOWN[a.name];return {name:a.name+'(n+'+offset+')',p:known.p.map(p=>pshift(p.map(q),offset)),init:known.init.map((_,i)=>E.fn(a.name,[q(offset+i)]))};}} if(a.type==='call'&&a.args.length===1&&isn(a.args[0])&&KNOWN[a.name])return {name:a.name,...KNOWN[a.name]};if(a.type==='call'&&a.name==='binomial'&&isn(a.args[1])){let p=polynomial(a.args[0]);if(p&&p.length===2&&p[0].zero()&&p[1].eq(2))return {name:'central',...KNOWN.central}}return null}
 function structure(a){let p=polynomial(a);if(p)return {type:'C-finite',order:p.length,degree:0,reason:'n の '+(p.length-1)+' 次多項式。差分の '+p.length+' 回反復で 0。'};let l=leaf(a);if(l)return {type:l.p.every(p=>p.length===1)?'C-finite':'P-recursive',order:l.p.length-1,degree:Math.max(...l.p.map(p=>p.length-1)),reason:l.name+' の既知の漸化式。'};
  if(a.type==='bin'&&a.op==='^'&&isn(a.right)&&constantValue(a.left))return {type:'C-finite',order:1,degree:0,reason:'定数の n 乗。1階の定数係数漸化式。'};
  if(a.type==='neg')return structure(a.x);
@@ -127,12 +149,49 @@ function roundedAffineGF(ast){
  numerator[d]=numerator[d].add(slope.a);
  return rat(numerator,pmul(linear,period));
 }
+// Multiplying the nth coefficient by n is the Euler operator x*d/dx.
+// Bound the symbolic polynomial work; the existing fallback remains available.
+function polynomialWeightGF(gf,weight){
+ const d=weight.length-1;
+ if((gf.b.length-1)*(d+1)+gf.a.length>128)return null;
+ const derivative=p=>p.length<2?[z()]:p.slice(1).map((x,i)=>x.mul(i+1));
+ let value=gf,out=rat([z()]);
+ for(let k=0;k<=d;k++){
+  if(!weight[k].zero())out=radd(out,rmul(rat([weight[k]]),value));
+  if(k<d)value=rat([z(),...padd(pmul(derivative(value.a),value.b),pscale(pmul(value.a,derivative(value.b)),-1))],pmul(value.b,value.b));
+ }
+ return out;
+}
+// For a fixed lower limit L, zero the first L coefficients, then take a
+// prefix sum. This preserves the empty-range answer for n<L as well.
+function fixedLowerPrefixGF(ast){
+ if(ast.type!=='call'||ast.name!=='sum')return null;
+ const [body,index,lo,hi]=ast.args;
+ if(index.name==='n'||!isn(hi)||free(body,'n')||lo.type!=='num')return null;
+ if(lo.value.b!==1n||lo.value.a<1n||lo.value.a>128n)return null;
+ const gf=rationalGF(substitute(body,index.name,v('n')));if(!gf)return null;
+ const first=[];
+ for(let i=0;i<Number(lo.value.a);i++){
+  let x=gf.a[i]||z();
+  for(let j=1;j<=i&&j<gf.b.length;j++)x=x.sub(gf.b[j].mul(first[i-j]));
+  first.push(x.div(gf.b[0]));
+ }
+ return rat(padd(gf.a,pscale(pmul(gf.b,first),-1)),pmul(gf.b,[one(),q(-1)]));
+}
 function rationalGF(ast){const rewrite=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null),finite=rewrite&&rewrite.finiteDifference(ast);if(finite)return rat(finite.P,finite.Q);let rounded=roundedAffineGF(ast);if(rounded)return rounded;let p=polynomial(ast);if(p){let d=p.length,seq=Array.from({length:d},(_,n)=>polyEval(p,n)),den=[one()];for(let k=0;k<d;k++)den=pmul(den,[one(),q(-1)]);return rat(pmul(seq,den).slice(0,d),den)}let l=leaf(ast);if(l&&l.p.every(p=>p.length===1)){let den=l.p.map(p=>q(p[0])).reverse(),seq=l.init.map(q);return rat(pmul(seq,den).slice(0,seq.length),den)}
  if(ast.type==='bin'&&ast.op==='^'&&isn(ast.right)){let c=constantValue(ast.left);if(c)return rat([one()],[one(),c.neg()])}
  if(ast.type==='neg'){let x=rationalGF(ast.x);return x&&rneg(x)}
  if(ast.type==='bin'&&['+','-'].includes(ast.op)){let x=rationalGF(ast.left),y=rationalGF(ast.right);if(x&&y)return radd(x,ast.op==='-'?rneg(y):y)}
  if(ast.type==='bin'&&['*','/'].includes(ast.op)){let c=constantValue(ast.right),x=rationalGF(ast.left);if(c&&x&&(ast.op!=='/'||!c.zero()))return rmul(x,rat([ast.op==='*'?c:one().div(c)]));if(ast.op==='*'){c=constantValue(ast.left);x=rationalGF(ast.right);if(c&&x)return rmul(x,rat([c]))}}
- const factors=flatten(ast),geometric=factors.find(f=>f.type==='bin'&&f.op==='^'&&isn(f.right)&&constantValue(f.left));if(geometric&&factors.length>1){const weight=polynomial(product(factors.filter(f=>f!==geometric))),c=constantValue(geometric.left);if(weight&&c){let value=rat([one()],[one(),c.neg()]),out=rat([z()]);const derivative=p=>p.length<2?[z()]:p.slice(1).map((x,i)=>x.mul(i+1));for(let d=0;d<weight.length;d++){out=radd(out,rmul(rat([weight[d]]),value));value=rat([z(),...padd(pmul(derivative(value.a),value.b),pscale(pmul(value.a,derivative(value.b)),-1))],pmul(value.b,value.b));}return out;}}
+ if(ast.type==='bin'&&ast.op==='*'){
+  const factors=flatten(ast),weights=factors.map(polynomial);
+  const signal=weights.indexOf(null);
+  if(signal>=0&&weights.lastIndexOf(null)===signal){
+   const weight=polynomial(product(factors.filter((_,i)=>i!==signal)));
+   if(weight){const gf=rationalGF(factors[signal]);if(gf){const weighted=polynomialWeightGF(gf,weight);if(weighted)return weighted;}}
+  }
+ }
+ const fixedPrefix=fixedLowerPrefixGF(ast);if(fixedPrefix)return fixedPrefix;
  let s=seriesShape(ast);if(s&&s.kind==='prefix'){let x=rationalGF(s.child);if(x)return rat(x.a,pmul(x.b,[one(),q(-1)]))}if(s&&s.kind==='convolution'){let x=rationalGF(s.left),y=rationalGF(s.right);if(x&&y)return rmul(x,y)}return null;
 }
 function seriesShape(a){if(a.type!=='call'||a.name!=='sum')return null;let [body,k,lo,hi]=a.args;if(k.name==='n'||!isnum(lo,0)||!isn(hi))return null;let factors=flatten(body),bi=factors.find(x=>x.type==='call'&&x.name==='binomial'&&isn(x.args[0])&&same(x.args[1],k));if(bi)factors=factors.filter(x=>x!==bi);

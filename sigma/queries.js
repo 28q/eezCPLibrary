@@ -26,7 +26,156 @@ function independentSeries(a){
  if(a.type==='bin'&&['+','-','*','/'].includes(a.op)){let left=independentSeries(a.left),right=independentSeries(a.right);if(left&&right)return {kind:'combine',op:a.op,left,right};}
  return null;
 }
-function basePlan(ast){let choices=[],terms=O.multivariate(ast,E.freeVariables(ast));if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
+// Treat array(k) as a fresh formal variable, then split by its power and that of k.
+function polynomialArrayMoments(ast){
+ if(ast.type!=='call'||ast.name!=='sum')return null;
+ const [body,index,lo,hi]=ast.args,k=index.name;
+ if(!scalar(lo)||!scalar(hi)||body.type==='call'&&body.name==='array')return null;
+ const names=E.freeVariables(ast);
+ let cell='_sigma_array_cell';
+ while(cell===k||names.includes(cell))cell+='_';
+ let array=false;
+ function formal(a){
+  if(a.type==='num'||a.type==='var')return a;
+  if(a.type==='call'){
+   if(a.name!=='array'||a.args.length!==1||!isVar(a.args[0],k))return null;
+   array=true;return v(cell);
+  }
+  if(a.type==='neg'){const x=formal(a.x);return x?{...a,x}:null;}
+  if(a.type!=='bin'||!['+','-','*','/','^'].includes(a.op))return null;
+  if(a.op==='^'&&(a.right.type!=='num'||a.right.value.b!==1n||a.right.value.a<0n||a.right.value.a>8n))return null;
+  const left=formal(a.left),right=formal(a.right);
+  return left&&right?{...a,left,right}:null;
+ }
+ const poly=formal(body);if(!poly||!array)return null;
+ const terms=O.multivariate(poly,[...names,k,cell]);if(!terms||terms.length>64)return null;
+ const groups=new Map();
+ for(const {powers,coefficient} of terms){
+  if(coefficient.b%BigInt(O.MOD)===0n||Object.values(powers).reduce((a,b)=>a+b,0)>8)return null;
+  const { [k]:i=0,[cell]:a=0,...coordinates }=powers;
+  const key=i+':'+a;
+  if(!groups.has(key))groups.set(key,{indexPower:i,valuePower:a,terms:[]});
+  groups.get(key).terms.push({coefficient,powers:coordinates});
+ }
+ return choice('array-polynomial-moments','配列の多項式モーメント＋短区間の直接計算',
+   'O(L+Q+K min(U,W)+TQ)、メモリ O(Q+U)。Lは配列長、Uは必要な添字の上限+1、Wは区間幅の総和、Kはモーメント数、Tは単項式数。',
+   '静的配列。P(k,A[k],変数) の総次数8以下、単項式64個以下、係数の分母は998244353で割り切れないこと。両端を含み、空区間は0。非空区間は配列内。W ≤ Uなら直接走査、そうでなければモーメントごとに累積和。',{array:true,lo,hi,moments:[...groups.values()]});
+}
+// Signed affine sums. For the body, the index may multiply a free
+// coordinate, but neither the index nor the free variables can have degree 2.
+const affineFloorLimit=1000000000000n;
+function signedAffineFloorPlan(ast){
+ if(ast.type!=='call'||ast.name!=='sum')return null;
+ const [body,k,lo,hi]=ast.args;
+ if(body.type!=='call'||!['floor','ceil'].includes(body.name))return null;
+ const fraction=body.args[0];if(fraction.type!=='bin'||fraction.op!=='/')return null;
+ function integerPolynomial(a){
+  if(a.type==='num')return a.value.b===1n;
+  if(a.type==='var')return true;
+  if(a.type==='neg')return integerPolynomial(a.x);
+  return a.type==='bin'&&['+','-','*'].includes(a.op)&&integerPolynomial(a.left)&&integerPolynomial(a.right);
+ }
+ function split(a,index){
+  if(!integerPolynomial(a))return null;
+  const terms=O.multivariate(a,E.freeVariables(a));if(!terms||terms.length>64)return null;
+  const parts=[{constant:0n,coefficients:[]},{constant:0n,coefficients:[]}];
+  for(const {coefficient,powers} of terms){
+   if(coefficient.b!==1n||coefficient.a < -affineFloorLimit||coefficient.a>affineFloorLimit)return null;
+   const entries=Object.entries(powers);let degree=0;const free=[];
+   for(const [name,d] of entries){if(name===index)degree=d;else free.push([name,d]);}
+   if(degree>1||free.length>1||free.some(([,d])=>d!==1))return null;
+   if(free.length)parts[degree].coefficients.push({name:free[0][0],coefficient:coefficient.a});
+   else parts[degree].constant=coefficient.a;
+  }
+  return parts;
+ }
+ if(O.free(fraction.right,k.name))return null;
+ const bodySplit=split(fraction.left,k.name),d=split(fraction.right),l=split(lo),r=split(hi);
+ if(!bodySplit||!d||!l||!r)return null;
+ return choice('signed-affine-floor-sum','符号付きアフィン床和・天井和',
+  '1クエリ O(T + log(|D|+1))、計算用メモリ O(1)。T はアフィン式の項数。',
+  '閉区間 L..R。A, B, D, L, R は入力の整数アフィン式で、各値の絶対値は10^12以下。L > R なら0、それ以外では D ≠ 0。',
+  {rounding:body.name,slope:bodySplit[1],offset:bodySplit[0],divisor:d[0],lower:l[0],upper:r[0],
+   derivation:'k = L + i として区間を0始まりに移す。ceil(x) = −floor(−x)。係数の整数部分を分離し、格子点の数え方を転置してユークリッド法で計算。'});
+}
+function evaluateSignedAffineFloor(p,env){
+ function affine(form){
+  const x=form.coefficients.reduce((x,t)=>x+t.coefficient*BigInt(env[t.name]),form.constant);
+  if(x < -affineFloorLimit||x>affineFloorLimit)throw Error('A, B, D, L, R の絶対値は10^12以下が必要です');
+  return x;
+ }
+ const lo=affine(p.lower),hi=affine(p.upper);
+ if(lo>hi)return E.q(0);
+ let m=affine(p.divisor),a=affine(p.slope),b=affine(p.offset);
+ if(!m)throw Error('ゼロ除算です');
+ const sign=p.rounding==='ceil'?-1n:1n;
+ if(m<0n){m=-m;a=-a;b=-b;}
+ a*=sign;b=b*sign+a*lo;
+ let ans=0n,n=hi-lo+1n;
+ for(;;){
+  const ar=(a%m+m)%m,br=(b%m+m)%m;
+  ans+=n*(n-1n)/2n*((a-ar)/m)+n*((b-br)/m);
+  const top=ar*n+br;
+  if(top<m)return E.q(sign*ans);
+  n=top/m;b=top%m;a=m;m=ar;
+ }
+}
+
+const G=root.SigmaGeometric||(typeof require!=='undefined'?require('./sigma-geometric.js'):null);
+// Weighted floor-quotient moments; recognize remainders by their exact
+// identity A-k*floor(A/k), not by evaluating examples.
+function quotientMoments(ast) {
+ if(ast.type!=='call'||ast.name!=='sum')return null;
+ const [body,k,lo,hi]=ast.args,kn=k.name;
+ if(!scalar(lo)||!scalar(hi))return null;
+ if(body.type==='call'&&['divisors','divisorsum'].includes(body.name)&&isVar(body.args[0],kn)){
+  const weighted=body.name==='divisorsum';
+  return choice('quotient-moments',weighted?'約数和の区間和 → 双曲線法':'約数個数の区間和 → 双曲線法',
+   'O(√R+1)、追加メモリ O(1)。',
+   '空でない区間は 1 ≤ L ≤ R ≤ 10¹²。法 998244353。',
+   {lo,hi,divisorAggregate:true,exponent:1,coefficients:weighted?[E.q(0),E.q(1)]:[E.q(1)],
+    derivation:'d·q が R 以下の整数対を、d≤⌊√R⌋ または q≤⌊√R⌋ に分け、重複分を引く。L−1 でも同様に計算し差を取る。',
+    definition:weighted?'各整数対の重みは d。':'各整数対の重みは 1。'});
+ }
+
+ const isK=a=>isVar(a,kn),freeK=a=>O.free(a,kn);
+ const lowerFloor=a=>{
+  const f=a?.args?.[0];
+  return a?.type==='call'&&a.name==='floor'&&f?.type==='bin'&&f.op==='/'&&isK(f.right)&&
+    scalar(f.left)&&!freeK(f.left)?f.left:null;
+ };
+ let numerator=null,exponent=0,remainder=false,weights=[];
+ for(const item of flatten(body)){
+  const power=item.type==='bin'&&item.op==='^',floor=lowerFloor(power?item.left:item);
+  if(floor){
+   const e=power&&item.right.type==='num'?item.right.value:power?null:E.q(1);
+   if(!e||e.b!==1n||e.a<1n||e.a>4n||remainder||numerator&&!same(numerator,floor))return null;
+   numerator=floor;exponent+=Number(e.a);if(exponent>4)return null;continue;
+  }
+  if(item.type==='bin'&&item.op==='-'&&scalar(item.left)&&!freeK(item.left)){
+   const fs=flatten(item.right);
+   const f=fs.length===2&&(isK(fs[0])?lowerFloor(fs[1]):isK(fs[1])?lowerFloor(fs[0]):null);
+   if(f&&same(f,item.left)){
+    if(numerator)return null;
+    remainder=true;numerator=f;continue;
+   }
+  }
+  if(E.freeVariables(item).some(x=>x!==kn))return null;
+  weights.push(item);
+ }
+ if(!numerator)return null;
+ const coefficients=O.polynomial(O.substitute(product(weights),kn,v('n')));
+ if(!coefficients||coefficients.length>5||coefficients.some(c=>c.b%BigInt(O.MOD)===0n))return null;
+ return choice('quotient-moments',
+   remainder?'剰余の重み付き区間和 → 商ごとにまとめる':'床関数の重み付き区間和 → 商ごとにまとめる',
+   '商が変わる区間数 B に対して O(B+1)。B ≤ min(区間幅, 2√A)（A≥1）。追加メモリ O(1)。',
+   'A ≥ 0。空でない区間は 1 ≤ L ≤ R。整数式の値は絶対値 10¹² 以下。重み w(k) は4次以下。法 998244353。',
+   {numerator,lo,hi,exponent,remainder,coefficients,
+    derivation:remainder?'A mod k = A − k⌊A/k⌋ を使い、重み w(k) と k w(k) を足し上げる。':'q=⌊A/l⌋ が正なら、r=min(R,⌊A/q⌋) まで q が共通。区間の重み和に q の累乗を掛ける。',
+    definition:'連続区間の多項式重み和は、両端の累積和の差で求める。'+(!remainder&&exponent===1?' [1,A] をすべて含む場合は双曲線法を使う。':'')});
+}
+function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
+ const arrayMoments=polynomialArrayMoments(ast);if(arrayMoments)choices.push(arrayMoments);
  if(ast.type==='call'&&['distinct','range_min','range_max','range_gcd'].includes(ast.name)&&isVar(ast.args[0],'n')&&isVar(ast.args[1],'m')){
   if(ast.name==='distinct'){
    choices.push(choice('distinct-fenwick','右端でソート＋最終出現位置＋Fenwick tree','O((L+Q) log L)、メモリ O(L+Q)','静的配列、0 ≤ n ≤ m < L。値を座標圧縮。',{array:true}));
@@ -40,14 +189,22 @@ function basePlan(ast){let choices=[],terms=O.multivariate(ast,E.freeVariables(a
  if(ast.type==='call'&&['sum','prod'].includes(ast.name)){
   const [body,k,lo,hi]=ast.args,kn=k.name;
   if(scalar(lo)&&scalar(hi)&&!(isVar(lo,'n')&&isVar(hi,'m'))&&E.freeVariables(body).every(x=>x===kn)){const array=body.type==='call'&&body.name==='array'&&same(body.args[0],k),sp=array?null:sequence(body,kn);if(array||sp)choices.push(choice('expression-prefix','式の端点を評価 → 累積'+(ast.name==='sum'?'和':'積'),'数列生成＋O(U+Q × 端点の演算数)、メモリ O(U+Q)','下限・上限は整数の算術式。下限は非負、必要な最大添字U < 2²¹。空区間の和は0、積は1。',{lo,hi,array,sequence:sp,op:ast.name==='sum'?'sum':'product'}));}
+  if(ast.name==='sum'&&isNum(lo,0)&&isVar(hi,'m')&&!['n','m'].includes(kn)){
+   const factors=flatten(body),isCat=x=>x.type==='call'&&x.name==='catalan';
+   if(factors.length===2&&factors.every(isCat)&&factors.some(x=>same(x.args[0],k))&&factors.some(x=>same(x.args[0],bin('-',v('n'),k))))choices.push(choice('catalan-convolution-prefix','カタラン数の部分畳み込み → 望遠和',
+    '前処理 O(U)、各クエリ O(1)、追加メモリ O(U)、U=max n',
+    'Σₖ₌₀ᵐ Cₖ Cₙ₋ₖ、0 ≤ m ≤ n < 2²¹。Cₖ はカタラン数。',
+    {grid:false,derivation:'A(k)−B(k)=(n+1)(n+2)、A(k)Tₖ=B(k+1)Tₖ₊₁。',definition:'Tₖ=CₖCₙ₋ₖ、A(k)=(2k+1)(n−k+1)(2k−n+1)、B(k)=A(k)−(n+1)(n+2)。和は [A(m)Tₘ−B(0)T₀]/[(n+1)(n+2)]。'}));
+  }
   if(kn!=='n'&&ast.name==='sum'&&isNum(lo,0)&&isVar(hi,'m')&&body.type==='call'&&body.name==='binomial'&&isVar(body.args[0],'n')&&same(body.args[1],k))choices.push(choice('binomial-mo','二項係数の部分和をMo’s algorithmで処理','O(U + Q log Q + (U+Q)√U)、メモリ O(U+Q)','S(n,m)=Σₖ₌₀ᵐ C(n,k)。n方向とm方向にO(1)で遷移。U < 2²¹。'));
   if(isVar(lo,'n')&&isVar(hi,'m')&&!O.free(body,'n')&&!O.free(body,'m')){
    const array=body.type==='call'&&body.name==='array'&&same(body.args[0],k),sp=array?null:sequence(body,kn);
    if(array||sp){let op=ast.name==='sum'?'sum':'product';choices.push(choice(op==='sum'?'prefix':'product-prefix',op==='sum'?'累積和':'累積積＋逆元＋ゼロ個数','前処理は数列生成＋O(U)、クエリ O(1)','0 ≤ n ≤ m の静的区間。積は法上のゼロを別管理。',{array,sequence:sp,op}));if(array){choices.push(choice('segment','Segment tree','構築 O(L)、クエリ・点代入 O(log L)','set() で更新可能。画面とmainは静的クエリ。',{array:true,op}));if(op==='sum')choices.push(choice('fenwick','Fenwick tree','構築 O(L)、クエリ・点加算 O(log L)','add() で更新可能。画面とmainは静的クエリ。',{array:true,op}));}}
   }
   if(kn!=='m'&&ast.name==='sum'&&isNum(lo,0)&&same(hi,bin('-',v('n'),num(1)))&&body.type==='call'&&body.name==='floor'&&body.args[0].type==='bin'&&body.args[0].op==='/'&&isVar(body.args[0].right,'m')){
-   let p=O.polynomial(O.substitute(body.args[0].left,kn,v('n')));if(p&&p.length<=2&&p.every(x=>x.b===1n&&x.a>=0n&&x.a<=1000000000000n))choices.push(choice('floor-sum','Euclidean floor_sum','1クエリ O(log(m+a+1))、メモリ O(1)','Σₖ₌₀ⁿ⁻¹ floor((ak+b)/m)。m ≥ 1、固定 a,b ≥ 0。',{a:p[1]||E.q(0),b:p[0]}));
+   let p=E.freeVariables(body.args[0].left).every(x=>x===kn)&&O.polynomial(O.substitute(body.args[0].left,kn,v('n')));if(p&&p.length<=2&&p.every(x=>x.b===1n&&x.a>=0n&&x.a<=1000000000000n))choices.push(choice('floor-sum','Euclidean floor_sum','1クエリ O(log(m+a+1))、メモリ O(1)','Σₖ₌₀ⁿ⁻¹ floor((ak+b)/m)。m ≥ 1、固定 a,b ≥ 0。',{a:p[1]||E.q(0),b:p[0]}));
   }
+  if(!choices.some(p=>p.id==='floor-sum')){const affine=signedAffineFloorPlan(ast);if(affine)choices.push(affine);}
   if(!['n','m'].includes(kn)&&ast.name==='sum'&&isNum(lo,1)&&hi.type==='call'&&hi.name==='min'&&isVar(hi.args[0],'n')&&isVar(hi.args[1],'m')){
    let factors=flatten(body),weight='one',seen=new Set(),ok=true;for(let f of factors){if(f.type==='call'&&f.name==='floor'&&f.args[0].type==='bin'&&f.args[0].op==='/'&&same(f.args[0].right,k)&&f.args[0].left.type==='var'&&['n','m'].includes(f.args[0].left.name)&&!seen.has(f.args[0].left.name))seen.add(f.args[0].left.name);else if(weight==='one'&&f.type==='call'&&['totient','mobius'].includes(f.name)&&same(f.args[0],k))weight=f.name;else ok=false;}if(ok&&seen.size===2)choices.push(choice('quotient','商が一定の区間でまとめる'+(weight==='one'?'':'＋線形篩'),'1クエリ O(√n+√m)'+(weight==='one'?'':'、篩 O(U)'),'Σ w(k) floor(n/k) floor(m/k)。w=1, φ, μ。',{weight}));
   }
@@ -101,15 +258,22 @@ function rawPlan(ast,depth=0){
  return choices;
 }
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
-function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast);let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
+function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),geo=choices.find(p=>p.id==='geometric-moments');let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。生成C++では各手法の上限まで対応');return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
 
 const catalog=[
+ ['符号付き floor_sum','実装済み','整数アフィン式の床・天井関数の区間和。負の係数・分母を正規化し、ユークリッド法でまとめます。'],
+ ['変数底の等比モーメント','実装済み','多項式で重み付けした等比和。底が0や1（またはmodで1）でも割り算せず、区間を二分累乗します。'],
+ ['間引き Fibonacci／Lucas','実装済み','非負固定ストライドと多項式重みから、証明済みの有理型母関数を構成。大きい第N項はBostan–Moriなど。'],
+ ['カタラン数の部分畳み込み','実装済み','望遠鏡和で、共有前処理 O(max n) の後は各クエリ O(1)。入力は 0 ≤ m ≤ n < 2²¹。'],
+ ['商のモーメント・約数関数の和','実装済み','一定の商を持つ区間をまとめ、約数個数・約数和の総和では双曲線法を使います。'],
+ ['配列の多項式モーメント','実装済み','添字と配列値に多項式で重みを付けた区間和。短い区間は直接、広い区間は累積モーメント。'],
  ["添字変換・和の順序交換","実装済み","添字の移動・反転、独立矩形と対応する三角形領域。"],
  ["重み付き二項和・有限差分","実装済み","多項式重みを落下階乗で展開。交代二項和の有限台母関数。"],
  ["多項式×等比数列の母関数","実装済み","Euler作用素から有理型母関数を構成し、高速C++へ接続。"],
  ["超幾何項の多項式原始差分","限定対応","数値係数、階乗と定数底の累乗。次数12以下の多項式証明書を探索。一般のGosper法ではありません。"],
  ["複数素数によるP-recursive探索","実装済み","最大512未知係数。CRTと有理数復元後に厳密検算。有限値だけの一致は未証明。"],
  ["漸化式→母関数の微分方程式","実装済み","初期項の補正を含めて形式的に変換。方程式の一般的な解法は未実装。"],
+ ['床関数・剰余の重み付き和','実装済み','商が一定の区間をまとめる。約数個数・約数和の累積には双曲線法。'],
  ["gcdの矩形和→φの商和","実装済み","正の領域をφの重み付き商和へ変換。0を含む軸も補正。"],
  ['多変数多項式・Faulhaber','実装済み','複数の有限和を厳密に消去。固定パラメータも代入可能。'],
  ['Horner法','実装済み','多項式の単項・全項評価。'],['NTT畳み込み','実装済み','通常畳み込み、二項畳み込み、二項変換。'],['FPS inverse / log / exp','実装済み','ベル数・ベルヌーイ数・Euler数・分割数。'],['FPS Newton法','実装済み','非特異な2次代数的母関数。推測は未証明と表示。'],['Berlekamp–Massey','実装済み','有限列から定数係数候補を推定し厳密検算。'],['Bostan–Mori','実装済み','有理型母関数の第N項。'],['P-recursive行列BSGS','実装済み','4階以下の単項計算。'],['多点評価・部分積木','実装済み','多項式行列BSGSの内部で使用。'],['分母の一括反転','実装済み','漸化式による列の生成。'],['累積和・累積積','実装済み','静的区間クエリ。積のゼロも処理。'],['多次元累積和','実装済み','複数の独立な上限を持つ矩形和。'],['変数分離','実装済み','二重和を独立した一次元列へ変換。'],['Mo’s algorithm','実装済み','二項係数の部分和、min重みの二重和、配列のdistinct。'],['オフライン整列＋Fenwick','実装済み','右端順に処理するdistinct。'],['座標圧縮','実装済み','負数・大きい値を含む配列のdistinct。'],['Fenwick tree','実装済み','区間和。生成クラスは点加算APIを持つ。'],['Segment tree','実装済み','和・積・min・max・gcd。生成クラスは点代入APIを持つ。'],['Sparse table','実装済み','静的なmin・max・gcd。'],['商の区間分割','実装済み','floor(n/k)floor(m/k)とφ・μの重み。'],['線形篩・Möbius反転の形','実装済み','φとμの重み付き商和、互いに素な組数など。'],['Euclidean floor_sum','実装済み','線形分子の床関数和。'],['DPの行共有・ローリング配列','実装済み','スターリング数・Eulerian数の複数クエリ。'],['スターリング第二種の行NTT','実装済み','同じnをまとめて全kを畳み込みで取得。'],
