@@ -359,11 +359,15 @@ function parse(source,variables=['n']){
    if(t.kind!=='number')fail(t.pos,'剰余条件の '+label+' は整数リテラルです');
    return number(take().v,t.pos);
   }
-  const r=literal('R');let m;
-  if(peek().v==='pmodTag'){
-   take();eat('{','法は \\pmod{M} の形式で指定してください');m=literal('M');eat('}');
+  const r=literal('R'),mark=peek();let m;
+  // \mod is still the infix remainder everywhere except this fixed
+  // congruence suffix. Keep the same literal validation for both spellings.
+  if(mark.v==='pmodTag'||mark.v==='%'&&s.startsWith('\\mod',mark.pos)){
+   take();
+   const grouped=peek().v==='{';if(grouped)take();
+   m=literal('M');if(grouped)eat('}');
   }else{
-   eat('(','R は整数リテラルで、その直後に (mod M) または \\pmod{M} を指定してください');
+   eat('(','R は整数リテラルで、その直後に (mod M)、\\pmod{M} または \\mod M を指定してください');
    eat('mod','法は (mod M) の形式で指定してください');
    m=literal('M');eat(')');
   }
