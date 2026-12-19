@@ -56,7 +56,7 @@ function match(ast){
  return {id:ID,n,m,r,coeff,proven:true,name:'重み付き Vandermonde 畳み込み',
   derivation:'P(k)=Σ cⱼ(k)ⱼ と展開し、(k)ⱼ C(n,k)=(n)ⱼ C(n−j,k−j) の後に Vandermonde を適用します。',
   definition:'Σ P(k)C(n,k)C(m,r−k) = Σ cⱼ(n)ⱼ C(n+m−j,r−j)。下側添字が範囲外の項は 0。',
-  cost:'次数 d≤8。階乗表を使う行は前処理 O(U)、各クエリ O(d)。表を使わない行は Lucas の各桁の短い辺を積で計算します。',
+  cost:'次数 d≤8。階乗表を使う行は前処理 O(U)、各クエリ O(d)。表を使わない行は Lucas の各桁の短い辺を積で計算し、長い積を求めた後は分母が非零の範囲で隣接項の比を使います。',
   condition:'n,m,r は非負整数（各10¹²以下）。全ての非零項を含む区間のみ。階乗表 U<2²¹。表外の積は1呼び出し合計400万項まで。画面は二項係数の短い辺1024以下、結果4万bitまで。'};
 }
 function evalAt(p,env){
@@ -96,6 +96,36 @@ mint vdm_sparse_choose(long long n,long long k,long long& left){
  }
  return numerator/denominator;
 }
+constexpr int VDM_REUSE_FLOOR=32;
+struct VdmSparseChain {
+ int previous=-1;
+ bool reuse=false;
+ mint value=0;
+ mint choose(long long n,long long k,int j,long long& left){
+  const int gap=j-previous;
+  // n C(n-1,k-1)=k C(n,k), valid as a ratio only across nonzero
+  // denominators. At a Lucas digit boundary restart with the sparse product.
+  if(previous>=0 && n%MOD+gap<MOD){
+   previous=j;
+   if(!value.v||(k+gap)%MOD<gap)return value=0;
+   if(reuse){
+    if(gap>left)throw runtime_error("weighted Vandermonde: sparse product exceeds 4000000 terms");
+    left-=gap;
+    mint num=1,den=1;
+    for(int h=1;h<=gap;++h){num*=mint(k+h);den*=mint(n+h);}
+    return value=value*num/den;
+   }
+  }
+  previous=j;
+  const long long before=left;
+  value=vdm_sparse_choose(n,k,left);
+  // At most eight shifts remain. With a nonzero result in this digit
+  // block, a later short side falls by at most eight, so reuse can't
+  // charge more terms than the independent product it replaces.
+  reuse=before-left>=VDM_REUSE_FLOOR;
+  return value;
+ }
+};
 `;
 function cpp(p,{integer,bindings,lit}){
  const co=p.coeff.map(lit);
@@ -105,7 +135,23 @@ function cpp(p,{integer,bindings,lit}){
  let body='const mint coeff[]={'+co.map(c=>'mint('+c+')').join(',')+'};constexpr int D='+co.length+';long long small_max=0,sparse_work=0,remaining=4000000;'+
   'for(auto q:qs){'+bindings+coords+'if(S>U||U>=(1LL<<21))continue;small_max=max(small_max,U);if(sparse_work<(1LL<<21))for(int j=0;j<D&&j<=N&&j<=S;++j)if(coeff[j].v)sparse_work+=vdm_cost(U-j,S-j);}\n'+
   'Comb comb;const bool dense=small_max>0 && sparse_work>=max(1LL,small_max/3);if(dense)comb.ensure(small_max);\n'+
-  'for(auto q:qs){'+bindings+coords+'if(S>U)continue;mint ans=0,fall=1;for(int j=0;j<D&&j<=N&&j<=S&&fall.v;++j){if(coeff[j].v){mint choose=(dense&&U<=small_max)?comb.choose(U-j,S-j):vdm_sparse_choose(U-j,S-j,remaining);ans+=coeff[j]*fall*choose;}fall*=mint(N-j);}answer[q.id]=ans;}';
+  'for(auto q:qs){'+bindings+coords+'if(S>U)continue;'+String.raw`
+const auto emit=[&](const auto& choose){
+ mint ans=0,fall=1;
+ for(int j=0;j<D&&j<=N&&j<=S&&fall.v;++j){
+  if(coeff[j].v)ans+=coeff[j]*fall*choose(U-j,S-j,j);
+  fall*=mint(N-j);
+ }
+ answer[q.id]=ans;
+};
+if(dense&&U<=small_max)emit([&](long long n,long long k,int){return comb.choose(n,k);});
+// The sum of digit short sides never exceeds the integer short side.
+else if(min(S,U-S)<VDM_REUSE_FLOOR)emit([&](long long n,long long k,int){return vdm_sparse_choose(n,k,remaining);});
+else{
+ VdmSparseChain chain;
+ emit([&](long long n,long long k,int j){return chain.choose(n,k,j,remaining);});
+}
+`+'}';
  return {defs,body};
 }
 const api={ID,match,evalAt,cpp};root.SigmaVandermonde=api;if(typeof module!=='undefined')module.exports=api;

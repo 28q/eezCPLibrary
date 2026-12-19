@@ -198,6 +198,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
  const triangular=Tri?.match(ast);if(triangular)choices.unshift(triangular);
  const floorMoments=FM?.match(ast);if(floorMoments)choices.unshift(floorMoments);
+ const halfPlane=FM?.clippedHalfPlane?.match(ast);if(halfPlane)choices.unshift(halfPlane);
  const rectangle=RD?.match(ast);if(rectangle)choices.unshift(rectangle);
  const periodicProduct=PP?.match(ast);if(periodicProduct)choices.unshift(periodicProduct);
  const powerProduct=POWP?.match(ast);if(powerProduct)choices.unshift(powerProduct);
@@ -297,6 +298,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const halfPlane=FM?.clippedHalfPlane,clip=choices.find(p=>p.id===halfPlane?.ID);
+ if(clip)return env=>halfPlane.evalAt(clip,env);
  const fixedPoints=BW?.fixedPoints,fixed=choices.find(p=>p.id===fixedPoints?.ID);
  if(fixed)return env=>fixedPoints.evalAt(fixed,env);
  const desc=choices.find(p=>p.id===Eulerian?.ID);
@@ -319,6 +322,7 @@ function exactQueryTree(choices,data){
   'nested-affine-clip':N?.evaluate,
   'triangular-geometric':Tri?.evaluate,
   'affine-floor-moments':FM?.evaluate,
+  'clipped-half-plane-lattice':halfPlane?.evalAt,
   'rectangle-difference-kernel':RD?.evaluate,
   'power-polynomial-product':POWP?.evaluate,
   'weighted-vandermonde':VDM?.evalAt,
@@ -342,6 +346,7 @@ const catalog=[
  ['範囲付きの総和の数え上げ','実装済み','要素の範囲がそろった整数列を包除原理または係数漸化式で数えます。'],
  ['サイズの剰余を指定した二項和','実装済み','部分集合サイズの剰余を指定し、重み付きで数えます。多項式の剰余で長い和を畳み込みます。'],
  ['床・天井関数の混合モーメント','実装済み','添字と床・天井の多項式重みを高さ別に足し、分母をユークリッド法と同じ回数で縮めます。'],
+ ['長方形と有理一次不等式の格子点数','実装済み','列を空・途中・全高に分け、途中だけで床和を計算します。'],
  ['折れ線の上下限で切った格子点','実装済み','上下限を最小・最大の包絡に展開し、列ごとの点数と重みを合計します。'],
  ['区間どうしの二重和・重なり','実装済み','位置の差が同じ組をまとめ、重なりの長さや距離を両区間の幅に依存せず足します。'],
  ['周期付きの区間積','実装済み','周期の積と余った先頭部分の積に分けて二分累乗。0を含む周期や負の添字にも対応。'],

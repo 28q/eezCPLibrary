@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma21';
+const BUILD='20261220-sigma22';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -352,7 +352,27 @@ $('parameters').addEventListener('input',()=>{invalidate();preview();if(result){
 $('query-variables').addEventListener('input',()=>{invalidate();preview();});for(const id of ['query-points','query-array'])$(id).addEventListener('input',invalidate);
 $('query-download').addEventListener('click',()=>download($('query-code').textContent,'sigma-queries.cpp','text/x-c++src'));
 $('query-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('query-code').textContent);toast('C++コードをコピーしました')}catch{toast('.cppを保存してください')}});
-$('query-csv').addEventListener('click',()=>{if(result&&result.mode==='queries')download(result.variables.join(',')+',value\r\n'+result.values.map(x=>[...x.coords,x.value===null?'':x.value].join(',')).join('\r\n'),'sigma-queries.csv','text/csv;charset=utf-8')});
+function queryPreviewCSV(result){
+ const header=[...result.variables,'value'];
+ const missing=result.values.some(row=>row.value===null);
+ // Successful exports retain the original columns and bytes. Partial exports
+ // carry the same per-row diagnostic as the exact preview, not a modular guess.
+ if(missing){
+  let key='preview_error';while(header.includes(key))key+='_';
+  header.push(key);
+ }
+ const cells=row=>row.map(value=>{
+  const text=String(value);
+  return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;
+ }).join(',');
+ const rows=result.values.map(row=>{
+  const values=[...row.coords,row.value===null?'':String(row.value)];
+  if(missing)values.push(row.value===null?(row.error||''):'');
+  return values;
+ });
+ return [header,...rows].map(cells).join('\r\n');
+}
+$('query-csv').addEventListener('click',()=>{if(result&&result.mode==='queries')download(queryPreviewCSV(result),'sigma-queries.csv','text/csv;charset=utf-8')});
 $('query-examples').innerHTML=queryExamples.map(([label],i)=>'<button class="secondary" data-query-example="'+i+'">'+label+'</button>').join('');
 $('query-examples').addEventListener('click',event=>{const button=event.target.closest('[data-query-example]');if(!button)return;globalThis.SigmaFlow?.setChoice('queries');const i=Number(button.dataset.queryExample);$('expression').value=queryExamples[i][1];$('parameters').value='';$('query-variables').value='';$('query-points').value=i===10?'0 0 1 0\n3 2 2 4\n5 3 3 5':i===11?'0 0 0\n2 3 4\n4 2 3':i===9?'0 0\n2 2\n2 5\n5 2':i>=6?'0 0\n0 3\n2 7\n4 9':i===4?'0 1\n3 2\n5 3\n8 5':'0 0\n3 2\n5 3\n8 5';preview();run();});
 $('algorithm-catalog').innerHTML=SigmaQueries.catalog.map(([name,status,description])=>'<article class="card catalog-item"><div><h3>'+escapeHTML(name)+'</h3><span class="badge '+(status==='実装済み'?'green':'')+'">'+status+'</span></div><p>'+escapeHTML(description)+'</p></article>').join('');
@@ -372,6 +392,7 @@ const mathExamples=[
  ["二項係数の重み付き部分和", "sum((k^2+1)*binomial(n,k)*2^k,k,l,r)", "queries", "n l r\n5 1 3\n6 0 2\n4 2 6"],
  ["三角形の二重等比和", "sum(sum(a^j*b^i,j,0,i),i,0,n)", "queries", "n a b\n3 2 4\n1000000000000 1 1"],
  ["床・天井関数の混合モーメント", "sum((k+1)*floor((a*k+b)/d)^2,k,l,r)", "queries", "a b d l r\n2 1 3 0 4\n1 0 1 0 1000000000000"],
+ ["長方形と斜めの境界の格子点","sum(sum(1,j,-d,min(u,floor((b*i+c)/a))),i,-l,r)","queries","a b c d l r u\n3 4 2 2 4 5 7\n2 1 0 0 0 10 10"],
  ["長方形内のマンハッタン距離付き格子点","sum(sum(1,j,max(-d,b-r+abs(i-a)),min(u,b+r-abs(i-a))),i,-l,h)","queries","a b d h l r u\n2 1 3 6 4 5 7\n0 0 10 10 10 5 10"],
  ["区間どうしの二重和・重なり", "sum(sum(max(0,min(i+a,j+b)-max(i,j)+1)^2,j,0,m),i,0,n)", "queries", "n m a b\n3 4 2 3\n1000000000000 1000000000000 0 0"],
  ["周期付きの区間積", "prod((a-3*mod(k,2))^2/2,k,l,r)", "queries", "a l r\n2 1 3\n2 0 1000000000000\n0 0 1000000000000"],
