@@ -10,6 +10,13 @@ data:
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/ImplicitSystem.hpp
+    title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
+      \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
+  - icon: ':warning:'
+    path: tests/daily_fps_system.cpp
+    title: tests/daily_fps_system.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
   _extendedVerifiedWith: []
@@ -239,6 +246,8 @@ data:
   isVerificationFile: false
   path: daily/fps/OnlineSeries.hpp
   requiredBy:
+  - daily/fps/ImplicitSystem.hpp
+  - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS

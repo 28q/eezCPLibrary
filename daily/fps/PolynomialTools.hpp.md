@@ -623,10 +623,10 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialTools.hpp
   requiredBy:
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_rational_queries.cpp
   - daily/fps/RationalQueries.hpp
   - daily/fps/PartialFractions.hpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_rational_queries.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

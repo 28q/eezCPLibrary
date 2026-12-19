@@ -35,6 +35,10 @@ data:
     title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
       \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':warning:'
+    path: daily/fps/ImplicitSystem.hpp
+    title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
+      \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
+  - icon: ':warning:'
     path: daily/fps/MatrixSeries.hpp
     title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
       \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
@@ -61,11 +65,18 @@ data:
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
       Lagrange \u53CD\u8EE2"
   - icon: ':warning:'
+    path: daily/fps/SeriesJet.hpp
+    title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u524D\u9032\u30E2\u30FC\u30C9\
+      \u81EA\u52D5\u5FAE\u5206\u30FB\u65B9\u5411\u5FAE\u5206"
+  - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
   - icon: ':warning:'
     path: tests/daily_fps_matrix.cpp
     title: tests/daily_fps_matrix.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_system.cpp
+    title: tests/daily_fps_system.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -638,18 +649,21 @@ data:
   isVerificationFile: false
   path: daily/fps/FPS.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_rational_queries.cpp
-  - tests/daily_fps_matrix.cpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/PolynomialTools.hpp
+  - daily/fps/SeriesJet.hpp
   - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/CountingSeries.hpp
+  - tests/daily_fps_system.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_rational_queries.cpp
   timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

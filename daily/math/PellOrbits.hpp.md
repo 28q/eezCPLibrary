@@ -129,8 +129,8 @@ data:
   isVerificationFile: false
   path: daily/math/PellOrbits.hpp
   requiredBy:
-  - tests/pell_orbits.cpp
   - verify/custom/pell_orbits.cpp
+  - tests/pell_orbits.cpp
   timestamp: '2026-12-16 04:37:04+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

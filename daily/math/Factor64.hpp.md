@@ -19,6 +19,10 @@ data:
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
   - icon: ':warning:'
+    path: daily/fps/ImplicitSystem.hpp
+    title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
+      \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
+  - icon: ':warning:'
     path: daily/fps/MatrixSeries.hpp
     title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
       \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
@@ -44,6 +48,10 @@ data:
     path: daily/fps/SeriesComposition.hpp
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
       Lagrange \u53CD\u8EE2"
+  - icon: ':warning:'
+    path: daily/fps/SeriesJet.hpp
+    title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u524D\u9032\u30E2\u30FC\u30C9\
+      \u81EA\u52D5\u5FAE\u5206\u30FB\u65B9\u5411\u5FAE\u5206"
   - icon: ':warning:'
     path: daily/math/BinomialValuationHistogram.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
@@ -90,6 +98,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_matrix.cpp
     title: tests/daily_fps_matrix.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_system.cpp
+    title: tests/daily_fps_system.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -277,58 +288,61 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
-  - tests/divisor_convolution.cpp
-  - tests/sum_two_squares.cpp
-  - tests/factor64.cpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/math/BinomialValuationHistogram.hpp
+  - daily/math/ModularPowerOrbit.hpp
+  - daily/math/PowerTower.hpp
+  - daily/math/ModularSquareRoots.hpp
+  - daily/math/SumTwoSquares.hpp
+  - daily/math/PrimeFactorialIndex.hpp
+  - daily/math/PrimeKthRootCosets.hpp
+  - daily/math/CompositeBinomial.hpp
+  - daily/math/PerfectPowerPairs.hpp
+  - daily/convolution/DivisorConvolution.hpp
+  - tests/daily_formal_and_tensor.cpp
   - tests/daily_exact_math.cpp
+  - tests/daily_fps_system.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/prime_kth_root_cosets.cpp
+  - tests/sum_two_squares.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/divisor_convolution.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
+  - tests/modular_square_roots.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/composite_binomial.cpp
-  - tests/daily_fps_advanced.cpp
   - tests/daily_rank_carry_and_convex.cpp
-  - tests/modular_square_roots.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
-  - tests/prime_kth_root_cosets.cpp
   - tests/daily_rational_queries.cpp
-  - tests/daily_formal_and_tensor.cpp
+  - tests/factor64.cpp
   - tests/modular_power_orbit.cpp
-  - tests/daily_interval_counts_and_lattice.cpp
-  - tests/daily_fps_matrix.cpp
-  - daily/math/ModularPowerOrbit.hpp
-  - daily/math/PerfectPowerPairs.hpp
-  - daily/math/BinomialValuationHistogram.hpp
-  - daily/math/SumTwoSquares.hpp
-  - daily/math/CompositeBinomial.hpp
-  - daily/math/PowerTower.hpp
-  - daily/math/PrimeKthRootCosets.hpp
-  - daily/math/PrimeFactorialIndex.hpp
-  - daily/math/ModularSquareRoots.hpp
-  - daily/convolution/DivisorConvolution.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-16 01:10:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
   - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
   - verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
-  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
-  - verify/verify-yosupo-math/binomial_coefficient.test.cpp
-  - verify/verify-yosupo-math/kth_root_mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
+  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
+  - verify/verify-yosupo-math/kth_root_mod.test.cpp
+  - verify/verify-yosupo-math/binomial_coefficient.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
+  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
