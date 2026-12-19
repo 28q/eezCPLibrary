@@ -40,7 +40,7 @@ for(const [text,pos,hint,span] of [
  ['\\lvert n\\right|',8,/閉じ記号/,'\\right'],
  ['\\left|n\\rvert',7,/閉じ記号/,'\\rvert'],
  ['\\rvert n',0,/必要/,'\\rvert'],
- ['\\bigl|n\\bigr|',0,/区切り/,'\\bigl'],
+ ['\\big|n|',0,/向き/,'\\big|'],
  ['n \\mid 3',2,/未対応/,'\\mid'],
  ['\\[\\left| ｘ \\right|\\]',9,/未定義の変数/,'ｘ'],
 ]){

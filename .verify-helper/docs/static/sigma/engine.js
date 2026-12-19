@@ -177,7 +177,7 @@ function parse(source,variables=['n']){
  const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
- const sizedDelimiter=/\s*(\(|\)|\[|\]|\/(?!\/)|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
+ const sizedDelimiter=/\s*(\(|\)|\[|\]|\/(?!\/)|\|(?!\|)|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
  // A named TeX operator contains one catalogue name, not a TeX expression.
  // Optional escaped underscores are interpreted only inside these braces.
  const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
@@ -227,6 +227,14 @@ function parse(source,variables=['n']){
     sizedDelimiter.lastIndex=i;const delim=sizedDelimiter.exec(s)?.[1];
     if(delim==='/'&&/[lr]$/.test(cmd))
      fail(pos,'除算記号 / のサイズ変更は l・r のない \\big・\\Big・\\bigg・\\Bigg を指定してください');
+    if(delim==='|'){
+     // Directed bars form an unambiguous pair; keep bare '|' and mixed
+     // sizing families out of the grammar instead of inferring a side.
+     const side=cmd.at(-1);
+     if(side!=='l'&&side!=='r')fail(pos,'絶対値のサイズ変更は \\bigl| と \\bigr| のように向きを指定してください');
+     tokens.push({v:side==='l'?'absSizedOpen':'absSizedClose',kind:'sym',pos,size:raw.slice(0,-1)});
+     i=sizedDelimiter.lastIndex;continue;
+    }
     const opens=delim&&/^(?:[(\[⌊⌈]|\\l)/.test(delim);
     if(!delim||(cmd.endsWith('l')&&!opens)||(cmd.endsWith('r')&&opens))
      fail(pos,raw+' は対応する向きの括弧、床・天井の区切りの直前に指定してください');
@@ -274,7 +282,7 @@ function parse(source,variables=['n']){
  const callAt=(name,args,pos)=>node({type:'call',name,args},pos);
  const variable=t=>{if(t.kind!=='id'||t.v==='_')fail(t.pos,'添字変数を指定してください');return node({type:'var',name:t.v},t.pos)};
  const number=(v,pos)=>{const [whole,dec='']=v.split('.');return node({type:'num',value:new Q((whole||'0')+dec,10n**BigInt(dec.length))},pos)};
- const close={'(':')','[':']','{':'}','\\{':'\\}','\\left\\{':'\\right\\}'},starts=t=>t.kind==='number'||t.kind==='id'||t.kind==='texFunction'||t.kind==='texExtremum'||['(','{','floorOpen','ceilOpen','frac2','binom2','absOpen','absLeft'].includes(t.v);
+ const close={'(':')','[':']','{':'}','\\{':'\\}','\\left\\{':'\\right\\}'},starts=t=>t.kind==='number'||t.kind==='id'||t.kind==='texFunction'||t.kind==='texExtremum'||['(','{','floorOpen','ceilOpen','frac2','binom2','absOpen','absLeft','absSizedOpen'].includes(t.v);
  // Raw bars denote absolute value only at an operand start. Do not infer
  // multiplication around them (a|b|c can mean a divisibility chain).
  const bareBarEnds=new WeakSet();let inBareAbs=false;
@@ -375,8 +383,8 @@ function parse(source,variables=['n']){
   let nested=0;
   for(let j=i;j<tokens.length;j++){
    const z=tokens[j];
-   if(Object.hasOwn(close,z.v)||['floorOpen','ceilOpen','absOpen','absLeft'].includes(z.v))nested++;
-   else if([')',']','}','\\}','\\right\\}','floorClose','ceilClose','absClose','absRight'].includes(z.v)){if(!nested)break;nested--;}
+   if(Object.hasOwn(close,z.v)||['floorOpen','ceilOpen','absOpen','absLeft','absSizedOpen'].includes(z.v))nested++;
+   else if([')',']','}','\\}','\\right\\}','floorClose','ceilClose','absClose','absRight','absSizedClose'].includes(z.v)){if(!nested)break;nested--;}
    else if(!nested&&z.v==='for'&&tokens[j+1]?.kind==='id'&&tokens[j+2]?.v==='in'&&
            tokens[j+3]?.v==='range'&&tokens[j+4]?.v==='(')forClauses.add(z);
   }
@@ -527,13 +535,16 @@ function parse(source,variables=['n']){
   else if(t.kind==='number'){take();x=number(t.v,t.pos)}
   else if(t.v==='floorOpen'||t.v==='ceilOpen'){
    take();const floor=t.v==='floorOpen';x=callAt(floor?'floor':'ceil',[expr()],t.pos);eat(floor?'floorClose':'ceilClose',floor?'床括弧を閉じてください（⌋）':'天井括弧を閉じてください（⌉）')
-  }else if(t.v==='|'||t.v==='absOpen'||t.v==='absLeft'){
-   take();const bare=t.v==='|',end=bare?'|':t.v==='absOpen'?'absClose':'absRight';
+  }else if(t.v==='|'||t.v==='absOpen'||t.v==='absLeft'||t.v==='absSizedOpen'){
+   take();const bare=t.v==='|',sized=t.v==='absSizedOpen';
+   const end=bare?'|':sized?'absSizedClose':t.v==='absOpen'?'absClose':'absRight';
    if(bare&&inBareAbs)fail(t.pos,'縦線の絶対値を入れ子にする場合は内側を abs(式) で指定してください');
    if(bare)inBareAbs=true;
    const val=expr();
    if(bare)inBareAbs=false;
-   const right=eat(end,'絶対値の閉じ記号 '+(bare?'|':t.v==='absOpen'?'\\rvert':'\\right|')+' が必要です');
+   const hint='絶対値の閉じ記号 '+(bare?'|':sized?t.size+'r|':t.v==='absOpen'?'\\rvert':'\\right|')+' が必要です';
+   if(sized&&peek().v===end&&peek().size!==t.size)fail(peek().pos,hint);
+   const right=eat(end,hint);
    if(bare)bareBarEnds.add(right);
    x=callAt('abs',[val],t.pos);
   }else if(t.kind==='sym'&&(t.v==='frac2'||t.v==='binom2')){

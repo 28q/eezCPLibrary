@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma32';
+const BUILD='20261220-sigma33';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -138,22 +138,36 @@ function cancelWorker(){
  workerJob=null;
  previous?.cancel();
 }
-function setCalculating(active,restoreFocus=false){
- const wasOnCancel=document.activeElement===$('cancel-calculation');
+let calculationOrigin=null, calculationFocusMoved=false;
+document.addEventListener('focusin',event=>{
+ if(calculationOrigin&&event.target!==calculationOrigin&&event.target!==$('cancel-calculation'))calculationFocusMoved=true;
+});
+function setCalculating(active,{origin=null,finish=false,cancel=false}={}){
+ const focused=document.activeElement, wasOnCancel=focused===$('cancel-calculation');
+ if(active){calculationOrigin=origin;calculationFocusMoved=false;}
  $('busy').hidden=!active;
  for(const id of ['calculate','sample-calculate','sigma-run-values']){
   const button=$(id);
   if(button)button.disabled=active;
  }
- if(!active&&(restoreFocus||wasOnCancel)){
-  $($('input-mode').value==='samples'?'sample-calculate':'calculate').focus();
+ if(!active){
+  const previous=calculationOrigin, moved=calculationFocusMoved;
+  calculationOrigin=null;
+  // A disabled Run button can drop focus to the body. Restore only that
+  // transient loss, or an explicit use of the now-disappearing Cancel button.
+  if(cancel||wasOnCancel||finish&&!moved&&previous&&focused===document.body){
+   const mode=$('input-mode').value;
+   const target=previous?.getClientRects().length?previous:
+    mode==='samples'?$('sample-calculate'):mode==='queries'&&!$('sigma-run-values').hidden?$('sigma-run-values'):$('calculate');
+   target.focus();
+  }
  }
 }
 $('cancel-calculation').addEventListener('click',()=>{
  if($('busy').hidden)return;
  job++;
  cancelWorker();
- setCalculating(false,true);
+ setCalculating(false,{cancel:true});
  toast('計算を中断しました。入力は変更していません。');
 });
 function runWorker(source,options){
@@ -161,13 +175,13 @@ function runWorker(source,options){
  workerJob=active;
  return active.promise.finally(()=>{if(workerJob===active)workerJob=null;});
 }
-async function run(){
+async function run(event){
  if($('input-mode').value!=='samples'&&editorDiagnostic.hasCurrent()){
   // A free query coordinate can look invalid before the workflow switches
   // modes. Block only syntax errors confirmed with unrestricted free names.
   try{E.parse($('expression').value,null);}catch(e){if(editorDiagnostic.show(e)){invalidate();$('error').hidden=true;editorDiagnostic.focus();return;}}
  }
- if(globalThis.SigmaFlow&&!SigmaFlow.beforeRun())return;let id=++job,source=$('expression').value,options={mode:$('input-mode').value,samples:$('sample-data').value,...sampleDataOptions(),sampleStart:Number($('sample-start').value),variables:$('query-variables').value,parameters:$('parameters').value,queries:globalThis.SigmaFlow?.normalizedQueries() ?? $('query-points').value,array:$('query-array').value,start:Number($('start').value),count:Number($('count').value),maxOrder:Number($('max-order').value),maxDegree:Number($('max-degree').value),maxUnknowns:Number($('max-unknowns').value),maxAttempts:Number($('max-attempts').value),exactSearch:$('exact-search').checked},time=performance.now();cancelWorker();$('error').hidden=true;setCalculating(true);
+ if(globalThis.SigmaFlow&&!SigmaFlow.beforeRun())return;let id=++job,source=$('expression').value,options={mode:$('input-mode').value,samples:$('sample-data').value,...sampleDataOptions(),sampleStart:Number($('sample-start').value),variables:$('query-variables').value,parameters:$('parameters').value,queries:globalThis.SigmaFlow?.normalizedQueries() ?? $('query-points').value,array:$('query-array').value,start:Number($('start').value),count:Number($('count').value),maxOrder:Number($('max-order').value),maxDegree:Number($('max-degree').value),maxUnknowns:Number($('max-unknowns').value),maxAttempts:Number($('max-attempts').value),exactSearch:$('exact-search').checked},time=performance.now();cancelWorker();$('error').hidden=true;setCalculating(true,{origin:event?.currentTarget});
  try{
   let data;
   if(location.protocol==='file:'){
@@ -176,7 +190,7 @@ async function run(){
    data=SigmaQueries.run(source,options);
   }else data=await runWorker(source,options);
   if(id!==job)return;if(!data||(!['queries','samples','samples-nd'].includes(data.mode)&&(!data.simple||!data.structure||!data.search)))throw Error('解析結果に必要な情報がありません。計算用ファイルを一式更新してください。');result=data;if(data.mode==='queries')inspectedQueryArrays.set(data,options.array);render();globalThis.SigmaFlow?.renderResult(data);$('stale').hidden=source===$('expression').value&&options.start===Number($('start').value)&&options.count===Number($('count').value)&&options.maxOrder===Number($('max-order').value)&&options.maxDegree===Number($('max-degree').value);$('query-timing').textContent=Math.round(performance.now()-time)+' ms';$('timing').textContent=(data.count||options.count)+' terms · '+Math.round(performance.now()-time)+' ms';try{localStorage.setItem('sigma-lab-input',source);localStorage.setItem('sigma-lab-state',JSON.stringify({source,mode:options.mode,samples:options.samples,sampleFormat:options.sampleFormat,sampleDimensions:options.sampleDimensions,sampleStart:options.sampleStart,variables:options.variables,parameters:options.parameters,queries:options.queries,array:options.array}))}catch{}}
- catch(e){if(id!==job||e===SigmaWorkerJob.CANCELLED)return;console.error(e);$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('query-results').hidden=true;if(result)$('stale').hidden=false}finally{if(id===job)setCalculating(false)}
+ catch(e){if(id!==job||e===SigmaWorkerJob.CANCELLED)return;console.error(e);$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('query-results').hidden=true;if(result)$('stale').hidden=false}finally{if(id===job)setCalculating(false,{finish:true})}
 }
 function renderSamplePredictions(predictions){
  const host=$('sample-predictions');
@@ -365,7 +379,7 @@ expressionInput.addEventListener('compositionstart',()=>{formulaComposing=true;}
 for(const event of ['compositionend','blur'])expressionInput.addEventListener(event,()=>{formulaComposing=false;});
 expressionInput.addEventListener('keydown',e=>{
  if(e.key!=='Enter'||e.defaultPrevented||formulaComposing||e.isComposing||e.keyCode===229)return;
- if(!e.shiftKey||e.ctrlKey||e.metaKey){e.preventDefault();run();}
+ if(!e.shiftKey||e.ctrlKey||e.metaKey){e.preventDefault();run(e);}
 });
 $('calculate').addEventListener('click',run);$('sample-calculate').addEventListener('click',run);$('function-name').addEventListener('input',renderCode);$('query-function-name').addEventListener('input',renderQueryCode);$('code-mode').addEventListener('change',renderCode);$('function-search').addEventListener('input',dictionary);$('category').addEventListener('change',dictionary);['start','count','max-order','max-degree','max-unknowns','max-attempts','exact-search'].forEach(id=>$(id).addEventListener('change',()=>{invalidate()}));
 $('download-code').addEventListener('click',()=>{if(result)download(generatedCode(),'sigma.cpp','text/x-c++src')});$('download-csv').addEventListener('click',()=>{if(result?.mode==='samples-nd'){

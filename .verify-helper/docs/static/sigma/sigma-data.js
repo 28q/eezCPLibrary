@@ -178,11 +178,20 @@ function decodeImport(bytes){
  return text.replace(/\r\n?/g,'\n');
 }
 function outsideDelimiter(line) {
- let quoted=false,tab=false;
- for(const c of line){
-  if(c==='"')quoted=!quoted;
+ let quoted=false,tab=false,field=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(c==='"'){quoted=!quoted;field=true;}
   else if(!quoted&&c===',')return ',';
-  else if(!quoted&&c==='\t')tab=true;
+  else if(!quoted&&c==='\t'){
+   tab=true;
+   if(!field)continue;
+   let next=i+1;
+   while(line[next]===' '||line[next]==='\t')next++;
+   // A tab can pad a CSV cell, but commas farther into a TSV label
+   // (such as f(x, y, z)) do not change the file delimiter.
+   return line[next]===','?',':'\t';
+  }else if(c!==' ')field=true;
  }
  return tab?'\t':'';
 }
@@ -283,6 +292,8 @@ function guideSamples(result,{format='pairs'}={}){
   details=missing?'この範囲で未入力の添字：'+missing+'件。最初の未入力は n = '+(beforeGap+1)+'。':'この範囲の添字はすべて入力されています。';
   if(fit)return {title,coverage,details,notes:['入力にない添字での一致は保証されません。'],showChecks:false};
   switch(search.sampleReason){
+   case 'stride-holdout-budget':
+    notes.push('検算点まで候補の漸化式を進める計算が上限に達しました。値の不一致を確認したわけではありません。近い添字の実測値で試してください。');break;
    case 'stride-holdout':
     notes.push('この等間隔の部分列を検算した結果、末尾の入力値と一致しませんでした。検算用の行の値を確認してください。');showChecks=true;break;
    case 'piecewise-holdout':

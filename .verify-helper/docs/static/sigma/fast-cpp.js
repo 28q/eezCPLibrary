@@ -35,8 +35,23 @@ void prefix_limit(int N){if(N<0||N>(1<<21)-1)throw runtime_error("prefix require
 ntt:{deps:['mod'],code:String.raw`void ntt(Poly& a,bool inverse){
  int n=int(a.size());if(n==0||(n&(n-1))||n>(1<<23))throw runtime_error("NTT length exceeds 2^23");
  for(int i=1,j=0;i<n;i++){int bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j)swap(a[i],a[j]);}
- for(int len=2;len<=n;len<<=1){mint root=mint(3).pow((MOD-1)/len);if(inverse)root=root.inv();for(int i=0;i<n;i+=len){mint w=1;for(int j=0;j<len/2;j++){mint u=a[i+j],v=a[i+j+len/2]*w;a[i+j]=u+v;a[i+j+len/2]=u-v;w*=root;}}}
- if(inverse){mint inv=mint(n).inv();for(auto& x:a)x*=inv;}
+ // The butterfly starts from canonical residues. Sums are below 2*MOD,
+ // differences are above -MOD, and every product fits in uint64_t.
+ for(int len=2;len<=n;len<<=1){
+  mint root=mint(3).pow((MOD-1)/len);if(inverse)root=root.inv();
+  const int half=len/2;
+  for(int i=0;i<n;i+=len){
+   int w=1;
+   for(int j=0;j<half;++j){
+    const int u=a[i+j].v,v=int(uint64_t(a[i+j+half].v)*w%MOD);
+    const int sum=u+v,diff=u-v;
+    a[i+j].v=sum>=MOD?sum-MOD:sum;
+    a[i+j+half].v=diff<0?diff+MOD:diff;
+    w=int(uint64_t(w)*root.v%MOD);
+   }
+  }
+ }
+ if(inverse){const int scale=mint(n).inv().v;for(auto& x:a)x.v=int(uint64_t(x.v)*scale%MOD);}
 }
 Poly mul(Poly a,Poly b){
  if(a.empty()||b.empty())return {};int need=int(a.size()+b.size()-1);

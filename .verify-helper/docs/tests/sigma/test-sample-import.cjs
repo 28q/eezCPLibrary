@@ -27,6 +27,16 @@ const grid='"x","y","z","f(x,y,z)"\n0,0,0,0\n0,0,1,1\n0,1,0,2\n1,0,0,3';
 plan=D.planImport(grid,'points.csv',{format:'table-2',start:0});
 assert(!plan.current.ok);assert.equal(plan.alternative.format,'table-3');assert(plan.alternative.ok);
 assert(plan.text.startsWith('x,y,z,"f(x,y,z)"\n'));
+// In a tab-separated file the output heading may contain unquoted commas.
+for(const [head,sep] of [['x\ty\tz\tf(x, y, z)','\t'],
+ ['x\ty\tz\t"f(x, y, z)"','\t'],['\tx\t ,y,z,"f(x, y, z)"',',']]){
+ const data=['0,0,0,0','0,0,1,1','0,1,0,2','1,0,0,3'].map(r=>r.replaceAll(',',sep));
+ plan=D.planImport([head,...data].join('\n'),'points.txt',{format:'pairs',start:0});
+ assert.equal(plan.current.ok,false);assert.equal(plan.alternative.format,'table-3');
+ assert.deepEqual(plan.alternative.headers,['x','y','z','値']);
+ assert.deepEqual(plan.alternative.rows.at(-1),['1','0','0','3']);
+ assert(plan.text.startsWith('x,y,z,"f(x, y, z)"\n'));
+}
 plan=D.planImport('value\n0\n1\n4\n9\n','column.csv',{format:'pairs',start:17});
 assert(!plan.current.ok);assert.equal(plan.alternative.format,'values');
 assert.deepEqual(plan.alternative.rows,[['17','0'],['18','1'],['19','4'],['20','9']]);

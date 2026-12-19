@@ -69,8 +69,8 @@ function polynomial(terms){
  return env=>rows.reduce((sum,[c,vars])=>
   checkedExact(sum.add(vars.reduce((v,[name,d])=>v.mul(BigInt(env[name])**BigInt(d)),c))),E.q(0));
 }
-// Compile only algebraic composition/projection of leaves with an exact
-// point evaluator. A modular-only leaf cannot be treated as an exact value.
+// Compile algebraic composition, projection, and certified rewrites
+// only when every leaf has an exact point evaluator.
 // Existing direct preview remains the fallback for unsupported trees.
 function build(plan,kernels,depth=0){
  if(!plan||depth>40)return null;
@@ -88,6 +88,15 @@ function build(plan,kernels,depth=0){
   const [x,y]=plan.coordinates;
   return env=>child({n:env[x],m:env[y]});
  }
+ if(plan.kind==='rewrite'){
+  if(!Array.isArray(plan.coordinates)||!Array.isArray(plan.rewriteSteps)||!plan.rewriteSteps.length||
+     plan.rewriteSteps.some(step=>step?.proven!==true))return null;
+  const child=build(plan.child,kernels,depth+1);
+  if(!child)return null;
+  // Rewrites retain coordinate names. Match the generated C++ bridge: an
+  // added dummy coordinate for a constant child is initialized to zero.
+  return env=>child(Object.fromEntries(plan.coordinates.map(name=>[name,Object.hasOwn(env,name)?env[name]:0])));
+ }
  if(plan.id==='polynomial'&&Array.isArray(plan.terms))return polynomial(plan.terms);
  const kernel=Object.hasOwn(kernels,plan.id)?kernels[plan.id]:null;
  if(typeof kernel==='function')return env=>checkedExact(kernel(plan,env));
@@ -96,7 +105,7 @@ function build(plan,kernels,depth=0){
 function compile(choices,kernels){
  for(const plan of choices){
   const directArray=plan.array&&plan.op==='product'&&['product-prefix','expression-prefix'].includes(plan.id);
-  if(!directArray&&plan.id!=='compose'&&plan.id!=='polynomial'&&plan.kind!=='project')continue;
+  if(!directArray&&plan.id!=='compose'&&plan.id!=='polynomial'&&plan.kind!=='project'&&plan.kind!=='rewrite')continue;
   const evaluate=build(plan,kernels);
   if(evaluate)return evaluate;
  }

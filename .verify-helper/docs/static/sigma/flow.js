@@ -236,7 +236,7 @@
     if(wasFocused&&suggestion.hidden)el('sample-data').focus();
   };
   for (const id of ['expression','parameters','query-variables','query-points','query-array']) el(id).addEventListener('input',changed);
-  el('sigma-run-values').onclick=()=>run();
+  el('sigma-run-values').onclick=run;
   function error(message) {
     invalidate();
     el('error').textContent=message; el('error').hidden=false;

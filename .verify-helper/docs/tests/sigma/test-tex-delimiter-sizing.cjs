@@ -24,7 +24,7 @@ for(const [source,where,hint] of [
  ['Σ_{0≤k≤n}{\\Bigl k+1}','\\Bigl',/区切りの直前/],
  ['\\bigl\\rfloor k','\\bigl',/向き/],
  ['\\Bigr[3]','\\Bigr',/向き/],
- ['\\bigl|2|','\\bigl',/区切りの直前/],
+ ['\\bigl|2|','|',/閉じ記号/],
  ['\\bigl\\{2\\}','\\bigl',/区切りの直前/],
  ['\\bigl\\lfloorname x','\\bigl',/区切りの直前/],
  ['\\bigm(1)','\\bigm',/未対応/],
