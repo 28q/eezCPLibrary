@@ -118,6 +118,14 @@ public:
 
     Size size() const { return points_.size(); }
 
+    Poly product() const { return size() ? tree_[1] : Poly{one_}; }
+
+    // sum_i w[i] product_{j!=i} (X - points[j]), including repeated points.
+    Poly weighted_sum(Span w) const {
+        if (w.size() != size()) throw std::invalid_argument("wrong number of weights");
+        return size() ? recover(1, 0, size(), w) : Poly{};
+    }
+
     Poly evaluate(Span coefficients) const {
         Poly out(size(), zero_);
         if (size() <= cutoff) {
