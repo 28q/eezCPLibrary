@@ -88,6 +88,10 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
   (prefix&&valueDomain.firstPole!==null&&valueDomain.firstPole>0n?'\n// The prefix must end before n = '+valueDomain.firstPole+'.':''):'';
  const forecastPole=result.search?.recurrenceForecastPoles?.[fast?'modular':'exact'];
  if(sampleRecurrence&&Number.isSafeInteger(forecastPole))condition+='\n// This recurrence cannot advance through the unembedded term n = '+forecastPole+' (zero leading coefficient).';
+ if(fast&&result.fast?.kind==='algebraic'&&result.gf?.validation){
+  const {train,holdout}=result.gf.validation;
+  condition+='\n// Inferred from '+train+' initial terms; checked all '+holdout+' other observed coefficients independently.';
+ }
  const comment='// C++17 | '+(fast?'modulo 998244353':'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
  const api={symbols:sym,signature,returnType:ret,args,description,comment,directRange,recurrenceRange,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'('+exampleN+');\nstd::cout << answer.str();'};
  let raw=fast?F.generate(result,prefix?'prefix':'nth'):(C.generateCompact||C.generate)(result,mode),bridge='',body='',types='',forward='',main='';

@@ -188,7 +188,7 @@ function parse(source,variables=['n']){
   if(/^\s/.test(raw))continue;
   let v=raw,kind='sym',texAggregateEnd;
   if(raw[0]==='\\'){
-   const cmd=raw.slice(1);if([',',';',':','!',' '].includes(cmd))continue;
+   const cmd=raw.slice(1);if([',',';',':','!',' ','quad'].includes(cmd))continue;
    if(cmd==='displaystyle'){
     // A whole-formula display style prefix, not a scoped TeX declaration.
     // Outer math delimiters have already been masked without changing offsets.
@@ -505,6 +505,9 @@ function parse(source,variables=['n']){
    else if(isAgg&&t===tokens[0]&&hasEnglishRange())x=english(name,t);
    else if(t.v==='a'&&peek().v==='[')x=application('array',t);
    else if((peek().v==='('||peek().v==='[')&&(known.has(name)||peek().v==='['||t.v.length>1))x=application(name,t);
+   // A native TeX aggregate cannot stand for an input coordinate. In
+   // particular, malformed _k or _0 must not become implicit products.
+   else if(t.texAggregateEnd!==undefined)fail(peek().pos,'TeX の和・積の添字は _{k=下限} または _{下限 ≤ k ≤ 上限} で指定してください');
    else x=variable(t);
   }else fail(t.pos,'数・変数・関数または括弧で囲んだ式が必要です');
   while(true){
@@ -669,9 +672,76 @@ function guess(seq,start=0){if(seq.every(x=>x.zero()))return {order:1,degree:0,p
 }
 function polyText(p,variable='n'){let s='';p.forEach((c,k)=>{if(c.zero())return;let positive=c.a>0n,magnitude=c.a<0n?c.neg():c,term=(k&&magnitude.eq(1)?'':magnitude.toString())+(k?variable+(k>1?['','','²','³'][k]||'^'+k:''):'');s+=(s?(positive?' + ':' − '):(positive?'':'−'))+term});return s||'0'}
 function recurrenceText(g){return g.p.map((p,j)=>'['+polyText(p)+'] a(n'+(j?'+'+j:'')+')').join(' + ')+' = 0'}
-function algebraicGF(seq){
- const length=seq.length,train=length-8,powers=[Array.from({length},(_,i)=>q(i===0?1:0)),seq];let squared=Array.from({length},zero);for(let n=0;n<length;n++)for(let k=0;k<=n;k++)squared[n]=squared[n].add(seq[k].mul(seq[n-k]));powers.push(squared);
- for(let dx=1;dx<=2;dx++){let cols=3*(dx+1);if(train<cols+4)continue;let row=n=>powers.flatMap(p=>Array.from({length:dx+1},(_,k)=>n<k?zero():p[n-k]));let c=nullVector(Array.from({length:train},(_,n)=>row(n)),cols);if(!c||c.slice(2*(dx+1)).every(x=>x.zero()))continue;let valid=true;for(let n=train;n<length;n++){let r=row(n).reduce((s,x,i)=>s.add(x.mul(c[i])),zero());if(!r.zero()){valid=false;break}}if(valid){let formula=[];for(let j=0;j<3;j++){let p=c.slice(j*(dx+1),(j+1)*(dx+1));if(p.every(x=>x.zero()))continue;formula.push('('+polyText(p,'x')+')'+(j?' G(x)'+(j===2?'²':''):''))}return {kind:'代数的な通常母関数（推測）',formula:formula.join(' + ')+' = 0',proven:false,algebraic:true,coefficients:Array.from({length:3},(_,j)=>c.slice(j*(dx+1),(j+1)*(dx+1)))}}}return null;
+// The old 128-coefficient search used 120 to fit and eight to check.
+// Keep that fit budget, but never accept a relation that conflicts with
+// later coefficients already evaluated from the expression.
+const algebraicFitCap=120,algebraicSizeLimit=1n<<4096n;
+function extendedAlgebraicCheck(seq,polynomials,train){
+ if(seq.length>768)return {status:'budget'};
+ const deadline=Date.now()+2000;
+ const fits=x=>x>-algebraicSizeLimit&&x<algebraicSizeLimit;
+ let D=1n;
+ for(const x of seq){
+  D=D/gcd(D,x.b)*x.b;
+  if(!fits(D))return {status:'budget'};
+ }
+ const a=seq.map(x=>x.a*(D/x.b));
+ if(a.some(x=>!fits(x))||polynomials.some(p=>p.some(x=>x.b!==1n||!fits(x.a))))return {status:'budget'};
+// F(x,G)=P0+P1 G+P2 G²; replace G by A/D and clear D² exactly.
+// At most 768²/4 pair products, each on integers of at most 4096 bits.
+ const [p0,p1,p2]=polynomials.map(p=>p.map(x=>x.a));
+ const degree=p2.length-1,squared=[];
+ for(let n=train-degree;n<seq.length;n++){
+  if(n%16===0&&Date.now()>deadline)return {status:'budget'};
+  let v=0n;
+  for(let i=0;i*2<n;i++)if(a[i]&&a[n-i])v+=a[i]*a[n-i];
+  v*=2n;
+  if(n%2===0)v+=a[n/2]*a[n/2];
+  squared[n]=v;
+  if(n<train)continue;
+  let residual=(p0[n]??0n)*D*D;
+  for(let j=0;j<=degree;j++)residual+=D*p1[j]*a[n-j]+p2[j]*squared[n-j];
+  if(residual!==0n)return {status:'mismatch',n};
+ }
+ return {status:Date.now()>deadline?'budget':'matched'};
+}
+function algebraicGF(seq,report={}){
+ const length=seq.length,train=Math.min(algebraicFitCap,length-8),squared=[];
+ function square(n){
+  if(squared[n]!==undefined)return squared[n];
+  let s=zero();for(let k=0;k<=n;k++)s=s.add(seq[k].mul(seq[n-k]));
+  return squared[n]=s;
+ }
+ const row=(n,dx)=>Array.from({length:3*(dx+1)},(_,k)=>{
+  const d=n-k%(dx+1);
+  return d<0?zero():k<dx+1?q(d===0?1:0):k<2*(dx+1)?seq[d]:square(d);
+ });
+ let c=null,dx;
+ for(dx=1;dx<=2;dx++){
+  const cols=3*(dx+1);
+  if(train<cols+4)continue;
+  const fit=nullVector(Array.from({length:train},(_,n)=>row(n,dx)),cols);
+  if(fit&&fit.slice(2*(dx+1)).some(x=>!x.zero())){c=fit;break;}
+ }
+ if(!c)return null;
+// Freeze both degree and coefficients before reading any reserved value.
+ const polynomials=Array.from({length:3},(_,j)=>c.slice(j*(dx+1),(j+1)*(dx+1)));
+ let check={status:'matched'};
+ if(length>128)check=extendedAlgebraicCheck(seq,polynomials,train);
+ else for(let n=train;n<length;n++){
+  if(!row(n,dx).reduce((s,x,i)=>s.add(x.mul(c[i])),zero()).zero()){
+   check={status:'mismatch',n};break;
+  }
+ }
+ const validation={train,holdout:length-train};
+ Object.assign(report,validation,check);
+ if(check.status!=='matched')return null;
+ const formula=[];
+ for(let j=0;j<3;j++){
+  const p=polynomials[j];if(p.every(x=>x.zero()))continue;
+  formula.push('('+polyText(p,'x')+')'+(j?' G(x)'+(j===2?'²':''):''));
+ }
+ return {kind:'代数的な通常母関数（推測）',formula:formula.join(' + ')+' = 0',proven:false,algebraic:true,coefficients:polynomials,validation};
 }
 function generating(ast,g,seq){const f=ast?.name==='raney'?raneyModule()?.series(ast):null;if(f)return {kind:'通常母関数',formula:'T(x)^'+f.r+'、T(x)=1+x T(x)^'+f.p,proven:true};const O=compositionModule(),parts=O?.partSet(ast);if(parts)return {kind:'通常母関数',formula:'1 / ('+polyText(O.denominator(parts),'x')+')',proven:true};const T=trinomialModule();if(T?.match(ast))return {kind:'通常母関数',formula:T.formula,proven:true};const w=squareModule()?.match(ast);if(w){const [a,b]=w;return {kind:'通常母関数',formula:'1 / √('+polyText([q(1),q(-2n*(a+b)),q((a-b)**2n)],'x')+')',proven:true};}let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
 // A bound AST supplied internally by the query entry point has already passed

@@ -99,7 +99,10 @@ function previewPoints(text,headers,{limit=6}={}){
   const line=header?header.line+1:1,offset=physical[line-1]?.start??source.length;
   note({line,start:offset,end:offset},'検算点を1行以上入力してください。','empty');
  }
- if(lines.length>MAX_POINTS)note(lines[MAX_POINTS],'検算点は'+MAX_POINTS+'行までです。','count');
+ if(lines.length>MAX_POINTS){
+  const extra=lines[MAX_POINTS];
+  note(extra,'検算点は'+MAX_POINTS+'行までです。','count',{start:extra.start,end:source.length});
+ }
  const shown=Number.isSafeInteger(limit)?Math.min(MAX_POINTS,Math.max(0,limit)):6;
  for(const row of lines.slice(0,MAX_POINTS)){
   const cells=splitCells(row),columns=cells.map(cell=>cell.text);

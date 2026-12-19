@@ -28,8 +28,9 @@ function paddedLog(n) {
   return [padded, Math.max(1, lg)];
 }
 function sampleEvidence(result) {
-  const train = result.search?.train ?? result.g?.train;
-  const holdout = result.search?.holdout ?? result.g?.holdout;
+  const algebraicCheck=result.fast?.kind==='algebraic'?result.gf?.validation:null;
+  const train = algebraicCheck?.train ?? result.search?.train ?? result.g?.train;
+  const holdout = algebraicCheck?.holdout ?? result.search?.holdout ?? result.g?.holdout;
   return [
     Number.isInteger(train) && train > 0 ? '推定用 ' + train + ' 項。' : '',
     Number.isInteger(holdout) && holdout > 0 ? '推定に使わなかった ' + holdout + ' 項で検算。' : '',
@@ -130,11 +131,16 @@ function sequence(result, options, target) {
       '', guessed ? sampleEvidence(result) : (direct ? '' : g.certificate || ''));
   }
   const plan = result.fast;
-  if (!plan) return info('unavailable', NO_CODE);
+  if (!plan) return info('unavailable', NO_CODE,result.algebraicNotice||'');
   if(result.mode==='samples'){
     const F=root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null);
     const fieldIssue=F?.sampleFieldIssue(result);
     if(fieldIssue)return {...info('unavailable','厳密有理数で検算に一致した候補',fieldIssue,'','',sampleEvidence(result)),label:'法のコード生成不可'};
+  }
+  if(plan.kind==='algebraic'){
+    const F=root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null);
+    const fieldIssue=F?.algebraicFieldIssue(result);
+    if(fieldIssue)return {...info('unavailable','推定した代数的母関数',fieldIssue),label:'法のコード生成不可'};
   }
   const guessed = !plan.proven || result.mode === 'samples';
   const prefix = target === 'fast-prefix' || target === 'prefix';

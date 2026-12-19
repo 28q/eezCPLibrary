@@ -246,6 +246,147 @@ for(const auto& q:qs){
 `;
  return {defs,body};
 }
-root.SigmaPowerProduct={match,evaluate,cpp};
+// Translate and cancel whole ranges of the same linear factor, but
+// reject zeros in the original denominator before canceling anything.
+const TP_ID='telescoping-rational-product',TP_SHIFT=64n,TP_FACTORS=4;
+function telescopeForm(a,vars,k=null){
+ if(!intPoly(a))return null;
+ const p=O.multivariate(a,k===null?vars:[...vars,k]);
+ if(!p)return null;
+ const forms=[new Map(),new Map()];
+ for(const {coefficient,powers} of p){
+  if(coefficient.b!==1n||abs(coefficient.a)>LIMIT)return null;
+  const d=k===null?0:(Object.hasOwn(powers,k)?powers[k]:0);
+  const rest=Object.entries(powers).filter(([x])=>x!==k);
+  if(d>1||rest.length>1||(rest.length&&rest[0][1]!==1))return null;
+  if(!coefficient.zero())forms[d].set(rest[0]?.[0]??'',coefficient.a);
+ }
+ return forms;
+}
+function telescopeMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='prod'||ast.args.length!==4)return null;
+ const [body,k,lo,hi]=ast.args;
+ if(k.type!=='var'||body.type!=='bin'||body.op!=='/')return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(x=>Object.hasOwn(Object.prototype,x)||x==='prototype'))return null;
+ const ends=[lo,hi].map(x=>telescopeForm(x,vars)?.[0]);
+ if(ends.some(x=>!x))return null;
+ function factors(x){
+  const all=[],stack=[x];
+  while(stack.length){
+   const a=stack.pop();
+   if(a.type==='bin'&&a.op==='*')stack.push(a.right,a.left);
+   else{
+    const p=telescopeForm(a,vars,k.name);
+    if(!p||all.length>=TP_FACTORS)return null;
+    all.push(p);
+   }
+  }
+  return all;
+ }
+ const upper=factors(body.left),lower=factors(body.right);
+ if(!upper||!lower||upper.length!==lower.length)return null;
+ const get=(m,x)=>m.get(x)??0n;
+ function shift([u,ua],[l,la]){
+  if(ua.size!==la.size||[...la].some(([k,a])=>get(ua,k)!==a))return null;
+  const keys=new Set([...u.keys(),...l.keys(),...la.keys()]);
+  // A constant factor can be canceled with an identical constant only;
+  // on a nonempty product its original denominator still must be nonzero.
+  if(!la.size)return [...keys].every(k=>get(u,k)===get(l,k))?0n:null;
+  const [k,a]=la.entries().next().value,b=get(u,k)-get(l,k);
+  if(b%a)return null;
+  const s=b/a;
+  return abs(s)<=TP_SHIFT&&[...keys].every(k=>get(u,k)-get(l,k)===s*get(la,k))?s:null;
+ }
+ const shifts=lower.map(l=>upper.map(u=>shift(u,l)));
+ let best=null,cost=TP_FACTORS*Number(TP_SHIFT)+1;
+ function assign(j,used,at,total){
+  if(total>=cost)return;
+  if(j===lower.length){best=at;cost=total;return;}
+  for(let i=0;i<upper.length;i++){
+   const s=shifts[j][i];
+   if(s!==null&&!(used&(1<<i)))assign(j+1,used|(1<<i),[...at,s],total+Number(abs(s)));
+  }
+ }
+ assign(0,0,[],0);
+ if(!best||!cost)return null;
+ // Store cloneable plain arrays, not AST factors. A_i and B_i are each affine
+ // in the query inputs. P_i(k) may include an input-dependent slope.
+ const terms=m=>[...m.entries()];
+ const lines=lower.map(([b,a],i)=>({a:terms(a),b:terms(b),s:best[i]}));
+ return {id:TP_ID,ends:ends.map(terms),lines,proven:true,
+  name:'有理式の区間積 → 望遠鏡積と端点の積',
+  cost:'1クエリ O(T+H+Σ min(R−L+1,|sᵢ|)+log MOD) 回の剰余演算。T は入力一次式の評価量、H は一次因子数。幅の全走査はしない。追加メモリ O(H)。',
+  condition:'∏[k=L..R] (∏ Pᵢ(k+sᵢ))/(∏ Pᵢ(k))。各 Pᵢ(k)=Aᵢk+Bᵢ、因子数H≤4、固定整数 |sᵢ|≤64。L,R,Aᵢ,Bᵢ は入力の整数一次式で絶対値≤10¹²。L>R は1。元の分母に整数として0があれば未定義。C++ は既約分母が法998244353の倍数なら未定義。',
+  definition:'添字を一定量ずらした一次式を分子と分母に持つ有限積を求める。',
+  derivation:'元の分母に0がないことを先に確認してから、分子と分母の区間で重なる因子を相殺する。C++ は残った因子の法998244353の因数も数え、約分後に逆元を取る。'};
+}
+class TelescopeOriginalPole extends Error {}
+function telescopeEval(p,env){
+ const value=f=>{
+  const x=f.reduce((v,[name,c])=>v+c*(name?BigInt(env[name]):1n),0n);
+  if(abs(x)>LIMIT)throw Error('端点と一次式係数の絶対値は10¹²以下です');
+  return x;
+ };
+ const [L,R]=p.ends.map(value);
+ if(L>R)return q(1);
+ const lines=p.lines.map(({a,b,s})=>({a:value(a),b:value(b),s}));
+ for(const {a,b} of lines){
+  if(!a?!b:(b%a===0n&&L<=-b/a&&-b/a<=R))throw new TelescopeOriginalPole('元の積の分母が0になります');
+ }
+ let n=1n,d=1n;
+ const width=R-L+1n;
+ for(const {a,b,s} of lines){
+  const count=abs(s)<width?abs(s):width;
+  const num=s>0n?R+s-count+1n:L+s,den=s>0n?L:R-count+1n;
+  for(let j=0n;j<count;++j){
+   n*=a*(num+j)+b;if(!n)return q(0);
+   d*=a*(den+j)+b;
+  }
+ }
+ return new E.Q(n,d);
+}
+function telescopeCpp(p,{field,bindings}){
+ const formula=f=>'checked_signed('+(f.map(([name,c])=>'__int128('+c+'LL)'+(name?'*'+field(name):'')).join('+')||'0')+')';
+ const ls=p.lines.map(({a,b,s})=>'{'+[formula(a),formula(b),String(s)].join(',')+'}').join(',');
+ const body=String.raw`
+for(auto q:qs){${bindings}
+ const long long L=${formula(p.ends[0])},R=${formula(p.ends[1])};
+ if(L>R){answer[q.id]=1;continue;}
+ struct Line{long long a,b,s;};
+ const Line lines[]={${ls}};
+ for(auto [a,b,s]:lines){
+  if(!a?!b:(b%a==0&&L<=-b/a&&-b/a<=R))
+   throw runtime_error("telescoping product: original denominator contains zero");
+ }
+ mint n=1,d=1;int valuation=0;bool zero=false;
+ const auto collect=[&](mint& product,__int128 x,int delta){
+  // x is nonzero, |x| < 1.1*10^24, so at most two exact divisions by MOD.
+  while(x%MOD==0){x/=MOD;valuation+=delta;}
+  product*=mint(static_cast<long long>(x%MOD));
+ };
+ const long long width=R-L+1;
+ for(auto [a,b,s]:lines){
+  const auto count=min(llabs(s),width);
+  const long long first_num=s>0?R+s-count+1:L+s,first_den=s>0?L:R-count+1;
+  for(long long j=0;j<count;++j){
+   const __int128 x=__int128(a)*(first_num+j)+b;
+   if(!x){zero=true;break;}
+   collect(n,x,1);
+   collect(d,__int128(a)*(first_den+j)+b,-1);
+  }
+  if(zero)break;
+ }
+ if(zero||valuation>0){answer[q.id]=0;continue;}
+ if(valuation<0)throw runtime_error("telescoping product: reduced denominator is zero modulo 998244353");
+ answer[q.id]=n/d;
+}
+`;
+ return {defs:'',body};
+}
+const telescoping={ID:TP_ID,match:telescopeMatch,evalAt:telescopeEval,cpp:telescopeCpp,
+ isOriginalPole:error=>error instanceof TelescopeOriginalPole};
+root.SigmaPowerProduct={match,evaluate,cpp,telescoping};
 if(typeof module!=='undefined')module.exports=root.SigmaPowerProduct;
 })(typeof globalThis!=='undefined'?globalThis:this);

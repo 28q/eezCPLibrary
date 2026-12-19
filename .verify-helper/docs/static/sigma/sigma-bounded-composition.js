@@ -206,12 +206,20 @@ Poly bc_dense(long long n,long long f,int u,Poly& inverse){
  bc_grow_inverse(u,inverse);
  Poly out(u+1);out[0]=1;
  // (1-z)(1-z^f)G'=[(n+prefix)-nf z^(f-1)+(nf-n-prefix)z^f]G.
- mint denom_exp=n+prefix,n_times_f=mint(n)*mint(f);
- for(int i=1;i<=u;++i){
-  mint value=(denom_exp+mint(i-1))*out[i-1];
-  if(i>=f)value+=(mint(i-f)-n_times_f)*out[i-f];
-  if(i>f)value+=(n_times_f-denom_exp-mint(i-f-1))*out[i-f-1];
-  out[i]=value*inverse[i];
+ const mint denom_exp=n+prefix,n_times_f=mint(n)*mint(f);
+ // Before z^f can contribute, there is only a single product.
+ const int first=int(min<long long>(u,f-1));
+ for(int i=1;i<=first;++i)out[i]=(denom_exp+mint(i-1))*out[i-1]*inverse[i];
+ if(first==u)return out;
+ const int F=int(f);
+ out[F]=((denom_exp+mint(F-1))*out[F-1]-n_times_f)*inverse[F];
+ int a=(denom_exp+mint(F)).v,b=(mint(1)-n_times_f).v,c=(n_times_f-denom_exp).v;
+ // Accumulate three products of canonical residues, below 2^64;
+ // u < 2^21 < MOD, and each coefficient changes by +1 or -1.
+ for(int i=F+1,j=0;i<=u;++i,++j){
+  const uint64_t value=uint64_t(a)*out[i-1].v+uint64_t(b)*out[j+1].v+uint64_t(c)*out[j].v;
+  out[i].v=int((value%MOD)*inverse[i].v%MOD);
+  if(++a==MOD)a=0;if(++b==MOD)b=0;if(--c<0)c=MOD-1;
  }
  return out;
 }
