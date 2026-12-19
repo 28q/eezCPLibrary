@@ -158,7 +158,7 @@ function parse(source,variables=['n']){
  const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
- const sizedDelimiter=/\s*(\(|\)|\[|\]|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
+ const sizedDelimiter=/\s*(\(|\)|\[|\]|\/(?!\/)|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
  // A named TeX operator contains one catalogue name, not a TeX expression.
  // Optional escaped underscores are interpreted only inside these braces.
  const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
@@ -203,6 +203,8 @@ function parse(source,variables=['n']){
    }
    if(/^(?:[bB]igg?)([lr])?$/.test(cmd)){
     sizedDelimiter.lastIndex=i;const delim=sizedDelimiter.exec(s)?.[1];
+    if(delim==='/'&&/[lr]$/.test(cmd))
+     fail(pos,'除算記号 / のサイズ変更は l・r のない \\big・\\Big・\\bigg・\\Bigg を指定してください');
     const opens=delim&&/^(?:[(\[⌊⌈]|\\l)/.test(delim);
     if(!delim||(cmd.endsWith('l')&&!opens)||(cmd.endsWith('r')&&opens))
      fail(pos,raw+' は対応する向きの括弧、床・天井の区切りの直前に指定してください');

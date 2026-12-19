@@ -83,6 +83,40 @@ function noTelescopingPoles(a,domain){
  }
  return a.args.every(x=>noTelescopingPoles(x,domain));
 }
+// Both endpoint calls still enforce the exact factorial range. An
+// integer step in the removed index makes every intervening argument
+// an integer between those same endpoints, on either slope direction.
+function factorialEndpointArg(a,index){
+ if(!free(a,index))return true; // The same argument is evaluated at both ends.
+ function arithmetic(x){
+  if(x.type==='num'||x.type==='var')return true;
+  if(x.type==='neg')return arithmetic(x.x);
+  if(x.type!=='bin'||!arithmetic(x.left)||!arithmetic(x.right))return false;
+  if(['+','-','*'].includes(x.op))return true;
+  if(x.op==='/')return x.right.type==='num'&&!x.right.value.zero();
+  return x.op==='^'&&x.right.type==='num'&&x.right.value.b===1n&&x.right.value.a>=0n&&x.right.value.a<=12n;
+ }
+ if(!arithmetic(a))return false;
+ try{
+  const p=mpolynomial(a);
+  return !!p&&[...p].every(([key,c])=>{
+   const powers=exponents(key),d=powers[index]||0;
+   return !d||d===1&&Object.keys(powers).length===1&&c.b===1n;
+  });
+ }catch{return false;}
+}
+function telescopeFactorials(a,index,nested=false){
+ if(a.type==='num'||a.type==='var')return true;
+ if(a.type==='neg')return telescopeFactorials(a.x,index,nested);
+ if(a.type==='bin')return telescopeFactorials(a.left,index,nested)&&telescopeFactorials(a.right,index,nested);
+ // An inner aggregate can enumerate different indices at either end;
+ // endpoint factorial evaluation no longer certifies its whole body.
+ if(a.name==='factorial'&&(nested||!factorialEndpointArg(a.args[0],index)))return false;
+ return a.args.every(x=>telescopeFactorials(x,index,nested||a.name==='sum'||a.name==='prod'));
+}
+function telescopeDomainChecks(a,domain,index){
+ return noTelescopingPoles(a,domain)&&telescopeFactorials(a,index);
+}
 function polynomialAST(p){let a=null;p.forEach((c,k)=>{if(c.zero())return;let term=k===0?num(c):k===1?v('n'):bin('^',v('n'),num(k));if(k&&!c.eq(1))term=bin('*',num(c),term);a=a?bin('+',a,term):term});return a||num(0)}
 function substitute(a,name,b){
  if(a.type==='var')return a.name===name?b:a;
@@ -132,7 +166,7 @@ function simplify(ast,steps=[]){
  if(choose){let rest=factors.filter(f=>f!==choose),left=q(1),right=q(1),valid=true;for(let f of rest){if(f.type!=='bin'||f.op!=='^'){valid=false;break}let c=constantValue(f.left);if(!c){valid=false;break}if(same(f.right,k))left=left.mul(c);else if(f.right.type==='bin'&&f.right.op==='-'&&isn(f.right.left)&&same(f.right.right,k))right=right.mul(c);else {valid=false;break}}if(valid)b=bin('^',num(left.add(right)),v('n'));}
  if(factors.length===2&&factors.every(f=>f.type==='call'&&f.name==='binomial')){for(let [f,g] of [[factors[0],factors[1]],[factors[1],factors[0]]]){let nk=bin('-',v('n'),k);if(same(f.args[1],k)&&same(g.args[1],nk)&&!free(f.args[0],k.name)&&!free(g.args[0],k.name)){let x=polynomial(f.args[0]),y=polynomial(g.args[0]);if(x&&y&&[...x,...y].every(c=>c.b===1n&&c.a>=0n))b=call('binomial',bin('+',f.args[0],g.args[0]),v('n'))}}}
  if(body.type==='bin'&&body.op==='-'&&same(body.left,substitute(body.right,k.name,bin('+',k,num(1))))&&
-  noTelescopingPoles(body,new Set(['n',k.name])))b=bin('-',substitute(body.right,k.name,bin('+',v('n'),num(1))),substitute(body.right,k.name,num(0)));
+  telescopeDomainChecks(body,new Set(['n',k.name]),k.name))b=bin('-',substitute(body.right,k.name,bin('+',v('n'),num(1))),substitute(body.right,k.name,num(0)));
  if(b){b=E.simplify(b);steps.push(format(a)+' → '+format(b)+' （恒等式）');return b}return a;
 }
 
@@ -357,6 +391,6 @@ function analyze(source,options={},boundAst=null){
 }
 function differentialEquation(g,seq,start=0){if(!g)return null;const r=g.order,terms=[],rhs=Array.from({length:r},z);for(let j=0;j<=r;j++){let shifted=pshift(g.p[j],start-j);if(shifted.some(x=>!x.zero()))terms.push((r-j?'x'+(r-j===1?'':'^'+(r-j))+' ':'')+'['+E.polyText(shifted,'θ')+']');for(let t=0;t<j;t++)rhs[r-j+t]=rhs[r-j+t].add(polyEval(g.p[j],start+t-j).mul(seq[t]));}return {formula:'('+terms.join(' + ')+') G(x) = '+E.polyText(rhs,'x'),definition:'θ = x d/dx、G(x)=Σₖ≥₀ a('+start+'+k)x^k',proven:!!g.proven,terms:g.p.map((p,j)=>({xPower:r-j,theta:pshift(p,start-j)})),rhs};}
 function multivariate(ast,variables=['n','m']){try{let p=mpolynomial(ast,new Set(variables));if(!p)return null;return [...p].map(([key,c])=>({powers:{...exponents(key)},coefficient:c}));}catch{return null}}
-const API={complexity,differentialEquation,multivariate,substitute,free,noTelescopingPoles,analyze,simplify,polynomial,structure,berlekampMassey,certify,seriesPlan,rationalGF,residue,planFor,MOD:Number(MOD)};
+const API={complexity,differentialEquation,multivariate,substitute,free,noTelescopingPoles,telescopeDomainChecks,analyze,simplify,polynomial,structure,berlekampMassey,certify,seriesPlan,rationalGF,residue,planFor,MOD:Number(MOD)};
 root.SigmaOptimize=API;E.analyze=analyze;if(typeof module!=='undefined')module.exports=API;
 })(typeof globalThis!=='undefined'?globalThis:this);

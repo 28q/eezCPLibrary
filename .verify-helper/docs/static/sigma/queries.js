@@ -215,6 +215,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
  const triangular=Tri?.match(ast);if(triangular)choices.unshift(triangular);
  const floorMoments=FM?.match(ast);if(floorMoments)choices.unshift(floorMoments);
+ const residues=FM?.clippedResidue?.match(ast);if(residues)choices.unshift(residues);
  const halfPlane=FM?.clippedHalfPlane?.match(ast);if(halfPlane)choices.unshift(halfPlane);
  const strip=FM?.rationalStrip?.match(ast);if(strip)choices.unshift(strip);
  const rectangle=RD?.match(ast);if(rectangle)choices.unshift(rectangle);
@@ -318,6 +319,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const residues=FM?.clippedResidue,cr=choices.find(p=>p.id===residues?.ID);
+ if(cr)return env=>residues.evalAt(cr,env);
  const reciprocal=POWP?.reciprocal,rs=choices.find(p=>p.id===reciprocal?.ID);
  if(rs)return env=>reciprocal.evalAt(rs,env);
  const partialV=VDM?.partial,pv=choices.find(p=>p.id===partialV?.ID);
@@ -357,6 +360,7 @@ function exactQueryTree(choices,data){
   'affine-floor-moments':FM?.evaluate,
   'clipped-half-plane-lattice':halfPlane?.evalAt,
   'rational-strip-lattice':strip?.evalAt,
+  'clipped-affine-residue-sum':residues?.evalAt,
   'rectangle-difference-kernel':RD?.evaluate,
   'power-polynomial-product':POWP?.evaluate,
   'telescoping-rational-product':telescope?.evalAt,
