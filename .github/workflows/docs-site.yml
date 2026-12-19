@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".github/workflows/docs-site.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".github/workflows/docs-site.yml"]
 
 permissions:
   contents: read
@@ -84,6 +84,17 @@ jobs:
         with:
           source: ./preview
           destination: ./_site
+      - name: Install headers for exact C++ output tests
+        run: sudo apt-get update && sudo apt-get install -y libboost-dev
+      - name: Check Sigma Calc integration
+        run: |
+          test -f _site/sigma/index.html
+          grep -q '/sigma/' _site/index.html
+          tmp=$(mktemp -d)
+          cp _site/sigma/*.js .verify-helper/docs/tests/sigma/*.cjs "$tmp/"
+          cd "$tmp"
+          for file in *.js; do node --check "$file"; done
+          for file in test*.cjs; do node "$file"; done
       - name: Check the generated search index
         run: |
           node --check _site/assets/js/site.js

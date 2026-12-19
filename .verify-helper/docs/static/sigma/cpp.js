@@ -1,0 +1,173 @@
+(function(root){
+'use strict';
+// The public exact emitter follows AST dependencies: a polynomial does not
+// pull in the combinatorics catalog or a runtime string dispatch table.
+const basic=String.raw`#include <boost/multiprecision/cpp_int.hpp>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+using namespace std;
+using Z = boost::multiprecision::cpp_int;
+inline Z az(Z a){return a<0?-a:a;}
+inline Z gz(Z a,Z b){a=az(a);b=az(b);while(b!=0){Z t=a%b;a=b;b=t;}return a;}
+struct Q {
+ Z a,b;
+ Q(long long n=0):a(n),b(1){}
+ Q(Z n,Z d):a(n),b(d){
+  if(b==0)throw runtime_error("division by zero");
+  if(b<0){a=-a;b=-b;}if(b!=1){Z g=gz(a,b);a/=g;b/=g;}
+ }
+ Q operator+(const Q& y)const{return Q(a*y.b+y.a*b,b*y.b);}
+ Q operator-()const{return Q(-a,b);}
+ Q operator-(const Q& y)const{return Q(a*y.b-y.a*b,b*y.b);}
+ Q operator*(const Q& y)const{return Q(a*y.a,b*y.b);}
+ Q operator/(const Q& y)const{return Q(a*y.b,b*y.a);}
+ bool iszero()const{return a==0;}
+ string str()const{return a.convert_to<string>()+(b==1?"":"/"+b.convert_to<string>());}
+};
+`;
+const defs=new Map(), catalog=new Map();
+function define(name,code,deps=[]){defs.set(name,{code,deps});}
+function builtin(id,arity,body,deps=[]){
+ const name='fn_'+id;
+ define(name,'inline Q '+name+'('+(arity===1?'const Q& x':'const Q& x,const Q& y')+'){'+body+'}',deps);
+ catalog.set(id,{name,arity});
+}
+define('ix',`inline int ix(const Q& x,int lo,int hi){
+ if(x.b!=1||x.a<lo||x.a>hi)throw runtime_error("integer argument out of range");
+ return x.a.convert_to<int>();
+}`);
+define('pw',`inline Q pw(Q base,const Q& exponent){
+ int k=ix(exponent,-1000,1000);if(k<0){base=Q(1)/base;k=-k;}
+ Q r(1);while(k){if(k&1)r=r*base;k/=2;if(k)base=base*base;}return r;
+}`,['ix']);
+define('range',`template<class T> Q range(bool product,const Q& lo,const Q& hi,T f){
+ int l=ix(lo,-512,512),h=ix(hi,-512,512);if(h-l>512)throw runtime_error("range too large");
+ Q r(product?1:0);for(int i=l;i<=h;i++){Q v=f(Q(i));r=product?r*v:r+v;}return r;
+}`,['ix']);
+define('choose',`inline Z choose(int n,int k){
+ if(k<0||(n>=0&&k>n))return 0;if(n>=0&&n-k<k)k=n-k;
+ Z ans=1;for(int i=1;i<=k;i++){ans*=n-i+1;ans/=i;}return ans;
+}`);
+define('fact',`inline Z fact(int n){Z ans=1;for(int i=2;i<=n;i++)ans*=i;return ans;}`);
+builtin('abs',1,'return Q(az(x.a),x.b);');
+builtin('floor',1,'return Q(Z(x.a/x.b-(x.a<0&&x.a%x.b!=0?1:0)),1);');
+builtin('ceil',1,'return Q(Z(x.a/x.b+(x.a>0&&x.a%x.b!=0?1:0)),1);');
+for(const name of ['min','max'])
+ builtin(name,2,'return x.a*y.b'+(name==='min'?'<':'>')+'y.a*x.b?x:y;');
+for(const name of ['gcd','lcm'])
+ builtin(name,2,'if(x.b!=1||y.b!=1)throw runtime_error("integer required");Z g=gz(x.a,y.a);return Q('+(name==='gcd'?'g':'g==0?Z(0):Z(az(x.a*y.a)/g)')+',1);');
+for(const name of ['rising','falling'])
+ builtin(name,2,'int k=ix(y,0,256);Q r(1);for(int i=0;i<k;i++)r=r*(x'+(name==='rising'?'+':'-')+'Q(i));return r;',['ix']);
+builtin('binomial',2,'return Q(choose(ix(x,-512,512),ix(y,-512,512)),1);',['ix','choose']);
+builtin('catalan',1,'int n=ix(x,0,256);return Q(choose(2*n,n)/(n+1),1);',['ix','choose']);
+builtin('factorial',1,'return Q(fact(ix(x,0,256)),1);',['ix','fact']);
+builtin('doublefactorial',1,'Z r=1;for(int i=ix(x,-1,256);i>0;i-=2)r*=i;return Q(r,1);',['ix']);
+builtin('lah',2,'int n=ix(x,0,256),k=ix(y,-256,256);if(n==0)return Q(k==0);if(k<=0||k>n)return Q(0);return Q(choose(n-1,k-1)*fact(n)/fact(k),1);',['ix','fact','choose']);
+// Only columns 0..k are needed for a scalar query. Descending updates keep
+// the entire previous DP row implicit, including its j=0 boundary.
+for(const [name,cell] of Object.entries({
+ stirling1:'left+row[j]*(i-1)',stirling1s:'left+row[j]*(1-i)',
+ stirling2:'left+row[j]*j',eulerian:'row[j]*(j+1)+left*(i-j)'
+}))
+ builtin(name,2,`int n=ix(x,0,256),k=ix(y,-256,256);if(k<0||k>n)return Q(0);
+ vector<Z> row(k+1);row[0]=1;for(int i=1;i<=n;i++){for(int j=(i<k?i:k);j>=0;j--){
+ Z left=j?row[j-1]:Z(0);row[j]=${cell};}}return Q(row[k],1);`,['ix']);
+builtin('bell',1,`int n=ix(x,0,256);vector<Z> row(n+1);row[0]=1;
+ for(int i=1;i<=n;i++){Z carry=row[i-1];for(int j=0;j<=i;j++){Z old=row[j];row[j]=carry;carry+=old;}}
+ return Q(row[0],1);`,['ix']);
+for(const [name,first,second,start,step] of [
+ ['fibonacci',0,1,2,'p+q'],['lucas',2,1,2,'p+q'],
+ ['derangement',1,0,2,'(p+q)*(i-1)'],['motzkin',1,1,2,'((2*i+1)*q+(3*i-3)*p)/(i+2)'],
+ ['schroeder',1,2,2,'(3*(2*i-1)*q-(i-2)*p)/(i+1)']
+])
+ builtin(name,1,`int n=ix(x,0,256);Z p=${first},q=${second};
+ if(n==0)return Q(p,1);for(int i=${start};i<=n;i++){Z t=${step};p=q;q=t;}return Q(q,1);`,['ix']);
+builtin('partition',1,`int n=ix(x,0,256);vector<Z> dp(n+1);dp[0]=1;
+ for(int i=1;i<=n;i++)for(int j=i;j<=n;j++)dp[j]+=dp[j-i];return Q(dp[n],1);`,['ix']);
+for(const name of ['bernoulli','euler'])
+ builtin(name,1,`int n=ix(x,0,256);vector<Q> a(n+1);a[0]=Q(1);
+ for(int i=1;i<=n;i++){ ${name==='euler'?'if(i&1)continue;':''}
+ int top=${name==='euler'?'i':'i+1'};Z c=1;for(int j=0;j<i;j++){
+ ${name==='euler'?'if(!(j&1))':''}a[i]=a[i]-Q(c,1)*a[j];c=c*(top-j)/(j+1);}
+ ${name==='bernoulli'?'a[i]=a[i]/Q(top);':''}}return a[n];`,['ix']);
+builtin('harmonic',1,'int n=ix(x,0,256);Q r;for(int j=1;j<=n;j++)r=r+Q(1,j);return r;',['ix']);
+builtin('harmonic2',2,'int n=ix(x,0,256),k=ix(y,-256,256);Q r;for(int j=1;j<=n;j++)r=r+pw(Q(j),Q(-k));return r;',['ix','pw']);
+builtin('totient',1,'int n=ix(x,1,256),r=0;for(int i=1;i<=n;i++)if(gz(i,n)==1)++r;return Q(r);',['ix']);
+builtin('mobius',1,'int n=ix(x,1,256),r=1;for(int p=2;p<=n;p++)if(n%p==0){n/=p;r=-r;if(n%p==0)return Q(0);}return Q(r);',['ix']);
+for(const name of ['divisors','divisorsum'])
+ builtin(name,1,'int n=ix(x,1,256),r=0;for(int i=1;i<=n;i++)if(n%i==0)r+='+ (name==='divisors'?'1':'i')+';return Q(r);',['ix']);
+
+function helpers(ids){
+ const done=new Set(),lines=[];
+ function visit(name){if(done.has(name))return;const def=defs.get(name);if(!def)throw Error('未対応の関数: '+name);
+  done.add(name);def.deps.forEach(visit);lines.push(def.code);}
+ for(const name of ids)visit(name);
+ return lines.join('\n');
+}
+function literal(q){
+ const a=String(q.a),b=String(q.b);
+ if(b==='1'&&BigInt(a)>=-2147483647n&&BigInt(a)<=2147483647n)return 'Q('+a+')';
+ return 'Q(Z("'+a+'"),Z("'+b+'"))';
+}
+function emit(a,needed,scope=new Map([['n','n']]),depth=0){
+ const E=x=>emit(x,needed,scope,depth);
+ if(a.type==='num')return literal(a.value);
+ if(a.type==='var'){if(!scope.has(a.name))throw Error('未定義の変数: '+a.name);return scope.get(a.name);}
+ if(a.type==='neg')return '(-'+E(a.x)+')';
+ if(a.type==='bin'){
+  if(a.op==='^'){needed.add('pw');return 'pw('+E(a.left)+','+E(a.right)+')';}
+  if(!['+','-','*','/'].includes(a.op))throw Error('未対応の演算子: '+a.op);
+  return '('+E(a.left)+a.op+E(a.right)+')';
+ }
+ if(a.type!=='call')throw Error('未対応の式です');
+ if(a.name==='sum'||a.name==='prod'){
+  needed.add('range');const [body,v,lo,hi]=a.args,b='bound'+depth;
+  return 'range('+String(a.name==='prod')+','+E(lo)+','+E(hi)+',[&](Q '+b+'){return '+
+    emit(body,needed,new Map(scope).set(v.name,b),depth+1)+';})';
+ }
+ const fn=catalog.get(a.name);if(!fn||fn.arity!==a.args.length)throw Error('厳密モードでは未対応の関数: '+a.name);
+ needed.add(fn.name);return fn.name+'('+a.args.map(E).join(',')+')';
+}
+// Embed only the initial window after which the recurrence exactly reproduces
+// every supplied term. A vanishing leading coefficient or a disagreement
+// keeps the observed value (and its prefix), even for a guessed recurrence.
+function recurrenceSeeds(seq,g,start){
+ const r=g.order;if(r<=0||seq.length<=r||seq.length*r*(g.degree+1)>20000)return seq;
+ const abs=x=>x<0n?-x:x;
+ function gcd(a,b){a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a;}
+ function lcm(a,b){return a/gcd(a,b)*b;}
+ let denomin=1n;
+ for(const p of g.p)for(const v of p)denomin=lcm(denomin,BigInt(v.b));
+ const polynomials=g.p.map(p=>p.map(v=>BigInt(v.a)*(denomin/BigInt(v.b))));
+ let keep=r;
+ for(let i=0;i+r<seq.length;i++){
+  const t=BigInt(start+i),a=seq.slice(i,i+r+1);
+  const coeff=polynomials.map(p=>p.reduceRight((x,c)=>x*t+c,0n));
+  if(coeff[r]===0n){keep=i+r+1;continue;}
+  let d=1n;for(const v of a)d=lcm(d,BigInt(v.b));
+  if(a.reduce((z,v,j)=>z+coeff[j]*BigInt(v.a)*(d/BigInt(v.b)),0n)!==0n)keep=i+r+1;
+ }
+ return seq.slice(0,keep);
+}
+function generateRecurrence(result){
+ if(!result.g)throw Error('漸化式がありません');let g=result.g,start=result.start;
+ let source='// C++17, exact rational recurrence; requires Boost headers.\n// '+(g.proven?'Certified from known recurrences.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN.')+'\n// Initial terms are embedded; no function-name dispatcher.\n'+'#include <vector>\n'+basic;
+ source+='\nQ coefficient(int N){if(N<'+start+'||N>10000)throw runtime_error("N out of range");static const vector<Q> initial={'+recurrenceSeeds(result.seq,g,start).map(literal).join(',')+'};static const vector<vector<Q>> p={'+g.p.map(p=>'{'+p.map(literal).join(',')+'}').join(',')+'};if(N-'+start+'<(int)initial.size())return initial[N-'+start+'];static thread_local vector<Q> a=initial;for(int t='+start+'+(int)a.size();t<=N;t++){vector<Q> c;for(auto& poly:p){Q v;for(int j=(int)poly.size()-1;j>=0;j--)v=v*Q(t-'+g.order+')+poly[j];c.push_back(v);}if(c.back().iszero())throw runtime_error("unresolved recurrence singularity");Q s;for(int j=0;j<'+g.order+';j++)s=s+c[j]*a[t-'+g.order+'+j-'+start+'];a.push_back(-s/c.back());}return a[N-'+start+'];}\n';
+ source+='int main(){try{int N;if(!(cin>>N)||N<'+start+'||N>10000)throw runtime_error("N out of range");for(int n='+start+';n<=N;n++)cout<<n<<" "<<coefficient(n).str()<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n';return source;
+}
+function build(result,mode,compact){
+ if(mode==='recurrence')return generateRecurrence(result);
+ if(mode!=='direct')throw Error('未対応の厳密モード: '+mode);
+ const needed=new Set(),expression=emit(result.simple,needed),support=helpers(compact?needed:defs.keys());
+ let source='// C++17 | exact rational arithmetic | Boost headers required\n';
+ if(support.includes('vector<'))source+='#include <vector>\n';
+ source+=basic+support+'\nQ direct(Q n){return '+expression+';}\n';
+ return source+'int main(){try{int N;if(!(cin>>N)||N<'+result.start+'||N>256)throw runtime_error("N out of range");for(int n='+result.start+';n<=N;n++)cout<<n<<" "<<direct(Q(n)).str()<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n';
+}
+// generate keeps the full helper catalog for callers that assemble many
+// expressions into one translation unit; the website uses generateCompact.
+const generate=(result,mode='direct')=>build(result,mode,false);
+const generateCompact=(result,mode='direct')=>build(result,mode,true);
+root.SigmaCPP={generate,generateCompact};if(typeof module!=='undefined')module.exports=root.SigmaCPP;
+})(typeof globalThis!=='undefined'?globalThis:this);
