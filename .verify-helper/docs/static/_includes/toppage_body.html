@@ -49,7 +49,7 @@
       <div class="library-grid">
         {% for category in page.data.libraryCategories %}
           {% for item in category.pages %}
-            {% assign guide = site.data.problems[item.path] %}
+            {% assign guide = site.data.problems[item.path] | default: site.data.fps_search[item.path] %}
             {% assign item_status = "unknown" %}
             {% assign item_status_label = "Unknown" %}
             {% assign item_status_mark = "?" %}
