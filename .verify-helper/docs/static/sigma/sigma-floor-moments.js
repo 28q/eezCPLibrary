@@ -145,16 +145,10 @@ function evaluate(p,env){
   return sum.add(c.mul(p.negate&&w.r%2?-moment:moment));
  },q(0));
 }
-function cpp(p,{field,lit}){
- const form=f=>'__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*query.'+field(name)).join('');
+function cppDefs(d,lit){
  const rows=a=>a.map(row=>'{'+row.join(',')+'}').join(',');
- const d=p.degree,prefix=rows(prefixPolys.slice(0,d+1).map(row=>row.map(c=>lit(new E.Q(c,scale)))));
+ const prefix=rows(prefixPolys.slice(0,d+1).map(row=>row.map(c=>lit(new E.Q(c,scale)))));
  const binomial=rows(choose.slice(0,d+1));
- const weights=p.weights.map(w=>{
-  const c=p.negate&&w.r%2?w.coefficient.neg():w.coefficient;
-  const moment=Array.from({length:w.p+1},(_,j)=>'mint('+choose[w.p][j]+')*shift['+(w.p-j)+']*table['+j+']['+w.r+']').join('+');
-  return 'mint('+lit(c)+')'+Object.entries(w.coordinates).map(([x,k])=>'*mint(query.'+field(x)+').pow('+k+')').join('')+'*('+moment+')';
- }).join('+')||'mint(0)';
  const reciprocal=d>=4?String.raw`  for(int p=0;p<fm_degree;++p){
    // The projection depends on p,t but not the requested height power r.
    mint fm_projection[fm_degree];
@@ -197,7 +191,7 @@ function cpp(p,{field,lit}){
   }
   out[p][r]=value;
  }`;
- const defs=String.raw`
+ return String.raw`
 constexpr int fm_degree=${d};
 constexpr int fm_choose[fm_degree+1][fm_degree+1]={${binomial}};
 constexpr int fm_pref[fm_degree+1][fm_degree+2]={${prefix}};
@@ -251,6 +245,15 @@ ${translation}
  return out;
 }
 `;
+}
+function cpp(p,{field,lit}){
+ const form=f=>'__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*query.'+field(name)).join('');
+ const weights=p.weights.map(w=>{
+  const c=p.negate&&w.r%2?w.coefficient.neg():w.coefficient;
+  const moment=Array.from({length:w.p+1},(_,j)=>'mint('+choose[w.p][j]+')*shift['+(w.p-j)+']*table['+j+']['+w.r+']').join('+');
+  return 'mint('+lit(c)+')'+Object.entries(w.coordinates).map(([x,k])=>'*mint(query.'+field(x)+').pow('+k+')').join('')+'*('+moment+')';
+ }).join('+')||'mint(0)';
+ const defs=cppDefs(p.degree,lit);
  const body=String.raw`
 for(const auto& query:qs){
  const long long L=fm_bound(${form(p.lower)}),R=fm_bound(${form(p.upper)});
@@ -490,6 +493,115 @@ function stripCpp(plan,{field,bindings}){
 }
 const rationalStrip={ID:STRIP_ID,match:stripMatch,evalAt:stripEval,cpp:stripCpp};
 
-root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip};
+// A threshold on the affine residue is the difference of two floor heights:
+// d=q−q'=[r<t]. Then q*d=(q²−q'²+d)/2, so moments of degree two suffice.
+const RES_ID='clipped-affine-residue-sum';
+function residueMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,L,R]=ast.args;
+ if(k.type!=='var'||body.type!=='call')return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(x=>Object.hasOwn(Object.prototype,x)||x==='prototype'))return null;
+ const rem=x=>x?.type==='call'&&x.name==='mod'&&x.args.length===2;
+ const difference=x=>x?.type==='bin'&&x.op==='-';
+ const zero=x=>x.type==='num'&&x.value.eq(0);
+ const same=(x,y)=>E.format(x)===E.format(y);
+ let atom,threshold,kind;
+ if(body.name==='min'&&body.args.length===2){
+  if(rem(body.args[0])===rem(body.args[1]))return null;
+  const [u,v]=rem(body.args[0])?body.args:[...body.args].reverse();
+  atom=u;
+  if(difference(v)&&same(v.left,u.args[1])&&same(v.right,u))kind='circle';
+  else{kind='min';threshold=v;}
+ }else if(body.name==='max'&&body.args.length===2){
+  const [u,v]=zero(body.args[0])?body.args:[...body.args].reverse();
+  if(!zero(u)||!difference(v)||!rem(v.left))return null;
+  atom=v.left;threshold=v.right;kind='excess';
+ }else if(body.name==='abs'&&body.args.length===1&&difference(body.args[0])){
+  const {left,right}=body.args[0];
+  if(rem(left)===rem(right))return null;
+  [atom,threshold]=rem(left)?[left,right]:[right,left];kind='distance';
+ }else return null;
+ const ordinary=[L,R,atom.args[1],...(threshold?[threshold]:[])].map(x=>affine(x,vars));
+ const numer=affine(atom.args[0],vars,k.name);
+ if(!numer||ordinary.some(x=>!x))return null;
+ const label={min:'剰余の上限クリップ',excess:'剰余の上限超過分',distance:'剰余と目標値の絶対距離',circle:'円周上で原点までの距離'}[kind];
+ return {id:RES_ID,kind,lower:ordinary[0][0],upper:ordinary[1][0],m:ordinary[2][0],
+  t:threshold?ordinary[3][0]:null,a:numer[1],b:numer[0],proven:true,
+  name:label+'の区間和 → 床関数の混合モーメント',
+  cost:'1クエリ O(T + log(M+1)) 回の整数算術、再帰スタック O(log(M+1))。T は入力一次式の項数。区間幅・周期の全走査は不要。',
+  condition:'r=mod(Ak+B,M)、L≤k≤R。L,R,A,B,M と目標値は絶対値10¹²以下の整数一次式。空区間は0、それ以外は M>0。C++ は法998244353。',
+  definition:{min:'各剰余を目標値で上から切った min(r,t) を合計する。',excess:'各剰余の目標値を超えた分 max(0,r−t) を合計する。',distance:'各剰余と目標値の距離 |r−t| を合計する。',circle:'0 と r を円周 M の上に置き、短い弧の長さ min(r,M−r) を合計する。'}[kind],
+  derivation:'0<t<M では q=⌊x/M⌋, q′=⌊(x−t)/M⌋ と置くと d=q−q′ は r<t の指示値。r·d=x·d−M(q²−q′²+d)/2 より、次数2までの床モーメントで閾値より小さい個数と和が求まる。'};
+}
+function residueEval(p,env){
+ const L=value(p.lower,env),R=value(p.upper,env);
+ if(L>R)return q(0);
+ const m=value(p.m,env);
+ if(m<=0n)throw Error('剰余の法 M は正の整数が必要です');
+ const A=value(p.a,env),B=value(p.b,env),n=R-L+1n;
+ const a=split(A,m)[1],b=split(A*L+B,m)[1],t=p.t===null?(m+1n)/2n:value(p.t,env);
+ if(!a||n<=8n){
+  const score=r=>p.kind==='min'?(r<t?r:t):p.kind==='excess'?(r>t?r-t:0n):
+   p.kind==='distance'?abs(r-t):(r<m-r?r:m-r);
+  if(!a)return q(n*score(b));
+  let out=0n;for(let i=0n;i<n;i++)out+=score((a*i+b)%m);
+  return q(out);
+ }
+ const f=momentTable(n,a,b,m,2);
+ const total=a*f[1][0]+b*n-m*f[0][1];
+ let below=0n,minimum=n*t;
+ if(t>=m){below=n;minimum=total;}
+ else if(t>0n){
+  const g=momentTable(n,a,b-t,m,2);
+  below=f[0][1]-g[0][1];
+  const belowSum=a*(f[1][1]-g[1][1])+b*below-m*((f[0][2]-g[0][2]+below)/2n);
+  minimum=belowSum+t*(n-below);
+ }
+ return q(p.kind==='min'?minimum:p.kind==='excess'?total-minimum:
+  p.kind==='distance'?total+n*t-2n*minimum:2n*minimum-total-(m%2n)*(n-below));
+}
+function residueCpp(p,{field,lit,bindings}){
+ const form=f=>'fm_bound(__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*'+field(name)).join('')+')';
+ const score={min:'min(r,t)',excess:'max(0LL,r-t)',distance:'llabs(r-t)',circle:'min(r,m-r)'}[p.kind];
+ const result={min:'minimum',excess:'total-minimum',distance:'total+mint(n)*mint(t)-mint(2)*minimum',
+  circle:'mint(2)*minimum-total-mint(m%2)*(mint(n)-below)'}[p.kind];
+ const body=String.raw`
+const mint half=(MOD+1)/2;
+for(auto q:qs){${bindings}
+ const long long L=${form(p.lower)},R=${form(p.upper)};if(L>R)continue;
+ const long long m=${form(p.m)};
+ if(m<=0)throw runtime_error("affine residue sum requires positive modulus");
+ const long long A=${form(p.a)},B=${form(p.b)},t=${p.t===null?'(m+1)/2':form(p.t)},n=R-L+1;
+ const auto mod=[&](__int128 x){
+  const long long r=static_cast<long long>(x%m);
+  return r<0?r+m:r;
+ };
+ const long long a=mod(A),b=mod(__int128(A)*L+B);
+ const auto score=[&](long long r){return ${score};};
+ if(!a){answer[q.id]=mint(n)*mint(score(b));continue;}
+ if(n<=8){
+  mint total=0;for(long long i=0;i<n;i++)total+=mint(score((a*i+b)%m));
+  answer[q.id]=total;continue;
+ }
+ const auto f=fm_moments(n,a,b,m);
+ const mint total=mint(a)*f[1][0]+mint(b)*mint(n)-mint(m)*f[0][1];
+ mint below=0,minimum=mint(n)*mint(t);
+ if(t>=m){below=mint(n);minimum=total;}
+ else if(t>0){
+  const auto g=fm_moments(n,a,b-t,m);
+  below=f[0][1]-g[0][1];
+  const mint below_sum=mint(a)*(f[1][1]-g[1][1])+mint(b)*below-
+   mint(m)*half*(f[0][2]-g[0][2]+below);
+  minimum=below_sum+mint(t)*(mint(n)-below);
+ }
+ answer[q.id]=${result};
+}
+`;
+ return {defs:cppDefs(2,lit),body};
+}
+const clippedResidue={ID:RES_ID,match:residueMatch,evalAt:residueEval,cpp:residueCpp};
+root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip,clippedResidue};
 if(typeof module!=='undefined')module.exports=root.SigmaFloorMoments;
 })(typeof globalThis!=='undefined'?globalThis:this);

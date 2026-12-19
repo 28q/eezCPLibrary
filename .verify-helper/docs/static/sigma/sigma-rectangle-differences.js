@@ -22,6 +22,19 @@ function endValue(a,env){
  if(abs(z)>LIMIT)throw Error('端点式の途中値と最終値の絶対値は10^12以下が必要です');
  return z;
 }
+const floorDiv=(a,b)=>a/b-(a%b!==0n&&((a<0n)!==(b<0n))?1n:0n);
+function fixedCuts(lines,pairs){
+ if(lines.some(row=>row.slice(3).some(x=>x!==0n)))return null;
+ const cuts=new Set([-2n*LIMIT]);
+ for(const [i,j] of pairs){
+  const [x,a]=lines[i],[y,b]=lines[j];
+  const t=floorDiv(y-x,a-b)+1n;
+  if(t > -2n*LIMIT&&t<=2n*LIMIT)cuts.add(t);
+ }
+ // Keep the generated coefficient table small; larger cases retain the
+ // general splitter even when the score happens to be fixed.
+ return cuts.size<=16?[...cuts].sort((a,b)=>a<b?-1:a>b?1:0):null;
+}
 // Translation covariance certificate: score(i+t,j+t)=score(i,j)+shift*t.
 // A selector may choose between integer-affine piece candidates only if
 // both arguments have equal shift, so comparing at j=0 is exact.
@@ -133,15 +146,15 @@ function match(ast){
  try{
   const result=go(body);
   if(!selected||result.shift!==0n)return null;
-  return {id:ID,name:'区間どうしの二重和 → 差ごとの組数',
-   cost:'1クエリ O(B log(B+2) + (B+1)(d+2)(S+d))。B は交点対の数、S は式の長さ、d は区分ごとの得点の次数。区間幅には依存しない。',
+  const crossings=[...pairs.values()],fixed=fixedCuts(lines,crossings);
+  return {id:ID,name:fixed?'区間どうしの二重和 → 固定得点の二階累積':'区間どうしの二重和 → 差ごとの組数',
+   cost:fixed?'生成 C++ は1クエリ O(d+log(B+2))。d は得点の次数、B は固定の区分境界数。差が W≤8 種類なら O(WS) の直接計算（S は式の長さ）。':'1クエリ O(B log(B+2) + (B+1)(d+2)(S+d))。B は交点対の数、S は式の長さ、d は区分ごとの得点の次数。区間幅には依存しない。',
    condition:'独立な整数閉区間 [Lᵢ,Rᵢ]×[Lⱼ,Rⱼ]。得点は i,j を同時に平行移動しても不変。min・max・abs の各枝は区分的な整数一次式（係数の絶対値≤10⁹）、得点の差に関する次数≤6、8座標まで。端点式の途中値の絶対値≤10¹²。空区間は0。C++ は法998244353。',
-   derivation:'d=i−j ごとに、j が [Lⱼ,Rⱼ] と [Lᵢ−d,Rᵢ−d] の共通部分にある組を数える。共通部分の長さと得点はどちらも区分的な多項式になるので、分岐境界だけで切って差分を足す。',
+   derivation:'d=i−j ごとに、j が [Lⱼ,Rⱼ] と [Lᵢ−d,Rᵢ−d] の共通部分にある組を数える。'+(fixed?'固定得点の C++ は二階差分が得点になる累積関数を先に構成し、四隅の値を足し引きする。':'共通部分の長さと得点はどちらも区分的な多項式になるので、分岐境界だけで切って差分を足す。'),
    definition:'組数は min(Rⱼ,Rᵢ−d)−max(Lⱼ,Lᵢ−d)+1。d の範囲は [Lᵢ−Rⱼ,Rᵢ−Lⱼ]。',
-   endpoints:[A,B,C,D],degree:result.degree+1,expr:result.node,vars,lines,pairs:[...pairs.values()],proven:true};
+   endpoints:[A,B,C,D],degree:result.degree+1,expr:result.node,vars,lines,pairs:crossings,proven:true};
  }catch(e){if(e instanceof RangeError)return null;throw e;}
 }
-const floorDiv=(a,b)=>a/b-(a%b!==0n&&((a<0n)!==(b<0n))?1n:0n);
 function piece(a,lines,k){
  if(a.op==='line')return lines[a.at][0]+lines[a.at][1]*k;
  const x=piece(a.x,lines,k);
@@ -188,6 +201,32 @@ function evaluate(p,env){
  }
  return answer;
 }
+function primitiveRows(p,cuts,lit){
+ const degree=p.degree-1,rows=[];
+ const mod=x=>(x%MOD+MOD)%MOD;
+ let prefix=0n,slope=0n;
+ for(const [i,l] of cuts.entries()){
+  const width=i+1<cuts.length?cuts[i+1]-l:null;
+  const count=width!==null&&width<BigInt(degree+1)?Number(width):degree+1;
+  const delta=Array.from({length:count},(_,j)=>BigInt(lit(value(p.expr,p.lines,l+BigInt(j)))));
+  const coefs=Array(degree+1).fill(0n);
+  for(let j=0;j<count;++j){
+   coefs[j]=delta[0];
+   for(let k=0;k+1<count-j;++k)delta[k]=mod(delta[k+1]-delta[k]);
+  }
+  rows.push([prefix,slope,...coefs]);
+  if(width===null)break;
+  // Match H and ΔH at the next piece. Δ C(x,k)=C(x,k-1).
+  let one=1n,nextPrefix=prefix+slope*width,nextSlope=slope;
+  for(let j=0;j<count;++j){
+   one=one*(width-BigInt(j))/BigInt(j+1);
+   nextSlope+=coefs[j]*one;
+   nextPrefix+=coefs[j]*(one*(width-BigInt(j+1))/BigInt(j+2));
+  }
+  prefix=mod(nextPrefix);slope=mod(nextSlope);
+ }
+ return rows;
+}
 function cpp(p,{field,integer,bindings,lit}){
  const d=p.degree;
  function emitPiece(a){
@@ -209,6 +248,46 @@ function cpp(p,{field,integer,bindings,lit}){
  const row=v=>'__int128('+v[0]+'LL)'+p.vars.map((x,i)=>v[i+3]===0n?'':'+__int128('+v[i+3]+'LL)*'+field(x)).join('');
  const defs='__int128 rd_abs(__int128 x){return x<0?-x:x;}\n';
  const bound=p.endpoints.map((x,i)=>['A','B','C','D'][i]+'=checked_signed('+integer(x)+')').join(',');
+ const fixed=fixedCuts(p.lines,p.pairs);
+ if(fixed){
+  const rows=primitiveRows(p,fixed,lit);
+  const primitive=String.raw`
+// H(x+2)-2*H(x+1)+H(x) is the fixed score at difference x.
+mint rd_fixed_primitive(long long t){
+ constexpr long long cuts[]={${fixed.map(x=>x+'LL').join(',')}};
+ constexpr int coefficients[][${d+2}]={${rows.map(x=>'{'+x.join(',')+'}').join(',')}};
+ constexpr int inverse[]={${Array.from({length:d},(_,i)=>lit(q(1).div(i+2))).join(',')}};
+ const int i=int(upper_bound(cuts,cuts+${fixed.length},t)-cuts)-1;
+ const long long n=t-cuts[i];const auto& coef=coefficients[i];
+ mint choose=n,answer=mint(coef[0])+mint(coef[1])*choose;
+ for(int j=0;j<${d};++j){
+  choose*=mint(n-j-1)*mint(inverse[j]);
+  answer+=choose*mint(coef[j+2]);
+ }
+ return answer;
+}
+`;
+  const body=String.raw`
+for(const auto& q:qs){
+ ${bindings}
+ const long long ${bound};
+ if(A>B||C>D)continue;
+ const long long lo=A-D,hi=B-C+1;
+ if(hi-lo<=8){
+  constexpr long long slopes[]={${p.lines.map(v=>v[1]+'LL').join(',')}};
+  constexpr long long offsets[]={${p.lines.map(v=>v[0]+'LL').join(',')}};
+  const auto rd_line=[&](int i,long long k){return __int128(offsets[i])+__int128(slopes[i])*k;};
+  mint val=0;
+  for(long long k=lo;k<hi;++k)val+=(${emitValue(p.expr)})*mint(min(D,B-k)-max(C,A-k)+1);
+  answer[q.id]=val;
+ }else{
+  answer[q.id]=rd_fixed_primitive(hi+1)-rd_fixed_primitive(A-C+1)
+                 -rd_fixed_primitive(B-D+1)+rd_fixed_primitive(lo);
+ }
+}
+`;
+  return {defs:defs+primitive,body};
+ }
  const body=String.raw`
 for(const auto& q:qs){
  ${bindings}
