@@ -39,6 +39,8 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 任意法 FPS | [任意の 32 ビット固定法の畳み込み](docs/convolution/ArbitraryModConvolution.md)・[法 1000000007・合成数法](docs/fps/ModFPS.md) | |
 | 有理母関数の応用 | [係数ごとの積と累積和](docs/fps/RationalHadamard.md)・[2 変数の巨大な行番号](docs/fps/BivariateRational.md) | |
 | 逐次入力 | [除算・対数・冪・平方根・正弦と余弦](docs/fps/OnlineFunctions.md) | |
+| 多項式の変換 | [多点評価・転置・Cauchy 行列](docs/fps/PointPlan.md)・[一次分数変換](docs/fps/HomogeneousTransform.md) | |
+| 数列変換・分布 | [Stirling・下降階乗・Lah 変換](docs/fps/RiordanArray.md)・[転倒数分布・q 二項係数・Young 盤](docs/fps/QPolynomial.md) | |
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp)・[多点評価と補間](docs/fps/PolynomialPointTree.md)・[Hermite 多点評価・補間](docs/fps/HermitePointTree.md)・[等比点列の多項式評価・補間](docs/fps/GeometricPolynomial.md) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp)・[形式的冪級数の合成・転置・逆級数](docs/fps/composition_plan.md)・[箱型打ち切り多変数級数](docs/fps/box_series.md)・[線形漸化式の連続項と転置](docs/fps/recurrence_window.md)・[素体上の多項式分解と既約性](docs/fps/prime_polynomial.md)・[多項式の拡張 gcd と有理復元](docs/fps/poly_euclid.md)・[Euler 作用素の疎な係数方程式](docs/fps/euler_equation.md)・[指数多項式の和と差分逆演算](docs/fps/geometric_sum.md)・[有限 Euler 積と選択数の感度](docs/fps/euler_product.md) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
 | ビット集合 | [動的 bitset・シフト・共通要素数](docs/data-structure/DynamicBitset.md)・[挿入削除つき rank・select](docs/data-structure/DynamicBitVector.md) | — |
