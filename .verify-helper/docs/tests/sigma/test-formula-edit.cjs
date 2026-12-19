@@ -1,0 +1,133 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {mount} = require('./formula-edit.js');
+const E = require(process.argv[2] || './engine.js');
+
+class CustomEvent extends Event {
+  constructor(type,options){super(type,options);this.detail=options.detail;}
+}
+class Textarea extends EventTarget {
+  value = '';
+  selectionStart = 0;
+  selectionEnd = 0;
+  ownerDocument = {defaultView:{Event,CustomEvent}};
+  focus() { this.focused = true; }
+  setSelectionRange(start,end) { this.selectionStart=start;this.selectionEnd=end; }
+  setRangeText(value,start,end) {
+    this.value=this.value.slice(0,start)+value+this.value.slice(end);
+    this.setSelectionRange(start+value.length,start+value.length);
+  }
+}
+function rig(source='',start=source.length,end=start) {
+  const input = new Textarea(), toolbar=new EventTarget();
+  toolbar.contains=()=>true;
+  let status=null,changes=0;
+  input.value=source;
+  input.setSelectionRange(start,end);
+  input.addEventListener('sigma-template-change',event=>status=event.detail);
+  input.addEventListener('input',()=>changes++);
+  const editor=mount(input,toolbar);
+  return {
+    input,editor,
+    get status(){return status;},
+    get changes(){return changes;},
+    get selected(){return input.value.slice(input.selectionStart,input.selectionEnd);},
+    get position(){return input.selectionStart;},
+    click(template){
+      const event=new Event('click',{cancelable:true});
+      Object.defineProperty(event,'target',{value:{closest:()=>({dataset:{template}})}});
+      toolbar.dispatchEvent(event);
+      return event.defaultPrevented;
+    },
+    key(key,options={}){
+      const event=Object.assign(new Event('keydown',{cancelable:true}),{key,...options});
+      input.dispatchEvent(event);
+      return event.defaultPrevented;
+    },
+    type(value){
+      input.dispatchEvent(new Event('beforeinput'));
+      input.setRangeText(value,input.selectionStart,input.selectionEnd);
+      input.dispatchEvent(new Event('input'));
+    }
+  };
+}
+
+{
+  const r=rig();
+  assert(r.click('sum'));
+  assert.equal(r.input.value,'sum(k,k,1,n)');
+  assert.equal(r.selected,'k');assert.equal(r.status.slot,'body');assert.equal(r.changes,1);
+  r.type('k²');
+  assert(r.key('Tab'));assert.equal(r.selected,'k');assert.equal(r.status.slot,'index');
+  assert(r.key('Tab'));assert.equal(r.selected,'1');assert.equal(r.status.index,2);
+  r.type('0');
+  assert(r.key('Tab'));assert.equal(r.selected,'n');
+  assert(r.key('Tab'));assert.equal(r.position,r.input.value.length);
+  assert.equal(r.status,null);
+  assert(!r.key('Tab'));
+  assert.equal(String(E.evaluate(E.parse(r.input.value),4)),'30');
+}
+{
+  const r=rig('8+n+1',2,5);
+  r.click('power');
+  assert.equal(r.input.value,'8+((n+1)^(2))');
+  assert.equal(r.selected,'2');assert.equal(r.status.slot,'exponent');
+  assert(r.key('Tab',{shiftKey:true}));assert.equal(r.selected,'n+1');
+  assert(r.key('Tab',{shiftKey:true}));assert.equal(r.position,2);assert.equal(r.status,null);
+  assert(!r.key('Tab',{shiftKey:true}));
+  assert.equal(String(E.evaluate(E.parse(r.input.value),3)),'24');
+}
+{
+  const r=rig();
+  r.click('prod');
+  r.click('fraction');
+  assert.equal(r.input.value,'prod(((k)/(2)),k,1,n)');
+  r.type('k+1');
+  assert(r.key('Tab'));assert.equal(r.status.slot,'body');
+  assert(r.key('Tab'));assert.equal(r.status.slot,'index');
+  assert(r.key('Escape'));assert(!r.key('Escape'));
+  assert.equal(r.status,null);assert.equal(r.selected,'');
+  assert.equal(String(E.evaluate(E.parse(r.input.value),3)),'1/4');
+}
+{
+  const r=rig();
+  r.click('sum');
+  r.input.dispatchEvent(new Event('compositionstart'));
+  assert(!r.key('Tab'));assert(!r.key('Escape'));assert(!r.click('power'));
+  r.type('ｋ');
+  r.input.dispatchEvent(new Event('compositionend'));
+  assert(!r.key('Tab',{isComposing:true}));
+  assert(!r.key('Tab',{keyCode:229}));
+  assert(r.key('Tab'));assert.equal(r.selected,'k');
+  assert.equal(String(E.evaluate(E.parse(r.input.value),4)),'10');
+}
+{
+  const r=rig('10+1',3,4);
+  assert(!r.click('constructor'));
+  r.click('fraction');
+  r.input.setSelectionRange(0,0);
+  assert(!r.key('Tab'));assert.equal(r.status,null);
+  assert.equal(String(E.evaluate(E.parse(r.input.value),0)),'21/2');
+  r.editor.destroy();
+  assert(!r.click('sum'));
+}
+{
+  const r=rig();
+  r.click('sum');
+  r.input.setSelectionRange(0,r.input.value.length);
+  r.type('n^2');
+  assert(!r.key('Tab'));assert.equal(r.status,null);
+  assert.equal(r.input.value,'n^2');
+}
+{
+  const r=rig('3.75+k');
+  // The default atomic template retains precedence when pasted inside an expression.
+  r.input.setSelectionRange(0,4);
+  r.click('fraction');
+  assert.equal(r.input.value,'((3.75)/(2))+k');
+  assert.equal(r.selected,'2');
+  r.type('4');
+  assert.equal(E.format(E.parse(r.input.value,null)),'((15/4/4)+k)');
+  assert(!r.key('Tab',{ctrlKey:true}));
+}
+console.log('PASS formula editor: insertion, selection wrap, slots, nesting, escape, IME, precedence, lifecycle');

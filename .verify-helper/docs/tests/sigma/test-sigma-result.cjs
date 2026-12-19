@@ -1,0 +1,52 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const dir=process.env.SIGMA_DIR||__dirname;
+const E=require(path.join(dir,'engine.js'));
+const O=require(path.join(dir,'optimize.js'));
+const S=require(path.join(dir,'code-output.js'));
+const R=require('./sigma-result.js');
+const q=E.q;
+const seq=E.analyze('harmonic(n)',{start:3,skipGuess:true});
+let v=R.view(seq,{n:'5',mode:'direct',functionName:'harmonic_sum'});
+assert.equal(v.exact,'137/60');
+assert.equal(v.exactLabel,'厳密値');
+assert.equal(v.mod,null);
+assert.equal(v.call,'::harmonic_sum(5).str()');
+assert.equal(v.callValue,v.exact);
+assert.equal(v.proof,'proven');
+assert.equal(v.callLabel,'厳密値');
+assert.equal(R.view(seq).n,10);
+for(const invalid of ['', '3.0','3e0', '0x5','5.1','abc','-5',-1,99,Infinity,NaN,9007199254740992]){
+ v=R.view(seq,{n:invalid});assert.equal(v.available,false,String(invalid));assert.equal(v.exact,null); assert.equal(v.call,null);
+}
+const sample={mode:'samples',seq:['1/2','-1/3','18'],start:2,samplePoints:[{n:2},{n:5},{n:10}],fast:{start:0,proven:false}};
+v=R.view(sample,{n:5,mode:'fast-prefix',output:{symbols:{name:'find_value'}}});
+assert.deepEqual(v.indices,[2,5,10]);assert.equal(v.start,2);assert.equal(v.end,10);
+assert.equal(v.exactLabel,'入力データの値');
+assert.equal(v.exact,'-1/3');assert.equal(v.mod,'665496235');assert.equal(v.call,'::find_value(5)[5]');
+assert.equal(v.callValue,null);assert.equal(v.proof,'guessed');
+assert.equal(R.view(sample,{n:3,mode:'fast-prefix'}).available,false);
+assert.equal(R.view(sample,{n:5,mode:'direct'}).call,null);
+assert.equal(R.view({seq:['1/998244353'],start:0,fast:{proven:true}},{mode:'fast-nth'}).mod,null);
+assert.equal(R.view({seq:['9'],start:257,simple:{}},{n:257}).call,null);
+assert.equal(R.view({...seq,g:null},{n:5,mode:'recurrence'}).call,null);
+assert.equal(R.view(seq,{n:5,mode:'direct',functionName:'class'}).call,null);
+assert.equal(R.view(seq,{n:5,mode:'direct',codeAvailable:false}).call,null);
+assert.equal(R.view(seq,{n:5,mode:'direct',codeAvailable:false}).exact,'137/60');
+const functionResult=E.analyze('n^2+1');
+const output=S.sequence(functionResult,'direct',false,'square_plus_one');
+let direct=R.view(functionResult,{n:8,mode:'direct',functionName:'wrong_name',output});
+assert.ok(output.signature.includes('square_plus_one('));
+assert.equal(direct.call,'::square_plus_one(8).str()');
+assert.equal(direct.callValue,'65');
+for(let i=1;i<=30;i++){
+ const value=new E.Q(-9007199254740991001n+BigInt(i),i),mock={seq:[value],start:3,fast:{start:3,proven:true}};
+ const label=R.view(mock,{n:'3',mode:'fast-prefix'});
+ assert.equal(label.exact,String(value));
+ assert.equal(label.mod,String(O.residue(value)));
+ assert.equal(label.call,'::solve(3)[0]');
+ assert.equal(label.callValue,label.mod);
+}
+assert.equal(R.view(null).available,false);
+console.log('PASS: exact/known point selection, proof separation, custom/signature names, normalized residues, bounds, and sparse data');
