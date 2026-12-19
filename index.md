@@ -295,6 +295,10 @@ data:
       title: "\u633F\u5165\u524A\u9664\u3064\u304D\u30D3\u30C3\u30C8\u5217\u306E rank\u30FB\
         select"
     - icon: ':warning:'
+      path: daily/data-structure/DynamicBitset.hpp
+      title: "\u52D5\u7684 bitset\u30FB\u30B7\u30D5\u30C8\u30FB\u5171\u901A\u8981\u7D20\
+        \u6570"
+    - icon: ':warning:'
       path: daily/data-structure/DynamicBoundedSubarraySums.hpp
       title: "\u70B9\u66F4\u65B0\u4ED8\u304D\u9577\u3055\u5236\u7D04\u90E8\u5206\u914D\
         \u5217\u548C"
@@ -3884,6 +3888,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_dynamic_arithmetic_subarrays.cpp
       title: tests/daily_dynamic_arithmetic_subarrays.cpp
+    - icon: ':warning:'
+      path: tests/daily_dynamic_bitset.cpp
+      title: tests/daily_dynamic_bitset.cpp
     - icon: ':warning:'
       path: tests/daily_dynamic_bounded_subarray_sums.cpp
       title: tests/daily_dynamic_bounded_subarray_sums.cpp
