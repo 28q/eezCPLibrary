@@ -223,9 +223,28 @@ function sampleFieldIssue(result){
  if(bad(seeds))return 'この候補が参照する値または初期値の分母が 998244353 の倍数で、この法の C++ は生成できません。';
  return null;
 }
+// FPS Newton only works for a nonsingular root of F(0,G(0)).
+// Check the exact same field and branch as algebraic_series before
+// offering C++ whose runtime would reject even the constant coefficient.
+function algebraicFieldIssue(result){
+ const plan=result?.fast;
+ if(plan?.kind!=='algebraic')return null;
+ const p=plan.polynomials;
+ if(!Array.isArray(p)||p.length!==3||p.some(row=>!Array.isArray(row)||!row.length))
+  return '代数的母関数の係数を確認できないため、C++ は生成できません。';
+ let a,b,c,i;
+ try{[a,b,c]=p.map(row=>row.map(O.residue)[0]);i=O.residue(plan.initial);}
+ catch{return '代数的母関数の係数か初期値の分母が 998244353 の倍数のため、この C++ は生成できません。';}
+ const mod=BigInt(O.MOD);
+ if((a+b*i+c*i*i)%mod!==0n)
+  return '法 998244353 で初期値が代数方程式を満たさないため、この C++ は生成できません。';
+ if((b+2n*c*i)%mod===0n)
+  return '法 998244353 で x = 0 の初期値における G の偏微分が 0 のため、FPS Newton 法では C++ を生成できません。';
+ return null;
+}
 function generate(result,target='nth'){
  const plan=result.fast;if(!plan)throw Error('この式に対応する高速計算方法はまだ検出できません。探索上限・項数を増やすか、厳密計算モードを使ってください。');
- const fieldIssue=sampleFieldIssue(result);if(fieldIssue)throw Error(fieldIssue);
+ const fieldIssue=sampleFieldIssue(result)||algebraicFieldIssue(result);if(fieldIssue)throw Error(fieldIssue);
  const strided=plan.kind==='stride-recurrence';
  if(strided){
   if(target!=='nth')throw Error('等間隔の部分列候補は、指定添字1点のC++生成だけに対応します。');
@@ -311,13 +330,14 @@ function generate(result,target='nth'){
   if(plan.kind==='p-recursive'){need('rec_prefix');wrapper='Poly coefficients(int N){return recurrence_prefix(N,'+start+','+matrix(plan.p)+','+poly(plan.seeds)+');}';}
   else {let s=series(plan);wrapper='Poly coefficients(int N){prefix_limit(N);if(N<'+start+')throw runtime_error("N is before START");return '+s+'(N-'+start+');}';}
  }
- const heldout=result.search?.holdout||8;let comment='// C++17, self-contained, modulo 998244353. No Boost / ACL required.\n// Input: '+String(result.source).replace(/[\r\n\u2028\u2029]/g,' ').replace(/[\\]+\s*$/,'')+'\n// '+(plan.proven?'Certified from identities / known recurrence relations.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN. Inferred from finite samples; '+heldout+' held-out terms checked.')+'\n// Method: '+plan.method+'\n// '+(target==='nth'?'coefficient(N) returns a(N).':'coefficients(N)[i] returns a(START+i), START='+start+'.')+'\n// Cost: '+(target==='nth'?plan.nthComplexity:plan.prefixComplexity)+' field operations.\n';
+ const algebraicCheck=plan.kind==='algebraic'?result.gf?.validation:null;
+ const heldout=algebraicCheck?.holdout??(result.search?.holdout||8);let comment='// C++17, self-contained, modulo 998244353. No Boost / ACL required.\n// Input: '+String(result.source).replace(/[\r\n\u2028\u2029]/g,' ').replace(/[\\]+\s*$/,'')+'\n// '+(plan.proven?'Certified from identities / known recurrence relations.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN. Inferred from finite samples; '+heldout+' held-out terms checked.')+'\n// Method: '+plan.method+'\n// '+(target==='nth'?'coefficient(N) returns a(N).':'coefficients(N)[i] returns a(START+i), START='+start+'.')+'\n// Cost: '+(target==='nth'?plan.nthComplexity:plan.prefixComplexity)+' field operations.\n';
  if(plan.kind==='rational'){
   const {Q,taps}=rationalData(plan);
   comment+='// Dispatch: '+(target==='nth'?(Q.length<=2?'finite numerator / geometric tail.':'direct recurrence near the origin, otherwise Bostan-Mori.'):(taps.length<=24?'sparse denominator recurrence, O((N+1)(1+#lags)) work.':'short prefix: direct recurrence; large prefix: Newton FPS inversion.'))+'\n';
  }
  if(plan.kind==='partition')comment+='// Euler pentagonal offsets: small N via O(N sqrt(N)) recurrence; large N via O(M(N)) FPS inversion.\n';
- if(!plan.proven)comment+='// Inferred using '+(result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
+ if(!plan.proven)comment+='// Inferred using '+(algebraicCheck?.train??result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
  if(plan.kind==='p-recursive')comment+='// Requires START <= N < MOD. Singular denominators beyond embedded seeds throw.\n';
  if(plan.kind==='rational-values')comment+='// Reduced rational function A(n)/B(n), not an ordinary generating function.\n// Requires B(n) != 0 modulo 998244353 at each requested index.\n';
  if(strided)comment+='// Domain: N = '+start+' + '+plan.stride+'*k for k >= 0. Other indices throw.\n';
@@ -326,5 +346,5 @@ function generate(result,target='nth'){
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
-root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain,sampleFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
+root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain,sampleFieldIssue,algebraicFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

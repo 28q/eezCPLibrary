@@ -77,6 +77,16 @@ Poly bw_direct_walk(int n,int w,int a){
  }
  return from;
 }
+template<class T>void bw_path_square(const Poly& x,int parity,Poly& square){
+ const int d=(int)x.size();
+ T raw[64]={};
+ for(int i=parity;i<d;i+=2)if(x[i].v){
+  uint64_t v=x[i].v;
+  raw[i]+=v*v;
+  for(int j=parity;j<i;j+=2)if(x[j].v)raw[(i+j)/2]+=2*v*x[j].v;
+ }
+ for(int j=0;j<d;++j)square[j]=mint((long long)(raw[j]%MOD));
+}
 Poly bw_path_power(long long n,int d){
  Poly prev{1},pol{0,1};
  for(int i=2;i<=d;++i){
@@ -87,35 +97,35 @@ Poly bw_path_power(long long n,int d){
  }
  vector<pair<int,mint>> nonzero;
  for(int j=0;j<d;++j)if(pol[j].v)nonzero.push_back({j,pol[j]});
- Poly x(d);x[0]=1;
+ Poly x(d),square(d);x[0]=1;int parity=0;
  for(int bit=39;bit>=0;--bit){
   if(bit>0&&(n>>bit)==0)continue;
-  // Symmetric squaring, reduced by the monic characteristic polynomial.
-  __uint128_t raw[127]={};
-  for(int i=0;i<d;++i)if(x[i].v){
-   uint64_t v=x[i].v;
-   raw[2*i]+=v*v;
-   for(int j=0;j<i;++j)if(x[j].v)raw[i+j]+=2*v*x[j].v;
+  // P_d contains only powers of parity d; reduction preserves parity.
+  // Each square has even degrees, stored with index = degree / 2.
+  // At most ceil(d/2) ordered products land in one coefficient;
+  // 18*(MOD-1)^2 fits uint64_t, but 19*(MOD-1)^2 does not.
+  if(d<=36)bw_path_square<uint64_t>(x,parity,square);
+  else bw_path_square<__uint128_t>(x,parity,square);
+  for(int j=d-1;j>=(d+1)/2;--j)if(square[j].v)
+   for(auto [k,c]:nonzero)square[j-(d-k)/2]-=square[j]*c;
+  parity=int(n>>bit&1);
+  for(int j=parity;j<d;j+=2)x[j]=square[j/2];
+  // Only odd d allows an x^(d-1) term in the even square to overflow.
+  if(parity&&(d&1)){
+   const mint overflow=square[d/2];
+   for(auto [k,c]:nonzero)x[k]-=overflow*c;
   }
-  Poly y(2*d-1);
-  for(int j=0;j<2*d-1;++j)y[j]=mint((long long)(raw[j]%MOD));
-  for(int j=2*d-2;j>=d;--j)if(y[j].v)
-   for(auto [k,c]:nonzero)y[j-d+k]-=y[j]*c;
-  if(n>>bit&1){
-   const mint overflow=y[d-1];
-   for(int j=d-1;j>0;--j)y[j]=y[j-1];
-   y[0]=0;
-   for(auto [j,c]:nonzero)y[j]-=overflow*c;
-  }
-  y.resize(d);x.swap(y);
  }
+ for(int i=1-parity;i<d;i+=2)x[i]=0;
  return x;
 }
 Poly bw_apply_path_power(const Poly& power,int a){
- int d=(int)power.size();Poly value(d),from(d),to(d);from[a]=1;
+ int d=(int)power.size(),parity=a&1;Poly value(d),from(d),to(d);from[a]=1;
  for(int i=0;i<d;++i){
-  if(power[i].v)for(int j=0;j<d;++j)value[j]+=power[i]*from[j];
-  for(int j=0;j<d;++j)to[j]=(j?from[j-1]:mint(0))+(j+1<d?from[j+1]:mint(0));
+  // After i steps, only heights of parity a+i are reachable.
+  if(power[i].v)for(int j=parity;j<d;j+=2)value[j]+=power[i]*from[j];
+  parity^=1;
+  for(int j=parity;j<d;j+=2)to[j]=(j?from[j-1]:mint(0))+(j+1<d?from[j+1]:mint(0));
   from.swap(to);
  }
  return value;

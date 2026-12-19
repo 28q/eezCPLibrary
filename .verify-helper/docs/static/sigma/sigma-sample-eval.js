@@ -212,7 +212,7 @@ function mountScalar(panel,result){
  try{run=scalarEvaluator(result);}catch(error){panel.append(node('p',detailError(error)));return;}
  if(!run){panel.hidden=true;return;}
  const details=node('details'),summary=node('summary','指定した n の候補値を確認');
- const help=node('p','入力にない添字の値は未証明です。法の値には、生成C++と同じ計算を使います。');
+ const help=node('p','入力にない添字の値は未証明です。法の値は、生成C++の単項出力と同じ規則です。列の出力は別の条件に従います。');
  help.id='sigma-sample-scalar-help';
  const form=node('form'),label=node('label','添字 n'),input=node('input'),button=node('button','候補値を計算');
  form.className='sigma-sample-scalar-form';label.htmlFor=input.id='sigma-sample-scalar-n';
@@ -234,8 +234,11 @@ function mountScalar(panel,result){
   const scope={observed:'入力済みの添字',unobserved:'未入力・入力範囲内',extrapolation:'外挿・入力範囲外'};
   message.append(node('p',scope[row.scope]+' · 推測に基づく候補値'));
   const values=node('dl');
-  for(const [name,cell] of [['候補の厳密値',row.exact],['mod 998244353',row.field]])
-   values.append(node('dt',name),node('dd',cell.value??detailError(cell)));
+  const modDescription=row.exact.value!==undefined&&row.field.code==='field-pole'?
+   '候補式の分母を法で評価すると0です。厳密値を約分してから剰余を取る計算とは異なり、この添字は単項C++では計算できません。':
+   row.field.value??detailError(row.field);
+  values.append(node('dt','候補の厳密値'),node('dd',row.exact.value??detailError(row.exact)),
+   node('dt','mod 998244353'),node('dd',modDescription));
   message.append(values);
  });
  form.append(label,input,button);details.append(summary,help,form,message);panel.append(details);

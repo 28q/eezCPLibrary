@@ -133,7 +133,7 @@
     if(visible){
       const text=issue.line?issue.line+'行目：'+issue.message:issue.message;
       if(message.textContent!==text)message.textContent=text;
-      jump.textContent=issue.kind==='order'?'列順欄を選択':issue.column?issue.column+' の位置へ移動':issue.start===issue.end?'入力位置へ移動':'該当する位置を選択';
+      jump.textContent=issue.kind==='order'?'列順欄を選択':issue.kind==='count'?'上限を超えた分を選択':issue.column?issue.column+' の位置へ移動':issue.start===issue.end?'入力位置へ移動':'該当する位置を選択';
     }else message.textContent='';
     if(visible&&issue.kind==='order')order.setAttribute('aria-invalid','true');else order.removeAttribute('aria-invalid');
     if(visible&&issue.kind!=='order')target.setAttribute('aria-invalid','true');else target.removeAttribute('aria-invalid');
