@@ -204,23 +204,23 @@ data:
   isVerificationFile: false
   path: daily/fps/SparseFormalPowerSeries.hpp
   requiredBy:
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MultivariateSeries.hpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_sparse_and_spectrum.cpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/CountingSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
   - daily/fps/FPS.hpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_sparse_and_spectrum.cpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-19 03:30:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
 documentation_of: daily/fps/SparseFormalPowerSeries.hpp
 layout: document
 title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\

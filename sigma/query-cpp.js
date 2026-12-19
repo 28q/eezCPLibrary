@@ -47,6 +47,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  function seq(plan){const name='sequence_'+seqSerial++;const code=F.generate({source:'required sequence',fast:{...plan,start:0,method:'Sequence precomputation',nthComplexity:'see caller',prefixComplexity:'see caller'}},'prefix').split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return N=>'[&](){auto tmp='+name+'::coefficients('+N+'); Poly out;out.reserve(tmp.size());for(auto x:tmp)out.push_back(mint(x.v));return out;}()';}
  function integer(a){if(a.type==='num'&&a.value.b===1n){if(a.value.a < -1000000000000n||a.value.a>1000000000000n)throw Error('整数引数の定数は絶対値10^12以下です');return '(__int128('+a.value.a+'))';}if(a.type==='var')return '(__int128('+field(a.name)+'))';if(a.type==='neg')return '(-'+integer(a.x)+')';if(a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2)return 'std::'+a.name+'('+a.args.map(integer).join(',')+')';if(a.type==='bin'&&['+','-','*'].includes(a.op))return '(__int128(checked_signed('+integer(a.left)+a.op+integer(a.right)+')))';throw Error('整数の添字に変換できません: '+E.format(a));}
  function expr(a){if(a.type==='num')return 'mint('+lit(a.value)+')';if(a.type==='var')return 'mint('+field(a.name)+')';if(a.type==='neg')return '(-'+expr(a.x)+')';if(a.type==='bin'){if(a.op==='^')return '('+expr(a.left)+').pow(checked_nonnegative('+integer(a.right)+'))';return '('+expr(a.left)+a.op+expr(a.right)+')'}let args=a.args.map(integer),small=args.map(x=>'checked_signed('+x+')');switch(a.name){case 'factorial':return 'comb.factorial('+small[0]+')';case 'binomial':return 'comb.choose('+small.join(',')+')';case 'rising':return 'comb.rising('+small.join(',')+')';case 'falling':return 'comb.falling('+small.join(',')+')';case 'gcd':return 'mint(std::gcd('+small.join(',')+'))';case 'lcm':return 'lcm_mod('+small.join(',')+')';case 'mod':return 'sigma_euclidean_mod('+small.join(',')+')';case 'min':case 'max':return 'mint(std::'+a.name+'('+small.join(',')+'))';case 'abs':return 'mint(llabs('+small[0]+'))';default:throw Error('セルの高速評価は未対応です: '+a.name)}}
+ if(p.id==='triangular-geometric'){
+  const Tri=root.SigmaTriGeometric||(typeof require!=='undefined'?require('./sigma-tri-geometric.js'):null);
+  const generated=Tri.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='nested-affine-clip'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
   const generated=N.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
@@ -66,6 +70,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  if(p.id==='weighted-vandermonde'){
   const VDM=root.SigmaVandermonde||(typeof require!=='undefined'?require('./sigma-vandermonde.js'):null);
   const generated=VDM.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='binomial-progression'){
+  const BP=root.SigmaBinomialProgression||(typeof require!=='undefined'?require('./sigma-binomial-progression.js'):null);
+  const generated=BP.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-weighted-range'){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);

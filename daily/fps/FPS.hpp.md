@@ -610,13 +610,13 @@ data:
   isVerificationFile: false
   path: daily/fps/FPS.hpp
   requiredBy:
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MultivariateSeries.hpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_advanced.cpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/CountingSeries.hpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_toolkit.cpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-20 02:19:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

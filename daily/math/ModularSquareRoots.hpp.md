@@ -266,24 +266,24 @@ data:
   isVerificationFile: false
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MultivariateSeries.hpp
+  - tests/sum_two_squares.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/modular_square_roots.cpp
+  - daily/math/SumTwoSquares.hpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/CountingSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
   - daily/fps/FPS.hpp
-  - daily/math/SumTwoSquares.hpp
-  - tests/daily_fps_advanced.cpp
-  - tests/sum_two_squares.cpp
-  - tests/modular_square_roots.cpp
-  - tests/daily_fps_toolkit.cpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-16 01:14:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
-  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
 documentation_of: daily/math/ModularSquareRoots.hpp
 layout: document
 title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"

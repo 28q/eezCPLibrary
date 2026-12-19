@@ -132,11 +132,26 @@ function sequence(result, options, target) {
   const prefix = target === 'fast-prefix' || target === 'prefix';
   const start = integer(plan.start) ?? 0n;
   let limit = I64_MAX;
-  if (prefix || !['rational', 'polynomial', 'quasipolynomial', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
+  if (prefix || !['rational', 'rational-values', 'polynomial', 'quasipolynomial', 'p-recursive'].includes(plan.kind)) limit = BigInt(PREFIX_LIMIT - 1);
   if (plan.kind === 'p-recursive' && !prefix) limit = MOD - 1n;
   const violation = (n !== null && (n < start || n > limit)) ? 'この添字は生成 C++ の対応範囲外です。' : '';
   let approach;
   if (plan.kind === 'rational') approach = rational(plan, prefix, n, start, violation);
+  else if (plan.kind === 'rational-values') {
+    const coeffs = plan.B.map(fieldCoefficient);
+    const unavailable = coeffs.every(x => x && x.a === 0n);
+    let zeroAtN = false;
+    if (!violation && n !== null && coeffs.every(x => x?.b === 1n))
+      zeroAtN = coeffs.reduceRight((v, x) => (v * (n % MOD) + x.a) % MOD, 0n) === 0n;
+    approach = {
+      strategy: prefix ? '有理関数を Horner 法で評価し、一括逆元で列を計算' : '有理関数の分子と分母を Horner 法で評価',
+      selection: unavailable ? '法 998244353 で分母が零多項式のため、C++ は生成できません。'
+        : violation || (zeroAtN ? 'この添字では分母が法 998244353 で 0 です。' : ''),
+      conditions: '求める各添字で分母が法 998244353 で非零。失敗時は例外。',
+      cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'],
+      unavailable,
+    };
+  }
   else if (plan.kind === 'partition') approach = partition(n, start, prefix, violation);
   else if (plan.kind === 'polynomial') approach = {
     strategy: '多項式に変形し Horner 法で評価', selection: violation,

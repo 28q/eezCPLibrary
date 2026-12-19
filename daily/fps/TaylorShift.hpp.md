@@ -89,15 +89,15 @@ data:
   isVerificationFile: false
   path: daily/fps/TaylorShift.hpp
   requiredBy:
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/FPS.hpp
-  - tests/daily_fps_advanced.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_advanced.cpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/DifferentialSeries.hpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

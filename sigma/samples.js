@@ -40,6 +40,73 @@ function validateQuasi(plan,test) {
  }
  return residues.size===plan.period;
 }
+// Input columns for P(n)=y Q(n), cleared over Z rather than dividing by y.
+function ratioRows(points,cap){
+ return points.map(({n,value:y})=>{
+  const powers=[1n];for(let j=1;j<=cap;j++)powers.push(powers.at(-1)*BigInt(n));
+  return [powers.map(x=>x*y.b),powers.map(x=>-x*y.a)];
+ });
+}
+function fullRankModulo(rows,columns){
+ const prime=1000003n,p=Number(prime),a=rows.map(r=>r.map(x=>Number((x%prime+prime)%prime)));
+ // Multiply by nonzero pivots rather than computing inverses. Full rank in
+ // this field certifies full rank over Q; lower rank proves nothing over Q.
+ for(let j=0;j<columns;j++){
+  const k=a.findIndex((r,i)=>i>=j&&r[j]!==0);if(k<0)return false;
+  [a[j],a[k]]=[a[k],a[j]];
+  for(let i=j+1;i<a.length;i++)if(a[i][j]){
+   const x=a[i][j],d=a[j][j];
+   for(let z=j+1;z<columns;z++)a[i][z]=(a[i][z]*d-a[j][z]*x)%p;
+  }
+ }
+ return true;
+}
+function polyDivide(a,b){
+ const r=a.slice(),quotient=Array.from({length:Math.max(1,a.length-b.length+1)},()=>q(0));
+ for(let i=r.length-b.length;i>=0;i--){
+  const x=r[i+b.length-1].div(b.at(-1));quotient[i]=x;
+  for(let j=0;j<b.length;j++)r[i+j]=r[i+j].sub(x.mul(b[j]));
+ }
+ return [trim(quotient),trim(r)];
+}
+const zeroPoly=p=>p.length===1&&p[0].zero();
+function primitiveRatio(a,b){
+ let g=a,h=b;
+ while(!zeroPoly(h)){const r=polyDivide(g,h)[1];g=h;h=r;}
+ a=polyDivide(a,g)[0];b=polyDivide(b,g)[0];
+ const gcd=(x,y)=>{if(x<0n)x=-x;if(y<0n)y=-y;while(y)[x,y]=[y,x%y];return x;};
+ const terms=[...a,...b],lcm=terms.reduce((d,x)=>d/gcd(d,x.b)*x.b,1n);
+ const ints=terms.map(x=>x.a*(lcm/x.b)),unit=ints.reduce(gcd,0n)*(ints.at(-1)<0n?-1n:1n);
+ return {A:ints.slice(0,a.length).map(x=>q(x/unit)),B:ints.slice(a.length).map(x=>q(x/unit))};
+}
+function ratioValue(plan,n){
+ const d=E.polyEval(plan.B,n);return d.zero()?null:E.polyEval(plan.A,n).div(d);
+}
+function ratioFit(plan,points){return points.every(pt=>ratioValue(plan,pt.n)?.eq(pt.value)===true);}
+function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts){
+ const cap=Math.min(6,degreeCap),maxCols=Math.min(2*cap+2,maxUnknowns,training.length-1);
+ if(cap<1||maxCols<3)return {plan:null,attempts:0};
+ let attempts=0,deadline=Date.now()+3000;
+ const basis=ratioRows(training.slice(0,maxCols+1),cap);
+ for(let cols=3;cols<=maxCols;cols++)for(let d=1;d<=cap;d++){
+  const aSize=cols-d-1;if(aSize<1||aSize>cap+1)continue;
+  if(attempts>=maxAttempts||Date.now()>deadline)return {plan:null,attempts};
+  attempts++;
+  // A true fit of these degrees is uniquely identified up to scale by its
+  // first cols−1 defined points: cross multiplication has degree ≤ cols−2.
+  // Two additional rows screen tentative fits, then we check ALL training.
+  const equations=basis.slice(0,cols+1).map(([a,b])=>a.slice(0,aSize).concat(b.slice(0,d+1)));
+  if(fullRankModulo(equations,cols))continue;
+  const x=E.nullVector(equations,cols);if(!x)continue; // rank exactly cols−1
+  const a=trim(x.slice(0,aSize)),b=trim(x.slice(aSize));if(zeroPoly(b))continue;
+  const plan={kind:'rational-values',...primitiveRatio(a,b),start:0,proven:false,
+   method:'データから有理関数を推測 → Horner 法で分子・分母を評価'};
+  // Cross multiplication can accept bogus values at a shared zero. Recheck
+  // using the reduced rational function so removable zeros do not mask data.
+  if(plan.B.length>1&&ratioFit(plan,training))return {plan,attempts};
+ }
+ return {plan:null,attempts};
+}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
@@ -50,20 +117,45 @@ function analyze(text,options={}){
  const points=parse(text,options.sampleFormat||'pairs',Number(options.sampleStart)||0),seq=points.map(p=>p.value),start=points[0].n,count=seq.length,holdout=Math.min(8,Math.max(2,Math.floor(count/4))),train=count-holdout,consecutive=points.every((p,i)=>p.n===start+i);
  const orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree))),maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96));
  const training=points.slice(0,train),test=points.slice(train);
- const ordinary=options.exactSearch?null:polynomial(training,train,Math.min(32,degreeCap));
+ const polynomialFit=options.exactSearch?null:polynomial(training,train,Math.min(32,degreeCap));
+ // Do not prioritize an exact-fit interpolant without redundant evidence
+ // over a quasipolynomial/rational model with extra training checks.
+ const supportedPolynomial=polynomialFit&&train>=polynomialFit.length+2?polynomialFit:null;
+ const proposed=options.exactSearch||supportedPolynomial?null:proposeQuasi(training,degreeCap,maxUnknowns,holdout);
+ const ratioSearch=options.exactSearch||supportedPolynomial||proposed?{plan:null,attempts:0}:proposeRatio(training,degreeCap,maxUnknowns,maxAttempts);
+ const ordinary=supportedPolynomial||(!proposed&&!ratioSearch.plan?polynomialFit:null);
+ // Fix the model without looking at the held-out values. A failed test does
+ // not promote another period, degree, or family (nor an uncovered class).
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
- const proposed=options.exactSearch||ordinary?null:proposeQuasi(training,degreeCap,maxUnknowns,holdout);
- // Never try another period or a more complex family after viewing a holdout
- // mismatch. Nor may we extrapolate a branch not covered in that holdout.
  const quasi=proposed&&validateQuasi(proposed,test)?proposed:null;
+ const ratio=ratioSearch.plan&&ratioFit(ratioSearch.plan,test)?ratioSearch.plan:null;
  let g=null,attempts=0,deadline=Date.now()+60000;
- if(!ordinary&&!proposed&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline});if(g)break outer;}}}
+ if(!ordinary&&!proposed&&!ratioSearch.plan&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline});if(g)break outer;}}}
  let fast=null,gf=null;if(p){fast={kind:'polynomial',p,start:0,proven:false,method:'データから多項式を推測 → Horner 法'};let rat=O.rationalGF(ast(p));gf={kind:'通常母関数（推測）',formula:'('+E.polyText(rat.a,'x')+') / ('+E.polyText(rat.b,'x')+')',proven:false};}
- else if(quasi)fast=quasi;
+ else if(quasi||ratio)fast=quasi||ratio;
  else if(g){g.proven=false;if(g.degree===0){let Q=g.p.map(x=>x[0]).reverse(),P=trim(mul(seq.slice(0,g.order),Q).slice(0,g.order));fast={kind:'rational',P,Q,start,proven:false,method:'データから定数係数漸化式を推測 → Bostan–Mori / FPS inverse'};gf={kind:'通常母関数（推測）',formula:'('+E.polyText(P,'x')+') / ('+E.polyText(Q,'x')+')',proven:false};}else fast={kind:'p-recursive',p:g.p,order:g.order,degree:g.degree,seeds:seq,start,proven:false,method:'データからP-recursiveを推測 → 専用漸化式'};}
- if(fast){fast.nthComplexity=quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');fast.prefixComplexity=quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');fast.modulus=998244353;}
- const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){const n=points.at(-1).n+i;try{let v;if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}predictions.push({n,value:v});}catch{break;}}
- return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式を探索できます。')},differential:O.differentialEquation(g,seq,start),search:{maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice:quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':proposed?'訓練点に合う準多項式は、末尾の検算点で全剰余を確認できないか、一致しませんでした。別の周期での再試行はしていません。':fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。'};
+ if(fast){
+  fast.nthComplexity=ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
+  fast.prefixComplexity=ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
+  fast.modulus=998244353;
+ }
+ const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){
+  const n=points.at(-1).n+i;try{let v;
+   if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(ratio)v=ratioValue(ratio,n);
+   else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}
+   predictions.push({n,value:v});
+  }catch{break;}
+ }
+ const sampleNotice=quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':
+  proposed?'訓練点に合う準多項式は、末尾の検算点で全剰余を確認できないか、一致しませんでした。別の周期での再試行はしていません。':
+  ratio?'既約化した有理関数の候補（未証明）。検算点で一致しました。新しい添字で分母が 0 なら未定義です。':
+  ratioSearch.plan?'訓練点に合う有理関数は、末尾の検算点で一致しないか、分母が 0 でした。検算結果を使った再試行はしていません。':
+  fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
+  options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
+ return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
+  simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
+  structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。')},
+  differential:O.differentialEquation(g,seq,start),search:{maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 root.SigmaSamples={parse,analyze,parseValue:value};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

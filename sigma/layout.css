@@ -34,3 +34,23 @@ main{max-width:1100px;margin:0 auto;padding:0 20px}
 .sigma-diagnostic p{margin:0 0 5px}.sigma-diagnostic div{display:flex;flex-wrap:wrap;gap:5px}
 .sigma-diagnostic button{padding:6px 9px;border:1px solid #c8aa97;border-radius:6px;background:#fff;color:#672c14}
 @media(max-width:650px){.sigma-diagnostic{margin-inline:10px}.sigma-diagnostic button{min-height:36px}}
+
+#sigma-math-examples{font-size:13px;color:var(--ink)}
+.sigma-example-controls{display:grid;gap:8px;margin-top:9px}
+.sigma-example-controls label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+#sigma-example-search{width:100%;min-height:38px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+#sigma-example-categories{display:flex;flex-wrap:wrap;gap:5px}
+.sigma-example-controls button{min-height:34px}
+#sigma-math-examples button[aria-pressed="true"]{background:var(--mint);border-color:#c6784b;color:#713011}
+.sigma-example-count{color:var(--muted);margin:6px 0;font-size:12px}
+.sigma-example-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:start}
+#sigma-example-list{list-style:none;margin:0;padding:4px;max-height:13rem;overflow:auto;display:grid;gap:4px}
+#sigma-example-list button{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;min-height:39px;font-size:12px}
+#sigma-example-list button span{flex:none;max-width:40%;color:var(--muted);font-size:10px}
+.sigma-example-preview{min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fffdfb}
+.sigma-example-preview h3{margin:0;font-size:14px}
+.sigma-example-preview p{margin:3px 0 6px;font-size:12px;color:var(--muted)}
+#sigma-example-code{display:block;overflow-wrap:anywhere;color:var(--ink);background:var(--mint);padding:4px 7px}
+#sigma-example-math{overflow-x:auto;padding:6px}
+#sigma-example-apply{min-height:38px;margin-bottom:4px}
+@media(max-width:650px){.sigma-example-grid{grid-template-columns:minmax(0,1fr)}#sigma-example-list{max-height:9rem}#sigma-example-list button,#sigma-example-apply{min-height:44px}}
