@@ -446,7 +446,10 @@ function analyze(text,options={}){
  const hypergeometric=g?.family==='short-hypergeometric';
  // A recurrence must determine the next value at every tested step, not
  // just give a vanishing relation. No more shapes are tried after validation.
- const recurrenceRejected=!!g&&(hypergeometric&&test.some(pt=>pt.value.zero())||!M.verify(g,seq,start,true));
+ // Ratio fitting needs nonzero training values, but verification uses
+ // the original recurrence, not division by a previous sample. A zero
+ // predicted by a nonzero leading coefficient is a valid exact match.
+ const recurrenceRejected=!!g&&!M.verify(g,seq,start,true);
  if(recurrenceRejected)g=null;
  let fast=null,gf=null;if(p){fast={kind:'polynomial',p,start:0,proven:false,method:'データから多項式を推測 → Horner 法'};let rat=O.rationalGF(ast(p));gf={kind:'通常母関数（推測）',formula:'('+E.polyText(rat.a,'x')+') / ('+E.polyText(rat.b,'x')+')',proven:false};}
  else if(periodic){
