@@ -6,6 +6,14 @@ data:
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/convolution/ArbitraryModConvolution.hpp
+    title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u306E\u7573\
+      \u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: daily/fps/ModFPS.hpp
+    title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
+      \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':heavy_check_mark:'
     path: daily/fps/PrimeFieldPolynomialRoots.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
@@ -69,6 +77,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_lp_and_euclid.cpp
     title: tests/daily_lp_and_euclid.cpp
+  - icon: ':warning:'
+    path: tests/daily_mod_fps.cpp
+    title: tests/daily_mod_fps.cpp
   - icon: ':warning:'
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
@@ -242,6 +253,8 @@ data:
   path: daily/math/ModInt.hpp
   requiredBy:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/convolution/ArbitraryModConvolution.hpp
   - verify/custom/atcoder-dp-m.cpp
   - verify/custom/atcoder-dp-y.cpp
   - verify/custom/atcoder-abc362-e.cpp
@@ -262,6 +275,7 @@ data:
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_certificates_and_digits.cpp
+  - tests/daily_mod_fps.cpp
   - tests/daily_fornberg_stencil.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_cauchy_linear_system.cpp

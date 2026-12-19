@@ -20,6 +20,11 @@ data:
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
   - icon: ':warning:'
+    path: daily/fps/GeometricMoments.hpp
+    title: "\u7B49\u5DEE\u6570\u5217\u306E\u7D2F\u4E57\u548C\u30FB\u6307\u6570\u91CD\
+      \u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u533A\u9593\u548C\u3068\u5DEE\u5206\
+      \u9006\u6F14\u7B97"
+  - icon: ':warning:'
     path: daily/fps/ImplicitSystem.hpp
     title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
       \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
@@ -32,6 +37,10 @@ data:
     path: daily/fps/MatrixSeries.hpp
     title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
       \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
+  - icon: ':warning:'
+    path: daily/fps/ModFPS.hpp
+    title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
+      \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':warning:'
     path: daily/fps/MultivariateSeries.hpp
     title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
@@ -46,6 +55,11 @@ data:
     title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
       \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
       \u4E57\u548C"
+  - icon: ':warning:'
+    path: daily/fps/ProductTree.hpp
+    title: "\u5168\u56E0\u5B50\u306E\u9664\u5916\u7A4D\u306E\u6307\u5B9A\u4FC2\u6570\
+      \u30FB\u591A\u9805\u5F0F\u7A4D\u306E\u4FC2\u6570\u306B\u95A2\u3059\u308B\u504F\
+      \u5FAE\u5206"
   - icon: ':warning:'
     path: daily/fps/RationalQueries.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
@@ -75,11 +89,17 @@ data:
     path: tests/daily_fps_matrix.cpp
     title: tests/daily_fps_matrix.cpp
   - icon: ':warning:'
+    path: tests/daily_fps_moments.cpp
+    title: tests/daily_fps_moments.cpp
+  - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_mod_fps.cpp
+    title: tests/daily_mod_fps.cpp
   - icon: ':warning:'
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
@@ -309,12 +329,15 @@ data:
   requiredBy:
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
+  - daily/fps/GeometricMoments.hpp
   - daily/fps/DifferentialSeries.hpp
   - daily/fps/PolynomialTools.hpp
   - daily/fps/MatrixSeries.hpp
+  - daily/fps/ModFPS.hpp
   - daily/fps/MultivariateSeries.hpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/ImplicitSystem.hpp
+  - daily/fps/ProductTree.hpp
   - daily/fps/RationalQueries.hpp
   - daily/fps/PartialFractions.hpp
   - daily/fps/CountingSeries.hpp
@@ -323,9 +346,11 @@ data:
   - daily/math/SumTwoSquares.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_moments.cpp
   - tests/sum_two_squares.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
+  - tests/daily_mod_fps.cpp
   - tests/modular_square_roots.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/daily_rational_queries.cpp

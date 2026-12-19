@@ -86,6 +86,15 @@ for(const name of ['rising','falling'])
  builtin(name,2,'int k=ix(y,0,256);Q r(1);for(int i=0;i<k;i++)r=r*(x'+(name==='rising'?'+':'-')+'Q(i));return r;',['ix']);
 builtin('binomial',2,'return Q(choose(ix(x,-512,512),ix(y,-512,512)),1);',['ix','choose']);
 builtin('catalan',1,'int n=ix(x,0,256);return Q(choose(2*n,n)/(n+1),1);',['ix','choose']);
+define('weighted_binomial_square',`inline Q weighted_binomial_square(const Q& x,long long a,long long b){
+ if(x.b!=1)throw runtime_error("integer index required");if(x.a<0)return Q(0);
+ int n=ix(x,0,1024);if(!n)return Q(1);long long s=a+b;
+ if(a==0||b==0){Z v=1,base=s;for(int e=n;e;e>>=1,base*=base)if(e&1)v*=base;return Q(v,1);}
+ Z p=1,c=s;
+ if(a==b){for(long long i=2;i<=n;i++){c*=(2*i-1)*s;c/=i;}return Q(c,1);}
+ long long d=(a-b)*(a-b);
+ for(long long i=2;i<=n;i++){Z next=((2*i-1)*s*c-(i-1)*d*p)/i;p=c;c=next;}return Q(c,1);
+}`,['ix']);
 builtin('franel',1,`int n=ix(x,0,1024);if(n==0)return Q(1);Z before=1,now=2;
 for(long long k=1;k<n;++k){Z next=((7*k*(k+1)+2)*now+8*k*k*before)/((k+1)*(k+1));before=now;now=next;}return Q(now,1);`,['ix']);
 builtin('factorial',1,'return Q(fact(ix(x,0,256)),1);',['ix','fact']);
@@ -149,6 +158,8 @@ function emit(a,needed,scope=new Map([['n','n']]),depth=0){
  }
  if(a.type!=='call')throw Error('未対応の式です');
  if(a.name==='sum'||a.name==='prod'){
+  const W=root.SigmaWeightedSquares||(typeof require==='function'?require('./sigma-weighted-squares.js'):null),w=W?.match(a);
+  if(w){needed.add('weighted_binomial_square');return 'weighted_binomial_square('+E(a.args[3])+','+w[0]+','+w[1]+')';}
   needed.add('range');const [body,v,lo,hi]=a.args,b='bound'+depth;
   return 'range('+String(a.name==='prod')+','+E(lo)+','+E(hi)+',[&](Q '+b+'){return '+
     emit(body,needed,new Map(scope).set(v.name,b),depth+1)+';})';

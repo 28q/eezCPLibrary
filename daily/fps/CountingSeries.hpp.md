@@ -32,6 +32,11 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/GeometricMoments.hpp
+    title: "\u7B49\u5DEE\u6570\u5217\u306E\u7D2F\u4E57\u548C\u30FB\u6307\u6570\u91CD\
+      \u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u533A\u9593\u548C\u3068\u5DEE\u5206\
+      \u9006\u6F14\u7B97"
+  - icon: ':warning:'
     path: daily/fps/LabeledStructures.hpp
     title: "\u9023\u7D50\u30B0\u30E9\u30D5\u30FBDAG\u30FB\u5199\u50CF\u30FB\u8449\u306E\
       \u6570\u5225\u306E\u6728\u3068\u30E9\u30D9\u30EB\u4ED8\u304D\u69CB\u9020\u306E\
@@ -39,6 +44,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_enumeration.cpp
     title: tests/daily_fps_enumeration.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_moments.cpp
+    title: tests/daily_fps_moments.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -678,7 +686,9 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
+  - daily/fps/GeometricMoments.hpp
   - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_moments.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 02:32:20+09:00'

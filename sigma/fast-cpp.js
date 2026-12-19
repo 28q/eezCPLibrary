@@ -190,6 +190,12 @@ function ratioLiterals(plan){
 }
 function generate(result,target='nth'){
  const plan=result.fast;if(!plan)throw Error('この式に対応する高速計算方法はまだ検出できません。探索上限・項数を増やすか、厳密計算モードを使ってください。');
+ const strided=plan.kind==='stride-recurrence';
+ if(strided){
+  if(target!=='nth')throw Error('等間隔の部分列候補は、指定添字1点のC++生成だけに対応します。');
+  if(O.residue(plan.Q[0])===0n)throw Error('最高ラグの係数が法 998244353 で 0 のため、C++を生成できません。');
+  for(const seed of plan.seeds)O.residue(seed);
+ }
  let used=new Set(),definitions=[],serial=0;function need(name){if(used.has(name))return;for(let x of units[name].deps)need(x);used.add(name)}need('mod');
  function series(p){let id='series_'+serial++,body='';
   if(p.kind==='polynomial')body='const Poly p='+poly(p.p)+'; Poly a(N+1);for(int n=0;n<=N;n++)a[n]=eval(p,n);return a;';
@@ -242,9 +248,10 @@ function generate(result,target='nth'){
    wrapper='mint coefficient(u64 N){'+(start?'if(N<'+start+'ULL)throw runtime_error("N is before START");':'')+'static const mint base[]='+base+',coef[]='+coef+';mint ans='+lit(plan.constant)+';for(int j=0;j<'+k+';++j)ans+=coef[j]*base[j].pow(N-'+start+'ULL);return ans;}';
   }
   else if(plan.kind==='rational-values')wrapper='mint coefficient(u64 N){'+ratioLiterals(plan)+'mint x(N%MOD);return eval(A,x)/eval(B,x);}';
-  else if(plan.kind==='rational'){
+  else if(plan.kind==='rational'||strided){
    const {P,Q,taps}=rationalData(plan),d=Q.length-1;
-   const pre='mint coefficient(u64 n){'+(start?'if(n<'+start+'ULL)throw runtime_error("N is before START");n-='+start+'ULL;':'');
+   const domain=strided?'if(n%'+plan.stride+'ULL)throw runtime_error("n is outside the sampled stride");n/='+plan.stride+'ULL;':'';
+   const pre='mint coefficient(u64 n){'+(start?'if(n<'+start+'ULL)throw runtime_error("N is before START");n-='+start+'ULL;':'')+domain;
    if(!d)wrapper=pre+'static const Poly a='+literal(P)+';return n<a.size()?a[n]:mint(0);}';
    else if(d===1){
     const ratio=taps[0][1],seed=P.slice();
@@ -274,7 +281,8 @@ function generate(result,target='nth'){
  if(!plan.proven)comment+='// Inferred using '+(result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
  if(plan.kind==='p-recursive')comment+='// Requires START <= N < MOD. Singular denominators beyond embedded seeds throw.\n';
  if(plan.kind==='rational-values')comment+='// Reduced rational function A(n)/B(n), not an ordinary generating function.\n// Requires B(n) != 0 modulo 998244353 at each requested index.\n';
- if(!['rational','rational-values','polynomial','quasipolynomial','piecewise-polynomial','eventual-periodic','sparse-exponential-values','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
+ if(strided)comment+='// Domain: N = '+start+' + '+plan.stride+'*k for k >= 0. Other indices throw.\n';
+ if(!['stride-recurrence','rational','rational-values','polynomial','quasipolynomial','piecewise-polynomial','eventual-periodic','sparse-exponential-values','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
  let main=target==='nth'?'cout<<coefficient(u64(N)).v<<"\\n";':'if(N>=(1LL<<21))throw runtime_error("prefix requires N < 2^21");auto a=coefficients(int(N));for(size_t i=0;i<a.size();i++)cout<<('+start+'+i)<<" "<<a[i].v<<"\\n";';
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
