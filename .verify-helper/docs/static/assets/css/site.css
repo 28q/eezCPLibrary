@@ -1209,3 +1209,11 @@ pre {
 .dashboard-title-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .sigma-launch{display:inline-flex;align-items:center;gap:.45rem;border-radius:9px;background:#8a350b;color:#fff!important;text-decoration:none!important;padding:.55rem .9rem;font-weight:650;white-space:nowrap}
 .sigma-launch:hover{background:#692400}.sigma-launch:focus-visible{outline:3px solid #dc6b28;outline-offset:3px}
+
+.dashboard-title-row .ds-launch { background: #155b43; }
+.dashboard-title-row .ds-launch:hover { background: #0d4633; }
+.ds-launch span { font-family: var(--mono); }
+@media (max-width: 540px) {
+  .dashboard-title-row { gap: .5rem; }
+  .dashboard-title-row .sigma-launch { font-size: 13px; padding: .5rem .65rem; }
+}
