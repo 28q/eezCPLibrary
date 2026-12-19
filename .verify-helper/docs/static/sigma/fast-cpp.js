@@ -287,5 +287,5 @@ function generate(result,target='nth'){
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
-root.SigmaFastCPP={generate,library};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
+root.SigmaFastCPP={generate,library,rationalData};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

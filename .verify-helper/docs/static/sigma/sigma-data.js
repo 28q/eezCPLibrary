@@ -285,6 +285,8 @@ function guideSamples(result,{format='pairs'}={}){
     notes.push('切替位置の候補によって予測が異なるため、1つを選んでC++を出力することはしません。');break;
    case 'polynomial-holdout':
     notes.push('推定用の点に合う多項式が、末尾の検算用の点とは一致しませんでした。値の転記を確認してください。');showChecks=true;break;
+   case 'quasipolynomial-ambiguous':
+    notes.push('同じ推定用データに複数の周期が合います。予測が異なる添字の実測値を加えると、区別できる場合があります。');break;
    case 'quasipolynomial-holdout':
    case 'periodic-holdout':
     notes.push('周期の検算に使える各剰余の点がそろうよう、末尾側の連続する添字の値を追加すると確認できる場合があります。');showChecks=true;break;
@@ -308,7 +310,7 @@ function guideSamples(result,{format='pairs'}={}){
     }
   }
   const witness=search.disambiguation;
-  if(['periodic','exponential'].includes(witness?.kind)&&Number.isSafeInteger(witness.n)&&
+  if(['periodic','exponential','quasipolynomial'].includes(witness?.kind)&&Number.isSafeInteger(witness.n)&&
     witness.n>=0&&witness.n<=1000000&&!indices.includes(witness.n)&&Array.isArray(witness.alternatives)&&witness.alternatives.length===2){
    // The summary already names the suggested index. Keep the card focused on
    // the two differing predictions and how the user can add a measured value.

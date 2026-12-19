@@ -53,7 +53,8 @@ try{
  // Add markers only to the test binary: the exported code is silent.
  const instrumented=code.replace('if(qs.size()==1){','if(qs.size()==1){std::cerr<<"single\\n";')
     .replace('return sigma_rq_dense::coefficients(static_cast<int>(end));','std::cerr<<"dense "<<end<<"\\n";return sigma_rq_dense::coefficients(static_cast<int>(end));')
-    .replace('value=mint(sigma_rq_nth::coefficient(last).v);','std::cerr<<"nth "<<last<<"\\n";value=mint(sigma_rq_nth::coefficient(last).v);');
+    .replace('mint coefficient(u64 n){','mint coefficient(u64 n){std::cerr<<"nth "<<n<<"\\n";')
+    .replace('mint sigma_rq_advance(const mint* history,int cursor){','mint sigma_rq_advance(const mint* history,int cursor){std::cerr<<"roll\\n";');
  const exe=compile('adaptive',instrumented);
  const dense=Array.from({length:1550},(_,i)=>BigInt(1499-i%1500));
  const sparse=[U,0n,100n,5n,U-1n,5n,31n,0n,27n,U,1000000000n,12n,2277n,9999n];
@@ -75,7 +76,7 @@ try{
  for(const n of [0n,37n,U]){
   const one=send(exe,[n]);
   assert.equal(one.status,0,one.stderr);
-  assert.equal(one.stderr.trim(),'single');
+  assert.equal(one.stderr.trim(),'single\nnth '+n);
   assert.equal(one.stdout.trim(),String(oracle(n)));
  }
  for(const n of [-1n,U+1n]){
@@ -83,9 +84,44 @@ try{
   assert.equal(one.status,1);
   assert.match(one.stderr,/coordinates must be in/);
  }
- const over=send(exe,Array.from({length:60000},(_,i)=>U-BigInt(i)));
+ // Windows at the threshold and at the inclusive 10^12 boundary. A gap
+ // must discard the old window, and repeated/unsorted input must not add seeds.
+ const threshold=1n<<21n;
+ const first=Array.from({length:9},(_,i)=>threshold+BigInt(i));
+ const last=Array.from({length:11},(_,i)=>U-10n+BigInt(i));
+ const around=[...last.slice().reverse(),threshold-1n,...first.slice().reverse(),last[3],first[2],U];
+ const crossed=send(exe,around);
+ assert.equal(crossed.status,0,crossed.stderr);
+ const runPaths=crossed.stderr.trim().split('\n');
+ assert.deepEqual(runPaths.filter(x=>x.startsWith('nth ')),
+  [threshold-1n,...first.slice(0,4),...last.slice(0,4)].map(n=>'nth '+n));
+ assert.equal(runPaths.filter(x=>x==='roll').length,12);
+ assert.deepEqual(crossed.stdout.trim().split('\n'),around.map(oracle).map(String));
+ count+=around.length;
+ const large=60000, start=U-BigInt(large-1), rolling=Array.from({length:4},(_,i)=>oracle(start+BigInt(i)));
+ for(let i=4;i<large;++i)rolling.push(mod(7n*rolling[i-1]-12n*rolling[i-2]+rolling[i-3]+rolling[i-4]));
+ const consecutive=send(exe,Array.from({length:large},(_,i)=>U-BigInt(i)));
+ assert.equal(consecutive.status,0,consecutive.stderr.slice(0,300));
+ assert.deepEqual(consecutive.stdout.trim().split('\n'),rolling.reverse().map(String));
+ assert.equal(consecutive.stderr.match(/nth /g).length,4);
+ count+=large;
+ const over=send(exe,Array.from({length:60000},(_,i)=>U-2n*BigInt(i)));
  assert.equal(over.status,1);
  assert.match(over.stderr,/sparse rational query work limit/);
+ // Nonmonic and improper GF: (2+11 x^31)/(2-6 x^3). Its index classes
+ // are known geometric sequences; this independently tests sparse lag 3.
+ const oddPlan=RQ.match({kind:'lookup',variable:'x',sequence:{kind:'rational',proven:true,
+  P:Array.from({length:32},(_,i)=>E.q(i===0?2:i===31?11:0)),Q:[2,0,0,-6].map(E.q)}});
+ assert.equal(oddPlan.degree,3);
+ assert.equal(oddPlan.taps,1);
+ const odd=compile('sparse_lag',C.generate({source:'nonmonic improper rational',variables:['x'],choices:[oddPlan]},'auto'));
+ function power3(e){let r=1n,b=3n;for(;e;e>>=1n,b=b*b%P)if(e&1n)r=r*b%P;return r;}
+ function oddOracle(n){return mod((n%3n===0n?power3(n/3n):0n)+(n>=31n&&(n-31n)%3n===0n?11n*((P+1n)/2n)*power3((n-31n)/3n):0n));}
+ const oddRows=[0n,30n,31n,32n,34n,...last,last[4],...first];
+ const oddGot=send(odd,oddRows);
+ assert.equal(oddGot.status,0,oddGot.stderr);
+ assert.deepEqual(oddGot.stdout.trim().split('\n'),oddRows.map(oddOracle).map(String));
+ count+=oddRows.length;
  const denseOnly=compile('dense_explicit',C.generate(analysis,'sequence-expression'));
  const old=send(denseOnly,[U]);assert.equal(old.status,1);assert.match(old.stderr,/precomputation.*2\^21|prefix/);
  const small=send(denseOnly,[1n,3n,1n]);assert.deepEqual(small.stdout.trim().split('\n'),[1n,3n,1n].map(oracle).map(String));
@@ -101,4 +137,4 @@ try{
  let a=3n,e=U,pow3=1n;for(;e;e>>=1n,a=a*a%P)if(e&1n)pow3=pow3*a%P;
  assert.deepEqual(send(rank1,[U,0n,2n]).stdout.trim().split('\n'),[String(pow3),'1','9']);
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
-console.log('adaptive rational query: '+count+' ordered oracle comparisons; dense, sparse, budget, finite/geometric and grid dispatch checked');
+console.log('adaptive rational query: '+count+' ordered oracle comparisons; dense, sparse, far clusters, budget, finite/geometric and grid dispatch checked');

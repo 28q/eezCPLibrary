@@ -43,7 +43,9 @@ function polynomial(points,train,degree){let coeff=[q(0)],basis=[q(1)];for(let i
 // Select the period and each branch from training values only. Ordinary
 // polynomials take precedence. Every residue needs at least two extra
 // training samples beyond the fitted coefficients, not just interpolation.
+const polyEqual=(a,b)=>a.length===b.length&&a.every((c,i)=>c.eq(b[i]));
 function proposeQuasi(training,degreeCap,maxUnknowns,holdoutCount) {
+ let best=null;
  for(let period=2;period<=Math.min(8,holdoutCount);++period){
   const groups=Array.from({length:period},()=>[]);
   for(const point of training)groups[point.n%period].push(point);
@@ -54,11 +56,18 @@ function proposeQuasi(training,degreeCap,maxUnknowns,holdoutCount) {
    if(!coeff)break;
    branches.push(coeff);
   }
-  if(branches.length===period && branches.reduce((t,p)=>t+p.length,0)<=maxUnknowns)
-   return {kind:'quasipolynomial',period,branches,start:0,proven:false,
-    method:'剰余ごとの多項式を推測 → Horner 法（周期 '+period+'）'};
+  if(branches.length!==period||branches.reduce((t,p)=>t+p.length,0)>maxUnknowns)continue;
+  const plan={kind:'quasipolynomial',period,branches,start:0,proven:false,
+   method:'剰余ごとの多項式を推測 → Horner 法（周期 '+period+'）'};
+  if(!best){best=plan;continue;}
+  // The two formulas agree on all nonnegative integers iff their branch
+  // polynomials agree on each common residue class (infinitely many points).
+  // A product of periods is a common period and is at most 56 here.
+  for(let r=0;r<best.period*period;++r)
+   if(!polyEqual(best.branches[r%best.period],plan.branches[r%period]))
+    return {...best,alternatives:[best,plan]};
  }
- return null;
+ return best;
 }
 function quasiValue(plan,n){return E.polyEval(plan.branches[n%plan.period],n);}
 function validateQuasi(plan,test) {
@@ -251,7 +260,7 @@ function exponentialGF(plan){
 function nextDistinguishingPoint(kind,models,points){
  if(!models)return null;
  const [a,b]=models,seen=new Set(points.map(pt=>pt.n)),coordinateLimit=1000000;
- const valueAt=kind==='periodic'?periodicValue:expValue;
+ const valueAt=kind==='periodic'?periodicValue:kind==='quasipolynomial'?quasiValue:expValue;
  function answer(n,values=[valueAt(a,n),valueAt(b,n)]){
   return {kind,n,alternatives:values};
  }
@@ -264,6 +273,20 @@ function nextDistinguishingPoint(kind,models,points){
    if(!values[0].eq(values[1]))return answer(n,values);
   }
   return null;
+ }
+ if(kind==='quasipolynomial'){
+  // Within a differing residue class, a nonzero difference polynomial
+  // can vanish at only finitely many integers. Search genuinely new points.
+  const cycle=a.period*b.period,start=points[0].n;
+  let first=Infinity;
+  for(let off=0;off<cycle;++off){
+   let n=start+off;
+   if(polyEqual(a.branches[n%a.period],b.branches[n%b.period]))continue;
+   for(;n<=coordinateLimit&&n<first;n+=cycle){
+    if(!seen.has(n)&&!quasiValue(a,n).eq(quasiValue(b,n))){first=n;break;}
+   }
+  }
+  return first===Infinity?null:answer(first);
  }
  const begin=Math.max(a.begin,b.begin);
  for(let n=a.start;n<begin&&n<=coordinateLimit;n++)if(!seen.has(n)){
@@ -390,7 +413,8 @@ function analyze(text,options={}){
   proposeStride(training,test,holdout,orderCap,maxUnknowns,maxAttempts-ratioSearch.attempts-expSearch.attempts);
  const stride=strided&&M.verify(strided.g,seq,0,true)?strided:null;
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
- const quasi=proposed&&validateQuasi(proposed,test)?proposed:null;
+ const quasiAmbiguous=!!proposed?.alternatives;
+ const quasi=proposed&&!quasiAmbiguous&&validateQuasi(proposed,test)?proposed:null;
  const periodic=periodSearch.plan&&validateEventual(periodSearch.plan,test)?periodSearch.plan:null;
  const ratio=ratioSearch.plan&&ratioFit(ratioSearch.plan,test)?ratioSearch.plan:null;
  const exponential=expSearch.plan&&test.every(pt=>expValue(expSearch.plan,pt.n).eq(pt.value))?expSearch.plan:null;
@@ -435,6 +459,7 @@ function analyze(text,options={}){
   }catch{break;}
  }
  const sampleReason=fast?'holdout-match':
+  quasiAmbiguous?'quasipolynomial-ambiguous':
   proposed?'quasipolynomial-holdout':
   periodSearch.plan?'periodic-holdout':
   ratioSearch.plan?'ratio-holdout':
@@ -443,10 +468,12 @@ function analyze(text,options={}){
   ordinary?'polynomial-holdout':
   periodSearch.ambiguous?'periodic-ambiguous':
   options.exactSearch&&!consecutive?'nonconsecutive':'no-fit';
- const disambiguation=periodSearch.ambiguous?nextDistinguishingPoint('periodic',periodSearch.alternatives,points):
+ const disambiguation=quasiAmbiguous?nextDistinguishingPoint('quasipolynomial',proposed.alternatives,points):
+  periodSearch.ambiguous?nextDistinguishingPoint('periodic',periodSearch.alternatives,points):
   expSearch.reason==='ambiguous'?nextDistinguishingPoint('exponential',expSearch.alternatives,points):null;
  const hint=disambiguation?' n = '+disambiguation.n+' の値を追加すると、少なくとも2候補を区別できます。':'';
  const sampleNotice=quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':
+  quasiAmbiguous?'周期 '+proposed.period+' と '+proposed.alternatives[1].period+' の準多項式が訓練点に合いますが、未入力の添字で予測が異なります。C++ は生成しません。'+hint:
   proposed?'訓練点に合う準多項式は、末尾の検算点で全剰余を確認できないか、一致しませんでした。別の周期での再試行はしていません。':
   periodic?'前置列のあと n = '+periodic.begin+' から周期 '+periodic.period+' の候補（未証明）。検算点が全剰余を覆い、全点で一致しました。周期の開始位置も推測です。':
   periodSearch.plan?'訓練点に合う周期の候補は、検算点が全剰余を覆わないか、一致しませんでした。周期・開始位置を変えた再試行はしていません。':
@@ -465,7 +492,7 @@ function analyze(text,options={}){
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
-  structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
+  structure:{type:'データからの推測',reason:quasiAmbiguous?train+'件の推定点だけでは候補を絞れないため、残り'+holdout+'件での検算には進んでいません。':count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
   differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,strideDomain:strided?{start:strided.start,step:strided.stride,order:strided.g.order}:null,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 const evaluationMod=998244353n,evaluationMax=(1n<<63n)-1n;
@@ -489,7 +516,7 @@ function candidateEvaluator(result,arithmetic='exact'){
  const plan=result.fast;
  if(!plan){
   const search=result.search;
-  if(search?.disambiguation||search?.exponentialReason==='ambiguous'||['periodic-ambiguous','piecewise-ambiguous'].includes(search?.sampleReason))
+  if(search?.disambiguation||search?.exponentialReason==='ambiguous'||['quasipolynomial-ambiguous','periodic-ambiguous','piecewise-ambiguous'].includes(search?.sampleReason))
    throw evaluationError('ambiguous','独立検算に進める候補を一つに絞れません。');
   throw evaluationError('no-candidate','独立検算に一致した候補がありません。');
  }
