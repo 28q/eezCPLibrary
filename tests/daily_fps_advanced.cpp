@@ -143,7 +143,70 @@ static void boxes() {
         assert(box.pow(b,3)==multiply(b,multiply(b,b)));
     }
 }
+static P slow_gcd(P a,P b) {
+    a.trim();
+    b.trim();
+    while (!b.empty()) {
+        const auto z=b.back().inv();
+        while (a.size()>=b.size()) {
+            const usize k=a.size()-b.size();
+            const mint t=a.back()*z;
+            for (usize i=0; i<b.size(); ++i) a[i+k]-=t*b[i];
+            a.trim();
+        }
+        a.swap(b);
+    }
+    if (!a.empty()) a/=a.back();
+    return a;
+}
+static void check_euclid(const P& a,const P& b) {
+    auto [g,x,y]=extgcd(a,b);
+    auto e=a*x+b*y;
+    e.trim();
+    assert(e==g && g==slow_gcd(a,b) && g==gcd(a,b));
+}
+static void congruences() {
+    check_euclid({},{});
+    check_euclid({},{0,2,0});
+    for (int i=0; i<85; ++i) {
+        P d=gen(1+rng()%32);
+        auto a=gen(51+rng()%310)*d;
+        auto b=gen(i%2 ? a.size() : 1+rng()%310)*d;
+        check_euclid(a,b);
+        check_euclid(b,a);
+    }
+    P a{1},b{0,1};
+    for (usize i=0; i<1200; ++i) {
+        auto c=(b<<1)+a;
+        a=std::move(b);
+        b=std::move(c);
+    }
+    check_euclid(a,b);
+    auto inv=inv_mod(a,b);
+    assert(inv && (a*(*inv))%b==P{1});
+    auto z=solve_congruence({0,2},{0,6},{0,0,4});
+    assert(z && z->residue==P{3} && z->modulus==P({0,1}));
+    assert(!solve_congruence({0,1},{1},{0,0,1}));
+    assert(!solve_congruence({},{1},{1,1}));
+    std::vector<PolynomialCongruence> c{{{1,2},{0,0,1}},{{1},{0,1}},{{4},{2,-2}}};
+    auto r=polynomial_crt(c);
+    assert(r && r->residue==P({1,2,1}) && r->modulus==P({0,0,-1,1}));
+    c[1].residue={2};
+    assert(!polynomial_crt(c));
+    assert(polynomial_crt({})->modulus==P{1});
+    auto f=gen(750);
+    f.trim();
+    c.clear();
+    for (int i=0; i<20; ++i) {
+        auto m=gen(72)*P{1,2,3};
+        c.push_back({f%m,m});
+    }
+    r=polynomial_crt(c);
+    assert(r && r->residue==f && r->modulus.back()==1);
+    for (auto& q:c) assert((r->modulus%q.modulus).empty());
+}
 int main() {
+    congruences();
     boxes();
     equations();
     substitution();
