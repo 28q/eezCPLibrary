@@ -13,6 +13,7 @@ function integer(text){
  if(n<min||n>max)throw Error('座標は符号付き64 bitの範囲です。');
  return n;
 }
+function rowError(line,message){return Object.assign(Error(line+'行目: '+message),{line});}
 function parse(text,names){
  if(text.length>24000)throw Error('座標一覧は24,000文字までです。');
  const points=[];
@@ -25,9 +26,9 @@ function parse(text,names){
   const cells=parts.map(s=>/^"[^"]*"$/.test(s)?s.slice(1,-1).trim():s);
   if(first&&cells.length===names.length&&cells.every((s,j)=>s.toLowerCase()===names[j])){first=false;continue;}
   first=false;
-  if(points.length>=limit)throw Error('座標は'+limit+'件まで一度に評価できます。');
-  if(cells.length!==names.length||cells.some(s=>!s))throw Error((i+1)+'行目: '+names.length+'個の座標（'+names.join('、')+'）を入力してください。');
-  try{points.push(cells.map(integer));}catch(err){throw Error((i+1)+'行目: '+err.message);}
+  if(points.length>=limit)throw rowError(i+1,'座標は'+limit+'件まで一度に評価できます。');
+  if(cells.length!==names.length||cells.some(s=>!s))throw rowError(i+1,names.length+'個の座標（'+names.join('、')+'）を入力してください。');
+  try{points.push(cells.map(integer));}catch(err){throw rowError(i+1,err.message);}
  }
  if(!points.length)throw Error('座標を1行以上入力してください。値そのものの列は不要です。');
  return points;
@@ -118,13 +119,14 @@ function mount(panel,result,download){
  instructions.id='sample-nd-batch-help';
  const label=element('label','評価する座標');
  label.htmlFor='sample-nd-batch-input';
- const input=element('textarea');input.id=label.htmlFor;input.rows=4;input.spellcheck=false;
+ const input=element('textarea');input.id=label.htmlFor;input.rows=4;input.spellcheck=false;input.wrap='off';
  input.setAttribute('aria-describedby',instructions.id);
  input.placeholder=names.join(',')+'\n'+names.map((_,i)=>i+1).join(',');
  const actions=element('div','','sample-nd-batch-actions');
  const run=element('button','候補値を計算','primary small');
  const save=element('button','候補値のCSVを保存','secondary');run.type=save.type='button';save.disabled=true;
- const message=element('p');message.setAttribute('role','status');
+ const message=element('p');message.id='sample-nd-batch-status';message.setAttribute('role','status');
+ input.setAttribute('aria-errormessage',message.id);
  const table=element('div','','table-scroll');table.hidden=true;table.tabIndex=0;table.setAttribute('role','region');
  table.setAttribute('aria-label','座標ごとの候補値');
  let rows=null;
@@ -147,7 +149,15 @@ function mount(panel,result,download){
    const missing=next.filter(row=>row.modular===null).length;
    message.textContent=next.length+'件を評価。未入力点の値は未証明です。'+(missing?' '+missing+'件は、既約分母が998244353の倍数なので mod の値は定義されません。':'');
    rows=next;table.append(t);table.hidden=false;save.disabled=false;
-  }catch(err){input.setAttribute('aria-invalid','true');message.textContent=err.message;input.focus();}
+  }catch(err){
+   input.setAttribute('aria-invalid','true');message.textContent=err.message;
+   const range=root.SigmaData?.lineRange(input.value,err.line);
+   if(!range){input.focus();return;}
+   input.focus({preventScroll:true});input.setSelectionRange(range.start,range.end);
+   const style=getComputedStyle(input),lineHeight=parseFloat(style.lineHeight);
+   if(Number.isFinite(lineHeight))input.scrollTop=Math.max(0,(err.line-.5)*lineHeight+parseFloat(style.paddingTop)-input.clientHeight/2);
+   input.scrollLeft=0;input.scrollIntoView({block:'nearest'});
+  }
  }
  actions.append(run,save);run.addEventListener('click',runBatch);
  input.addEventListener('input',clear);

@@ -108,9 +108,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
   const generated=MH.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
- if(['binomial-weighted-range','marked-subset-chain','narayana-peaks'].includes(p.id)){
+ if(['binomial-weighted-range','marked-subset-chain','narayana-peaks','raney-forests'].includes(p.id)){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);
-  const backend=p.id==='marked-subset-chain'?BW.subsetChain:p.id==='narayana-peaks'?BW.narayana:BW;
+  const backend=p.id==='marked-subset-chain'?BW.subsetChain:p.id==='narayana-peaks'?BW.narayana:p.id==='raney-forests'?BW.raney:BW;
   const generated=backend.cpp(p,{integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  const maxcoord='long long U=0,V=0;for(auto q:qs){U=max(U,q.n);V=max(V,q.m);}';

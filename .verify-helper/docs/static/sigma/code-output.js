@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const F=root.SigmaFastCPP||(typeof require!=='undefined'?require('./fast-cpp.js'):null),C=root.SigmaCPP||(typeof require!=='undefined'?require('./cpp.js'):null),QC=root.SigmaQueryCPP||(typeof require!=='undefined'?require('./query-cpp.js'):null);
+const DIRECT_MAX_N=256;
 // Only whitespace changes: comments, literals, operators and preprocessor lines
 // are single tokens. The same formatter is used for display, copy and download.
 function tokens(source){return source.match(/^[ \t]*#[^\r\n]*|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|[A-Za-z_][A-Za-z_0-9]*|\d+(?:\.\d*)?(?:[eE][+-]?\d+)?[A-Za-z_0-9]*|::|->\*|->|\.\*|<<=|>>=|<<|>>|\+\+|--|&&|\|\||[+\-*\/%&|^!=<>]=|[^\s]/gm)||[];}
@@ -66,14 +67,18 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
  const proven=fast?result.fast?.proven:mode==='direct'||result.g?.proven;
  const stride=fast&&result.fast?.kind==='stride-recurrence'?result.fast.stride:null;
  const strideDomain=stride?' Requires n = '+start+' + '+stride+'*k (integer k >= 0); other indices throw.':'';
- const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.';
- const exampleN=stride?start:fast?Math.max(100,start):100;
+ const directRange=mode==='direct'?{start,end:DIRECT_MAX_N}:null;
+ const recurrenceEnd=mode==='recurrence'?C.exactRecurrenceEnd(result):null;
+ const recurrenceRange=recurrenceEnd!==null&&result.mode==='samples'?{start,end:recurrenceEnd}:null;
+ const exactRange=recurrenceRange||directRange;
+ const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.'+(exactRange?' Requires '+start+' <= n <= '+exactRange.end+'.':'')+(recurrenceRange?' Unresolved recurrence poles throw.':'');
+ const exampleN=stride?start:fast||exactRange?Math.max(100,start):100;
  const condition=fast&&result.fast?.kind==='rational-values'?'\n// Throws if the reduced denominator is zero modulo 998244353 at a requested index.':'';
  const comment='// C++17 | '+(fast?'modulo 998244353':'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
- const api={symbols:sym,signature,returnType:ret,args,description,comment,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'(100);\nstd::cout << answer.str();'};
+ const api={symbols:sym,signature,returnType:ret,args,description,comment,directRange,recurrenceRange,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'('+exampleN+');\nstd::cout << answer.str();'};
  let raw=fast?F.generate(result,prefix?'prefix':'nth'):(C.generateCompact||C.generate)(result,mode),bridge='',body='',types='',forward='',main='';
  if(fast){bridge=ret+' solve_impl('+args+') { if(n < '+start+') throw std::runtime_error("n is before START");';if(prefix)bridge+='auto values = coefficients(n); std::vector<int> answer; answer.reserve(values.size()); for(auto value : values) answer.push_back(value.v); return answer; }';else bridge+='return coefficient(static_cast<u64>(n)).v; }';body='return '+sym.ns+'::solve_impl(n);';}
- else{forward='namespace '+sym.ns+' { struct Q; }\nusing '+ret+' = '+sym.ns+'::Q;';api.definition=signature+' { if(n < '+start+' || n > '+(mode==='recurrence'?10000:256)+') throw std::runtime_error("n outside supported range"); return '+sym.ns+'::'+(mode==='recurrence'?'coefficient(n)':'direct('+sym.ns+'::Q(n))')+'; }';}
+ else{forward='namespace '+sym.ns+' { struct Q; }\nusing '+ret+' = '+sym.ns+'::Q;';api.definition=signature+' { if(n < '+start+' || n > '+(recurrenceEnd??DIRECT_MAX_N)+') throw std::runtime_error("n outside supported range"); return '+sym.ns+'::'+(mode==='recurrence'?'coefficient(n)':'direct('+sym.ns+'::Q(n))')+'; }';}
  main=args+'; if(!(std::cin >> n)) throw std::runtime_error("expected n");';
  main+=prefix?'auto values = ::'+name+'(n); for(size_t i=0;i<values.size();i++) std::cout << ('+start+'+i) << " " << values[i] << "\\n";':fast?'std::cout << ::'+name+'(n) << "\\n";':'std::cout << ::'+name+'(n).str() << "\\n";';
  return assemble(raw,api,types,bridge,body,main,withMain,forward);
