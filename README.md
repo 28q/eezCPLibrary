@@ -32,6 +32,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 | 凸カーネル min-plus | [非等間隔座標の最小化・畳み込み](docs/convolution/ConvexKernelMin.md) | — |
 | FPS・数え上げ | [級数と多項式の演算](docs/fps/FPS.md)・[部分和・Stirling 数・母関数](docs/fps/CountingSeries.md)・[逐次演算と畳み込み DP](docs/fps/OnlineSeries.md) | |
 | FPS の応用 | [合成・逆関数・転置](docs/fps/SeriesComposition.md)・[多項式と有理母関数](docs/fps/PolynomialTools.md)・[微分方程式と三角関数](docs/fps/DifferentialSeries.md)・[多変数 FPS](docs/fps/MultivariateSeries.md)・[行列 FPS](docs/fps/MatrixSeries.md) | |
+| 有理母関数 | [多クエリ・等間隔抽出](docs/fps/RationalQueries.md)・[重根を含む部分分数分解](docs/fps/PartialFractions.md) | |
 | FPS 逆元・線形漸化式 | [`daily/fps/fps998.hpp`](daily/fps/fps998.hpp)・[多点評価と補間](docs/fps/PolynomialPointTree.md)・[Hermite 多点評価・補間](docs/fps/HermitePointTree.md)・[等比点列の多項式評価・補間](docs/fps/GeometricPolynomial.md) | [`fast/fps/fps998.hpp`](fast/fps/fps998.hpp)・[`fast/fps/BostanMori.hpp`](fast/fps/BostanMori.hpp)・[形式的冪級数の合成・転置・逆級数](docs/fps/composition_plan.md)・[箱型打ち切り多変数級数](docs/fps/box_series.md)・[線形漸化式の連続項と転置](docs/fps/recurrence_window.md)・[素体上の多項式分解と既約性](docs/fps/prime_polynomial.md)・[多項式の拡張 gcd と有理復元](docs/fps/poly_euclid.md)・[Euler 作用素の疎な係数方程式](docs/fps/euler_equation.md)・[指数多項式の和と差分逆演算](docs/fps/geometric_sum.md)・[有限 Euler 積と選択数の感度](docs/fps/euler_product.md) |
 | バッファ付き入出力 | [`daily/io/fastio.hpp`](daily/io/fastio.hpp) | [型・機能が豊富な `fastio_safe.hpp`](fast/io/fastio_safe.hpp)・[最大速度向けの `fastio_unsafe.hpp`](fast/io/fastio_unsafe.hpp) |
 | ビット集合 | [動的 bitset・シフト・共通要素数](docs/data-structure/DynamicBitset.md)・[挿入削除つき rank・select](docs/data-structure/DynamicBitVector.md) | — |
