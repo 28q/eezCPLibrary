@@ -364,13 +364,16 @@ function tryPiecewise(points,holdout,degreeCap,maxUnknowns,maxAttempts){
   return {...base,plan:null,reason:'piecewise-holdout'};
  return {...base,plan,reason:'holdout-match'};
 }
-// A fallback only for consecutive points in the compressed index k. The
-// grid is fixed by training coordinates, before reading any holdout value.
+// Training must be consecutive in the compressed index k. The grid
+// is fixed by training coordinates; only reserved indices may have gaps.
+const strideCheckSlots=128,strideCheckMagnitude=1n<<4096n;
 function proposeStride(training,test,holdout,orderCap,maxUnknowns,remaining){
  if(training.length<5||remaining<=0)return null;
  const start=training[0].n,h=training[1].n-start;
  if(h<2||!training.every((pt,i)=>pt.n===start+h*i)||
-  !test.every((pt,i)=>pt.n===start+h*(training.length+i)))return null;
+  !test.every(pt=>(pt.n-start)%h===0))return null;
+ const last=(test.at(-1).n-start)/h;
+ if(last-training.length+1>strideCheckSlots)return null;
  const seq=training.map(pt=>pt.value).concat(Array(holdout).fill(null));
  const deadline=Date.now()+3000;
  for(let r=1;r<=Math.min(4,orderCap,maxUnknowns-1,remaining,Math.floor((training.length-3)/2));++r){
@@ -384,6 +387,37 @@ function proposeStride(training,test,holdout,orderCap,maxUnknowns,remaining){
    method:'等間隔の部分列で定数係数漸化式を推測 → Bostan–Mori 法'};
  }
  return null;
+}
+function strideStep(g,tail){
+ const {p,order}=g,t=tail.length-order;
+ return p.slice(0,order).reduce((s,row,j)=>s.add(row[0].mul(tail[t+j])),q(0)).neg().div(p[order][0]);
+}
+function validateStride(plan,training,test,seq){
+ const {g,start,stride}=plan;
+ const last=(test.at(-1).n-start)/stride,gaps=last+1-seq.length;
+ if(gaps===0)return M.verify(g,seq,0,true)?{tail:seq.slice(-g.order),gaps}:{reason:'stride-holdout'};
+ const within=x=>x.a>-strideCheckMagnitude&&x.a<strideCheckMagnitude&&x.b<strideCheckMagnitude;
+ const deadline=Date.now()+1000,tail=seq.slice(training.length-g.order,training.length);
+ if(!g.p.every(row=>row.every(within))||!tail.every(within))return {reason:'stride-holdout-budget'};
+ // Never feed a held-out value back into the recurrence. Its true
+ // coordinate is compared against the value predicted from training.
+ let k=training.length-1;
+ try{
+  for(const pt of test){
+   const index=(pt.n-start)/stride;
+   for(;k<index;k++){
+    if(Date.now()>deadline)return {reason:'stride-holdout-budget'};
+    const value=strideStep(g,tail);
+    if(!within(value))return {reason:'stride-holdout-budget'};
+    tail.shift();tail.push(value);
+   }
+   if(!tail.at(-1).eq(pt.value))return {reason:'stride-holdout'};
+  }
+ }catch(err){
+  if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
+  return {reason:'stride-holdout-budget'};
+ }
+ return Date.now()>deadline?{reason:'stride-holdout-budget'}:{tail,gaps};
 }
 // Inspect only the same five extrapolation slots as the exact preview.
 // This is a discovered obstruction in a runnable modular recurrence,
@@ -444,7 +478,8 @@ function analyze(text,options={}){
  const strided=options.exactSearch||consecutive||ordinary||proposed||periodSearch.plan||periodSearch.ambiguous||
   ratioSearch.plan||expSearch.plan||['ambiguous','budget'].includes(expSearch.reason)?null:
   proposeStride(training,test,holdout,orderCap,maxUnknowns,maxAttempts-ratioSearch.attempts-expSearch.attempts);
- const stride=strided&&M.verify(strided.g,seq,0,true)?strided:null;
+ const strideCheck=strided?validateStride(strided,training,test,seq):null;
+ const stride=strideCheck?.tail?strided:null;
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
  const quasiAmbiguous=!!proposed?.alternatives;
  const quasi=proposed&&!quasiAmbiguous&&validateQuasi(proposed,test)?proposed:null;
@@ -482,13 +517,11 @@ function analyze(text,options={}){
   fast.prefixComplexity=stride?'未対応（等間隔の添字のみ）':exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
   fast.modulus=998244353;
  }
- const predictions=[];let extended=seq.slice(),exactForecastPole=null;for(let i=1;fast&&i<=5;i++){
+ const predictions=[];let extended=stride?strideCheck.tail.slice():seq.slice(),exactForecastPole=null;for(let i=1;fast&&i<=5;i++){
   const n=points.at(-1).n+i*(stride?.stride||1);try{let v;
    if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(periodic)v=periodicValue(periodic,n);else if(ratio)v=ratioValue(ratio,n);else if(exponential)v=expValue(exponential,n);
    else if(stride){
-    const {p,order}=stride.g,t=extended.length-order;
-    v=p.slice(0,order).reduce((s,row,j)=>s.add(row[0].mul(extended[t+j])),q(0)).neg().div(p[order][0]);
-    extended.push(v);
+    v=strideStep(stride.g,extended);extended.push(v);
    }
    else{
     const t=n-g.order,den=E.polyEval(g.p[g.order],t);
@@ -504,7 +537,7 @@ function analyze(text,options={}){
   proposed?'quasipolynomial-holdout':
   periodSearch.plan?'periodic-holdout':
   ratioSearch.plan?'ratio-holdout':
-  strided?'stride-holdout':
+  strided?strideCheck.reason:
   recurrenceRejected?'recurrence-holdout':
   ordinary?'polynomial-holdout':
   periodSearch.ambiguous?'periodic-ambiguous':
@@ -525,7 +558,9 @@ function analyze(text,options={}){
   constantAlias?'推定用の添字が同じ偶奇だけなので、定数と、未入力の添字で定数から外れる指数和を区別できません。C++ は生成しません。'+hint:
   expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。'+hint:
   expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
-  stride?'n = '+stride.start+' + '+stride.stride+'k（k ≥ 0）の部分列だけの候補（未証明）。未使用の検算点で一致しました。間の添字の値は推測しません。':
+  stride?'n = '+stride.start+' + '+stride.stride+'k（k ≥ 0）の部分列だけの候補（未証明）。未使用の検算点で一致しました。'+
+   (strideCheck.gaps?'入力されていない格子点 '+strideCheck.gaps+' 件は漸化式の予測値だけで進めました。':'')+'格子外の添字の値は推測しません。':
+  strideCheck?.reason==='stride-holdout-budget'?'等間隔の部分列の独立検算が計算上限に達したため、候補は採用しません。':
   strided?'等間隔の部分列に対する候補が、末尾の独立検算点で一致しませんでした。間隔・階数などを変えて再試行しません。':
   recurrenceRejected?'訓練点から選んだ漸化式は、検算点に一致しないか、その値を一意に定められませんでした。別の漸化式は再試行していません。':
   g&&hypergeometric?'連続2項の有理比から求めた階数1の漸化式候補（分子次数 '+g.ratioDegrees[0]+'、分母次数 '+g.ratioDegrees[1]+'）。未使用の検算点で一致した未証明の候補です。':
