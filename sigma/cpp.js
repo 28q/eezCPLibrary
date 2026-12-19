@@ -29,7 +29,7 @@ struct Q {
 const defs=new Map(), catalog=new Map();
 function define(name,code,deps=[]){defs.set(name,{code,deps});}
 function builtin(id,arity,body,deps=[]){
- const name='fn_'+id;
+ const name=(id.startsWith('_sigma_')?'fn':'fn_')+id;
  define(name,'inline Q '+name+'('+['x','y','s'].slice(0,arity).map(v=>'const Q& '+v).join(',')+'){'+body+'}',deps);
  catalog.set(id,{name,arity});
 }
@@ -59,8 +59,23 @@ builtin('_sigma_stride_last',3,`if(x.b!=1||y.b!=1||s.b!=1||s.a==0||az(s.a)>10000
  Z distance=s.a>0?y.a-x.a:x.a-y.a;
  if(distance<=0)return Q(-1);
  return Q(Z((distance-1)/az(s.a)),1);`);
-for(const name of ['min','max'])
+define('stride_clip_bound',`inline Q stride_clip_bound(const Q& x,const Q& y,const Q& s,const Q& l,const Q& r,bool first){
+ if(l.b!=1||r.b!=1)throw runtime_error("range and filter endpoints must be integers");
+ const Z last=fn_sigma_stride_last(x,y,s).a, mag=az(s.a);
+ const Z near=s.a>0?l.a-x.a:x.a-r.a, far=s.a>0?r.a-x.a:x.a-l.a;
+ if(last<0||l.a>r.a||far<0)return Q(first?0:-1);
+ const Z a=near<=0?Z(0):Z((near+mag-1)/mag), stop=far/mag, b=stop<last?stop:last;
+ return a<=b?Q(first?a:b,1):Q(first?0:-1);
+}`,['fn_sigma_stride_last']);
+for(const name of ['first','last']){
+ const id='_sigma_stride_clip_'+name, key='fn'+id;
+ define(key,'inline Q '+key+'(const Q& x,const Q& y,const Q& s,const Q& l,const Q& r){return stride_clip_bound(x,y,s,l,r,'+(name==='first')+');}',['stride_clip_bound']);
+ catalog.set(id,{name:key,arity:5});
+}
+for(const name of ['min','max']){
  builtin(name,2,'return x.a*y.b'+(name==='min'?'<':'>')+'y.a*x.b?x:y;');
+ builtin('_sigma_clip_'+name,2,'if(x.b!=1||y.b!=1)throw runtime_error("range and filter endpoints must be integers");return x.a'+(name==='min'?'<':'>')+'y.a?x:y;');
+}
 for(const name of ['gcd','lcm'])
  builtin(name,2,'if(x.b!=1||y.b!=1)throw runtime_error("integer required");Z g=gz(x.a,y.a);return Q('+(name==='gcd'?'g':'g==0?Z(0):Z(az(x.a*y.a)/g)')+',1);');
 for(const name of ['rising','falling'])

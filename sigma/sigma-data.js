@@ -238,6 +238,83 @@ function planImport(text,filename,options){
  const alternative=preferred&&preferred!==current.format?inspectPaste(normalized,{...options,format:preferred}):null;
  return {text:normalized,current,alternative:alternative?.ok?alternative:null};
 }
-root.SigmaData={inspect,inspectPaste,decodeImport,planImport,importLimit,lineRange};
+function guideSamples(result){
+ if(!result?.samplePoints?.length||!['samples','samples-nd'].includes(result.mode))return null;
+ const search=result.search??{},nd=result.mode==='samples-nd',covered=result.samplePoints.length;
+ const fit=nd?!!result.candidate||Array.isArray(result.polynomialTerms):!!result.fast;
+ const title=fit?'入力範囲と検算':'入力範囲と未検出の理由';
+ const notes=[];
+ let coverage,details,showChecks=false;
+ if(nd){
+  const grid=result.grid;
+  if(!grid?.axes?.length||fit&&grid.complete)return null;
+  coverage=grid.axes.map((axis,i)=>result.variables[i]+'：'+axis[0]+'〜'+axis.at(-1)+'（'+axis.length+'種類）');
+  details='各軸で実際に入力された座標値の組合せ：'+covered+' / '+grid.combinations+'点。';
+  if(!grid.complete)notes.push('未入力の組合せを0などで補わず、入力された座標だけで検算します。');
+  if(fit)return {title,coverage,details,notes,showChecks:false};
+  if(search.reason==='holdout-mismatch'){
+   notes.push('推定用の点に合う式は、別に取っておいた検算用の点とは一致しませんでした。値や列順を確認してください。');
+   if(search.holdoutMode==='coordinate-slices')notes.push('今回は、いずれかの軸で最大の座標を取る点をまとめて検算用にしています。');
+   showChecks=search.holdout>0;
+  }else if(search.reason==='arithmetic-budget'){
+   notes.push('厳密値の計算が上限に達したため中止しました。式がないと確認したわけではありません。');
+   if(search.maxDegree>0)notes.push('候補の次数上限を下げるか、桁数が小さい別の座標の厳密値で試してください。');
+  }else if(search.reason==='fit-unavailable'){
+   notes.push('推定用の'+search.train+'点から、係数が一意に決まり全点に一致する候補を見つけられませんでした。');
+   if(Number.isInteger(search.rankDegree)&&search.rankDegree<search.maxDegree)
+    notes.push('係数の独立性を確認できた次数は '+search.rankDegree+' 以下です（設定上限 '+search.maxDegree+'）。');
+   notes.push('同じ軸座標だけを繰り返すより、別の座標値や未入力の軸の組合せの値を追加すると、係数を区別できる場合があります。');
+  }
+ }else{
+  const indices=result.samplePoints.map(p=>p.n),min=Math.min(...indices),max=Math.max(...indices);
+  const missing=max-min+1-covered,ordered=[...indices].sort((a,b)=>a-b);
+  const beforeGap=ordered.find((n,i)=>i+1<ordered.length&&ordered[i+1]!==n+1);
+  if(fit&&!missing)return null;
+  coverage=['n：'+min+'〜'+max+'（入力 '+covered+'件）'];
+  details=missing?'この範囲で未入力の添字：'+missing+'件。最初の未入力は n = '+(beforeGap+1)+'。':'この範囲の添字はすべて入力されています。';
+  if(fit)return {title,coverage,details,notes:['入力にない添字での一致は保証されません。'],showChecks:false};
+  switch(search.sampleReason){
+   case 'polynomial-holdout':
+    notes.push('推定用の点に合う多項式が、末尾の検算用の点とは一致しませんでした。値の転記を確認してください。');showChecks=true;break;
+   case 'quasipolynomial-holdout':
+   case 'periodic-holdout':
+    notes.push('周期の検算に使える各剰余の点がそろうよう、末尾側の連続する添字の値を追加すると確認できる場合があります。');showChecks=true;break;
+   case 'ratio-holdout':
+    notes.push('検算用の添字で、候補の値が合わないか定義されませんでした。分母が0になる入力を別の値で埋めないでください。');showChecks=true;break;
+   case 'periodic-ambiguous':
+    notes.push('周期や開始位置の候補が複数あります。離れた点だけでなく、連続する追加の値で候補を区別できる場合があります。');break;
+   case 'nonconsecutive':
+    notes.push('指定の漸化式を調べるには、途中で抜けない連続した添字が必要です。');break;
+   default:
+    if(search.exponentialReason==='ambiguous'){
+     const training=ordered.slice(0,search.train),parities=new Set(training.map(n=>n%2));
+     if(parities.size===1){
+      const even=training[0]%2===0;
+      notes.push('指数型の候補が複数あり、推定用の添字は'+(even?'偶数':'奇数')+'のみでした。推定用の範囲にも'+(even?'奇数':'偶数')+'の値を追加すると区別できる場合があります。');
+     }else notes.push('推定用の点に一致する指数型の候補が複数あります。推定用の範囲にも、別の添字の厳密値を追加してください。');
+    }
+    else if(search.exponentialReason==='budget')notes.push('指数型の候補探索は設定した上限で打ち切られました。未探索の候補が残っています。');
+    else if(search.exponentialReason==='holdout-mismatch'){
+     notes.push('指数型の候補は検算用の点と一致しませんでした。入力の対応を確認してください。');showChecks=true;
+    }
+  }
+  if(missing&&!fit)notes.push('抜けている添字の厳密値を追加すると、連続した添字が必要な探索も使える場合があります。');
+  else if(!notes.length&&search.train>0)notes.push('推定用 '+search.train+'件、検算用 '+search.holdout+'件。より長い連続区間の厳密値が得られる場合は追加してください。');
+ }
+ return {title,coverage,details,notes,showChecks:showChecks&&search.holdout>0};
+}
+
+// A plain, re-importable snapshot of accepted sample inputs. Training and
+// holdout values both come from the original data, never from predictions.
+function reproduce(result){
+ if(!result||!['samples','samples-nd'].includes(result.mode)||!result.samplePoints?.length)return null;
+ const nd=result.mode==='samples-nd',axes=nd?result.variables:['n'];
+ const valueName=['value','output','result','f','値'].find(name=>!axes.includes(name));
+ const columns=[...axes,valueName];
+ const rows=result.samplePoints.map(p=>[...(nd?p.coords:[p.n]),String(p.value)]);
+ return {columns,count:rows.length,kind:nd?'table-'+axes.length:'pairs',
+  text:[columns,...rows].map(row=>row.join(',')).join('\n')+'\n'};
+}
+root.SigmaData={inspect,inspectPaste,decodeImport,planImport,importLimit,lineRange,reproduce,guideSamples};
 if(typeof module!=='undefined')module.exports=root.SigmaData;
 })(typeof globalThis!=='undefined'?globalThis:this);

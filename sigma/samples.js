@@ -178,6 +178,57 @@ function proposeRatio(training,degreeCap,maxUnknowns,maxAttempts){
  }
  return {plan:null,attempts};
 }
+// Fixed bases, not arbitrary exponential fitting. Index span and number of
+// basis templates are bounded independently of any extrapolated index.
+const expBases=[-10,-8,-5,-4,-3,-2,2,3,4,5,8,10];
+const expSpanLimit=256;
+function expValue(plan,n){
+ const t=BigInt(n-plan.start);
+ return plan.terms.reduce((x,{base,coefficient})=>x.add(coefficient.mul(BigInt(base)**t)),plan.constant);
+}
+function proposeExponential(training,last,maxAttempts){
+ const start=training[0].n,span=last-start;
+ if(training.length<7||span>expSpanLimit)return {plan:null,reason:'ineligible',attempts:0};
+ const templates=expBases.length*(expBases.length+1)/2;
+ if(maxAttempts<templates)return {plan:null,reason:'budget',attempts:0};
+ const powers=training.map(({n,value})=>{
+  const t=BigInt(n-start);
+  return [value.b,expBases.map(b=>value.b*BigInt(b)**t),-value.a];
+ });
+ let plan=null,key='',attempts=0,deadline=Date.now()+3000;
+ for(let i=0;i<expBases.length;i++)for(let j=i;j<expBases.length;j++){
+  if(Date.now()>deadline)return {plan:null,reason:'budget',attempts};
+  attempts++;
+  const indices=i===j?[i]:[i,j],cols=indices.length+2;
+  const rows=powers.map(([a,p,v])=>[a,...indices.map(k=>p[k]),v]);
+  if(fullRankModulo(rows,cols))continue;
+  const kernel=E.nullVector(rows,cols);
+  // Full rank of the basis and a nonzero projective divisor are required.
+  // A rank-deficient ±b pair on same-parity samples is not tried partially;
+  // each singleton is still tested, so such genuinely different aliases
+  // are detected via the full template scan.
+  if(!kernel||kernel.at(-1).zero())continue;
+  const terms=indices.flatMap((k,j)=>kernel[j+1].zero()?[]:[{
+   base:expBases[k],coefficient:kernel[j+1].div(kernel.at(-1)),
+  }]);
+  if(!terms.length)continue;
+  const constant=kernel[0].div(kernel.at(-1));
+  const proposed={kind:'sparse-exponential-values',start,constant,terms,proven:false,
+   method:'固定整数底の指数和を推測 → 繰り返し二乗法または累乗の逐次更新'};
+  if(!training.every(pt=>expValue(proposed,pt.n).eq(pt.value)))continue;
+  const signature=constant+';'+terms.map(t=>t.base+':'+t.coefficient).join(',');
+  if(plan&&key!==signature)return {plan:null,reason:'ambiguous',attempts};
+  plan=proposed;key=signature;
+ }
+ return {plan,reason:plan?'training-match':'no-match',attempts};
+}
+function exponentialGF(plan){
+ const terms=plan.constant.zero()?plan.terms:[{base:1,coefficient:plan.constant},...plan.terms];
+ const factors=terms.map(({base})=>[q(1),q(-base)]);
+ const den=factors.reduce(mul,[q(1)]);
+ const num=terms.map((t,i)=>factors.reduce((p,f,j)=>i===j?p:mul(p,f),[t.coefficient])).reduce(add,[q(0)]);
+ return {kind:'通常母関数（推測）',formula:'('+E.polyText(num,'x')+') / ('+E.polyText(den,'x')+')',proven:false};
+}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
@@ -195,13 +246,16 @@ function analyze(text,options={}){
  const proposed=options.exactSearch||supportedPolynomial?null:proposeQuasi(training,degreeCap,maxUnknowns,holdout);
  const periodSearch=options.exactSearch||supportedPolynomial||proposed?{plan:null,ambiguous:false}:proposeEventual(training,holdout,maxUnknowns);
  const ratioSearch=options.exactSearch||supportedPolynomial||proposed||periodSearch.plan?{plan:null,attempts:0}:proposeRatio(training,degreeCap,maxUnknowns,maxAttempts);
- const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!ratioSearch.plan?polynomialFit:null);
+ const expSearch=options.exactSearch||consecutive||supportedPolynomial||proposed||periodSearch.plan||ratioSearch.plan?
+  {plan:null,reason:'skipped',attempts:0}:proposeExponential(training,points.at(-1).n,maxAttempts);
+ const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
  // Fix the model without looking at the held-out values. A failed test does
  // not promote another period, degree, or family (nor an uncovered class).
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
  const quasi=proposed&&validateQuasi(proposed,test)?proposed:null;
  const periodic=periodSearch.plan&&validateEventual(periodSearch.plan,test)?periodSearch.plan:null;
  const ratio=ratioSearch.plan&&ratioFit(ratioSearch.plan,test)?ratioSearch.plan:null;
+ const exponential=expSearch.plan&&test.every(pt=>expValue(expSearch.plan,pt.n).eq(pt.value))?expSearch.plan:null;
  let g=null,attempts=0,deadline=Date.now()+60000;
  if(!ordinary&&!proposed&&!periodSearch.plan&&!ratioSearch.plan&&consecutive){if(options.exactSearch){if((orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数が未知係数上限を超えています');g=M.fit(seq,start,orderCap,degreeCap,{holdout,deadline});attempts++;}else{outer:for(let cost=2;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=0;d<=degreeCap;d++)for(let r=1;r<=orderCap;r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(attempts>=maxAttempts||Date.now()>deadline)break outer;attempts++;g=M.fit(seq,start,r,d,{holdout,deadline});if(g)break outer;}}}
  let fast=null,gf=null;if(p){fast={kind:'polynomial',p,start:0,proven:false,method:'データから多項式を推測 → Horner 法'};let rat=O.rationalGF(ast(p));gf={kind:'通常母関数（推測）',formula:'('+E.polyText(rat.a,'x')+') / ('+E.polyText(rat.b,'x')+')',proven:false};}
@@ -212,32 +266,44 @@ function analyze(text,options={}){
   gf={kind:'通常母関数（推測）',formula:'('+E.polyText(num,'x')+') / ('+E.polyText(den,'x')+')',proven:false};
  }
  else if(quasi||ratio)fast=quasi||ratio;
+ else if(exponential){fast=exponential;gf=exponentialGF(exponential);}
  else if(g){g.proven=false;if(g.degree===0){let Q=g.p.map(x=>x[0]).reverse(),P=trim(mul(seq.slice(0,g.order),Q).slice(0,g.order));fast={kind:'rational',P,Q,start,proven:false,method:'データから定数係数漸化式を推測 → Bostan–Mori / FPS inverse'};gf={kind:'通常母関数（推測）',formula:'('+E.polyText(P,'x')+') / ('+E.polyText(Q,'x')+')',proven:false};}else fast={kind:'p-recursive',p:g.p,order:g.order,degree:g.degree,seeds:seq,start,proven:false,method:'データからP-recursiveを推測 → 専用漸化式'};}
  if(fast){
-  fast.nthComplexity=periodic?'O(1)':ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
-  fast.prefixComplexity=periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
+  fast.nthComplexity=exponential?'O(k log(N−START+2))、k は底の個数':periodic?'O(1)':ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
+  fast.prefixComplexity=exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
   fast.modulus=998244353;
  }
  const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){
   const n=points.at(-1).n+i;try{let v;
-   if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(periodic)v=periodicValue(periodic,n);else if(ratio)v=ratioValue(ratio,n);
+   if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(periodic)v=periodicValue(periodic,n);else if(ratio)v=ratioValue(ratio,n);else if(exponential)v=expValue(exponential,n);
    else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}
    predictions.push({n,value:v});
   }catch{break;}
  }
+ const sampleReason=fast?'holdout-match':
+  proposed?'quasipolynomial-holdout':
+  periodSearch.plan?'periodic-holdout':
+  ratioSearch.plan?'ratio-holdout':
+  ordinary?'polynomial-holdout':
+  periodSearch.ambiguous?'periodic-ambiguous':
+  options.exactSearch&&!consecutive?'nonconsecutive':'no-fit';
  const sampleNotice=quasi?'周期 '+quasi.period+' の準多項式候補（未証明）。未使用の検算点が全剰余を覆い、全点で一致しました。未入力の添字での一致は保証しません。':
   proposed?'訓練点に合う準多項式は、末尾の検算点で全剰余を確認できないか、一致しませんでした。別の周期での再試行はしていません。':
   periodic?'前置列のあと n = '+periodic.begin+' から周期 '+periodic.period+' の候補（未証明）。検算点が全剰余を覆い、全点で一致しました。周期の開始位置も推測です。':
   periodSearch.plan?'訓練点に合う周期の候補は、検算点が全剰余を覆わないか、一致しませんでした。周期・開始位置を変えた再試行はしていません。':
   ratio?'既約化した有理関数の候補（未証明）。検算点で一致しました。新しい添字で分母が 0 なら未定義です。':
   ratioSearch.plan?'訓練点に合う有理関数は、末尾の検算点で一致しないか、分母が 0 でした。検算結果を使った再試行はしていません。':
+  exponential?'固定した整数底から求めた指数和の候補（未証明）。未使用の検算点で一致しました。':
+  expSearch.plan?'訓練点に合う指数和は、末尾の検算点で一致しませんでした。底を変えた再試行はしていません。':
+  expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。':
+  expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
   periodSearch.ambiguous?'訓練点に一致するが異なる前置列・周期候補があり、絞り込めません。別の添字のデータを追加してください。':
   options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。';
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
-  structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。')},
-  differential:O.differentialEquation(g,seq,start),search:{maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
+  structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
+  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 root.SigmaSamples={parse,analyze,parseValue:value};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -34,12 +34,16 @@ function parse(text,names){
 }
 function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
 function hasCandidate(result){
- return Array.isArray(result.polynomialTerms)||result.candidate?.kind==='separable';
+ return Array.isArray(result.polynomialTerms)||['separable','low-rank'].includes(result.candidate?.kind);
 }
 function exactPlan(result){
- if(result.candidate?.kind==='separable'){
+ const candidate=result.candidate;
+ if(['separable','low-rank'].includes(candidate?.kind)){
   const N=root.SigmaSampleND||(typeof require==='function'?require('./sigma-samples-nd.js'):null);
-  return {denominator:result.candidate.scale.b,evaluate:coords=>N.evaluateCandidate(result,coords)};
+  const products=candidate.kind==='low-rank'?candidate.products:[candidate];
+  // C++ emits each factored product separately; it cannot cancel poles across products.
+  const denominator=products.reduce((d,p)=>d/gcd(d,p.scale.b)*p.scale.b,1n);
+  return {denominator,evaluate:coords=>N.evaluateCandidate(result,coords)};
  }
  if(!Array.isArray(result.polynomialTerms))throw Error('独立検算に一致した候補がありません。');
  const {variables:names,polynomialTerms:terms}=result,cap=names.map(()=>0);

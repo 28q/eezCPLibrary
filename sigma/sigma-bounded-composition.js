@@ -56,7 +56,7 @@ function match(ast){
     !equalPoly(second.args[0],bin('+',bin('-',target,bin('*',width,k)),nMinus)))return null;
  return {id:ID, proven:true, n, width, terms,
   name:'範囲付き整数列の総和の数え上げ → 包除原理・係数漸化式',
-  cost:'同じ (N,F) を整列 O(Q log Q)。包除は項数と二項係数の積の長さに比例。漸化式はまとめて O(U+Q)、追加メモリ O(U+Q)。U は対称性で小さくした最大の目標和。',
+  cost:'同じ (N,F) を整列 O(Q log Q)。等価な目標和は結果を共有し、包除は異なる目標について項数と二項係数の積の長さに比例。漸化式はまとめて O(U+Q)、追加メモリ O(U+Q)。U は対称性で小さくした最大の目標和。',
   condition:'長さ N、各要素 0..F−1。1 ≤ N,F ≤ 10¹²、目標和 T は絶対値 10¹² 以下の整数アフィン式。漸化式は U < 2²¹。C++ は1呼出し1200万ステップまで。画面の厳密値は1行あたり9万ステップ・各項と結果4万bitまで。',
   definition:'N 個の 0..F−1 の整数の総和を T にする並べ方の数を求めます。1..F のサイコロは目標値を T−N に移します。範囲外の総和は0。',
   derivation:'(1+x+…+x^(F−1))^N=(1−x^F)^N(1−x)^(-N) の係数を包除で求めます。多点では対数微分を分母で払った係数漸化式を利用します。T と N(F−1)−T の値は等しくなります。'};
@@ -156,13 +156,14 @@ function cpp(plan,{integer,field,bindings}) {
   'T=checked_signed('+target+');if(N<1||F<1)throw runtime_error("bounded composition: N and F must be positive");'+
   '__int128 max_T=__int128(N)*(F-1);if(T<0||T>max_T)continue;if(T>max_T-T)T=(long long)(max_T-T);'+
   'rows.push_back({N,F,T,q.id});}'+
-  'sort(rows.begin(),rows.end(),[](const Case& a,const Case& b){return a.n==b.n?a.f<b.f:a.n<b.n;});'+
+  'sort(rows.begin(),rows.end(),[](const Case& a,const Case& b){if(a.n!=b.n)return a.n<b.n;if(a.f!=b.f)return a.f<b.f;return a.t<b.t;});'+
   'long long budget=12000000;Poly inverse{0,1};'+
   'for(size_t i=0;i<rows.size();){const auto [N,F,_,id]=rows[i];size_t end=i;long long max_T=0,estimated=0;'+
-  'for(;end<rows.size()&&rows[end].n==N&&rows[end].f==F;++end){long long t=rows[end].t;max_T=max(max_T,t);if(estimated<12000000)estimated+=(1+t/F)*min(2048LL,1+min(t,N));}'+
+  'for(;end<rows.size()&&rows[end].n==N&&rows[end].f==F;++end){long long t=rows[end].t;max_T=max(max_T,t);if((end==i||rows[end-1].t!=t)&&estimated<12000000)estimated+=(1+t/F)*min(2048LL,1+min(t,N));}'+
   'if(N>1&&F>2&&max_T>0&&max_T<(1LL<<21)&&max_T<=budget&&estimated>2*max_T){'+
   'bc_spend(budget,max_T);auto values=bc_dense(N,F,(int)max_T,inverse);for(;i<end;++i)answer[rows[i].id]=values[rows[i].t];}'+
-  'else for(;i<end;++i)answer[rows[i].id]=bc_sparse(N,F,rows[i].t,budget);}';
+  'else{long long prior=-1;mint value=0;for(;i<end;++i){long long target=rows[i].t;'+
+   'if(target!=prior){value=bc_sparse(N,F,target,budget);prior=target;}answer[rows[i].id]=value;}}}';
  return {defs,body};
 }
 const api={ID,match,evalAt,cpp};root.SigmaBoundedComposition=api;if(typeof module!=='undefined')module.exports=api;

@@ -12,15 +12,27 @@ function pow(x,k){k=integer(k,-1000,1000);if(k<0)return one().div(pow(x,-k));let
 // empty progression. Keep this operation explicit: round(ed) bounds alone
 // would silently accept rational start/stop values in Python-style range.
 const strideLastName='_sigma_stride_last',strideCap=1000000000000n;
+const clipFns=Object.freeze({_sigma_clip_min:'min',_sigma_clip_max:'max'});
+const strideClipFns=Object.freeze({_sigma_stride_clip_first:0,_sigma_stride_clip_last:1});
 function strideLast(start,stop,step){
  if(step===0n||abs(step)>strideCap)throw Error('range の刻みは絶対値が 1〜10^12 の整数リテラルです');
  const distance=step>0n?stop-start:start-stop;
  return distance<=0n?-1n:(distance-1n)/abs(step);
 }
+function strideClip(start,stop,step,lower,upper){
+ const R=strideLast(start,stop,step),s=abs(step);
+ // k=start+step*t. In the direction of travel, filter endpoints give
+ // signed distances near/far along that axis. t is already nonnegative.
+ const near=step>0n?lower-start:start-upper,far=step>0n?upper-start:start-lower;
+ if(R<0n||lower>upper||far<0n)return [0n,-1n];
+ const l=near<=0n?0n:(near+s-1n)/s,limit=far/s,r=limit<R?limit:R;
+ return l<=r?[l,r]:[0n,-1n];
+}
 const memo=new Map();
 function fact(n){let r=one();for(let i=2;i<=n;i++)r=r.mul(i);return r}
 function choose(n,k){if(k<0)return zero();if(n>=0&&k>n)return zero();let r=one();for(let i=1;i<=k;i++)r=r.mul(n-i+1).div(i);return r}
 const CATALOG=[
+ ['mahonian','転倒数が指定された順列数','mahonian(n,k)','長さ n の順列で、転倒する添字の組 (i,j) が k 個となるものを数えます。','組合せ','mahonian(n,k) = [x^k] ∏ (1+x+…+x^(j−1))'],
  ['bounded_walk','高さ制限付きの歩道','bounded_walk(n,3,0,0)','高さ 0..h の範囲内だけを通る、n 歩の ±1 歩道を数えます。引数の順は (歩数, 高さ上限, 開始, 終了)。','組合せ','bounded_walk(n,h,a,b) = 高さ a から b に到達する歩道の数'],
  ['array','配列要素','array(n)','クエリモードで入力した配列の0始まりの要素。','配列','array(i) = A[i]'],
  ['distinct','区間の異なる値の個数','distinct(n,m)','配列の閉区間 [n,m] に現れる値の種類数。','配列','distinct(l,r) = |{A[i] : l ≤ i ≤ r}|'],
@@ -62,12 +74,20 @@ const CATALOG=[
  ['min','最小値','min(n,3)','二つの有理数の小さい方。','基本','min(a,b)'],
  ['max','最大値','max(n,3)','二つの有理数の大きい方。','基本','max(a,b)']
 ].map(([id,name,example,description,category,formula])=>({id,name,example,description,category,formula}));
-const two=new Set(['distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
+const two=new Set(['mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
 const aliases={choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
-function fn(name,args,budget){if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
+function fn(name,args,budget){if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
  if(name===strideLastName){
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
+ }
+ if(Object.hasOwn(strideClipFns,name)){
+  if(args.length!==5||args.some(x=>x.b!==1n))throw Error('range と if の範囲端点には整数が必要です');
+  return q(strideClip(...args.map(x=>x.a))[strideClipFns[name]]);
+ }
+ if(Object.hasOwn(clipFns,name)){
+  if(args.length!==2||args.some(x=>x.b!==1n))throw Error('range と if の範囲端点には整数が必要です');
+  const [x,y]=args;return (clipFns[name]==='min'?x.a<y.a:x.a>y.a)?x:y;
  }
  let key=name+':'+args.join(',');if(memo.has(key))return memo.get(key);if(args.length!==(two.has(name)?2:1))throw Error(name+' の引数の数が違います');let a=args[0],b=args[1],r;if(['stirling1','stirling1s','stirling2','eulerian'].includes(name)){let n=integer(a,0,256),k=integer(b,-256,256),row=memo.get(name+':row:'+n);if(row)return k<0||k>n?zero():row[k]}
  if(name==='abs')r=new Q(abs(a.a),a.b);
@@ -107,7 +127,7 @@ function parse(source,variables=['n']){
  if(typeof source!=='string')throw new TypeError('式は文字列で入力してください');
  function fail(pos,message){const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;throw err}
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
- const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName]));
+ const known=new Set(CATALOG.map(x=>x.id).concat(['sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns)]));
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
  const commands={bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
@@ -159,14 +179,33 @@ function parse(source,variables=['n']){
  // Integer k: lo < k iff floor(lo)+1 <= k, and k < hi iff
  // k <= ceil(hi)-1. Inclusive endpoints use ceil(lo), floor(hi).
  // Keep rounding in the raw AST because fixed parameters can be rational.
- function chain(left){
+ // For a filter, bounds must be independent of the newly-bound index.
+ // Keep its initial syntax to total arithmetic on integers; evaluating the
+ // intersection eagerly must not introduce e.g. division by zero on empties.
+ function filterEndpoint(x,index){
+  if(x.type==='num')return x.value.b===1n;
+  if(x.type==='var')return x.name!==index;
+  if(x.type==='neg')return filterEndpoint(x.x,index);
+  if(x.type==='bin')return ['+','-','*'].includes(x.op)&&filterEndpoint(x.left,index)&&filterEndpoint(x.right,index);
+  return x.type==='call'&&['min','max'].includes(x.name)&&x.args.length===2&&x.args.every(y=>filterEndpoint(y,index));
+ }
+ function chain(left,index=null){
   if(!relation(peek()))fail(peek().pos,'下限 ≤ k < 上限 のような2つの不等号が必要です');
   const a=take(),k=variable(take()),b=peek();
   if(!relation(b))fail(b.pos,'添字の両側を不等号で挟んでください');
   if(a.v[0]!==b.v[0])fail(b.pos,'範囲の不等号は同じ向きにそろえてください');
   take();const right=expr(),asc=a.v[0]==='<';
+  if(index!==null){
+   if(k.name!==index)fail(places.get(k),'if の不等号の中央には直前の range の添字を指定してください');
+   for(const x of [left,right])if(!filterEndpoint(x,index))fail(places.get(x)??a.pos,
+    'if の端点は添字に依存しない整数式（+、−、*、min、max）で指定してください');
+  }
   function endpoint(x,op,lower){
-   const inclusive=op.v.length===2,fn=lower===inclusive?'ceil':'floor';
+   const inclusive=op.v.length===2;
+   // In an if clause the clip operation checks both original (possibly
+   // shifted by ±1) operands before choosing either; never round rationals.
+   if(index!==null)return inclusive?x:shiftIntegerBound(x,lower?1:-1,op.pos);
+   const fn=lower===inclusive?'ceil':'floor';
    let y=callAt(fn,[x],op.pos);y.rangeRound=true;
    if(!inclusive){y=shiftIntegerBound(y,lower?1:-1,op.pos);y.rangeNudge=lower?1:-1;}
    return y;
@@ -218,14 +257,19 @@ function parse(source,variables=['n']){
    eat(')');
    // The -1 case visits the same integer set in reverse. Addition and
    // multiplication of the exact scalar summands used here are commutative.
-   const bounds=step===1n?[lo,shiftIntegerBound(hi,-1,par.pos)]:step===-1n?[shiftIntegerBound(hi,1,par.pos),lo]:[lo,hi];
-   specs.push({args:[k,...bounds],step});
+   let bounds=step===1n?[lo,shiftIntegerBound(hi,-1,par.pos)]:step===-1n?[shiftIntegerBound(hi,1,par.pos),lo]:[lo,hi],filter=null;
+   if(peek().v==='if'){
+    const at=take().pos,[,fl,fh]=chain(expr(),k.name);
+    if(abs(step)===1n)bounds=[callAt('_sigma_clip_max',[bounds[0],fl],at),callAt('_sigma_clip_min',[bounds[1],fh],at)];
+    else filter=[fl,fh];
+   }
+   specs.push({args:[k,...bounds],step,filter});
    if(specs.length>32)fail(first.pos,'range は 32 節までです');
   }while(isForClause());
   if(list)eat(']');eat(end);
-  return specs.reduceRight((inner,{args,step})=>{
+  return specs.reduceRight((inner,{args,step,filter})=>{
    const a=callAt(name,[inner,...args],first.pos);
-   if(abs(step)>1n){strides.set(a,step);hasStrides=true;}
+   if(abs(step)>1n){strides.set(a,{step,filter});hasStrides=true;}
    return a;
   },body);
  }
@@ -325,7 +369,7 @@ function parse(source,variables=['n']){
     validated(body,scope?new Set([...scope,k.name]):null,d+1)
    }else{
     if(!known.has(a.name))fail(pos,'未対応の関数: '+a.name);
-    const n=a.name===strideLastName?3:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
+    const n=a.name===strideLastName?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
     for(const arg of a.args)validated(arg,scope,d+1);
    }
   }
@@ -345,19 +389,22 @@ function parse(source,variables=['n']){
   if(a.type==='bin')return node({...a,left:E(a.left),right:E(a.right)},pos);
   if(a.type!=='call')return a;
   if(a.name!=='sum'&&a.name!=='prod')return callAt(a.name,a.args.map(E),pos);
-  const [body,v,lo,hi]=a.args,start=E(lo),stop=E(hi),step=strides.get(a);
+  const [body,v,lo,hi]=a.args,start=E(lo),stop=E(hi),stride=strides.get(a);
   let index=v,first=start,last=stop,replacement=v;
-  if(step!==undefined||inStride){
+  if(stride||inStride){
    let name;do{name='_sigma_range_'+serial++;}while(used.has(name));used.add(name);
    index=node({type:'var',name},places.get(v)??pos);replacement=index;
   }
-  if(step!==undefined){
-   const n=node({type:'num',value:q(step)},pos);
-   first=number('0',pos);last=callAt(strideLastName,[start,stop,n],pos);
+  if(stride){
+   const n=node({type:'num',value:q(stride.step)},pos);
+   if(stride.filter){
+    const args=[start,stop,n,...stride.filter.map(E)];
+    first=callAt('_sigma_stride_clip_first',args,pos);last=callAt('_sigma_stride_clip_last',args,pos);
+   }else{first=number('0',pos);last=callAt(strideLastName,[start,stop,n],pos);}
    const off=node({type:'bin',op:'*',left:n,right:index},pos);
    replacement=node({type:'bin',op:'+',left:start,right:off},pos);
   }
-  return callAt(a.name,[lower(body,new Map(bindings).set(v.name,replacement),inStride||step!==undefined),index,first,last],pos);
+  return callAt(a.name,[lower(body,new Map(bindings).set(v.name,replacement),inStride||Boolean(stride)),index,first,last],pos);
  }
  const normalized=lower(ast);
  checked=0;validated(normalized,scope);
@@ -434,5 +481,5 @@ function algebraicGF(seq){
 }
 function generating(ast,g,seq){let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
 function analyze(source,{count=40,start=0,skipGuess=false}={}){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
-root.SigmaEngine={Q,q,strideLast,strideLastName,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
+root.SigmaEngine={Q,q,strideLast,strideLastName,strideClip,strideClipFns,clipFns,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
 })(typeof globalThis!=='undefined'?globalThis:this);
