@@ -325,6 +325,27 @@ function tryPiecewise(points,holdout,degreeCap,maxUnknowns,maxAttempts){
   return {...base,plan:null,reason:'piecewise-holdout'};
  return {...base,plan,reason:'holdout-match'};
 }
+// A fallback only for consecutive points in the compressed index k. The
+// grid is fixed by training coordinates, before reading any holdout value.
+function proposeStride(training,test,holdout,orderCap,maxUnknowns,remaining){
+ if(training.length<5||remaining<=0)return null;
+ const start=training[0].n,h=training[1].n-start;
+ if(h<2||!training.every((pt,i)=>pt.n===start+h*i)||
+  !test.every((pt,i)=>pt.n===start+h*(training.length+i)))return null;
+ const seq=training.map(pt=>pt.value).concat(Array(holdout).fill(null));
+ const deadline=Date.now()+3000;
+ for(let r=1;r<=Math.min(4,orderCap,maxUnknowns-1,remaining,Math.floor((training.length-3)/2));++r){
+  // The modular rank certificate and exact training check used here
+  // identify a one-dimensional solution in the selected order.
+  const g=M.fit(seq,0,r,0,{holdout,deadline,trainOnly:true});
+  if(!g)continue;
+  const Q=g.p.map(x=>x[0]).reverse(),seeds=seq.slice(0,r);
+  const P=trim(mul(seeds,Q).slice(0,r));
+  return {kind:'stride-recurrence',start,stride:h,g,P,Q,seeds,proven:false,
+   method:'等間隔の部分列で定数係数漸化式を推測 → Bostan–Mori 法'};
+ }
+ return null;
+}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
@@ -364,6 +385,10 @@ function analyze(text,options={}){
  const ordinary=supportedPolynomial||(!proposed&&!periodSearch.plan&&!periodSearch.ambiguous&&!ratioSearch.plan&&!expSearch.plan&&expSearch.reason!=='ambiguous'?polynomialFit:null);
  // Fix the model without looking at the held-out values. A failed test does
  // not promote another period, degree, or family (nor an uncovered class).
+ const strided=options.exactSearch||consecutive||ordinary||proposed||periodSearch.plan||periodSearch.ambiguous||
+  ratioSearch.plan||expSearch.plan||['ambiguous','budget'].includes(expSearch.reason)?null:
+  proposeStride(training,test,holdout,orderCap,maxUnknowns,maxAttempts-ratioSearch.attempts-expSearch.attempts);
+ const stride=strided&&M.verify(strided.g,seq,0,true)?strided:null;
  const p=ordinary&&test.every(pt=>E.polyEval(ordinary,pt.n).eq(pt.value))?ordinary:null;
  const quasi=proposed&&validateQuasi(proposed,test)?proposed:null;
  const periodic=periodSearch.plan&&validateEventual(periodSearch.plan,test)?periodSearch.plan:null;
@@ -390,15 +415,21 @@ function analyze(text,options={}){
  }
  else if(quasi||ratio)fast=quasi||ratio;
  else if(exponential){fast=exponential;gf=exponentialGF(exponential);}
+ else if(stride)fast=stride;
  else if(g){g.proven=false;if(g.degree===0){let Q=g.p.map(x=>x[0]).reverse(),P=trim(mul(seq.slice(0,g.order),Q).slice(0,g.order));fast={kind:'rational',P,Q,start,proven:false,method:'データから定数係数漸化式を推測 → Bostan–Mori / FPS inverse'};gf={kind:'通常母関数（推測）',formula:'('+E.polyText(P,'x')+') / ('+E.polyText(Q,'x')+')',proven:false};}else fast={kind:'p-recursive',p:g.p,order:g.order,degree:g.degree,seeds:seq,start,proven:false,method:hypergeometric?'有理比から階数1の漸化式を推測 → 専用漸化式':'データからP-recursiveを推測 → 専用漸化式'};}
  if(fast){
-  fast.nthComplexity=exponential?'O(k log(N−START+2))、k は底の個数':periodic?'O(1)':ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
-  fast.prefixComplexity=exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
+  fast.nthComplexity=stride?'O(r² log(k+2))、r は漸化式の階数':exponential?'O(k log(N−START+2))、k は底の個数':periodic?'O(1)':ratio?'O(d + log MOD)、d は分子と分母の次数の和':quasi?'O(d+1)、d は剰余別の最大次数':O.complexity(fast,'nth');
+  fast.prefixComplexity=stride?'未対応（等間隔の添字のみ）':exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
   fast.modulus=998244353;
  }
  const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){
-  const n=points.at(-1).n+i;try{let v;
+  const n=points.at(-1).n+i*(stride?.stride||1);try{let v;
    if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(periodic)v=periodicValue(periodic,n);else if(ratio)v=ratioValue(ratio,n);else if(exponential)v=expValue(exponential,n);
+   else if(stride){
+    const {p,order}=stride.g,t=extended.length-order;
+    v=p.slice(0,order).reduce((s,row,j)=>s.add(row[0].mul(extended[t+j])),q(0)).neg().div(p[order][0]);
+    extended.push(v);
+   }
    else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}
    predictions.push({n,value:v});
   }catch{break;}
@@ -407,6 +438,7 @@ function analyze(text,options={}){
   proposed?'quasipolynomial-holdout':
   periodSearch.plan?'periodic-holdout':
   ratioSearch.plan?'ratio-holdout':
+  strided?'stride-holdout':
   recurrenceRejected?'recurrence-holdout':
   ordinary?'polynomial-holdout':
   periodSearch.ambiguous?'periodic-ambiguous':
@@ -424,6 +456,8 @@ function analyze(text,options={}){
   expSearch.plan?'訓練点に合う指数和は、末尾の検算点で一致しませんでした。底を変えた再試行はしていません。':
   expSearch.reason==='ambiguous'?'訓練点に一致する指数和が複数あり、絞り込めません。同じ偶奇の添字だけでは底の符号を区別できません。'+hint:
   expSearch.reason==='budget'?'指数和の候補をすべて確認する前に探索上限に達しました。候補数の上限を上げてください。':
+  stride?'n = '+stride.start+' + '+stride.stride+'k（k ≥ 0）の部分列だけの候補（未証明）。未使用の検算点で一致しました。間の添字の値は推測しません。':
+  strided?'等間隔の部分列に対する候補が、末尾の独立検算点で一致しませんでした。間隔・階数などを変えて再試行しません。':
   recurrenceRejected?'訓練点から選んだ漸化式は、検算点に一致しないか、その値を一意に定められませんでした。別の漸化式は再試行していません。':
   g&&hypergeometric?'連続2項の有理比から求めた階数1の漸化式候補（分子次数 '+g.ratioDegrees[0]+'、分母次数 '+g.ratioDegrees[1]+'）。未使用の検算点で一致した未証明の候補です。':
   fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':
@@ -432,7 +466,7 @@ function analyze(text,options={}){
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
   structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
-  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
+  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,strideDomain:strided?{start:strided.start,step:strided.stride,order:strided.g.order}:null,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 const evaluationMod=998244353n,evaluationMax=(1n<<63n)-1n;
 function evaluationError(code,message){return Object.assign(Error(message),{code});}

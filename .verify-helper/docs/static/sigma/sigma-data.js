@@ -277,6 +277,8 @@ function guideSamples(result,{format='pairs'}={}){
   details=missing?'この範囲で未入力の添字：'+missing+'件。最初の未入力は n = '+(beforeGap+1)+'。':'この範囲の添字はすべて入力されています。';
   if(fit)return {title,coverage,details,notes:['入力にない添字での一致は保証されません。'],showChecks:false};
   switch(search.sampleReason){
+   case 'stride-holdout':
+    notes.push('この等間隔の部分列を検算した結果、末尾の入力値と一致しませんでした。検算用の行の値を確認してください。');showChecks=true;break;
    case 'piecewise-holdout':
     notes.push('切替前の2点と末尾側の未使用点を検算に取りました。検算用の行の添字と値を確認してください。');showChecks=true;break;
    case 'piecewise-ambiguous':

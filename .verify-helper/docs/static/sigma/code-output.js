@@ -64,8 +64,10 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
  const sym=symbols(functionName),name=sym.name;
  const fast=mode.startsWith('fast-'),prefix=mode==='fast-prefix',start=fast?(result.fast?.start||0):result.start,ret=prefix?'std::vector<int>':fast?'int':sym.rational,args=prefix||!fast?'int n':'long long n',signature=ret+' '+name+'('+args+')';
  const proven=fast?result.fast?.proven:mode==='direct'||result.g?.proven;
- const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.';
- const exampleN=fast?Math.max(100,start):100;
+ const stride=fast&&result.fast?.kind==='stride-recurrence'?result.fast.stride:null;
+ const strideDomain=stride?' Requires n = '+start+' + '+stride+'*k (integer k >= 0); other indices throw.':'';
+ const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.';
+ const exampleN=stride?start:fast?Math.max(100,start):100;
  const condition=fast&&result.fast?.kind==='rational-values'?'\n// Throws if the reduced denominator is zero modulo 998244353 at a requested index.':'';
  const comment='// C++17 | '+(fast?'modulo 998244353':'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
  const api={symbols:sym,signature,returnType:ret,args,description,comment,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'(100);\nstd::cout << answer.str();'};

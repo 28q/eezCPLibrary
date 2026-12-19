@@ -18,11 +18,21 @@ function match(expression){
  try{p=reduced(part.P);q=reduced(part.Q);}catch{return null;}
  if(!q[0])return null;
  const degree=q.length-1,taps=q.slice(1).filter(x=>x!==0n).length;
- return {id:ID,sequence:part,variable:expression.variable,degree,taps,numerator:p.length,proven:true,
-  name:'有理母関数のクエリ列 → 係数の単項計算 / 一括前計算',
-  cost:'整列 O(Q log Q)（入力順が昇順なら O(Q)）。密な先頭区間と疎な残りに分け、O((H+1)·(t+1)+K·s² log(U+2)+Q)。U は最大添字、H は前計算の末尾（なしなら −1）、K は残りの異なる添字数、t は非零ラグ数、s は分子・分母の係数列の大きい方の長さ。',
-  condition:'証明済みの一変数の有理母関数。分母次数≤24、分子の項の長さ≤32。添字は 0〜10¹²、C++ は法998244353。前計算の末尾 H は 2²¹ 未満、疎計算は推定1.2億演算まで。画面の厳密検算は従来の直接評価の範囲内。',
-  derivation:'クエリを添字で整列して同じ添字をまとめる。推定演算量を比べ、密な先頭区間だけを一度前計算する。残りは証明済み母関数に Bostan–Mori / 漸化式を適用し、必要な係数だけを取り出す。結果は入力順に戻す。'
+ const common={id:ID,sequence:part,variable:expression.variable,degree,taps,numerator:p.length,proven:true};
+ const domain='添字は 0〜10¹²。C++ は法 998244353。画面の厳密検算は従来の直接評価の範囲内。';
+ if(degree===0)return {...common,
+  name:'有限個の係数を直接参照',
+  cost:'O(Q)。Q はクエリ数。整列・前計算は不要。',
+  condition:'証明済みの一変数母関数が法 998244353 で多項式に簡約される場合。'+domain,
+  derivation:'分母の定数項で分子を割る。分子の範囲内だけ係数を参照し、それより先は 0 を返す。'
+ };
+ const growth=degree===1?'O(H+1+K log(U+2)+Q)':'O((H+1)·(t+1)+K·s² log(U+2)+Q)';
+ const symbols=degree===1?'':' t は非零ラグ数、s は分子・分母の係数列の大きい方の長さ。';
+ return {...common,
+  name:degree===1?'等比型の係数を累乗 / 一括前計算':'有理母関数のクエリ列 → 係数の単項計算 / 一括前計算',
+  cost:'整列 O(Q log Q)（入力順が昇順なら O(Q)）。密な先頭区間と疎な残りに分け、'+growth+'。Q はクエリ数、U は最大添字、H は前計算の末尾（なしなら −1）、K は残りの異なる添字数。'+symbols,
+  condition:'証明済みの一変数の有理母関数。分母次数≤24、分子の係数列の長さ≤32。前計算の末尾 H は 2²¹ 未満、疎計算は推定1.2億演算まで。'+domain,
+  derivation:'クエリを添字で整列して同じ添字をまとめる。推定演算量を比べ、密な先頭区間だけを一度前計算する。'+(degree===1?'残りは初期係数を参照するか、二分累乗で等比型の末尾の係数を求める。':'残りは証明済み母関数に Bostan–Mori / 漸化式を適用し、必要な係数だけを取り出す。')+'結果は入力順に戻す。'
  };
 }
 function cpp(plan,{field}){
@@ -48,6 +58,8 @@ unsigned long long sigma_rq_work(unsigned long long n){
 }
 `;
  const body=String.raw`
+// A single coordinate needs neither range scans nor dispatch estimation.
+if(qs.size()==1){answer[0]=mint(sigma_rq_nth::coefficient(qs.front().${field(plan.variable)}).v);return answer;}
 long long upper=0;
 for(const auto& query:qs)upper=max(upper,${coordinate});
 constexpr long long prefix_max=(1LL<<21)-1;
