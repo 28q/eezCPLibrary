@@ -1,0 +1,289 @@
+/* Input workflow. Load after the legacy Sigma stylesheet. */
+.sigma-flow,
+.sigma-step,
+.sigma-result-summary {
+  --flow-line: #dac9bd;
+  --flow-surface: #fff8f2;
+  --flow-ink: #33261f;
+  --flow-accent: #963a13;
+  --flow-muted: #635248;
+  --flow-focus: #9b4218;
+  min-inline-size: 0;
+}
+
+.sigma-flow {
+  display: grid;
+  gap: .6rem;
+  margin-block: 0 1rem;
+}
+
+.sigma-step {
+  margin: 0 clamp(1rem, 2.4vw, 1.5rem) 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--flow-line);
+  border-radius: .75rem;
+  background: var(--flow-surface);
+}
+
+.sigma-step[hidden],
+.sigma-flow [hidden],
+.sigma-result-summary[hidden] {
+  display: none !important;
+}
+
+.sigma-editor-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  min-inline-size: 0;
+}
+
+.sigma-editor-head :is(h2, h3, h4) {
+  margin: 0;
+  color: var(--flow-ink, #33261f);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sigma-editor-head :is(p, small) {
+  margin: 0;
+  color: var(--flow-muted, #635248);
+  font-size: .8rem;
+}
+
+.sigma-source-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: .25rem;
+  border: 1px solid var(--flow-line, #dac9bd);
+  border-radius: .7rem;
+  background: var(--flow-surface, #fff8f2);
+}
+
+.sigma-source-switch > button {
+  display: inline-grid;
+  place-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: .3rem .75rem;
+  border: 1px solid transparent;
+  border-radius: .48rem;
+  background: transparent;
+  box-shadow: none;
+  color: var(--flow-ink, #33261f);
+  font: inherit;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.sigma-source-switch > button[aria-pressed="true"] {
+  border-color: var(--flow-accent, #963a13);
+  background: var(--flow-accent, #963a13);
+  color: #fff;
+}
+
+.sigma-source-switch > button:hover:not([aria-pressed="true"]),
+.expression-pane .sigma-templates > button:hover {
+  border-color: #be8a70;
+  background: #ffeddf;
+  color: #762c11;
+}
+
+.sigma-source-switch > button:focus-visible,
+.expression-pane .sigma-templates > button:focus-visible,
+.sigma-preview-table:focus-visible {
+  outline: 2px solid var(--flow-focus, #9b4218);
+  outline-offset: 2px;
+}
+
+.sigma-variable-summary {
+  margin: 0;
+  color: var(--flow-muted, #635248);
+  font-size: .8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sigma-step .sigma-variable-summary {
+  margin-block: .3rem .65rem;
+}
+
+.sigma-step > label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .7rem;
+  margin-block-start: .75rem;
+  color: var(--flow-ink);
+  font-size: .8125rem;
+}
+
+.sigma-step > label[hidden] {
+  display: none;
+}
+
+.sigma-step input {
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: .4rem .6rem;
+  border: 1px solid var(--flow-line);
+  border-radius: .45rem;
+  background: #fff;
+  color: var(--flow-ink);
+  font: inherit;
+}
+
+.expression-pane .sigma-templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: 0 0 .35rem;
+}
+
+.expression-pane .sigma-templates > span[aria-hidden="true"] {
+  display: none;
+}
+
+.expression-pane .sigma-templates > button {
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  inline-size: auto;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: .22rem .45rem;
+  border: 1px solid #dac9bd;
+  border-radius: .45rem;
+  background: #fff;
+  color: #963a13;
+  font: 600 1.2rem/1.08 var(--math-font, Georgia, serif);
+}
+
+.expression-pane .sigma-templates > button math {
+  font-size: .93em;
+  pointer-events: none;
+}
+
+#sigma-template-hint {
+  margin-block: 0 .55rem;
+}
+
+.sigma-preview-table {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: .65rem 0;
+  overflow-x: auto;
+  border: 1px solid #dac9bd;
+  border-radius: .6rem;
+  background: #fff;
+  color: #33261f;
+}
+
+.sigma-preview-table:empty {
+  display: none;
+}
+
+.sigma-preview-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sigma-preview-table td,
+.sigma-preview-table th {
+  padding: .38rem .65rem;
+  border-block-end: 1px solid #ebded5;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.sigma-preview-table th { background: #fff3e9; }
+.sigma-preview-table tbody tr:last-child td { border-block-end: 0; }
+
+.sigma-preview-table :is(caption, p) {
+  margin: 0;
+  padding: .45rem .65rem;
+  text-align: start;
+  color: #635248;
+  font-size: .8rem;
+}
+
+.sigma-result-summary {
+  margin-block: .8rem 1rem;
+  padding: 1rem clamp(.8rem, 2vw, 1.25rem);
+  border-inline-start: .22rem solid var(--flow-accent);
+  border-radius: .7rem;
+  background: var(--flow-surface);
+  color: var(--flow-ink);
+  overflow-wrap: anywhere;
+}
+
+.sigma-result-summary :is(h2, h3, h4) { margin: 0 0 .35rem; }
+.sigma-result-summary p { margin: .35rem 0 0; color: var(--flow-muted); }
+.sigma-result-summary pre { overflow-x: auto; }
+.sigma-result-summary math[display="block"] { max-inline-size: 100%; overflow: auto; }
+
+/* The proof note stays quiet; the exact value is the focal point. */
+.sigma-result-summary label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: var(--flow-muted);
+  font-weight: 600;
+}
+.sigma-result-summary input {
+  inline-size: 6.5rem;
+  min-block-size: 44px;
+  padding: .35rem .55rem;
+  border: 1px solid var(--flow-line);
+  border-radius: .45rem;
+  background: #fff;
+  color: var(--flow-ink);
+  font: inherit;
+}
+.sigma-result-summary .sigma-exact-result {
+  display: block;
+  margin-block: .35rem .15rem;
+  color: var(--flow-accent);
+  font: 600 clamp(1.45rem, 4vw, 2.4rem)/1.25 var(--math-font, Georgia, serif);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .sigma-source-switch { inline-size: 100%; }
+  .sigma-source-switch > button { flex: 1 1 6rem; padding-inline: .35rem; }
+  .sigma-step { padding: .75rem; }
+  .sigma-step > label { align-items: stretch; flex-direction: column; }
+  .sigma-step input { inline-size: 100%; font-size: 1rem; }
+  .sigma-result-summary input { font-size: 1rem; }
+  .expression-pane .sigma-templates > button { flex: 0 1 auto; }
+  .expression-pane .sigma-input { display: flex; flex-direction: column; align-items: stretch; }
+  .expression-pane .sigma-input > span[aria-hidden="true"] { display: none; }
+  .expression-pane .sigma-input #expression { font-size: 1rem; }
+  .expression-pane .sigma-input .primary { inline-size: 100%; min-block-size: 44px; }
+}
+
+@media (forced-colors: active) {
+  .sigma-source-switch > button { border-color: ButtonText; }
+  .sigma-source-switch > button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .sigma-source-switch > button:focus-visible,
+  .expression-pane .sigma-templates > button:focus-visible,
+  .sigma-preview-table:focus-visible {
+    outline: 2px dashed Highlight;
+    outline-offset: 2px;
+  }
+}

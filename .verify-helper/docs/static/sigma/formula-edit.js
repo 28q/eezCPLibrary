@@ -1,0 +1,178 @@
+(function (root) {
+'use strict';
+
+const definitions = {
+  sum: {label:'総和', parts:['sum(', ['body','被加数','k'], ',', ['index','添字','k'], ',', ['lower','下限','1'], ',', ['upper','上限','n'], ')']},
+  prod: {label:'総積', parts:['prod(', ['body','被乗数','k'], ',', ['index','添字','k'], ',', ['lower','下限','1'], ',', ['upper','上限','n'], ')']},
+  fraction: {label:'分数', parts:['((', ['numerator','分子','n'], ')/(', ['denominator','分母','2'], '))']},
+  power: {label:'累乗', parts:['((', ['base','底','n'], ')^(', ['exponent','指数','2'], '))']}
+};
+const contains = (range, start, end) => range.start <= start && end <= range.end;
+
+// A textarea stays the only source of truth. Slots are selections over its raw
+// text, never extra parser tokens, and are discarded if a delimiter is edited.
+function mount(input, toolbar) {
+  if (!input || !toolbar) return;
+  let frames = [], text = input.value, pending = null, composing = false;
+  let lastFrame, lastIndex;
+  const win = input.ownerDocument.defaultView;
+  const active = () => frames[frames.length - 1];
+  const announce = () => {
+    const frame = active(), slot = frame && frame.slots[frame.index];
+    if (frame === lastFrame && frame?.index === lastIndex) return;
+    lastFrame = frame;
+    lastIndex = frame?.index;
+    const detail = slot ? {
+      template: frame.kind, templateLabel: definitions[frame.kind].label,
+      slot: slot.key, label: slot.label, index: frame.index, total: frame.slots.length
+    } : null;
+    input.dispatchEvent(new win.CustomEvent('sigma-template-change', {bubbles:true, detail}));
+  };
+  const select = (frame, index) => {
+    frame.index = index;
+    const slot = frame.slots[index];
+    input.focus();
+    input.setSelectionRange(slot.start, slot.end);
+    announce();
+  };
+  const finish = (caret) => {
+    frames = [];
+    if (caret !== undefined) input.setSelectionRange(caret, caret);
+    announce();
+  };
+
+  function updateFrames(start, end, length) {
+    const diff = length - (end - start);
+    let keep = frames.length;
+    for (let i = 0; i < frames.length; i++) {
+      const frame = frames[i];
+      const index = frame.slots.findIndex(slot => contains(slot, start, end));
+      if (index >= 0) {
+        frame.index = index;
+        frame.end += diff;
+        frame.slots[index].end += diff;
+        for (let j = index + 1; j < frame.slots.length; j++) {
+          frame.slots[j].start += diff;
+          frame.slots[j].end += diff;
+        }
+      } else if (end <= frame.start) {
+        frame.start += diff;
+        frame.end += diff;
+        for (const slot of frame.slots) { slot.start += diff; slot.end += diff; }
+      } else if (start < frame.end) {
+        keep = i;
+        break;
+      }
+    }
+    frames.length = keep;
+  }
+
+  // beforeinput disambiguates edits of repeated characters at slot boundaries.
+  // A prefix/suffix diff also handles Undo, autocorrect and IME-driven input.
+  function sync() {
+    const next = input.value;
+    if (next === text) { pending = null; return; }
+    if (frames.length) {
+      let start = 0, end = text.length, nextEnd = next.length;
+      if (pending && pending.text === text &&
+          next.startsWith(text.slice(0, pending.start)) && next.endsWith(text.slice(pending.end)) &&
+          next.length >= pending.start + text.length - pending.end) {
+        start = pending.start;
+        end = pending.end;
+        nextEnd = next.length - (text.length - end);
+      } else {
+        while (start < end && start < nextEnd && text[start] === next[start]) start++;
+        while (end > start && nextEnd > start && text[end - 1] === next[nextEnd - 1]) { end--; nextEnd--; }
+      }
+      updateFrames(start, end, nextEnd - start);
+      announce();
+    }
+    pending = null;
+    text = next;
+  }
+
+  function locate(start,end) {
+    for (let i = frames.length - 1; i >= 0; i--) {
+      const index = frames[i].slots.findIndex(slot => contains(slot,start,end));
+      if (index >= 0) { frames.length = i + 1; return index; }
+    }
+    return -1;
+  }
+
+  function insert(kind) {
+    sync();
+    const {selectionStart:start, selectionEnd:end} = input;
+    const selected = input.value.slice(start,end);
+    const slots = [];
+    let value = '';
+    for (const part of definitions[kind].parts) {
+      if (typeof part === 'string') { value += part; continue; }
+      const [key,label,fallback] = part;
+      const slotStart = start + value.length;
+      value += slots.length === 0 && selected ? selected : fallback;
+      slots.push({key,label,start:slotStart,end:start+value.length});
+    }
+    if (locate(start,end) < 0) frames = [];
+    updateFrames(start,end,value.length);
+    input.setRangeText(value,start,end,'end');
+    text = input.value;
+    const frame = {kind,slots,start,end:start+value.length,index:0};
+    frames.push(frame);
+    select(frame, selected ? 1 : 0);
+    input.dispatchEvent(new win.Event('input', {bubbles:true}));
+  }
+
+  function click(event) {
+    const button = event.target.closest('button[data-template]');
+    if (!button || !toolbar.contains(button) || button.disabled ||
+        !Object.hasOwn(definitions,button.dataset.template) ||
+        input.disabled || input.readOnly || composing) return;
+    event.preventDefault();
+    insert(button.dataset.template);
+  }
+  function beforeInput() {
+    pending = {text:input.value,start:input.selectionStart,end:input.selectionEnd};
+  }
+  function compositionStart() { composing = true; }
+  function compositionEnd() { composing = false; sync(); }
+  function keydown(event) {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing) return;
+    if (event.key !== 'Tab' && event.key !== 'Escape') return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    sync();
+    if (!active()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      finish(input.selectionEnd);
+      return;
+    }
+    const index = locate(input.selectionStart,input.selectionEnd);
+    if (index < 0) { finish(); return; } // Normal Tab navigation outside a slot.
+    const frame = active();
+    event.preventDefault();
+    const next = index + (event.shiftKey ? -1 : 1);
+    if (next >= 0 && next < frame.slots.length) select(frame,next);
+    else {
+      const caret = event.shiftKey ? frame.start : frame.end;
+      frames.pop();
+      input.setSelectionRange(caret,caret);
+      announce();
+    }
+  }
+
+  const events = [
+    [toolbar,'click',click], [input,'keydown',keydown],
+    [input,'beforeinput',beforeInput], [input,'input',sync],
+    [input,'compositionstart',compositionStart], [input,'compositionend',compositionEnd]
+  ];
+  for (const [target,type,handler] of events) target.addEventListener(type,handler);
+  return {destroy() {
+    for (const [target,type,handler] of events) target.removeEventListener(type,handler);
+    finish();
+  }};
+}
+
+const api = {mount};
+if (typeof module !== 'undefined') module.exports = api;
+root.SigmaFormulaEdit = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
