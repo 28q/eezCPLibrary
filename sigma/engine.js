@@ -136,11 +136,63 @@ function parse(source,variables=['n']){
   return callAt(name,[body,k,lo,hi],first.pos);
  }
  function iterSpec(){eat('{');const k=variable(take());eat(',');const lo=expr();eat(',');const hi=expr();eat('}');return [k,lo,hi]}
+ // Python-style generator/list syntax is parsed as a finite aggregate, never
+ // evaluated as Python. Range endpoints must be integers (as for native sums).
+ // Canonicalize a literal endpoint offset: range(n+1) ends at n, not
+ // (n+1)-1, so the *same* existing identity planner and emitter can match.
+ const shiftIntegerBound=(a,delta,pos)=>{
+  if(a.type==='num')return node({type:'num',value:a.value.add(delta)},pos);
+  if(a.type==='neg'&&a.x.type==='num')return node({type:'num',value:a.x.value.neg().add(delta)},pos);
+  if(a.type==='bin'&&(a.op==='+'||a.op==='-')&&a.right.type==='num'&&
+     a.right.value.eq(a.op==='+'?-delta:delta))return a.left;
+  if(a.type==='bin'&&a.op==='+'&&a.left.type==='num'&&a.left.value.eq(-delta))return a.right;
+  return node({type:'bin',op:delta===1?'+':'-',left:a,right:number('1',pos)},pos);
+ };
+ // Only stop at an actual top-level clause token inside this aggregate.
+ // Outside a comprehension, for/in/range remain ordinary variables.
+ const forClauses=new WeakSet(),isForClause=()=>forClauses.has(peek());
+ function markForClauses(){
+  let nested=0;
+  for(let j=i;j<tokens.length;j++){
+   const z=tokens[j];
+   if(['(','[','{','floorOpen','ceilOpen'].includes(z.v))nested++;
+   else if([')',']','}','floorClose','ceilClose'].includes(z.v)){if(!nested)break;nested--;}
+   else if(!nested&&z.v==='for'&&tokens[j+1]?.kind==='id'&&tokens[j+2]?.v==='in'&&
+           tokens[j+3]?.v==='range'&&tokens[j+4]?.v==='(')forClauses.add(z);
+  }
+ }
+ function comprehension(name,first,body,list,end){
+  const specs=[];
+  do {
+   take();const k=variable(take());eat('in');eat('range','有限の range(...) のみ指定できます');const par=eat('(');
+   let lo=number('0',par.pos),hi=expr(),descending=false;
+   if(peek().v===','){
+    take();lo=hi;hi=expr();
+    if(peek().v===','){
+     take();const at=peek().pos,step=expr();
+     if(step.type==='neg'&&step.x.type==='num'&&step.x.value.eq(1))descending=true;
+     else if(step.type!=='num'||!step.value.eq(1))fail(at,'range の刻みは 1 または -1 を指定してください');
+    }
+   }
+   eat(')');
+   // The -1 case visits the same integer set in reverse. Addition and
+   // multiplication of the exact scalar summands used here are commutative.
+   specs.push(descending?[k,shiftIntegerBound(hi,1,par.pos),lo]:[k,lo,shiftIntegerBound(hi,-1,par.pos)]);
+   if(specs.length>32)fail(first.pos,'range は 32 節までです');
+  }while(isForClause());
+  if(list)eat(']');eat(end);
+  return specs.reduceRight((inner,spec)=>callAt(name,[inner,...spec],first.pos),body);
+ }
  function application(name,first){
   const open=take(),end=close[open.v],args=[];
   if(peek().v!==end){
+   const agg=name==='sum'||name==='prod',list=agg&&open.v==='('&&peek().v==='[';
+   if(list)take();
+   if(agg&&open.v==='(')markForClauses();
    args.push(expr());
-   if((name==='sum'||name==='prod')&&peek().v===','){
+   if(agg&&open.v==='('&&isForClause())return comprehension(name,first,args[0],list,end);
+   if(list)fail(peek().pos,'リスト内包表記には for k in range(...) が必要です');
+   if(agg&&peek().v===','){
     take();
     if(peek().v==='{'){
      const specs=[iterSpec()];while(peek().v===','){take();specs.push(iterSpec())}eat(end);
@@ -197,7 +249,7 @@ function parse(source,variables=['n']){
    if(z.kind==='sup'){take();x=node({type:'bin',op:'^',left:x,right:number(z.v,z.pos)},z.pos);continue}
    const prec={'+':10,'-':10,'*':20,'/':20,'^':30};let p,op=z.v,implicit=false;
    if(Object.hasOwn(prec,op))p=prec[op];
-   else if(starts(z)&&!wordStop.has(z.v)){
+   else if(starts(z)&&!wordStop.has(z.v)&&!isForClause()){
     if(z.kind==='number'&&tokens[i-1].kind==='number')fail(z.pos,'数の間には演算子が必要です');
     op='*';p=20;implicit=true;
    }else break;
