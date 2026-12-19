@@ -91,6 +91,15 @@ define('central_trinomial',`inline Q central_trinomial(const Q& x){
  int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
  for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
 }`,['ix']);
+builtin('eulerian',2,`if(x.b!=1||y.b!=1||x.a<0||x.a>1000000000000LL||y.a < -1000000000000LL||y.a>1000000000000LL)
+ throw runtime_error("eulerian requires 0 <= n <= 10^12 and integer |k| <= 10^12");
+ long long n=x.a.convert_to<long long>(),k=y.a.convert_to<long long>();
+ if(!n)return Q(!k);if(k<0||k>=n)return Q(0);
+ long long r=k<n-1-k?k:n-1-k;
+ if(!r)return Q(1);if(n>4096||r>512)throw runtime_error("Eulerian exact requires n <= 4096 and reflected k <= 512");
+ Z ans=0,c=1;for(long long j=0;j<=r;j++){Z pow=1,a=r+1-j;for(long long e=n;e;e>>=1,a*=a)if(e&1)pow*=a;
+ if(j&1)ans-=c*pow;else ans+=c*pow;if(j<r){c*=n+1-j;c/=j+1;}}
+ return Q(ans,1);`);
 builtin('raney',3,`int p=ix(y,2,16),r=ix(s,1,64);
  if(x.b!=1||x.a < -1000000000000LL||x.a>1000000000000LL)throw runtime_error("Raney requires integer |n| <= 10^12");
  if(x.a<0)return Q(0);int n=ix(x,0,1024);long long m=(long long)p*n+r-1;
@@ -128,7 +137,7 @@ builtin('lah',2,'int n=ix(x,0,256),k=ix(y,-256,256);if(n==0)return Q(k==0);if(k<
 // the entire previous DP row implicit, including its j=0 boundary.
 for(const [name,cell] of Object.entries({
  stirling1:'left+row[j]*(i-1)',stirling1s:'left+row[j]*(1-i)',
- stirling2:'left+row[j]*j',eulerian:'row[j]*(j+1)+left*(i-j)'
+ stirling2:'left+row[j]*j'
 }))
  builtin(name,2,`int n=ix(x,0,256),k=ix(y,-256,256);if(k<0||k>n)return Q(0);
  vector<Z> row(k+1);row[0]=1;for(int i=1;i<=n;i++){for(int j=(i<k?i:k);j>=0;j--){
@@ -183,6 +192,10 @@ function emit(a,needed,scope=new Map([['n','n']]),depth=0){
  if(a.type!=='call')throw Error('未対応の式です');
  if(a.name==='compositions'){needed.add('ordered_compositions');return 'ordered_compositions('+E(a.args[0])+',{'+a.args.slice(1).map(E).join(',')+'})';}
  if(a.name==='sum'||a.name==='prod'){
+  const A=root.SigmaEulerianCoefficients||(typeof require==='function'?require('./sigma-eulerian-coefficients.js'):null),desc=A?.sumArgs(a);
+  if(desc&&desc.every(x=>x.type==='num'||scope.get(x.name)==='n')){
+   const fn=catalog.get('eulerian');needed.add(fn.name);return fn.name+'('+desc.map(E).join(',')+')';
+  }
   const T=root.SigmaCentralTrinomial||(typeof require==='function'?require('./sigma-central-trinomial.js'):null);
   const tn=T?.match(a);if(tn){needed.add('central_trinomial');return 'central_trinomial('+E(tn)+')';}
   const W=root.SigmaWeightedSquares||(typeof require==='function'?require('./sigma-weighted-squares.js'):null),w=W?.match(a);
@@ -219,6 +232,17 @@ function recurrenceSeeds(seq,g,start){
 // compute any earlier indices. Keep the exact iteration budget relative
 // to that start, and keep the existing absolute limit for formula mode.
 function exactRecurrenceEnd(result){return (result.mode==='samples'?result.start:0)+10000;}
+// Only claim a pole we can prove exactly and which is not embedded in
+// the original observations. A singular observed step is already seeded.
+function exactRecurrencePole(result){
+ const g=result.g,lead=g?.p[g.order];
+ if(lead?.length!==2||lead[1].zero())return null;
+ const root=lead[0].neg().div(lead[1]);
+ if(root.b!==1n)return null;
+ const n=root.a+BigInt(g.order);
+ const first=BigInt(result.start+result.seq.length);
+ return n>=first&&n<=BigInt(exactRecurrenceEnd(result))?n:null;
+}
 function generateRecurrence(result){
  if(!result.g)throw Error('漸化式がありません');let g=result.g,start=result.start,end=exactRecurrenceEnd(result);
  let source='// C++17, exact rational recurrence; requires Boost headers.\n// '+(g.proven?'Certified from known recurrences.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN.')+'\n// Initial terms are embedded; no function-name dispatcher.\n// Index domain: '+start+' <= N <= '+end+'.\n'+'#include <vector>\n'+basic;
@@ -239,5 +263,5 @@ function build(result,mode,compact){
 // expressions into one translation unit; the website uses generateCompact.
 const generate=(result,mode='direct')=>build(result,mode,false);
 const generateCompact=(result,mode='direct')=>build(result,mode,true);
-root.SigmaCPP={generate,generateCompact,exactRecurrenceEnd};if(typeof module!=='undefined')module.exports=root.SigmaCPP;
+root.SigmaCPP={generate,generateCompact,exactRecurrenceEnd,exactRecurrencePole};if(typeof module!=='undefined')module.exports=root.SigmaCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);
