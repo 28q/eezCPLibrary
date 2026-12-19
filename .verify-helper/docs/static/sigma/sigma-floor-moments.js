@@ -155,6 +155,48 @@ function cpp(p,{field,lit}){
   const moment=Array.from({length:w.p+1},(_,j)=>'mint('+choose[w.p][j]+')*shift['+(w.p-j)+']*table['+j+']['+w.r+']').join('+');
   return 'mint('+lit(c)+')'+Object.entries(w.coordinates).map(([x,k])=>'*mint(query.'+field(x)+').pow('+k+')').join('')+'*('+moment+')';
  }).join('+')||'mint(0)';
+ const reciprocal=d>=4?String.raw`  for(int p=0;p<fm_degree;++p){
+   // The projection depends on p,t but not the requested height power r.
+   mint fm_projection[fm_degree];
+   for(int t=0;t<fm_degree-p;++t){
+    mint value=0;
+    for(int k=1;k<=p+1;++k)if(fm_pref[p][k])value+=mint(fm_pref[p][k])*dual[t][k];
+    fm_projection[t]=value;
+   }
+   for(int r=1;p+r<=fm_degree;++r){
+    mint removed=0;
+    for(int t=0;t<r;++t)removed+=mint(fm_choose[r][t])*fm_projection[t];
+    out[p][r]=out[p][0]*hp[r]-removed;
+   }
+  }`:String.raw`  for(int p=0;p<fm_degree;++p)for(int r=1;p+r<=fm_degree;++r){
+   mint removed=0;
+   for(int t=0;t<r;++t){
+    mint suffix=0;
+    for(int k=1;k<=p+1;++k)if(fm_pref[p][k])suffix+=mint(fm_pref[p][k])*dual[t][k];
+    removed+=mint(fm_choose[r][t])*suffix;
+   }
+   out[p][r]=out[p][0]*hp[r]-removed;
+  }`;
+ const translation=d>=4?String.raw` // Reuse the expansion coefficients for (qa*x+qb)^s across all p,r.
+ FmTable kernel{};
+ for(int s=1;s<=fm_degree;++s)for(int j=0;j<=s;++j)
+  kernel[s][j]=mint(fm_choose[s][j])*ap[j]*bp[s-j];
+ for(int r=fm_degree;r>0;--r)for(int p=0;p+r<=fm_degree;++p){
+  mint value=out[p][r];
+  for(int k=0;k<r;++k){
+   const auto* row=kernel[r-k];
+   mint shifted=0;
+   for(int j=0;j<=r-k;++j)if(row[j].v)shifted+=row[j]*out[p+j][k];
+   value+=mint(fm_choose[r][k])*shifted;
+  }
+  out[p][r]=value;
+ }`:String.raw` for(int r=fm_degree;r>0;--r)for(int p=0;p+r<=fm_degree;++p){
+  mint value=out[p][r];
+  for(int k=0;k<r;++k)for(int j=0;j<=r-k;++j) {
+   if(ap[j].v&&bp[r-k-j].v)value+=mint(fm_choose[r][k]*fm_choose[r-k][j])*ap[j]*bp[r-k-j]*out[p+j][k];
+  }
+  out[p][r]=value;
+ }`;
  const defs=String.raw`
 constexpr int fm_degree=${d};
 constexpr int fm_choose[fm_degree+1][fm_degree+1]={${binomial}};
@@ -201,25 +243,11 @@ FmTable fm_moments(long long n,fm_wide a,fm_wide b,long long m) {
   // The reciprocal cut preserves p+r and the denominator strictly decreases.
   const auto dual=fm_moments(h,m,m-bb+aa-1,aa);
   const auto hp=fm_powers(h);
-  for(int p=0;p<fm_degree;++p)for(int r=1;p+r<=fm_degree;++r){
-   mint removed=0;
-   for(int t=0;t<r;++t){
-    mint suffix=0;
-    for(int k=1;k<=p+1;++k)if(fm_pref[p][k])suffix+=mint(fm_pref[p][k])*dual[t][k];
-    removed+=mint(fm_choose[r][t])*suffix;
-   }
-   out[p][r]=out[p][0]*hp[r]-removed;
-  }
+${reciprocal}
  }
  const auto ap=fm_powers(fm_mod(qa)),bp=fm_powers(fm_mod(qb));
  if(!ap[1].v&&!bp[1].v)return out;
- for(int r=fm_degree;r>0;--r)for(int p=0;p+r<=fm_degree;++p){
-  mint value=out[p][r];
-  for(int k=0;k<r;++k)for(int j=0;j<=r-k;++j) {
-   if(ap[j].v&&bp[r-k-j].v)value+=mint(fm_choose[r][k]*fm_choose[r-k][j])*ap[j]*bp[r-k-j]*out[p+j][k];
-  }
-  out[p][r]=value;
- }
+${translation}
  return out;
 }
 `;
@@ -344,6 +372,124 @@ function hpCpp(plan,{field,bindings}){
 }
 const clippedHalfPlane={ID:HP_ID,match:hpMatch,evalAt:hpEval,cpp:hpCpp};
 
-root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane};
+// For each lower/upper pair, keep only the columns where both are active
+// (earliest index wins ties) and the real interval is nonempty. Floors/ceils
+// preserve ordering, and if g<=h then floor(h)-ceil(g)+1 >= 0, so there is
+// no need to split again when the number of integer points oscillates.
+const STRIP_ID='rational-strip-lattice';
+function stripMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [inside,i,L,R]=ast.args;
+ if(i.type!=='var'||inside?.type!=='call'||inside.name!=='sum'||inside.args.length!==4)return null;
+ const [cell,j,lo,hi]=inside.args;
+ if(j.type!=='var'||i.name===j.name||cell.type!=='num'||!cell.value.eq(1))return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(i.name)||vars.includes(j.name)||
+    [...vars,i.name,j.name].some(k=>Object.hasOwn(Object.prototype,k)||k==='prototype'))return null;
+ const ends=[L,R].map(x=>affine(x,vars));
+ if(ends.some(x=>!x))return null;
+ function boundary(expr,ext,round){
+  const options=expr.type==='call'&&expr.name===ext?expr.args:[expr];
+  if(options.length>2)return null;
+  const isRound=x=>x.type==='call'&&x.name===round&&x.args.length===1;
+  if(options.filter(isRound).length!==1)return null;
+  const rows=[];
+  for(const x of options){
+   if(!isRound(x)){
+    const f=affine(x,vars);
+    if(!f)return null;
+    rows.push({a:{c:1n,terms:[]},b:{c:0n,terms:[]},c:f[0]});
+    continue;
+   }
+   const frac=x.args[0];
+   if(frac.type!=='bin'||frac.op!=='/')return null;
+   const d=affine(frac.right,vars),num=affine(frac.left,vars,i.name);
+   if(!d||!num||(!d[0].terms.length&&d[0].c<=0n))return null;
+   rows.push({a:d[0],b:num[1],c:num[0]});
+  }
+  return rows;
+ }
+ const lower=boundary(lo,'max','ceil'),upper=boundary(hi,'min','floor');
+ if(!lower||!upper)return null;
+ return {id:STRIP_ID,ends:ends.map(f=>f[0]),lower,upper,proven:true,
+  name:'有理一次式で挟まれた格子点数 → 区間分割と floor_sum',
+  cost:'1クエリ O(T + log(Aₗ+1) + log(Aᵤ+1)) 回の整数算術、追加メモリ O(1)。T は係数・端点・上下限の一次式の項数。実行時間は区間幅に依存しない。',
+  condition:'左右端は両端を含む。ceil の下限と floor の上限を各1本指定し、それぞれ max / min で整数の水平境界を1本追加できる。分母 Aₗ,Aᵤ は正、各係数・水平境界・左右端は絶対値≤10¹²の整数一次式。L>R は0で上下限を評価しない。C++ は法998244353。',
+  definition:'x∈[L,R] に対し、有理一次式の下限と上限に挟まれた整数点 (x,y) の個数を求める。指定があれば水平境界も満たす点に限る。',
+  derivation:'実数として最大の下限と最小の上限がどの式かで最大4区間に分ける。同じ値なら先の式を採用。下限 g(x)≤上限 h(x) の範囲だけ、各列の点数 floor(h(x))+floor(−g(x))+1 を2つの床和に分ける。'};
+}
+function stripEval(plan,env){
+ const bound=f=>{
+  const x=f.terms.reduce((s,[name,c])=>s+c*BigInt(env[name]),f.c);
+  if(abs(x)>LIMIT)throw Error('有理一次式の係数と端点の絶対値は10¹²以下です');
+  return x;
+ };
+ const [L,R]=plan.ends.map(bound);
+ if(L>R)return q(0);
+ const line=f=>{
+  const a=bound(f.a),b=bound(f.b),c=bound(f.c);
+  if(a<=0n)throw Error('上下限の分母は正の整数が必要です');
+  return {a,b,c};
+ };
+ const lower=plan.lower.map(line),upper=plan.upper.map(line);
+ let sum=0n;
+ for(const [i,g] of lower.entries())for(const [j,h] of upper.entries()){
+  let l=L,r=R,valid=true;
+  // f(x)>=g(x), or f(x)>g(x) if an earlier bound would win equality.
+  function requireGe(f,g,strict){
+   const m=f.b*g.a-g.b*f.a,c=f.c*g.a-g.c*f.a-(strict?1n:0n);
+   if(m>0n){const x=hpCeil(-c,m);if(x>l)l=x;}
+   else if(m<0n){const x=hpFloor(c,-m);if(x<r)r=x;}
+   else if(c<0n)valid=false;
+  }
+  for(const [k,x] of lower.entries())if(k!==i)requireGe(g,x,k<i);
+  for(const [k,x] of upper.entries())if(k!==j)requireGe(x,h,k<j);
+  requireGe(h,g,false);
+  if(valid&&l<=r){
+   const n=r-l+1n;
+   sum+=hpFloorSum(n,h.a,h.b,h.b*l+h.c)+hpFloorSum(n,g.a,-g.b,-g.b*l-g.c)+n;
+  }
+ }
+ return q(sum);
+}
+function stripCpp(plan,{field,bindings}){
+ const raw=f=>'__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*'+field(name)).join('');
+ const form=f=>'checked_signed('+raw(f)+')';
+ const row=x=>'{'+[x.a,x.b,x.c].map(form).join(',')+'}';
+ const lines=(name,a)=>name+'['+a.length+']={'+a.map(row).join(',')+'}';
+ const body=String.raw`for(auto q:qs){${bindings}
+ const hp_wide L=${form(plan.ends[0])},R=${form(plan.ends[1])};if(L>R)continue;
+ struct Line {hp_wide a,b,c;};
+ const Line ${lines('lower',plan.lower)},${lines('upper',plan.upper)};
+ for(auto g:lower)if(g.a<=0)throw runtime_error("rational strip requires positive denominators");
+ for(auto h:upper)if(h.a<=0)throw runtime_error("rational strip requires positive denominators");
+ hp_wide total=0;
+ for(size_t i=0;i<size(lower);i++)for(size_t j=0;j<size(upper);j++){
+  const auto g=lower[i],h=upper[j];
+  hp_wide l=L,r=R;bool valid=true;
+  // |m|,|c| <= 2*10^24+1. Only division, no endpoint product.
+  const auto require_ge=[&](Line f,Line g,bool strict){
+   const hp_wide m=f.b*g.a-g.b*f.a,c=f.c*g.a-g.c*f.a-strict;
+   if(m>0)l=max(l,hp_ceil(-c,m));
+   else if(m<0)r=min(r,hp_floor(c,-m));
+   else if(c<0)valid=false;
+  };
+  for(size_t k=0;k<size(lower);k++)if(k!=i)require_ge(g,lower[k],k<i);
+  for(size_t k=0;k<size(upper);k++)if(k!=j)require_ge(upper[k],h,k<j);
+  require_ge(h,g,false);
+  if(valid&&l<=r){
+   const hp_wide n=r-l+1;
+   // Reuse the signed floor_sum bounds. Each answer uses disjoint columns;
+   // even two signed sums plus n over all columns have magnitude <10^37.
+   total+=hp_floor_sum(n,h.a,h.b,h.b*l+h.c)+hp_floor_sum(n,g.a,-g.b,-g.b*l-g.c)+n;
+  }
+ }
+ answer[q.id]=mint(static_cast<long long>(total%MOD));
+}`;
+ return {defs:hpDefs,body};
+}
+const rationalStrip={ID:STRIP_ID,match:stripMatch,evalAt:stripEval,cpp:stripCpp};
+
+root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip};
 if(typeof module!=='undefined')module.exports=root.SigmaFloorMoments;
 })(typeof globalThis!=='undefined'?globalThis:this);

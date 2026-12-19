@@ -18,6 +18,12 @@ check('0,0\n1,1\n2,4\n1000001,9','pairs',4,'1000001,9',/1000000/);
 const gap=check('10,,30\n40,50','values',1,'10,,30',/空欄.*n と値の2列/,null,null,10);
 assert.equal(gap.recommendedFormat,null);
 assert.deepEqual(gap.rows,[['10','10'],['11','—'],['12','30'],['13','40'],['14','50']]);
+const tabGap=check('10\t\t30\r\n40\t50','values',1,'10\t\t30',/空欄/,null,null,10);
+assert.deepEqual(tabGap.rows,gap.rows);
+const tabRow=check('10\t20\n\t\t\n60\t70','values',2,'\t\t',/空欄/,null,null,10);
+assert.deepEqual(tabRow.rows,[['10','10'],['11','20'],['12','—'],['13','—'],['14','—'],['15','60'],['16','70']]);
+for(const row of ['\t10\t20\t30\t40','10\t20\t30\t40\t'])
+ assert.throws(()=>S.parse(row,'values'),e=>e.line===1&&/空欄/.test(e.message));
 for(const [line,csv] of [[1,',10,20,30,40'],[2,'10,20\r\n30,40, '],[2,'10,20\n,\n30,40']]){
  assert.throws(()=>S.parse(csv,'values'),e=>e.line===line&&/空欄/.test(e.message));
 }

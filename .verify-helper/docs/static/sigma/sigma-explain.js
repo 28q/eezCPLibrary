@@ -131,6 +131,11 @@ function sequence(result, options, target) {
   }
   const plan = result.fast;
   if (!plan) return info('unavailable', NO_CODE);
+  if(result.mode==='samples'){
+    const F=root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null);
+    const fieldIssue=F?.sampleFieldIssue(result);
+    if(fieldIssue)return {...info('unavailable','厳密有理数で検算に一致した候補',fieldIssue,'','',sampleEvidence(result)),label:'法のコード生成不可'};
+  }
   const guessed = !plan.proven || result.mode === 'samples';
   const prefix = target === 'fast-prefix' || target === 'prefix';
   const start = integer(plan.start) ?? 0n;
