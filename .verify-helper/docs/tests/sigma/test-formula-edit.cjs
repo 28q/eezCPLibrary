@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {mount} = require('./formula-edit.js');
+const {mount,insertText} = require('./formula-edit.js');
 const E = require(process.argv[2] || './engine.js');
 
 class CustomEvent extends Event {
@@ -17,6 +17,22 @@ class Textarea extends EventTarget {
     this.value=this.value.slice(0,start)+value+this.value.slice(end);
     this.setSelectionRange(start+value.length,start+value.length);
   }
+}
+// Native insertion notifies once. A rejected or missing command still updates
+// the editor and notifies the calculation/preview flow once.
+for (const kind of ['native','missing','rejected']) {
+  const input=new Textarea();
+  input.value='n+1';
+  let states=[];
+  input.addEventListener('input',()=>states.push(input.value));
+  if(kind==='native')input.ownerDocument.execCommand=(command,ui,value)=>{
+    assert.equal(command,'insertText');
+    input.setRangeText(value,input.selectionStart,input.selectionEnd,'end');
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  if(kind==='rejected')input.ownerDocument.execCommand=()=>{throw Error('unsupported');};
+  insertText(input,'floor((n+1)/2)',0,3);
+  assert.deepEqual(states,['floor((n+1)/2)']);
 }
 function rig(source='',start=source.length,end=start) {
   const input = new Textarea(), toolbar=new EventTarget();

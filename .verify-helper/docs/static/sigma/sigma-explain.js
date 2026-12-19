@@ -43,36 +43,28 @@ function fieldCoefficient(x) {
   if (a === null || b === null) return null;
   return {a: a % MOD, b: b % MOD};
 }
-function degreeOf(a) {
-  for (let i = a.length - 1; i >= 0; --i) if (a[i].a !== 0n) return i;
-  return 0;
-}
 function forN(n, branch) {
   return 'n = ' + n + ' では ' + branch + ' を使います。';
 }
 // Keep these rules in sync with fast-cpp.js. Describe the branch only when
 // the snippet can actually reach it, not just when a UI preview exists.
 function rational(plan, prefix, n, start, violation) {
-  const p = plan.P?.map(fieldCoefficient), q = plan.Q?.map(fieldCoefficient);
-  if (!p?.length || !q?.length || p.some(x => !x) || q.some(x => !x)) return {
-    strategy: '有理型母関数から係数を求める',
-    selection: violation || '係数を確認できないため、実行経路は表示しません。',
-    conditions: '法 998244353 で分母の定数項は非零。',
-  };
-  if (!q[0].a || [...p, ...q].some(x => !x.b)) return {
-    strategy: '有理型母関数から係数を求める', unavailable: true,
-    selection: '法 998244353 で分母を逆元にできないため、この C++ は生成できません。',
-    conditions: '母関数の分母の定数項と、各係数の分母が法 998244353 で非零。',
-  };
-  const d = degreeOf(q), s = q.slice(1).filter(x => x.a !== 0n).length;
+  const F=root.SigmaFastCPP||(typeof require==='function'?require('./fast-cpp.js'):null);
+  let normalized;
+  try{normalized=F.rationalData(plan);}catch(error){
+    return {strategy:'有理型母関数から係数を求める',unavailable:true,
+      selection:error.message+' この C++ は生成できません。',
+      conditions:'分母の定数項を 1 にした有理型母関数の各係数を法 998244353 で表せること。'};
+  }
+  const {P,Q,taps}=normalized,degreeP=P.length-1,d=Q.length-1,s=taps.length;
   const k = n === null || violation ? null : n - start;
   if (!d) {
-    const selection = violation || (!prefix && k !== null && k > BigInt(degreeOf(p)) ? 'この添字では係数は 0 です。' : '');
+    const selection = violation || (!prefix && k !== null && k > BigInt(degreeP) ? 'この添字では係数は 0 です。' : '');
     return {strategy: '有限個の係数を直接参照', selection, cost: prefix ? 'O(出力項数)' : 'O(1)'};
   }
   if (!prefix && d === 1) return {
     strategy: '初期係数を参照し、以降は等比数列を累乗',
-    selection: violation || (k === null ? INPUT_DEPENDENT : forN(n, k <= BigInt(degreeOf(p)) ? '埋め込み済みの初期係数' : '等比数列の累乗')),
+    selection: violation || (k === null ? INPUT_DEPENDENT : forN(n, k <= BigInt(degreeP) ? '埋め込み済みの初期係数' : '等比数列の累乗')),
     cost: '初期係数は O(1)、それ以降は O(log(n−START+2))。',
   };
   if (!prefix) {

@@ -71,7 +71,8 @@ function match(ast){
   id:'nested-affine-clip',name:'二重和の空区間を除く → 多項式の原始差分',
   cost:'1 クエリ O(D + TD log(d+2)) 回の算術演算。T は変換後の単項式数、D は座標数＋1、d は最大指数。端点の大きさ・項数には依存しない。',
   condition:'二重の閉区間和。添字が異なり、端点は整数アフィン式、内側は有理係数多項式（次数 ≤12、展開上限あり）。座標は 0〜10¹²、端点係数の絶対値は 10¹² 以下。負の添字も可。C++ は法 998244353。',
-  derivation:'内側の上端 H(i) と下端 L(i) に対し、H(i)−L(i)=s·i+t。H(i)≥L(i) を満たす外側の区間だけを残し、内外の原始差分を順に適用する。',
+  derivation:'内側の上端 H(i) と下端 L(i) に対し、H(i)−L(i)=s·i+t。H(i)≥L(i) を満たす外側の区間だけを残し、内外の原始差分を順に適用する。'+
+   (terms.filter(t=>t.powers[pivot]).length>=8?' 生成 C++ は外側の両端で係数を共有し、Horner 法で評価する。':''),
   definition:'ΔF(j)=P(i,j)、ΔG(i)=F(H(i)+1)−F(L(i))。切り詰め後の外側区間を [a,b] とすると G(b+1)−G(a)。空なら 0。',
   proven:true,endpoints,terms,pivot,vars
  };
@@ -93,17 +94,53 @@ function evaluate(p,env){
  },q(0));
  return value(b+1n).sub(value(a));
 }
+// Group the two endpoint evaluations by degree. Unlike their endpoints,
+// the query-variable coefficients and powers are identical.
+function groupedCpp(p,field,lit){
+ const terms=p.terms.filter(t=>t.powers[p.pivot]);
+ if(terms.length<8)return null;
+ const degree=Math.max(...terms.map(t=>t.powers[p.pivot]));
+ const groups=Array.from({length:degree},()=>[]),powers=new Map(),locals=[];
+ function coordinate(k,e){
+  if(!powers.has(k))powers.set(k,new Map());
+  const byExponent=powers.get(k);
+  if(byExponent.has(e))return byExponent.get(e);
+  const name='nested_x_'+p.vars.indexOf(k)+'_'+e;
+  const a=e>>1,b=e-a;
+  const rhs=e===1?'mint(query.'+field(k)+')':coordinate(k,a)+'*'+coordinate(k,b);
+  byExponent.set(e,name);locals.push(' const mint '+name+'='+rhs+';');return name;
+ }
+ for(const t of terms){
+  const factors=Object.entries(t.powers).filter(([k])=>k!==p.pivot).map(([k,d])=>coordinate(k,d));
+  const c=lit(t.coefficient);
+  if(c!=='1'||!factors.length)factors.unshift('mint('+c+')');
+  groups[t.powers[p.pivot]-1].push(factors.join('*'));
+ }
+ return String.raw`
+mint nested_difference(clip_int lo,clip_int hi,const Query& query){
+ const mint a=static_cast<long long>(lo%MOD),b=static_cast<long long>(hi%MOD);
+ if(a.v==b.v)return 0;
+${locals.join('\n')}
+ const mint coefficient[]={${groups.map(ts=>ts.join('+')||'mint(0)').join(',')}};
+ mint left=coefficient[${degree-1}],right=left;
+ for(int i=${degree-2};i>=0;--i){left=left*a+coefficient[i];right=right*b+coefficient[i];}
+ // The endpoint-independent constant cancels. Remaining degrees start at one.
+ return right*b-left*a;
+}
+`;
+}
 function cpp(p,{field,lit}){
  const affineCpp=t=>'clip_int('+t.c+'LL)'+t.coeff.map(([name,c])=>'+clip_int('+c+'LL)*query.'+field(name)).join('');
- const polynomial=p.terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([k,d])=>'*'+(k===p.pivot?'end_mod':'mint(query.'+field(k)+')')+'.pow('+d+')').join('')).join('+')||'mint(0)';
+ const grouped=groupedCpp(p,field,lit);
  const defs=String.raw`
 using clip_int=__int128;
 clip_int nested_floor_div(clip_int a,clip_int positive_b){return a/positive_b-(a%positive_b<0);}
+`+(grouped??String.raw`
 mint nested_antidifference(clip_int end,const Query& query){
  const mint end_mod=static_cast<long long>(end%MOD);
- return ${polynomial};
+ return ${p.terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([k,d])=>'*'+(k===p.pivot?'end_mod':'mint(query.'+field(k)+')')+'.pow('+d+')').join('')).join('+')||'mint(0)'};
 }
-`;
+`);
  const [lo,hi,l,h]=p.endpoints.map(affineCpp),s=p.endpoints[3].s-p.endpoints[2].s;
  const body=String.raw`
 for(const auto& query:qs){
@@ -111,7 +148,7 @@ for(const auto& query:qs){
  if(a>b)continue;
  const clip_int t=(${h})-(${l});
  ${s>0n?'a=max(a,-nested_floor_div(t,'+s+'LL));':s<0n?'b=min(b,nested_floor_div(t,'+(-s)+'LL));':'if(t<0)continue;'}
- if(a<=b)answer[query.id]=nested_antidifference(b+1,query)-nested_antidifference(a,query);
+ if(a<=b)answer[query.id]=${grouped?'nested_difference(a,b+1,query)':'nested_antidifference(b+1,query)-nested_antidifference(a,query)'};
 }
 `;
  return {defs,body};

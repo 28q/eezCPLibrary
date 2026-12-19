@@ -25,6 +25,30 @@ const definitions = {
 };
 const contains = (range, start, end) => range.start <= start && end <= range.end;
 
+// Use the browser's editing history for both templates and function insertion.
+function replaceText(input, value, start, end) {
+  const doc=input.ownerDocument, original=input.value;
+  let notified=false;
+  if (typeof doc.execCommand==='function') {
+    input.focus();
+    input.setSelectionRange(start,end);
+    const note=()=>{notified=true;};
+    input.addEventListener('input',note,{once:true});
+    try { doc.execCommand('insertText',false,value); } catch {}
+    finally { input.removeEventListener('input',note); }
+  }
+  if (input.value===original) input.setRangeText(value,start,end,'end');
+  return notified;
+}
+
+function dispatchInput(input) {
+  input.dispatchEvent(new input.ownerDocument.defaultView.Event('input',{bubbles:true}));
+}
+
+function insertText(input,value,start,end) {
+  if(!replaceText(input,value,start,end))dispatchInput(input);
+}
+
 // A textarea stays the only source of truth. Slots are selections over its raw
 // text, never extra parser tokens, and are discarded if a delimiter is edited.
 function mount(input, toolbar) {
@@ -131,15 +155,7 @@ function mount(input, toolbar) {
     if (locate(start,end) < 0) frames = [];
     const original=input.value, expected=original.slice(0,start)+value+original.slice(end);
     pending={text,start,end};
-    // Native insertText preserves the textarea's undo/redo history. Keep the
-    // plain-text range insertion for browsers that do not provide it.
-    if (typeof input.ownerDocument.execCommand==='function') {
-      input.focus();
-      input.setSelectionRange(start,end);
-      try { input.ownerDocument.execCommand('insertText',false,value); } catch {}
-    }
-    if (input.value===original) input.setRangeText(value,start,end,'end');
-    const alreadyNotified=text===input.value;
+    const alreadyNotified=replaceText(input,value,start,end);
     sync();
     const frame = {kind,slots,start,end:start+value.length,index:0};
     if (input.value!==expected) finish();
@@ -153,7 +169,7 @@ function mount(input, toolbar) {
       frames.push(frame);
       select(frame, selected ? 1 : 0);
     }
-    if (!alreadyNotified) input.dispatchEvent(new win.Event('input', {bubbles:true}));
+    if (!alreadyNotified) dispatchInput(input);
   }
 
   function click(event) {
@@ -223,7 +239,7 @@ function mount(input, toolbar) {
   }};
 }
 
-const api = {mount};
+const api = {mount,insertText};
 if (typeof module !== 'undefined') module.exports = api;
 root.SigmaFormulaEdit = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

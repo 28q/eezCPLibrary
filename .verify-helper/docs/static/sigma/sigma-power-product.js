@@ -514,6 +514,144 @@ for(auto q:qs){${bindings}
  return {defs:'',body};
 }
 const reciprocal={ID:RS_ID,match:reciprocalMatch,evalAt:reciprocalEval,cpp:reciprocalCpp};
-root.SigmaPowerProduct={match,evaluate,cpp,telescoping,reciprocal};
+// Variable exponents are outside the fixed-degree AST polynomial elimination.
+const APS_ID='affine-input-power-sum';
+function affinePowerMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,L,R]=ast.args;
+ if(k.type!=='var'||body.type!=='bin'||body.op!=='^')return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(x=>Object.hasOwn(Object.prototype,x)||x==='prototype'))return null;
+ const outer=x=>E.freeVariables(x).every(v=>vars.includes(v))?telescopeForm(x,vars)?.[0]:null;
+ const ends=[outer(L),outer(R)],exponent=outer(body.right),ab=telescopeForm(body.left,vars,k.name);
+ if(!exponent||!ab||ends.some(x=>!x))return null;
+ // Existing fixed-degree methods retain priority. Constant large exponents
+ // and affine expressions for an input exponent use this new route.
+ if(!exponent.size||exponent.size===1&&exponent.has('')&&exponent.get('')<=64n)return null;
+ const entries=m=>[...m.entries()];
+ return {id:APS_ID,ends:ends.map(entries),a:entries(ab[1]),b:entries(ab[0]),exponent:entries(exponent),proven:true,
+  name:'入力で指数が変わる一次式のべき和 → 周期・補間',
+  cost:'C++ は同じ有効指数 e をまとめる整列 O(Q log Q)。短い側を直接計算する場合 O(w log(e+2))。補間は指数ごとに O(e log(e+2)) 前処理、各行 O(e)、追加メモリ O(e+Q)。w は法 p 周期の端数とその補区間の短い側。',
+  condition:'∑[k=L..R] (Ak+B)^E。L,R,A,B は絶対値10¹²以下の入力の整数一次式、0≤E≤10¹²、空和は0、0^0=1。C++ は法998244353、有効指数 e=E mod (p−1)、補間は e<2¹⁹。1呼び出しで推定8千万演算まで。画面の厳密値は一般の区間 E≤64（4項以下・一定の底は4万bitまで）。',
+  definition:'入力した整数指数を使い、区間内で一次式のべきを合計する。',
+  derivation:'法 p で傾きが非零なら1周期に全剰余が1度ずつ現れる。有効指数 e>0 の1周期の和は0、e=0 では元の指数が正なら零の底だけを除く。端数を直接足すか、ΔP(x)=x^e を満たす多項式 P を整数点から補間して端点の差を取る。'};
+}
+function affinePowerEval(p,env){
+ const value=f=>{
+  const x=f.reduce((v,[name,c])=>v+c*(name?BigInt(env[name]):1n),0n);
+  if(abs(x)>LIMIT)throw Error('端点・係数・指数の絶対値は10¹²以下です');
+  return x;
+ };
+ const [L,R]=p.ends.map(value);
+ if(L>R)return q(0);
+ const A=value(p.a),B=value(p.b),e=value(p.exponent),n=R-L+1n;
+ if(e<0n)throw Error('べき和の指数は非負整数が必要です');
+ if(!e)return q(n);
+ const fail=()=>Object.assign(new RangeError('画面の厳密べき和は一般の区間 E≤64、結果4万bitまでです。生成C++は別の上限です。'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});
+ const cap=x=>{if(bits(x)>40000)throw fail();return q(x);};
+ const pow=x=>x===0n?0n:abs(x)===1n?(x<0n&&e%2n?-1n:1n):exactPow(q(x),e).a;
+ const first=A*L+B;
+ if(!A)return cap(n*pow(first));
+ if(n<=4n){
+  let out=0n;for(let j=0n;j<n;j++)out+=pow(first+A*j);
+  return cap(out);
+ }
+ if(e>64n)throw fail();
+ const D=Number(e)+1,values=[0n];
+ for(let j=0;j<D;j++)values.push(values[j]+(first+A*BigInt(j))**e);
+ let out=0n,binom=1n;
+ for(let j=0;j<=D&&BigInt(j)<=n;j++){
+  out+=binom*values[0];
+  binom=binom*(n-BigInt(j))/BigInt(j+1);
+  for(let i=0;i<D-j;i++)values[i]=values[i+1]-values[i];
+ }
+ return cap(out);
+}
+const affinePowerDefs=String.raw`
+void aps_spend(long long cost,long long& left){
+ if(cost>left)throw runtime_error("affine power sum exceeds 80000000 estimated operations");
+ left-=cost;
+}
+int aps_pow_cost(unsigned e){int c=3;while(e){c+=1+(e&1);e>>=1;}return c;}
+mint aps_eval(mint x,const Poly& value,const Poly& weight,Poly& prefix){
+ const int d=(int)value.size()-1;
+ if(x.v<=d)return value[x.v];
+ prefix[0]=1;
+ for(int j=1;j<=d;j++)prefix[j]=prefix[j-1]*(x-mint(j-1));
+ mint tail=1,answer=0;
+ for(int j=d;j>=0;j--){
+  answer+=weight[j]*prefix[j]*tail;
+  tail*=x-mint(j);
+ }
+ return answer;
+}
+`;
+function affinePowerCpp(p,{field,bindings}){
+ const form=f=>'checked_signed('+(f.map(([name,c])=>'__int128('+c+'LL)'+(name?'*'+field(name):'')).join('+')||'0')+')';
+ const [L,R]=p.ends.map(form);
+ const body=String.raw`
+struct Row {int exponent, id;long long rest,length;mint slope,start;};
+vector<Row> rows;
+for(auto q:qs){${bindings}
+ const long long L=${L},R=${R};if(L>R)continue;
+ const long long A=${form(p.a)},B=${form(p.b)},E=${form(p.exponent)};
+ if(E<0)throw runtime_error("affine power sum requires a nonnegative exponent");
+ const long long W=R-L+1;
+ if(!E){answer[q.id]=mint(W);continue;}
+ const mint a=A,x=a*mint(L)+mint(B);
+ const int e=E%(MOD-1);const long long r=W%MOD;
+ if(!a.v){answer[q.id]=x.v?mint(W)*x.pow(e):mint(0);continue;}
+ // Multiplication by a unit permutes a complete period. The positive
+ // reduced exponent is <MOD-1, so some unit has u^e != 1: the sum vanishes.
+ if(!e){
+  const long long root=((-x)/a).v; // Unique zero in each full period.
+  answer[q.id]=mint(W-W/MOD-(root<r));continue;
+ }
+ if(!r)continue;
+ rows.push_back({e,q.id,r,min(r,static_cast<long long>(MOD)-r),a,x});
+}
+const auto less=[](const Row& u,const Row& v){return u.exponent<v.exponent;};
+if(!is_sorted(rows.begin(),rows.end(),less))sort(rows.begin(),rows.end(),less);
+long long budget=80000000;Comb comb;
+for(size_t i=0;i<rows.size();){
+ const int e=rows[i].exponent,d=e+1,pow_cost=aps_pow_cost(e);
+ const long long setup=(long long)(d+1)*(pow_cost+9),per_query=18LL*(d+1)+2*pow_cost+100;
+ const auto direct_cost=[&](Row q){return q.length*pow_cost;};
+ size_t end=i;long long savings=0;
+ for(;end<rows.size()&&rows[end].exponent==e;++end)savings+=max(0LL,direct_cost(rows[end])-per_query);
+ const bool interpolate=e<(1<<19)&&savings>setup;
+ Poly value,weight,prefix;
+ if(interpolate){
+  aps_spend(setup,budget);
+  comb.ensure(d);value.resize(d+1);weight.resize(d+1);prefix.resize(d+1);
+  for(int j=1;j<=d;j++)value[j]=value[j-1]+mint(j-1).pow(e);
+  for(int j=0;j<=d;j++){
+   weight[j]=value[j]*comb.ifac[j]*comb.ifac[d-j];
+   if((d-j)&1)weight[j]=-weight[j];
+  }
+ }
+ for(;i<end;++i){
+  const auto q=rows[i];
+  if(interpolate&&direct_cost(q)>per_query){
+   aps_spend(per_query,budget);
+   const mint v=q.start/q.slope;
+   const mint after=aps_eval(v+mint(q.rest),value,weight,prefix),before=aps_eval(v,value,weight,prefix);
+   answer[q.id]=q.slope.pow(e)*(after-before);
+  }else{
+   aps_spend(direct_cost(q),budget);
+   const bool complement=q.rest!=q.length;
+   mint z=q.start;if(complement)z+=q.slope*mint(q.rest);
+   mint sum=0;
+   for(long long j=0;j<q.length;j++,z+=q.slope)sum+=z.pow(e);
+   answer[q.id]=complement?-sum:sum;
+  }
+ }
+}
+`;
+ return {defs:affinePowerDefs,body};
+}
+const affinePowerSum={ID:APS_ID,match:affinePowerMatch,evalAt:affinePowerEval,cpp:affinePowerCpp};
+root.SigmaPowerProduct={match,evaluate,cpp,telescoping,reciprocal,affinePowerSum};
 if(typeof module!=='undefined')module.exports=root.SigmaPowerProduct;
 })(typeof globalThis!=='undefined'?globalThis:this);

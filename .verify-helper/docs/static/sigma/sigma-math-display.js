@@ -7,7 +7,8 @@ const privateNames=new Map([
  ['_sigma_clip_min','min'],['_sigma_clip_max','max'],
  ['_sigma_stride_last','rangeLast'],
  ['_sigma_stride_clip_first','rangeFirstFiltered'],['_sigma_stride_clip_last','rangeLastFiltered'],
- ['_sigma_residue_first','residueFirst'],['_sigma_residue_last','residueLast']
+ ['_sigma_residue_first','residueFirst'],['_sigma_residue_last','residueLast'],
+ ['_sigma_factorial_weight_prefix','factorialWeightPrefix']
 ]);
 
 function label(a){
