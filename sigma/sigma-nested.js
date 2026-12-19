@@ -215,7 +215,7 @@ function boxMatch(ast){
   cost:'1クエリ O(T + D·2^D) 回の整数算術、追加メモリ O(D)。D は次元、T は全端点の一次式の項数。各区間の幅は実行時間に影響しない。',
   condition:'3≤D≤6、各 xᵢ∈[Lᵢ,Uᵢ]。総和の上限 H、または両端を含む範囲 [G,H]。Lᵢ,Uᵢ,G,H は絶対値10¹²以下の入力の整数一次式。空区間の場合は0。C++ は法998244353。',
   definition:'各座標が指定区間に収まり、座標の総和が指定区間（または上限以下）となる整数点の個数を求める。',
-  derivation:'下端を引いて各座標を非負にし、未使用分を表す変数を1個追加する。上端を超えた座標の集合ごとに個数 C(t+D,D) を足し引きする。総和の下限があれば、上限までの個数から下限の直前までを引く。'};
+  derivation:'下端を引いて各座標を非負にし、未使用分を表す変数を1個追加する。上端を超えた座標の集合ごとに個数 C(t+D,D) を足し引きする。総和の下限があれば、上限までの個数から下限の直前までを引く。生成 C++ では総和を必要に応じて反転し、上端を超えられない座標を包除の集合候補から外す。'};
 }
 function boxEval(p,env){
  const bound=f=>{
@@ -256,28 +256,26 @@ function boxEval(p,env){
 function boxCpp(p,{field,bindings}){
  const d=p.box.length,form=f=>'checked_signed(__int128('+f.c+'LL)'+f.coeff.map(([k,c])=>'+__int128('+c+'LL)*'+field(k)).join('')+')';
  const blocks=p.box.map(([l,u],i)=>`{const long long l=${form(l)},u=${form(u)};if(l>u)continue;
-   gap[${i}]=u-l+1;base+=l;maximum+=u-l;volume*=mint(gap[${i}]);}`).join('\n');
+   gap[${i}]=u-l+1;largest_gap=max(largest_gap,gap[${i}]);base+=l;maximum+=u-l;volume*=mint(gap[${i}]);}`).join('\n');
  const low=p.low?`const long long G=${form(p.low)};if(G>H)continue;`:'';
  const result=p.low?'prefix(H-base)-prefix(G-base-1)':'prefix(H-base)';
  const factorial=Array.from({length:d},(_,i)=>i+1).reduce((a,b)=>a*b,1);
  const body=String.raw`
 const mint inv_factorial=mint(${factorial}).inv();
 for(auto q:qs){${bindings}
- long long base=0,maximum=0,gap[${d}];
+ long long base=0,maximum=0,largest_gap=0,gap[${d}];
  mint volume=1;
  ${blocks}
  const long long H=${form(p.high)};
  ${low}
- const auto prefix=[&](long long t)->mint{
-  if(t<0)return 0;
-  if(t>=maximum)return volume;
+ const auto count=[&](long long t,const long long* active,int size){
   // Bounds imply |t| <= 7*10^12+1 and subset offsets <= 12*10^12+6.
   // Multiply the binomial's D linear factors modulo MOD, never as integers.
   long long omitted=0;unsigned gray=0;mint total=0;
-  for(unsigned i=0;i<(1U<<${d});i++){
+  for(unsigned i=0;i<(1U<<size);i++){
    if(i){
     const unsigned bit=i&(~i+1U);gray^=bit;
-    const auto w=gap[__builtin_ctz(bit)];omitted+=(gray&bit)?w:-w;
+    const auto w=active[__builtin_ctz(bit)];omitted+=(gray&bit)?w:-w;
    }
    const long long r=t-omitted;
    if(r>=0){
@@ -287,6 +285,22 @@ for(auto q:qs){${bindings}
    }
   }
   return total*inv_factorial;
+ };
+ const auto prefix=[&](long long t)->mint{
+  if(t<0)return 0;
+  if(t>=maximum)return volume;
+  // Reflect all shifted coordinates to evaluate the smaller tail.
+  const bool reflected=t>maximum-t-1;
+  if(reflected)t=maximum-t-1;
+  mint ways;
+  if(largest_gap<=t)ways=count(t,gap,${d});
+  else{
+   // A subset containing any gap above t contributes zero.
+   long long active[${d}];int size=0;
+   for(long long w:gap)if(w<=t)active[size++]=w;
+   ways=count(t,active,size);
+  }
+  return reflected?volume-ways:ways;
  };
  answer[q.id]=${result};
 }

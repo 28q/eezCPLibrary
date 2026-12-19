@@ -296,6 +296,9 @@ function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
  let scale=pivot.value,unknowns=1;
  for(let axis=0;axis<trainAxes.length;axis++){
   const xs=trainAxes[axis],offset=pivot.coords.slice();
+  // A fixed axis contributes a known factor of one, not a fitted
+  // polynomial. The public evaluator still enforces the fixed coordinate.
+  if(xs.length===1){degrees.push(0);factors.push([q(1)]);continue;}
   const slice=xs.map(x=>{offset[axis]=x;return checked(byCoords.get(offset.join(',')).div(pivot.value));});
   const v=fitFactor(xs,slice,maxDegree);if(!v)return null;
   degrees.push(v.factor.length-1);factors.push(v.factor);
@@ -369,23 +372,25 @@ function analyze(text,options={}){
  // For a sufficiently large complete grid, freeze entire coordinate slices
  // BEFORE inspecting values. Both factored and dense fit use the same split,
  // so a failed factored holdout cannot be recycled into a dense fit.
- const sliceMode=grid.complete&&maxDegree>=1&&grid.axes.every(xs=>xs.length>=Math.max(4,maxDegree+2));
+ const varying=grid.axes.filter(xs=>xs.length>1),hasFixedAxis=varying.length<dimension;
+ const sliceMode=grid.complete&&maxDegree>=1&&varying.length>=2&&varying.every(xs=>xs.length>=Math.max(4,maxDegree+2));
  let holdout=null,train=null;
  if(sliceMode){
-  const extremes=grid.axes.map(xs=>xs.at(-1));
+  // The outer slice of a fixed axis would be the entire dataset.
+  const extremes=grid.axes.map(xs=>xs.length>1?xs.at(-1):null);
   holdout=ordered.filter(i=>points[i].coords.some((x,k)=>x===extremes[k]));
   const check=new Set(holdout);
   train=ordered.filter(i=>!check.has(i));trainCount=train.length;holdoutCount=holdout.length;
  }
  let lowRankStatus='skipped';
- const scope=sliceMode?'各軸で最大の座標をもつ面をすべて検算専用にします。':
+ const scope=sliceMode?(hasFixedAxis?'変化する軸で最大の座標をもつ点をすべて検算専用にします。':'各軸で最大の座標をもつ面をすべて検算専用にします。'):
   grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
  function result(candidate,reason,attempts,rankDegree,ambiguity=null,checkingHoldout=false){
   const holdoutStatus=reason==='holdout-match'?'matched':reason==='holdout-mismatch'?'mismatch':checkingHoldout?'interrupted':'not-run';
   const factored=candidate?.kind==='separable', lowRank=candidate?.kind==='low-rank',terms=candidate?.terms??null;
   const simple=factored?factorExpr(candidate,variables):lowRank?
    candidate.products.map(p=>factorExpr(p,variables)).reduce((a,b)=>bin('+',a,b)):terms?expr(terms):null;
-  const notice=factored?'軸ごとの多項式の積が、各軸の未使用の検算面を含む全点に一致しました。未証明の候補です。':
+  const notice=factored?'軸ごとの多項式の積が、'+(hasFixedAxis?'変化する軸で取った未使用の検算点':'各軸の未使用の検算面')+'を含む全点に一致しました。未証明の候補です。':
    lowRank?'ランク '+candidate.rank+' の積の和が、両軸の未使用の検算線を含む全点に一致しました。未証明の候補です。':
    candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
    ambiguity?'設定した次数上限の範囲で、推定点に合う次数 '+ambiguity.maxCandidateDegree+' 以下の異なる候補を、入力済みの座標では区別できません。C++ は生成しません。'+
@@ -415,7 +420,7 @@ function analyze(text,options={}){
  if(sliceMode){
   let candidate,checkingHoldout=false;
   try{
-   const trainingAxes=grid.axes.map(xs=>xs.slice(0,-1));
+   const trainingAxes=grid.axes.map(xs=>xs.length>1?xs.slice(0,-1):xs);
    candidate=fitSeparable(points,train,trainingAxes,maxDegree,maxUnknowns);
    if(candidate){
     checkingHoldout=true;

@@ -124,8 +124,9 @@ function momentTable(n,a,b,m,d){
  }
  return mat;
 }
+const affineValue=(form,env)=>form.terms.reduce((s,[name,c])=>s+c*BigInt(env[name]),form.c);
 function value(form,env){
- const x=form.terms.reduce((s,[name,c])=>s+c*BigInt(env[name]),form.c);
+ const x=affineValue(form,env);
  if(abs(x)>LIMIT)throw Error('A, B, D, L, R の絶対値は10^12以下が必要です');
  return x;
 }
@@ -528,7 +529,12 @@ function residueMatch(ast){
  const numer=affine(atom.args[0],vars,k.name);
  if(!numer||ordinary.some(x=>!x))return null;
  const label={min:'剰余の上限クリップ',excess:'剰余の上限超過分',distance:'剰余と目標値の絶対距離',circle:'円周上で原点までの距離'}[kind];
- return {id:RES_ID,kind,lower:ordinary[0][0],upper:ordinary[1][0],m:ordinary[2][0],
+ const [lower,upper,m]=ordinary.map(parts=>parts[0]);
+ // Every origin-based grid contains this cell. Only block when the existing
+ // residue evaluator and generated C++ unconditionally reject that same cell.
+ const gridBlocked=lower.c<=upper.c&&m.c<=0n;
+ const gridReason=gridBlocked?'全表が必ず含む全座標0の点で、区間が空でなく剰余の法 M = '+m.c+' です。クエリ列で M > 0 の点を指定してください。':'';
+ return {id:RES_ID,kind,lower,upper,m,grid:!gridBlocked,gridReason,
   t:threshold?ordinary[3][0]:null,a:numer[1],b:numer[0],proven:true,
   name:label+'の区間和 → 床関数の混合モーメント',
   cost:'1クエリ O(T + log(M+1)) 回の整数算術、再帰スタック O(log(M+1))。T は入力一次式の項数。区間幅・周期の全走査は不要。',
@@ -569,6 +575,8 @@ function residueCpp(p,{field,lit,bindings}){
  const score={min:'min(r,t)',excess:'max(0LL,r-t)',distance:'llabs(r-t)',circle:'min(r,m-r)'}[p.kind];
  const result={min:'minimum',excess:'total-minimum',distance:'total+mint(n)*mint(t)-mint(2)*minimum',
   circle:'mint(2)*minimum-total-mint(m%2)*(mint(n)-below)'}[p.kind];
+ // A residue is in [0,m); constant scores still follow all input checks.
+ const trivial=p.kind==='min'?'if(t<=0){answer[q.id]=mint(n)*mint(t);continue;}':p.kind==='excess'?'if(t>=m-1)continue;':'';
  const body=String.raw`
 const mint half=(MOD+1)/2;
 for(auto q:qs){${bindings}
@@ -576,6 +584,7 @@ for(auto q:qs){${bindings}
  const long long m=${form(p.m)};
  if(m<=0)throw runtime_error("affine residue sum requires positive modulus");
  const long long A=${form(p.a)},B=${form(p.b)},t=${p.t===null?'(m+1)/2':form(p.t)},n=R-L+1;
+ ${trivial}
  const auto mod=[&](__int128 x){
   const long long r=static_cast<long long>(x%m);
   return r<0?r+m:r;
@@ -630,12 +639,28 @@ function digitMatch(ast){
   definition:count?'閉区間 L..R の各 k について、|Ak+B| の b 進表記に現れる桁 d の個数を合計する。':'閉区間 L..R の各 k について、|Ak+B| の b 進表記の桁和を合計する。',
   derivation:count?'符号で区切って非負の等差数列にする。桁位置 p=b^j の桁が d となる個数は、⌊(x−dp)/(bp)⌋−⌊(x−(d+1)p)/(bp)⌋ の和。上の桁では先頭の0を除く。':'符号で区切って非負の等差数列にする。桁和は x−(b−1)Σ_{j≥1}⌊x/b^j⌋。床和をユークリッド法でまとめて計算する。'};
 }
+class DigitInputError extends RangeError {}
+function digitInputs(p,env){
+ const read=(form,name)=>{
+  const x=affineValue(form,env);
+  if(abs(x)>LIMIT)throw new DigitInputError(name+'の絶対値は10^12以下が必要です');
+  return x;
+ };
+ const L=read(p.lower,'下限'),R=read(p.upper,'上限');
+ if(L>R)return null;
+ const base=read(p.base,'進法'),digit=p.digit===null?null:read(p.digit,'指定の桁');
+ if(base<2n||base>36n)throw new DigitInputError('進法は2〜36です');
+ if(digit!==null&&(digit<0n||digit>=base))throw new DigitInputError('指定の桁は0以上、進法未満です');
+ return {L,R,base,digit,A:read(p.a,'傾き'),B:read(p.b,'切片')};
+}
+function digitInputIssue(p,env){
+ try{digitInputs(p,env);return '';}
+ catch(error){if(error instanceof DigitInputError)return error.message;throw error;}
+}
 function digitEval(p,env){
- const L=value(p.lower,env),R=value(p.upper,env);
- if(L>R)return q(0);
- const base=value(p.base,env),digit=p.digit===null?null:value(p.digit,env);
- if(base<2n||base>36n||digit!==null&&(digit<0n||digit>=base))throw Error('進法は2〜36で、指定の桁は0以上、進法未満が必要です');
- const A=value(p.a,env),B=value(p.b,env),w=R-L+1n,step=abs(A),start=A*(A<0n?R:L)+B;
+ const inputs=digitInputs(p,env);
+ if(!inputs)return q(0);
+ const {L,R,base,digit,A,B}=inputs,w=R-L+1n,step=abs(A),start=A*(A<0n?R:L)+B;
  const single=x=>{
   let score=0n;
   do{const d=x%base;score+=digit===null?d:(d===digit?1n:0n);x/=base;}while(x);
@@ -721,7 +746,7 @@ for(auto q:qs){${bindings}
 `;
  return {defs:hpDefs,body};
 }
-const radixDigits={ID:DIGIT_ID,match:digitMatch,evalAt:digitEval,cpp:digitCpp};
+const radixDigits={ID:DIGIT_ID,match:digitMatch,evalAt:digitEval,inputIssue:digitInputIssue,cpp:digitCpp};
 root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip,clippedResidue,radixDigits};
 if(typeof module!=='undefined')module.exports=root.SigmaFloorMoments;
 })(typeof globalThis!=='undefined'?globalThis:this);

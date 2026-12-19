@@ -38,7 +38,9 @@ const details = new Map([
   ['配列の添字重み付き区間和',['array','累積和 部分和 prefix sum range','配列の閉区間 [l,r] を取り、左端からの1始まりの番号の2乗を重みとして和を取る。']],
   ['二項係数の重み付き部分和',['combinatorics','二項係数 部分和 重み モーメント binomial','二項係数に (k²+1)×2ᵏ を掛け、l から r まで足し合わせる。']],
   ['区間が空になる二重和',['number','格子点 二重和 空区間 affine','0 ≤ i ≤ n、2i ≤ j ≤ m+i を満たす整数の組 (i,j) の個数を求める。']],
-  ['周期付き多項式の区間和',['number','周期 余り mod periodic','k を7で割った余りに (k+1)² を掛け、l から r まで足し合わせる。']]
+  ['周期付き多項式の区間和',['number','周期 余り mod periodic','k を7で割った余りに (k+1)² を掛け、l から r まで足し合わせる。']],
+  ['等差数列の桁和',['number','桁和 各桁 桁数 進法 2進 10進 digit_sum digit_count radix floor_sum','−l ≤ i ≤ r の各整数 i について、|ai+c| の b 進表記の桁和を足す（2 ≤ b ≤ 36）。指定の桁 d の出現回数を足す場合は digit_count(ai+c,b,d) を使う（0 ≤ d < b）。']],
+  ['入力指数のべき和',['sequence','べき和 冪和 累乗和 変数指数 周期・補間 アフィン affine power sum variable exponent','−l ≤ i ≤ r の各整数 i について (ai+c)ᵉ を足す。指数 e はクエリごとに指定する非負整数で、0⁰ = 1 とする。']]
 ]);
 
 const normalized = value => String(value).normalize('NFKC').toLowerCase()
