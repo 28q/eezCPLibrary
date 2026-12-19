@@ -878,11 +878,24 @@ data:
       title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
         \u52D5"
     - icon: ':warning:'
+      path: daily/fps/CountingSeries.hpp
+      title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirling\
+        \ \u6570\u30FBBell \u6570\u3068\u6BCD\u95A2\u6570"
+    - icon: ':warning:'
       path: daily/fps/CyclotomicPolynomial.hpp
       title: "\u5186\u5206\u591A\u9805\u5F0F"
     - icon: ':warning:'
+      path: daily/fps/DifferentialSeries.hpp
+      title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
+        \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
+    - icon: ':warning:'
       path: daily/fps/DividedPowerSeries.hpp
       title: "\u5206\u5272\u51AA\u57FA\u5E95\u306E\u7D1A\u6570\u6F14\u7B97"
+    - icon: ':warning:'
+      path: daily/fps/FPS.hpp
+      title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
+        \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
+        \u7B97"
     - icon: ':heavy_check_mark:'
       path: daily/fps/FormalPowerSeries.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
@@ -898,10 +911,20 @@ data:
       path: daily/fps/ImplicitAlgebraicSeries.hpp
       title: "\u4EE3\u6570\u65B9\u7A0B\u5F0F\u3092\u6E80\u305F\u3059\u5F62\u5F0F\u7684\
         \u51AA\u7D1A\u6570"
+    - icon: ':warning:'
+      path: daily/fps/MultivariateSeries.hpp
+      title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
+        \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
+        \u51AA"
     - icon: ':heavy_check_mark:'
       path: daily/fps/NewtonBasisPlan.hpp
       title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\
         \u4E92\u5909\u63DB"
+    - icon: ':warning:'
+      path: daily/fps/OnlineSeries.hpp
+      title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB\
+        \u30AA\u30F3\u30E9\u30A4\u30F3\u9006\u5143\u3068\u6307\u6570\u30FB\u30B0\u30E9\
+        \u30D5\u4E0A\u306E\u7573\u307F\u8FBC\u307F DP"
     - icon: ':warning:'
       path: daily/fps/PadeApproximant.hpp
       title: "Pad\xE9 \u8FD1\u4F3C"
@@ -917,6 +940,11 @@ data:
     - icon: ':warning:'
       path: daily/fps/PolynomialResultant.hpp
       title: "\u591A\u9805\u5F0F\u306E\u7D42\u7D50\u5F0F"
+    - icon: ':warning:'
+      path: daily/fps/PolynomialTools.hpp
+      title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
+        \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
+        \u4E57\u548C"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PrimeFieldPolynomialRoots.hpp
       title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
@@ -930,6 +958,10 @@ data:
       path: daily/fps/ReedSolomonDecode.hpp
       title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
         \u9805\u5F0F\u5FA9\u5143"
+    - icon: ':warning:'
+      path: daily/fps/SeriesComposition.hpp
+      title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
+        Lagrange \u53CD\u8EE2"
     - icon: ':heavy_check_mark:'
       path: daily/fps/SparseFormalPowerSeries.hpp
       title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
@@ -4008,6 +4040,12 @@ data:
     - icon: ':warning:'
       path: tests/daily_forward_jump_sequence.cpp
       title: tests/daily_forward_jump_sequence.cpp
+    - icon: ':warning:'
+      path: tests/daily_fps_advanced.cpp
+      title: tests/daily_fps_advanced.cpp
+    - icon: ':warning:'
+      path: tests/daily_fps_toolkit.cpp
+      title: tests/daily_fps_toolkit.cpp
     - icon: ':warning:'
       path: tests/daily_fraction_free_smooth_chebyshev.cpp
       title: tests/daily_fraction_free_smooth_chebyshev.cpp

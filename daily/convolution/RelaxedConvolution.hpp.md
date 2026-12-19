@@ -3,6 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/OnlineSeries.hpp
+    title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB\
+      \u30AA\u30F3\u30E9\u30A4\u30F3\u9006\u5143\u3068\u6307\u6570\u30FB\u30B0\u30E9\
+      \u30D5\u4E0A\u306E\u7573\u307F\u8FBC\u307F DP"
+  - icon: ':warning:'
+    path: tests/daily_fps_toolkit.cpp
+    title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
     path: tests/relaxed_convolution.cpp
     title: tests/relaxed_convolution.cpp
   _extendedVerifiedWith:
@@ -81,7 +89,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/RelaxedConvolution.hpp
   requiredBy:
+  - daily/fps/OnlineSeries.hpp
   - tests/relaxed_convolution.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-15 23:47:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

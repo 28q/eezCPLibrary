@@ -3,6 +3,39 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/CountingSeries.hpp
+    title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirling\
+      \ \u6570\u30FBBell \u6570\u3068\u6BCD\u95A2\u6570"
+  - icon: ':warning:'
+    path: daily/fps/DifferentialSeries.hpp
+    title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
+      \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
+  - icon: ':warning:'
+    path: daily/fps/FPS.hpp
+    title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
+      \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
+      \u7B97"
+  - icon: ':warning:'
+    path: daily/fps/MultivariateSeries.hpp
+    title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
+      \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
+      \u51AA"
+  - icon: ':warning:'
+    path: daily/fps/PolynomialTools.hpp
+    title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
+      \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
+      \u4E57\u548C"
+  - icon: ':warning:'
+    path: daily/fps/SeriesComposition.hpp
+    title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
+      Lagrange \u53CD\u8EE2"
+  - icon: ':warning:'
+    path: tests/daily_fps_advanced.cpp
+    title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_toolkit.cpp
+    title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
     path: tests/daily_sparse_and_spectrum.cpp
     title: tests/daily_sparse_and_spectrum.cpp
   _extendedVerifiedWith:
@@ -171,6 +204,14 @@ data:
   isVerificationFile: false
   path: daily/fps/SparseFormalPowerSeries.hpp
   requiredBy:
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/FPS.hpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_toolkit.cpp
   - tests/daily_sparse_and_spectrum.cpp
   timestamp: '2026-12-19 03:30:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
