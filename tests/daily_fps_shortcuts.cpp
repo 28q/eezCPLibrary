@@ -3,7 +3,8 @@
 #include <cassert>
 #include <random>
 using namespace eez::daily;
-using namespace eez::daily::fps998;
+using ntt998::mint;
+using ntt998::usize;
 static int calls=0;
 static std::vector<mint> track(std::span<const mint> a,std::span<const mint> b) {
     ++calls;
