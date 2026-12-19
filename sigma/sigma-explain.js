@@ -121,10 +121,12 @@ function sequence(result, options, target) {
     const start = integer(result.start) ?? 0n, max = direct ? 256n : BigInt(C.exactRecurrenceEnd(result));
     const guessed = !direct && (!g.proven || result.mode === 'samples');
     const out = n !== null && (n < start || n > max);
+    const pole = direct ? null : C.exactRecurrencePole(result);
+    const blocked = pole !== null && n !== null && n >= pole;
     return info(guessed ? 'guessed' : 'conditional',
       direct ? '入力式を直接評価' : '漸化式で直接計算',
-      out ? 'この添字は生成 C++ の対応範囲外です。' : '',
-      start + ' ≤ n ≤ ' + max + '。厳密有理数。' + (direct ? '' : ' 漸化式の分母は非零。'),
+      out ? 'この添字は生成 C++ の対応範囲外です。' : blocked ? 'n = '+pole+' の特異点を越えられません。' : '',
+      start + ' ≤ n ≤ ' + max + '。厳密有理数。' + (direct ? '' : ' 漸化式の分母は非零。'+(pole!==null?' n = '+pole+' 以降は例外。':'')),
       '', guessed ? sampleEvidence(result) : (direct ? '' : g.certificate || ''));
   }
   const plan = result.fast;
@@ -202,6 +204,7 @@ function sequence(result, options, target) {
   else approach = {
     strategy: plan.method || '母関数の係数列を展開', selection: violation,
     cost: plan[prefix ? 'prefixComplexity' : 'nthComplexity'] || '',
+    detail: plan.avoidedModSingularity===undefined?'':'元の漸化式は法の上で n = '+plan.avoidedModSingularity+' の項を決められないため、別の証明済み系列計算を使用します。',
   };
   const conditions = [
     limit === I64_MAX ? (start ? start + ' ≤ n（signed 64-bit）' : '0 ≤ n（signed 64-bit）')

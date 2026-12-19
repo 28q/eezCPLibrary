@@ -48,7 +48,7 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  const names=result.variables||['n','m'],legacy=names.length===2&&names.includes('n')&&names.includes('m'),fields=names.map((x,i)=>legacy?x:'coordinate_'+i),mapping=Object.fromEntries(names.map((x,i)=>[x,fields[i]]));let aliases={...mapping};const field=x=>{if(!aliases[x])throw Error('未束縛の変数: '+x);return aliases[x]},bindings=fields.map(f=>'auto '+f+'=q.'+f+';').join('');
  function embed(ast,choice,variables){let code=generate({source:E.format(ast),ast,choices:[choice],variables,params:result.params},choice.id).split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');let name='subquery_'+seqSerial++;defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return {name,fields:variables.length===2&&variables[0]==='n'&&variables[1]==='m'?variables:variables.map((_,i)=>'coordinate_'+i)};}
 
- const useNTT=['stirling-fps','auto-stirling2'].includes(p.id),library=F.library(p.id==='mahonian-inversions'?['exp']:useNTT?['ntt','factorials']:['mod']);
+ const useNTT=['stirling-fps','auto-stirling2'].includes(p.id),library=F.library(p.id==='mahonian-inversions'?['exp']:p.id==='eulerian-coefficients'?['ntt']:useNTT?['ntt','factorials']:['mod']);
  function seq(plan){const name='sequence_'+seqSerial++;const code=F.generate({source:'required sequence',fast:{...plan,start:0,method:'Sequence precomputation',nthComplexity:'see caller',prefixComplexity:'see caller'}},'prefix').split('#ifndef SIGMA_NO_MAIN')[0].replace(/^#include .*$/gm,'');defs+='\nnamespace '+name+' {\n'+code+'\n}\n';return N=>'[&](){auto tmp='+name+'::coefficients('+N+'); Poly out;out.reserve(tmp.size());for(auto x:tmp)out.push_back(mint(x.v));return out;}()';}
  function integer(a){if(a.type==='num'&&a.value.b===1n){if(a.value.a < -1000000000000n||a.value.a>1000000000000n)throw Error('整数引数の定数は絶対値10^12以下です');return '(__int128('+a.value.a+'))';}if(a.type==='var')return '(__int128('+field(a.name)+'))';if(a.type==='neg')return '(-'+integer(a.x)+')';if(a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2)return 'std::'+a.name+'('+a.args.map(integer).join(',')+')';if(a.type==='bin'&&['+','-','*'].includes(a.op))return '(__int128(checked_signed('+integer(a.left)+a.op+integer(a.right)+')))';throw Error('整数の添字に変換できません: '+E.format(a));}
  function expr(a){if(a.type==='num')return 'mint('+lit(a.value)+')';if(a.type==='var')return 'mint('+field(a.name)+')';if(a.type==='neg')return '(-'+expr(a.x)+')';if(a.type==='bin'){if(a.op==='^')return '('+expr(a.left)+').pow(checked_nonnegative('+integer(a.right)+'))';return '('+expr(a.left)+a.op+expr(a.right)+')'}let args=a.args.map(integer),small=args.map(x=>'checked_signed('+x+')');switch(a.name){case 'factorial':return 'comb.factorial('+small[0]+')';case 'binomial':return 'comb.choose('+small.join(',')+')';case 'rising':return 'comb.rising('+small.join(',')+')';case 'falling':return 'comb.falling('+small.join(',')+')';case 'gcd':return 'mint(std::gcd('+small.join(',')+'))';case 'lcm':return 'lcm_mod('+small.join(',')+')';case 'mod':return 'sigma_euclidean_mod('+small.join(',')+')';case 'min':case 'max':return 'mint(std::'+a.name+'('+small.join(',')+'))';case 'abs':return 'mint(llabs('+small[0]+'))';default:throw Error('セルの高速評価は未対応です: '+a.name)}}
@@ -158,6 +158,10 @@ for(const auto& q:qs){
  answer[q.id]=full*half+border*inverse[n+1]*inverse[n+2];
 }
 `;
+ if(p.id==='eulerian-coefficients'){
+  const A=root.SigmaEulerianCoefficients||(typeof require!=='undefined'?require('./sigma-eulerian-coefficients.js'):null);
+  const generated=A.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='row-dp'){
   let formula=p.function==='stirling2'?'prev[j-1]+mint(j)*prev[j]':p.function==='stirling1'?'prev[j-1]+mint(i-1)*prev[j]':p.function==='stirling1s'?'prev[j-1]-mint(i-1)*prev[j]':'mint(j+1)*prev[j]+mint(i-j)*prev[j-1]';
   body=maxcoord+'V=min(U,V);if((__int128(U)+1)*(V+1)>30000000)throw runtime_error("DP work limit exceeded; select NTT for Stirling second kind");sort(qs.begin(),qs.end(),[](Query a,Query b){return a.n<b.n;});Poly prev(V+1);prev[0]=1;long long i=0;for(auto q:qs){while(i<q.n){i++;Poly next(V+1);'+(p.function==='eulerian'?'next[0]=1;':'')+'for(int j=1;j<=min(i,V);j++)next[j]='+formula+';prev=move(next);}answer[q.id]=q.m>V?mint(0):prev[q.m];}';
@@ -310,7 +314,41 @@ struct QuotientFullCache {
   body+='for(auto q:qs){mint value=0;long long limit=min(q.n,q.m);for(long long l=1,r;l<=limit;l=r+1){long long a=q.n/l,b=q.m/l;r=min(q.n/a,q.m/b);mint weight='+(p.weight==='one'?'mint(r-l+1)':'pref[r]-pref[l-1]')+';value+=weight*mint(a)*mint(b);}answer[q.id]=value;}';
  }
  if(p.id==='separable'){const a=seq(p.left),b=seq(p.right);body=maxcoord+'check_prefix(U);check_prefix(V);Poly left='+a('int(U)')+',right='+b('int(V)')+';for(int i=1;i<=U;i++)left[i]+=left[i-1];for(int j=1;j<=V;j++)right[j]+=right[j-1];for(auto q:qs)answer[q.id]=left[q.n]*right[q.m];';}
- if(p.id==='prefix2d'){aliases={...mapping,i:'i',j:'j'};body=maxcoord+'if((__int128(U)+2)*(V+2)>4000000)throw runtime_error("2D table exceeds 4000000 cells");Comb comb;int stride=int(V)+2;Poly pref((U+2)*stride);for(int i=0;i<=U;i++)for(int j=0;j<=V;j++)pref[(i+1)*stride+j+1]='+expr(p.cell)+'+pref[i*stride+j+1]+pref[(i+1)*stride+j]-pref[i*stride+j];for(auto q:qs)answer[q.id]=pref[(q.n+1)*stride+q.m+1];';}
+ if(p.id==='prefix2d'){
+  aliases={...mapping,i:'i',j:'j'};body=maxcoord+String.raw`
+constexpr long long grid_cap=4000000;
+// The first row and first column are present in every feasible union.
+if(2*(U+V)+4>grid_cap)throw runtime_error("2D table exceeds 4000000 cells");
+const __int128 box=(__int128(U)+2)*(V+2);
+const bool full_box=box<=4096||any_of(qs.begin(),qs.end(),[&](const Query& q){return q.n==U&&q.m==V;});
+Comb comb;
+const auto cell=[&](int i,int j){return ${expr(p.cell)};};
+if(full_box){
+ if(box>grid_cap)throw runtime_error("2D table exceeds 4000000 cells");
+ const int stride=int(V)+2;Poly pref((U+2)*stride);
+ for(int i=0;i<=U;++i)for(int j=0;j<=V;++j)
+  pref[(i+1)*stride+j+1]=cell(i,j)+pref[i*stride+j+1]+pref[(i+1)*stride+j]-pref[i*stride+j];
+ for(const auto& q:qs)answer[q.id]=pref[(q.n+1)*stride+q.m+1];
+}else{
+ vector<int> head(U+1,-1),next(qs.size()),frontier_need(U+1);
+ for(const auto& q:qs){
+  const int i=int(q.n);next[q.id]=head[i];head[i]=q.id;
+  frontier_need[i]=max(frontier_need[i],int(q.m));
+ }
+ for(int i=int(U);i>0;--i)frontier_need[i-1]=max(frontier_need[i-1],frontier_need[i]);
+ // Count the original padding on the first row and at each row end.
+ long long cells=V+2;
+ for(int need:frontier_need)cells+=need+2;
+ if(cells>grid_cap)throw runtime_error("2D table exceeds 4000000 cells");
+ Poly pref(V+1);
+ for(int i=0;i<=U;++i){
+  mint row_sum=0;
+  for(int j=0;j<=frontier_need[i];++j){row_sum+=cell(i,j);pref[j]+=row_sum;}
+  for(int id=head[i];id>=0;id=next[id])answer[id]=pref[qs[id].m];
+ }
+}
+`;
+ }
  if(p.id==='adaptive-rational-query'){
   const RQ=root.SigmaRationalQuery||(typeof require!=='undefined'?require('./sigma-rational-query.js'):null);
   const generated=RQ.cpp(p,{field});defs+=generated.defs;body=generated.body;

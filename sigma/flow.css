@@ -381,3 +381,7 @@
 .sigma-template-guidance #sigma-template-hint{flex:1;min-width:0}
 #sigma-template-next{display:none;flex:none;min-height:44px;margin-bottom:6px}
 @media(max-width:650px){#sigma-template-next:not([hidden]){display:inline-block}}
+
+#sigma-values-filter { display: flex; align-items: center; gap: .4rem; min-height: 32px; font-size: .85rem; }
+#sigma-values-holdout-status { margin: .25rem 0 .5rem; font-size: .8rem; }
+@media (pointer: coarse) { #sigma-values-filter { min-height: 44px; } }

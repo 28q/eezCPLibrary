@@ -129,11 +129,21 @@ function mount(input, toolbar) {
       slots.push({key,label,start:slotStart,end:start+value.length});
     }
     if (locate(start,end) < 0) frames = [];
-    updateFrames(start,end,value.length);
-    input.setRangeText(value,start,end,'end');
-    text = input.value;
+    const original=input.value, expected=original.slice(0,start)+value+original.slice(end);
+    pending={text,start,end};
+    // Native insertText preserves the textarea's undo/redo history. Keep the
+    // plain-text range insertion for browsers that do not provide it.
+    if (typeof input.ownerDocument.execCommand==='function') {
+      input.focus();
+      input.setSelectionRange(start,end);
+      try { input.ownerDocument.execCommand('insertText',false,value); } catch {}
+    }
+    if (input.value===original) input.setRangeText(value,start,end,'end');
+    const alreadyNotified=text===input.value;
+    sync();
     const frame = {kind,slots,start,end:start+value.length,index:0};
-    if (selected && slots.length === 1) {
+    if (input.value!==expected) finish();
+    else if (selected && slots.length === 1) {
       // The selection already fills this unary template. Keep it verbatim
       // and move the caret after the wrapper instead of selecting a missing slot.
       input.focus();
@@ -143,7 +153,7 @@ function mount(input, toolbar) {
       frames.push(frame);
       select(frame, selected ? 1 : 0);
     }
-    input.dispatchEvent(new win.Event('input', {bubbles:true}));
+    if (!alreadyNotified) input.dispatchEvent(new win.Event('input', {bubbles:true}));
   }
 
   function click(event) {
