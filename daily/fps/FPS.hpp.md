@@ -771,34 +771,34 @@ data:
   isVerificationFile: false
   path: daily/fps/FPS.hpp
   requiredBy:
-  - daily/fps/SetSeries.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/BivariateRational.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_toolkit.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_mod_fps.cpp
   - tests/daily_fps_shortcuts.cpp
-  - tests/daily_fps_moments.cpp
+  - tests/daily_rational_queries.cpp
+  - tests/daily_online_functions.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_rational_queries.cpp
+  - tests/daily_fps_moments.cpp
   - tests/daily_fps_rational_algebra.cpp
-  - tests/daily_online_functions.cpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/SetSeries.hpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

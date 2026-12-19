@@ -67,8 +67,8 @@ data:
   isVerificationFile: false
   path: daily/dp/ArithmeticSubsequenceCounts.hpp
   requiredBy:
-  - verify/custom/atcoder-abc362-e.cpp
   - tests/daily_interval_counts_and_lattice.cpp
+  - verify/custom/atcoder-abc362-e.cpp
   timestamp: '2026-12-19 03:51:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

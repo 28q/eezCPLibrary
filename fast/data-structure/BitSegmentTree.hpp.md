@@ -72,8 +72,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/BitSegmentTree.hpp
   requiredBy:
-  - benchmarks/point_segment_trees.cpp
   - tests/bit_segment_tree.cpp
+  - benchmarks/point_segment_trees.cpp
   timestamp: '2026-12-18 18:04:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

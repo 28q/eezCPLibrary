@@ -1257,8 +1257,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/lattice.hpp
   requiredBy:
-  - tests/lattice.cpp
   - geometry/lattice.hpp
+  - tests/lattice.cpp
   timestamp: '2026-12-14 19:41:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

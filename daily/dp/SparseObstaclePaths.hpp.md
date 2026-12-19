@@ -55,8 +55,8 @@ data:
   isVerificationFile: false
   path: daily/dp/SparseObstaclePaths.hpp
   requiredBy:
-  - verify/custom/atcoder-dp-y.cpp
   - tests/daily_quadrature_hermite_obstacles.cpp
+  - verify/custom/atcoder-dp-y.cpp
   timestamp: '2026-12-19 04:19:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

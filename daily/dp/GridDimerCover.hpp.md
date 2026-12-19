@@ -80,8 +80,8 @@ data:
   isVerificationFile: false
   path: daily/dp/GridDimerCover.hpp
   requiredBy:
-  - verify/custom/cses-counting-tilings.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
+  - verify/custom/cses-counting-tilings.cpp
   timestamp: '2026-12-19 04:13:01+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

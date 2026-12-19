@@ -58,7 +58,7 @@ function match(ast, scalar) {
  };
 }
 
-const helpers=String.raw`
+const chooseHelpers=String.raw`
 void bw_spend(long long& budget,long long cost) {
  if(cost>budget)throw runtime_error("binomial range exceeds the 4000000-step work limit");
  budget-=cost;
@@ -79,6 +79,8 @@ mint bw_choose(int n,int k,long long& budget) {
  if(take)num*=den.inv();
  return complement&&k%2?-num:num;
 }
+`;
+const helpers=chooseHelpers+String.raw`
 mint bw_scan(int n,int l,int r,mint a,bool down,long long& budget) {
  if(l>r)return 0;
  bw_spend(budget,r-l+1);
@@ -241,6 +243,64 @@ function scCpp(plan,{integer,bindings}) {
 }
 const subsetChain={ID:SC_ID,match:scMatch,evalAt:scExact,cpp:scCpp};
 
-root.SigmaBinomialRange={match,cpp,ID,subsetChain};
+// A Dyck path with K peaks has K positive up-run lengths and K positive
+// down-run lengths, each summing to N. The K−1 internal run endpoints
+// give two equal-size subsets of [1,N−1]. A path stays nonnegative iff
+// every prefix has no more up-run endpoints than down-run endpoints.
+// For a violating pair, swap the suffix after the first prefix with
+// up-count − down-count = 1; this bijects to subset sizes K and K−2.
+// Subtract their number from all pairs. No modular division by N.
+const NARA_ID='narayana-peaks',NARA_LIMIT=1000000000000n,NARA_EXACT=1024n;
+function narMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='narayana'||ast.args.length!==2)return null;
+ const natural=x=>x.type==='var'||x.type==='num'&&x.value.b===1n&&x.value.a>=0n&&x.value.a<=NARA_LIMIT;
+ if(!ast.args.every(natural))return null;
+ return {id:NARA_ID,args:ast.args,proven:true,name:'山の個数を指定した Dyck 路 → Narayana 数',
+  cost:'二項係数の表を使う場合 O(U+Q)、それ以外は O(Q+W)。U は表に載せる最大行、W は Lucas の各桁での積の長さ。追加メモリ O(U)（表なし O(1)、入出力は除く）。',
+  condition:'0≤N,K≤10¹²。空の路は K=0 で1通り。N>0 で K∉[1,N] なら0。法998244353。表は N−1<2²¹、表外の係数の積は1呼び出し400万項まで。画面の厳密検算は二項係数の短い辺1024以下かつ4万bitまで。',
+  definition:'長さ2Nの ±1 の歩道で、出発点と終点が高さ0、途中の高さも0以上、+1 の直後に −1 が来る位置が K 個のものを数える。',
+  derivation:'上り・下りの連続区間を K 本ずつに分ける。最初に負の高さへ落ちることに対応する区切り位置以後を交換して、C(N−1,K−2)C(N−1,K) 通りを除く。残りは C(N−1,K−1)^2 との差。N で割らないため、N が法の倍数でも使える。'};
+}
+function narExact(args,budget){
+ if(args.length!==2||args.some(x=>x.b!==1n||x.a<0n||x.a>NARA_LIMIT))throw Error('narayana は整数 0 ≤ n,k ≤ 10¹² が必要です');
+ const [N,K]=args.map(x=>x.a);
+ if(!N)return E.q(K===0n?1:0);
+ if(K===0n||K>N)return E.q(0);
+ if(K===1n||K===N)return E.q(1);
+ const m=N-1n,r=K-1n,t=r<m-r?r:m-r;
+ if(t>NARA_EXACT)throw Error('Narayana 数の厳密検算は二項係数の短い辺1024以下です');
+ if(budget&&(budget.steps+=Number(t))>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');
+ let c=1n;for(let j=1n;j<=t;j++)c=c*(m-t+j)/j;
+ const a=c*r/(m-r+1n),b=c*(m-r)/(r+1n);
+ return E.q(c*c-a*b);
+}
+function narEvaluate(plan,env){
+ return narExact(plan.args.map(a=>a.type==='num'?a.value:E.q(env[a.name])));
+}
+function narCpp(plan,{integer,bindings}){
+ const init='long long N=checked_signed('+integer(plan.args[0])+'),K=checked_signed('+integer(plan.args[1])+');';
+ const defs=chooseHelpers+String.raw`
+mint nar_lucas(long long n,long long k,long long& budget){
+ if(k<0||k>n)return 0;
+ int uh=n/MOD,ul=n%MOD,vh=k/MOD,vl=k%MOD;
+ if(vh>uh||vl>ul)return 0;
+ return bw_choose(uh,vh,budget)*bw_choose(ul,vl,budget);
+}
+`;
+ const body='long long upto=-1,estimated=0,budget='+BUDGET+'LL;'+
+ 'for(auto q:qs){'+bindings+init+
+ 'if(N<0||K<0)throw runtime_error("Narayana requires N,K >= 0");if(N>(1LL<<21)||K<=1||K>=N)continue;'+
+ 'int m=N-1,r=K-1;upto=max(upto,(long long)m);'+
+ 'if(estimated<2*(1LL<<21))estimated+=bw_seed_cost(m,r-1)+bw_seed_cost(m,r)+bw_seed_cost(m,r+1);}'+
+ 'Comb comb;bool dense=upto>=0&&estimated>=2*(upto+1);if(dense)comb.ensure(upto);'+
+ 'for(auto q:qs){'+bindings+init+
+ 'if(!N){answer[q.id]=mint(!K);continue;}if(!K||K>N)continue;if(K==1||K==N){answer[q.id]=mint(1);continue;}'+
+ 'long long m=N-1,r=K-1;auto choose=[&](long long j){return dense&&m<=upto?comb.choose(m,j):nar_lucas(m,j,budget);};'+
+ 'mint c=choose(r),a=choose(r-1),b=choose(r+1);answer[q.id]=c*c-a*b;}';
+ return {defs,body};
+}
+const narayana={ID:NARA_ID,match:narMatch,evalArgs:narExact,evalAt:narEvaluate,cpp:narCpp};
+
+root.SigmaBinomialRange={match,cpp,ID,subsetChain,narayana};
 if (typeof module!=='undefined') module.exports=root.SigmaBinomialRange;
 })(typeof globalThis!=='undefined'?globalThis:this);
