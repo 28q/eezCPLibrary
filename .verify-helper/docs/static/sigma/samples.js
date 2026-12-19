@@ -384,6 +384,20 @@ function proposeStride(training,test,holdout,orderCap,maxUnknowns,remaining){
  }
  return null;
 }
+// Inspect only the same five extrapolation slots as the exact preview.
+// This is a discovered obstruction in a runnable modular recurrence,
+// not a claim that all inputs before it are mathematically correct.
+function fieldForecastPole(plan,last){
+ if(plan?.kind!=='p-recursive')return null;
+ const mod=BigInt(O.MOD),unit=x=>x.b%mod!==0n;
+ if(!plan.seeds.every(unit)||!plan.p.every(p=>p.every(unit)))return null;
+ const lead=plan.p[plan.order].map(O.residue);
+ for(let i=1;i<=5;++i){
+  const n=last+i,x=BigInt(n-plan.order)%mod;
+  if(lead.reduceRight((v,a)=>(v*x+a)%mod,0n)===0n)return n;
+ }
+ return null;
+}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
  if(options.sampleFormat==='table'){
@@ -467,7 +481,7 @@ function analyze(text,options={}){
   fast.prefixComplexity=stride?'未対応（等間隔の添字のみ）':exponential?'O(k(N−START+1))':periodic?'O(N−START+1)':ratio?'O((N+1)d + log MOD)':quasi?'O((N+1)(d+1))':O.complexity(fast,'prefix');
   fast.modulus=998244353;
  }
- const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){
+ const predictions=[];let extended=seq.slice(),exactForecastPole=null;for(let i=1;fast&&i<=5;i++){
   const n=points.at(-1).n+i*(stride?.stride||1);try{let v;
    if(p)v=E.polyEval(p,n);else if(quasi)v=quasiValue(quasi,n);else if(periodic)v=periodicValue(periodic,n);else if(ratio)v=ratioValue(ratio,n);else if(exponential)v=expValue(exponential,n);
    else if(stride){
@@ -475,7 +489,12 @@ function analyze(text,options={}){
     v=p.slice(0,order).reduce((s,row,j)=>s.add(row[0].mul(extended[t+j])),q(0)).neg().div(p[order][0]);
     extended.push(v);
    }
-   else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}
+   else{
+    const t=n-g.order,den=E.polyEval(g.p[g.order],t);
+    if(den.zero()){exactForecastPole=n;break;}
+    let s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));
+    v=s.neg().div(den);extended.push(v);
+   }
    predictions.push({n,value:v});
   }catch{break;}
  }
@@ -522,7 +541,7 @@ function analyze(text,options={}){
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,
   simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,
   structure:{type:'データからの推測',reason:splitInfo+(ambiguous?'':consecutive?'連続添字のため漸化式も探索できます。':'飛び飛びの添字でも多項式・準多項式・有理関数を探索できます。最初の連続区間が十分なら、途中からの周期も探索できます。範囲が256以内の飛び飛びの添字では固定整数底の指数和も探索します。')},
-  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,strideDomain:strided?{start:strided.start,step:strided.stride,order:strided.g.order}:null,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
+  differential:O.differentialEquation(g,seq,start),search:{sampleReason,maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,ratioAttempts:ratioSearch.attempts,exponentialAttempts:expSearch.attempts,exponentialReason:expSearch.plan?(exponential?'holdout-match':'holdout-mismatch'):expSearch.reason,recurrenceReason:recurrenceRejected?'holdout-mismatch':g?'holdout-match':attempts||hypergeometricAttempts?'no-fit':'skipped',hypergeometricAttempts,disambiguation,recurrenceForecastPoles:{exact:exactForecastPole,modular:fieldForecastPole(fast,points.at(-1).n)},strideDomain:strided?{start:strided.start,step:strided.stride,order:strided.g.order}:null,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice};
 }
 const evaluationMod=998244353n,evaluationMax=(1n<<63n)-1n;
 function evaluationError(code,message){return Object.assign(Error(message),{code});}

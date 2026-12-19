@@ -238,6 +238,112 @@ for(const auto& query:qs){
 `;
  return {defs,body};
 }
-root.SigmaFloorMoments={match,evaluate,cpp};
+// Count integer points in [L,R]×[D,U] with A*y <= B*x+C, A>0.
+// With B>0, the column grows from empty to partial at
+// ceil((A*D−C)/B) and to full at ceil((A*U−C)/B). The partial
+// column count is floor((B*x+C)/A)−D+1. Mirror x for B<0.
+const HP_ID='clipped-half-plane-lattice';
+function hpMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [inside,i,L,R]=ast.args;
+ if(i.type!=='var'||inside?.type!=='call'||inside.name!=='sum'||inside.args.length!==4)return null;
+ const [cell,j,D,min]=inside.args;
+ if(j.type!=='var'||i.name===j.name||cell.type!=='num'||!cell.value.eq(1)||
+    min.type!=='call'||min.name!=='min'||min.args.length!==2)return null;
+ const [x,y]=min.args;
+ const isFloor=a=>a.type==='call'&&a.name==='floor'&&a.args.length===1;
+ if(isFloor(x)===isFloor(y))return null;
+ const rounded=isFloor(x)?x:y,U=isFloor(x)?y:x,frac=rounded.args[0];
+ if(frac.type!=='bin'||frac.op!=='/')return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(i.name)||vars.includes(j.name)||
+    [...vars,i.name,j.name].some(k=>Object.hasOwn(Object.prototype,k)||k==='prototype'))return null;
+ const endpoints=[L,R,D,U,frac.right].map(a=>affine(a,vars));
+ const numerator=affine(frac.left,vars,i.name);
+ if(!numerator||endpoints.some(x=>!x))return null;
+ const divisor=endpoints[4][0];
+ if(!divisor.terms.length&&divisor.c<=0n)return null;
+ return {id:HP_ID,forms:[...endpoints.map(p=>p[0]),numerator[1],numerator[0]],proven:true,
+  name:'長方形と有理一次不等式の格子点数 → floor_sum',
+  cost:'1クエリ O(T + log(A+1)) 回の整数算術、追加メモリ O(1)。T は係数と端点の一次式の項数。幅や高さには依存しない。',
+  condition:'x∈[L,R]、y∈[D,U] の両端を含む。L,R,D,U,A,B,C は入力の整数一次式で各値の絶対値≤10¹²。L>R は0で分母を評価しない。それ以外では A>0、D>U は0。C++ は法998244353。',
+  definition:'閉長方形にあり、A·y ≤ B·x+C を満たす整数点 (x,y) の個数を求める。',
+  derivation:'B<0 なら x→−x、B=0 なら全列が同じ。B>0 なら B·x+C が A·D と A·U に達する添字で空・途中・全高に分ける。途中の列だけ床和をユークリッド法で計算する。'};
+}
+const hpFloor=(x,d)=>x/d-(x%d<0n?1n:0n);
+const hpCeil=(x,d)=>x/d+(x%d>0n?1n:0n);
+function hpFloorSum(n,m,a,b){
+ let ans=0n;
+ for(;;){
+  const qa=hpFloor(a,m),qb=hpFloor(b,m);
+  ans+=n*(n-1n)/2n*qa+n*qb;
+  a-=qa*m;b-=qb*m;
+  const y=a*n+b;if(y<m)return ans;
+  n=y/m;b=y%m;[a,m]=[m,a];
+ }
+}
+function hpEval(plan,env){
+ const bound=f=>{
+  const x=f.terms.reduce((s,[name,c])=>s+c*BigInt(env[name]),f.c);
+  if(abs(x)>LIMIT)throw Error('長方形の端点と A, B, C の絶対値は10¹²以下です');
+  return x;
+ };
+ let [L,R]=plan.forms.slice(0,2).map(bound);
+ if(L>R)return q(0);
+ let [D,U,A,B,C]=plan.forms.slice(2).map(bound);
+ if(A<=0n)throw Error('半平面の分母 A は正の整数が必要です');
+ if(D>U)return q(0);
+ if(B===0n){const h=hpFloor(C,A);return q(h<D?0n:(R-L+1n)*((h<U?h:U)-D+1n));}
+ if(B<0n){[L,R]=[-R,-L];B=-B;}
+ const end=R+1n,clip=x=>x<L?L:x>end?end:x;
+ const l=clip(hpCeil(A*D-C,B)),r=clip(hpCeil(A*U-C,B)),n=r-l;
+ return q((end-r)*(U-D+1n)+(n?hpFloorSum(n,A,B,B*l+C)+n*(1n-D):0n));
+}
+const hpDefs=String.raw`
+using hp_wide=__int128;
+hp_wide hp_floor(hp_wide x,hp_wide d){return x/d-(x%d<0);}
+hp_wide hp_ceil(hp_wide x,hp_wide d){return x/d+(x%d>0);}
+// n <= 2*10^12+1, a,m <= 10^12, |b| <= 10^24+10^12.
+// The first signed contributions total <5*10^36 in absolute value;
+// after normalization the nonnegative residual is at most n*(n−1)/2.
+hp_wide hp_floor_sum(hp_wide n,hp_wide m,hp_wide a,hp_wide b){
+ hp_wide ans=0;
+ for(;;){
+  const hp_wide qa=hp_floor(a,m),qb=hp_floor(b,m);
+  ans+=n*(n-1)/2*qa+n*qb;
+  a-=qa*m;b-=qb*m;
+  const hp_wide y=a*n+b;
+  if(y<m)return ans;
+  n=y/m;b=y%m;swap(a,m);
+ }
+}
+`;
+function hpCpp(plan,{field,bindings}){
+ const raw=f=>'__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*'+field(name)).join('');
+ const arg=(name,i)=>name+'=checked_signed('+raw(plan.forms[i])+')';
+ const body=String.raw`for(auto q:qs){${bindings}
+ hp_wide ${[arg('L',0),arg('R',1)].join(',')};if(L>R)continue;
+ hp_wide ${['D','U','A','B','C'].map((name,i)=>arg(name,i+2)).join(',')};
+ if(A<=0)throw runtime_error("clipped half-plane requires A > 0");
+ if(D>U)continue;
+ hp_wide answer_count=0;
+ if(!B){
+  const auto y=hp_floor(C,A);
+  if(y>=D)answer_count=(R-L+1)*(min(U,y)-D+1);
+ }else{
+  if(B<0){swap(L,R);L=-L;R=-R;B=-B;}
+  const hp_wide end=R+1;
+  const auto clip=[&](hp_wide x){return min(end,max(L,x));};
+  const hp_wide l=clip(hp_ceil(A*D-C,B)),r=clip(hp_ceil(A*U-C,B)),n=r-l;
+  answer_count=(end-r)*(U-D+1);
+  if(n)answer_count+=hp_floor_sum(n,A,B,B*l+C)+n*(1-D);
+ }
+ answer[q.id]=mint(static_cast<long long>(answer_count%MOD));
+}`;
+ return {defs:hpDefs,body};
+}
+const clippedHalfPlane={ID:HP_ID,match:hpMatch,evalAt:hpEval,cpp:hpCpp};
+
+root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane};
 if(typeof module!=='undefined')module.exports=root.SigmaFloorMoments;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -74,6 +74,8 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
  const description=prefix?'Returns a(START)..a(n), inclusive. START = '+start+'.':fast?'Returns a(n) modulo 998244353.'+(stride?strideDomain:start?' n must be at least START = '+start+'.':''):'Returns the exact rational a(n). Use .str() for output.'+(exactRange?' Requires '+start+' <= n <= '+exactRange.end+'.':'')+(recurrenceRange?' Unresolved recurrence poles throw.':'');
  const valueDomain=fast&&result.fast?.kind==='rational-values'?F.rationalValueDomain(result.fast):null;
  let exampleN=stride?start:fast||exactRange?Math.max(100,start):100;
+ const sampleRecurrence=result.mode==='samples'&&(mode==='recurrence'||(fast&&result.fast?.kind==='p-recursive'));
+ if(sampleRecurrence&&result.samplePoints?.length)exampleN=Math.min(exampleN,result.samplePoints.at(-1).n);
  if(valueDomain&&!valueDomain.zero){
   if(prefix)exampleN=0; // The generator rejects a pole at 0 for this mode.
   else if(valueDomain.poleAt(exampleN)){
@@ -82,8 +84,10 @@ function sequence(result,mode='fast-nth',withMain=false,functionName){if(result.
    exampleN=observed?.n??Array.from({length:result.fast.B.length},(_,n)=>n).find(n=>!valueDomain.poleAt(n));
   }
  }
- const condition=valueDomain?'\n// Throws if the reduced denominator is zero modulo 998244353 at '+(prefix?'any index in [0, n].':'the requested index.')+
+ let condition=valueDomain?'\n// Throws if the reduced denominator is zero modulo 998244353 at '+(prefix?'any index in [0, n].':'the requested index.')+
   (prefix&&valueDomain.firstPole!==null&&valueDomain.firstPole>0n?'\n// The prefix must end before n = '+valueDomain.firstPole+'.':''):'';
+ const forecastPole=result.search?.recurrenceForecastPoles?.[fast?'modular':'exact'];
+ if(sampleRecurrence&&Number.isSafeInteger(forecastPole))condition+='\n// This recurrence cannot advance through the unembedded term n = '+forecastPole+' (zero leading coefficient).';
  const comment='// C++17 | '+(fast?'modulo 998244353':'exact rational arithmetic; Boost headers required')+'\n// '+(proven?'PROVEN: identities / definitions / symbolic verification.':'GUESSED: NOT MATHEMATICALLY PROVEN. Finite checks do not establish an identity.')+'\n// Expression: '+commentLine(result.source)+'\n// '+description+condition;
  const api={symbols:sym,signature,returnType:ret,args,description,comment,directRange,recurrenceRange,example:prefix?'auto values = ::'+name+'('+exampleN+'); // values[i] = a('+start+' + i)':fast?'int answer = ::'+name+'('+exampleN+');':ret+' answer = ::'+name+'('+exampleN+');\nstd::cout << answer.str();'};
  let raw=fast?F.generate(result,prefix?'prefix':'nth'):(C.generateCompact||C.generate)(result,mode),bridge='',body='',types='',forward='',main='';
