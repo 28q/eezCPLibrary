@@ -107,11 +107,11 @@ public:
         if(a.empty()) throw std::invalid_argument("FPS inverse needs a unit constant");
         Poly g{inv_unit(a[0])};
         while(g.size()<n) {
-            const auto m=grow(g.size(),n);
-            auto correction=multiply(a,g,m);
-            for(auto& x:correction) x=F{0}-x;
-            correction[0]=correction[0]+F{2};
-            g=multiply(g,correction,m);
+            const auto k=g.size(),m=grow(k,n);
+            // ag = 1 + x^k e. The low k coefficients of g stay unchanged.
+            auto ag=multiply(a,g,m);
+            auto high=multiply(g,std::span<const F>(ag).subspan(k),m-k);
+            for(const auto& x:high) g.push_back(F{0}-x);
         }
         return g;
     }
