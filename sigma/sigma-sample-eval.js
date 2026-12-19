@@ -70,12 +70,15 @@ function exactPlan(result){
 }
 function evaluator(result){
  const plan=exactPlan(result),{variables:names,samplePoints}=result;
+ const checkFixedAxes=result.fixedAxes?.length?
+  (root.SigmaSampleND||(typeof require==='function'?require('./sigma-samples-nd.js'):null)).checkFixedAxes:null;
  const observed=new Set(samplePoints.map(p=>p.coords.join(',')));
  const bounds=names.map((_,i)=>{
   const col=samplePoints.map(p=>p.coords[i]);
   return [BigInt(Math.min(...col)),BigInt(Math.max(...col))];
  });
  return {codeAvailable:plan.denominator%mod!==0n,evaluate(coords){
+  checkFixedAxes?.(result,coords);
   const scope=observed.has(coords.join(','))?'observed':
    coords.some((x,i)=>x<bounds[i][0]||x>bounds[i][1])?'extrapolation':'unobserved';
   const exact=plan.evaluate(coords);
@@ -121,7 +124,7 @@ function mount(panel,result,download){
  label.htmlFor='sample-nd-batch-input';
  const input=element('textarea');input.id=label.htmlFor;input.rows=4;input.spellcheck=false;input.wrap='off';
  input.setAttribute('aria-describedby',instructions.id);
- input.placeholder=names.join(',')+'\n'+names.map((_,i)=>i+1).join(',');
+ input.placeholder=names.join(',')+'\n'+(result.fixedAxes?.length?result.samplePoints[0].coords:names.map((_,i)=>i+1)).join(',');
  const actions=element('div','','sample-nd-batch-actions');
  const run=element('button','候補値を計算','primary small');
  const save=element('button','候補値のCSVを保存','secondary');run.type=save.type='button';save.disabled=true;

@@ -153,8 +153,8 @@ function parse(source,variables=['n']){
  const catalogNames=new Set(CATALOG.map(x=>x.id));
  const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
- const symbols={'∈':'∈','≡':'≡','≤':'<=','≦':'<=','⩽':'<=','≥':'>=','≧':'>=','⩾':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={min:'min',max:'max','{':'\\{','}':'\\}',lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',leqslant:'<=',lt:'<',ge:'>=',geq:'>=',geqslant:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',dbinom:'binom2',tbinom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const symbols={'∈':'∈','…':'…','≡':'≡','≤':'<=','≦':'<=','⩽':'<=','≥':'>=','≧':'>=','⩾':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
+ const commands={min:'min',max:'max','{':'\\{','}':'\\}',lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',ldots:'…',dots:'…',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',leqslant:'<=',lt:'<',ge:'>=',geq:'>=',geqslant:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',dbinom:'binom2',tbinom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
  const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
@@ -308,16 +308,19 @@ function parse(source,variables=['n']){
   if(!inclusive){y=shiftIntegerBound(y,lower?1:-1,pos);y.rangeNudge=lower?1:-1;}
   return y;
  }
- // Only a bounded Sigma/Pi subscript can use k∈[L,H), etc. This is the
- // same closed integer interval as the corresponding inequality chain.
+ // Only a bounded Sigma/Pi subscript can use k∈[L,H), etc. Its
+ // inequalities round real bounds; {L,…,H} uses integer bounds directly.
  function interval(){
   const k=variable(take());eat('∈');
-  const open=take();
-  if(open.v!=='['&&open.v!=='(')fail(open.pos,'添字の区間は [下限,上限] または (下限,上限) の形式で指定してください');
+  const open=take(),sequence=['{','\\{','\\left\\{'].includes(open.v);
+  if(!sequence&&open.v!=='['&&open.v!=='(')fail(open.pos,'添字は区間 [下限,上限] または連続する整数範囲 {下限,…,上限} で指定してください');
   const lo=expr();eat(',','添字の区間の下限と上限を , で区切ってください');
-  const hi=expr(),close=take();
-  if(close.v!==']'&&close.v!==')')fail(close.pos,'添字の区間を ] または ) で閉じてください');
-  return [k,roundedEndpoint(lo,open.v==='[',true,open.pos),roundedEndpoint(hi,close.v===']',false,close.pos)];
+  if(sequence){eat('…','連続する整数範囲は {下限,…,上限} の形式で指定してください');eat(',');}
+  const hi=expr();
+  if(sequence){eat(close[open.v]);return [k,lo,hi];}
+  const end=take();
+  if(end.v!==']'&&end.v!==')')fail(end.pos,'添字の区間を ] または ) で閉じてください');
+  return [k,roundedEndpoint(lo,open.v==='[',true,open.pos),roundedEndpoint(hi,end.v===']',false,end.pos)];
  }
  function iterSpec(){eat('{');const k=variable(take());eat(',');const lo=expr();eat(',');const hi=expr();eat('}');return [k,lo,hi]}
  // Python-style generator/list syntax is parsed as a finite aggregate, never

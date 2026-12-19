@@ -72,14 +72,29 @@ function signedAffineFloorPlan(ast){
  const [body,k,lo,hi]=ast.args;
  if(body.type!=='call'||!['floor','ceil'].includes(body.name))return null;
  const fraction=body.args[0];if(fraction.type!=='bin'||fraction.op!=='/')return null;
+ function smallIntegerLiteral(a){
+  const neg=a.type==='neg',leaf=neg?a.x:a;
+  if(leaf.type!=='num'||leaf.value.b!==1n)return null;
+  const x=neg?-leaf.value.a:leaf.value.a;
+  return x>=-affineFloorLimit&&x<=affineFloorLimit?x:null;
+ }
  function integerPolynomial(a){
-  if(a.type==='num')return a.value.b===1n;
-  if(a.type==='var')return true;
-  if(a.type==='neg')return integerPolynomial(a.x);
-  return a.type==='bin'&&['+','-','*'].includes(a.op)&&integerPolynomial(a.left)&&integerPolynomial(a.right);
+  if(a.type==='num')return a.value.b===1n?a:null;
+  if(a.type==='var')return a;
+  // Normalize only this recognizer's view. Literal integer extrema are
+  // exactly the chosen operand; never evaluate or fold a general call.
+  if(a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2){
+   const [l,r]=a.args.map(smallIntegerLiteral);
+   if(l===null||r===null)return null;
+   return num((a.name==='min'?l<=r:l>=r)?l:r);
+  }
+  if(a.type==='neg'){const x=integerPolynomial(a.x);return x?{...a,x}:null;}
+  if(a.type!=='bin'||!['+','-','*'].includes(a.op))return null;
+  const left=integerPolynomial(a.left),right=integerPolynomial(a.right);
+  return left&&right?{...a,left,right}:null;
  }
  function split(a,index){
-  if(!integerPolynomial(a))return null;
+  a=integerPolynomial(a);if(!a)return null;
   const terms=O.multivariate(a,E.freeVariables(a));if(!terms||terms.length>64)return null;
   const parts=[{constant:0n,coefficients:[]},{constant:0n,coefficients:[]}];
   for(const {coefficient,powers} of terms){
@@ -195,6 +210,7 @@ const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigm
 const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);
 function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=O.multivariate(ast,E.freeVariables(ast));const nested=!terms&&N?.match(ast);if(nested)choices.push(nested);const quotient=quotientMoments(ast);if(quotient)choices.push(quotient);if(terms)choices.push(choice('polynomial','多変数多項式の和の消去','1クエリ O(Td)、追加メモリ O(T)','多項式・有限和。Tは単項式数、dは次数。',{terms}));
  const weightedV=VDM?.match(ast);if(weightedV)choices.unshift(weightedV);
+ const reversedV=VDM?.reverse?.match(ast);if(reversedV)choices.unshift(reversedV);
  const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
  const triangular=Tri?.match(ast);if(triangular)choices.unshift(triangular);
  const floorMoments=FM?.match(ast);if(floorMoments)choices.unshift(floorMoments);
@@ -248,7 +264,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const independent=independentSeries(ast);if(independent&&!choices.length&&!direct(ast)){const rationalQuery=RQ?.match(independent);if(rationalQuery)choices.push(rationalQuery);choices.push(choice('sequence-expression','独立な数列の一括生成＋参照','各数列の生成コスト＋O(Q × 式の大きさ)','各変数だけに依存する部分式をFPS等で前計算。各最大添字 < 2²¹。',{expression:independent}));}
  if(direct(ast)&&!choices.some(x=>x.id==='polynomial'))choices.push(choice('direct','式専用の算術・階乗テーブル','前処理 O(F)、1クエリは式の演算数（累乗はlog）','階乗表 F < 2²¹。二項係数の上側が負なら C(n,k)=(−1)^k C(k−n−1,k) を使用。階乗・上昇／下降階乗は非負整数。',{expression:ast}));
  const progression=BP?.match(ast);if(progression)choices.unshift(progression);
- const composition=BC?.match(ast);if(composition)choices.unshift(composition);
+ const composition=BC?.match(ast)||BC?.prefix?.match(ast);if(composition)choices.unshift(composition);
  const boundedWalk=BWALK?.match(ast,scalar);if(boundedWalk)choices.unshift(boundedWalk);
  const mahonian=MH?.match(ast,scalar);if(mahonian)choices.unshift(mahonian);
  const binomialRange=BW?.match(ast,scalar);if(binomialRange)choices.push(binomialRange);
@@ -299,6 +315,8 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const reversedV=VDM?.reverse,vr=choices.find(p=>p.id===reversedV?.ID);
+ if(vr)return env=>reversedV.evalAt(vr,env);
  const strip=FM?.rationalStrip,band=choices.find(p=>p.id===strip?.ID);
  if(band)return env=>strip.evalAt(band,env);
  const halfPlane=FM?.clippedHalfPlane,clip=choices.find(p=>p.id===halfPlane?.ID);
@@ -330,6 +348,7 @@ function exactQueryTree(choices,data){
   'rectangle-difference-kernel':RD?.evaluate,
   'power-polynomial-product':POWP?.evaluate,
   'weighted-vandermonde':VDM?.evalAt,
+  'reversed-top-binomial-convolution':reversedV?.evalAt,
   'marked-subset-chain':subset?.evalAt,
   'narayana-peaks':nar?.evalAt,
   'raney-forests':raney?.evalAt,
@@ -337,12 +356,13 @@ function exactQueryTree(choices,data){
   'eulerian-coefficients':Eulerian?.evalAt,
   'binomial-progression':BP?.evalAt,
   'bounded-composition':BC?.evalAt,
+  'bounded-composition-prefix':BC?.prefix?.evalAt,
   'bounded-walk':BWALK?.evalAt,
   'mahonian-inversions':MH?.evalAt,
   'periodic-finite-product':PP?.evaluate
  });
 }
-function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),piecewise=choices.find(p=>p.id==='piecewise-affine-polynomial'),geo=choices.find(p=>p.id==='geometric-moments'),periodic=choices.find(p=>p.id==='periodic-polynomial-sum'),triangular=choices.find(p=>p.id==='triangular-geometric'),floorMoments=choices.find(p=>p.id==='affine-floor-moments'),rectangle=choices.find(p=>p.id==='rectangle-difference-kernel'),periodicProduct=choices.find(p=>p.id==='periodic-finite-product'),powerProduct=choices.find(p=>p.id==='power-polynomial-product'),nested=choices.find(p=>p.id==='nested-affine-clip'),exactTree=exactQueryTree(choices,data);let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{const weightedV=choices.find(p=>p.id==='weighted-vandermonde');if(weightedV)return {...env,coords,value:VDM.evalAt(weightedV,env),error:null};if(piecewise)return {...env,coords,value:PW.evaluate(piecewise,env),error:null};if(periodic)return {...env,coords,value:Periodic.evaluate(periodic,env),error:null};if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(triangular)return {...env,coords,value:Tri.evaluate(triangular,env),error:null};if(floorMoments)return {...env,coords,value:FM.evaluate(floorMoments,env),error:null};if(rectangle)return {...env,coords,value:RD.evaluate(rectangle,env),error:null};if(periodicProduct)return {...env,coords,value:PP.evaluate(periodicProduct,env),error:null};if(powerProduct)return {...env,coords,value:POWP.evaluate(powerProduct,env),error:null};if(nested)return {...env,coords,value:N.evaluate(nested,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}const progression=choices.find(p=>p.id===BP?.ID);if(progression)return {...env,coords,value:BP.evalAt(progression,env),error:null};const composition=choices.find(p=>p.id===BC?.ID);if(composition)return {...env,coords,value:BC.evalAt(composition,env),error:null};const boundedWalk=choices.find(p=>p.id===BWALK?.ID);if(boundedWalk)return {...env,coords,value:BWALK.evalAt(boundedWalk,env),error:null};const mahonian=choices.find(p=>p.id===MH?.ID);if(mahonian)return {...env,coords,value:MH.evalAt(mahonian,env),error:null};if(exactTree){try{return {...env,coords,value:exactTree(env),error:null}}catch(error){if(ExactTree.isExactBudgetError?.(error)||coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。'+(choices.length?'生成 C++ の範囲は選んだ手法の適用条件を確認してください。':'この式に対応する生成 C++ はありません。'));return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
+function analyze(source,options={}){const params=parameters(options.parameters||''),ast=bind(source,params,true),names=variables(ast,options.variables||''),queries=points(options.queries||[Array(names.length).fill(0).join(' '),Array(names.length).fill(2).join(' ')].join('\n'),names),data=dataset(options.array||''),choices=plan(ast),affine=choices.find(p=>p.id==='signed-affine-floor-sum'),piecewise=choices.find(p=>p.id==='piecewise-affine-polynomial'),geo=choices.find(p=>p.id==='geometric-moments'),periodic=choices.find(p=>p.id==='periodic-polynomial-sum'),triangular=choices.find(p=>p.id==='triangular-geometric'),floorMoments=choices.find(p=>p.id==='affine-floor-moments'),rectangle=choices.find(p=>p.id==='rectangle-difference-kernel'),periodicProduct=choices.find(p=>p.id==='periodic-finite-product'),powerProduct=choices.find(p=>p.id==='power-polynomial-product'),nested=choices.find(p=>p.id==='nested-affine-clip'),exactTree=exactQueryTree(choices,data);let values=queries.map(coords=>{const env=Object.fromEntries(names.map((name,i)=>[name,coords[i]]));try{const weightedV=choices.find(p=>p.id==='weighted-vandermonde');if(weightedV)return {...env,coords,value:VDM.evalAt(weightedV,env),error:null};if(piecewise)return {...env,coords,value:PW.evaluate(piecewise,env),error:null};if(periodic)return {...env,coords,value:Periodic.evaluate(periodic,env),error:null};if(affine)return {...env,coords,value:evaluateSignedAffineFloor(affine,env),error:null};if(triangular)return {...env,coords,value:Tri.evaluate(triangular,env),error:null};if(floorMoments)return {...env,coords,value:FM.evaluate(floorMoments,env),error:null};if(rectangle)return {...env,coords,value:RD.evaluate(rectangle,env),error:null};if(periodicProduct)return {...env,coords,value:PP.evaluate(periodicProduct,env),error:null};if(powerProduct)return {...env,coords,value:POWP.evaluate(powerProduct,env),error:null};if(nested)return {...env,coords,value:N.evaluate(nested,env),error:null};if(geo){try{return {...env,coords,value:G.evaluate(geo,env),error:null}}catch(error){if(coords.some(x=>x>256))throw error}}const progression=choices.find(p=>p.id===BP?.ID);if(progression)return {...env,coords,value:BP.evalAt(progression,env),error:null};const composition=choices.find(p=>p.id===BC?.ID||p.id===BC?.prefix?.ID);if(composition)return {...env,coords,value:BC.evalAt(composition,env),error:null};const boundedWalk=choices.find(p=>p.id===BWALK?.ID);if(boundedWalk)return {...env,coords,value:BWALK.evalAt(boundedWalk,env),error:null};const mahonian=choices.find(p=>p.id===MH?.ID);if(mahonian)return {...env,coords,value:MH.evalAt(mahonian,env),error:null};if(exactTree){try{return {...env,coords,value:exactTree(env),error:null}}catch(error){if(ExactTree.isExactBudgetError?.(error)||coords.some(x=>x>256))throw error}}if(coords.some(x=>x>256))throw Error('画面の直接検算は各座標256以下。'+(choices.length?'生成 C++ の範囲は選んだ手法の適用条件を確認してください。':'この式に対応する生成 C++ はありません。'));return {...env,coords,value:evaluateAt(ast,env,data),error:null}}catch(e){return {...env,coords,value:null,error:e.message}}});return {mode:'queries',source,ast,params,variables:names,choices,values,queries,dataLength:data.length};}
 
 const catalog=[
  ['転倒数を指定した順列数','実装済み','長さと転倒数から、滑動和DPや母関数を使って順列数を求めます。'],

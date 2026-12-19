@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma23';
+const BUILD='20261220-sigma25';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -116,7 +116,22 @@ resultTablist.addEventListener('keydown',event=>{
  else return;
  event.preventDefault();tab(resultTabs[next].dataset.tab,{focus:true});
 });
-function insert(text){if($('calculator').hidden)view('calculator');let el=$('expression'),start=el.selectionStart,end=el.selectionEnd,selected=el.value.slice(start,end),marker=text.indexOf('□');if(marker>=0){text=text.replace('□',selected||'n')}el.setRangeText(text,start,end,'end');invalidate();el.focus();if(marker>=0)el.setSelectionRange(start+marker,start+marker+(selected||'n').length);preview()}
+function insert(example){
+ if($('calculator').hidden)view('calculator');
+ const field=$('expression'),start=field.selectionStart,end=field.selectionEnd;
+ const selected=field.value.slice(start,end),hasSelection=!!selected.trim();
+ let text;
+ try{text=SigmaFunctionSearch.snippet(example,selected,source=>E.parse(source,null));}
+ catch(error){field.focus();field.setSelectionRange(start,end);toast(error.message);return;}
+ field.setRangeText(text,start,end,'end');
+ invalidate();field.focus();
+ const marker=example.search(/\(n\b/u);
+ if(marker>=0){
+  const first=start+marker+(hasSelection?2:1);
+  field.setSelectionRange(first,first+(hasSelection?selected.length:1));
+ }
+ preview();
+}
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
 function revive(x){if(Array.isArray(x))return x.map(revive);if(x&&typeof x==='object'){if(typeof x.a==='bigint'&&typeof x.b==='bigint')return new E.Q(x.a,x.b);for(let k of Object.keys(x))x[k]=revive(x[k])}return x}
 function cancelWorker(){
@@ -278,22 +293,27 @@ for(const key of ['input','output'])$('sigma-nd-fixture-copy-'+key).addEventList
  }
 });
 function renderSampleNDCode(){
- const hasCandidate=SigmaSampleEval.hasCandidate(result),ambiguous=result.search.reason==='coordinate-ambiguous';
- $('code-proof').textContent=ambiguous?'入力座標だけでは候補を区別できません。':
-  hasCandidate?'GUESSED — 未証明の多項式候補です。未入力点に対する正しさは保証しません。':'候補なし — 独立検算に一致した候補はありません。';
+ const hasCandidate=SigmaSampleEval.hasCandidate(result),{reason,holdoutStatus}=result.search;
+ $('code-proof').textContent=reason==='coordinate-ambiguous'?'入力座標だけでは候補を区別できません。':
+  hasCandidate?'GUESSED — 未証明の多項式候補です。未入力点に対する正しさは保証しません。':
+  holdoutStatus==='mismatch'?'候補なし — 独立検算で一致しない点がありました。':
+  holdoutStatus==='interrupted'?'候補なし — 計算上限のため独立検算が未完了です。':
+  reason==='arithmetic-budget'?'候補なし — 推定中に計算上限に達し、独立検算は未実施です。':
+  '候補なし — 推定できる式が見つからず、独立検算は未実施です。';
  $('code-proof').className=hasCandidate?'proof-banner guessed':'proof-banner';
  $('arithmetic-note').textContent='C++17 / 1点の候補値 mod 998244353 / 外部ライブラリ不要';
  try{
   const output=sequenceOutput();showCode('cpp-code',output.code);$('sequence-api').hidden=false;
   $('solve-signature').textContent=output.signature;$('solve-example').textContent=output.example;
-  $('solve-description').textContent='列順に、符号付き64 bit整数の座標を渡します。返り値は候補の値を 998244353 で割った剰余です。';
+  const fixed=(result.fixedAxes??[]).map(({axis,value})=>result.variables[axis]+' = '+value).join('、');
+  $('solve-description').textContent='列順に、符号付き64 bit整数の座標を渡します。'+(fixed?'固定軸（'+fixed+'）の範囲外は例外です。':'')+'返り値は候補の値を 998244353 で割った剰余です。';
   $('code-note').textContent='学習点と独立検算点で一致した候補です。'+(output.withMain?'付属 main の入力は、列順に空白で区切った座標1組です（見出し不要）。':'');
   showNDMainFixture(output.withMain?result:null);
   $('download-code').disabled=$('copy-code').disabled=false;
  }catch(e){
   showNDMainFixture();
   $('cpp-code').replaceChildren();$('sequence-api').hidden=true;
-  $('code-note').textContent=ambiguous?result.sampleNotice:e.message;$('download-code').disabled=$('copy-code').disabled=true;
+  $('code-note').textContent=hasCandidate?e.message:result.sampleNotice;$('download-code').disabled=$('copy-code').disabled=true;
  }
 }
 function sequenceOutput(){if(result.mode==='samples-nd')return SigmaCodeOutput.sampleND(result,$('include-main').checked,$('function-name').value);return SigmaCodeOutput.sequence(result,$('code-mode').value,$('include-main').checked,$('function-name').value)}
@@ -319,7 +339,7 @@ function dictionary(){
 function functionButtons(){
  const labels={stirling1:'スターリング数・第一種',stirling1s:'スターリング数・第一種（符号付）',stirling2:'スターリング数・第二種',eulerian:'オイラー数（Eulerian）',euler:'オイラー数（Euler）',lah:'ラー数',totient:'トーシェント',mobius:'メビウス関数'};
  const groups=[...new Set(E.CATALOG.map(f=>f.category))];
- $('function-buttons').innerHTML=groups.map(category=>'<div class="function-group"><h4>'+category+'</h4><div>'+E.CATALOG.filter(f=>f.category===category).map(f=>'<button type="button" class="function-insert" data-function="'+f.id+'" data-insert="'+f.example.replace('(n','(□')+'" title="'+escapeHTML(f.example+' — '+f.description)+'" aria-describedby="function-help">'+escapeHTML(labels[f.id]||f.name)+'</button>').join('')+'</div></div>').join('');
+ $('function-buttons').innerHTML=groups.map(category=>'<div class="function-group"><h4>'+category+'</h4><div>'+E.CATALOG.filter(f=>f.category===category).map(f=>'<button type="button" class="function-insert" data-function="'+f.id+'" data-insert="'+escapeHTML(f.example)+'" title="'+escapeHTML(f.example+' — '+f.description)+'" aria-describedby="function-help">'+escapeHTML(labels[f.id]||f.name)+'</button>').join('')+'</div></div>').join('');
  function explain(event){let button=event.target.closest('[data-function]');if(!button)return;let f=E.CATALOG.find(f=>f.id===button.dataset.function);$('function-help').innerHTML='<strong>'+escapeHTML(f.name)+'</strong> <code>'+escapeHTML(f.example)+'</code><span>'+escapeHTML(f.description)+' '+escapeHTML(f.formula)+'</span>'}
  $('function-buttons').addEventListener('pointerover',explain);$('function-buttons').addEventListener('focusin',explain);
 }
