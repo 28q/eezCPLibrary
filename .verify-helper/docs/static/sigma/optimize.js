@@ -94,8 +94,27 @@ function simplify(ast,steps=[]){
 
 // Berlekamp–Massey in F_998244353, followed by rational lifting and exact checks.
 function berlekampMassey(sequence){let s=sequence.map(residue),C=[1n],B=[1n],L=0,m=1,b=1n;for(let n=0;n<s.length;n++){let d=s[n];for(let j=1;j<=L;j++)d=(d+(C[j]||0n)*s[n-j])%MOD;if(!d){m++;continue}let T=C.slice(),coef=d*mpow(b,MOD-2n)%MOD;while(C.length<B.length+m)C.push(0n);for(let j=0;j<B.length;j++)C[j+m]=norm(C[j+m]-coef*B[j]);if(2*L<=n){L=n+1-L;B=T;b=d;m=1}else m++}return {order:L,coefficients:C.slice(0,L+1).map(Number)}}
-function verifyRec(g,seq,start,from=0){for(let i=from;i<seq.length-g.order;i++){let s=z();for(let j=0;j<=g.order;j++)s=s.add(polyEval(g.p[j],start+i).mul(seq[i+j]));if(!s.zero())return false}return true}
-function fit(seq,start,order,degree,options={}){const modular=root.SigmaModular||(typeof require!=='undefined'?require('./modular.js'):null);if(modular)return modular.fit(seq,start,order,degree,options);let train=seq.length-8,cols=(order+1)*(degree+1);if(train-order<cols+2)return null;let rows=[];for(let i=0;i<Math.min(train-order,cols+3);i++){let row=[];for(let j=0;j<=order;j++)for(let k=0;k<=degree;k++)row.push(seq[i+j].mul(q(start+i).a**BigInt(k)));rows.push(row)}let x=E.nullVector(rows,cols);if(!x)return null;let p=Array.from({length:order+1},(_,j)=>trim(x.slice(j*(degree+1),(j+1)*(degree+1))));if(p[order].every(c=>c.zero()))return null;let g={order,degree,p,train,holdout:8,method:'有理数係数の線形方程式'};return verifyRec(g,seq,start,0)?g:null}
+function recurrenceFailure(g,seq,start,from=0,predictive=false){
+ for(let i=from;i<seq.length-g.order;i++){
+  const lead=polyEval(g.p[g.order],start+i);
+  if(predictive&&lead.zero())return 'holdout-singular';
+  let value=lead.mul(seq[i+g.order]);
+  for(let j=0;j<g.order;j++)value=value.add(polyEval(g.p[j],start+i).mul(seq[i+j]));
+  if(!value.zero())return 'holdout-mismatch';
+ }
+ return null;
+}
+function fit(seq,start,order,degree,options={}){
+ const modular=root.SigmaModular||(typeof require!=='undefined'?require('./modular.js'):null);
+ if(modular)return modular.fit(seq,start,order,degree,options);
+ const train=seq.length-8,cols=(order+1)*(degree+1);if(train-order<cols+2)return null;
+ const rows=[];for(let i=0;i<Math.min(train-order,cols+3);i++){let row=[];for(let j=0;j<=order;j++)for(let k=0;k<=degree;k++)row.push(seq[i+j].mul(q(start+i).a**BigInt(k)));rows.push(row)}
+ const x=E.nullVector(rows,cols);if(!x)return null;
+ const p=Array.from({length:order+1},(_,j)=>trim(x.slice(j*(degree+1),(j+1)*(degree+1))));
+ if(p[order].every(c=>c.zero())||(options.trainOnly&&p[0].every(c=>c.zero())))return null;
+ const g={order,degree,p,train,holdout:8,method:'有理数係数の線形方程式'};
+ return recurrenceFailure(g,options.trainOnly?seq.slice(0,train):seq,start,0,options.trainOnly)?null:g;
+}
 const KNOWN={
  // Franel recurrence for the states F(n), F(n+1), F(n+2), see the checked certificate.
  franel:{p:[[-8,-16,-8],[-16,-21,-7],[4,4,1]],init:[1,2]},
@@ -235,14 +254,23 @@ function planFor(result){let a=result.simple,poly=polynomial(a);if(poly)return {
 }
 const originalAnalyze=E.analyze;
 function analyze(source,options={},boundAst=null){
- let res=originalAnalyze(source,{...options,skipGuess:true},boundAst);res.simple=simplify(res.simple,res.steps);res.structure=structure(res.simple);const rewrite=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(rewrite){const candidates=rewrite.variants(res.simple),score=a=>(E.format(a).match(/sum\(/g)||[]).length*10000+E.format(a).length;const best=candidates.reduce((a,b)=>score(a.ast)<=score(b.ast)?a:b);if(E.format(best.ast)!==E.format(res.simple)){res.rewrites=best.steps;res.steps.push(...best.steps.map(s=>s.before+' → '+s.after+' （'+s.reason+'）'));res.simple=simplify(best.ast,res.steps);res.structure=structure(res.simple);}}let orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree)));const maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96)),deadline=Date.now()+60000,fitOptions={deadline};let attempts=0,train=res.seq.length-8;
+ let res=originalAnalyze(source,{...options,skipGuess:true},boundAst);res.simple=simplify(res.simple,res.steps);res.structure=structure(res.simple);const rewrite=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(rewrite){const candidates=rewrite.variants(res.simple),score=a=>(E.format(a).match(/sum\(/g)||[]).length*10000+E.format(a).length;const best=candidates.reduce((a,b)=>score(a.ast)<=score(b.ast)?a:b);if(E.format(best.ast)!==E.format(res.simple)){res.rewrites=best.steps;res.steps.push(...best.steps.map(s=>s.before+' → '+s.after+' （'+s.reason+'）'));res.simple=simplify(best.ast,res.steps);res.structure=structure(res.simple);}}let orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree)));const maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96)),deadline=Date.now()+60000,fitOptions={deadline,trainOnly:true};let attempts=0,train=res.seq.length-8;
  // A proven C-finite upper bound takes priority over the generic search cap when samples suffice.
  if(!options.exactSearch&&res.structure.type==='C-finite'&&res.structure.order<=16)orderCap=Math.max(orderCap,res.structure.order);
- if(options.exactSearch&&(orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数では未知係数が '+((orderCap+1)*(degreeCap+1))+' 個必要です。未知係数の上限を増やしてください');let g=null,bm=null;if(options.exactSearch){attempts++;g=fit(res.seq,res.start,orderCap,degreeCap,fitOptions);}let known=leaf(res.simple),knownFPS=res.structure.type==='母関数';if(!g&&known){g={order:known.p.length-1,degree:Math.max(...known.p.map(p=>p.length-1)),p:known.p.map(p=>p.map(q)),train,holdout:8,method:'既知の漸化式'};if(g.order>orderCap||g.degree>degreeCap)g=null}try{if(!g&&!knownFPS){bm=berlekampMassey(res.seq.slice(0,train));if(bm.order>0&&bm.order<=orderCap&&train>=2*bm.order+2){g=fit(res.seq,res.start,bm.order,0,fitOptions);if(g)g.method='Berlekamp–Masseyで階数候補 → '+g.method}}}catch{}
+ if(options.exactSearch&&(orderCap+1)*(degreeCap+1)>maxUnknowns)throw Error('指定した階数・次数では未知係数が '+((orderCap+1)*(degreeCap+1))+' 個必要です。未知係数の上限を増やしてください');let g=null,bm=null,knownTemplate=false;if(options.exactSearch){attempts++;g=fit(res.seq,res.start,orderCap,degreeCap,fitOptions);}let known=leaf(res.simple),knownFPS=res.structure.type==='母関数';if(!g&&known){g={order:known.p.length-1,degree:Math.max(...known.p.map(p=>p.length-1)),p:known.p.map(p=>p.map(q)),train,holdout:8,method:'既知の漸化式'};if(g.order>orderCap||g.degree>degreeCap)g=null;else knownTemplate=true}try{if(!g&&!knownFPS){bm=berlekampMassey(res.seq.slice(0,train));if(bm.order>0&&bm.order<=orderCap&&train>=2*bm.order+2){g=fit(res.seq,res.start,bm.order,0,fitOptions);if(g)g.method='Berlekamp–Masseyで階数候補 → '+g.method}}}catch{}
  if(!g&&res.g&&res.g.order<=orderCap&&res.g.degree<=degreeCap)g=res.g;
  if(!g&&!knownFPS&&!options.exactSearch){outer:for(let cost=4;cost<=Math.min(maxUnknowns,train-3);cost++)for(let d=1;d<=degreeCap;d++)for(let r=1;r<=Math.min(orderCap,res.structure.order||orderCap);r++){if((r+1)*(d+1)!==cost||train-r<cost+2)continue;if(++attempts>maxAttempts||Date.now()>deadline)break outer;g=fit(res.seq,res.start,r,d,fitOptions);if(g)break outer}}
- if(g){g.proven=certify(res.simple,g);if(!g.proven&&g.degree===0&&res.structure.type==='C-finite'&&res.seq.length-g.order>=res.structure.order){g.proven=true;g.certificate='既知の定数係数漸化式の階数上界と、十分な連続初期値の厳密一致'}else if(g.proven)g.certificate='既知の漸化式をシフト・加算・項別乗算し、有理関数の恒等式として検証';}
- res.g=g;res.differential=differentialEquation(g,res.seq,res.start);if(!res.gf&&res.start===0&&!g)res.gf=E.algebraicGF(res.seq.slice(0,128));res.search={maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,exactSearch:!!options.exactSearch,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+10,bmOrder:bm&&bm.order,holdout:8,train};res.fast=planFor(res);
+ // Select one empirical recurrence using only training values, then require
+ // every holdout term to be determined by it. A singular 0=0 relation
+ // cannot validate a held-out term, and failure cannot promote another fit.
+ const certified=!!g&&certify(res.simple,g);
+ const recurrenceRejected=g&&!knownTemplate&&!certified?recurrenceFailure(g,res.seq,res.start,train-g.order,true):null;
+ if(recurrenceRejected)g=null;
+ if(g){g.proven=certified;if(!g.proven&&g.degree===0&&res.structure.type==='C-finite'&&res.seq.length-g.order>=res.structure.order){g.proven=true;g.certificate='既知の定数係数漸化式の階数上界と、十分な連続初期値の厳密一致'}else if(g.proven)g.certificate='既知の漸化式をシフト・加算・項別乗算し、有理関数の恒等式として検証';}
+ res.g=g;res.differential=differentialEquation(g,res.seq,res.start);
+ res.recurrenceNotice=recurrenceRejected==='holdout-singular'?'推定点から選んだ漸化式は、検算点の値を一意に決められませんでした。別の漸化式は再試行していません。':
+  recurrenceRejected==='holdout-mismatch'?'推定点から選んだ漸化式は独立検算に一致しませんでした。別の漸化式は再試行していません。':'';
+ if(!res.gf&&res.start===0&&!g&&!recurrenceRejected)res.gf=E.algebraicGF(res.seq.slice(0,128));res.search={maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,exactSearch:!!options.exactSearch,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+10,bmOrder:bm&&bm.order,holdout:8,train,recurrenceReason:recurrenceRejected||(g?(knownTemplate?'known':certified?'symbolic':'holdout-match'):'no-fit')};res.fast=planFor(res);
  if(res.fast&&res.fast.kind==='rational'&&res.fast.start===0)res.gf={kind:'通常母関数'+(res.fast.proven?'':'（推測）'),formula:'('+E.polyText(res.fast.P,'x')+') / ('+E.polyText(res.fast.Q,'x')+')',proven:res.fast.proven};
  if(res.fast){res.fast.nthComplexity=complexity(res.fast,'nth');res.fast.prefixComplexity=complexity(res.fast,'prefix');res.fast.modulus=Number(MOD)}
  return res;

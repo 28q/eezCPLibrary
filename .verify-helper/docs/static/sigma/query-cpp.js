@@ -224,19 +224,31 @@ long long sigma_checked_affine(__int128 x) {
 }
 mint sigma_signed_affine_floor_sum(long long lo,long long hi,long long a,long long b,long long m,bool ceil_mode) {
  if(!m)throw runtime_error("floor-sum denominator must be nonzero");
- using Wide=__int128;
+ using Wide=__int128;using UWide=unsigned __int128;
  const int sign=ceil_mode?-1:1;
  if(m<0){m=-m;a=-a;b=-b;}
- Wide A=Wide(a)*sign,B=Wide(b)*sign+A*lo,M=m,N=Wide(hi)-lo+1,ans=0;
+ a*=sign;b*=sign;
+ const Wide shifted=Wide(a)*lo+b;
+ long long qa=a/m,ar=a%m,br;Wide qb;
+ if(ar<0){ar+=m;--qa;}
+ if(shifted>=LLONG_MIN && shifted<=LLONG_MAX){
+  const long long shifted64=(long long)shifted;qb=shifted64/m;br=shifted64%m;
+ }else{qb=shifted/m;br=(long long)(shifted%m);}
+ if(br<0){br+=m;--qb;}
+ u64 A=ar,B=br,M=m,N=hi-lo+1;
+ Wide ans=Wide(N)*(N-1)/2*qa+Wide(N)*qb;
+ // Remainders and Euclidean quotients fit 64 bits. Keep the product
+ // exact, using a native division when it fits and a wide division otherwise.
  for(;;) {
-  Wide ar=A%M,br=B%M;
-  if(ar<0)ar+=M;
-  if(br<0)br+=M;
-  ans+=N*(N-1)/2*((A-ar)/M)+N*((B-br)/M);
-  const Wide top=ar*N+br;
-  if(top<M)return mint((long long)((sign*ans)%MOD));
-  N=top/M;B=top%M;A=M;M=ar;
+  const UWide top=UWide(A)*N+B;
+  if(top<M)break;
+  if(top<=~u64(0)){const u64 small=(u64)top;N=small/M;B=small%M;}
+  else{N=(u64)(top/M);B=(u64)(top%M);}
+  swap(A,M);
+  const u64 qa=A/M,qb=B/M;A%=M;B%=M;
+  ans+=Wide(N)*(N-1)/2*qa+Wide(N)*qb;
  }
+ return mint((long long)((sign*ans)%MOD));
 }
 `;
   body='for(auto q:qs){'+bindings+
