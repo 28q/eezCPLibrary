@@ -92,7 +92,7 @@ try{
    checks+=group.length;
   }
   const source=path.join(tmp,'products'+i+'.cpp'),exe=path.join(tmp,'products'+i);
-  const code=C.generate(analysis,'auto');assert.match(code,/gp_choose/);
+  const code=C.generate(analysis,'auto');assert.match(code,/falling\s*=\s*narrow/);
   fs.writeFileSync(source,code);
   cp.execFileSync(process.env.CXX||'g++',['-std=c++17','-O2','-fsanitize=undefined','-fno-sanitize-recover=all',source,'-o',exe]);
   const actual=cp.execFileSync(exe,{input:all.length+'\n'+all.map(r=>r.join(' ')).join('\n')+'\n',encoding:'utf8',timeout:9000}).trim().split('\n');
