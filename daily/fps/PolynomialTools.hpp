@@ -8,37 +8,93 @@ using ntt998::usize;
 
 struct PolynomialBezout { Series gcd,x,y; };
 
-// Classical extended Euclid. Use direct cancellation for short quotients.
-inline PolynomialBezout extgcd(Series a,Series b) {
+namespace euclid_detail {
+struct Matrix {
+    Series a{1},b{},c{},d{1};
+
+    // Left multiplication by the Euclidean step [0 1; 1 -q].
+    void step(const Series& q) {
+        a-=q*c;
+        b-=q*d;
+        a.trim();
+        b.trim();
+        a.swap(c);
+        b.swap(d);
+    }
+    void apply(Series& f,Series& g) const {
+        auto u=a*f+b*g,v=c*f+d*g;
+        u.trim();
+        v.trim();
+        f=std::move(u);
+        g=std::move(v);
+    }
+    Matrix operator*(const Matrix& r) const {
+        Matrix m{a*r.a+b*r.c,a*r.b+b*r.d,c*r.a+d*r.c,c*r.b+d*r.d};
+        m.a.trim();
+        m.b.trim();
+        m.c.trim();
+        m.d.trim();
+        return m;
+    }
+};
+
+// Preconditions: deg f > deg g. Stop at the first pair with deg g < k,
+// where k=ceil(deg(f_initial)/2). Only high coefficients determine the
+// early quotients, so recurse on truncated polynomials and lift the matrix.
+inline Matrix half(Series f,Series g) {
+    const usize k=f.size()/2;
+    if (g.size()<=k) return {};
+    if (f.size()<=64) {
+        Matrix m;
+        while (g.size()>k) {
+            auto [q,r]=f.divmod(g);
+            m.step(q);
+            f=std::move(g);
+            g=std::move(r);
+        }
+        return m;
+    }
+    auto m=half(f>>k,g>>k);
+    m.apply(f,g);
+    if (g.size()<=k) return m;
+    auto [q,r]=f.divmod(g);
+    m.step(q);
+    if (r.size()<=k) return m;
+    // The shifted degree of g is twice the remaining degree drop.
+    const usize shift=2*k-(g.size()-1);
+    return half(g>>shift,r>>shift)*m;
+}
+
+template<bool extended>
+PolynomialBezout run(Series a,Series b) {
     a.trim();
     b.trim();
-    Series x{1},y{},u{},v{1};
+    Matrix m;
     while (!b.empty()) {
-        Series q;
-        if (a.size()>=b.size()) {
-            q.resize(a.size()-b.size()+1);
-            const mint inv=b.back().inv();
-            while (a.size()>=b.size()) {
-                const usize d=a.size()-b.size();
-                q[d]=a.back()*inv;
-                for (usize i=0; i<b.size(); ++i) a[d+i]-=q[d]*b[i];
-                a.trim();
-            }
+        if (a.size()>64 && a.size()>b.size() && b.size()>a.size()/2) {
+            auto h=half(a,b);
+            h.apply(a,b);
+            if constexpr (extended) m=h*m;
+            if (b.empty()) break;
         }
-        a.swap(b);
-        x-=u*q;
-        y-=v*q;
-        x.swap(u);
-        y.swap(v);
+        auto [q,r]=a.divmod(b);
+        if constexpr (extended) m.step(q);
+        a=std::move(b);
+        b=std::move(r);
     }
     if (a.empty()) return {};
     const mint s=a.back().inv();
-    x.trim();
-    y.trim();
-    return {a*s,x*s,y*s};
+    a*=s;
+    if constexpr (extended) return {std::move(a),m.a*s,m.b*s};
+    return {std::move(a),{},{}};
+}
+} // namespace euclid_detail
+
+inline PolynomialBezout extgcd(Series a,Series b) {
+    return euclid_detail::run<true>(std::move(a),std::move(b));
 }
 inline Series gcd(Series a,Series b) {
-    return extgcd(std::move(a),std::move(b)).gcd;
+    return euclid_detail::run<false>(std::move(a),std::move(b)).gcd;
 }
 inline std::optional<Series> inv_mod(Series a,Series m) {
     m.trim();
@@ -48,6 +104,40 @@ inline std::optional<Series> inv_mod(Series a,Series m) {
     if (r.gcd.size()!=1) return std::nullopt;
     return r.x%m;
 }
+struct PolynomialCongruence { Series residue,modulus; };
+
+// All solutions of a*x = b mod m, represented modulo the monic m/gcd(a,m).
+inline std::optional<PolynomialCongruence> solve_congruence(Series a,Series b,Series m) {
+    m.trim();
+    if (m.empty()) throw std::invalid_argument("zero polynomial modulus");
+    const mint scale=m.back().inv();
+    auto [g,u,v]=extgcd(std::move(a),m);
+    auto [rhs,r]=b.divmod(g);
+    if (!r.empty()) return std::nullopt;
+    auto mod=m.divmod(g).first*scale;
+    return PolynomialCongruence{(rhs*u)%mod,std::move(mod)};
+}
+
+inline std::optional<PolynomialCongruence>
+polynomial_crt(std::span<const PolynomialCongruence> equations) {
+    if (equations.empty()) return PolynomialCongruence{{},{1}};
+    if (equations.size()==1) {
+        auto [r,m]=equations[0];
+        m.trim();
+        if (m.empty()) throw std::invalid_argument("zero polynomial modulus");
+        m/=m.back();
+        return PolynomialCongruence{r%m,std::move(m)};
+    }
+    const auto mid=equations.size()/2;
+    auto a=polynomial_crt(equations.first(mid));
+    auto b=polynomial_crt(equations.subspan(mid));
+    if (!a || !b) return std::nullopt;
+    auto t=solve_congruence(a->modulus,b->residue-a->residue,std::move(b->modulus));
+    if (!t) return std::nullopt;
+    // deg(t.residue)<deg(t.modulus), so the result is already reduced.
+    return PolynomialCongruence{a->residue+a->modulus*t->residue,a->modulus*t->modulus};
+}
+
 inline Series pow_mod(Series a,std::uint64_t k,Series m) {
     m.trim();
     if (m.empty()) throw std::invalid_argument("zero polynomial modulus");
