@@ -67,6 +67,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
   const generated=PP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
+ if(p.id==='power-polynomial-product'){
+  const POWP=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
+  const generated=POWP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='nested-affine-clip'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
   const generated=N.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
