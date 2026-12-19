@@ -189,6 +189,9 @@ function generate(result,target='nth'){
  let used=new Set(),definitions=[],serial=0;function need(name){if(used.has(name))return;for(let x of units[name].deps)need(x);used.add(name)}need('mod');
  function series(p){let id='series_'+serial++,body='';
   if(p.kind==='polynomial')body='const Poly p='+poly(p.p)+'; Poly a(N+1);for(int n=0;n<=N;n++)a[n]=eval(p,n);return a;';
+  else if(p.kind==='quasipolynomial'){
+   body='static const Poly rows[]='+matrix(p.branches)+';Poly a(N+1);for(int n=0;n<=N;++n)a[n]=eval(rows[n%'+p.period+'],n);return a;';
+  }
   else if(p.kind==='rational'){
    const {P,Q,taps}=rationalData(p);body=taps.length?sparsePrefix(P,taps):finitePrefix(P);
    if(taps.length>24){
@@ -211,6 +214,7 @@ function generate(result,target='nth'){
  let wrapper='',start=plan.start||0;
  if(target==='nth'){
   if(plan.kind==='polynomial')wrapper='mint coefficient(u64 N){return eval(Poly'+poly(plan.p)+',mint(N%MOD));}';
+  else if(plan.kind==='quasipolynomial')wrapper='mint coefficient(u64 N){static const Poly rows[]='+matrix(plan.branches)+';return eval(rows[N%'+plan.period+'],mint(N%MOD));}';
   else if(plan.kind==='rational'){
    const {P,Q,taps}=rationalData(plan),d=Q.length-1;
    const pre='mint coefficient(u64 n){'+(start?'if(n<'+start+'ULL)throw runtime_error("N is before START");n-='+start+'ULL;':'');
@@ -242,7 +246,7 @@ function generate(result,target='nth'){
  if(plan.kind==='partition')comment+='// Euler pentagonal offsets: small N via O(N sqrt(N)) recurrence; large N via O(M(N)) FPS inversion.\n';
  if(!plan.proven)comment+='// Inferred using '+(result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
  if(plan.kind==='p-recursive')comment+='// Requires START <= N < MOD. Singular denominators beyond embedded seeds throw.\n';
- if(!['rational','polynomial','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
+ if(!['rational','polynomial','quasipolynomial','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
  let main=target==='nth'?'cout<<coefficient(u64(N)).v<<"\\n";':'if(N>=(1LL<<21))throw runtime_error("prefix requires N < 2^21");auto a=coefficients(int(N));for(size_t i=0;i<a.size();i++)cout<<('+start+'+i)<<" "<<a[i].v<<"\\n";';
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }

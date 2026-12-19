@@ -248,7 +248,7 @@ function analyze(text,options={}){
  return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
   samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
   structure:{type:'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
-  search:{train:trainCount,holdout:holdoutCount,maxDegree,maxUnknowns,attempts,rankDegree:largest.degree,reason},
+  search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout,maxDegree,maxUnknowns,attempts,rankDegree:largest.degree,reason},
   sampleNotice:notice};
 }
 
