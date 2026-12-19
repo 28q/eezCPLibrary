@@ -52,6 +52,8 @@ define('choose',`inline Z choose(int n,int k){
 define('fact',`inline Z fact(int n){Z ans=1;for(int i=2;i<=n;i++)ans*=i;return ans;}`);
 builtin('abs',1,'return Q(az(x.a),x.b);');
 builtin('mod',2,'if(x.b!=1||y.b!=1||y.a<=0)throw runtime_error("mod requires integers and a positive modulus");Z r=x.a%y.a;if(r<0)r+=y.a;return Q(r,1);');
+builtin('digit_sum',2,'const int b=ix(y,2,36);Z n=az(x.a);if(x.b!=1||n>Z("1000000000001000000000000"))throw runtime_error("invalid digit argument");long long sum=0;do{sum+=(n%b).convert_to<int>();n/=b;}while(n!=0);return Q(sum);',['ix']);
+builtin('digit_count',3,'const int b=ix(y,2,36),d=ix(s,0,b-1);Z n=az(x.a);if(x.b!=1||n>Z("1000000000001000000000000"))throw runtime_error("invalid digit argument");long long sum=0;do{sum+=(n%b==d);n/=b;}while(n!=0);return Q(sum);',['ix']);
 builtin('floor',1,'return Q(Z(x.a/x.b-(x.a<0&&x.a%x.b!=0?1:0)),1);');
 builtin('ceil',1,'return Q(Z(x.a/x.b+(x.a>0&&x.a%x.b!=0?1:0)),1);');
 builtin('_sigma_stride_last',3,`if(x.b!=1||y.b!=1||s.b!=1||s.a==0||az(s.a)>1000000000000LL)
@@ -140,6 +142,7 @@ define('weighted_binomial_square',`inline Q weighted_binomial_square(const Q& x,
 builtin('franel',1,`int n=ix(x,0,1024);if(n==0)return Q(1);Z before=1,now=2;
 for(long long k=1;k<n;++k){Z next=((7*k*(k+1)+2)*now+8*k*k*before)/((k+1)*(k+1));before=now;now=next;}return Q(now,1);`,['ix']);
 builtin('factorial',1,'return Q(fact(ix(x,0,256)),1);',['ix','fact']);
+builtin('_sigma_factorial_weight_prefix',1,'int n=ix(x,-512,512); if(n<0)return Q(0); return fn_factorial(x)*Q(n+1)-Q(1);',['ix','fn_factorial']);
 builtin('doublefactorial',1,'Z r=1;for(int i=ix(x,-1,256);i>0;i-=2)r*=i;return Q(r,1);',['ix']);
 builtin('lah',2,'int n=ix(x,0,256),k=ix(y,-256,256);if(n==0)return Q(k==0);if(k<=0||k>n)return Q(0);return Q(choose(n-1,k-1)*fact(n)/fact(k),1);',['ix','fact','choose']);
 // Only columns 0..k are needed for a scalar query. Descending updates keep

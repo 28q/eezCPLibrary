@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const O=root.SigmaOptimize||(typeof require!=='undefined'?require('./optimize.js'):null);
+const E=root.SigmaEngine||(typeof require!=='undefined'?require('./engine.js'):null);
 const units={
 mod:{deps:[],code:String.raw`#include <algorithm>
 #include <cmath>
@@ -157,16 +158,29 @@ algebraic:{deps:['inv'],code:String.raw`Poly algebraic_series(const vector<Poly>
 `}
 };
 const lit=x=>String(O.residue(x)),poly=p=>'{'+p.map(lit).join(',')+'}',matrix=p=>'{'+p.map(poly).join(',')+'}';
-// Normalize Q(0)=1 at generation, trimming zeros after reduction. In
-// particular a characteristic-zero recurrence can lose order modulo p.
+// Normalize Q(0)=1 before using the series over the output field.
+// Exact monic normalization may put a denominator divisible by MOD
+// into every literal, even if P/Q is field-ready after rescaling.
 function rationalData(plan){
- const mod=998244353n;
- const q0=O.residue(plan.Q[0]);
- if(!q0)throw Error('有理型母関数の定数項が 998244353 を法として 0 です。');
- let inv=1n,a=q0;
- for(let k=mod-2n;k;k>>=1n,a=a*a%mod)if(k&1n)inv=inv*a%mod;
- const coeffs=xs=>{const v=xs.map(x=>O.residue(x)*inv%mod);while(v.length>1&&!v[v.length-1])v.pop();return v;};
- const P=coeffs(plan.P),Q=coeffs(plan.Q);
+ if(!plan?.P?.length||!plan.Q?.length)throw Error('有理型母関数の係数を確認できません。');
+ const mod=BigInt(O.MOD),q0=E.q(plan.Q[0]);
+ if(q0.zero())throw Error('有理型母関数の分母の定数項が 0 です。');
+ const unit=q0.a%mod!==0n&&q0.b%mod!==0n;
+ let inv=1n;
+ if(unit){
+  // Keep the usual field normalization when Q(0) is already a unit.
+  let a=O.residue(q0);
+  for(let k=mod-2n;k;k>>=1n,a=a*a%mod)if(k&1n)inv=inv*a%mod;
+ }
+ const coeffs=xs=>{
+  const v=xs.map(x=>unit?O.residue(x)*inv%mod:O.residue(E.q(x).div(q0)));
+  while(v.length>1&&!v[v.length-1])v.pop();
+  return v;
+ };
+ let P,Q;
+ try{P=coeffs(plan.P);Q=coeffs(plan.Q);}
+ catch(e){if(unit)throw e;throw Error('有理型母関数を分母の定数項 1 に正規化しても、法 998244353 で係数を表せません。');}
+// A characteristic-zero recurrence may lose order after reduction.
  const taps=[];for(let i=1;i<Q.length;++i)if(Q[i])taps.push([i,mod-Q[i]]);
  return {P,Q,taps};
 }
@@ -215,7 +229,7 @@ function sampleFieldIssue(result){
   case 'sparse-exponential-values':c=[plan.constant,...(plan.terms||[]).map(t=>t.coefficient)];break;
   case 'p-recursive':c=plan.p?.flat();seeds=plan.seeds;break;
   case 'rational-values':c=[...(plan.A||[]),...(plan.B||[])];break;
-  case 'rational':c=[...(plan.P||[]),...(plan.Q||[])];break;
+  case 'rational':try{rationalData(plan);return null;}catch(e){return e.message;}
   case 'stride-recurrence':c=[...(plan.P||[]),...(plan.Q||[])];seeds=plan.seeds;break;
  }
  const mod=BigInt(O.MOD),bad=a=>a?.some(x=>typeof x?.b==='bigint'&&x.b%mod===0n);

@@ -50,6 +50,8 @@
   function dataPreview() {
     if (mode.value !== 'samples' || !globalThis.SigmaData) return;
     const current = el('sample-format').value,info=inspectSampleData(),start=el('sample-start');
+    // Examples and restores can change the format without a selector event.
+    if(imported&&(imported.reviewFormat!==current||imported.reviewStart!==start.value))reviewImport();
     if(info.startInvalid)start.setAttribute('aria-invalid','true');else start.removeAttribute('aria-invalid');
     sampleRowError(info.diagnostic);
     table(el('sigma-data-preview'),info.headers,(info.rows||[]).map(r=>Array.isArray(r)?r:r.values));
@@ -70,6 +72,7 @@
     if(!imported){status.textContent='';return null;}
     const {filename,text}=imported;
     const options={format:el('sample-format').value,start:el('sample-start').value};
+    imported.reviewFormat=options.format;imported.reviewStart=options.start;
     let plan;
     try{plan=SigmaData.planImport(text,filename,options);}
     catch(err){
@@ -121,7 +124,6 @@
   el('sigma-import-cancel').onclick=()=>{
     importJob++;imported=null;reviewImport();el('sigma-import-choose').focus();
   };
-  for(const id of ['sample-format','sample-start'])el(id).addEventListener('input',()=>{if(imported)reviewImport();});
   let queryIssue=null;
   function queryFeedback(issue, showEmpty=false) {
     if(!issue&&!queryIssue)return;

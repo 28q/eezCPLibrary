@@ -56,9 +56,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const Tri=root.SigmaTriGeometric||(typeof require!=='undefined'?require('./sigma-tri-geometric.js'):null);
   const generated=Tri.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
  }
- if(['affine-floor-moments','clipped-half-plane-lattice','rational-strip-lattice','clipped-affine-residue-sum'].includes(p.id)){
+ if(['affine-floor-moments','clipped-half-plane-lattice','rational-strip-lattice','clipped-affine-residue-sum','affine-radix-digit-sum'].includes(p.id)){
   const FM=root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null);
-  const backend=p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:p.id==='rational-strip-lattice'?FM.rationalStrip:p.id==='clipped-affine-residue-sum'?FM.clippedResidue:FM;
+  const backend=p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:p.id==='rational-strip-lattice'?FM.rationalStrip:p.id==='clipped-affine-residue-sum'?FM.clippedResidue:p.id==='affine-radix-digit-sum'?FM.radixDigits:FM;
   const generated=backend.cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='rectangle-difference-kernel'){
@@ -69,9 +69,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
   const generated=PP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
- if(['power-polynomial-product','telescoping-rational-product','reciprocal-affine-progression-sum'].includes(p.id)){
+ if(['power-polynomial-product','telescoping-rational-product','reciprocal-affine-progression-sum','affine-input-power-sum'].includes(p.id)){
   const POWP=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
-  const backend=p.id==='power-polynomial-product'?POWP:p.id==='telescoping-rational-product'?POWP.telescoping:POWP.reciprocal;
+  const backend=p.id==='power-polynomial-product'?POWP:p.id==='telescoping-rational-product'?POWP.telescoping:p.id==='reciprocal-affine-progression-sum'?POWP.reciprocal:POWP.affinePowerSum;
   const generated=backend.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='nested-affine-clip'||p.id==='heterogeneous-box-total'){
@@ -385,15 +385,76 @@ vector<mint> binomial_prefix_queries(vector<PrefixQuery> qs,Comb& comb,long long
   // before checking data bounds: the summand was never evaluated in that case.
   body='vector<pair<int,int>> ranges(qs.size());int upper=0;long long work=0;for(auto q:qs){'+bindings+'long long left=checked_signed('+integer(p.lo)+'),right=checked_signed('+integer(p.hi)+');if(left>right)continue;if(left<0||right>=static_cast<long long>(data.size()))throw runtime_error("array range outside data");ranges[q.id]={int(left),int(right+1)};upper=max(upper,int(right+1));work+=right-left+1;}if(!upper)return answer;';
   const power=(base,p)=>p===0?'mint(1)':p===1?'mint('+base+')':'mint('+base+').pow('+p+')';
-  if(p.moments.some(g=>g.indexPower||g.valuePower))body+='const bool small=work<=upper;Poly prefix;if(!small)prefix.resize(upper+1);';
+  const hasMoments=p.moments.some(g=>g.indexPower||g.valuePower);
+  const coefficient=terms=>terms.map(t=>['mint('+lit(t.coefficient)+')',...Object.entries(t.powers).map(([x,d])=>power(field(x),d))].join('*')).join('+');
+  if(hasMoments)body+='const bool small=work<=upper;';
+  if(p.moments.filter(g=>g.indexPower||g.valuePower).length>=6){
+   const locals=[],seen=new Set(),add=[],sums=[],dot=[];
+   function shared(base,e){
+    const name='moment_'+base+'_'+e;
+    if(!seen.has(name)){
+     const rhs=e===1?(base==='index'?'mint(at)':'mint(cell)'):shared(base,e>>1)+'*'+shared(base,e-(e>>1));
+     seen.add(name);locals.push('const mint '+name+'='+rhs+';');
+    }
+    return name;
+   }
+   for(const [i,{indexPower,valuePower,terms}] of p.moments.entries()){
+    const term=[indexPower?shared('index',indexPower):null,valuePower?shared('data',valuePower):null].filter(Boolean).join('*');
+    const name='acc_'+i;
+    if(term){sums.push('mint '+name+'=0;');add.push(name+'+='+term+';');}
+    dot.push('('+coefficient(terms)+')*'+(term?name:'mint(length)'));
+   }
+   defs+=String.raw`
+struct MomentAccumulator{
+ ${sums.join('\n ')}
+ void append(int at,long long cell){
+  ${locals.join('\n  ')}
+  ${add.join('\n  ')}
+ }
+ mint value(const Query& q,int length)const{
+  ${bindings}
+  return ${dot.join('+')};
+ }
+};
+void moment_direct_scan(const vector<Query>& qs,const vector<pair<int,int>>& ranges,
+                        const vector<long long>& data,vector<mint>& answer){
+ for(const auto& q:qs){
+  const auto [l,r]=ranges[q.id];if(l==r)continue;
+  MomentAccumulator state;
+  for(int k=l;k<r;++k)state.append(k,data[k]);
+  answer[q.id]=state.value(q,r-l);
+ }
+}
+void moment_sparse_scan(const vector<Query>& qs,const vector<pair<int,int>>& ranges,
+                        const vector<long long>& data,vector<mint>& answer){
+ // Sort sparse endpoints instead of materializing a prefix array per
+ // moment. Their number is small enough for even the sorting to be O(upper).
+ struct MomentEndpoint{int at,id;bool right;};
+ vector<MomentEndpoint> events;events.reserve(2*qs.size());
+ for(const auto& q:qs){const auto [l,r]=ranges[q.id];if(l==r)continue;
+  if(l)events.push_back({l,q.id,false});events.push_back({r,q.id,true});
+ }
+ sort(events.begin(),events.end(),[](const MomentEndpoint& a,const MomentEndpoint& b){return a.at<b.at;});
+ MomentAccumulator state;
+ int at=0;
+ for(const auto& event:events){
+  for(;at<event.at;++at)state.append(at,data[at]);
+  const mint value=state.value(qs[event.id],event.at);
+  if(event.right)answer[event.id]+=value;else answer[event.id]-=value;
+ }
+}
+`;
+   body+='if(qs.size()<=size_t(upper)/32){if(!small){moment_sparse_scan(qs,ranges,data,answer);return answer;}if(work>=4096){moment_direct_scan(qs,ranges,data,answer);return answer;}}';
+  }
+  if(hasMoments)body+='Poly prefix;if(!small)prefix.resize(upper+1);';
   for(const {indexPower,valuePower,terms} of p.moments){
-   const coefficient=terms.map(t=>['mint('+lit(t.coefficient)+')',...Object.entries(t.powers).map(([x,d])=>power(field(x),d))].join('*')).join('+');
+   const groupCoefficient=coefficient(terms);
    body+='{';
    if(indexPower||valuePower){
     const moment=[indexPower?power('k',indexPower):null,valuePower?power('data[k]',valuePower):null].filter(Boolean).join('*');
     body+='const auto term=[&](int k){return '+moment+';};if(!small)for(int k=0;k<upper;++k)prefix[k+1]=prefix[k]+term(k);';
    }
-   body+='for(auto q:qs){'+bindings+'auto [l,r]=ranges[q.id];if(l==r)continue;mint coefficient='+coefficient+';if(coefficient.v==0)continue;'+(indexPower||valuePower?'mint value=0;if(small){for(int k=l;k<r;++k)value+=term(k);}else value=prefix[r]-prefix[l];':'mint value=r-l;')+'answer[q.id]+=coefficient*value;}}';
+   body+='for(auto q:qs){'+bindings+'auto [l,r]=ranges[q.id];if(l==r)continue;mint coefficient='+groupCoefficient+';if(coefficient.v==0)continue;'+(indexPower||valuePower?'mint value=0;if(small){for(int k=l;k<r;++k)value+=term(k);}else value=prefix[r]-prefix[l];':'mint value=r-l;')+'answer[q.id]+=coefficient*value;}}';
   }
  }
  if(p.id==='prefix-nd'){

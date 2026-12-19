@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma30';
+const BUILD='20261220-sigma32';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -123,14 +123,13 @@ function insert(example){
  let text;
  try{text=SigmaFunctionSearch.snippet(example,selected,source=>E.parse(source,null));}
  catch(error){field.focus();field.setSelectionRange(start,end);toast(error.message);return;}
- field.setRangeText(text,start,end,'end');
- invalidate();field.focus();
+ SigmaFormulaEdit.insertText(field,text,start,end);
+ field.focus();
  const marker=example.search(/\(n\b/u);
  if(marker>=0){
   const first=start+marker+(hasSelection?2:1);
   field.setSelectionRange(first,first+(hasSelection?selected.length:1));
  }
- preview();
 }
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}
 function revive(x){if(Array.isArray(x))return x.map(revive);if(x&&typeof x==='object'){if(typeof x.a==='bigint'&&typeof x.b==='bigint')return new E.Q(x.a,x.b);for(let k of Object.keys(x))x[k]=revive(x[k])}return x}
@@ -345,8 +344,7 @@ function dictionary(){
    const text=SigmaFunctionSearch.snippet(example,field.value.slice(start,end),source=>E.parse(source,null));
    if($('input-mode').value==='samples')$('sigma-formula-source').click();
    view('calculator');
-   field.setRangeText(text,start,end,'end');
-   field.dispatchEvent(new Event('input',{bubbles:true}));
+   SigmaFormulaEdit.insertText(field,text,start,end);
    field.focus();
   }
  });

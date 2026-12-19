@@ -24,8 +24,14 @@ function columnSeparator(line){
  return ',';
 }
 function split(line){
- if(!line.includes(',')&&!line.includes('"'))return line.trim().split(/\s+/);
- const separator=columnSeparator(line),kind=separator===','?'CSV':'TSV',cells=[];
+ const text=line.trim();
+ if(!text.includes(',')&&!text.includes('"')){
+  // Keep spreadsheet blanks positional; ordinary whitespace still separates numbers.
+  const tsv=line.includes('\t')?line.split('\t').map(cell=>cell.trim()):null;
+  return tsv?.some(cell=>!cell)?tsv:text.split(/\s+/);
+ }
+ const separator=columnSeparator(text),kind=separator===','?'CSV':'TSV',cells=[];
+ if(separator===',')line=text;
  for(let i=0;i<=line.length;){
   if(i===line.length){cells.push('');break;}
   while(i<line.length&&line[i]!==separator&&/\s/.test(line[i]))i++;
@@ -62,8 +68,9 @@ function parse(text,options={}){
  for(const [i,line] of text.split(/\r?\n/).entries()){
   if(!line.trim())continue;
   try{
-   const cells=split(line.trim());
-   if(cells.length!==dimension+1||cells.some(x=>!x.length))throw Error(dimension+'個の座標と値の'+(dimension+1)+'列を入力してください');
+   const cells=split(line),expected=dimension+'個の座標と値の'+(dimension+1)+'列を入力してください';
+   if(cells.some(x=>!x.length))throw Error('空欄があります。'+expected);
+   if(cells.length!==dimension+1)throw Error(expected);
    const input=cells.slice(0,-1), value=cells.at(-1);
    const names=input.map(x=>x.toLowerCase());
    if(first&&input.every(x=>variable.test(x))&&label.test(value)){
