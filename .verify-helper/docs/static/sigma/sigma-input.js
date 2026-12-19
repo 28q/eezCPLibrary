@@ -19,7 +19,8 @@ function inspect(source,{parameters='',variables='',mode='sequence'}={}){
  const ast=E.parse(source,null);
  const freeVariables=E.freeVariables(ast).filter(name=>!Object.hasOwn(params,name));
  const requiresArray=containsArray(ast);
- const suggestedMode=requiresArray||freeVariables.some(name=>name!=='n')?'queries':'sequence';
+ const topLevelCombinatorialQuery=ast.type==='call'&&['bounded_walk','mahonian'].includes(ast.name);
+ const suggestedMode=requiresArray||topLevelCombinatorialQuery||freeVariables.some(name=>name!=='n')?'queries':'sequence';
  let headers=freeVariables.length?freeVariables.slice():['n'],columnError=null;
  if(variables.trim()){
   try{headers=Q.variables(Q.bind(source,params,true),variables);}
@@ -27,7 +28,7 @@ function inspect(source,{parameters='',variables='',mode='sequence'}={}){
  }
  const switchSuggested=mode==='sequence'&&suggestedMode==='queries';
  const warning=switchSuggested
-  ?(requiresArray?'配列を使う式はクエリモードで計算します。':'自由変数 '+freeVariables.join('、')+' はクエリとして値を指定できます。')
+  ?(requiresArray?'配列を使う式はクエリモードで計算します。':topLevelCombinatorialQuery?'この数え上げ関数はクエリモードで計算します。':'自由変数 '+freeVariables.join('、')+' はクエリとして値を指定できます。')
   :null;
  return {ast,freeVariables,headers,mode:suggestedMode,switchSuggested,requiresArray,columnError,warning};
 }

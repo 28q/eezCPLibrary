@@ -199,6 +199,11 @@ function generate(result,target='nth'){
   else if(p.kind==='eventual-periodic'){
    const l=p.seeds.length;body='static const Poly head='+poly(p.seeds)+',tail='+poly(p.tail)+';Poly a(N+1);for(int n=0;n<=N;++n){a[n]=n<'+l+'?head[n]:tail[(n-'+l+')%'+p.period+'];}return a;';
   }
+  else if(p.kind==='sparse-exponential-values'){
+   const k=p.terms.length;
+   const base=poly(p.terms.map(t=>t.base)),coef=poly(p.terms.map(t=>t.coefficient));
+   body='static const mint base[]='+base+',coef[]='+coef+';mint power[]='+poly(p.terms.map(()=>1))+';Poly a(N+1);for(int n=0;n<=N;++n){a[n]='+lit(p.constant)+';for(int j=0;j<'+k+';++j){a[n]+=coef[j]*power[j];power[j]*=base[j];}}return a;';
+  }
   else if(p.kind==='rational-values'){
    // Batch inverse with one exponentiation. Reject any zero denominator
    // in the requested prefix, even if the numerator vanishes modulo MOD.
@@ -228,6 +233,10 @@ function generate(result,target='nth'){
   if(plan.kind==='polynomial')wrapper='mint coefficient(u64 N){return eval(Poly'+poly(plan.p)+',mint(N%MOD));}';
   else if(plan.kind==='quasipolynomial')wrapper='mint coefficient(u64 N){static const Poly rows[]='+matrix(plan.branches)+';return eval(rows[N%'+plan.period+'],mint(N%MOD));}';
   else if(plan.kind==='eventual-periodic')wrapper='mint coefficient(u64 N){if(N<'+start+'ULL)throw runtime_error("N is before START");static const Poly head='+poly(plan.seeds)+',tail='+poly(plan.tail)+';return N<'+plan.begin+'ULL?head[N-'+start+'ULL]:tail[(N-'+plan.begin+'ULL)%'+plan.period+'];}';
+  else if(plan.kind==='sparse-exponential-values'){
+   const k=plan.terms.length,base=poly(plan.terms.map(t=>t.base)),coef=poly(plan.terms.map(t=>t.coefficient));
+   wrapper='mint coefficient(u64 N){'+(start?'if(N<'+start+'ULL)throw runtime_error("N is before START");':'')+'static const mint base[]='+base+',coef[]='+coef+';mint ans='+lit(plan.constant)+';for(int j=0;j<'+k+';++j)ans+=coef[j]*base[j].pow(N-'+start+'ULL);return ans;}';
+  }
   else if(plan.kind==='rational-values')wrapper='mint coefficient(u64 N){'+ratioLiterals(plan)+'mint x(N%MOD);return eval(A,x)/eval(B,x);}';
   else if(plan.kind==='rational'){
    const {P,Q,taps}=rationalData(plan),d=Q.length-1;
@@ -261,7 +270,7 @@ function generate(result,target='nth'){
  if(!plan.proven)comment+='// Inferred using '+(result.search?.train??(result.g?result.g.train:Math.max(0,(result.count||0)-8)))+' training terms; '+heldout+' held-out terms.\n';
  if(plan.kind==='p-recursive')comment+='// Requires START <= N < MOD. Singular denominators beyond embedded seeds throw.\n';
  if(plan.kind==='rational-values')comment+='// Reduced rational function A(n)/B(n), not an ordinary generating function.\n// Requires B(n) != 0 modulo 998244353 at each requested index.\n';
- if(!['rational','rational-values','polynomial','quasipolynomial','eventual-periodic','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
+ if(!['rational','rational-values','polynomial','quasipolynomial','eventual-periodic','sparse-exponential-values','p-recursive'].includes(plan.kind))comment+='// Computes the prefix through N. It is not a logarithmic-time N-th coefficient method.\n';
  let main=target==='nth'?'cout<<coefficient(u64(N)).v<<"\\n";':'if(N>=(1LL<<21))throw runtime_error("prefix requires N < 2^21");auto a=coefficients(int(N));for(size_t i=0;i<a.size();i++)cout<<('+start+'+i)<<" "<<a[i].v<<"\\n";';
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }

@@ -205,8 +205,19 @@ function evaluateCandidate(result,coords){
  const c=result.candidate;
  if(!c||!Array.isArray(coords)||coords.length!==result.variables.length)throw Error('候補と座標の列数を確認してください。');
  if(c.kind==='separable')return factorValue(c,coords);
+ if(c.kind==='low-rank')return c.products.reduce((a,p)=>checked(a.add(factorValue(p,coords))),q(0));
  const env=Object.fromEntries(result.variables.map((v,i)=>[v,q(coords[i])]));
  return E.evaluate(result.simple,0,{steps:0},env);
+}
+function fitFactor(xs,values,maxDegree){
+ const d=Math.min(maxDegree,xs.length-2),D=d+1;
+ if(d<0)return null;
+ const slice=values.map(value=>({value}));
+ const rows=xs.map(x=>Array.from({length:D},(_,j)=>BigInt(x)**BigInt(j)));
+ // The first d+1 distinct abscissae form an invertible Vandermonde matrix.
+ const coeffs=solve(rows,slice,Array.from({length:D},(_,i)=>i),D);
+ while(coeffs.length>1&&coeffs.at(-1).zero())coeffs.pop();
+ return agrees(rows,slice,Array.from({length:xs.length},(_,i)=>i),coeffs)?primitiveFactor(coeffs):null;
 }
 function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
  const pivot=train.map(i=>points[i]).find(pt=>!pt.value.zero());
@@ -215,15 +226,9 @@ function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
  const factors=[],degrees=[];
  let scale=pivot.value,unknowns=1;
  for(let axis=0;axis<trainAxes.length;axis++){
-  const xs=trainAxes[axis],d=Math.min(maxDegree,xs.length-2),offset=pivot.coords.slice(),D=d+1;
-  if(d<0)return null;
-  const slice=xs.map(x=>{offset[axis]=x;return {value:checked(byCoords.get(offset.join(',')).div(pivot.value))};});
-  const rows=xs.map(x=>Array.from({length:D},(_,j)=>BigInt(x)**BigInt(j)));
-  // The first d+1 distinct abscissae form an invertible Vandermonde matrix.
-  const coeffs=solve(rows,slice,Array.from({length:D},(_,i)=>i),D);
-  while(coeffs.length>1&&coeffs.at(-1).zero())coeffs.pop();
-  if(!agrees(rows,slice,Array.from({length:xs.length},(_,i)=>i),coeffs))return null;
-  const v=primitiveFactor(coeffs);
+  const xs=trainAxes[axis],offset=pivot.coords.slice();
+  const slice=xs.map(x=>{offset[axis]=x;return checked(byCoords.get(offset.join(',')).div(pivot.value));});
+  const v=fitFactor(xs,slice,maxDegree);if(!v)return null;
   degrees.push(v.factor.length-1);factors.push(v.factor);
   scale=checked(scale.mul(v.scale));
   unknowns+=v.factor.length;
@@ -232,6 +237,49 @@ function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
  if(degrees.filter(d=>d>0).length<2)return null;
  const candidate={kind:'separable',degree:degrees.reduce((a,b)=>a+b,0),degrees,factors,scale,proven:false};
  return train.every(i=>factorValue(candidate,points[i].coords).eq(points[i].value))?candidate:null;
+}
+// The residual rank decreases by exactly one per nonzero pivot: after
+// subtracting column * row / pivot, the pivot row and column are zero and
+// the remaining rectangle is the Schur complement. Rank <= 3 is certified
+// by an exact zero residual. Row/column order is fixed by the input axes.
+const lowRankCap=3, outputPrime=998244353n;
+function pValuation(x){
+ let a=x.a,b=x.b,v=0;
+ while(a%outputPrime===0n){a/=outputPrime;v++;}
+ while(b%outputPrime===0n){b/=outputPrime;v--;}
+ return v;
+}
+function fitLowRank2(points,train,axes,maxDegree,maxUnknowns){
+ const [xs,ys]=axes;
+ const values=new Map(train.map(i=>[points[i].coords.join(','),points[i].value]));
+ const residual=xs.map(x=>ys.map(y=>values.get(x+','+y))),products=[];
+ let unknowns=0;
+ for(;;){
+  let row=-1,col=-1,best=Infinity;
+  // Minimum p-adic valuation avoids introducing artificial divisions by
+  // MOD into individually representable factors. Ties are lexicographic.
+  for(let i=0;i<xs.length;i++)for(let j=0;j<ys.length;j++)if(!residual[i][j].zero()){
+   const v=pValuation(residual[i][j]);if(v<best){row=i;col=j;best=v;}
+  }
+  if(row<0)break;
+  if(products.length===lowRankCap)return null;
+  const pivot=residual[row][col],left=residual.map(r=>r[col]);
+  const right=residual[row].map(v=>checked(v.div(pivot)));
+  const a=fitFactor(xs,left,maxDegree),b=fitFactor(ys,right,maxDegree);
+  if(!a||!b)return null;
+  unknowns+=a.factor.length+b.factor.length+1;if(unknowns>maxUnknowns)return null;
+  products.push({scale:checked(a.scale.mul(b.scale)),factors:[a.factor,b.factor],degrees:[a.factor.length-1,b.factor.length-1]});
+  for(let i=0;i<xs.length;i++)for(let j=0;j<ys.length;j++)
+   residual[i][j]=checked(residual[i][j].sub(checked(left[i].mul(right[j]))));
+ }
+ if(products.length<2)return null;
+ const rank=products.length,degrees=[0,1].map(axis=>Math.max(...products.map(p=>p.degrees[axis])));
+ // Degree is an upper bound here: the leading terms of different products
+ // can cancel even though the factor representation remains compact.
+ const degree=Math.max(...products.map(p=>p.degrees[0]+p.degrees[1]));
+ const candidate={kind:'low-rank',rank,products,degrees,degree,proven:false};
+ const agreesAt=pt=>products.reduce((a,p)=>checked(a.add(factorValue(p,pt.coords))),q(0)).eq(pt.value);
+ return train.every(i=>agreesAt(points[i]))?{candidate,agreesAt}:null;
 }
 function factorExpr(c,variables){
  const parts=c.factors.flatMap((p,i)=>p.length===1&&p[0].eq(1)?[]:[expr(p.flatMap((coefficient,k)=>coefficient.zero()?[]:[{
@@ -261,33 +309,51 @@ function analyze(text,options={}){
   const check=new Set(holdout);
   train=ordered.filter(i=>!check.has(i));trainCount=train.length;holdoutCount=holdout.length;
  }
+ let lowRankStatus='skipped';
  const scope=sliceMode?'各軸で最大の座標をもつ面をすべて検算専用にします。':
   grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
  function result(candidate,reason,attempts,rankDegree){
-  const factored=candidate?.kind==='separable',terms=candidate?.terms??null;
-  const simple=factored?factorExpr(candidate,variables):terms?expr(terms):null;
+  const factored=candidate?.kind==='separable', lowRank=candidate?.kind==='low-rank',terms=candidate?.terms??null;
+  const simple=factored?factorExpr(candidate,variables):lowRank?
+   candidate.products.map(p=>factorExpr(p,variables)).reduce((a,b)=>bin('+',a,b)):terms?expr(terms):null;
   const notice=factored?'軸ごとの多項式の積が、各軸の未使用の検算面を含む全点に一致しました。未証明の候補です。':
+   lowRank?'ランク '+candidate.rank+' の積の和が、両軸の未使用の検算線を含む全点に一致しました。未証明の候補です。':
    candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
    reason==='holdout-mismatch'?'学習データに一致した候補は独立検算に不一致でした。候補は表示しません。':
    reason==='arithmetic-budget'?'厳密な有理数計算の上限を超えたため、推定を中止しました。':
    '学習点に一致し、係数を一意に決められる候補がありません。独立な座標の追加や次数設定を試してください。';
   return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
    samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms:terms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
-   structure:{type:factored?'変数ごとの積の推定':'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
-   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',maxDegree,maxUnknowns,attempts,rankDegree,reason},
+   structure:{type:factored?'変数ごとの積の推定':lowRank?'低ランクの積の和の推定':'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
+   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',lowRankStatus,maxDegree,maxUnknowns,attempts,rankDegree,reason},
    sampleNotice:notice};
  }
  if(sliceMode){
-  let candidate;
+  let candidate,checkingHoldout=false;
   try{
-   candidate=fitSeparable(points,train,grid.axes.map(xs=>xs.slice(0,-1)),maxDegree,maxUnknowns);
+   const trainingAxes=grid.axes.map(xs=>xs.slice(0,-1));
+   candidate=fitSeparable(points,train,trainingAxes,maxDegree,maxUnknowns);
    if(candidate){
+    checkingHoldout=true;
     if(!holdout.every(i=>factorValue(candidate,points[i].coords).eq(points[i].value)))return result(null,'holdout-mismatch',1,null);
     return result(candidate,'holdout-match',1,null);
    }
+   if(dimension===2){
+    lowRankStatus='arithmetic-budget'; // overwritten after exact work resolves
+    const model=fitLowRank2(points,train,trainingAxes,maxDegree,maxUnknowns);
+    lowRankStatus='no-match';
+    if(model){
+     checkingHoldout=true;
+     lowRankStatus='arithmetic-budget';
+     lowRankStatus=holdout.every(i=>model.agreesAt(points[i]))?'holdout-match':'holdout-mismatch';
+     return result(lowRankStatus==='holdout-match'?model.candidate:null,lowRankStatus,1,null);
+    }
+   }
   }catch(err){
    if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
-   return result(null,'arithmetic-budget',1,null);
+   if(checkingHoldout)return result(null,'arithmetic-budget',1,null);
+   // A training-stage budget failure exposes no holdout values; the dense
+   // representation may still be feasible under the same fixed split.
   }
  }
  const exps=monomials(maxDegree,caps).slice(0,Math.min(trainCount,maxUnknowns));

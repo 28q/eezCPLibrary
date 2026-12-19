@@ -8,6 +8,8 @@ const gcd=(a,b)=>b?gcd(b,a%b):a;
 const mod=(x,m)=>(x%m+m)%m;
 const chooseInverse=Array.from({length:maxDegree+1},(_,i)=>new E.Q(1n,BigInt(i+1)));
 const one=q(1);
+const isClip=a=>a.type==='call'&&Object.hasOwn(E.clipFns,a.name);
+const minmax=a=>isClip(a)?E.clipFns[a.name]:a.name;
 
 function literal(a) {
  if(a.type==='num'&&a.value.b===1n)return a.value.a;
@@ -19,7 +21,7 @@ function bound(a) {
  if(a.type==='var')return true;
  if(a.type==='neg')return bound(a.x);
  if(a.type==='bin')return ['+','-','*'].includes(a.op)&&bound(a.left)&&bound(a.right);
- return a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2&&a.args.every(bound);
+ return a.type==='call'&&['min','max'].includes(minmax(a))&&a.args.length===2&&a.args.every(bound);
 }
 // A strided comprehension reaches ordinal 0..last, where last is
 // computed from the exact half-open range, independently of the summand.
@@ -28,12 +30,19 @@ function strideBound(a){
  const [start,stop,stepNode]=a.args,step=literal(stepNode);
  return step!==null&&abs(step)>1n&&abs(step)<=cap&&bound(start)&&bound(stop)?{start,stop,step}:null;
 }
+function filteredStride(lo,hi){
+ if(lo.type!=='call'||hi.type!=='call'||lo.name!=='_sigma_stride_clip_first'||hi.name!=='_sigma_stride_clip_last'||
+  lo.args.length!==5||hi.args.length!==5||!lo.args.every((x,i)=>E.format(x)===E.format(hi.args[i])))return null;
+ const [start,stop,stepNode,lower,upper]=lo.args,step=literal(stepNode);
+ return step!==null&&abs(step)>1n&&abs(step)<=cap&&[start,stop,lower,upper].every(bound)
+  ?{start,stop,step,filter:{lower,upper}}:null;
+}
 function endpoint(a,env){
  const n=literal(a);if(n!==null)return n;
  const check=x=>{if(abs(x)>cap)throw Error('端点式の途中値と最終値の絶対値は10¹²以下です');return x;};
  if(a.type==='var')return check(BigInt(env[a.name]));
  if(a.type==='neg')return -endpoint(a.x,env);
- if(a.type==='call'){const [l,r]=a.args.map(x=>endpoint(x,env));return (a.name==='min'?l<r:l>r)?l:r;}
+ if(a.type==='call'){const [l,r]=a.args.map(x=>endpoint(x,env));return (minmax(a)==='min'?l<r:l>r)?l:r;}
  const l=endpoint(a.left,env),r=endpoint(a.right,env);
  return check(a.op==='+'?l+r:a.op==='-'?l-r:l*r);
 }
@@ -42,8 +51,8 @@ function endpoint(a,env){
 function match(ast) {
  if(ast.type!=='call'||ast.name!=='sum')return null;
  const [body,index,lo,hi]=ast.args,k=index.name,vars=E.freeVariables(ast);
- const stride=literal(lo)===0n?strideBound(hi):null;
- if(!bound(lo)||(!bound(hi)&&!stride))return null;
+ const stride=filteredStride(lo,hi)||(literal(lo)===0n?strideBound(hi):null),clipped=Boolean(stride?.filter)||isClip(lo)||isClip(hi);
+ if(!stride&&(!bound(lo)||!bound(hi)))return null;
  const domain=[...vars,k],used=new Set(domain),factors=new Map();
  let period=1,serial=0;
  function factor(argument,m,sign){
@@ -78,7 +87,7 @@ function match(ast) {
   const left=normalize(a.left),right=normalize(a.right);
   return left&&right?{...a,left,right}:null;
  }
- const formal=normalize(body);if(!formal||(!factors.size&&!stride))return null;
+ const formal=normalize(body);if(!formal||(!factors.size&&!stride&&!clipped))return null;
  const terms=O.multivariate(formal,[...used]);
  if(!terms||terms.length>64||terms.some(({powers,coefficient})=>coefficient.b%BigInt(O.MOD)===0n||Object.values(powers).reduce((x,y)=>x+y,0)>maxDegree))return null;
  const degree=Math.max(0,...terms.map(({powers})=>Object.hasOwn(powers,k)?powers[k]:0));
@@ -88,11 +97,11 @@ function match(ast) {
   delete exponents[k];coefficients[d].push({powers:exponents,coefficient:t.coefficient});
  }
  const cutoff=period*Math.max(2,(degree+1)**2);
- return {id:'periodic-polynomial-sum',name:stride?'刻み付き範囲の多項式和 → 添字変換・差分':'周期付き多項式の区間和 → 剰余類・差分',
+ return {id:'periodic-polynomial-sum',name:stride?(clipped?'刻み・条件付き範囲の多項式和 → 共通区間・差分':'刻み付き範囲の多項式和 → 添字変換・差分'):clipped?'条件付き範囲の多項式和 → 共通区間・差分':'周期付き多項式の区間和 → 剰余類・差分',
   cost:'係数評価を除き、各クエリ O(min(W(d+1), P(d+1)²))、追加メモリ O(d+1)。Wは項数、dは添字次数、Pは周期。',
-  condition:'固定正の剰余法≤64、合成周期≤64、周期因子は整数アフィン式の剰余または (−1) の整数アフィン乗。多項式総次数≤8、単項式≤64。端点と端点式の途中値の絶対値≤10¹²。空区間は0。'+(stride?'range の刻みは '+stride.step+'、終点は含めない。':''),
-  derivation:(stride?'k = 始点 + '+stride.step+'·t に置き換える。t は 0 から floor((向き付き距離−1)/|刻み|) まで。距離が0以下なら空。\n':'')+'周期 P='+period+' ごとの等差数列に分解。添字を k₀+Pi と置くと周期因子が定数になり、多項式の差分と Σ C(i,j)=C(個数,j+1) で一括加算。項数が '+cutoff+' 以下なら直接加算。',
-  lo,hi,stride,period,degree,cutoff,coefficients,factors:[...factors.values()],proven:true};
+  condition:'固定正の剰余法≤64、合成周期≤64、周期因子は整数アフィン式の剰余または (−1) の整数アフィン乗。多項式総次数≤8、単項式≤64。端点と端点式の途中値の絶対値≤10¹²。空区間は0。'+(stride?'range の刻みは '+stride.step+'、終点は含めない。':'')+(clipped?'range と if の共通部分のみ。両方の端点は整数。':''),
+  derivation:(stride?'k = 始点 + '+stride.step+'·t に置き換える。t は 0 から floor((向き付き距離−1)/|刻み|) まで。距離が0以下なら空。'+(stride.filter?'if の端点も t の下限・上限に直して交差を取る。':'')+'\n':'')+(clipped?'範囲を閉区間に変換し、下限の最大値と上限の最小値を取る。\n':'')+'周期 P='+period+' ごとの等差数列に分解。添字を k₀+Pi と置くと周期因子が定数になり、多項式の差分と Σ C(i,j)=C(個数,j+1) で一括加算。項数が '+cutoff+' 以下なら直接加算。',
+  lo,hi,stride,clipped,period,degree,cutoff,coefficients,factors:[...factors.values()],proven:true};
 }
 function power(base,n){let r=one;for(;n;n>>=1,base=base.mul(base))if(n&1)r=r.mul(base);return r;}
 function evalCoefficients(p,env,k){
@@ -110,8 +119,13 @@ function evalCoefficients(p,env,k){
 }
 function horner(c,k){return c.reduceRight((x,a)=>x.mul(k).add(a),q(0));}
 function evaluate(p,env){
- const lo=endpoint(p.lo,env),hi=p.stride
-  ?E.strideLast(endpoint(p.stride.start,env),endpoint(p.stride.stop,env),p.stride.step):endpoint(p.hi,env);
+ const {stride}=p;
+ let lo,hi;
+ if(stride){
+  const a=endpoint(stride.start,env),b=endpoint(stride.stop,env),s=stride.step;
+  if(stride.filter)[lo,hi]=E.strideClip(a,b,s,endpoint(stride.filter.lower,env),endpoint(stride.filter.upper,env));
+  else{lo=0n;hi=E.strideLast(a,b,s);}
+ }else{lo=endpoint(p.lo,env);hi=endpoint(p.hi,env);}
  const width=hi-lo+1n;
  let answer=q(0);if(width<=0n)return answer;
  if(width<=BigInt(p.cutoff)){
@@ -131,6 +145,15 @@ function evaluate(p,env){
  return answer;
 }
 function cpp(p,{field,integer,lit,bindings}){
+ // match() has already proved these bound operands are integers. No clip
+ // checks are lost by emitting the same checked integer min/max expressions.
+ function plain(a){
+  if(a.type==='neg')return {...a,x:plain(a.x)};
+  if(a.type==='bin')return {...a,left:plain(a.left),right:plain(a.right)};
+  if(a.type==='call')return {...a,name:minmax(a),args:a.args.map(plain)};
+  return a;
+ }
+ const intBound=a=>integer(plain(a));
  const d=p.degree,period=p.period;
  const factors=p.factors.map((f,i)=>({...f,symbol:'sigma_phase_'+i}));
  const lookup=new Map(factors.map(f=>[f.name,f.symbol]));
@@ -146,11 +169,18 @@ function cpp(p,{field,integer,lit,bindings}){
  }).join('\n');
  let body='for(auto q:qs){'+bindings;
  if(p.stride){
-  const {start,stop,step}=p.stride;
-  body+='const long long sigma_start=checked_signed('+integer(start)+'),sigma_stop=checked_signed('+integer(stop)+');\n';
+  const {start,stop,step,filter}=p.stride,mag=abs(step)+'LL';
+  body+='const long long sigma_start=checked_signed('+intBound(start)+'),sigma_stop=checked_signed('+intBound(stop)+');\n';
+  // Every evaluated endpoint fits ±10^12. Directed differences and
+  // positive ceil numerators (difference + |step| - 1) fit signed 64-bit.
+  if(filter)body+='const long long sigma_l=checked_signed('+intBound(filter.lower)+'),sigma_r=checked_signed('+intBound(filter.upper)+');\n';
   body+='const long long sigma_distance='+(step>0n?'sigma_stop-sigma_start':'sigma_start-sigma_stop')+';if(sigma_distance<=0)continue;\n';
-  body+='const long long lo=0,hi=(sigma_distance-1)/'+abs(step)+'LL;\n';
- }else body+='long long lo=checked_signed('+integer(p.lo)+'),hi=checked_signed('+integer(p.hi)+');if(lo>hi)continue;\n';
+  if(filter){
+   const near=step>0n?'sigma_l-sigma_start':'sigma_start-sigma_r',far=step>0n?'sigma_r-sigma_start':'sigma_start-sigma_l';
+   body+='const long long sigma_near='+near+',sigma_far='+far+';if(sigma_l>sigma_r||sigma_far<0)continue;\n';
+   body+='const long long lo=sigma_near<=0?0:(sigma_near+'+mag+'-1)/'+mag+',hi=min((sigma_distance-1)/'+mag+',sigma_far/'+mag+');if(lo>hi)continue;\n';
+  }else body+='const long long lo=0,hi=(sigma_distance-1)/'+mag+';\n';
+ }else body+='long long lo=checked_signed('+intBound(p.lo)+'),hi=checked_signed('+intBound(p.hi)+');if(lo>hi)continue;\n';
  body+='const auto set_coefficients=[&](long long k,mint (&coeff)['+(d+1)+']){'+phase+p.coefficients.map((terms,i)=>'coeff['+i+']='+ (terms.map(monomial).join('+')||'mint(0)')+';').join('')+'};\n';
  body+='mint coeff['+(d+1)+'];mint ans=0;long long width=hi-lo+1;\n';
  body+='if(width<='+p.cutoff+') {for(long long k=lo;k<=hi;++k){set_coefficients(k,coeff);ans+=sigma_periodic_horner(coeff,k);}}else{\n';

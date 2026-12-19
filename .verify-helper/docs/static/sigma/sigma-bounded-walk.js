@@ -5,7 +5,7 @@ const ID='bounded-walk', NAME='bounded_walk', LIMIT=1000000000000n;
 function match(ast,scalar){
  if(ast?.type!=='call'||ast.name!==NAME||ast.args.length!==4||!ast.args.every(scalar))return null;
  return {id:ID,name:'高さ制限付きの ±1 歩道 → DP・特性多項式・反射',proven:true,args:ast.args,
-  cost:'小規模なDPは O(NW)、W は到達し得る高さの幅。高さの種類数 D≤64 では特性多項式の二分累乗 O(D² log(N+2))。反射では二項係数の非零候補を列挙し、小さい N は階乗表を共有。同じ N,H,A の終点は計算を共有。メモリはクエリと使用した表の大きさに比例。',
+  cost:'整列 O(Q log Q)。小規模なDPは O(NW)、W は到達し得る高さの幅。高さの種類数 D≤64 では特性多項式の二分累乗 O(D² log(N+2))。反射では二項係数の非零候補を列挙し、小さい N は階乗表を共有。同じ N,H,A の終点は計算を共有し、反射では同じ終点の結果を再利用。メモリはクエリと使用した表の大きさに比例。',
   condition:'整数 0 ≤ A,B ≤ H ≤ 10¹²、0 ≤ N ≤ 10¹²。高さは両端を含みます。C++ は1呼出し1200万ステップを上限とします。画面は1行70万DPセルまたは9万積項以下、各項と結果4万bitまで。',
   definition:'高さ A から出発し、+1 または −1 を N 回選んで B に到達する列数を求めます。途中の全ての高さは 0..H です。',
   derivation:'帯の隣接行列を T とすると、経路数は T^N の対応成分。幅 D の道グラフでは P_D(x)=xP_(D−1)(x)−P_(D−2)(x) が特性多項式。広い帯では、上下の壁の交互反射で非制限歩道の二項係数を足し引きします。'};
@@ -165,11 +165,11 @@ function cpp(plan,{integer,bindings}){
   'if(A>H||B>H)throw runtime_error("bounded walk: endpoints must be in 0..H");'+
   'if(N<llabs(B-A)||((N+B-A)&1))continue;if(!N||H==1){answer[q.id]=1;continue;}if(!H)continue;'+
   'rows.push_back({N,H,A,B,q.id});}'+
-  'sort(rows.begin(),rows.end(),[](const Work& a,const Work& b){if(a.n!=b.n)return a.n<b.n;if(a.h!=b.h)return a.h<b.h;return a.a<b.a;});'+
+  'sort(rows.begin(),rows.end(),[](const Work& a,const Work& b){if(a.n!=b.n)return a.n<b.n;if(a.h!=b.h)return a.h<b.h;if(a.a!=b.a)return a.a<b.a;return a.b<b.b;});'+
   'long long cached_n=-1,cached_h=-1;Poly cached;'+
   'for(size_t i=0;i<rows.size();){const auto [N,H,A,B,id]=rows[i];size_t end=i;long long total_images=0,estimated=0;'+
   'for(;end<rows.size()&&rows[end].n==N&&rows[end].h==H&&rows[end].a==A;++end){'+
-  'const auto [r,s]=bw_images(N,H,A,rows[end].b);if(r==s)continue;long long d=H+2, images=bw_image_count(N,d,r)+bw_image_count(N,d,s);'+
+  'if(end>i&&rows[end-1].b==rows[end].b)continue;const auto [r,s]=bw_images(N,H,A,rows[end].b);if(r==s)continue;long long d=H+2, images=bw_image_count(N,d,r)+bw_image_count(N,d,s);'+
   'total_images=bw_saturate(__int128(total_images)+images);'+
   'if(estimated>BW_WORK)continue;'+
   'if(images>64)estimated=bw_saturate(__int128(estimated)+128*__int128(images));'+
@@ -184,7 +184,8 @@ function cpp(plan,{integer,bindings}){
   'bw_spend_walk(budget,poly);if(!reuse){cached=bw_path_power(N,(int)(H+1));cached_n=N;cached_h=H;}'+
   'auto value=bw_apply_path_power(cached,(int)A);for(;i<end;++i)answer[rows[i].id]=value[rows[i].b];'+
   '}else{bool use=table<=estimated&&table<=budget;if(use&&N>=(long long)comb.fac.size()){bw_spend_walk(budget,2*N);comb.ensure(N);}'+
-  'for(;i<end;++i)answer[rows[i].id]=bw_reflect_walk(N,H,A,rows[i].b,use,comb,budget);}}';
+  'long long prior=-1;mint value=0;for(;i<end;++i){const long long target=rows[i].b;'+
+  'if(target!=prior){value=bw_reflect_walk(N,H,A,target,use,comb,budget);prior=target;}answer[rows[i].id]=value;}}}';
  return {defs,body};
 }
 const api={ID,NAME,match,evalArgs,evalAt,cpp};root.SigmaBoundedWalk=api;if(typeof module!=='undefined')module.exports=api;

@@ -222,7 +222,53 @@
     const info=SigmaExplain.explain(result,{target,n:q?undefined:el('sigma-result-n')?.valueAsNumber,planId:q?el('query-algorithm').value:undefined});
     el(q?'sigma-query-explain':'sigma-explain').textContent=[info.label,info.selection].filter(Boolean).join(' ／ ');
   }
-  function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);}
+  let sampleExport=null;
+  function renderSampleExport(result){
+    sampleExport=globalThis.SigmaData?.reproduce(result)??null;
+    const panel=el('sigma-repro');panel.hidden=!sampleExport;panel.open=false;
+    el('sigma-repro-text').value='';el('sigma-repro-text').hidden=el('sigma-repro-manual').hidden=true;
+    el('sigma-repro-status').textContent='';
+    if(!sampleExport)return;
+    const axes=sampleExport.columns.slice(0,-1).join(' → ');
+    const output=sampleExport.columns.at(-1);
+    el('sigma-repro-columns').textContent='列: '+axes+' → '+output+'（元の出力）。全'+sampleExport.count+'件。'+
+      (sampleExport.kind==='pairs'?'添字順にコピーします。':'元の座標行の順序でコピーします。')+' 検算用の入力値も含みますが、候補から予測した値は含みません。';
+  }
+  el('sigma-repro-copy').onclick=async()=>{
+    const current=sampleExport;
+    if(!current||el('results').hidden)return;
+    const status=el('sigma-repro-status'),manual=el('sigma-repro-text');
+    try{
+      await navigator.clipboard.writeText(current.text);
+      if(sampleExport!==current||el('results').hidden)return;
+      status.textContent='全'+current.count+'件の入力をコピーしました。';
+    }catch{
+      if(sampleExport!==current||el('results').hidden)return;
+      status.textContent='自動でコピーできませんでした。下のCSVを選択しました。';
+      manual.value=current.text;manual.hidden=el('sigma-repro-manual').hidden=false;
+      manual.focus();manual.select();
+    }
+  };
+  function renderSampleGuide(result){
+    const guide=globalThis.SigmaData?.guideSamples(result);
+    for(const id of ['sigma-sample-guide','sigma-sample-nd-guide']){
+      const host=el(id);host.replaceChildren();
+      host.hidden=!guide||(id==='sigma-sample-nd-guide')!==(result.mode==='samples-nd');
+      if(host.hidden)continue;
+      function item(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
+      const heading=item('h4',guide.title),bounds=item('ul','');
+      for(const axis of guide.coverage)bounds.append(item('li',axis));
+      host.append(heading,bounds,item('p',guide.details));
+      if(guide.notes.length){
+        const notes=item('ul','');for(const text of guide.notes)notes.append(item('li',text));host.append(notes);
+      }
+      if(guide.showChecks){
+        const button=item('button','検算用の点を数値テーブルで確認');
+        button.type='button';button.className='secondary';button.dataset.tab='values';host.append(button);
+      }
+    }
+  }
+  function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);}
   for(const id of ['query-algorithm','query-output','code-mode','function-name']) el(id).addEventListener(id==='function-name'?'input':'change',()=>{if(lastResult){resultCard(lastResult);explain(lastResult);}});
   if(globalThis.SigmaFormulaEdit) SigmaFormulaEdit.mount(el('expression'),el('sigma-template-toolbar'));
   el('expression').addEventListener('sigma-template-change',e=>{
