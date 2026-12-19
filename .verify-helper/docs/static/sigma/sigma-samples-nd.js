@@ -288,9 +288,39 @@ function fitFactor(xs,values,maxDegree){
  while(coeffs.length>1&&coeffs.at(-1).zero())coeffs.pop();
  return agrees(rows,slice,Array.from({length:xs.length},(_,i)=>i),coeffs)?primitiveFactor(coeffs):null;
 }
-function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
- const pivot=train.map(i=>points[i]).find(pt=>!pt.value.zero());
+// A point split can leave holes in the training grid. Index the observed
+// arms of each cross using training coordinates only, then choose one pivot.
+// A nonzero pivot gives the normalized factors by ratios on those arms.
+function trainingCross(points,train,axes,maxDegree){
+ const lineKey=(coords,axis)=>coords.filter((_,i)=>i!==axis).join(',');
+ const lines=axes.map((xs,axis)=>{
+  if(xs.length===1)return null;
+  const map=new Map();
+  for(const i of train){
+   const {coords}=points[i],key=lineKey(coords,axis);
+   if(!map.has(key))map.set(key,[]);
+   map.get(key).push(coords[axis]);
+  }
+  // train is in lexicographic coordinate order, hence each arm is sorted.
+  return map;
+ });
+ let best=null,score=0;
+ for(const i of train){
+  const pt=points[i];
+  const arms=lines.map((map,axis)=>map?map.get(lineKey(pt.coords,axis)):axes[axis]);
+  // Two polynomial coefficients require at least three samples: fitting
+  // keeps one redundant on-axis point even before the independent holdout.
+  if(arms.some((xs,axis)=>lines[axis]&&xs.length<3))continue;
+  const size=arms.reduce((p,xs)=>p*Math.min(xs.length,maxDegree+2),1);
+  if(size>score&&!pt.value.zero()){best={pt,arms};score=size;}
+ }
+ return best;
+}
+function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns,allowCross=false){
+ const cross=allowCross?trainingCross(points,train,trainAxes,maxDegree):null;
+ const pivot=allowCross?cross?.pt:train.map(i=>points[i]).find(pt=>!pt.value.zero());
  if(!pivot)return null;
+ if(cross)trainAxes=cross.arms;
  const byCoords=new Map(train.map(i=>[points[i].coords.join(','),points[i].value]));
  const factors=[],degrees=[];
  let scale=pivot.value,unknowns=1;
@@ -357,7 +387,8 @@ function factorExpr(c,variables){
  const parts=c.factors.flatMap((p,i)=>p.length===1&&p[0].eq(1)?[]:[expr(p.flatMap((coefficient,k)=>coefficient.zero()?[]:[{
   coefficient,powers:k?{[variables[i]]:k}:{},
  }]))]);
- return parts.reduce((a,b)=>a?bin('*',a,b):b,c.scale.eq(1)?null:num(c.scale));
+ // A unit product is still a term in a low-rank sum.
+ return parts.reduce((a,b)=>a?bin('*',a,b):b,c.scale.eq(1)?null:num(c.scale))??num(1);
 }
 function analyze(text,options={}){
  const {variables,dimension,points,grid}=parse(text,options),count=points.length;
@@ -390,7 +421,8 @@ function analyze(text,options={}){
   const factored=candidate?.kind==='separable', lowRank=candidate?.kind==='low-rank',terms=candidate?.terms??null;
   const simple=factored?factorExpr(candidate,variables):lowRank?
    candidate.products.map(p=>factorExpr(p,variables)).reduce((a,b)=>bin('+',a,b)):terms?expr(terms):null;
-  const notice=factored?'軸ごとの多項式の積が、'+(hasFixedAxis?'変化する軸で取った未使用の検算点':'各軸の未使用の検算面')+'を含む全点に一致しました。未証明の候補です。':
+  const separableHoldout=sliceMode?(hasFixedAxis?'変化する軸で取った未使用の検算点':'各軸の未使用の検算面'):'推定に使わなかった独立検算点';
+  const notice=factored?'軸ごとの多項式の積が、'+separableHoldout+'を含む全点に一致しました。未証明の候補です。':
    lowRank?'ランク '+candidate.rank+' の積の和が、両軸の未使用の検算線を含む全点に一致しました。未証明の候補です。':
    candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
    ambiguity?'設定した次数上限の範囲で、推定点に合う次数 '+ambiguity.maxCandidateDegree+' 以下の異なる候補を、入力済みの座標では区別できません。C++ は生成しません。'+
@@ -467,7 +499,15 @@ function analyze(text,options={}){
   const check=new Set(holdout);
   train=ordered.filter(i=>!check.has(i));
  }
- const aliasLimit=!grid.complete?lengths.filter(x=>x.degree<=2&&x.cols>largest.cols).at(-1):null;
+ // The model fit is capped by the training count, but a coordinate-only
+ // ambiguity check can use every supplied coordinate, including holdout.
+ // Only check whole degree spaces with at least as many rows as columns.
+ let aliasExps=null;
+ if(!grid.complete)for(let d=Math.min(maxDegree,2);d>=1;--d){
+  const basis=monomials(d,caps);
+  if(basis.length<=largest.cols)break;
+  if(basis.length<=Math.min(count,maxUnknowns)){aliasExps=basis;break;}
+ }
  let candidate=null,attempts=0,reason='fit-unavailable',checkingHoldout=false;
  try{
   for(const {degree,cols} of lengths){
@@ -477,8 +517,9 @@ function analyze(text,options={}){
    ++attempts;
    const c=solve(rows,points,keys,cols);
    if(!agrees(rows,points,train,c))continue;
-   if(aliasLimit){
-    const alias=coordinateAlias(rows,ordered,exps,grid.axes,largest.cols+1,aliasLimit.cols);
+   if(aliasExps){
+    const aliasRows=aliasExps.length<=exps.length?rows:rowsFor(points,aliasExps,Math.min(maxDegree,2));
+    const alias=coordinateAlias(aliasRows,ordered,aliasExps,grid.axes,largest.cols+1,aliasExps.length);
     if(alias)return result(null,'coordinate-ambiguous',attempts,largest.degree,{...alias,maxCandidateDegree:Math.max(degree,alias.degree)});
    }
    checkingHoldout=true;
@@ -489,6 +530,21 @@ function analyze(text,options={}){
    }]);
    candidate={kind:'polynomial',degree,terms,proven:false};reason='holdout-match';
    break;
+  }
+  // Narrow complete rectangles/fixed-axis planes may not qualify for
+  // slice holdout. Keep their existing point split and try the same
+  // separable family only if no dense candidate fit the training rows.
+  if(reason==='fit-unavailable'&&!sliceMode&&grid.complete&&maxDegree>=1&&
+   varying.length===2&&varying.every(xs=>xs.length>=3)){
+   ++attempts;
+   const separable=fitSeparable(points,train,grid.axes,maxDegree,maxUnknowns,true);
+   if(separable){
+    checkingHoldout=true;
+    if(holdout.every(i=>factorValue(separable,points[i].coords).eq(points[i].value))){
+     candidate=separable;reason='holdout-match';
+    }else reason='holdout-mismatch';
+    checkingHoldout=false;
+   }
   }
  }catch(err){
   if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;

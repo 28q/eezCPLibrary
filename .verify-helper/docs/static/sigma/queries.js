@@ -213,6 +213,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const partialV=VDM?.partial?.match(ast);if(partialV)choices.unshift(partialV);
  const reversedV=VDM?.reverse?.match(ast);if(reversedV)choices.unshift(reversedV);
  const piecewise=PW?.match(ast);if(piecewise)choices.unshift(piecewise);
+ const correlated=PW?.correlatedSelector?.match(ast);if(correlated)choices.unshift(correlated);
  const triangular=Tri?.match(ast);if(triangular)choices.unshift(triangular);
  const floorMoments=FM?.match(ast);if(floorMoments)choices.unshift(floorMoments);
  const residues=FM?.clippedResidue?.match(ast);if(residues)choices.unshift(residues);
@@ -273,6 +274,7 @@ function basePlan(ast){const geo=G&&G.match(ast);let choices=geo?[geo]:[],terms=
  const progression=BP?.match(ast);if(progression)choices.unshift(progression);
  const composition=BC?.match(ast)||BC?.prefix?.match(ast);if(composition)choices.unshift(composition);
  const boundedWalk=BWALK?.match(ast,scalar);if(boundedWalk)choices.unshift(boundedWalk);
+ const stayedWalk=BWALK?.stayed?.match(ast,scalar);if(stayedWalk)choices.unshift(stayedWalk);
  const mahonian=MH?.match(ast,scalar);if(mahonian)choices.unshift(mahonian);
  const binomialRange=BW?.match(ast,scalar);if(binomialRange)choices.push(binomialRange);
  const subset=BW?.subsetChain?.match(ast);if(subset)choices.push(subset);
@@ -322,6 +324,10 @@ function rawPlan(ast,depth=0){
 function plan(ast,depth=0){let choices=rawPlan(ast,depth);if(depth>10||!E.format(ast).includes('sum(')||choices.some(p=>p.id==='polynomial'))return choices;const R=root.SigmaRewrite||(typeof require!=='undefined'?require('./rewrite.js'):null);if(!R)return choices;let serial=0;const variants=R.variants(ast);for(const candidate of variants){if(E.format(candidate.ast)===E.format(ast))continue;for(const child of rawPlan(candidate.ast,depth+1)){const method=p=>p.child&&(p.kind==='project'||p.kind==='rewrite')?method(p.child):p.id;if(choices.some(p=>method(p)===method(child)))continue;if(choices.some(p=>p.kind==='rewrite'&&p.child.id===child.id&&E.format(p.childAst)===E.format(candidate.ast)))continue;const variables=E.freeVariables(candidate.ast);if(!variables.length)variables.push('n');const p={...child,id:'rewrite-'+serial+++'-'+child.id,kind:'rewrite',child,childAst:candidate.ast,coordinates:variables,name:child.name+'（恒等変形後）',derivation:candidate.steps.map(s=>s.reason+'\n'+s.after).join('\n'),rewriteSteps:candidate.steps};if((E.format(candidate.ast).match(/sum\(/g)||[]).length<(E.format(ast).match(/sum\(/g)||[]).length)choices.unshift(p);else choices.push(p);}}return choices;}
 const ExactTree=root.SigmaQueryExactTree||(typeof require!=='undefined'?require('./sigma-query-exact-tree.js'):null);
 function exactQueryTree(choices,data){
+ const correlated=PW?.correlatedSelector,cs=choices.find(p=>p.id===correlated?.ID);
+ if(cs)return env=>correlated.evalAt(cs,env);
+ const stayedWalk=BWALK?.stayed,sw=choices.find(p=>p.id===stayedWalk?.ID);
+ if(sw)return env=>stayedWalk.evalAt(sw,env);
  const selector=RD?.latticeSelector,sl=choices.find(p=>p.id===selector?.ID);
  if(sl)return env=>selector.evalAt(sl,env);
  const powerSum=POWP?.affinePowerSum,aps=choices.find(p=>p.id===powerSum?.ID);
@@ -361,6 +367,7 @@ function exactQueryTree(choices,data){
   'expression-prefix':array,
   'signed-affine-floor-sum':evaluateSignedAffineFloor,
   'piecewise-affine-polynomial':PW?.evaluate,
+  'correlated-two-coordinate-selector':correlated?.evalAt,
   'periodic-polynomial-sum':Periodic?.evaluate,
   'geometric-moments':G?.evaluate,
   'nested-affine-clip':N?.evaluate,
@@ -389,6 +396,7 @@ function exactQueryTree(choices,data){
   'bounded-composition':BC?.evalAt,
   'bounded-composition-prefix':BC?.prefix?.evalAt,
   'bounded-walk':BWALK?.evalAt,
+  'weighted-stay-binomial-walk':stayedWalk?.evalAt,
   'mahonian-inversions':MH?.evalAt,
   'periodic-finite-product':PP?.evaluate
  });

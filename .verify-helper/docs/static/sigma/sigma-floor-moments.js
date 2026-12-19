@@ -421,7 +421,8 @@ function stripMatch(ast){
   cost:'1クエリ O(T + log(Aₗ+1) + log(Aᵤ+1)) 回の整数算術、追加メモリ O(1)。T は係数・端点・上下限の一次式の項数。実行時間は区間幅に依存しない。',
   condition:'左右端は両端を含む。ceil の下限と floor の上限を各1本指定し、それぞれ max / min で整数の水平境界を1本追加できる。分母 Aₗ,Aᵤ は正、各係数・水平境界・左右端は絶対値≤10¹²の整数一次式。L>R は0で上下限を評価しない。C++ は法998244353。',
   definition:'x∈[L,R] に対し、有理一次式の下限と上限に挟まれた整数点 (x,y) の個数を求める。指定があれば水平境界も満たす点に限る。',
-  derivation:'実数として最大の下限と最小の上限がどの式かで最大4区間に分ける。同じ値なら先の式を採用。下限 g(x)≤上限 h(x) の範囲だけ、各列の点数 floor(h(x))+floor(−g(x))+1 を2つの床和に分ける。'};
+  derivation:'実数として最大の下限と最小の上限がどの式かで最大4区間に分ける。同じ値なら先の式を採用。下限 g(x)≤上限 h(x) の範囲だけ、各列の点数 floor(h(x))+floor(−g(x))+1 を2つの床和に分ける。'+
+   (lower.length+upper.length>2?' 生成 C++ では実行可能な列を先に求め、上下の境界を独立に合計する。':'')};
 }
 function stripEval(plan,env){
  const bound=f=>{
@@ -462,6 +463,47 @@ function stripCpp(plan,{field,bindings}){
  const form=f=>'checked_signed('+raw(f)+')';
  const row=x=>'{'+[x.a,x.b,x.c].map(form).join(',')+'}';
  const lines=(name,a)=>name+'['+a.length+']={'+a.map(row).join(',')+'}';
+ if(plan.lower.length>1||plan.upper.length>1){
+  const lower=plan.lower.length===1?'range_sum(negate(lower[0]),l,end)':'envelope(negate(lower[0]),negate(lower[1]))';
+  const upper=plan.upper.length===1?'range_sum(upper[0],l,end)':'envelope(upper[0],upper[1])';
+  const body=String.raw`for(auto q:qs){${bindings}
+ const hp_wide L=${form(plan.ends[0])},R=${form(plan.ends[1])};if(L>R)continue;
+ struct Line {hp_wide a,b,c;};
+ const Line ${lines('lower',plan.lower)},${lines('upper',plan.upper)};
+ for(auto g:lower)if(g.a<=0)throw runtime_error("rational strip requires positive denominators");
+ for(auto h:upper)if(h.a<=0)throw runtime_error("rational strip requires positive denominators");
+ hp_wide l=L,r=R;bool valid=true;
+ // max(lower) <= min(upper) iff every pair has lower <= upper.
+ for(auto g:lower)for(auto h:upper){
+  const hp_wide b=h.b*g.a-g.b*h.a,c=h.c*g.a-g.c*h.a;
+  if(b>0)l=max(l,hp_ceil(-c,b));
+  else if(b<0)r=min(r,hp_floor(c,-b));
+  else if(c<0)valid=false;
+ }
+ if(!valid||l>r)continue;
+ const hp_wide end=r+1;
+ const auto range_sum=[](Line x,hp_wide from,hp_wide to)->hp_wide{
+  if(from>=to)return 0;
+  if(!x.b)return (to-from)*hp_floor(x.c,x.a);
+  return hp_floor_sum(to-from,x.a,x.b,x.b*from+x.c);
+ };
+ const auto negate=[](Line x){return Line{x.a,-x.b,-x.c};};
+ // A two-line minimum switches at most once, independent of the other envelope.
+ const auto envelope=[&](Line x,Line y){
+  const hp_wide b=y.b*x.a-x.b*y.a,c=y.c*x.a-x.c*y.a;
+  if(!b)return range_sum(c>=0?x:y,l,end);
+  // |b*l+c|, |b*r+c| <= 2*10^36+2*10^24. If the winner
+  // changes, the integer switch lies in (l,r] without extra clipping.
+  const bool first=b*l+c>=0,last=b*r+c>=0;
+  if(first==last)return range_sum(first?x:y,l,end);
+  const auto t=b>0?hp_ceil(-c,b):hp_floor(c,-b)+1;
+  return first?range_sum(x,l,t)+range_sum(y,t,end):range_sum(y,l,t)+range_sum(x,t,end);
+ };
+ const hp_wide total=end-l+${lower}+${upper};
+ answer[q.id]=mint(static_cast<long long>(total%MOD));
+}`;
+  return {defs:hpDefs,body};
+ }
  const body=String.raw`for(auto q:qs){${bindings}
  const hp_wide L=${form(plan.ends[0])},R=${form(plan.ends[1])};if(L>R)continue;
  struct Line {hp_wide a,b,c;};

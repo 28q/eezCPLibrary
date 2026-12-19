@@ -31,7 +31,7 @@ for(const [a,b] of [
 }
 for(const [raw,at,pattern] of [
  ['\\max(n)','\\max',/引数は 2 個/],
- ['\\max\\{n,2,3\\}','\\max',/引数は 2 個/],
+ ['\\max(n,2,3)','\\max',/引数は 2 個/],
  ['\\min\\left\\{\\right\\}','\\min',/引数は 2 個/],
  ['\\max','',/囲んで/],
  ['\\min_{k=1}^{n} k','_',/囲んで/],
@@ -50,7 +50,7 @@ for(const [raw,at,pattern] of [
  const pos=at?raw.indexOf(at):raw.length;
  assert.throws(()=>E.parse(raw),e=>e instanceof SyntaxError&&e.position===pos&&pattern.test(e.message),raw);checked++;
 }
-for(const [source,span] of [['\\max\\left\\{n,3\\}','\\}'],['\\max\\{n,3,4\\}','\\max'],['\\max\\{n, ｘ\\}','ｘ']])
+for(const [source,span] of [['\\max\\left\\{n,3\\}','\\}'],['\\max\\{n,2,3,4,5,6,7\\}','7'],['\\max\\{n, ｘ\\}','ｘ']])
  assert.throws(()=>E.parse(source),e=>Diag.locate(source,e).token===span),checked++;
 const big=10n**12n,small=[[3,4,0,15],[6,0,1,5],[0,0,0,3],[26,11,4,27],[2,9,3,2],[93,2,0,117]];
 const rows=[...small,[6,0,1,big]],opts={mode:'queries',variables:'a b l r',queries:rows.map(r=>r.join(' ')).join('\n')};
