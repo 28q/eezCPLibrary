@@ -116,7 +116,7 @@ function sequence(result, options, target) {
   const n = integer(options.n);
   if (target === 'direct' || target === 'recurrence') {
     const direct = target === 'direct', g = result.g;
-    if ((direct && result.mode === 'samples') || (!direct && !g)) return info('unavailable', NO_CODE);
+    if ((direct && result.mode === 'samples') || (!direct && !g)) return info('unavailable', !direct && result.recurrenceNotice || NO_CODE);
     const C = root.SigmaCPP || (typeof require === 'function' ? require('./cpp.js') : null);
     const start = integer(result.start) ?? 0n, max = direct ? 256n : BigInt(C.exactRecurrenceEnd(result));
     const guessed = !direct && (!g.proven || result.mode === 'samples');

@@ -51,10 +51,10 @@ function match(ast, scalar) {
  const poly = O.polynomial(O.substitute(w,index.name,{type:'var',name:'n'}));
  if (!poly || poly.length > DEGREE_LIMIT + 1 || !poly.every(divideMod)) return null;
  return {
-  id:ID, name:'重み付き二項係数の区間和 → 下降階乗・Lucas 分解',
-  cost:'法固定で通算 O(W + DQ)。W は走査と初期係数構築のステップ数、D は重みの次数+1。追加メモリ O(1)（入出力を除く）。',
-  condition:'0 ≤ N ≤ 10¹²、空でない区間は L ≥ 0（R>N の部分は 0）。底 a は固定有理数、重み w(k) は6次以下。法 p で各分母は非零。C++ 1回の呼出しにつき走査・初期係数構築は合計400万ステップまで。',
-  derivation:'(k)ⱼ C(N,k)=(N)ⱼ C(N−j,k−j)。桁で分けた後、各桁の部分和は区間を直接走査するか、短い補集合を全和から引く。',
+  id:ID, name:'重み付き二項係数の区間和 → 行ごとの累積和 / Lucas 分解',
+  cost:'適格なクエリを行・区間で整列 O(Q log Q)。累積和の合計 O(D Σ(U+1))、残りは区間走査・初期係数構築の合計 O(W + DQ)。D は重みの次数+1、U は各行で作る累積和の末尾。追加メモリ O(Q+max U)。',
+  condition:'0 ≤ N ≤ 10¹²、空でない区間は L ≥ 0（R>N の部分は 0）。底 a は固定有理数、重み w(k) は6次以下。法 p で各分母は非零。N<2²¹ の行だけ累積和の候補。C++ 1回の呼出しで、走査・初期係数構築・累積和の推定作業量は合計400万まで。',
+  derivation:'(k)ⱼ C(N,k)=(N)ⱼ C(N−j,k−j)。桁で分けた後、各桁の部分和は区間を直接走査するか、短い補集合を全和から引く。同じ小さい行では隣接する二項項を漸化式で生成する。累積和は共有すると安い範囲まで作り、遠い区間は直接計算する。',
   definition:'行の全和は (1+a)^N。交代和と p−1 行の区間には閉形式を使う。定数底0の場合は k=0 の項だけ。',
   upper, lo, hi, base, coefficients:fallingCoefficients(poly), constant:poly[0], proven:true,
  };
@@ -140,21 +140,99 @@ mint bw_range(long long n,long long l,long long r,mint a,long long& budget) {
 }
 `;
 
+const batchHelpers=String.raw`
+// Exact charge of the existing sparse route when the whole row fits in
+// one MOD digit below 2^21. Power and constant overhead are not charged.
+long long bw_falling_cost(int n,int l,int r,mint a,const mint* coeff,int d){
+ long long work=0;
+ for(int j=0;j<d&&j<=n;++j)if(coeff[j].v){
+  int row=n-j,left=max(0,l-j),right=min(row,r-j);
+  if(left>right||(left==0&&right==row))continue;
+  if(a.v==MOD-1){
+   if(right<row)work+=bw_seed_cost(row-1,right);
+   if(left>0)work+=bw_seed_cost(row-1,left-1);
+  }else{
+   long long inside=1LL+right-left+min(bw_seed_cost(row,left),bw_seed_cost(row,right));
+   long long outside=1LL*left+row-right;
+   work+=min(inside,outside);
+  }
+ }
+ return work;
+}
+mint bw_weighted_sparse(long long n,long long l,long long r,mint a,const mint* coeff,int d,long long& budget){
+ mint answer=0,factor=1;
+ for(int j=0;j<d&&j<=n&&factor.v;++j){
+  if(coeff[j].v)answer+=coeff[j]*factor*bw_range(n-j,l-j,r-j,a,budget);
+  factor*=mint(n-j)*a;
+ }
+ return answer;
+}
+// C(n,k+1)a^(k+1)=C(n,k)a^k*(n-k)a/(k+1); 1 <= k+1 <= 2^21 < MOD.
+Poly bw_weighted_prefix(int n,int hi,mint a,const mint* coeff,int d,Poly& inverse){
+ int old=(int)inverse.size();if(hi>=old)inverse.resize(hi+1);
+ for(int i=old;i<=hi;++i)inverse[i]=-mint(MOD/i)*inverse[MOD%i];
+ Poly prefix(hi+2);mint term=1;
+ for(int k=0;k<=hi;++k){
+  mint weight=coeff[d-1];
+  for(int j=d-1;j>0;--j)weight=weight*mint(k-j+1)+coeff[j-1];
+  prefix[k+1]=prefix[k]+weight*term;
+  if(k<hi)term*=mint(n-k)*a*inverse[k+1];
+ }
+ return prefix;
+}
+`;
+
 function cpp(plan,{integer,lit,bindings}) {
  const terms=plan.coefficients.map(lit),base=lit(plan.base);
- return {
-  defs:helpers,
-  body:'constexpr long long BW_BUDGET='+BUDGET+'LL;long long budget=BW_BUDGET;'+
-   'constexpr int d='+terms.length+';const mint coeff[d]={'+terms.join(',')+'};const mint base('+base+');'+
-   'for(auto q:qs){'+bindings+
-   'long long L=checked_signed('+integer(plan.lo)+'),R=checked_signed('+integer(plan.hi)+');if(L>R)continue;'+
-   'long long N=checked_signed('+integer(plan.upper)+');'+
-   'if(L<0||N<0)throw runtime_error("binomial range requires nonnegative N and L");if(L>N)continue;'+
-   'if(!base.v){if(!L)answer[q.id]=mint('+lit(plan.constant)+');continue;}'+
-   'mint ans=0,factor=1;for(int j=0;j<d&&j<=N&&factor.v;++j){'+
-   'if(coeff[j].v)ans+=coeff[j]*factor*bw_range(N-j,L-j,R-j,base,budget);factor*=mint(N-j)*base;}'+
-   'answer[q.id]=ans;}'
- };
+ while(terms.length>1&&terms.at(-1)==='0')terms.pop();
+ const init='long long L=checked_signed('+integer(plan.lo)+'),R=checked_signed('+integer(plan.hi)+');if(L>R)continue;'+
+  'long long N=checked_signed('+integer(plan.upper)+');';
+ const body='constexpr long long BW_BUDGET='+BUDGET+'LL;long long budget=BW_BUDGET;'+
+  'constexpr int d='+terms.length+';const mint coeff[d]={'+terms.join(',')+'};const mint base('+base+');'+String.raw`
+struct Row {int n,l,r,id;};
+vector<Row> rows; // only small rows are candidates for prefix sharing
+for(auto q:qs){${bindings}${init}
+ if(L<0||N<0)throw runtime_error("binomial range requires nonnegative N and L");
+ if(L>N)continue;
+ if(!base.v){if(!L)answer[q.id]=mint(${lit(plan.constant)});continue;}
+ R=min(R,N);
+ if(qs.size()<4||N>=(1LL<<21)||(L==0&&(R==0||R==N))||(L==N&&R==N)){answer[q.id]=bw_weighted_sparse(N,L,R,base,coeff,d,budget);continue;}
+ rows.push_back({int(N),int(L),int(R),q.id});
+}
+if(rows.empty())return answer;
+auto order=[](const Row& a,const Row& b){
+ if(a.n!=b.n)return a.n<b.n;
+ if(a.r!=b.r)return a.r<b.r;
+ return a.l<b.l;
+};
+if(!is_sorted(rows.begin(),rows.end(),order))sort(rows.begin(),rows.end(),order);
+auto same_interval=[](const Row& a,const Row& b){return a.l==b.l&&a.r==b.r;};
+Poly inverse{0,1};
+for(size_t i=0;i<rows.size();){
+ size_t end=i;int hi=-1;long long sparse=0,saving=0,charge=0;
+ for(;end<rows.size()&&rows[end].n==rows[i].n;++end){
+  if(end>i&&same_interval(rows[end],rows[end-1]))continue;
+  const auto& q=rows[end];
+  sparse=min(1LL<<60,sparse+bw_falling_cost(q.n,q.l,q.r,base,coeff,d));
+  // For a cutoff q.r, preceding distinct intervals need no sparse work.
+  // Charge the weighted prefix, adjacent updates, and any new inverses.
+  const long long dense=(d+3LL)*(q.r+1)+max(0LL,q.r+1LL-(long long)inverse.size());
+  if(dense<=budget&&sparse-dense>saving){hi=q.r;saving=sparse-dense;charge=dense;}
+ }
+ size_t j=i;
+ if(hi>=0){
+  bw_spend(budget,charge);
+  const auto prefix=bw_weighted_prefix(rows[i].n,hi,base,coeff,d,inverse);
+  for(;j<end&&rows[j].r<=hi;++j)answer[rows[j].id]=prefix[rows[j].r+1]-prefix[rows[j].l];
+ }
+ for(;j<end;){
+  const auto& q=rows[j];const mint value=bw_weighted_sparse(q.n,q.l,q.r,base,coeff,d,budget);
+  do{answer[rows[j].id]=value;++j;}while(j<end&&same_interval(q,rows[j]));
+ }
+ i=end;
+}
+`;
+ return {defs:helpers+batchHelpers,body};
 }
 
 // Marked-subset absorption:
