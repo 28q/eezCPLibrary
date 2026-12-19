@@ -124,9 +124,9 @@
     el('sigma-formula-values').hidden = samples;
     el('sigma-run-values').hidden = samples || mode.value !== 'queries';
     if (samples) { dataPreview(); return; }
-    const source = el('expression').value.trim();
+    const source = el('expression').value;
     const summary = el('sigma-vars');
-    if (!source) {
+    if (!source.trim()) {
       summary.textContent = '式を入れると、値を指定する変数が表示されます。';
       queryPreview = null; table(el('sigma-query-preview'),null,null);
       return;

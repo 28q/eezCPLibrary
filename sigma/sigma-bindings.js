@@ -6,7 +6,8 @@ const NAME=/^[a-zA-Z_][\w]*$/;
 const VALUE=/^-?\d+(?:\s*\/\s*\d+)?$/;
 
 function inspect(source,raw){
-  const names=E.freeVariables(E.parse(source,null));
+  const ast=root.SigmaInput?.parsePreview?root.SigmaInput.parsePreview(source):E.parse(source,null);
+  const names=E.freeVariables(ast);
   let bound;
   try{bound=Q.parameters(raw);}
   catch(e){return {error:e.message,names,free:[],fixed:[]};}

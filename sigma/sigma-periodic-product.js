@@ -120,11 +120,11 @@ function match(ast){
  if(period>BigInt(MAX_PERIOD))return null;
  return {
   id:ID,name:'周期付きの区間積 → 1周期の積を二分累乗',
-  cost:'1クエリ O(T + S·min(W,P) + log(1+W/P)) 回の算術演算。T は係数の項数、S は剰余・べき因子の評価量、W は項数、P は周期。作業メモリ O(T+S)。',
+  cost:'1クエリ O(T + S·min(W,P) + log(1+W/P)) 回の算術演算。T は係数の項数、S は剰余・べき因子の評価量、W は項数、P は周期。C++では連続する同一入力の結果を再利用。作業メモリ O(T+S)。',
   condition:'固定剰余法・合成周期≤64。添字は mod(Ak+B,m) または (−1)^(Ak+B) の中だけに現れ、A・B は入力の整数アフィン式。各因子はその値と入力の有理多項式（総次数≤8、展開後64項以下、分母は法998244353で可逆）。端点式の途中値の絶対値≤10¹²。空区間の積は1。'+(stride?'range の終点は含まない。':''),
   derivation:'先頭から1周期だけ各因子を評価する。全周期の積を繰り返し回数だけ累乗し、余った先頭部分の積を掛ける。0を含む周期も逆元を使わず計算する。',
   definition:'W=P·q+r のとき、答えは周期全体の積の q 乗 × 先頭 r 項の積。',
-  lo,hi,stride,period,denominator,groups,factors,proven:true
+  lo,hi,stride,period,denominator,groups,factors,inputs:vars,proven:true
  };
 }
 const pow=(x,d)=>x**BigInt(d);
@@ -197,8 +197,19 @@ function cpp(p,{field,integer,lit,bindings}){
  const periodCode=adaptive?'long long period=1;'+p.factors.map((f,i)=>
   'period=std::lcm(period,'+(f.slopeByCoord.length?f.m+'LL/std::gcd('+f.m+',slope_'+i+')':f.period+'LL')+');').join('\n '):
   'constexpr long long period='+p.period+';';
+ // The generic query wrapper validates and assigns consecutive IDs.
+ // This loop never reorders its queries, so the immediately prior row
+ // can be reused without a hash table, sort or persistent state.
+ const duplicate=Array.isArray(p.inputs)?String.raw`
+ if(q.id){
+  const auto& prev=qs[q.id-1];
+  if(${p.inputs.map(name=>'prev.'+field(name)+'==q.'+field(name)).join('&&')||'true'}){
+   answer[q.id]=answer[q.id-1];continue;
+  }
+ }`:'';
  const body=String.raw`
 for(const auto& q:qs){
+ ${duplicate}
  ${bindings}
  ${bounds}
  ${groups}

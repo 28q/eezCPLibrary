@@ -356,3 +356,11 @@
 .sigma-sample-guide h4, .sigma-sample-guide p { margin: 0 0 .3rem; }
 .sigma-sample-guide ul { margin: .25rem 0 .45rem; padding-inline-start: 1.2rem; }
 .sigma-sample-guide ul li + li { margin-block-start: .15rem; }
+
+@media (pointer: coarse) {
+  #sigma-import-choose, .sigma-import-actions button, .sigma-sample-error button,
+  .sigma-sample-guide button, #sigma-repro-copy, .sample-nd-batch-actions button,
+  #results [role="tab"], #results #download-csv, #results .code-actions button {
+    min-block-size: 44px;
+  }
+}

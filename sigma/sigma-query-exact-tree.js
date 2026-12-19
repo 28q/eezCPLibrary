@@ -6,6 +6,7 @@ const arithmetic={
 };
 function polynomial(terms){
  const rows=terms.map(t=>[t.coefficient,Object.entries(t.powers)]);
+ if(rows.some(([,vars])=>vars.some(([,d])=>!Number.isSafeInteger(d)||d<0)))return null;
  return env=>rows.reduce((sum,[c,vars])=>
   sum.add(vars.reduce((v,[name,d])=>v.mul(BigInt(env[name])**BigInt(d)),c)),E.q(0));
 }
@@ -34,7 +35,7 @@ function build(plan,kernels,depth=0){
 }
 function compile(choices,kernels){
  for(const plan of choices){
-  if(plan.id!=='compose'&&plan.kind!=='project')continue;
+  if(plan.id!=='compose'&&plan.id!=='polynomial'&&plan.kind!=='project')continue;
   const evaluate=build(plan,kernels);
   if(evaluate)return evaluate;
  }
