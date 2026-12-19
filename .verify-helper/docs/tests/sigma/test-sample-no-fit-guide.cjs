@@ -30,5 +30,16 @@ const exp=Array.from({length:18},(_,j)=>2*j).concat([37,39,41,43,45,47]).map(n=>
 const ambiguous=S.analyze(exp);
 assert.equal(ambiguous.search.exponentialReason,'ambiguous');
 guide=D.guideSamples(ambiguous);assert.match(guide.notes.join(''),/推定用の添字は偶数のみ.*奇数/);assert(!guide.showChecks);
+const witness={...ambiguous,search:{...ambiguous.search,disambiguation:{kind:'exponential',n:1,alternatives:[1,9]}}};
+assert.match(D.guideSamples(witness).notes[0],/候補値（未証明）：1 と 9.*2列/);
+assert(!D.guideSamples(witness).notes[0].includes('n = 1')); // summary already shows index
+witness.search.disambiguation.n=0;
+assert(!D.guideSamples(witness).notes.join('').includes('候補値（未証明）')); // observed
+witness.search.disambiguation.n=1000001;
+assert(!D.guideSamples(witness).notes.join('').includes('候補値（未証明）')); // unsupported index
+witness.search.disambiguation.n=48;
+assert.match(D.guideSamples(witness,{format:'values'}).notes[0],/末尾に実際の値を1件/);
+witness.search.disambiguation.alternatives=[1,10n**35n];
+assert.match(D.guideSamples(witness,{format:'values'}).notes[0],/予測値が異なります/); // keep card compact
 assert.equal(D.guideSamples({mode:'sequence',samplePoints:[{n:0}]}),null);
 console.log('PASS exact no-fit guidance: independent mismatch vs unavailable vs budget, coordinate slices, sparse coverage, rank bounds, missing n and verified exponential training ambiguity');

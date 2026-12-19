@@ -144,7 +144,7 @@ function prepare(p,env){
 }
 function reduce(n,d){const g=gcd(n,d);return [n/g,d/g];}
 function exactProduct(a,b,repeat,c,d){
- const error=()=>{throw Error('厳密値が大きすぎます。生成C++では法998244353で計算できます');};
+ const error=()=>{throw Object.assign(new RangeError('厳密値が大きすぎます。生成C++では法998244353で計算できます'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});};
  if(a===0n&&repeat||c===0n)return q(0);
  if(repeat){
   if(repeat*BigInt(bits(a)-1)-BigInt(bits(d))>=40000n||repeat*BigInt(bits(b)-1)-BigInt(bits(c))>=40000n)error();

@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=fs.existsSync(path.join(__dirname,'sigma-input.js'))?__dirname:path.join(__dirname,'../../static/sigma');
+const I=require(path.join(base,'sigma-input.js'));
+function error(text,kind,line,fragment,column,headers=['m','n']){
+ const preview=I.previewPoints(text,headers),issue=preview.diagnostic;
+ assert.equal(preview.valid,false);
+ assert.equal(preview.normalized,null);
+ assert.equal(issue.kind,kind);
+ assert.equal(issue.line,line);
+ assert.equal(issue.column,column);
+ assert.equal(text.slice(issue.start,issue.end),fragment);
+ assert.deepEqual(preview.errors[0],{line,message:issue.message});
+ return issue;
+}
+const good='\r\nM,N\r\n2, 5\r\n\r\n3\t1\r\n4 6';
+const preview=I.previewPoints(good,['m','n']);
+assert.equal(preview.valid,true);
+assert.equal(preview.diagnostic,null);
+assert.equal(preview.normalized,'2 5\n3 1\n4 6');
+error('\r\nN,M\r\n2, 5','header',2,'N','m');
+error('m n bad\n2 5','header',1,'bad',null);
+error('m n\n2\r\n','width',2,'','n');
+error('m n\n2 5 8','width',2,'8',null);
+error('m,n\r\n2,5\r\n\r\n3,  foo \r\n4 6','value',4,'foo','n');
+error('M\tN\n2\t  \n3\t1','value',2,'','n');
+error('m,n\n2,    ','value',2,'','n');
+const raw='\n\r\n  2  🧮 \r\n';
+assert.equal(error(raw,'value',3,'🧮','n').end-raw.indexOf('🧮'),2);
+error('2 1000000000001','value',1,'1000000000001','n');
+error('2 -1','value',1,'-1','n');
+error('m n\r\n\r\n  ','empty',2,'',null);
+error('','empty',1,'',null);
+error('m n\n'+'1 2\n'.repeat(128)+'3 4\n','count',130,'3 4',null);
+console.log('sigma query diagnostics: named headers, blank separators, extra/missing cells, raw UTF-16 offsets and unchanged limits');

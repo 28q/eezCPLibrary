@@ -72,6 +72,10 @@ for(const name of ['first','last']){
  define(key,'inline Q '+key+'(const Q& x,const Q& y,const Q& s,const Q& l,const Q& r){return stride_clip_bound(x,y,s,l,r,'+(name==='first')+');}',['stride_clip_bound']);
  catalog.set(id,{name:key,arity:5});
 }
+for(const name of ['first','last'])builtin('_sigma_residue_'+name,3,`if(x.b!=1||y.b!=1||s.b!=1||y.a<1||y.a>64||s.a<0||s.a>=y.a)
+ throw runtime_error("integer residue bounds require 1 <= M <= 64 and 0 <= R < M");
+ Z delta=x.a-s.a, t=delta/y.a, rem=delta%y.a;
+ return Q(Z(t`+(name==='first'?'+(rem>0?1:0)':'-(rem<0?1:0)')+`),1);`);
 for(const name of ['min','max']){
  builtin(name,2,'return x.a*y.b'+(name==='min'?'<':'>')+'y.a*x.b?x:y;');
  builtin('_sigma_clip_'+name,2,'if(x.b!=1||y.b!=1)throw runtime_error("range and filter endpoints must be integers");return x.a'+(name==='min'?'<':'>')+'y.a?x:y;');

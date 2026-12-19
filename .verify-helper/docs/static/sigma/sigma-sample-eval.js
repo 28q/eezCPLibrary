@@ -160,6 +160,73 @@ function mount(panel,result,download){
  details.append(message,table);
  panel.append(heading,line,note,details);evaluateSingle();
 }
-root.SigmaSampleEval={parse,evaluator,csv,mount,hasCandidate};
+function scalarEvaluator(result){
+ const S=root.SigmaSamples||(typeof require==='function'?require('./samples.js'):null);
+ if(!S?.candidateEvaluator)return null;
+ const exact=S.candidateEvaluator(result,'exact');
+ let field=null,fieldError=null;
+ function call(fn,n){
+  try{return {value:String(fn(n))};}catch(error){return {code:error.code,message:error.message};}
+ }
+ return n=>{
+  const rational=call(exact,n);
+  // A rejected index does not need field work (or modular coefficient prep).
+  if(['invalid-index','index-out-of-range'].includes(rational.code))return {error:rational};
+  if(!field&&!fieldError){
+   try{field=S.candidateEvaluator(result,'modular');}
+   catch(error){fieldError={code:error.code,message:error.message};}
+  }
+  const index=BigInt(n),known=result.samplePoints.some(p=>BigInt(p.n)===index);
+  const within=index>=BigInt(result.samplePoints[0].n)&&index<=BigInt(result.samplePoints.at(-1).n);
+  return {scope:known?'observed':within?'unobserved':'extrapolation',exact:rational,field:fieldError??call(field,n)};
+ };
+}
+const scalarErrors={
+ 'unsupported-model':'この候補の種類は1点評価の対象外です。',
+ 'exact-pole':'分母が0のため、厳密値は定義されません。',
+ 'field-pole':'法の上で分母が0になるため、値は定義されません。',
+ 'field-zero-denominator':'分母の多項式がこの法では常に0です。',
+ 'field-coefficients':'係数の分母をこの法で逆元にできないため、生成C++と同じ法の計算はできません。',
+ 'invalid-index':'添字には整数を入力してください。',
+ 'index-out-of-range':'この候補の開始添字以降、符号付き64 bitの範囲で指定してください。'
+};
+function detailError(error){return scalarErrors[error.code]||error.message||'この点の値は計算できません。';}
+function mountScalar(panel,result){
+ panel.replaceChildren();panel.hidden=result.mode!=='samples'||!result.fast;
+ if(panel.hidden)return; // The existing result notice describes absent or ambiguous candidates.
+ function node(tag,text=''){const el=document.createElement(tag);el.textContent=text;return el;}
+ let run;
+ try{run=scalarEvaluator(result);}catch(error){panel.append(node('p',detailError(error)));return;}
+ if(!run){panel.hidden=true;return;}
+ const details=node('details'),summary=node('summary','指定した n の候補値を確認');
+ const help=node('p','入力にない添字の値は未証明です。法の値には、生成C++と同じ計算を使います。');
+ help.id='sigma-sample-scalar-help';
+ const form=node('form'),label=node('label','添字 n'),input=node('input'),button=node('button','候補値を計算');
+ form.className='sigma-sample-scalar-form';label.htmlFor=input.id='sigma-sample-scalar-n';
+ input.type='text';input.inputMode='numeric';input.placeholder=String(result.samplePoints[0].n);
+ input.setAttribute('aria-describedby',help.id);
+ button.className='primary small';button.type='submit';
+ const message=node('div');message.setAttribute('role','status');
+ function clear(){message.replaceChildren();input.removeAttribute('aria-invalid');}
+ input.addEventListener('input',clear);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();clear();
+  let row;
+  try{
+   const n=integer(input.value);row=run(n);
+   if(row.error)throw Error(detailError(row.error));
+  }catch(error){
+   input.setAttribute('aria-invalid','true');message.append(node('p',error.message.replace('座標','添字')));return;
+  }
+  const scope={observed:'入力済みの添字',unobserved:'未入力・入力範囲内',extrapolation:'外挿・入力範囲外'};
+  message.append(node('p',scope[row.scope]+' · 推測に基づく候補値'));
+  const values=node('dl');
+  for(const [name,cell] of [['候補の厳密値',row.exact],['mod 998244353',row.field]])
+   values.append(node('dt',name),node('dd',cell.value??detailError(cell)));
+  message.append(values);
+ });
+ form.append(label,input,button);details.append(summary,help,form,message);panel.append(details);
+}
+root.SigmaSampleEval={parse,evaluator,csv,mount,hasCandidate,scalarEvaluator,mountScalar};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleEval;
 })(typeof globalThis!=='undefined'?globalThis:this);

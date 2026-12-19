@@ -54,10 +54,13 @@ function match(ast){
  const nMinus=bin('-',n,num(1));
  if(!equalPoly(second.args[1],nMinus)||
     !equalPoly(second.args[0],bin('+',bin('-',target,bin('*',width,k)),nMinus)))return null;
+ // A zero-based grid always includes input zero. Free N or F would
+ // therefore make every grid violate the strictly positive dimensions.
  return {id:ID, proven:true, n, width, terms,
+  grid:n.type==='num'&&n.value.a>0n&&width.type==='num'&&width.value.a>0n,
   name:'範囲付き整数列の総和の数え上げ → 包除原理・係数漸化式',
-  cost:'同じ (N,F) を整列 O(Q log Q)。等価な目標和は結果を共有し、包除は異なる目標について項数と二項係数の積の長さに比例。漸化式と F=2 の二項係数の連続計算はまとめて O(U+Q)、追加メモリ O(U+Q)。U は対称性で小さくした最大の目標和。',
-  condition:'長さ N、各要素 0..F−1。1 ≤ N,F ≤ 10¹²、目標和 T は絶対値 10¹² 以下の整数アフィン式。漸化式は U < 2²¹。C++ は1呼出し1200万ステップまで。画面の厳密値は1行あたり9万ステップ・各項と結果4万bitまで。',
+  cost:'同じ (N,F) を整列 O(Q log Q)、整列済みなら O(Q) の確認だけ。等価な目標和は結果を共有し、包除は異なる目標について項数と二項係数の積の長さに比例。漸化式と F=2 の二項係数の連続計算はまとめて O(U+Q)、追加メモリ O(U+Q)。U は対称性で小さくした最大の目標和。',
+  condition:'長さ N、各要素 0..F−1。1 ≤ N,F ≤ 10¹²、目標和 T は絶対値 10¹² 以下の整数アフィン式。0始まりの全表は N,F を正の定数に固定したときだけ。漸化式は U < 2²¹。C++ は1呼出し1200万ステップまで。画面の厳密値は1行あたり9万ステップ・各項と結果4万bitまで。',
   definition:'N 個の 0..F−1 の整数の総和を T にする並べ方の数を求めます。1..F のサイコロは目標値を T−N に移します。範囲外の総和は0。',
   derivation:'(1+x+…+x^(F−1))^N=(1−x^F)^N(1−x)^(-N) の係数を包除で求めます。多点では対数微分を分母で払った係数漸化式を利用します。T と N(F−1)−T の値は等しくなります。'};
 }
@@ -168,7 +171,10 @@ function cpp(plan,{integer,field,bindings}) {
   'T=checked_signed('+target+');if(N<1||F<1)throw runtime_error("bounded composition: N and F must be positive");'+
   '__int128 max_T=__int128(N)*(F-1);if(T<0||T>max_T)continue;if(T>max_T-T)T=(long long)(max_T-T);'+
   'rows.push_back({N,F,T,q.id});}'+
-  'sort(rows.begin(),rows.end(),[](const Case& a,const Case& b){if(a.n!=b.n)return a.n<b.n;if(a.f!=b.f)return a.f<b.f;return a.t<b.t;});'+
+  // Rows are grouped by reflected target. Ordered or identical inputs
+  // should not pay a comparison sort before reusing the result.
+  'const auto row_less=[](const Case& a,const Case& b){if(a.n!=b.n)return a.n<b.n;if(a.f!=b.f)return a.f<b.f;return a.t<b.t;};'+
+  'if(!is_sorted(rows.begin(),rows.end(),row_less))sort(rows.begin(),rows.end(),row_less);'+
   'long long budget=12000000;Poly inverse{0,1};'+
   'for(size_t i=0;i<rows.size();){const auto [N,F,_,id]=rows[i];size_t end=i;long long max_T=0,estimated=0;'+
   'for(;end<rows.size()&&rows[end].n==N&&rows[end].f==F;++end){long long t=rows[end].t;max_T=max(max_T,t);if((end==i||rows[end-1].t!=t)&&estimated<12000000)estimated+=F==2?bc_binomial_cost(N,t):(1+t/F)*min(2048LL,1+min(t,N));}'+

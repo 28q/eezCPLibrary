@@ -27,10 +27,22 @@ function parts(raw){let cut=raw.indexOf('#ifndef SIGMA_NO_MAIN');if(cut<0)cut=ra
 const SOURCE_URL='https://28q.github.io/eezCPLibrary/';
 const reserved=new Set(('alignas alignof and and_eq asm atomic_cancel atomic_commit atomic_noexcept auto bitand bitor bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch synchronized template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq main std sigma_detail Rational Query GridValue EOF NULL SIGMA_NO_MAIN').split(' '));
 function identifier(x){return typeof x==='string'&&/^[a-zA-Z][A-Za-z_0-9]*$/.test(x)&&!x.includes('__')&&!reserved.has(x);}
+// The public function lives at global scope after the standard includes.
+// A C++ identifier can still collide with a typedef or expand as a macro.
+const publicHeaderNames=new Set(('size_t ptrdiff_t max_align_t nullptr_t FILE fpos_t time_t clock_t wint_t mbstate_t sig_atomic_t va_list div_t ldiv_t lldiv_t float_t double_t ssize_t errno stdin stdout stderr assert CHAR_BIT MB_LEN_MAX RAND_MAX EXIT_SUCCESS EXIT_FAILURE BUFSIZ FILENAME_MAX FOPEN_MAX L_tmpnam TMP_MAX SEEK_CUR SEEK_END SEEK_SET INFINITY NAN HUGE_VAL HUGE_VALF HUGE_VALL math_errhandling').split(' '));
+function isHeaderName(name){
+ return publicHeaderNames.has(name)||
+  /^(?:u?int(?:_(?:least|fast))?(?:8|16|32|64)_t|u?intptr_t|u?intmax_t)$/.test(name)||
+  /^(?:U?INT(?:_(?:LEAST|FAST))?(?:8|16|32|64)|U?INT(?:PTR|MAX)|SIZE|PTRDIFF|SIG_ATOMIC|WCHAR|WINT)_(?:C|MIN|MAX|WIDTH)$/.test(name)||
+  /^(?:SCHAR|UCHAR|CHAR|SHRT|USHRT|INT|UINT|LONG|ULONG|LLONG|ULLONG)_(?:MIN|MAX|WIDTH)$/.test(name)||
+  /^(?:(?:FLT|DBL|LDBL|FP)_[A-Z0-9_]+|M_(?:E|LOG2E|LOG10E|LN2|LN10|PI|PI_2|PI_4|1_PI|2_PI|2_SQRTPI|SQRT2|SQRT1_2)(?:f|l)?)$/.test(name);
+}
 function publicName(input){
  if(input==null||typeof input==='string'&&!input.trim())return 'solve';
  if(typeof input!=='string'||!identifier(input.trim())||input.trim().startsWith('eez_sigma_'))throw Error('関数名は予約語を除く半角英数字と _ で指定してください（英字で開始し、__ は不可）。');
- return input.trim();
+ const name=input.trim();
+ if(isHeaderName(name))throw Error('標準ヘッダーと衝突する名前です。別の関数名を指定してください。');
+ return name;
 }
 function fields(names){let used=new Set(names.filter(identifier));return names.map((x,i)=>{if(identifier(x))return x;let f='argument_'+i;while(used.has(f))f+='_';used.add(f);return f;});}
 // Different names produce disjoint helper types; snippets can coexist in one source.

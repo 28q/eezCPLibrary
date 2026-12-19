@@ -58,6 +58,7 @@
       suggest.dataset.format = format;
       suggest.textContent = sampleFormats[format]+'に切り替える';
     }
+    return info;
   }
   let imported=null,importJob=0;
   function reviewImport(){
@@ -117,18 +118,64 @@
     importJob++;imported=null;reviewImport();el('sigma-import-choose').focus();
   };
   for(const id of ['sample-format','sample-start'])el(id).addEventListener('input',()=>{if(imported)reviewImport();});
+  let queryIssue=null;
+  function queryFeedback(issue, showEmpty=false) {
+    if(!issue&&!queryIssue)return;
+    queryIssue=issue;
+    const target=el('query-points'),order=el('query-variables');
+    const visible=!!issue&&(issue.kind!=='empty'||showEmpty||!!target.value.trim());
+    const holder=el('sigma-query-diagnostic'),message=el('sigma-query-diagnostic-message'),jump=el('sigma-query-diagnostic-jump');
+    holder.hidden=!visible;
+    if(visible){
+      const text=issue.line?issue.line+'行目：'+issue.message:issue.message;
+      if(message.textContent!==text)message.textContent=text;
+      jump.textContent=issue.kind==='order'?'列順欄を選択':issue.column?issue.column+' の位置へ移動':issue.start===issue.end?'入力位置へ移動':'該当する位置を選択';
+    }else message.textContent='';
+    if(visible&&issue.kind==='order')order.setAttribute('aria-invalid','true');else order.removeAttribute('aria-invalid');
+    if(visible&&issue.kind!=='order')target.setAttribute('aria-invalid','true');else target.removeAttribute('aria-invalid');
+  }
+  function focusQueryIssue(){
+    if(!queryIssue)return false;
+    const field=el(queryIssue.kind==='order'?'query-variables':'query-points');
+    field.focus();
+    if(queryIssue.kind==='order')field.select();
+    else {
+      field.setSelectionRange(queryIssue.start,queryIssue.end);
+      // Selection alone does not scroll a textarea to off-screen rows in
+      // Chromium. Query text uses one visual line per physical row.
+      const css=getComputedStyle(field),height=parseFloat(css.lineHeight);
+      if(Number.isFinite(height))field.scrollTop=Math.max(0,(queryIssue.line-1)*height-field.clientHeight/2);
+      if(field.scrollWidth>field.clientWidth){
+        const start=field.value.lastIndexOf('\n',queryIssue.start-1)+1;
+        const prefix=field.value.slice(start,queryIssue.start);
+        const context=document.createElement('canvas').getContext('2d');
+        if(context){
+          context.font=css.fontSize+' '+css.fontFamily;
+          const spacing=context.measureText(' ').width*(parseFloat(css.tabSize)||4);
+          let width=0;
+          for(const [i,part] of prefix.split('\t').entries()){
+            if(i&&spacing>0)width=(Math.floor(width/spacing)+1)*spacing;
+            width+=context.measureText(part).width;
+          }
+          field.scrollLeft=Math.max(0,width-field.clientWidth/2);
+        }
+      }
+    }
+    return true;
+  }
+  el('sigma-query-diagnostic-jump').addEventListener('click',focusQueryIssue);
   function redraw({forceMode = false} = {}) {
     const samples = mode.value === 'samples';
     pressed('sigma-formula-source',!samples); pressed('sigma-data-source',samples);
     pressed('sigma-auto',choice==='auto'); pressed('sigma-list',choice==='list');
     el('sigma-formula-values').hidden = samples;
     el('sigma-run-values').hidden = samples || mode.value !== 'queries';
-    if (samples) { dataPreview(); return; }
+    if (samples) return dataPreview();
     const source = el('expression').value;
     const summary = el('sigma-vars');
     if (!source.trim()) {
       summary.textContent = '式を入れると、値を指定する変数が表示されます。';
-      queryPreview = null; table(el('sigma-query-preview'),null,null);
+      queryPreview = null; queryFeedback(null); table(el('sigma-query-preview'),null,null);
       return;
     }
     try {
@@ -142,13 +189,14 @@
         const ordered = SigmaInput.inspect(source,{parameters:el('parameters').value,variables:el('query-variables').value,mode:'queries'});
         const headers = ordered.headers;
         el('query-points').placeholder = headers.length ? '列順: '+headers.join(' · ')+'（1行から）' : '入力値を空白で区切る';
-        queryPreview = ordered.columnError ? {rows:[],errors:[ordered.columnError],valid:false} : SigmaInput.previewPoints(el('query-points').value,headers,{limit:6});
+        queryPreview = ordered.columnError ? {rows:[],errors:[ordered.columnError],diagnostic:{kind:'order',message:ordered.columnError},valid:false} : SigmaInput.previewPoints(el('query-points').value,headers,{limit:6});
+        queryFeedback(queryPreview.diagnostic);
         table(el('sigma-query-preview'),headers,queryPreview.rows.filter(r=>!r.error).map(r=>r.values));
         // Replace the legacy parser status, which does not understand header rows.
         el('query-order').textContent='列順: '+headers.join(' → ')+(ordered.requiresArray?'（配列データが必要）':'')+(ordered.columnError?' ／ '+ordered.columnError:'');
-      } else queryPreview=null;
+      } else { queryPreview=null; queryFeedback(null); }
     } catch(e) {
-      queryPreview=null; table(el('sigma-query-preview'),null,null);
+      queryPreview=null; queryFeedback(null); table(el('sigma-query-preview'),null,null);
       summary.textContent='変数を確定できません。式と固定パラメータを確認してください。';
     }
   }
@@ -177,20 +225,27 @@
     el('error').textContent=message; el('error').hidden=false;
   }
   function beforeRun() {
-    lastResult=null;
+    // Keep the previous verified result available during an unchanged rerun;
+    // the next successful run replaces it and input edits invalidate it.
     const source=el('expression').value.trim();
     if (mode.value!=='samples'&&!source) { error('先に数式を入力してください。'); el('expression').focus(); return false; }
     // Preset buttons set query mode explicitly before invoking run().
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
-    redraw({forceMode:true});
+    const data=redraw({forceMode:true});
     if(mode.value==='samples'){
-      const data=inspectSampleData();
       if(!data.ok){error(data.errors[0]||'先に値のデータを入力してください。');el('sample-data').focus();return false;}
     }
     if(mode.value==='queries'&&queryPreview&&!queryPreview.valid){
-      const first = queryPreview.errors?.[0];
-      error(typeof first==='string'?first:first?.message?first.line+'行目: '+first.message:first?.error||'列順に沿って、入力する値を1行以上指定してください。');
-      el('query-points').focus(); return false;
+      if(queryPreview.diagnostic){
+        invalidate();
+        el('error').hidden=true;
+        queryFeedback(queryPreview.diagnostic,true);
+        focusQueryIssue();
+      }else{
+        error('列順に沿って、入力する値を1行以上指定してください。');
+        el('query-points').focus();
+      }
+      return false;
     }
     return true;
   }
@@ -250,7 +305,7 @@
     }
   };
   function renderSampleGuide(result){
-    const guide=globalThis.SigmaData?.guideSamples(result);
+    const guide=globalThis.SigmaData?.guideSamples(result,{format:el('sample-format').value});
     for(const id of ['sigma-sample-guide','sigma-sample-nd-guide']){
       const host=el(id);host.replaceChildren();
       host.hidden=!guide||(id==='sigma-sample-nd-guide')!==(result.mode==='samples-nd');
@@ -268,7 +323,15 @@
       }
     }
   }
-  function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);}
+  function renderSampleScalar(result){
+    let panel=el('sigma-sample-scalar');
+    if(!panel&&result.mode==='samples'){
+      panel=document.createElement('div');panel.id='sigma-sample-scalar';panel.className='sigma-sample-scalar';
+      el('sample-summary').append(panel);
+    }
+    if(panel)globalThis.SigmaSampleEval?.mountScalar(panel,result);
+  }
+  function renderResult(result){lastResult=result;resultN=null;resultCard(result);explain(result);renderSampleExport(result);renderSampleGuide(result);renderSampleScalar(result);}
   for(const id of ['query-algorithm','query-output','code-mode','function-name']) el(id).addEventListener(id==='function-name'?'input':'change',()=>{if(lastResult){resultCard(lastResult);explain(lastResult);}});
   if(globalThis.SigmaFormulaEdit) SigmaFormulaEdit.mount(el('expression'),el('sigma-template-toolbar'));
   el('expression').addEventListener('sigma-template-change',e=>{

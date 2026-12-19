@@ -137,12 +137,13 @@ function zero(cert,k,env){
  return cert.op==='+'?zero(cert.x,k,env)&&zero(cert.y,k,env):zero(cert.x,k,env)||zero(cert.y,k,env);
 }
 function exactPow(base,e){
+ const budget=()=>Object.assign(new RangeError('厳密値が大きすぎます。生成C++では法998244353で計算できます'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});
  if(!e)return q(1);
  const x=e<0n?base.b:base.a,y=e<0n?base.a:base.b,n=abs(e);
- if(n*BigInt(Math.max(bits(x),bits(y))-1)>=40000n)throw Error('厳密値が大きすぎます。生成C++では法998244353で計算できます');
+ if(n*BigInt(Math.max(bits(x),bits(y))-1)>=40000n)throw budget();
  const pow=v=>abs(v)===1n?(v<0n&&n%2n?-1n:1n):v**n;
  const a=pow(x),b=pow(y);
- if(bits(a)>40000||bits(b)>40000)throw Error('厳密値が大きすぎます。生成C++では法998244353で計算できます');
+ if(bits(a)>40000||bits(b)>40000)throw budget();
  return new E.Q(a,b);
 }
 function evaluate(p,env){
