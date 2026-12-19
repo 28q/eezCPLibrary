@@ -46,10 +46,10 @@ function match(ast) {
   delete powers[k.name]; coeff[d].push({powers,coefficient:t.coefficient});
  }
  return {
-  id:'geometric-moments',name:'多項式×等比数列の区間和 → ブロックの倍化',
-  cost:'底・係数の評価に加え、1クエリ O((d+1)² log(r+2))。追加メモリ O(d+1)（固定の二項係数表を除く）。',
+  id:'geometric-moments',name:degree>=2?'多項式×等比数列の区間和 → 端点評価・ブロック倍化':'多項式×等比数列の区間和 → ブロックの倍化',
+  cost:(degree>=2?'長い区間で a ≠ 0,1（法998244353）なら O(d²+log(r+2))。それ以外は O((d+1)² log(r+2))。':'1クエリ O((d+1)² log(r+2))。')+' 底・係数の評価を除く。追加メモリ O(d+1)（固定の二項係数表を除く）。',
   condition:'Σ[k=l..r] P(k)·a^k。添字次数 d ≤ 12、底 a は添字に依存しない多項式。端点は整数で 0〜10¹²、端点式の途中値の絶対値も10¹²以下。l>r は 0。定数分母は法 998244353 で可逆。',
-  derivation:'M_j(t)=Σ[0≤i<t] i^j·a^i。長さ x と y のブロックを連結する際、右側を (x+i)^j の二項展開と a^x で移動する。区間 [l,r] へも同様に移動するので a−1 による割り算は不要。短い区間は直接和で処理し、底が 0 の場合は最初の項だけを判定する。',
+  derivation:(degree>=2?'生成C++は、長い区間で a ≠ 0,1（法998244353）なら a·G(k+1)−G(k)=P(k) を係数の高い方から解く。差が打ち消し合うため、区間の両端だけを評価する。それ以外は ':'')+'M_j(t)=Σ[0≤i<t] i^j·a^i をブロックの倍化で求める。短い区間は直接加算し、底が 0 の場合は最初の項だけを判定する。',
   proven:true,lo,hi,base,coeff,degree
  };
 }
@@ -114,6 +114,22 @@ function evaluate(p,env){
 function cpp(p,{field,integer,lit,bindings}){
  const polynomial=terms=>terms.map(t=>'mint('+lit(t.coefficient)+')'+Object.entries(t.powers).map(([x,k])=>'*mint('+field(x)+').pow('+k+')').join('')).join('+')||'mint(0)';
  const d=p.degree, table=choose.slice(0,d+1).map(row=>'{'+row.join(',')+'}').join(',');
+ const antidifference=d<2?'':String.raw`
+// Solve a*G(k+1)-G(k)=P(k) from highest to lowest coefficient.
+// Multiply by a^k and telescope; a-1 is invertible on this branch.
+mint geo_shifted_antidifference(long long l,long long r,mint a,mint initial,const mint* p){
+ const mint inv=(a-mint(1)).inv(),left=l,right=r+1;
+ mint scaled[GEO_DEGREE+1],lv=0,rv=0;
+ for(int j=GEO_DEGREE;j>=0;--j){
+  mint coeff=p[j];
+  for(int i=j+1;i<=GEO_DEGREE;++i)coeff-=mint(geo_binomial[i][j])*scaled[i];
+  coeff*=inv;
+  scaled[j]=a*coeff;
+  lv=lv*left+coeff;rv=rv*right+coeff;
+ }
+ return initial*(a.pow(r-l+1)*rv-lv);
+}
+`;
  const defs=String.raw`
 constexpr int GEO_DEGREE = ${d};
 constexpr int geo_binomial[GEO_DEGREE+1][GEO_DEGREE+1] = {${table}};
@@ -135,6 +151,7 @@ GeoBlock geo_append(const GeoBlock& x, const GeoBlock& y) {
  }
  return z;
 }
+${antidifference}
 mint geometric_moments(long long l, long long r, mint a, const mint* p) {
  if(l>r)return 0;
  if(!a.v)return l?mint(0):p[0];
@@ -149,6 +166,7 @@ mint geometric_moments(long long l, long long r, mint a, const mint* p) {
   }
   return value;
  }
+ ${d>=2?'if(width>=128 && a.v!=1)return geo_shifted_antidifference(l,r,a,initial,p);':''}
  // The concatenation formula also works when a == 1 mod MOD.
  GeoBlock x{0,1,{}}, y{1,a,{1}};
  for(;width;width=width/2){

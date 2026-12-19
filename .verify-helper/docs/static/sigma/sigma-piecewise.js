@@ -34,10 +34,11 @@ function lineSyntax(a){
  if(a.type==='neg')return lineSyntax(a.x);
  return a.type==='bin'&&['+','-','*'].includes(a.op)&&lineSyntax(a.left)&&lineSyntax(a.right);
 }
-function match(ast){
+function match(ast,maxVariables=4){
  if(ast.type!=='call'||ast.name!=='sum')return null;
  const [body,index,lo,hi]=ast.args,k=index.name,vars=E.freeVariables(ast);
- if(vars.length>4||vars.includes(k)||[...vars,k].some(x=>Object.hasOwn(Object.prototype,x))||!endpoints(lo)||!endpoints(hi))return null;
+ if(maxVariables===4&&body.type==='call'&&body.name==='sum')return matchColumns(ast);
+ if(vars.length>maxVariables||vars.includes(k)||[...vars,k].some(x=>Object.hasOwn(Object.prototype,x))||!endpoints(lo)||!endpoints(hi))return null;
  const n=vars.length+1,lines=[],lineKeys=new Map(),crossings=new Map();
  let budget=96,used=false;
  const stop=()=>{throw RangeError('outside piecewise family');};
@@ -113,6 +114,90 @@ function match(ast){
    derivation:'枝の大小が変わり得る整数境界だけを正確に求める。各区間では被加数が多項式なので、先頭の差分と二項係数の和で区間全体を評価する。'};
  }catch(e){if(e instanceof RangeError)return null;throw e;}
 }
+// For total integer-affine branches, min and max distribute over addition;
+// subtraction reverses the requested extremum on its right. A positive
+// absolute value is a maximum of its two signed branches. Keep the
+// expansion small enough for the existing exact crossing solver.
+const colBin=(op,left,right)=>({type:'bin',op,left,right});
+const colNum=x=>({type:'num',value:E.q(x)});
+const colNeg=x=>({type:'neg',x});
+const colCall=(name,...args)=>({type:'call',name,args});
+const COL_BRANCHES=12,COL_VARS=8;
+function colEnvelope(ast,mode){
+ let fuel=96;
+ const other=op=>op==='min'?'max':'min';
+ const unique=parts=>{
+  const out=[...new Map(parts.map(x=>[E.format(x),x])).values()];
+  return out.length<=COL_BRANCHES?out:null;
+ };
+ function walk(a,op){
+  if(--fuel<0)return null;
+  if(lineSyntax(a))return [a];
+  if(a.type==='neg'){
+   const b=walk(a.x,other(op));return b&&unique(b.map(colNeg));
+  }
+  if(a.type==='call'&&a.name==='abs'&&a.args.length===1&&op==='max'&&lineSyntax(a.args[0]))
+   return unique([a.args[0],colNeg(a.args[0])]);
+  if(a.type==='call'&&a.name===op&&a.args.length===2){
+   const l=walk(a.args[0],op),r=walk(a.args[1],op);
+   return l&&r&&unique(l.concat(r));
+  }
+  if(a.type!=='bin')return null;
+  if(a.op==='+'||a.op==='-'){
+   const l=walk(a.left,op),r=walk(a.right,a.op==='-'?other(op):op);
+   return l&&r&&l.length*r.length<=COL_BRANCHES?unique(l.flatMap(x=>r.map(y=>colBin(a.op,x,y)))):null;
+  }
+  if(a.op==='*'){
+   const get=x=>x.type==='num'&&x.value.b===1n?x.value.a:
+    x.type==='neg'&&x.x.type==='num'&&x.x.value.b===1n?-x.x.value.a:null;
+   const l=get(a.left),r=get(a.right),v=l!==null?l:r,x=l!==null?a.right:a.left;
+   if(v===null||abs(v)>1000000000n)return null;
+   const b=walk(x,v<0n?other(op):op);
+   return b&&unique(b.map(t=>colBin('*',colNum(v),t)));
+  }
+  return null;
+ }
+ return walk(ast,mode);
+}
+function colWeight(a){
+ // Only total operations on integers/rationals (no arbitrary calls, index
+ // errors, or variable denominators that could be hidden by an empty column).
+ if(a.type==='num'||a.type==='var')return true;
+ if(a.type==='neg')return colWeight(a.x);
+ if(a.type==='call')return (a.name==='abs'&&a.args.length===1||['min','max'].includes(a.name)&&a.args.length===2)&&a.args.every(colWeight);
+ if(a.type!=='bin'||!colWeight(a.left))return false;
+ if(a.op==='^')return a.right.type==='num'&&a.right.value.b===1n&&a.right.value.a>=0n&&a.right.value.a<=8n;
+ if(a.op==='/'){
+  const d=a.right.type==='num'?a.right.value:a.right.type==='neg'&&a.right.x.type==='num'?a.right.x.value.neg():null;
+  return !!d&&!d.zero();
+ }
+ return ['+','-','*'].includes(a.op)&&colWeight(a.right);
+}
+function matchColumns(ast){
+ const [inner,i,lo,hi]=ast.args;
+ if(inner?.type!=='call'||inner.name!=='sum'||inner.args.length!==4||i.type!=='var')return null;
+ const [weight,j,L,R]=inner.args;
+ if(j.type!=='var'||j.name===i.name||[weight,L,R].some(a=>E.freeVariables(a).includes(j.name))||!colWeight(weight))return null;
+ if(lineSyntax(L)&&lineSyntax(R))return null; // keep purely affine sums with the preexisting nested planner
+ const lower=colEnvelope(L,'max'),upper=colEnvelope(R,'min');
+ if(!lower||!upper||lower.length*upper.length>COL_BRANCHES)return null;
+ // min U − max L = min_{u,l}(u−l). Add one for closed integer intervals
+ // and clip at zero before multiplying by the column's weight.
+ const widths=upper.flatMap(u=>lower.map(l=>colBin('+',colBin('-',u,l),colNum(1))));
+ function minimum(from,to){
+  if(to-from===1)return widths[from];
+  const mid=(from+to)>>1;return colCall('min',minimum(from,mid),minimum(mid,to));
+ }
+ const count=colCall('max',colNum(0),minimum(0,widths.length));
+ const body=weight.type==='num'&&weight.value.eq(1)?count:colBin('*',weight,count);
+ const reduced=colCall('sum',body,i,lo,hi),plan=match(reduced,COL_VARS);
+ if(!plan)return null;
+ return {...plan,nestedColumns:true,name:'折れ線の上下限で切った格子点の和',
+  condition:'外側は整数閉区間。内側の下限は整数一次式の最大、上限は最小に展開できること。内側の上下限・重みは内側の添字に依存しない。外部変数8、区間幅の枝12、交点対96、次数8まで。一次式の係数の絶対値≤10⁹、外側端点の中間値の絶対値≤10¹²。C++ は mod 998244353。',
+  definition:'外側の整数 i ごとに、内側の閉区間 L(i)..R(i) に入る整数 j を数え、i ごとの重みを掛けて合計する。空の列は0。',
+  derivation:'上限を min U、下限を max L とし、列の点数を max(0,min_{u,l}(u−l+1)) に変換。候補の一次式の交点で分割し、各区間内の多項式の和を差分で計算。'};
+}
+
 function selectorValue(a,lines,k){
  if(a.op==='line'){const [s,b]=lines[a.i];return s*k+b;}
  const x=selectorValue(a.x,lines,k);
