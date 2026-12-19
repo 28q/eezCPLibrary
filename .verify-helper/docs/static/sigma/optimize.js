@@ -240,8 +240,40 @@ function seriesPlan(a,depth=0){if(depth>12)return null;let p=polynomial(a);if(p)
  let s=seriesShape(a);if(s){if(s.child){let child=seriesPlan(s.child,depth+1);return child&&{kind:s.kind,child,proven:true}}let left=seriesPlan(s.left,depth+1),right=seriesPlan(s.right,depth+1);if(left&&right)return {kind:s.kind,left,right,proven:true}}return null;
 }
 function complexity(plan,target){if(plan.kind==='polynomial')return target==='nth'?'O(d)':'O(Nd)';if(plan.kind==='rational')return target==='nth'?'O(M(r) log N)':'O(M(N) + M(r))';if(plan.kind==='p-recursive')return target==='nth'&&plan.order<=4?'Õ(r³ √(dN))（多項式行列BSGS）':'O(Nr(d+1) + (N/4096) log p)';if(plan.kind==='known-recurrence')return 'O(Nr(d+1) + (N/4096) log p)';return target==='nth'?'O(M(N) + N log N)（Nまで展開して抽出）':'O(M(N) + N log N)';}
+// Only use a structural fallback whose existing prefix C++ has no field
+// divisions depending on n. Unknown/non-unit coefficients are not repaired.
+function prefixFieldSafe(plan){
+ const integral=x=>q(x).b%MOD!==0n;
+ if(!plan||!plan.proven)return false;
+ if(plan.kind==='polynomial')return plan.p.every(integral);
+ if(plan.kind==='rational')return plan.P.every(integral)&&plan.Q.every(integral)&&residue(plan.Q[0])!==0n;
+ if(plan.kind==='known-recurrence'){
+  const lead=plan.p.at(-1);
+  return plan.p.length>=2&&plan.init.length>=plan.p.length-1&&lead.length===1&&
+   plan.init.every(integral)&&plan.p.every(row=>row.every(integral))&&residue(lead[0])!==0n;
+ }
+ if(plan.kind==='scale')return integral(plan.scale)&&prefixFieldSafe(plan.child);
+ if(['add','subtract','hadamard'].includes(plan.kind))return prefixFieldSafe(plan.left)&&prefixFieldSafe(plan.right);
+ return false;
+}
+function earlyFieldSingularity(result,g,sp){
+ if(!g?.proven||!g.degree||!sp)return null;
+ const lead=g.p[g.order];
+ if(lead.length>2||lead.some(c=>c.b%MOD===0n))return null;
+ const first=BigInt(result.start+result.seq.length),r=BigInt(g.order);
+ const a=lead.length===2?residue(lead[1]):0n,b=residue(lead[0]);
+ const at=a?norm(-b*mpow(a,MOD-2n))+r:b?null:first;
+ // The composed emitter only computes prefixes through 2^21−1. Switch
+ // only if all requests beyond the pole already fail, and the working
+ // interval stays inside the existing short direct recurrence lane.
+ if(at===null||at<first||at-first>=4096n||at>=(1n<<21n)||!prefixFieldSafe(sp))return null;
+ return Number(at);
+}
 function planFor(result){let a=result.simple,poly=polynomial(a);if(poly)return {kind:'polynomial',p:poly,start:0,proven:true,method:'多項式の厳密消去 → Horner 法'};let rational=rationalGF(a);if(rational)return {kind:'rational',P:rational.a,Q:rational.b,start:0,proven:true,method:'有理型母関数 → Bostan–Mori / FPS inverse'};
  let sp=seriesPlan(a),g=result.g;
+ const singular=earlyFieldSingularity(result,g,sp);
+ if(singular!==null)return {...sp,start:0,avoidedModSingularity:singular,
+  method:'証明済みの系列計算 → 法の上で特異な漸化式を回避'};
  // A recurrence can fit the entire sample before its first exceptional term.
  // Use the symbolic series plan whenever the only competing recurrence is empirical.
  if(sp&&g&&!g.proven)return {...sp,start:0,method:'証明済みの構造に基づく係数列計算（未証明の漸化式は不採用）'};
