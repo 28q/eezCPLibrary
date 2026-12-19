@@ -334,8 +334,9 @@ const hpDefs=String.raw`
 using hp_wide=__int128;
 hp_wide hp_floor(hp_wide x,hp_wide d){return x/d-(x%d<0);}
 hp_wide hp_ceil(hp_wide x,hp_wide d){return x/d+(x%d>0);}
-// n <= 2*10^12+1, a,m <= 10^12, |b| <= 10^24+10^12.
-// The first signed contributions total <5*10^36 in absolute value;
+// With half-plane inputs n<=2*10^12+1, |a|,m<=10^12, |b|<=10^24+10^12.
+// Radix callers permit larger m, with the shifted bounds documented there.
+// The first signed contributions total <5*10^36 in either backend;
 // after normalization the nonnegative residual is at most n*(n−1)/2.
 hp_wide hp_floor_sum(hp_wide n,hp_wide m,hp_wide a,hp_wide b){
  hp_wide ans=0;
@@ -535,11 +536,12 @@ function residueMatch(ast){
   definition:{min:'各剰余を目標値で上から切った min(r,t) を合計する。',excess:'各剰余の目標値を超えた分 max(0,r−t) を合計する。',distance:'各剰余と目標値の距離 |r−t| を合計する。',circle:'0 と r を円周 M の上に置き、短い弧の長さ min(r,M−r) を合計する。'}[kind],
   derivation:'0<t<M では q=⌊x/M⌋, q′=⌊(x−t)/M⌋ と置くと d=q−q′ は r<t の指示値。r·d=x·d−M(q²−q′²+d)/2 より、次数2までの床モーメントで閾値より小さい個数と和が求まる。'};
 }
+class ResidueModulusError extends Error {}
 function residueEval(p,env){
  const L=value(p.lower,env),R=value(p.upper,env);
  if(L>R)return q(0);
  const m=value(p.m,env);
- if(m<=0n)throw Error('剰余の法 M は正の整数が必要です');
+ if(m<=0n)throw new ResidueModulusError('剰余の法 M は正の整数が必要です（M = '+m+'）。');
  const A=value(p.a,env),B=value(p.b,env),n=R-L+1n;
  const a=split(A,m)[1],b=split(A*L+B,m)[1],t=p.t===null?(m+1n)/2n:value(p.t,env);
  if(!a||n<=8n){
@@ -601,7 +603,125 @@ for(auto q:qs){${bindings}
 `;
  return {defs:cppDefs(2,lit),body};
 }
-const clippedResidue={ID:RES_ID,match:residueMatch,evalAt:residueEval,cpp:residueCpp};
-root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip,clippedResidue};
+const clippedResidue={ID:RES_ID,match:residueMatch,evalAt:residueEval,cpp:residueCpp,
+ isInvalidModulus:error=>error instanceof ResidueModulusError};
+// Score canonical radix digits on an integer arithmetic progression.
+// Split off negative values first; each absolute-value block is monotone.
+const DIGIT_ID='affine-radix-digit-sum';
+function digitMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,L,R]=ast.args;
+ if(k.type!=='var'||body.type!=='call'||!['digit_sum','digit_count'].includes(body.name))return null;
+ const count=body.name==='digit_count';
+ if(body.args.length!==(count?3:2))return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(name=>Object.hasOwn(Object.prototype,name)||name==='prototype'))return null;
+ const [x,b,digit]=body.args;
+ const argument=x.type==='call'&&x.name==='abs'&&x.args.length===1?x.args[0]:x;
+ const forms=[L,R,b,...(count?[digit]:[])].map(y=>affine(y,vars));
+ const ab=affine(argument,vars,k.name);
+ if(!ab||forms.some(y=>!y))return null;
+ return {id:DIGIT_ID,lower:forms[0][0],upper:forms[1][0],base:forms[2][0],
+  digit:count?forms[3][0]:null,a:ab[1],b:ab[0],proven:true,
+  name:count?'等差数列の指定桁の出現回数 → floor_sum':'等差数列の桁和の総和 → floor_sum',
+  cost:'1クエリ O(T+D·log(|A|+2)) 回の整数算術、追加メモリ O(1)。D は |Ak+B| の最大桁数、T は入力一次式の項数。',
+  condition:'2≤b≤36。指定の桁 d は 0≤d<b。L,R,A,B,b,d は絶対値10¹²以下の整数一次式。L>R は0。負の値は絶対値の桁を読み、0 は桁0を1個持つ。先頭の0は数えない。C++ は法998244353。',
+  definition:count?'閉区間 L..R の各 k について、|Ak+B| の b 進表記に現れる桁 d の個数を合計する。':'閉区間 L..R の各 k について、|Ak+B| の b 進表記の桁和を合計する。',
+  derivation:count?'符号で区切って非負の等差数列にする。桁位置 p=b^j の桁が d となる個数は、⌊(x−dp)/(bp)⌋−⌊(x−(d+1)p)/(bp)⌋ の和。上の桁では先頭の0を除く。':'符号で区切って非負の等差数列にする。桁和は x−(b−1)Σ_{j≥1}⌊x/b^j⌋。床和をユークリッド法でまとめて計算する。'};
+}
+function digitEval(p,env){
+ const L=value(p.lower,env),R=value(p.upper,env);
+ if(L>R)return q(0);
+ const base=value(p.base,env),digit=p.digit===null?null:value(p.digit,env);
+ if(base<2n||base>36n||digit!==null&&(digit<0n||digit>=base))throw Error('進法は2〜36で、指定の桁は0以上、進法未満が必要です');
+ const A=value(p.a,env),B=value(p.b,env),w=R-L+1n,step=abs(A),start=A*(A<0n?R:L)+B;
+ const single=x=>{
+  let score=0n;
+  do{const d=x%base;score+=digit===null?d:(d===digit?1n:0n);x/=base;}while(x);
+  return score;
+ };
+ function block(n,x){
+  if(!n)return 0n;
+  if(!step)return n*single(x);
+  if(n<=4n){let v=0n;for(let j=0n;j<n;j++)v+=single(x+step*j);return v;}
+  const top=x+step*(n-1n);
+  if(digit===null){
+   let v=n*x+step*n*(n-1n)/2n;
+   for(let pp=base;pp<=top;pp*=base)v-=(base-1n)*hpFloorSum(n,pp,step,x);
+   return v;
+  }
+  let v=0n;
+  for(let pp=1n;pp<=top||pp===1n;pp*=base){
+   const m=pp*base;
+   v+=hpFloorSum(n,m,step,x-digit*pp)-hpFloorSum(n,m,step,x-(digit+1n)*pp);
+   if(digit===0n&&pp>1n&&x<pp){
+    const before=hpCeil(pp-x,step);
+    v-=before<n?before:n;
+   }
+  }
+  return v;
+ }
+ if(start>=0n||!step)return q(block(w,abs(start)));
+ const before=hpCeil(-start,step),neg=before<w?before:w;
+ return q(block(neg,-(start+step*(neg-1n)))+block(w-neg,start+step*neg));
+}
+function digitCpp(p,{field,bindings}){
+ const form=f=>'checked_signed(__int128('+f.c+'LL)'+f.terms.map(([name,c])=>'+__int128('+c+'LL)*'+field(name)).join('')+')';
+ const count=p.digit!==null;
+ const score=count?'score+=(x%base==digit);':'score+=static_cast<long long>(x%base);';
+ const loop=count?String.raw`
+  hp_wide out=0;
+  for(hp_wide pp=1;pp<=top||pp==1;pp*=base){
+   const hp_wide m=pp*base;
+   out+=hp_floor_sum(n,m,step,x-digit*pp)-hp_floor_sum(n,m,step,x-(digit+1)*pp);
+   if(!digit&&pp>1&&x<pp)out-=min(n,hp_ceil(pp-x,step));
+  }
+  return out;
+ `:String.raw`
+  hp_wide out=n*x+step*n*(n-1)/2;
+  for(hp_wide pp=base;pp<=top;pp*=base)out-=(base-1)*hp_floor_sum(n,pp,step,x);
+  return out;
+ `;
+ const body=String.raw`
+for(auto q:qs){${bindings}
+ const long long L=${form(p.lower)},R=${form(p.upper)};if(L>R)continue;
+ const long long base=${form(p.base)};
+ ${count?'const long long digit='+form(p.digit)+';':''}
+ if(base<2||base>36${count?'||digit<0||digit>=base':''})throw runtime_error("digit range requires base 2..36 and a valid digit");
+ const long long A=${form(p.a)},B=${form(p.b)};
+ const hp_wide step=llabs(A),w=R-L+1,start=hp_wide(A)*(A<0?R:L)+B;
+ const auto single=[&](hp_wide x){
+  long long score=0;
+  do{${score} x/=base;}while(x);
+  return score;
+ };
+ const auto block=[&](hp_wide n,hp_wide x)->hp_wide{
+  if(!n)return 0;
+  if(!step)return n*single(x);
+  if(n<=4){
+   hp_wide out=0;
+   for(hp_wide j=0;j<n;j++)out+=single(x+step*j);
+   return out;
+  }
+  // x,top <= 10^24+10^12; pp*base <= 36*top. In hp_floor_sum
+  // normalized numerator slopes are <= 10^12 before and after reciprocity.
+  // n <= 2*10^12+1, and integer intermediate sums are <5*10^36.
+  const hp_wide top=x+step*(n-1);
+  ${loop}
+ };
+ hp_wide out;
+ if(start>=0||!step)out=block(w,start<0?-start:start);
+ else{
+  const auto neg=min(w,hp_ceil(-start,step));
+  out=block(neg,-(start+step*(neg-1)))+block(w-neg,start+step*neg);
+ }
+ answer[q.id]=mint(static_cast<long long>(out%MOD));
+}
+`;
+ return {defs:hpDefs,body};
+}
+const radixDigits={ID:DIGIT_ID,match:digitMatch,evalAt:digitEval,cpp:digitCpp};
+root.SigmaFloorMoments={match,evaluate,cpp,clippedHalfPlane,rationalStrip,clippedResidue,radixDigits};
 if(typeof module!=='undefined')module.exports=root.SigmaFloorMoments;
 })(typeof globalThis!=='undefined'?globalThis:this);

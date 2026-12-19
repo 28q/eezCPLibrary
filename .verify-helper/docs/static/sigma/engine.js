@@ -12,6 +12,7 @@ function pow(x,k){k=integer(k,-1000,1000);if(k<0)return one().div(pow(x,-k));let
 // empty progression. Keep this operation explicit: round(ed) bounds alone
 // would silently accept rational start/stop values in Python-style range.
 const strideLastName='_sigma_stride_last',strideCap=1000000000000n;
+const factorialWeightPrefixName='_sigma_factorial_weight_prefix';
 const clipFns=Object.freeze({_sigma_clip_min:'min',_sigma_clip_max:'max'});
 const strideClipFns=Object.freeze({_sigma_stride_clip_first:0,_sigma_stride_clip_last:1});
 const residueFns=Object.freeze({_sigma_residue_first:true,_sigma_residue_last:false});
@@ -81,12 +82,14 @@ const CATALOG=[
  ['lcm','最小公倍数','lcm(n,12)','二つの整数の非負の最小公倍数。','整数論','lcm(a,b)=|ab|/gcd(a,b)'],
  ['abs','絶対値','abs(n)','整数または有理数の絶対値。','基本','abs(x) = |x|'],
  ['mod','ユークリッド剰余','mod(n,5)','整数 n と正整数 m について 0 以上 m 未満の剰余。','基本','mod(−1,5) = 4'],
+ ['digit_sum','b進法の桁和','digit_sum(n,10)','整数 |n| の b 進表記の桁和。2 ≤ b ≤ 36。','整数論','digit_sum(123,10) = 6'],
+ ['digit_count','指定した桁の出現回数','digit_count(n,10,0)','整数 |n| の b 進表記で桁 d の出現回数。先頭の0は数えず、0 は桁0を1個持つ。','整数論','digit_count(100,10,0) = 2'],
  ['floor','床関数','floor(n/2)','与えられた値以下の最大の整数。','基本','floor(−1/2) = −1'],
  ['ceil','天井関数','ceil(n/2)','与えられた値以上の最小の整数。','基本','ceil(1/2) = 1'],
  ['min','最小値','min(n,3)','二つの有理数の小さい方。','基本','min(a,b)'],
  ['max','最大値','max(n,3)','二つの有理数の大きい方。','基本','max(a,b)']
 ].map(([id,name,example,description,category,formula])=>({id,name,example,description,category,formula}));
-const two=new Set(['fixed_points','narayana','mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
+const two=new Set(['fixed_points','narayana','mahonian',...Object.keys(clipFns),'distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod','digit_sum']);
 const aliases={rencontres:'fixed_points',choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
 function squareModule(){return root.SigmaWeightedSquares||(typeof require!=='undefined'?require('./sigma-weighted-squares.js'):null);}
 function trinomialModule(){return root.SigmaCentralTrinomial||(typeof require!=='undefined'?require('./sigma-central-trinomial.js'):null);}
@@ -96,6 +99,22 @@ function raneyModule(){return (root.SigmaBinomialRange||(typeof require!=='undef
 function compositionModule(){return root.SigmaOrderedCompositions||(typeof require!=='undefined'?require('./sigma-ordered-compositions.js'):null);}
 function franelModule(){return root.SigmaFranel||(typeof require!=='undefined'?require('./sigma-franel.js'):null);}
 function fn(name,args,budget){if(name==='fixed_points'){const F=fixedPointsModule();if(!F)throw Error('固定点の計算モジュールを読み込めません');return F.evalArgs(args,budget);}if(name==='eulerian'){const A=eulerianModule();if(!A)throw Error('Eulerian 数の計算モジュールを読み込めません');return A.exact(args,budget);}if(name==='raney'){const R=raneyModule();if(!R)throw Error('Raney 数の計算モジュールを読み込めません');return R.evalArgs(args,budget);}if(name==='narayana'){const B=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);if(!B?.narayana)throw Error('Narayana 数の計算モジュールを読み込めません');return B.narayana.evalArgs(args,budget);}if(name==='compositions'){const O=compositionModule();if(!O)throw Error('順序付き分割の計算モジュールを読み込めません');return O.exact(args,budget);}if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
+ if(name===factorialWeightPrefixName){
+  if(args.length!==1)throw Error('階乗重みの部分和には上限が1個必要です');
+  // Preserve the original integer range check, including empty sums.
+  const n=integer(args[0],-512,512);
+  return n<0?zero():fn('factorial',[q(n)],budget).mul(n+1).sub(1);
+ }
+ if(name==='digit_sum'||name==='digit_count'){
+  const count=name==='digit_count';
+  if(args.length!==(count?3:2)||args.some(x=>x.b!==1n))throw Error(name+' の引数は整数が必要です');
+  const [x,b,d]=args.map(x=>x.a);
+  if(abs(x)>1000000000000n*1000000000001n||b<2n||b>36n||count&&(d<0n||d>=b))
+   throw Error('桁計算は |x|≤10²⁴+10¹²、進法2〜36、指定の桁は0以上、進法未満が必要です');
+  let n=abs(x),score=0n;
+  do{const v=n%b;score+=count?(v===d?1n:0n):v;n/=b;}while(n);
+  return q(score);
+ }
  if(name===strideLastName){
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
@@ -151,7 +170,7 @@ function parse(source,variables=['n']){
  function fail(pos,message){const err=new SyntaxError((pos+1)+' 文字目: '+message);err.position=pos;throw err}
  if(source.length>3000)fail(3000,'入力は 3,000 文字以内にしてください');
  const catalogNames=new Set(CATALOG.map(x=>x.id));
- const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
+ const known=new Set([...catalogNames,'sum','prod',strideLastName,factorialWeightPrefixName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'∈':'∈','…':'…','≡':'≡','≤':'<=','≦':'<=','⩽':'<=','≥':'>=','≧':'>=','⩾':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
  const commands={min:'min',max:'max','{':'\\{','}':'\\}',lvert:'absOpen',rvert:'absClose','\\':'substackBreak',substack:'substackOpen',ldots:'…',dots:'…',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',leqslant:'<=',lt:'<',ge:'>=',geq:'>=',geqslant:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',dbinom:'binom2',tbinom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
@@ -163,6 +182,9 @@ function parse(source,variables=['n']){
  // Optional escaped underscores are interpreted only inside these braces.
  const texOperator=/(\s*\{\s*)([a-zA-Z](?:[a-zA-Z0-9_]|\\_)*)\s*\}/y;
  const texScalableDelimiter=/\s*(\|(?!\|)|\\[{}])/y;
+ // Explicit TeX thin spaces are digit separators only in whole groups
+ // of three in an integer. Ordinary formula spacing keeps its meaning.
+ const texDigitGroup=/\\,(\d+)/y;
  const supers='⁰¹²³⁴⁵⁶⁷⁸⁹',tokens=[],places=new WeakMap();
  // NFKC on a string would destroy superscripts and move error offsets.
  let s=source.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)),endPosition=source.length;
@@ -229,7 +251,16 @@ function parse(source,variables=['n']){
     if(cmd==='min'||cmd==='max')kind='texExtremum';
    }
   }else if(/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]/.test(raw)){v=Array.from(raw,c=>c==='⁻'?'-':c==='⁺'?'+':String(supers.indexOf(c))).join('');kind='sup'}
-  else if(/^(?:\d|\.\d)/.test(raw)){kind='number'}
+  else if(/^(?:\d|\.\d)/.test(raw)){
+   kind='number';
+   texDigitGroup.lastIndex=i;let group;
+   while((group=texDigitGroup.exec(s))){
+    if(!/^\d{1,3}$/.test(raw))fail(pos,'整数の桁区切りは先頭を1〜3桁で指定してください');
+    if(group[1].length!==3)fail(group.index+2,'桁区切りの後は3桁ずつ指定してください');
+    v+=group[1];i=texDigitGroup.lastIndex;
+    if(/^\.\d/.test(s.slice(i,i+2)))fail(i,'桁区切りは整数リテラルでのみ指定できます');
+   }
+  }
   else if(/^[A-Za-z_]/.test(raw)){v=raw.toLowerCase();kind='id'}
   else if(Object.hasOwn(symbols,raw))v=symbols[raw];
   else if(raw==='**')v='^';
@@ -429,10 +460,21 @@ function parse(source,variables=['n']){
    return a;
   },body);
  }
+ // A square-bracket operand followed by a subscript is not the
+ // bracketed Python-style list which the aggregate parser handles below.
+ function squareWithSubscript(){
+  const closers=new Set(Object.values(close));let level=0;
+  for(let j=i;j<tokens.length;j++){
+   const z=tokens[j].v;
+   if(Object.hasOwn(close,z))level++;
+   else if(closers.has(z)&&--level===0)return z===']'&&tokens[j+1]?.v==='_';
+  }
+  return false;
+ }
  function application(name,first){
   const open=take(),end=close[open.v],args=[];
   if(peek().v!==end){
-   const agg=name==='sum'||name==='prod',list=agg&&open.v==='('&&peek().v==='[';
+   const agg=name==='sum'||name==='prod',list=agg&&open.v==='('&&peek().v==='['&&!squareWithSubscript();
    if(list)take();
    if(agg&&open.v==='(')markForClauses();
    args.push(expr());
@@ -475,6 +517,13 @@ function parse(source,variables=['n']){
   const t=peek();if(++depth>80)fail(t.pos,'式の入れ子が深すぎます');let x;
   if(t.v==='-'||t.v==='+'){take();x=expr(25);if(t.v==='-')x=node({type:'neg',x},t.pos)}
   else if(t.v==='('||t.v==='{')x=group();
+  else if(t.v==='['){
+   const val=group(),hint='角括弧の正部分は [式]_+ または [式]_{+} と書いてください';
+   eat('_',hint);
+   const braced=peek().v==='{';if(braced)take();
+   eat('+',hint);if(braced)eat('}',hint);
+   x=callAt('max',[number('0',t.pos),val],t.pos);
+  }
   else if(t.kind==='number'){take();x=number(t.v,t.pos)}
   else if(t.v==='floorOpen'||t.v==='ceilOpen'){
    take();const floor=t.v==='floorOpen';x=callAt(floor?'floor':'ceil',[expr()],t.pos);eat(floor?'floorClose':'ceilClose',floor?'床括弧を閉じてください（⌋）':'天井括弧を閉じてください（⌉）')
@@ -554,7 +603,7 @@ function parse(source,variables=['n']){
     if(a.name==='compositions'){
      if(a.args.length<2||a.args.length>25)fail(pos,'compositions(n, s1, ...) には合計と1〜24種類の部分サイズが必要です');
     }else{
-     const n=a.name===strideLastName||Object.hasOwn(residueFns,a.name)||a.name==='raney'?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
+     const n=a.name===strideLastName||Object.hasOwn(residueFns,a.name)||a.name==='raney'||a.name==='digit_count'?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
     }
     for(const arg of a.args)validated(arg,scope,d+1);
    }
@@ -751,5 +800,5 @@ function generating(ast,g,seq){const f=ast?.name==='raney'?raneyModule()?.series
 // A bound AST supplied internally by the query entry point has already passed
 // both input and normalized-tree validation. Only raw text needs parsing here.
 function analyze(source,{count=40,start=0,skipGuess=false}={},boundAst=null){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=boundAst??parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
-root.SigmaEngine={Q,q,strideLast,strideLastName,strideClip,strideClipFns,clipFns,residueFns,residueCap,residueOrdinal,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
+root.SigmaEngine={Q,q,strideLast,strideLastName,factorialWeightPrefixName,strideClip,strideClipFns,clipFns,residueFns,residueCap,residueOrdinal,freeVariables,parse,specializeIntegerRanges,evaluate,format,fn,CATALOG,analyze,recurrenceText,polyText,polyEval,simplify,nullVector,algebraicGF};if(typeof module!=='undefined')module.exports=root.SigmaEngine;
 })(typeof globalThis!=='undefined'?globalThis:this);

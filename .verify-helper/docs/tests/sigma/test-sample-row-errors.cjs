@@ -34,6 +34,10 @@ check('1 4\n\n 16 25','values',3,' 16 25',/1000000/,null,null,999998);
 check('uv,y,value\r\n0,0,1\r\n\r\n0,1,2\r\n+0,-0,3\r\n1,0,4','table-2',5,'+0,-0,3',/座標の組 \(0,0\) が重複/,2,'0,0,1');
 check('x,y,z,value\n0,0,1,1\n0,1,0,2\n\n0,0,1,3\n1,0,0,4','table-3',5,'0,0,1,3',/重複/,2,'0,0,1,1');
 check('x,y,z,value\n0,,1,1\n0,1,0,2\n1,0,0,4','table-3',2,'0,,1,1',/3個の座標/);
+for(const row of ['0\t\t1\t0\t2','\t0\t1\t0\t2','0\t1\t0\t2\t','\t"0"\t"1"\t"0"\t"2"']){
+ check('x\ty\tz\tvalue\n0\t0\t0\t2\n'+row+'\n0\t0\t1\t2\n1\t0\t0\t2','table-3',3,row,/空欄.*3個の座標/);
+}
+assert.deepEqual(N.parse('x y z value\n0    1\t0  2',{sampleDimensions:3}).points[0].coords,[0,1,0]);
 check('x,y,z,value\n0,0,1,1\n0,1,0,1/0\n1,0,0,4','table-3',3,'0,1,0,1/0',/ゼロ除算/);
 const full=Array.from({length:769},(_,i)=>i+','+i).join('\n');
 check(full,'pairs',769,'768,768',/768件/);
