@@ -51,6 +51,14 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const Tri=root.SigmaTriGeometric||(typeof require!=='undefined'?require('./sigma-tri-geometric.js'):null);
   const generated=Tri.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
  }
+ if(p.id==='affine-floor-moments'){
+  const FM=root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null);
+  const generated=FM.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='rectangle-difference-kernel'){
+  const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);
+  const generated=RD.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+ }
  if(p.id==='nested-affine-clip'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
   const generated=N.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
@@ -74,6 +82,14 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
  if(p.id==='binomial-progression'){
   const BP=root.SigmaBinomialProgression||(typeof require!=='undefined'?require('./sigma-binomial-progression.js'):null);
   const generated=BP.cpp(p,{integer,bindings,lit});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='bounded-composition'){
+  const BC=root.SigmaBoundedComposition||(typeof require!=='undefined'?require('./sigma-bounded-composition.js'):null);
+  const generated=BC.cpp(p,{integer,field,bindings});defs+=generated.defs;body=generated.body;
+ }
+ if(p.id==='bounded-walk'){
+  const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);
+  const generated=BWALK.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='binomial-weighted-range'){
   const BW=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);

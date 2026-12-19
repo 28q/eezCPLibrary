@@ -24,20 +24,99 @@
   function inspectSampleData() {
     return SigmaData.inspectPaste(el('sample-data').value,{format:el('sample-format').value,start:el('sample-start').value});
   }
+  const sampleFormats={pairs:'n と値の2列',values:'値だけの列','table-2':'2変数の表','table-3':'3変数の表'};
+  function sampleRowError(diagnostic){
+    const holder=el('sigma-sample-error'),field=el('sample-data');
+    holder.replaceChildren();holder.hidden=!diagnostic;
+    if(!diagnostic){field.removeAttribute('aria-invalid');return;}
+    field.setAttribute('aria-invalid','true');
+    const message=document.createElement('p');message.textContent=diagnostic.message;holder.append(message);
+    function jumpButton(line,label){
+      const button=document.createElement('button');button.type='button';button.className='secondary';button.textContent=label;
+      button.onclick=()=>{
+        const range=SigmaData.lineRange(field.value,line);if(!range)return;
+        field.focus({preventScroll:true});field.setSelectionRange(range.start,range.end);
+        const style=getComputedStyle(field),lineHeight=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.5;
+        field.scrollTop=Math.max(0,(line-.5)*lineHeight+parseFloat(style.paddingTop)-field.clientHeight/2);
+        field.scrollLeft=0;field.scrollIntoView({block:'nearest'});
+      };
+      holder.append(button);
+    }
+    jumpButton(diagnostic.line,diagnostic.line+'行目を選択');
+    if(diagnostic.relatedLine)jumpButton(diagnostic.relatedLine,'最初の入力（'+diagnostic.relatedLine+'行目）を選択');
+  }
   function dataPreview() {
     if (mode.value !== 'samples' || !globalThis.SigmaData) return;
     const current = el('sample-format').value,info=inspectSampleData();
+    sampleRowError(info.diagnostic);
     table(el('sigma-data-preview'),info.headers,(info.rows||[]).map(r=>Array.isArray(r)?r:r.values));
     const suggest = el('sigma-use-suggested-format');
     const format = info.recommendedFormat ?? info.recommended;
-    const labels={pairs:'n と値の2列に切り替える',values:'値だけの列に切り替える','table-2':'2変数の表に切り替える','table-3':'3変数の表に切り替える'};
-    suggest.hidden = !Object.hasOwn(labels,format) || format === current;
-    el('sample-info').textContent=[info.ok ? info.rowCount+'件（先頭'+Math.min(6,info.rowCount)+'件を表示）' : '',...info.errors,...info.warnings,suggest.hidden?'':info.recommendationReason].filter(Boolean).join(' ／ ');
+    suggest.hidden = !Object.hasOwn(sampleFormats,format) || format === current;
+    el('sample-info').textContent=[info.ok ? info.rowCount+'件（先頭'+Math.min(6,info.rowCount)+'件を表示）' : '',...info.errors.map(e=>e===info.diagnostic?.message?'行エラーがあります。':e),...info.warnings,suggest.hidden?'':info.recommendationReason].filter(Boolean).join(' ／ ');
     if (!suggest.hidden) {
       suggest.dataset.format = format;
-      suggest.textContent = labels[format];
+      suggest.textContent = sampleFormats[format]+'に切り替える';
     }
   }
+  let imported=null,importJob=0;
+  function reviewImport(){
+    const review=el('sigma-import-review'),status=el('sigma-import-status');
+    review.hidden=!imported; table(el('sigma-import-preview'),null,null);
+    if(!imported){status.textContent='';return null;}
+    const {filename,text}=imported;
+    const options={format:el('sample-format').value,start:el('sample-start').value};
+    let plan;
+    try{plan=SigmaData.planImport(text,filename,options);}
+    catch(err){
+      status.textContent=filename+'：'+err.message+' 現在の入力欄は変更していません。';
+      el('sigma-import-apply').hidden=el('sigma-import-alternative').hidden=true;
+      return null;
+    }
+    const {current,alternative}=plan,preview=alternative||current;
+    el('sigma-import-apply').hidden=!current.ok;
+    const other=el('sigma-import-alternative');
+    other.hidden=!alternative;
+    if(alternative)other.textContent=sampleFormats[alternative.format]+'として入力欄に反映';
+    const tail=preview.ok?sampleFormats[preview.format]+' · '+preview.rowCount+'件。':(current.errors[0]||'読み取れるデータがありません。');
+    status.textContent=filename+'：'+tail+' 現在の入力欄は変更していません。';
+    table(el('sigma-import-preview'),preview.headers,preview.rows);
+    return plan;
+  }
+  function applyImport(changeFormat){
+    const plan=reviewImport(),format=changeFormat?plan?.alternative?.format:plan?.current.ok?plan.current.format:null;
+    if(!format)return;
+    const target=el('sample-data'),filename=imported.filename;
+    imported=null;reviewImport();
+    el('sample-format').value=format;
+    target.value=plan.text;
+    target.dispatchEvent(new Event('input',{bubbles:true}));
+    el('sigma-import-status').textContent=filename+'を入力欄に反映しました。';
+    target.focus();
+  }
+  el('sigma-import-choose').onclick=()=>el('sigma-import-file').click();
+  el('sigma-import-file').addEventListener('change',async event=>{
+    const file=event.target.files?.[0];
+    event.target.value='';
+    if(!file)return;
+    const id=++importJob;
+    imported=null;reviewImport();
+    const status=el('sigma-import-status'),filename=file.name;
+    try{
+      if(!/\.(?:csv|tsv|txt)$/i.test(filename))throw Error('CSV・TSV・TXTファイルを選んでください。');
+      if(file.size>SigmaData.importLimit)throw Error('ファイルは1 MiBまでです。');
+      status.textContent='ファイルを読み込んでいます。';
+      const text=SigmaData.decodeImport(new Uint8Array(await file.arrayBuffer()));
+      if(id!==importJob)return;
+      imported={text,filename};reviewImport();
+    }catch(err){if(id===importJob)status.textContent=filename+'：'+err.message+' 現在の入力欄は変更していません。';}
+  });
+  el('sigma-import-apply').onclick=()=>applyImport(false);
+  el('sigma-import-alternative').onclick=()=>applyImport(true);
+  el('sigma-import-cancel').onclick=()=>{
+    importJob++;imported=null;reviewImport();el('sigma-import-choose').focus();
+  };
+  for(const id of ['sample-format','sample-start'])el(id).addEventListener('input',()=>{if(imported)reviewImport();});
   function redraw({forceMode = false} = {}) {
     const samples = mode.value === 'samples';
     pressed('sigma-formula-source',!samples); pressed('sigma-data-source',samples);

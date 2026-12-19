@@ -43,7 +43,7 @@ function parse(text,options={}){
  if(!dimensions.includes(dimension))throw Error('座標の次元は2または3を選んでください');
  if(typeof text!=='string'||text.length>500000)throw Error('データは50万文字までです');
  const S=root.SigmaSamples||(typeof require==='function'?require('./samples.js'):null);
- const points=[],seen=new Set(),sets=Array.from({length:dimension},()=>new Set());
+ const points=[],seen=new Map(),sets=Array.from({length:dimension},()=>new Set());
  let variables=['x','y','z'].slice(0,dimension),first=true;
  for(const [i,line] of text.split(/\r?\n/).entries()){
   if(!line.trim())continue;
@@ -61,13 +61,13 @@ function parse(text,options={}){
    if(!input.every(x=>integer.test(x)))throw Error('座標は符号付き整数です。見出しを使う場合は最後の列を value にしてください');
    const coords=input.map(Number),key=coords.join(',');
    if(coords.some(x=>!Number.isInteger(x)||Math.abs(x)>coordLimit))throw Error('座標は−10^6〜10^6です');
-   if(seen.has(key))throw Error('座標の組 ('+key+') が重複しています');
+   if(seen.has(key))throw Object.assign(Error('座標の組 ('+key+') が重複しています'),{relatedLine:seen.get(key)});
    let f;
    try{f=S.parseValue(value);}catch(err){throw Error(err.message.replace(/: [\s\S]*$/,''));}
-   seen.add(key);
+   seen.set(key,i+1);
    for(let j=0;j<dimension;j++)sets[j].add(coords[j]);
    points.push({coords,value:f});
-  }catch(err){throw Error((i+1)+'行目: '+err.message);}
+  }catch(err){throw Object.assign(Error((i+1)+'行目: '+err.message),{line:i+1,relatedLine:err.relatedLine});}
  }
  if(!points.length)throw Error('座標と値を1行以上入力してください');
  const axes=sets.map(s=>[...s].sort((a,b)=>a-b)),combinations=axes.reduce((n,a)=>n*a.length,1);
@@ -190,17 +190,106 @@ function intOption(x,def,min,max){
  x=Number(x??def);
  return Number.isFinite(x)?Math.max(min,Math.min(max,Math.trunc(x))):def;
 }
+function checked(v){bounded(v.a);bounded(v.b);return v;}
+function primitiveFactor(coeffs){
+ const gcd=(x,y)=>{if(x<0n)x=-x;if(y<0n)y=-y;while(y)[x,y]=[y,x%y];return x;};
+ const den=coeffs.reduce((d,x)=>bounded(d/gcd(d,x.b)*x.b),1n);
+ const ints=coeffs.map(x=>bounded(x.a*(den/x.b)));
+ const unit=ints.reduce(gcd,0n)*(ints.at(-1)<0n?-1n:1n);
+ return {factor:ints.map(x=>q(x/unit)),scale:new E.Q(unit,den)};
+}
+function factorValue(c,coords){
+ return c.factors.reduce((v,p,i)=>checked(v.mul(checked(E.polyEval(p,coords[i])))),c.scale);
+}
+function evaluateCandidate(result,coords){
+ const c=result.candidate;
+ if(!c||!Array.isArray(coords)||coords.length!==result.variables.length)throw Error('候補と座標の列数を確認してください。');
+ if(c.kind==='separable')return factorValue(c,coords);
+ const env=Object.fromEntries(result.variables.map((v,i)=>[v,q(coords[i])]));
+ return E.evaluate(result.simple,0,{steps:0},env);
+}
+function fitSeparable(points,train,trainAxes,maxDegree,maxUnknowns){
+ const pivot=train.map(i=>points[i]).find(pt=>!pt.value.zero());
+ if(!pivot)return null;
+ const byCoords=new Map(train.map(i=>[points[i].coords.join(','),points[i].value]));
+ const factors=[],degrees=[];
+ let scale=pivot.value,unknowns=1;
+ for(let axis=0;axis<trainAxes.length;axis++){
+  const xs=trainAxes[axis],d=Math.min(maxDegree,xs.length-2),offset=pivot.coords.slice(),D=d+1;
+  if(d<0)return null;
+  const slice=xs.map(x=>{offset[axis]=x;return {value:checked(byCoords.get(offset.join(',')).div(pivot.value))};});
+  const rows=xs.map(x=>Array.from({length:D},(_,j)=>BigInt(x)**BigInt(j)));
+  // The first d+1 distinct abscissae form an invertible Vandermonde matrix.
+  const coeffs=solve(rows,slice,Array.from({length:D},(_,i)=>i),D);
+  while(coeffs.length>1&&coeffs.at(-1).zero())coeffs.pop();
+  if(!agrees(rows,slice,Array.from({length:xs.length},(_,i)=>i),coeffs))return null;
+  const v=primitiveFactor(coeffs);
+  degrees.push(v.factor.length-1);factors.push(v.factor);
+  scale=checked(scale.mul(v.scale));
+  unknowns+=v.factor.length;
+  if(unknowns>maxUnknowns)return null;
+ }
+ if(degrees.filter(d=>d>0).length<2)return null;
+ const candidate={kind:'separable',degree:degrees.reduce((a,b)=>a+b,0),degrees,factors,scale,proven:false};
+ return train.every(i=>factorValue(candidate,points[i].coords).eq(points[i].value))?candidate:null;
+}
+function factorExpr(c,variables){
+ const parts=c.factors.flatMap((p,i)=>p.length===1&&p[0].eq(1)?[]:[expr(p.flatMap((coefficient,k)=>coefficient.zero()?[]:[{
+  coefficient,powers:k?{[variables[i]]:k}:{},
+ }]))]);
+ return parts.reduce((a,b)=>a?bin('*',a,b):b,c.scale.eq(1)?null:num(c.scale));
+}
 function analyze(text,options={}){
  const {variables,dimension,points,grid}=parse(text,options),count=points.length;
  if(count<4)throw Error('候補の決定と独立検算には4件以上のデータが必要です');
  const maxDegree=intOption(options.maxDegree,4,0,degreeLimit);
  const maxUnknowns=intOption(options.maxUnknowns,96,1,96);
- const holdoutCount=Math.min(8,Math.max(2,Math.floor(count/4))),trainCount=count-holdoutCount;
+ let holdoutCount=Math.min(8,Math.max(2,Math.floor(count/4))),trainCount=count-holdoutCount;
  const caps=grid.complete?grid.axes.map(a=>Math.min(maxDegree,a.length-1)):variables.map(()=>maxDegree);
  const ordered=points.map((_,i)=>i).sort((i,j)=>{
   for(let k=0;k<dimension;k++)if(points[i].coords[k]!==points[j].coords[k])return points[i].coords[k]-points[j].coords[k];
   return 0;
  });
+ // For a sufficiently large complete grid, freeze entire coordinate slices
+ // BEFORE inspecting values. Both factored and dense fit use the same split,
+ // so a failed factored holdout cannot be recycled into a dense fit.
+ const sliceMode=grid.complete&&maxDegree>=1&&grid.axes.every(xs=>xs.length>=Math.max(4,maxDegree+2));
+ let holdout=null,train=null;
+ if(sliceMode){
+  const extremes=grid.axes.map(xs=>xs.at(-1));
+  holdout=ordered.filter(i=>points[i].coords.some((x,k)=>x===extremes[k]));
+  const check=new Set(holdout);
+  train=ordered.filter(i=>!check.has(i));trainCount=train.length;holdoutCount=holdout.length;
+ }
+ const scope=sliceMode?'各軸で最大の座標をもつ面をすべて検算専用にします。':
+  grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
+ function result(candidate,reason,attempts,rankDegree){
+  const factored=candidate?.kind==='separable',terms=candidate?.terms??null;
+  const simple=factored?factorExpr(candidate,variables):terms?expr(terms):null;
+  const notice=factored?'軸ごとの多項式の積が、各軸の未使用の検算面を含む全点に一致しました。未証明の候補です。':
+   candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
+   reason==='holdout-mismatch'?'学習データに一致した候補は独立検算に不一致でした。候補は表示しません。':
+   reason==='arithmetic-budget'?'厳密な有理数計算の上限を超えたため、推定を中止しました。':
+   '学習点に一致し、係数を一意に決められる候補がありません。独立な座標の追加や次数設定を試してください。';
+  return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
+   samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms:terms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
+   structure:{type:factored?'変数ごとの積の推定':'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
+   search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout.slice(),holdoutMode:sliceMode?'coordinate-slices':'point',maxDegree,maxUnknowns,attempts,rankDegree,reason},
+   sampleNotice:notice};
+ }
+ if(sliceMode){
+  let candidate;
+  try{
+   candidate=fitSeparable(points,train,grid.axes.map(xs=>xs.slice(0,-1)),maxDegree,maxUnknowns);
+   if(candidate){
+    if(!holdout.every(i=>factorValue(candidate,points[i].coords).eq(points[i].value)))return result(null,'holdout-mismatch',1,null);
+    return result(candidate,'holdout-match',1,null);
+   }
+  }catch(err){
+   if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
+   return result(null,'arithmetic-budget',1,null);
+  }
+ }
  const exps=monomials(maxDegree,caps).slice(0,Math.min(trainCount,maxUnknowns));
  const rows=rowsFor(points,exps,maxDegree),lengths=[];
  for(let d=0,last=0;d<=maxDegree;d++){
@@ -212,13 +301,17 @@ function analyze(text,options={}){
  // Choose holdout using only coordinates, leaving rank-certified rows for
  // the largest supported model. No held-out values aid fit or degree choice.
  let largest=null, certified=null;
+ const allowed=train||ordered;
  for(let i=lengths.length-1;i>=0;i--){
-  largest=lengths[i];certified=chooseRows(rows,ordered,largest.cols);
+  largest=lengths[i];certified=chooseRows(rows,allowed,largest.cols);
   if(certified)break;
  }
- const keep=new Set(certified),spare=ordered.filter(i=>!keep.has(i));
- const holdout=Array.from({length:holdoutCount},(_,i)=>spare[Math.floor((i+0.5)*spare.length/holdoutCount)]),check=new Set(holdout);
- const train=ordered.filter(i=>!check.has(i));
+ if(!sliceMode){
+  const keep=new Set(certified),spare=ordered.filter(i=>!keep.has(i));
+  holdout=Array.from({length:holdoutCount},(_,i)=>spare[Math.floor((i+0.5)*spare.length/holdoutCount)]);
+  const check=new Set(holdout);
+  train=ordered.filter(i=>!check.has(i));
+ }
  let candidate=null,attempts=0,reason='fit-unavailable';
  try{
   for(const {degree,cols} of lengths){
@@ -239,19 +332,9 @@ function analyze(text,options={}){
   if(!(err instanceof RangeError)&&!err.message.includes('大きすぎます'))throw err;
   reason='arithmetic-budget';
  }
- const polynomialTerms=candidate?.terms??null, simple=candidate?expr(polynomialTerms):null;
- const scope=grid.complete?'完全格子では各変数の次数を、その座標の異なる値の個数−1以下に制限します。':'格子の欠損や散在点を補わず、入力点だけを使います。';
- const notice=candidate?'入力の全点に一致した未証明の候補です。未入力の座標での一致は保証しません。':
-  reason==='holdout-mismatch'?'学習データに一致した最小次数の候補は独立検算に不一致でした。候補は表示しません。':
-  reason==='arithmetic-budget'?'厳密な有理数計算の上限を超えたため、推定を中止しました。':
-  '学習点に一致し、係数を一意に決められる候補がありません。独立な座標の追加や次数設定を試してください。';
- return {mode:'samples-nd',source:'User supplied '+dimension+'D data ('+count+' samples)',variables,dimension,grid,
-  samplePoints:points,count,seq:points.map(p=>p.value),candidate,polynomialTerms,simple,fast:null,g:null,gf:null,steps:[],predictions:[],
-  structure:{type:'多変数多項式の推定',reason:trainCount+'件で候補を決め、別の'+holdoutCount+'件で厳密検算。'+scope},
-  search:{train:trainCount,holdout:holdoutCount,holdoutRows:holdout,maxDegree,maxUnknowns,attempts,rankDegree:largest.degree,reason},
-  sampleNotice:notice};
+ return result(candidate,reason,attempts,largest.degree);
 }
 
-root.SigmaSampleND={parse,analyze};
+root.SigmaSampleND={parse,analyze,evaluateCandidate};
 if(typeof module!=='undefined')module.exports=root.SigmaSampleND;
 })(typeof globalThis!=='undefined'?globalThis:this);
