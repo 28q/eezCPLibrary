@@ -116,5 +116,146 @@ for(const auto& query:qs){
 `;
  return {defs,body};
 }
-root.SigmaNested={match,evaluate,cpp};if(typeof module!=='undefined')module.exports=root.SigmaNested;
+// Shift every coordinate by its lower endpoint. For a nonnegative sum cap t,
+// add one slack coordinate and use inclusion-exclusion on each upper cap.
+const BOX_ID='heterogeneous-box-total';
+function boxLinearShape(a){
+ if(a.type==='num')return a.value.b===1n;
+ if(a.type==='var')return true;
+ if(a.type==='neg')return boxLinearShape(a.x);
+ return a.type==='bin'&&
+  (['+','-'].includes(a.op)||a.op==='*'&&(!E.freeVariables(a.left).length||!E.freeVariables(a.right).length))&&
+  boxLinearShape(a.left)&&boxLinearShape(a.right);
+}
+function boxMatch(ast){
+ const levels=[];
+ let cell=ast;
+ while(isSum(cell)&&cell.args.length===4){
+  const [body,k,L,U]=cell.args;
+  if(k.type!=='var'||levels.length>=6)return null;
+  levels.push({k:k.name,L,U});cell=body;
+ }
+ if(levels.length<3||cell.type!=='num'||!cell.value.eq(1))return null;
+ const vars=E.freeVariables(ast),ids=levels.map(x=>x.k),prior=ids.slice(0,-1);
+ if(vars.length>8||new Set(ids).size!==ids.length||ids.some(k=>vars.includes(k))||
+    [...vars,...ids].some(k=>Object.hasOwn(Object.prototype,k)||k==='prototype'))return null;
+ function form(a,cut=false){
+  const allowed=cut?[...vars,...prior]:vars;
+  if(!boxLinearShape(a)||E.freeVariables(a).some(k=>!allowed.includes(k)))return null;
+  const ts=O.multivariate(a,allowed);
+  if(!ts)return null;
+  const coeff=[],seen=new Set();let c=0n;
+  for(const {coefficient,powers} of ts){
+   if(coefficient.b!==1n||abs(coefficient.a)>LIMIT)return null;
+   const v=Object.entries(powers);
+   if(!v.length){c=coefficient.a;continue;}
+   if(v.length!==1||v[0][1]!==1)return null;
+   const [[k]]=v;
+   if(prior.includes(k)){
+    if(!cut||coefficient.a!==-1n)return null;
+    seen.add(k);
+   }else coeff.push([k,coefficient.a]);
+  }
+  return cut&&seen.size!==prior.length?null:{c,coeff};
+ }
+ function split(a,op){
+  if(a.type!=='call'||a.name!==op||a.args.length!==2)return null;
+  for(const i of [0,1]){
+   const edge=form(a.args[i]),requested=form(a.args[1-i],true);
+   if(edge&&requested)return [edge,requested];
+  }
+  return null;
+ }
+ const box=levels.slice(0,-1).map(({L,U})=>[form(L),form(U)]);
+ if(box.some(pair=>pair.some(x=>!x)))return null;
+ const last=levels.at(-1),top=split(last.U,'min');
+ if(!top)return null;
+ const bottom=split(last.L,'max'),floor=bottom?.[0]??form(last.L);
+ if(!floor)return null;
+ box.push([floor,top[0]]);
+ return {id:BOX_ID,box,high:top[1],low:bottom?.[1]??null,proven:true,
+  name:'整数箱と総和の範囲の格子点数 → 仕切りの数え上げと包除',
+  cost:'1クエリ O(T + D·2^D) 回の整数算術、追加メモリ O(D)。D は次元、T は全端点の一次式の項数。各区間の幅は実行時間に影響しない。',
+  condition:'3≤D≤6、各 xᵢ∈[Lᵢ,Uᵢ]。総和の上限 H、または両端を含む範囲 [G,H]。Lᵢ,Uᵢ,G,H は絶対値10¹²以下の入力の整数一次式。空区間の場合は0。C++ は法998244353。',
+  definition:'各座標が指定区間に収まり、座標の総和が指定区間（または上限以下）となる整数点の個数を求める。',
+  derivation:'下端を引いて各座標を非負にし、未使用分を表す変数を1個追加する。上端を超えた座標の集合ごとに個数 C(t+D,D) を足し引きする。総和の下限があれば、上限までの個数から下限の直前までを引く。'};
+}
+function boxEval(p,env){
+ const bound=f=>{
+  const v=evalAffine(f,env);
+  if(abs(v)>LIMIT)throw Error('整数箱と総和の端点の絶対値は10¹²以下です');
+  return v;
+ };
+ let base=0n,maximum=0n,volume=1n;
+ const gaps=[];
+ for(const [a,b] of p.box){
+  const L=bound(a),U=bound(b);
+  if(L>U)return q(0);
+  const w=U-L;gaps.push(w+1n);base+=L;maximum+=w;volume*=w+1n;
+ }
+ const H=bound(p.high),G=p.low===null?null:bound(p.low);
+ if(G!==null&&G>H)return q(0);
+ const d=gaps.length,D=BigInt(d);
+ let factorial=1n;for(let i=2n;i<=D;i++)factorial*=i;
+ function prefix(t){
+  if(t<0n)return 0n;
+  if(t>=maximum)return volume;
+  let result=0n,omitted=0n,gray=0;
+  for(let i=0;i<1<<d;i++){
+   if(i){
+    const bit=i&-i;gray^=bit;
+    const k=31-Math.clz32(bit);omitted+=(gray&bit)?gaps[k]:-gaps[k];
+   }
+   const r=t-omitted;
+   if(r>=0n){
+    let v=1n;for(let j=1n;j<=D;j++)v*=r+j;
+    const ways=v/factorial;result+=(i&1)?-ways:ways;
+   }
+  }
+  return result;
+ }
+ return q(prefix(H-base)-(G===null?0n:prefix(G-base-1n)));
+}
+function boxCpp(p,{field,bindings}){
+ const d=p.box.length,form=f=>'checked_signed(__int128('+f.c+'LL)'+f.coeff.map(([k,c])=>'+__int128('+c+'LL)*'+field(k)).join('')+')';
+ const blocks=p.box.map(([l,u],i)=>`{const long long l=${form(l)},u=${form(u)};if(l>u)continue;
+   gap[${i}]=u-l+1;base+=l;maximum+=u-l;volume*=mint(gap[${i}]);}`).join('\n');
+ const low=p.low?`const long long G=${form(p.low)};if(G>H)continue;`:'';
+ const result=p.low?'prefix(H-base)-prefix(G-base-1)':'prefix(H-base)';
+ const factorial=Array.from({length:d},(_,i)=>i+1).reduce((a,b)=>a*b,1);
+ const body=String.raw`
+const mint inv_factorial=mint(${factorial}).inv();
+for(auto q:qs){${bindings}
+ long long base=0,maximum=0,gap[${d}];
+ mint volume=1;
+ ${blocks}
+ const long long H=${form(p.high)};
+ ${low}
+ const auto prefix=[&](long long t)->mint{
+  if(t<0)return 0;
+  if(t>=maximum)return volume;
+  // Bounds imply |t| <= 7*10^12+1 and subset offsets <= 12*10^12+6.
+  // Multiply the binomial's D linear factors modulo MOD, never as integers.
+  long long omitted=0;unsigned gray=0;mint total=0;
+  for(unsigned i=0;i<(1U<<${d});i++){
+   if(i){
+    const unsigned bit=i&(~i+1U);gray^=bit;
+    const auto w=gap[__builtin_ctz(bit)];omitted+=(gray&bit)?w:-w;
+   }
+   const long long r=t-omitted;
+   if(r>=0){
+    mint ways=1;
+    for(int k=1;k<=${d};k++)ways*=mint(r+k);
+    total+=(i&1)?-ways:ways;
+   }
+  }
+  return total*inv_factorial;
+ };
+ answer[q.id]=${result};
+}
+`;
+ return {defs:'',body};
+}
+const boxTotal={ID:BOX_ID,match:boxMatch,evalAt:boxEval,cpp:boxCpp};
+root.SigmaNested={match,evaluate,cpp,boxTotal};if(typeof module!=='undefined')module.exports=root.SigmaNested;
 })(typeof globalThis!=='undefined'?globalThis:this);

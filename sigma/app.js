@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma25';
+const BUILD='20261220-sigma27';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -179,6 +179,18 @@ async function run(){
   if(id!==job)return;if(!data||(!['queries','samples','samples-nd'].includes(data.mode)&&(!data.simple||!data.structure||!data.search)))throw Error('解析結果に必要な情報がありません。計算用ファイルを一式更新してください。');result=data;if(data.mode==='queries')inspectedQueryArrays.set(data,options.array);render();globalThis.SigmaFlow?.renderResult(data);$('stale').hidden=source===$('expression').value&&options.start===Number($('start').value)&&options.count===Number($('count').value)&&options.maxOrder===Number($('max-order').value)&&options.maxDegree===Number($('max-degree').value);$('query-timing').textContent=Math.round(performance.now()-time)+' ms';$('timing').textContent=(data.count||options.count)+' terms · '+Math.round(performance.now()-time)+' ms';try{localStorage.setItem('sigma-lab-input',source);localStorage.setItem('sigma-lab-state',JSON.stringify({source,mode:options.mode,samples:options.samples,sampleFormat:options.sampleFormat,sampleDimensions:options.sampleDimensions,sampleStart:options.sampleStart,variables:options.variables,parameters:options.parameters,queries:options.queries,array:options.array}))}catch{}}
  catch(e){if(id!==job||e===SigmaWorkerJob.CANCELLED)return;console.error(e);$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('query-results').hidden=true;if(result)$('stale').hidden=false}finally{if(id===job)setCalculating(false)}
 }
+function renderSamplePredictions(predictions){
+ const host=$('sample-predictions');
+ const lines=predictions.map(p=>'a('+p.n+')'+(p.value===null?' は未定義（分母 0）':' = '+p.value));
+ const title='次の値の予測（未証明）',text=lines.join('、');
+ if(text.length<=250){host.textContent=text?title+': '+text:'';return;}
+ const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
+ summary.textContent=title+'を表示 · '+lines.length+'件';
+ for(const text of lines){
+  const li=document.createElement('li');li.textContent=text;list.append(li);
+ }
+ details.append(summary,list);host.replaceChildren(details);
+}
 function render(){if(result.mode==='queries'){renderQueries();return;}
  if(result.mode==='samples-nd'){renderSampleND();return;}
  const returnToSequenceSamples=result.mode==='samples'&&$('results').hasAttribute('data-samples-nd');
@@ -187,7 +199,7 @@ function render(){if(result.mode==='queries'){renderQueries();return;}
  $('value-columns').innerHTML='<th scope="col">n</th><th scope="col">a(n) · 厳密値</th><th scope="col">用途</th>';
  $('query-results').hidden=true;const isData=result.mode==='samples';const heldRows=isData&&Array.isArray(result.search.holdoutRows)?new Set(result.search.holdoutRows):null;
  const held=i=>isData?(heldRows?heldRows.has(i):i>=result.search.train):(result.g&&!result.g.proven&&i>=result.g.train);
- $('sample-summary').hidden=!isData;$('identity-badge').className='badge '+(isData?'amber':'green');$('identity-title').textContent=isData?'データに一致する多項式候補':'式の簡約';if(isData){$('sample-notice').textContent=result.sampleNotice;$('sample-predictions').textContent=result.predictions.length?'次の値の予測（未証明）: '+result.predictions.map(p=>'a('+p.n+')'+(p.value===null?' は未定義（分母 0）':' = '+p.value)).join('、'):'';}let {simple,steps,seq,g,gf,start,count}=result;$('results').hidden=false;$('terms-badge').textContent=count;$('simplified').innerHTML=simple?math(simple):'—';$('identity-badge').textContent=steps.length?'恒等式で変形':'入力の定義';$('identity-note').textContent=steps.length?'n ≥ 0 の整数で成り立つ、登録済みの変形規則を適用しました。':'登録済みの簡約規則では、これ以上変形できませんでした。';if(isData){$('identity-badge').textContent=simple?'推測・未証明':'未検出';$('identity-note').textContent=result.sampleNotice;}$('steps').hidden=!steps.length;$('step-list').innerHTML=steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('');
+ $('sample-summary').hidden=!isData;$('identity-badge').className='badge '+(isData?'amber':'green');$('identity-title').textContent=isData?'データに一致する多項式候補':'式の簡約';if(isData){$('sample-notice').textContent=result.sampleNotice;renderSamplePredictions(result.predictions);}let {simple,steps,seq,g,gf,start,count}=result;$('results').hidden=false;$('terms-badge').textContent=count;$('simplified').innerHTML=simple?math(simple):'—';$('identity-badge').textContent=steps.length?'恒等式で変形':'入力の定義';$('identity-note').textContent=steps.length?'n ≥ 0 の整数で成り立つ、登録済みの変形規則を適用しました。':'登録済みの簡約規則では、これ以上変形できませんでした。';if(isData){$('identity-badge').textContent=simple?'推測・未証明':'未検出';$('identity-note').textContent=result.sampleNotice;}$('steps').hidden=!steps.length;$('step-list').innerHTML=steps.map(s=>'<li>'+escapeHTML(s)+'</li>').join('');
  if(isData&&result.fast?.kind==='quasipolynomial'){
   const plan=result.fast;
   $('identity-title').textContent='剰余別の多項式候補：周期 '+plan.period;
@@ -242,7 +254,9 @@ function render(){if(result.mode==='queries'){renderQueries();return;}
   $('simplified').textContent='b(k) = a('+start+' + '+stride+'k)（k ≥ 0）／'+
     E.recurrenceText(g).replace(/\ba\(/g,'b(').replace(/\bn\b/g,'k');
  }
- $('gf-formula').textContent=gf?gf.formula:'—';$('gf-badge').textContent=gf?(gf.proven?'既知の '+(gf.kind.includes('指数')?'EGF':'OGF'):'推測・未証明'):'未検出';$('gf-note').textContent=isData&&gf?'入力データから得た未証明の候補。G(x)=Σ a('+(result.fast.kind==='polynomial'?0:start)+'+k)x^k。':gf?(gf.kind+' · '+(gf.proven?'定義・既知の公式から取得。':gf.algebraic?'G(x)=Σ a(n)xⁿ。最後の8係数で独立検算。枝は初期係数で選択。':'定数係数の漸化式候補から構成。')):(start!==0?'母関数を調べるには開始 n を 0 にしてください。':'登録公式・有理型候補では検出できませんでした。存在しないことを意味しません。');
+ const gfIssue=gf?.algebraic?SigmaFastCPP.algebraicFieldIssue(result):null;
+ const gfChecked=gf?.validation?' 先頭'+gf.validation.train+'係数で推定し、残り'+gf.validation.holdout+'係数で独立検算。':'';
+ $('gf-formula').textContent=gf?gf.formula:'—';$('gf-badge').textContent=gf?(gf.proven?'既知の '+(gf.kind.includes('指数')?'EGF':'OGF'):'推測・未証明'):'未検出';$('gf-note').textContent=isData&&gf?'入力データから得た未証明の候補。G(x)=Σ a('+(result.fast.kind==='polynomial'?0:start)+'+k)x^k。':gf?(gf.kind+' · '+(gf.proven?'定義・既知の公式から取得。':gf.algebraic?'G(x)=Σ a(n)xⁿ。入力から推定した未証明の関係式。'+gfChecked+(gfIssue?' '+gfIssue:''):'定数係数の漸化式候補から構成。')):(result.algebraicNotice||(start!==0?'母関数を調べるには開始 n を 0 にしてください。':'登録公式・有理型候補では検出できませんでした。存在しないことを意味しません。'));
  $('recurrence').textContent=g?E.recurrenceText(g):strided?'元の数列の漸化式は未検出です。「等間隔の部分列の候補」に、部分列だけの漸化式を表示しています。':'探索範囲内に、検算を通過する候補はありません。';$('rec-badge').textContent=g?(g.proven?'記号的検証済み':'推測・未証明'):'未検出';$('rec-note').textContent=g?'階数 '+g.order+' · 係数の次数 '+g.degree+(g.proven?' · 記号的に検証。':' · '+g.train+' 項から推測 / 未使用の '+g.holdout+' 項で一致。')+g.method+(g.primes?'（'+g.primes.length+'素数、未知係数'+g.unknowns+'）':'')+'。'+(g.proven?g.certificate:'有限個の一致は証明ではありません。'):'階数 ≤ '+result.search.maxOrder+'、次数 ≤ '+result.search.maxDegree+'、未知係数 ≤ '+result.search.maxUnknowns+'、探索した候補 '+result.search.attempts+'。指定範囲の必要項数の目安は '+result.search.sampleRequirement+' 項です。見つからないことは不存在の証明ではありません。';
  if(!g&&result.recurrenceNotice)$('rec-note').textContent=result.recurrenceNotice;
  $('differential-panel').hidden=!result.differential;if(result.differential){$('differential-formula').textContent=result.differential.formula;$('differential-definition').textContent=result.differential.definition;$('differential-status').textContent=result.differential.proven?'PROVEN — 証明済み漸化式から形式的に導出':'GUESSED — 未証明の漸化式候補に依存します';}$('sequence-label').textContent='n = '+start+' … '+(isData?result.samplePoints[Math.min(7,seq.length-1)].n:start+Math.min(7,seq.length-1));$('sequence').innerHTML=seq.slice(0,8).map((x,i)=>'<div><small>n = '+(isData?result.samplePoints[i].n:start+i)+'</small><b title="'+x+'">'+x+'</b></div>').join('');$('value-rows').innerHTML=seq.map((x,i)=>'<tr class="'+(held(i)?'holdout':'')+'"><td>'+(isData?result.samplePoints[i].n:start+i)+'</td><td>'+x+'</td><td>'+(isData?(!held(i)?'入力値・推定用':result.fast?'入力値・検算一致':'入力値・検算用'):g&&!g.proven?(i<g.train?'係数の推定':'独立検算 ✓'):'厳密評価')+'</td></tr>').join('');document.querySelector('#code-mode option[value="direct"]').disabled=isData;document.querySelector('#code-mode option[value="recurrence"]').disabled=!g;if(isData&&$('code-mode').value==='direct')$('code-mode').value='fast-nth';if(isData&&!g)$('rec-note').textContent=result.polynomial?'多項式候補を検出しました。 '+result.search.train+'件で決定し、残り'+result.search.holdout+'件で検算しています。':result.sampleNotice;if(!g&&$('code-mode').value==='recurrence')$('code-mode').value='fast-nth';$('structure-note').textContent=result.structure.type+'：'+result.structure.reason;$('algorithm-note').textContent=result.fast?result.fast.method+' ／ '+(result.fast.proven?'恒等式・記号的検証に基づく':'推測に基づく・未証明'):'対応する高速計算法は未検出です。項数・探索上限の変更や厳密値モードを利用してください。';$('complexity-note').textContent=result.fast?'第N項: '+result.fast.nthComplexity+' ／ 列: '+result.fast.prefixComplexity+'。M(t)=O(t log t)。':'';renderCode();}

@@ -69,13 +69,13 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const PP=root.SigmaPeriodicProduct||(typeof require!=='undefined'?require('./sigma-periodic-product.js'):null);
   const generated=PP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='power-polynomial-product'){
+ if(p.id==='power-polynomial-product'||p.id==='telescoping-rational-product'){
   const POWP=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
-  const generated=POWP.cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='power-polynomial-product'?POWP:POWP.telescoping).cpp(p,{field,integer,bindings,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='nested-affine-clip'){
+ if(p.id==='nested-affine-clip'||p.id==='heterogeneous-box-total'){
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
-  const generated=N.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='nested-affine-clip'?N:N.boxTotal).cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='piecewise-affine-polynomial'){
   const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);

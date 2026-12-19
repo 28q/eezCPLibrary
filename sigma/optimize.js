@@ -314,7 +314,11 @@ function analyze(source,options={},boundAst=null){
  res.g=g;res.differential=differentialEquation(g,res.seq,res.start);
  res.recurrenceNotice=recurrenceRejected==='holdout-singular'?'推定点から選んだ漸化式は、検算点の値を一意に決められませんでした。別の漸化式は再試行していません。':
   recurrenceRejected==='holdout-mismatch'?'推定点から選んだ漸化式は独立検算に一致しませんでした。別の漸化式は再試行していません。':'';
- if(!res.gf&&res.start===0&&!g&&!recurrenceRejected)res.gf=E.algebraicGF(res.seq.slice(0,128));res.search={maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,exactSearch:!!options.exactSearch,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+10,bmOrder:bm&&bm.order,holdout:8,train,recurrenceReason:recurrenceRejected||(g?(knownTemplate?'known':certified?'symbolic':'holdout-match'):'no-fit')};res.fast=planFor(res);
+ const algebraicCheck={};
+ if(!res.gf&&res.start===0&&!g&&!recurrenceRejected)res.gf=E.algebraicGF(res.seq,algebraicCheck);
+ res.algebraicNotice=algebraicCheck.status==='mismatch'?'推定した代数的母関数は n = '+algebraicCheck.n+' の係数が独立検算に一致しませんでした。別の候補は再試行していません。':
+  algebraicCheck.status==='budget'?'代数的母関数の独立検算が厳密計算の上限を超えたため、この候補は採用しません。':'';
+ res.search={maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,exactSearch:!!options.exactSearch,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+10,bmOrder:bm&&bm.order,holdout:8,train,recurrenceReason:recurrenceRejected||(g?(knownTemplate?'known':certified?'symbolic':'holdout-match'):'no-fit')};res.fast=planFor(res);
  if(res.fast&&res.fast.kind==='rational'&&res.fast.start===0)res.gf={kind:'通常母関数'+(res.fast.proven?'':'（推測）'),formula:'('+E.polyText(res.fast.P,'x')+') / ('+E.polyText(res.fast.Q,'x')+')',proven:res.fast.proven};
  if(res.fast){res.fast.nthComplexity=complexity(res.fast,'nth');res.fast.prefixComplexity=complexity(res.fast,'prefix');res.fast.modulus=Number(MOD)}
  return res;
