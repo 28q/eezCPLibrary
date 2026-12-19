@@ -73,7 +73,7 @@ function match(ast){
  const coeff=O.polynomial(O.substitute(weight,k,{type:'var',name:'n'}));
  if(!coeff||coeff.length>DEGREE+1||coeff.some(c=>c.b%M===0n))return null;
  return {id:ID, name:'サイズの剰余を指定した二項和 → 巡回多項式',proven:true,n,r,base:base||num(1),coeff,stride:Number(stride),
-  cost:'入力 (N,a) が同じ行はべき乗を共有。1組につき O(s² log(N+2) + ds)、各行 O(d²+1)、整列 O(Q log Q)。追加メモリ O((d+1)s+Q)。d は重みの次数。',
+  cost:'入力 (N,a) が同じ行はべき乗を共有。1組につき O(s² log(N+2) + ds)、近い N への更新は O(s·差+ds)。各行 O(d²+1)、整列 O(Q log Q)。追加メモリ O((d+1)s+Q)。d は重みの次数。',
   condition:'Σ P(k)a^k C(N,sk+r)。固定整数 2 ≤ s ≤ 64、0 ≤ r < s、0 ≤ N ≤ 10¹²、P は8次以下。a は入力の非負整数か、分母が法で非零の固定有理数。初項 k=0 から全ての非零項を含む。画面の厳密値は N ≤ 2048（a=0 なら N ≤ 10¹²）、結果は4万bitまで。',
   definition:'条件 |X|≡r (mod s) を満たす部分集合 X に、k=(|X|−r)/s の重み P(k)a^k を掛けて合計します。出力するC++は法 998244353。',
   derivation:'x^s=a として (1+x)^N の x^r の係数を取ると、C(N,sk+r)a^k が集まります。P((j−r)/s) を C(j,h) の基底に展開し、C(j,h)C(N,j)=C(N,h)C(N−h,j−h) を使います。'};
@@ -156,10 +156,9 @@ BpPoly<S> bp_power(long long n,mint base){
  return p;
 }
 template<int S,int D>
-BpStorage<D+1,S> bp_moment_table(long long n,mint base,const mint* small_inv){
+BpStorage<D+1,S> bp_moment_table(long long n,mint base,const mint* small_inv,BpPoly<S> p){
  BpStorage<D+1,S> rows{};
  const int e=(int)min<long long>(n,D);
- BpPoly<S> p=bp_power<S>(n-e,base);
  mint choose[D+1];choose[0]=1;
  for(int h=1;h<=e;++h)choose[h]=choose[h-1]*mint(n-h+1)*small_inv[h];
  for(int h=e;h>=0;--h){
@@ -174,23 +173,46 @@ BpStorage<D+1,S> bp_moment_table(long long n,mint base,const mint* small_inv){
  }
  return rows;
 }
+template<int S,int D>
+BpStorage<D+1,S> bp_moment_table(long long n,mint base,const mint* small_inv){
+ return bp_moment_table<S,D>(n,base,small_inv,bp_power<S>(max(0LL,n-D),base));
+}
 `;
 
 function cpp(p,{integer,bindings,lit}){
  const d=p.coeff.length-1,weight=p.coeff.map(lit).join(',');
  const inverse=Array.from({length:Math.max(d,p.stride-1)+1},(_,i)=>i?lit(q(1).div(i)):'0').join(',');
  const base=p.base.type==='num'?lit(p.base.value):integer(p.base),invStride=lit(q(1).div(p.stride));
+ const order=p.base.type==='num'?'u.n<v.n':'u.a.v==v.a.v?u.n<v.n:u.a.v<v.a.v';
  const body='constexpr int S='+p.stride+', D='+d+';'+
   'const mint weight[D+1]={'+weight+'}, inv['+(Math.max(d,p.stride-1)+1)+']={'+inverse+'};'+
-  'struct Work {long long n; int r,id; mint a;};vector<Work> work;work.reserve(qs.size());'+
+  'struct Work {long long n; int r,id; mint a;};vector<Work> work;work.reserve(qs.size());bool advance_possible=false;'+
   'for(auto q:qs){'+bindings+'long long N=checked_nonnegative('+integer(p.n)+');long long R=checked_nonnegative('+integer(p.r)+');'+
   'if(R>=S)throw runtime_error("binomial progression requires 0 <= r < stride");if(R>N)continue;mint A((long long)('+base+'));'+
   // If a=0 (including a divisible by MOD), only k=0 is relevant.
   'if(!A.v){mint result=weight[0];for(int j=1;j<=R;++j)result*=mint(N-j+1)*inv[j];answer[q.id]=result;continue;}'+
-  'work.push_back({N,(int)R,q.id,A});}'+
-  'sort(work.begin(),work.end(),[](const Work& u,const Work& v){return u.n==v.n?u.a.v<v.a.v:u.n<v.n;});'+
-  'long long old_n=-1;mint old_a=0;BpStorage<D+1,S> rows{};'+
-  'for(auto v:work){if(v.n!=old_n||v.a.v!=old_a.v){rows=bp_moment_table<S,D>(v.n,v.a,inv);old_n=v.n;old_a=v.a;}'+
+  'advance_possible|=N>=128+D;work.push_back({N,(int)R,q.id,A});}'+
+  'if(advance_possible)sort(work.begin(),work.end(),[](const Work& u,const Work& v){return '+order+';});'+
+  'else sort(work.begin(),work.end(),[](const Work& u,const Work& v){return u.n==v.n?u.a.v<v.a.v:u.n<v.n;});'+String.raw`
+long long old_n=-1,previous_exponent=-1;mint old_a=0;BpStorage<D+1,S> rows{};BpPoly<S> power{};
+for(auto v:work){
+ if(v.n!=old_n||v.a.v!=old_a.v){
+  const long long exponent=max(0LL,v.n-D),gap=exponent-previous_exponent;
+  // Within one base group the same cyclic ring is used. The moment
+  // builder takes this power by value, leaving it valid for later N.
+  if(exponent<128){
+   rows=bp_moment_table<S,D>(v.n,v.a,inv);
+   previous_exponent=-1;
+  }else{
+   if(v.a.v==old_a.v&&0<=gap&&gap<=8){
+    for(long long j=0;j<gap;++j)bp_times_linear<S>(power,v.a);
+   }else power=bp_power<S>(exponent,v.a);
+   rows=bp_moment_table<S,D>(v.n,v.a,inv,power);
+   previous_exponent=exponent;
+  }
+  old_n=v.n;old_a=v.a;
+ }
+`+
   'mint values[D+1],ans=0;for(int i=0;i<=D;++i){mint x=mint(i-v.r)*mint('+invStride+');'+
   'mint value=0;for(int j=D;j>=0;--j)value=value*x+weight[j];values[i]=value;}'+
   'for(int h=0;h<=D;++h){ans+=values[0]*rows[h][v.r];for(int j=0;j<D-h;++j)values[j]=values[j+1]-values[j];}'+
