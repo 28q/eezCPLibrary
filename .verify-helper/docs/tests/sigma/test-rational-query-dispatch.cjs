@@ -107,7 +107,8 @@ try{
  count+=large;
  const over=send(exe,Array.from({length:60000},(_,i)=>U-2n*BigInt(i)));
  assert.equal(over.status,1);
- assert.match(over.stderr,/sparse rational query work limit/);
+ assert.equal(over.stdout,'');
+ assert.match(over.stderr,/120000000 outside the selected prefix; split the query batch/);
  // Nonmonic and improper GF: (2+11 x^31)/(2-6 x^3). Its index classes
  // are known geometric sequences; this independently tests sparse lag 3.
  const oddPlan=RQ.match({kind:'lookup',variable:'x',sequence:{kind:'rational',proven:true,
