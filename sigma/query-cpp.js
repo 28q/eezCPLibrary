@@ -56,9 +56,10 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const Tri=root.SigmaTriGeometric||(typeof require!=='undefined'?require('./sigma-tri-geometric.js'):null);
   const generated=Tri.cpp(p,{field,lit});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='affine-floor-moments'||p.id==='clipped-half-plane-lattice'){
+ if(['affine-floor-moments','clipped-half-plane-lattice','rational-strip-lattice'].includes(p.id)){
   const FM=root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null);
-  const generated=(p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:FM).cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
+  const backend=p.id==='clipped-half-plane-lattice'?FM.clippedHalfPlane:p.id==='rational-strip-lattice'?FM.rationalStrip:FM;
+  const generated=backend.cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='rectangle-difference-kernel'){
   const RD=root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null);

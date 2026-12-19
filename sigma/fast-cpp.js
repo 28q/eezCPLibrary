@@ -200,8 +200,32 @@ function ratioLiterals(plan,domain=rationalValueDomain(plan)){
  if(domain.zero)throw Error('法 998244353 で分母が零多項式のため、C++ は生成できません。');
  return 'static const Poly A='+poly(plan.A)+',B='+poly(plan.B)+';';
 }
+// A fitted exact candidate may exist even though its emitted literals
+// cannot be represented in the chosen field. Use the actual plan literals,
+// not raw observations or pointwise cancellation after evaluating a term.
+function sampleFieldIssue(result){
+ const plan=result?.mode==='samples'?result.fast:null;
+ if(!plan)return null;
+ let c=[],seeds=[];
+ switch(plan.kind){
+  case 'polynomial':c=plan.p;break;
+  case 'quasipolynomial':c=plan.branches?.flat();break;
+  case 'piecewise-polynomial':c=[...(plan.left||[]),...(plan.right||[])];break;
+  case 'eventual-periodic':seeds=[...(plan.seeds||[]),...(plan.tail||[])];break;
+  case 'sparse-exponential-values':c=[plan.constant,...(plan.terms||[]).map(t=>t.coefficient)];break;
+  case 'p-recursive':c=plan.p?.flat();seeds=plan.seeds;break;
+  case 'rational-values':c=[...(plan.A||[]),...(plan.B||[])];break;
+  case 'rational':c=[...(plan.P||[]),...(plan.Q||[])];break;
+  case 'stride-recurrence':c=[...(plan.P||[]),...(plan.Q||[])];seeds=plan.seeds;break;
+ }
+ const mod=BigInt(O.MOD),bad=a=>a?.some(x=>typeof x?.b==='bigint'&&x.b%mod===0n);
+ if(bad(c))return 'この候補の係数の分母が 998244353 の倍数で、この法の C++ は生成できません。';
+ if(bad(seeds))return 'この候補が参照する値または初期値の分母が 998244353 の倍数で、この法の C++ は生成できません。';
+ return null;
+}
 function generate(result,target='nth'){
  const plan=result.fast;if(!plan)throw Error('この式に対応する高速計算方法はまだ検出できません。探索上限・項数を増やすか、厳密計算モードを使ってください。');
+ const fieldIssue=sampleFieldIssue(result);if(fieldIssue)throw Error(fieldIssue);
  const strided=plan.kind==='stride-recurrence';
  if(strided){
   if(target!=='nth')throw Error('等間隔の部分列候補は、指定添字1点のC++生成だけに対応します。');
@@ -302,5 +326,5 @@ function generate(result,target='nth'){
  return comment+[...used].map(k=>units[k].code).join('\n')+'\n'+definitions.join('\n')+'\n'+wrapper+'\n\n#ifndef SIGMA_NO_MAIN\nint main(){try{long long N;if(!(cin>>N)||N<0)throw runtime_error("N must be nonnegative");'+main+'}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n#endif\n';
 }
 function library(names){let used=new Set();function add(k){if(used.has(k))return;for(let dep of units[k].deps)add(dep);used.add(k)}for(let name of names)add(name);return [...used].map(k=>units[k].code).join('\n')}
-root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
+root.SigmaFastCPP={generate,library,rationalData,rationalValueDomain,sampleFieldIssue};if(typeof module!=='undefined')module.exports=root.SigmaFastCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma22';
+const BUILD='20261220-sigma23';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -324,7 +324,16 @@ function functionButtons(){
  $('function-buttons').addEventListener('pointerover',explain);$('function-buttons').addEventListener('focusin',explain);
 }
 document.addEventListener('click',event=>{let el=event.target.closest('button');if(!el)return;if(el.dataset.view)view(el.dataset.view);if(el.dataset.tab)tab(el.dataset.tab,{focus:!resultTabs.includes(el)});if(el.dataset.insert)insert(el.dataset.insert);if(el.dataset.example!==undefined){globalThis.SigmaFlow?.setChoice('sequence');$('input-mode').value='sequence';modeChanged();$('expression').value=examples[Number(el.dataset.example)];$('start').value=0;preview();view('calculator');tab('overview');run()}});
-$('expression').addEventListener('input',()=>{invalidate();preview()});$('expression').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&(!e.shiftKey||e.ctrlKey||e.metaKey)){e.preventDefault();run()}});$('calculate').addEventListener('click',run);$('sample-calculate').addEventListener('click',run);$('function-name').addEventListener('input',renderCode);$('query-function-name').addEventListener('input',renderQueryCode);$('code-mode').addEventListener('change',renderCode);$('function-search').addEventListener('input',dictionary);$('category').addEventListener('change',dictionary);['start','count','max-order','max-degree','max-unknowns','max-attempts','exact-search'].forEach(id=>$(id).addEventListener('change',()=>{invalidate()}));
+const expressionInput=$('expression');
+let formulaComposing=false;
+expressionInput.addEventListener('input',()=>{invalidate();preview()});
+expressionInput.addEventListener('compositionstart',()=>{formulaComposing=true;});
+for(const event of ['compositionend','blur'])expressionInput.addEventListener(event,()=>{formulaComposing=false;});
+expressionInput.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.defaultPrevented||formulaComposing||e.isComposing||e.keyCode===229)return;
+ if(!e.shiftKey||e.ctrlKey||e.metaKey){e.preventDefault();run();}
+});
+$('calculate').addEventListener('click',run);$('sample-calculate').addEventListener('click',run);$('function-name').addEventListener('input',renderCode);$('query-function-name').addEventListener('input',renderQueryCode);$('code-mode').addEventListener('change',renderCode);$('function-search').addEventListener('input',dictionary);$('category').addEventListener('change',dictionary);['start','count','max-order','max-degree','max-unknowns','max-attempts','exact-search'].forEach(id=>$(id).addEventListener('change',()=>{invalidate()}));
 $('download-code').addEventListener('click',()=>{if(result)download(generatedCode(),'sigma.cpp','text/x-c++src')});$('download-csv').addEventListener('click',()=>{if(result?.mode==='samples-nd'){
  const rows=[result.variables.concat('value'),...result.samplePoints.map(p=>p.coords.concat(String(p.value)))];
  download(rows.map(row=>row.join(',')).join('\r\n'),'sigma-values.csv','text/csv;charset=utf-8');return;
