@@ -13,6 +13,11 @@ function parse(text,format='pairs',start=0){
 function polynomial(points,train,degree){let coeff=[q(0)],basis=[q(1)];for(let i=0;i<Math.min(train,degree+1);i++){let {n,value}=points[i],den=E.polyEval(basis,n);let scale=value.sub(E.polyEval(coeff,n)).div(den);coeff=add(coeff,basis.map(x=>x.mul(scale)));if(points.slice(0,train).every(p=>E.polyEval(coeff,p.n).eq(p.value)))return points.slice(train).every(p=>E.polyEval(coeff,p.n).eq(p.value))?coeff:null;basis=mul(basis,[q(-n),q(1)]);}return null;}
 function ast(p){let a={type:'num',value:p.at(-1)};for(let i=p.length-2;i>=0;i--)a={type:'bin',op:'+',left:{type:'bin',op:'*',left:a,right:{type:'var',name:'n'}},right:{type:'num',value:p[i]}};return a;}
 function analyze(text,options={}){
+ if(options.sampleFormat==='table'){
+  const N=root.SigmaSampleND||(typeof require!=='undefined'?require('./sigma-samples-nd.js'):null);
+  if(!N)throw Error('多変数データ用の解析モジュールが読み込まれていません');
+  return N.analyze(text,options);
+ }
  const points=parse(text,options.sampleFormat||'pairs',Number(options.sampleStart)||0),seq=points.map(p=>p.value),start=points[0].n,count=seq.length,holdout=Math.min(8,Math.max(2,Math.floor(count/4))),train=count-holdout,consecutive=points.every((p,i)=>p.n===start+i);
  const orderCap=Math.max(1,Math.min(32,Number(options.maxOrder)||8)),degreeCap=Math.max(0,Math.min(255,options.maxDegree===undefined?4:Number(options.maxDegree))),maxUnknowns=Math.max(4,Math.min(512,Number(options.maxUnknowns)||128)),maxAttempts=Math.max(1,Math.min(256,Number(options.maxAttempts)||96));
  let p=options.exactSearch?null:polynomial(points,train,Math.min(32,degreeCap)),g=null,attempts=0,deadline=Date.now()+60000;
@@ -23,5 +28,5 @@ function analyze(text,options={}){
  const predictions=[];let extended=seq.slice();for(let i=1;fast&&i<=5;i++){const n=points.at(-1).n+i;try{let v;if(p)v=E.polyEval(p,n);else{let t=n-g.order,s=q(0);for(let j=0;j<g.order;j++)s=s.add(E.polyEval(g.p[j],t).mul(extended[t+j-start]));v=s.neg().div(E.polyEval(g.p[g.order],t));extended.push(v);}predictions.push({n,value:v});}catch{break;}}
  return {mode:'samples',source:'User supplied input/output data ('+count+' samples)',samplePoints:points,seq,start,count,simple:p?E.simplify(ast(p)):null,steps:[],g,gf,fast,polynomial:p,predictions,structure:{type:'データからの推測',reason:count+'件中、'+train+'件を候補の決定に、残り'+holdout+'件を検算に使用。'+(consecutive?'連続添字のため漸化式も探索できます。':'添字が飛んでいるため多項式候補のみを探索します。')},differential:O.differentialEquation(g,seq,start),search:{maxOrder:orderCap,maxDegree:degreeCap,maxUnknowns,maxAttempts,attempts,train,holdout,sampleRequirement:(orderCap+1)*(degreeCap+1)+orderCap+holdout+2},sampleNotice:fast?'入力データに一致する未証明の候補です。未入力の点での一致は保証しません。':options.exactSearch&&!consecutive?'指定次数の漸化式探索には連続した添字が必要です。':'検算を通る候補がありません。データの追加や探索設定の変更を試してください。'};
 }
-root.SigmaSamples={parse,analyze};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
+root.SigmaSamples={parse,analyze,parseValue:value};if(typeof module!=='undefined')module.exports=root.SigmaSamples;
 })(typeof globalThis!=='undefined'?globalThis:this);

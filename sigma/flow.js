@@ -21,15 +21,23 @@
     }
     holder.append(t);
   }
+  function inspectSampleData() {
+    const opts=sampleDataOptions(),text=el('sample-data').value;
+    if(opts.sampleFormat!=='table')return SigmaData.inspect(text,{format:opts.sampleFormat,start:el('sample-start').value});
+    try {
+      const input=SigmaSampleND.parse(text,opts),count=input.points.length;
+      return {ok:count>=4,headers:[...input.variables,'値'],rows:input.points.slice(0,6).map(p=>[...p.coords,p.value]),
+        rowCount:count,errors:count<4?['推定には4件以上の点が必要です。']:[],warnings:[]};
+    } catch(e) { return {ok:false,errors:[e.message],warnings:[]}; }
+  }
   function dataPreview() {
     if (mode.value !== 'samples' || !globalThis.SigmaData) return;
-    const current = el('sample-format').value;
-    const info = SigmaData.inspect(el('sample-data').value,{format:current,start:el('sample-start').value});
+    const current = el('sample-format').value,info=inspectSampleData();
     table(el('sigma-data-preview'),info.headers,(info.rows||[]).map(r=>Array.isArray(r)?r:r.values));
     const suggest = el('sigma-use-suggested-format');
     const format = info.recommendedFormat ?? info.recommended;
     suggest.hidden = !['pairs','values'].includes(format) || format === current;
-    el('sample-info').textContent=[info.ok ? info.rowCount+'件（先頭6件を表示）' : '',...info.errors,...info.warnings].filter(Boolean).join(' ／ ');
+    el('sample-info').textContent=[info.ok ? info.rowCount+'件（先頭'+Math.min(6,info.rowCount)+'件を表示）' : '',...info.errors,...info.warnings].filter(Boolean).join(' ／ ');
     if (!suggest.hidden) {
       suggest.dataset.format = format;
       suggest.textContent = format === 'pairs' ? '2列を n と値として扱う' : '1列を値のみとして扱う';
@@ -88,7 +96,7 @@
     el('sample-format').value=el('sigma-use-suggested-format').dataset.format;
     el('sample-format').dispatchEvent(new Event('input',{bubbles:true}));
   };
-  for (const id of ['expression','parameters','query-variables','query-points','query-array','sample-data','sample-format','sample-start']) el(id).addEventListener('input',changed);
+  for (const id of ['expression','parameters','query-variables','query-points','query-array']) el(id).addEventListener('input',changed);
   el('sigma-run-values').onclick=()=>run();
   function error(message) {
     invalidate();
@@ -102,7 +110,7 @@
     if(mode.value==='queries' && el('query-points').value.trim() && !queryPreview) choice='list';
     redraw({forceMode:true});
     if(mode.value==='samples'){
-      const data=SigmaData.inspect(el('sample-data').value,{format:el('sample-format').value,start:el('sample-start').value});
+      const data=inspectSampleData();
       if(!data.ok){error(data.errors[0]||'先に値のデータを入力してください。');el('sample-data').focus();return false;}
     }
     if(mode.value==='queries'&&queryPreview&&!queryPreview.valid){
@@ -116,7 +124,7 @@
   function resultCard(result) {
     const box=el('sigma-result');
     box.replaceChildren();
-    box.hidden=result.mode==='queries'||result.mode==='samples';
+    box.hidden=result.mode==='queries'||result.mode==='samples'||result.mode==='samples-nd';
     if (box.hidden||!globalThis.SigmaResult) return;
     let output;
     try { if(!el('copy-code').disabled) output=sequenceOutput(); } catch {}
@@ -134,7 +142,7 @@
     box.append(title,label,exact,note);
   }
   function explain(result) {
-    if(!globalThis.SigmaExplain)return;
+    if(!globalThis.SigmaExplain||result.mode==='samples-nd')return;
     const q=result.mode==='queries';
     const target=q?el('query-output').value:el('code-mode').value;
     const info=SigmaExplain.explain(result,{target,n:q?undefined:el('sigma-result-n')?.valueAsNumber,planId:q?el('query-algorithm').value:undefined});
@@ -146,6 +154,6 @@
   el('expression').addEventListener('sigma-template-change',e=>{
     el('sigma-template-hint').textContent=e.detail ? e.detail.templateLabel+'：'+e.detail.label+'（'+(e.detail.index+1)+' / '+e.detail.total+'）'+' · Tabで次の欄、Escで終了' : templateHint;
   });
-  globalThis.SigmaFlow={beforeRun,normalizedQueries,renderResult,setChoice(mode){choice=mode==='queries'?'list':'auto';queryPreview=null;lastResult=null;}};
+  globalThis.SigmaFlow={beforeRun,normalizedQueries,renderResult,dataPreview,setChoice(mode){choice=mode==='queries'?'list':'auto';queryPreview=null;lastResult=null;}};
   choice=mode.value==='queries'?'list':'auto'; redraw({forceMode:true});
 })();

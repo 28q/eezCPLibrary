@@ -5,7 +5,18 @@ const definitions = {
   sum: {label:'総和', parts:['sum(', ['body','被加数','k'], ',', ['index','添字','k'], ',', ['lower','下限','1'], ',', ['upper','上限','n'], ')']},
   prod: {label:'総積', parts:['prod(', ['body','被乗数','k'], ',', ['index','添字','k'], ',', ['lower','下限','1'], ',', ['upper','上限','n'], ')']},
   fraction: {label:'分数', parts:['((', ['numerator','分子','n'], ')/(', ['denominator','分母','2'], '))']},
-  power: {label:'累乗', parts:['((', ['base','底','n'], ')^(', ['exponent','指数','2'], '))']}
+  power: {label:'累乗', parts:['((', ['base','底','n'], ')^(', ['exponent','指数','2'], '))']},
+  binomial: {label:'二項係数', parts:['binomial(', ['n','上側の整数','n'], ',', ['k','下側の整数','2'], ')']},
+  floor: {label:'床関数', parts:['floor(', ['arg','引数','n/2'], ')']},
+  ceil: {label:'天井関数', parts:['ceil(', ['arg','引数','n/2'], ')']},
+  absolute: {label:'絶対値', parts:['abs(', ['arg','引数','n-3'], ')']},
+  min: {label:'最小値', parts:['min(', ['left','第1引数','n'], ',', ['right','第2引数','3'], ')']},
+  max: {label:'最大値', parts:['max(', ['left','第1引数','n'], ',', ['right','第2引数','3'], ')']},
+  'double-sum': {label:'二重和', parts:['sum(sum(', ['body','被加数','i+j'], ',',
+    ['index-inner','内側の添字','j'], ',', ['lower-inner','内側の下限','1'], ',', ['upper-inner','内側の上限','m'],
+    '),', ['index-outer','外側の添字','i'], ',', ['lower-outer','外側の下限','1'], ',', ['upper-outer','外側の上限','n'], ')']},
+  'floor-sum': {label:'床和', parts:['sum(floor((', ['numerator','分子','3*k+2'], ')/(',
+    ['divisor','分母','m'], ')),', ['index','添字','k'], ',', ['lower','下限','0'], ',', ['upper','上限','n-1'], ')']}
 };
 const contains = (range, start, end) => range.start <= start && end <= range.end;
 
@@ -117,8 +128,16 @@ function mount(input, toolbar) {
     input.setRangeText(value,start,end,'end');
     text = input.value;
     const frame = {kind,slots,start,end:start+value.length,index:0};
-    frames.push(frame);
-    select(frame, selected ? 1 : 0);
+    if (selected && slots.length === 1) {
+      // The selection already fills this unary template. Keep it verbatim
+      // and move the caret after the wrapper instead of selecting a missing slot.
+      input.focus();
+      input.setSelectionRange(frame.end,frame.end);
+      announce();
+    } else {
+      frames.push(frame);
+      select(frame, selected ? 1 : 0);
+    }
     input.dispatchEvent(new win.Event('input', {bubbles:true}));
   }
 

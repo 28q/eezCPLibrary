@@ -51,6 +51,7 @@ define('choose',`inline Z choose(int n,int k){
 }`);
 define('fact',`inline Z fact(int n){Z ans=1;for(int i=2;i<=n;i++)ans*=i;return ans;}`);
 builtin('abs',1,'return Q(az(x.a),x.b);');
+builtin('mod',2,'if(x.b!=1||y.b!=1||y.a<=0)throw runtime_error("mod requires integers and a positive modulus");Z r=x.a%y.a;if(r<0)r+=y.a;return Q(r,1);');
 builtin('floor',1,'return Q(Z(x.a/x.b-(x.a<0&&x.a%x.b!=0?1:0)),1);');
 builtin('ceil',1,'return Q(Z(x.a/x.b+(x.a>0&&x.a%x.b!=0?1:0)),1);');
 for(const name of ['min','max'])

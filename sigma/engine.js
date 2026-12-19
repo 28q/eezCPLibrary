@@ -46,15 +46,17 @@ const CATALOG=[
  ['gcd','最大公約数','gcd(n,12)','二つの整数の非負の最大公約数。','整数論','gcd(0,0)=0'],
  ['lcm','最小公倍数','lcm(n,12)','二つの整数の非負の最小公倍数。','整数論','lcm(a,b)=|ab|/gcd(a,b)'],
  ['abs','絶対値','abs(n)','整数または有理数の絶対値。','基本','abs(x) = |x|'],
+ ['mod','ユークリッド剰余','mod(n,5)','整数 n と正整数 m について 0 以上 m 未満の剰余。','基本','mod(−1,5) = 4'],
  ['floor','床関数','floor(n/2)','与えられた値以下の最大の整数。','基本','floor(−1/2) = −1'],
  ['ceil','天井関数','ceil(n/2)','与えられた値以上の最小の整数。','基本','ceil(1/2) = 1'],
  ['min','最小値','min(n,3)','二つの有理数の小さい方。','基本','min(a,b)'],
  ['max','最大値','max(n,3)','二つの有理数の大きい方。','基本','max(a,b)']
 ].map(([id,name,example,description,category,formula])=>({id,name,example,description,category,formula}));
-const two=new Set(['distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max']);
+const two=new Set(['distinct','range_min','range_max','range_gcd','binomial','rising','falling','stirling1','stirling1s','stirling2','eulerian','lah','harmonic2','gcd','lcm','min','max','mod']);
 const aliases={choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
 function fn(name,args){let key=name+':'+args.join(',');if(memo.has(key))return memo.get(key);if(args.length!==(two.has(name)?2:1))throw Error(name+' の引数の数が違います');let a=args[0],b=args[1],r;if(['stirling1','stirling1s','stirling2','eulerian'].includes(name)){let n=integer(a,0,256),k=integer(b,-256,256),row=memo.get(name+':row:'+n);if(row)return k<0||k>n?zero():row[k]}
  if(name==='abs')r=new Q(abs(a.a),a.b);
+ else if(name==='mod'){if(a.b!==1n||b.b!==1n||b.a<=0n)throw Error('mod は整数と正整数が必要です');r=q((a.a%b.a+b.a)%b.a);}
  else if(name==='floor')r=q(a.a/a.b-(a.a<0n&&a.a%a.b?1n:0n));
  else if(name==='ceil')r=q(a.a/a.b+(a.a>0n&&a.a%a.b?1n:0n));
  else if(name==='min'||name==='max')r=(a.sub(b).a<0n)===(name==='min')?a:b;
