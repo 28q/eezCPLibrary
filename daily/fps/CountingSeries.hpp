@@ -119,6 +119,35 @@ Series bounded_subset_sum_count(const std::vector<T>& w,const std::vector<U>& ca
     }
     return euler_transform(a)*scale;
 }
+// Product of (skip + take*x^w). The same weights are applied to every choice.
+template<std::integral T>
+Series weighted_subset_sum_count(const std::vector<T>& w,usize s,mint take,mint skip=1) {
+    Series count(counting_detail::length(s));
+    usize total=0;
+    for (T x:w) {
+        if (x<0) throw std::invalid_argument("negative weight");
+        if (std::uint64_t(x)<=s) count[usize(x)]+=1;
+        if (total<=s) total=std::uint64_t(x)>s-total ? s+1 : total+usize(x);
+    }
+    if (skip==0) {
+        Series r(s+1);
+        if (total<=s) r[total]=take.pow(w.size());
+        return r;
+    }
+    // Aggregate equal degrees in the logarithmic derivative.
+    const mint z=take*skip.inv();
+    mint scale=skip.pow(w.size());
+    for (T x:w) if (!x) scale*=1+z;
+    Series d(s);
+    for (usize i=1; i<=s; ++i) if (count[i]!=0) {
+        mint term=count[i]*i*z;
+        for (usize j=i; j<=s; j+=i) {
+            d[j-1]+=term;
+            term*=-z;
+        }
+    }
+    return d.integral().exp(s+1)*scale;
+}
 inline Series partition_numbers(usize n) {
     Series a(counting_detail::length(n),1);
     a[0]=0;

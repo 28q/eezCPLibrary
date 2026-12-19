@@ -13,6 +13,7 @@ documentation_of: ../../daily/fps/OnlineSeries.hpp
 `eez::daily::fps998`、法 998244353。最初の push が時刻 0。
 
 - `SemiRelaxedConvolution s(kernel)` の `s.push(x)` は入力列と固定列の積の現在の係数。kernel[0] も使う。
+- `OnlineSquare sq` の `sq.push(x)` は入力級数の二乗の現在の係数。異なるブロック間の積は対称性でまとめる。
 - `OnlineInverse inv` と `OnlineExp exp` の `push(x)` は逆元と指数の現在の係数。最初の入力はそれぞれ非零と 0。
 - `ConvolutionDP dp(V,T)` は 0 始まりの V 頂点、時刻 0 から T まで。`set(v,t,x)` で初期寄与を上書きする。既定は 0。
 - `add_edge(u,v,k)` は遷移時間 d の重み k[d] を設定した辺を追加する。省略項は 0。k[0] は 0 に限る。自己ループ・多重辺・閉路も使える。

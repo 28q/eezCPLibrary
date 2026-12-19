@@ -7,6 +7,7 @@ on:
       - 'daily/convolution/ntt998.hpp'
       - 'daily/convolution/RelaxedConvolution.hpp'
       - 'daily/math/ModularSquareRoots.hpp'
+      - 'tests/daily_fps_matrix.cpp'
       - 'tests/daily_fps_toolkit.cpp'
       - 'tests/daily_fps_advanced.cpp'
       - 'docs/fps/**'
@@ -32,7 +33,9 @@ jobs:
           /tmp/fps-toolkit
           "$CXX" "${flags[@]}" tests/daily_fps_advanced.cpp -o /tmp/fps-advanced
           /tmp/fps-advanced
-          for h in FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
+          "$CXX" "${flags[@]}" tests/daily_fps_matrix.cpp -o /tmp/fps-matrix
+          /tmp/fps-matrix
+          for h in MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             "$CXX" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
             /tmp/example

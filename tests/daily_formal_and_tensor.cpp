@@ -69,7 +69,7 @@ int main() {
             inverse[i]*=inverse[0];
         }
         assert(fps.inverse(a,n)==inverse);
-        const auto zero=std::min(n,rng()%5);
+        const auto zero=std::min<std::size_t>(n,rng()%5);
         std::fill_n(a.begin(),zero,F{0});
         const auto k=rng()%13;
         P want{1};want.resize(n);

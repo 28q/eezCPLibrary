@@ -12,6 +12,7 @@ documentation_of: ../../daily/fps/CountingSeries.hpp
 名前空間は `eez::daily::fps998`。個数の列挙は上限 S または n を含む。戻り値は `Series`。
 
 - `subset_sum_count(w,S)` は各品物を 0/1 個選ぶ Sharp P Subset Sum。同じ重さでも添字で区別する。
+- `weighted_subset_sum_count(w,S,take,skip=1)` は各品物を取る重みと見送る重みを指定し、$\\prod_i(\\mathrm{skip}+\\mathrm{take}\\,x^{w_i})$ を S 次まで求める。重さは非負。skip が 0 の場合も使える。
 - `bounded_subset_sum_count(w,cap,S)` は各種類を 0 から cap[i] 個まで選ぶ。同じ種類の個体は区別しない。重さと上限は非負の整数 vector。重さ 0 も扱える。
 - `unbounded_subset_sum_count(w,S)` は個数無制限で、重さは正に限る。
 - `stirling_first_row(n[,signed_first]), stirling_second_row(n)` は k=0 から n までの第 1 種・第 2 種 Stirling 数。第 1 種は既定で符号なし、true で符号付き。
