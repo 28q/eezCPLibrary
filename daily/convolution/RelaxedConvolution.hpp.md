@@ -89,9 +89,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/RelaxedConvolution.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/relaxed_convolution.cpp
   - daily/fps/OnlineSeries.hpp
+  - tests/relaxed_convolution.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-15 23:47:02+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

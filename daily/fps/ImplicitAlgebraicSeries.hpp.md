@@ -39,11 +39,21 @@ data:
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
-    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
-    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
-    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
-    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
-    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ n) {\n        Poly g{F{1}},h{F{1}};\n        while(g.size()<n) {\n         \
+    \   const auto m=g.size(),next=grow(m,n),len=next-m;\n            // g = exp(a)\
+    \ mod x^m. Only the low len coefficients of 1/g\n            // are needed. Reuse\
+    \ the previous inverse and lift its high half.\n            if(h.size()<len) {\n\
+    \                const auto k=h.size();\n                auto gh=multiply(g,h,m);\n\
+    \                auto high=multiply(h,std::span<const F>(gh).subspan(k),m-k);\n\
+    \                for(const auto& x:high) h.push_back(F{0}-x);\n            }\n\
+    \            // D=x*d/dx. g*Da-Dg vanishes below x^m, and Dg has degree <m.\n\
+    \            // The high block times h is D(a-log g), shifted right by m.\n  \
+    \          Poly da(std::min(next,a.size()),F{0});\n            for(std::size_t\
+    \ i=1;i<da.size();++i) da[i]=a[i]*static_cast<F>(i);\n            auto residual=multiply(g,da,next);\n\
+    \            auto correction=multiply(h,std::span<const F>(residual).subspan(m),len);\n\
+    \            for(std::size_t i=0;i<len;++i) correction[i]=correction[i]*divisions[m+i];\n\
+    \            auto high=multiply(g,correction,len);\n            g.insert(g.end(),high.begin(),high.end());\n\
+    \        }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
     \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
     \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
     public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
@@ -126,7 +136,7 @@ data:
   path: daily/fps/ImplicitAlgebraicSeries.hpp
   requiredBy:
   - tests/daily_formal_and_tensor.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/ImplicitAlgebraicSeries.hpp

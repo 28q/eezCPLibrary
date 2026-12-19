@@ -251,11 +251,21 @@ data:
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
-    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
-    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
-    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
-    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
-    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ n) {\n        Poly g{F{1}},h{F{1}};\n        while(g.size()<n) {\n         \
+    \   const auto m=g.size(),next=grow(m,n),len=next-m;\n            // g = exp(a)\
+    \ mod x^m. Only the low len coefficients of 1/g\n            // are needed. Reuse\
+    \ the previous inverse and lift its high half.\n            if(h.size()<len) {\n\
+    \                const auto k=h.size();\n                auto gh=multiply(g,h,m);\n\
+    \                auto high=multiply(h,std::span<const F>(gh).subspan(k),m-k);\n\
+    \                for(const auto& x:high) h.push_back(F{0}-x);\n            }\n\
+    \            // D=x*d/dx. g*Da-Dg vanishes below x^m, and Dg has degree <m.\n\
+    \            // The high block times h is D(a-log g), shifted right by m.\n  \
+    \          Poly da(std::min(next,a.size()),F{0});\n            for(std::size_t\
+    \ i=1;i<da.size();++i) da[i]=a[i]*static_cast<F>(i);\n            auto residual=multiply(g,da,next);\n\
+    \            auto correction=multiply(h,std::span<const F>(residual).subspan(m),len);\n\
+    \            for(std::size_t i=0;i<len;++i) correction[i]=correction[i]*divisions[m+i];\n\
+    \            auto high=multiply(g,correction,len);\n            g.insert(g.end(),high.begin(),high.end());\n\
+    \        }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
     \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
     \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
     public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
@@ -541,7 +551,20 @@ data:
     \ throw std::invalid_argument(\"negative weight or cap\");\n        if (!w[i])\
     \ { scale*=mint(cap[i])+1; continue; }\n        auto x=std::uint64_t(w[i]),c=std::uint64_t(cap[i]);\n\
     \        if (x>s) continue;\n        a[x]+=1;\n        if (c<s/x) a[x*(c+1)]-=1;\n\
-    \    }\n    return euler_transform(a)*scale;\n}\ninline Series partition_numbers(usize\
+    \    }\n    return euler_transform(a)*scale;\n}\n// Product of (skip + take*x^w).\
+    \ The same weights are applied to every choice.\ntemplate<std::integral T>\nSeries\
+    \ weighted_subset_sum_count(const std::vector<T>& w,usize s,mint take,mint skip=1)\
+    \ {\n    Series count(counting_detail::length(s));\n    usize total=0;\n    for\
+    \ (T x:w) {\n        if (x<0) throw std::invalid_argument(\"negative weight\"\
+    );\n        if (std::uint64_t(x)<=s) count[usize(x)]+=1;\n        if (total<=s)\
+    \ total=std::uint64_t(x)>s-total ? s+1 : total+usize(x);\n    }\n    if (skip==0)\
+    \ {\n        Series r(s+1);\n        if (total<=s) r[total]=take.pow(w.size());\n\
+    \        return r;\n    }\n    // Aggregate equal degrees in the logarithmic derivative.\n\
+    \    const mint z=take*skip.inv();\n    mint scale=skip.pow(w.size());\n    for\
+    \ (T x:w) if (!x) scale*=1+z;\n    Series d(s);\n    for (usize i=1; i<=s; ++i)\
+    \ if (count[i]!=0) {\n        mint term=count[i]*i*z;\n        for (usize j=i;\
+    \ j<=s; j+=i) {\n            d[j-1]+=term;\n            term*=-z;\n        }\n\
+    \    }\n    return d.integral().exp(s+1)*scale;\n}\ninline Series partition_numbers(usize\
     \ n) {\n    Series a(counting_detail::length(n),1);\n    a[0]=0;\n    return mset(a);\n\
     }\ninline Series bell_numbers(usize n) {\n    auto a=counting_detail::factorial(n,true);\n\
     \    a[0]=0;\n    return from_egf(labeled_set(a));\n}\n\n// Rising factorial R_(2m)(x)\
@@ -607,16 +630,28 @@ data:
     \            } else {\n                auto r=ntt998::convolution(std::span(a).last(w),std::span(k).subspan(w,len));\n\
     \                for (usize i=0; i<r.size(); ++i) c[p+i]+=r[i];\n            }\n\
     \        }\n        return c[p-1];\n    }\n};\n\nusing OnlineProduct=RelaxedConvolution<mint,decltype(&ntt998::convolution)>;\n\
-    class OnlineInverse {\n    OnlineProduct product{0,ntt998::convolution};\n   \
-    \ mint constant,prev;\n    bool init=false;\npublic:\n    mint push(mint x) {\n\
-    \        if (!init) {\n            constant=x.inv();\n            init=true;\n\
-    \            return prev=constant;\n        }\n        return prev=-constant*product.push(x,prev);\n\
-    \    }\n};\nclass OnlineExp {\n    OnlineProduct product{0,ntt998::convolution};\n\
-    \    mint prev=1;\n    std::vector<mint> inv;\npublic:\n    mint push(mint x)\
-    \ {\n        usize t=inv.size();\n        if (!t) {\n            if (x!=0) throw\
-    \ std::invalid_argument(\"online exp needs zero constant\");\n            inv.push_back(0);\n\
-    \            return 1;\n        }\n        if (t>=ntt998::mod) throw std::length_error(\"\
-    online exp precision\");\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
+    // Symmetric off-diagonal blocks contribute twice. Diagonal blocks are squared.\n\
+    class OnlineSquare {\n    std::vector<mint> a,c;\npublic:\n    mint push(mint\
+    \ x) {\n        a.push_back(x);\n        const usize p=a.size();\n        if (c.size()<p)\
+    \ c.resize(p);\n        c[p-1]+=a[0]*x*(p==1 ? 1 : 2);\n        for (usize w=1;\
+    \ w<=p/2 && p%w==0; w*=2) {\n            if (c.size()<p+2*w-1) c.resize(p+2*w-1);\n\
+    \            const auto left=std::span(a).subspan(w,w),right=std::span(a).last(w);\n\
+    \            const mint factor=(p==2*w ? 1 : 2);\n            if (w<=16) {\n \
+    \               for (usize i=0; i<w; ++i)\n                    for (usize j=0;\
+    \ j<w; ++j) c[p+i+j]+=left[i]*right[j]*factor;\n            } else {\n       \
+    \         auto prod=ntt998::convolution(left,right);\n                for (usize\
+    \ j=0; j<prod.size(); ++j) c[p+j]+=prod[j]*factor;\n            }\n        }\n\
+    \        return c[p-1];\n    }\n};\n\nclass OnlineInverse {\n    OnlineProduct\
+    \ product{0,ntt998::convolution};\n    mint constant,prev;\n    bool init=false;\n\
+    public:\n    mint push(mint x) {\n        if (!init) {\n            constant=x.inv();\n\
+    \            init=true;\n            return prev=constant;\n        }\n      \
+    \  return prev=-constant*product.push(x,prev);\n    }\n};\nclass OnlineExp {\n\
+    \    OnlineProduct product{0,ntt998::convolution};\n    mint prev=1;\n    std::vector<mint>\
+    \ inv;\npublic:\n    mint push(mint x) {\n        usize t=inv.size();\n      \
+    \  if (!t) {\n            if (x!=0) throw std::invalid_argument(\"online exp needs\
+    \ zero constant\");\n            inv.push_back(0);\n            return 1;\n  \
+    \      }\n        if (t>=ntt998::mod) throw std::length_error(\"online exp precision\"\
+    );\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
     \        return prev=product.push(x*t,prev)*inv[t];\n    }\n};\n\n// dp[v][t]\
     \ = base[v][t] + sum_{u->v} sum_{d=1..t} k[d]*dp[u][t-d].\nclass ConvolutionDP\
     \ {\n    using Row=std::vector<mint>;\n    using Table=std::vector<Row>;\n   \
@@ -675,7 +710,11 @@ data:
     \            for (int j=s; j>=w; --j) {\n                x[j]+=x[j-w];\n     \
     \           for (int k=1; k<=cap[i] && k*w<=j; ++k) y[j]+=y[j-k*w];\n        \
     \    }\n            for (int j=w; j<=s; ++j) z[j]+=z[j-w];\n        }\n      \
-    \  assert(subset_sum_count(a,s)==x);\n        assert(bounded_subset_sum_count(a,cap,s)==y);\n\
+    \  assert(subset_sum_count(a,s)==x);\n        a.push_back(0);\n        const mint\
+    \ take=rng()%7,skip=rng()%4;\n        P weighted(s+1);\n        weighted[0]=1;\n\
+    \        for (int v:a) for (int j=s; j>=0; --j)\n            weighted[j]=weighted[j]*skip+(j>=v\
+    \ ? weighted[j-v]*take : mint(0));\n        assert(weighted_subset_sum_count(a,s,take,skip)==weighted);\n\
+    \        a.pop_back();\n        assert(bounded_subset_sum_count(a,cap,s)==y);\n\
     \        assert(unbounded_subset_sum_count(a,s)==z);\n    }\n    assert(subset_sum_count(std::vector<int>{0,0,2},2)==P({4,0,4}));\n\
     \    assert(bounded_subset_sum_count(std::vector<int>{0,1},std::vector<U>{4,~U(0)},3)==P({5,5,5,5}));\n\
     \    invalid([]{ unbounded_subset_sum_count(std::vector<int>{0},2); });\n    P\
@@ -692,17 +731,18 @@ data:
     \ assert(sum==bells[n]);\n        first=(first<<1)+first*n;\n        auto prev=second;\n\
     \        second=prev<<1;\n        for (int k=0; k<=n; ++k) second[k]+=prev[k]*k;\n\
     \    }\n}\nstatic void online() {\n    const int n=550;\n    P a=random_poly(n),b=random_poly(n);\n\
-    \    a[0]=2;\n    b[0]=0;\n    OnlineInverse inv;\n    OnlineExp exp;\n    SemiRelaxedConvolution\
-    \ semi(b);\n    auto xy=naive(a,b,n);\n    P x,y;\n    for (int i=0; i<n; ++i)\
-    \ {\n        assert(semi.push(a[i])==xy[i]);\n        x.push_back(inv.push(a[i]));\n\
-    \        y.push_back(exp.push(b[i]));\n    }\n    assert(naive(a,x,n)==P{1}.pre(n));\n\
-    \    assert(naive(y,b.diff(),n-1)==y.diff());\n    ConvolutionDP dp(3,n-1);\n\
-    \    std::vector<P> d(3,P(n));\n    for (int v=0; v<3; ++v) {\n        d[v]=random_poly(n);\n\
-    \        for (int i=0; i<n; ++i) dp.set(v,i,d[v][i]);\n    }\n    std::vector<P>\
-    \ kernels;\n    for (int i=0; i<10; ++i) {\n        auto k=random_poly(i*i*7+2);\n\
-    \        k[0]=0;\n        kernels.push_back(k);\n        dp.add_edge(i%3,(i/3)%3,k);\n\
-    \    }\n    for (int t=1; t<n; ++t)\n        for (int i=0; i<10; ++i)\n      \
-    \      for (int j=1; j<=t; ++j) d[(i/3)%3][t]+=kernels[i].coeff(j)*d[i%3][t-j];\n\
+    \    a[0]=2;\n    b[0]=0;\n    OnlineSquare square;\n    auto expected_square=naive(a,a,n);\n\
+    \    OnlineInverse inv;\n    OnlineExp exp;\n    SemiRelaxedConvolution semi(b);\n\
+    \    auto xy=naive(a,b,n);\n    P x,y;\n    for (int i=0; i<n; ++i) {\n      \
+    \  assert(square.push(a[i])==expected_square[i]);\n        assert(semi.push(a[i])==xy[i]);\n\
+    \        x.push_back(inv.push(a[i]));\n        y.push_back(exp.push(b[i]));\n\
+    \    }\n    assert(naive(a,x,n)==P{1}.pre(n));\n    assert(naive(y,b.diff(),n-1)==y.diff());\n\
+    \    ConvolutionDP dp(3,n-1);\n    std::vector<P> d(3,P(n));\n    for (int v=0;\
+    \ v<3; ++v) {\n        d[v]=random_poly(n);\n        for (int i=0; i<n; ++i) dp.set(v,i,d[v][i]);\n\
+    \    }\n    std::vector<P> kernels;\n    for (int i=0; i<10; ++i) {\n        auto\
+    \ k=random_poly(i*i*7+2);\n        k[0]=0;\n        kernels.push_back(k);\n  \
+    \      dp.add_edge(i%3,(i/3)%3,k);\n    }\n    for (int t=1; t<n; ++t)\n     \
+    \   for (int i=0; i<10; ++i)\n            for (int j=1; j<=t; ++j) d[(i/3)%3][t]+=kernels[i].coeff(j)*d[i%3][t-j];\n\
     \    auto r=dp.solve();\n    for (int v=0; v<3; ++v) assert(r[v]==d[v]);\n   \
     \ assert(dp.solve()==r);\n    invalid([&]{ dp.add_edge(0,1,{1}); });\n}\nint main()\
     \ {\n    basic();\n    counting();\n    online();\n}\n"
@@ -740,7 +780,11 @@ data:
     \            for (int j=s; j>=w; --j) {\n                x[j]+=x[j-w];\n     \
     \           for (int k=1; k<=cap[i] && k*w<=j; ++k) y[j]+=y[j-k*w];\n        \
     \    }\n            for (int j=w; j<=s; ++j) z[j]+=z[j-w];\n        }\n      \
-    \  assert(subset_sum_count(a,s)==x);\n        assert(bounded_subset_sum_count(a,cap,s)==y);\n\
+    \  assert(subset_sum_count(a,s)==x);\n        a.push_back(0);\n        const mint\
+    \ take=rng()%7,skip=rng()%4;\n        P weighted(s+1);\n        weighted[0]=1;\n\
+    \        for (int v:a) for (int j=s; j>=0; --j)\n            weighted[j]=weighted[j]*skip+(j>=v\
+    \ ? weighted[j-v]*take : mint(0));\n        assert(weighted_subset_sum_count(a,s,take,skip)==weighted);\n\
+    \        a.pop_back();\n        assert(bounded_subset_sum_count(a,cap,s)==y);\n\
     \        assert(unbounded_subset_sum_count(a,s)==z);\n    }\n    assert(subset_sum_count(std::vector<int>{0,0,2},2)==P({4,0,4}));\n\
     \    assert(bounded_subset_sum_count(std::vector<int>{0,1},std::vector<U>{4,~U(0)},3)==P({5,5,5,5}));\n\
     \    invalid([]{ unbounded_subset_sum_count(std::vector<int>{0},2); });\n    P\
@@ -757,17 +801,18 @@ data:
     \ assert(sum==bells[n]);\n        first=(first<<1)+first*n;\n        auto prev=second;\n\
     \        second=prev<<1;\n        for (int k=0; k<=n; ++k) second[k]+=prev[k]*k;\n\
     \    }\n}\nstatic void online() {\n    const int n=550;\n    P a=random_poly(n),b=random_poly(n);\n\
-    \    a[0]=2;\n    b[0]=0;\n    OnlineInverse inv;\n    OnlineExp exp;\n    SemiRelaxedConvolution\
-    \ semi(b);\n    auto xy=naive(a,b,n);\n    P x,y;\n    for (int i=0; i<n; ++i)\
-    \ {\n        assert(semi.push(a[i])==xy[i]);\n        x.push_back(inv.push(a[i]));\n\
-    \        y.push_back(exp.push(b[i]));\n    }\n    assert(naive(a,x,n)==P{1}.pre(n));\n\
-    \    assert(naive(y,b.diff(),n-1)==y.diff());\n    ConvolutionDP dp(3,n-1);\n\
-    \    std::vector<P> d(3,P(n));\n    for (int v=0; v<3; ++v) {\n        d[v]=random_poly(n);\n\
-    \        for (int i=0; i<n; ++i) dp.set(v,i,d[v][i]);\n    }\n    std::vector<P>\
-    \ kernels;\n    for (int i=0; i<10; ++i) {\n        auto k=random_poly(i*i*7+2);\n\
-    \        k[0]=0;\n        kernels.push_back(k);\n        dp.add_edge(i%3,(i/3)%3,k);\n\
-    \    }\n    for (int t=1; t<n; ++t)\n        for (int i=0; i<10; ++i)\n      \
-    \      for (int j=1; j<=t; ++j) d[(i/3)%3][t]+=kernels[i].coeff(j)*d[i%3][t-j];\n\
+    \    a[0]=2;\n    b[0]=0;\n    OnlineSquare square;\n    auto expected_square=naive(a,a,n);\n\
+    \    OnlineInverse inv;\n    OnlineExp exp;\n    SemiRelaxedConvolution semi(b);\n\
+    \    auto xy=naive(a,b,n);\n    P x,y;\n    for (int i=0; i<n; ++i) {\n      \
+    \  assert(square.push(a[i])==expected_square[i]);\n        assert(semi.push(a[i])==xy[i]);\n\
+    \        x.push_back(inv.push(a[i]));\n        y.push_back(exp.push(b[i]));\n\
+    \    }\n    assert(naive(a,x,n)==P{1}.pre(n));\n    assert(naive(y,b.diff(),n-1)==y.diff());\n\
+    \    ConvolutionDP dp(3,n-1);\n    std::vector<P> d(3,P(n));\n    for (int v=0;\
+    \ v<3; ++v) {\n        d[v]=random_poly(n);\n        for (int i=0; i<n; ++i) dp.set(v,i,d[v][i]);\n\
+    \    }\n    std::vector<P> kernels;\n    for (int i=0; i<10; ++i) {\n        auto\
+    \ k=random_poly(i*i*7+2);\n        k[0]=0;\n        kernels.push_back(k);\n  \
+    \      dp.add_edge(i%3,(i/3)%3,k);\n    }\n    for (int t=1; t<n; ++t)\n     \
+    \   for (int i=0; i<10; ++i)\n            for (int j=1; j<=t; ++j) d[(i/3)%3][t]+=kernels[i].coeff(j)*d[i%3][t-j];\n\
     \    auto r=dp.solve();\n    for (int v=0; v<3; ++v) assert(r[v]==d[v]);\n   \
     \ assert(dp.solve()==r);\n    invalid([&]{ dp.add_edge(0,1,{1}); });\n}\nint main()\
     \ {\n    basic();\n    counting();\n    online();\n}\n"
@@ -786,7 +831,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fps_toolkit.cpp
   requiredBy: []
-  timestamp: '2026-12-20 02:19:46+09:00'
+  timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fps_toolkit.cpp

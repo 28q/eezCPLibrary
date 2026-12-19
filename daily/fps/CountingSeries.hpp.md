@@ -242,11 +242,21 @@ data:
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
-    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
-    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
-    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
-    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
-    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ n) {\n        Poly g{F{1}},h{F{1}};\n        while(g.size()<n) {\n         \
+    \   const auto m=g.size(),next=grow(m,n),len=next-m;\n            // g = exp(a)\
+    \ mod x^m. Only the low len coefficients of 1/g\n            // are needed. Reuse\
+    \ the previous inverse and lift its high half.\n            if(h.size()<len) {\n\
+    \                const auto k=h.size();\n                auto gh=multiply(g,h,m);\n\
+    \                auto high=multiply(h,std::span<const F>(gh).subspan(k),m-k);\n\
+    \                for(const auto& x:high) h.push_back(F{0}-x);\n            }\n\
+    \            // D=x*d/dx. g*Da-Dg vanishes below x^m, and Dg has degree <m.\n\
+    \            // The high block times h is D(a-log g), shifted right by m.\n  \
+    \          Poly da(std::min(next,a.size()),F{0});\n            for(std::size_t\
+    \ i=1;i<da.size();++i) da[i]=a[i]*static_cast<F>(i);\n            auto residual=multiply(g,da,next);\n\
+    \            auto correction=multiply(h,std::span<const F>(residual).subspan(m),len);\n\
+    \            for(std::size_t i=0;i<len;++i) correction[i]=correction[i]*divisions[m+i];\n\
+    \            auto high=multiply(g,correction,len);\n            g.insert(g.end(),high.begin(),high.end());\n\
+    \        }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
     \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
     \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
     public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
@@ -532,7 +542,20 @@ data:
     \ throw std::invalid_argument(\"negative weight or cap\");\n        if (!w[i])\
     \ { scale*=mint(cap[i])+1; continue; }\n        auto x=std::uint64_t(w[i]),c=std::uint64_t(cap[i]);\n\
     \        if (x>s) continue;\n        a[x]+=1;\n        if (c<s/x) a[x*(c+1)]-=1;\n\
-    \    }\n    return euler_transform(a)*scale;\n}\ninline Series partition_numbers(usize\
+    \    }\n    return euler_transform(a)*scale;\n}\n// Product of (skip + take*x^w).\
+    \ The same weights are applied to every choice.\ntemplate<std::integral T>\nSeries\
+    \ weighted_subset_sum_count(const std::vector<T>& w,usize s,mint take,mint skip=1)\
+    \ {\n    Series count(counting_detail::length(s));\n    usize total=0;\n    for\
+    \ (T x:w) {\n        if (x<0) throw std::invalid_argument(\"negative weight\"\
+    );\n        if (std::uint64_t(x)<=s) count[usize(x)]+=1;\n        if (total<=s)\
+    \ total=std::uint64_t(x)>s-total ? s+1 : total+usize(x);\n    }\n    if (skip==0)\
+    \ {\n        Series r(s+1);\n        if (total<=s) r[total]=take.pow(w.size());\n\
+    \        return r;\n    }\n    // Aggregate equal degrees in the logarithmic derivative.\n\
+    \    const mint z=take*skip.inv();\n    mint scale=skip.pow(w.size());\n    for\
+    \ (T x:w) if (!x) scale*=1+z;\n    Series d(s);\n    for (usize i=1; i<=s; ++i)\
+    \ if (count[i]!=0) {\n        mint term=count[i]*i*z;\n        for (usize j=i;\
+    \ j<=s; j+=i) {\n            d[j-1]+=term;\n            term*=-z;\n        }\n\
+    \    }\n    return d.integral().exp(s+1)*scale;\n}\ninline Series partition_numbers(usize\
     \ n) {\n    Series a(counting_detail::length(n),1);\n    a[0]=0;\n    return mset(a);\n\
     }\ninline Series bell_numbers(usize n) {\n    auto a=counting_detail::factorial(n,true);\n\
     \    a[0]=0;\n    return from_egf(labeled_set(a));\n}\n\n// Rising factorial R_(2m)(x)\
@@ -602,7 +625,20 @@ data:
     \ throw std::invalid_argument(\"negative weight or cap\");\n        if (!w[i])\
     \ { scale*=mint(cap[i])+1; continue; }\n        auto x=std::uint64_t(w[i]),c=std::uint64_t(cap[i]);\n\
     \        if (x>s) continue;\n        a[x]+=1;\n        if (c<s/x) a[x*(c+1)]-=1;\n\
-    \    }\n    return euler_transform(a)*scale;\n}\ninline Series partition_numbers(usize\
+    \    }\n    return euler_transform(a)*scale;\n}\n// Product of (skip + take*x^w).\
+    \ The same weights are applied to every choice.\ntemplate<std::integral T>\nSeries\
+    \ weighted_subset_sum_count(const std::vector<T>& w,usize s,mint take,mint skip=1)\
+    \ {\n    Series count(counting_detail::length(s));\n    usize total=0;\n    for\
+    \ (T x:w) {\n        if (x<0) throw std::invalid_argument(\"negative weight\"\
+    );\n        if (std::uint64_t(x)<=s) count[usize(x)]+=1;\n        if (total<=s)\
+    \ total=std::uint64_t(x)>s-total ? s+1 : total+usize(x);\n    }\n    if (skip==0)\
+    \ {\n        Series r(s+1);\n        if (total<=s) r[total]=take.pow(w.size());\n\
+    \        return r;\n    }\n    // Aggregate equal degrees in the logarithmic derivative.\n\
+    \    const mint z=take*skip.inv();\n    mint scale=skip.pow(w.size());\n    for\
+    \ (T x:w) if (!x) scale*=1+z;\n    Series d(s);\n    for (usize i=1; i<=s; ++i)\
+    \ if (count[i]!=0) {\n        mint term=count[i]*i*z;\n        for (usize j=i;\
+    \ j<=s; j+=i) {\n            d[j-1]+=term;\n            term*=-z;\n        }\n\
+    \    }\n    return d.integral().exp(s+1)*scale;\n}\ninline Series partition_numbers(usize\
     \ n) {\n    Series a(counting_detail::length(n),1);\n    a[0]=0;\n    return mset(a);\n\
     }\ninline Series bell_numbers(usize n) {\n    auto a=counting_detail::factorial(n,true);\n\
     \    a[0]=0;\n    return from_egf(labeled_set(a));\n}\n\n// Rising factorial R_(2m)(x)\
@@ -635,7 +671,7 @@ data:
   path: daily/fps/CountingSeries.hpp
   requiredBy:
   - tests/daily_fps_toolkit.cpp
-  timestamp: '2026-12-20 02:19:46+09:00'
+  timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/CountingSeries.hpp
@@ -653,6 +689,7 @@ title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirli
 名前空間は `eez::daily::fps998`。個数の列挙は上限 S または n を含む。戻り値は `Series`。
 
 - `subset_sum_count(w,S)` は各品物を 0/1 個選ぶ Sharp P Subset Sum。同じ重さでも添字で区別する。
+- `weighted_subset_sum_count(w,S,take,skip=1)` は各品物を取る重みと見送る重みを指定し、$\\prod_i(\\mathrm{skip}+\\mathrm{take}\\,x^{w_i})$ を S 次まで求める。重さは非負。skip が 0 の場合も使える。
 - `bounded_subset_sum_count(w,cap,S)` は各種類を 0 から cap[i] 個まで選ぶ。同じ種類の個体は区別しない。重さと上限は非負の整数 vector。重さ 0 も扱える。
 - `unbounded_subset_sum_count(w,S)` は個数無制限で、重さは正に限る。
 - `stirling_first_row(n[,signed_first]), stirling_second_row(n)` は k=0 から n までの第 1 種・第 2 種 Stirling 数。第 1 種は既定で符号なし、true で符号付き。

@@ -20,6 +20,10 @@ data:
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
   - icon: ':warning:'
+    path: daily/fps/MatrixSeries.hpp
+    title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
+      \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
+  - icon: ':warning:'
     path: daily/fps/MultivariateSeries.hpp
     title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
       \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
@@ -39,6 +43,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_matrix.cpp
+    title: tests/daily_fps_matrix.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -266,24 +273,26 @@ data:
   isVerificationFile: false
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
-  - tests/sum_two_squares.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_advanced.cpp
-  - tests/modular_square_roots.cpp
-  - daily/math/SumTwoSquares.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/CountingSeries.hpp
-  - daily/fps/MultivariateSeries.hpp
   - daily/fps/FPS.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/DifferentialSeries.hpp
+  - daily/math/SumTwoSquares.hpp
+  - tests/daily_fps_advanced.cpp
+  - tests/sum_two_squares.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/modular_square_roots.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-16 01:14:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
   - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
 documentation_of: daily/math/ModularSquareRoots.hpp
 layout: document
 title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"

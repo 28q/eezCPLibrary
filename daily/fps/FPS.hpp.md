@@ -35,6 +35,10 @@ data:
     title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
       \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
   - icon: ':warning:'
+    path: daily/fps/MatrixSeries.hpp
+    title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
+      \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
+  - icon: ':warning:'
     path: daily/fps/MultivariateSeries.hpp
     title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
       \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
@@ -51,6 +55,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_matrix.cpp
+    title: tests/daily_fps_matrix.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -261,11 +268,21 @@ data:
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
-    \ n) {\n        Poly g{F{1}};\n        while(g.size()<n) {\n            const\
-    \ auto m=grow(g.size(),n);\n            auto correction=log_with(g,divisions,m);\n\
-    \            for(std::size_t i=0;i<m;++i) correction[i]=(i<a.size()?a[i]:F{0})-correction[i];\n\
-    \            correction[0]=F{1};\n            g=multiply(g,correction,m);\n  \
-    \      }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
+    \ n) {\n        Poly g{F{1}},h{F{1}};\n        while(g.size()<n) {\n         \
+    \   const auto m=g.size(),next=grow(m,n),len=next-m;\n            // g = exp(a)\
+    \ mod x^m. Only the low len coefficients of 1/g\n            // are needed. Reuse\
+    \ the previous inverse and lift its high half.\n            if(h.size()<len) {\n\
+    \                const auto k=h.size();\n                auto gh=multiply(g,h,m);\n\
+    \                auto high=multiply(h,std::span<const F>(gh).subspan(k),m-k);\n\
+    \                for(const auto& x:high) h.push_back(F{0}-x);\n            }\n\
+    \            // D=x*d/dx. g*Da-Dg vanishes below x^m, and Dg has degree <m.\n\
+    \            // The high block times h is D(a-log g), shifted right by m.\n  \
+    \          Poly da(std::min(next,a.size()),F{0});\n            for(std::size_t\
+    \ i=1;i<da.size();++i) da[i]=a[i]*static_cast<F>(i);\n            auto residual=multiply(g,da,next);\n\
+    \            auto correction=multiply(h,std::span<const F>(residual).subspan(m),len);\n\
+    \            for(std::size_t i=0;i<len;++i) correction[i]=correction[i]*divisions[m+i];\n\
+    \            auto high=multiply(g,correction,len);\n            g.insert(g.end(),high.begin(),high.end());\n\
+    \        }\n        return g;\n    }\n\n    static std::size_t valuation(std::span<const\
     \ F> a,std::size_t n) {\n        std::size_t i=0;\n        for(;i<std::min(a.size(),n)\
     \ && a[i]==F{0};++i) {}\n        return i==std::min(a.size(),n)?n:i;\n    }\n\n\
     public:\n    explicit FormalPowerSeries(Convolution conv) : conv_(std::move(conv))\
@@ -610,14 +627,16 @@ data:
   isVerificationFile: false
   path: daily/fps/FPS.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_advanced.cpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/MultivariateSeries.hpp
   - daily/fps/SeriesComposition.hpp
   - daily/fps/CountingSeries.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/DifferentialSeries.hpp
-  timestamp: '2026-12-20 02:19:46+09:00'
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_fps_toolkit.cpp
+  timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/FPS.hpp

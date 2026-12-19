@@ -122,16 +122,28 @@ data:
     \            } else {\n                auto r=ntt998::convolution(std::span(a).last(w),std::span(k).subspan(w,len));\n\
     \                for (usize i=0; i<r.size(); ++i) c[p+i]+=r[i];\n            }\n\
     \        }\n        return c[p-1];\n    }\n};\n\nusing OnlineProduct=RelaxedConvolution<mint,decltype(&ntt998::convolution)>;\n\
-    class OnlineInverse {\n    OnlineProduct product{0,ntt998::convolution};\n   \
-    \ mint constant,prev;\n    bool init=false;\npublic:\n    mint push(mint x) {\n\
-    \        if (!init) {\n            constant=x.inv();\n            init=true;\n\
-    \            return prev=constant;\n        }\n        return prev=-constant*product.push(x,prev);\n\
-    \    }\n};\nclass OnlineExp {\n    OnlineProduct product{0,ntt998::convolution};\n\
-    \    mint prev=1;\n    std::vector<mint> inv;\npublic:\n    mint push(mint x)\
-    \ {\n        usize t=inv.size();\n        if (!t) {\n            if (x!=0) throw\
-    \ std::invalid_argument(\"online exp needs zero constant\");\n            inv.push_back(0);\n\
-    \            return 1;\n        }\n        if (t>=ntt998::mod) throw std::length_error(\"\
-    online exp precision\");\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
+    // Symmetric off-diagonal blocks contribute twice. Diagonal blocks are squared.\n\
+    class OnlineSquare {\n    std::vector<mint> a,c;\npublic:\n    mint push(mint\
+    \ x) {\n        a.push_back(x);\n        const usize p=a.size();\n        if (c.size()<p)\
+    \ c.resize(p);\n        c[p-1]+=a[0]*x*(p==1 ? 1 : 2);\n        for (usize w=1;\
+    \ w<=p/2 && p%w==0; w*=2) {\n            if (c.size()<p+2*w-1) c.resize(p+2*w-1);\n\
+    \            const auto left=std::span(a).subspan(w,w),right=std::span(a).last(w);\n\
+    \            const mint factor=(p==2*w ? 1 : 2);\n            if (w<=16) {\n \
+    \               for (usize i=0; i<w; ++i)\n                    for (usize j=0;\
+    \ j<w; ++j) c[p+i+j]+=left[i]*right[j]*factor;\n            } else {\n       \
+    \         auto prod=ntt998::convolution(left,right);\n                for (usize\
+    \ j=0; j<prod.size(); ++j) c[p+j]+=prod[j]*factor;\n            }\n        }\n\
+    \        return c[p-1];\n    }\n};\n\nclass OnlineInverse {\n    OnlineProduct\
+    \ product{0,ntt998::convolution};\n    mint constant,prev;\n    bool init=false;\n\
+    public:\n    mint push(mint x) {\n        if (!init) {\n            constant=x.inv();\n\
+    \            init=true;\n            return prev=constant;\n        }\n      \
+    \  return prev=-constant*product.push(x,prev);\n    }\n};\nclass OnlineExp {\n\
+    \    OnlineProduct product{0,ntt998::convolution};\n    mint prev=1;\n    std::vector<mint>\
+    \ inv;\npublic:\n    mint push(mint x) {\n        usize t=inv.size();\n      \
+    \  if (!t) {\n            if (x!=0) throw std::invalid_argument(\"online exp needs\
+    \ zero constant\");\n            inv.push_back(0);\n            return 1;\n  \
+    \      }\n        if (t>=ntt998::mod) throw std::length_error(\"online exp precision\"\
+    );\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
     \        return prev=product.push(x*t,prev)*inv[t];\n    }\n};\n\n// dp[v][t]\
     \ = base[v][t] + sum_{u->v} sum_{d=1..t} k[d]*dp[u][t-d].\nclass ConvolutionDP\
     \ {\n    using Row=std::vector<mint>;\n    using Table=std::vector<Row>;\n   \
@@ -174,16 +186,28 @@ data:
     \            } else {\n                auto r=ntt998::convolution(std::span(a).last(w),std::span(k).subspan(w,len));\n\
     \                for (usize i=0; i<r.size(); ++i) c[p+i]+=r[i];\n            }\n\
     \        }\n        return c[p-1];\n    }\n};\n\nusing OnlineProduct=RelaxedConvolution<mint,decltype(&ntt998::convolution)>;\n\
-    class OnlineInverse {\n    OnlineProduct product{0,ntt998::convolution};\n   \
-    \ mint constant,prev;\n    bool init=false;\npublic:\n    mint push(mint x) {\n\
-    \        if (!init) {\n            constant=x.inv();\n            init=true;\n\
-    \            return prev=constant;\n        }\n        return prev=-constant*product.push(x,prev);\n\
-    \    }\n};\nclass OnlineExp {\n    OnlineProduct product{0,ntt998::convolution};\n\
-    \    mint prev=1;\n    std::vector<mint> inv;\npublic:\n    mint push(mint x)\
-    \ {\n        usize t=inv.size();\n        if (!t) {\n            if (x!=0) throw\
-    \ std::invalid_argument(\"online exp needs zero constant\");\n            inv.push_back(0);\n\
-    \            return 1;\n        }\n        if (t>=ntt998::mod) throw std::length_error(\"\
-    online exp precision\");\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
+    // Symmetric off-diagonal blocks contribute twice. Diagonal blocks are squared.\n\
+    class OnlineSquare {\n    std::vector<mint> a,c;\npublic:\n    mint push(mint\
+    \ x) {\n        a.push_back(x);\n        const usize p=a.size();\n        if (c.size()<p)\
+    \ c.resize(p);\n        c[p-1]+=a[0]*x*(p==1 ? 1 : 2);\n        for (usize w=1;\
+    \ w<=p/2 && p%w==0; w*=2) {\n            if (c.size()<p+2*w-1) c.resize(p+2*w-1);\n\
+    \            const auto left=std::span(a).subspan(w,w),right=std::span(a).last(w);\n\
+    \            const mint factor=(p==2*w ? 1 : 2);\n            if (w<=16) {\n \
+    \               for (usize i=0; i<w; ++i)\n                    for (usize j=0;\
+    \ j<w; ++j) c[p+i+j]+=left[i]*right[j]*factor;\n            } else {\n       \
+    \         auto prod=ntt998::convolution(left,right);\n                for (usize\
+    \ j=0; j<prod.size(); ++j) c[p+j]+=prod[j]*factor;\n            }\n        }\n\
+    \        return c[p-1];\n    }\n};\n\nclass OnlineInverse {\n    OnlineProduct\
+    \ product{0,ntt998::convolution};\n    mint constant,prev;\n    bool init=false;\n\
+    public:\n    mint push(mint x) {\n        if (!init) {\n            constant=x.inv();\n\
+    \            init=true;\n            return prev=constant;\n        }\n      \
+    \  return prev=-constant*product.push(x,prev);\n    }\n};\nclass OnlineExp {\n\
+    \    OnlineProduct product{0,ntt998::convolution};\n    mint prev=1;\n    std::vector<mint>\
+    \ inv;\npublic:\n    mint push(mint x) {\n        usize t=inv.size();\n      \
+    \  if (!t) {\n            if (x!=0) throw std::invalid_argument(\"online exp needs\
+    \ zero constant\");\n            inv.push_back(0);\n            return 1;\n  \
+    \      }\n        if (t>=ntt998::mod) throw std::length_error(\"online exp precision\"\
+    );\n        inv.push_back(t==1 ? mint(1) : -mint(ntt998::mod/t)*inv[ntt998::mod%t]);\n\
     \        return prev=product.push(x*t,prev)*inv[t];\n    }\n};\n\n// dp[v][t]\
     \ = base[v][t] + sum_{u->v} sum_{d=1..t} k[d]*dp[u][t-d].\nclass ConvolutionDP\
     \ {\n    using Row=std::vector<mint>;\n    using Table=std::vector<Row>;\n   \
@@ -216,7 +240,7 @@ data:
   path: daily/fps/OnlineSeries.hpp
   requiredBy:
   - tests/daily_fps_toolkit.cpp
-  timestamp: '2026-12-20 02:19:46+09:00'
+  timestamp: '2026-12-20 02:32:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/OnlineSeries.hpp
@@ -236,6 +260,7 @@ title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB
 `eez::daily::fps998`、法 998244353。最初の push が時刻 0。
 
 - `SemiRelaxedConvolution s(kernel)` の `s.push(x)` は入力列と固定列の積の現在の係数。kernel[0] も使う。
+- `OnlineSquare sq` の `sq.push(x)` は入力級数の二乗の現在の係数。異なるブロック間の積は対称性でまとめる。
 - `OnlineInverse inv` と `OnlineExp exp` の `push(x)` は逆元と指数の現在の係数。最初の入力はそれぞれ非零と 0。
 - `ConvolutionDP dp(V,T)` は 0 始まりの V 頂点、時刻 0 から T まで。`set(v,t,x)` で初期寄与を上書きする。既定は 0。
 - `add_edge(u,v,k)` は遷移時間 d の重み k[d] を設定した辺を追加する。省略項は 0。k[0] は 0 に限る。自己ループ・多重辺・閉路も使える。

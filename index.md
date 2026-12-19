@@ -912,6 +912,10 @@ data:
       title: "\u4EE3\u6570\u65B9\u7A0B\u5F0F\u3092\u6E80\u305F\u3059\u5F62\u5F0F\u7684\
         \u51AA\u7D1A\u6570"
     - icon: ':warning:'
+      path: daily/fps/MatrixSeries.hpp
+      title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
+        \u9023\u7ACB\u65B9\u7A0B\u5F0F\u30FB\u51AA"
+    - icon: ':warning:'
       path: daily/fps/MultivariateSeries.hpp
       title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
         \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
@@ -4043,6 +4047,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_fps_advanced.cpp
       title: tests/daily_fps_advanced.cpp
+    - icon: ':warning:'
+      path: tests/daily_fps_matrix.cpp
+      title: tests/daily_fps_matrix.cpp
     - icon: ':warning:'
       path: tests/daily_fps_toolkit.cpp
       title: tests/daily_fps_toolkit.cpp
