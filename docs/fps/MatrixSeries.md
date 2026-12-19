@@ -32,7 +32,7 @@ documentation_of: ../../daily/fps/MatrixSeries.hpp
 #include <cassert>
 int main() {
     using namespace eez::daily::fps998;
-    SeriesMatrix a{{{1},{0,-1}},{{0,-1},{1}}};
+    SeriesMatrix a{ { {1}, {0,-1} }, { {0,-1}, {1} } };
     auto g=matrix_inv(a,5);
     assert(g[0][0]==Series({1,0,1,0,1}));
     assert(g[0][1]==Series({0,1,0,1,0}));
