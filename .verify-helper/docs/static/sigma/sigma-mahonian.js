@@ -8,7 +8,7 @@ function match(ast,scalar) {
   cost:'同じ N のクエリをまとめ、整列 O(Q log Q)。U=max K とすると、滑動和DP O(NU)、FPS O(U log U)、N≥U の疎な係数抽出 O(U+D√U)、または畳み込み O(U log U)。D はその N で異なる K の数。追加メモリ O(Q+U)。',
   condition:'0 ≤ N,k ≤ 10¹²。0..N(N−1)/2 の外は0。対称性で K=min(k,N(N−1)/2−k) とし、K<2¹⁸。画面の厳密値は DP 45万セル、または N≥K かつ K≤1500（係数と結果4万bitまで）。生成C++は入力全体の推定作業量120Mまで。',
   definition:'長さ N の順列で、i<j かつ p[i]>p[j] を満たす組の数が k となるものの個数を求めます。空の順列は転倒数0で1通りです。',
-  derivation:'大きい要素 j の挿入で 0..j−1 個の転倒が増えるので、母関数は ∏[j=1..N](1+x+…+x^(j−1))。小さい入力は滑動和DP。大きい入力は対数の各項を集約して FPS の exp で復元します。N≥K では分子の無限積を K 次まで置換でき、五角数に対応する次数の係数だけを符号付きで足します。'};
+  derivation:'大きい要素 j の挿入で 0..j−1 個の転倒が増えるので、母関数は ∏[j=1..N](1+x+…+x^(j−1))。小さい入力は滑動和DP。DP を選んだ行どうしは同じ係数列を引き継ぎ、後続の行に必要な次数だけを残します。大きい入力は対数の各項を集約して FPS の exp で復元します。N≥K では分子の無限積を K 次まで置換でき、五角数に対応する次数の係数だけを符号付きで足します。'};
 }
 function pentagonal(k) {
  const terms=[[0,1]];
@@ -68,9 +68,24 @@ void mh_inverses(Poly& inverse,int k){
  inverse.resize(k+1);
  for(int i=old;i<=k;++i)inverse[i]=-mint(MOD/i)*inverse[MOD%i];
 }
-Poly mh_dp(long long n,int k){
- Poly from(k+1),to(k+1);from[0]=1;
- for(int i=2;i<=n;++i){
+constexpr int MH_DP_PER_BIT=22,MH_DP_NMAX=MH_DP_PER_BIT*18;
+bool mh_prefers_dp(long long n,int k){
+ // The original DP test is n < k and n <= 22*bit_length(k).
+ return n>0&&n<k&&n<=MH_DP_NMAX&&k>=(1<<((n-1)/MH_DP_PER_BIT));
+}
+template<class Work> vector<int> mh_dp_widths(const vector<Work>& rows){
+ vector<int> widths;
+ for(auto i=rows.begin();i!=rows.end()&&i->n<=MH_DP_NMAX;){
+  auto end=upper_bound(i,rows.end(),i->n,[](long long n,const Work& row){return n<row.n;});
+  int k=(end-1)->k;
+  if(mh_prefers_dp(i->n,k))widths.push_back(k);
+  i=end;
+ }
+ for(size_t j=widths.size();j>1;--j)widths[j-2]=max(widths[j-2],widths[j-1]);
+ return widths;
+}
+void mh_advance(Poly& from,Poly& to,int start,int n,int k){
+ for(int i=max(2,start+1);i<=n;++i){
   mint sum=0;
   for(int j=0;j<=k;++j){
    sum+=from[j];
@@ -79,6 +94,10 @@ Poly mh_dp(long long n,int k){
   }
   from.swap(to);
  }
+}
+Poly mh_dp(int n,int k){
+ Poly from(k+1),to(k+1);from[0]=1;
+ mh_advance(from,to,0,n,k);
  return from;
 }
 Poly mh_fps(long long n,int k,const Poly& inverse){
@@ -110,11 +129,14 @@ mint mh_sparse(const Poly& from,const vector<pair<int,int>>& signs,int k){
 `;
 function cpp(plan,{integer,bindings}){
  const args=plan.args.map(a=>'(long long)checked_nonnegative('+integer(a)+')').join(',');
- const body='struct Work{long long n;int k,id;};vector<Work> rows;rows.reserve(qs.size());long long left=120000000;Poly inverse{0,1};'+
+ const body='struct Work{long long n;int k,id;};vector<Work> rows;rows.reserve(qs.size());long long left=120000000,first_dp=-1;bool may_share=false;Poly inverse{0,1};'+
   'for(auto q:qs){'+bindings+'const long long args[]={'+args+'};long long N=args[0],K=args[1];__int128 maxK=__int128(N)*(N-1)/2;'+
   'if(K>maxK)continue;if(K>maxK-K)K=(long long)(maxK-K);if(!K){answer[q.id]=1;continue;}'+
-  'if(K>='+String(WIDTH+1)+')throw runtime_error("mahonian requires reflected K < 2^18");rows.push_back({N,(int)K,q.id});}'+
+  'if(K>='+String(WIDTH+1)+')throw runtime_error("mahonian requires reflected K < 2^18");'+
+  'if(!may_share&&N!=first_dp&&mh_prefers_dp(N,(int)K)){may_share=first_dp>=0;first_dp=N;}rows.push_back({N,(int)K,q.id});}'+
   'sort(rows.begin(),rows.end(),[](const Work& a,const Work& b){return a.n==b.n?a.k<b.k:a.n<b.n;});'+
+  'const auto widths=may_share?mh_dp_widths(rows):vector<int>{};size_t next_dp=0;int dp_n=0;Poly shared,buffer;'+
+  'if(!widths.empty()){shared.resize(widths.front()+1);buffer.resize(widths.front()+1);shared[0]=1;}'+
   'for(size_t i=0;i<rows.size();){size_t end=i+1;const long long N=rows[i].n;'+
   'while(end<rows.size()&&rows[end].n==N)++end;const int U=rows[end-1].k;'+
   'int bits=0;for(int width=U;width;width>>=1)++bits;'+
@@ -125,9 +147,12 @@ function cpp(plan,{integer,bindings}){
    'mh_inverses(inverse,U);auto from=mh_base(N,U,inverse);'+
    'if(useNTT){Poly sparse_factor(U+1);for(auto [k,s]:signs)sparse_factor[k]=mint(s);auto full=mul(from,sparse_factor);for(;i<end;++i)answer[rows[i].id]=full[rows[i].k];}'+
    'else{mint val=0;prev=-1;for(;i<end;++i){if(rows[i].k!=prev){prev=rows[i].k;val=mh_sparse(from,signs,prev);}answer[rows[i].id]=val;}}'+
-  '}else{long long dp=N*(U+1),fps=22LL*(U+1)*bits;bool useDP=dp<=fps;mh_spend(left,min(dp,fps));'+
-   'Poly row;if(useDP)row=mh_dp(N,U);else{mh_inverses(inverse,U);row=mh_fps(N,U,inverse);}'+
-   'for(;i<end;++i)answer[rows[i].id]=row[rows[i].k];}}';
+  '}else{long long dp=N*(U+1),fps=1LL*MH_DP_PER_BIT*(U+1)*bits;bool useDP=dp<=fps;'+
+   'if(useDP&&!widths.empty()){'+
+    'const int width=widths[next_dp++];mh_spend(left,(N-dp_n)*(width+1));'+
+    'mh_advance(shared,buffer,dp_n,(int)N,width);dp_n=(int)N;for(;i<end;++i)answer[rows[i].id]=shared[rows[i].k];'+
+   '}else{mh_spend(left,min(dp,fps));Poly row;if(useDP)row=mh_dp((int)N,U);else{mh_inverses(inverse,U);row=mh_fps(N,U,inverse);}'+
+    'for(;i<end;++i)answer[rows[i].id]=row[rows[i].k];}}}';
  return {defs,body};
 }
 const api={ID,NAME,match,evalArgs,evalAt,cpp};root.SigmaMahonian=api;if(typeof module!=='undefined')module.exports=api;

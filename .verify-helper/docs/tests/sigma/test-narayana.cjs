@@ -67,7 +67,7 @@ for(const [n,k] of [[BIG,3n],[BIG,BIG-17n],[mod,mod-1n]])A.equal(String(Q.evalua
 const args=xs=>'{'+xs.map(a=>'{'+a.map(x=>x+'LL').join(',')+'}').join(',')+'}';
 const nara=C.queries(result,'narayana-peaks','queries',false,'dyck_peaks').code;
 const ans=C.sequence(Q.run('narayana(n,2)',{count:28}),'direct',false,'two_peaks').code;
-A.match(nara,/nar_lucas/);A.match(nara,/Comb comb/);A.match(ans,/fn_narayana/);
+A.match(nara,/bw_lucas/);A.match(nara,/Comb comb/);A.match(ans,/fn_narayana/);
 const xp=[0,1,4,32,255,256],want=[...dense,...sparse].map(([n,k])=>oracle(n,k)).concat(xp.map(n=>String(exact(BigInt(n),2n))));
 const main='int main(){for(int v:dyck_peaks('+args(dense)+'))std::cout<<v<<"\\n";'+
  'for(int v:dyck_peaks('+args(sparse)+'))std::cout<<v<<"\\n";for(int n:{'+xp.join(',')+'})std::cout<<two_peaks(n).str()<<"\\n";'+

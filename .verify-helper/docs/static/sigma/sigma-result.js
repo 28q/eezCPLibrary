@@ -58,7 +58,8 @@ function view(result,{n,mode='direct',functionName,output,codeAvailable=true}={}
   const den=normalize(b);
   if(fast&&plan&&den)mod=String(normalize(a)*modPow(den,MOD-2n)%MOD);
   const methodStart=fast?(plan?.start??0):result.start;
-  const methodEnd=prefix?(1<<21)-1:mode==='recurrence'?10000:fast?Number.MAX_SAFE_INTEGER:256;
+  const C=mode==='recurrence'?(root.SigmaCPP||(typeof require==='function'?require('./cpp.js'):null)):null;
+  const methodEnd=prefix?(1<<21)-1:mode==='recurrence'?C.exactRecurrenceEnd(result):fast?Number.MAX_SAFE_INTEGER:256;
   if(name&&selected>=methodStart&&selected<=methodEnd&&(!fast||mod!==null)){
    const invoke='::'+name+'('+selected+')';
    call=prefix?invoke+'['+(selected-methodStart)+']':fast?invoke:invoke+'.str()';

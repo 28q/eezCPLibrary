@@ -91,6 +91,11 @@ define('central_trinomial',`inline Q central_trinomial(const Q& x){
  int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
  for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
 }`,['ix']);
+builtin('raney',3,`int p=ix(y,2,16),r=ix(s,1,64);
+ if(x.b!=1||x.a < -1000000000000LL||x.a>1000000000000LL)throw runtime_error("Raney requires integer |n| <= 10^12");
+ if(x.a<0)return Q(0);int n=ix(x,0,1024);long long m=(long long)p*n+r-1;
+ Z c=1;for(int j=1;j<=n;j++){c*=m-n+j;c/=j;}
+ return Q(Z(c-(p-1)*(c*n/(m-n+1))),1);`,['ix']);
 builtin('narayana',2,`if(x.b!=1||y.b!=1||x.a<0||y.a<0||x.a>1000000000000LL||y.a>1000000000000LL)
  throw runtime_error("narayana requires integers 0 <= n,k <= 10^12");
  long long n=x.a.convert_to<long long>(),k=y.a.convert_to<long long>();
@@ -210,11 +215,15 @@ function recurrenceSeeds(seq,g,start){
  }
  return seq.slice(0,keep);
 }
+// A sampled recurrence starts from its fitted seed index; it does not
+// compute any earlier indices. Keep the exact iteration budget relative
+// to that start, and keep the existing absolute limit for formula mode.
+function exactRecurrenceEnd(result){return (result.mode==='samples'?result.start:0)+10000;}
 function generateRecurrence(result){
- if(!result.g)throw Error('漸化式がありません');let g=result.g,start=result.start;
- let source='// C++17, exact rational recurrence; requires Boost headers.\n// '+(g.proven?'Certified from known recurrences.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN.')+'\n// Initial terms are embedded; no function-name dispatcher.\n'+'#include <vector>\n'+basic;
- source+='\nQ coefficient(int N){if(N<'+start+'||N>10000)throw runtime_error("N out of range");static const vector<Q> initial={'+recurrenceSeeds(result.seq,g,start).map(literal).join(',')+'};static const vector<vector<Q>> p={'+g.p.map(p=>'{'+p.map(literal).join(',')+'}').join(',')+'};if(N-'+start+'<(int)initial.size())return initial[N-'+start+'];static thread_local vector<Q> a=initial;for(int t='+start+'+(int)a.size();t<=N;t++){vector<Q> c;for(auto& poly:p){Q v;for(int j=(int)poly.size()-1;j>=0;j--)v=v*Q(t-'+g.order+')+poly[j];c.push_back(v);}if(c.back().iszero())throw runtime_error("unresolved recurrence singularity");Q s;for(int j=0;j<'+g.order+';j++)s=s+c[j]*a[t-'+g.order+'+j-'+start+'];a.push_back(-s/c.back());}return a[N-'+start+'];}\n';
- source+='int main(){try{int N;if(!(cin>>N)||N<'+start+'||N>10000)throw runtime_error("N out of range");for(int n='+start+';n<=N;n++)cout<<n<<" "<<coefficient(n).str()<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n';return source;
+ if(!result.g)throw Error('漸化式がありません');let g=result.g,start=result.start,end=exactRecurrenceEnd(result);
+ let source='// C++17, exact rational recurrence; requires Boost headers.\n// '+(g.proven?'Certified from known recurrences.':'WARNING: GUESSED — NOT MATHEMATICALLY PROVEN.')+'\n// Initial terms are embedded; no function-name dispatcher.\n// Index domain: '+start+' <= N <= '+end+'.\n'+'#include <vector>\n'+basic;
+ source+='\nQ coefficient(int N){if(N<'+start+'||N>'+end+')throw runtime_error("N out of range");static const vector<Q> initial={'+recurrenceSeeds(result.seq,g,start).map(literal).join(',')+'};static const vector<vector<Q>> p={'+g.p.map(p=>'{'+p.map(literal).join(',')+'}').join(',')+'};if(N-'+start+'<(int)initial.size())return initial[N-'+start+'];static thread_local vector<Q> a=initial;for(int t='+start+'+(int)a.size();t<=N;t++){vector<Q> c;for(auto& poly:p){Q v;for(int j=(int)poly.size()-1;j>=0;j--)v=v*Q(t-'+g.order+')+poly[j];c.push_back(v);}if(c.back().iszero())throw runtime_error("unresolved recurrence singularity");Q s;for(int j=0;j<'+g.order+';j++)s=s+c[j]*a[t-'+g.order+'+j-'+start+'];a.push_back(-s/c.back());}return a[N-'+start+'];}\n';
+ source+='int main(){try{int N;if(!(cin>>N)||N<'+start+'||N>'+end+')throw runtime_error("N out of range");for(int n='+start+';n<=N;n++)cout<<n<<" "<<coefficient(n).str()<<"\\n";}catch(const exception& e){cerr<<e.what()<<"\\n";return 1;}}\n';return source;
 }
 function build(result,mode,compact){
  if(mode==='recurrence')return generateRecurrence(result);
@@ -230,5 +239,5 @@ function build(result,mode,compact){
 // expressions into one translation unit; the website uses generateCompact.
 const generate=(result,mode='direct')=>build(result,mode,false);
 const generateCompact=(result,mode='direct')=>build(result,mode,true);
-root.SigmaCPP={generate,generateCompact};if(typeof module!=='undefined')module.exports=root.SigmaCPP;
+root.SigmaCPP={generate,generateCompact,exactRecurrenceEnd};if(typeof module!=='undefined')module.exports=root.SigmaCPP;
 })(typeof globalThis!=='undefined'?globalThis:this);

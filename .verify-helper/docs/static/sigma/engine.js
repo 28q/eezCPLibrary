@@ -39,6 +39,7 @@ const memo=new Map();
 function fact(n){let r=one();for(let i=2;i<=n;i++)r=r.mul(i);return r}
 function choose(n,k){if(k<0)return zero();if(n>=0&&k>n)return zero();let r=one();for(let i=1;i<=k;i++)r=r.mul(n-i+1).div(i);return r}
 const CATALOG=[
+ ['raney','完全 p 分木の順序森（Raney 数）','raney(n,3,2)','各内部頂点が p 個の順序付きの子を持つ木 r 本の順序森で、内部頂点の合計が n 個のものを数える。p は2〜16、r は1〜64。','組合せ','raney(n,p,r) = r/(pn+r) binomial(pn+r,n)'],
  ['narayana','山の個数を指定した Dyck 路','narayana(n,k)','0 から出発し、負の高さに下りず 2n 歩で 0 に戻る ±1 の歩道で、+1 の直後に −1 が来る位置が k 個のものを数える。','組合せ','narayana(n,k) = binomial(n−1,k−1)^2 − binomial(n−1,k−2) binomial(n−1,k)（n≥1）'],
  ['compositions','使える部分サイズを指定した順序付き分割','compositions(n,1,3,4)','指定した相異なるサイズ（1〜24）を何度でも使い、合計が n になる順序付きの列の個数。n=0 では空列を1通りと数える。','組合せ','compositions(n,s1,...,sk) = [x^n] 1 / (1 − (x^s1 + ... + x^sk))'],
  ['franel','Franel 数（二項係数の三乗和）','franel(n)','要素数 n の集合の部分集合を順番に3つ選び、3つの大きさが等しくなる組の数。','組合せ','franel(n) = Σ[k=0..n] binomial(n,k)^3'],
@@ -88,9 +89,10 @@ const two=new Set(['narayana','mahonian',...Object.keys(clipFns),'distinct','ran
 const aliases={choose:'binomial',binom:'binomial',c:'binomial',s1:'stirling1',s2:'stirling2',stirlingstirling:'stirling2',stirlings1:'stirling1s',stirlings2:'stirling2',bellb:'bell',catalannumber:'catalan',fibonacci:'fibonacci',fib:'fibonacci',bernoullib:'bernoulli',eulere:'euler',harmonicnumber:'harmonic',partitionsp:'partition',eulerphi:'totient',moebiusmu:'mobius',pochhammer:'rising',product:'prod'};
 function squareModule(){return root.SigmaWeightedSquares||(typeof require!=='undefined'?require('./sigma-weighted-squares.js'):null);}
 function trinomialModule(){return root.SigmaCentralTrinomial||(typeof require!=='undefined'?require('./sigma-central-trinomial.js'):null);}
+function raneyModule(){return (root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null))?.raney;}
 function compositionModule(){return root.SigmaOrderedCompositions||(typeof require!=='undefined'?require('./sigma-ordered-compositions.js'):null);}
 function franelModule(){return root.SigmaFranel||(typeof require!=='undefined'?require('./sigma-franel.js'):null);}
-function fn(name,args,budget){if(name==='narayana'){const B=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);if(!B?.narayana)throw Error('Narayana 数の計算モジュールを読み込めません');return B.narayana.evalArgs(args,budget);}if(name==='compositions'){const O=compositionModule();if(!O)throw Error('順序付き分割の計算モジュールを読み込めません');return O.exact(args,budget);}if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
+function fn(name,args,budget){if(name==='raney'){const R=raneyModule();if(!R)throw Error('Raney 数の計算モジュールを読み込めません');return R.evalArgs(args,budget);}if(name==='narayana'){const B=root.SigmaBinomialRange||(typeof require!=='undefined'?require('./sigma-binomial-range.js'):null);if(!B?.narayana)throw Error('Narayana 数の計算モジュールを読み込めません');return B.narayana.evalArgs(args,budget);}if(name==='compositions'){const O=compositionModule();if(!O)throw Error('順序付き分割の計算モジュールを読み込めません');return O.exact(args,budget);}if(name==='franel'){if(args.length!==1)throw Error('franel の引数の数が違います');const F=franelModule();if(!F)throw Error('Franel 数の計算モジュールを読み込めません');return F.exact(args[0],budget);}if(name==='mahonian'){const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);if(!MH)throw Error('順列数の計算モジュールを読み込めません');return MH.evalArgs(args,budget);}if(name==='bounded_walk'){const BW=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);if(!BW)throw Error('歩道の計算モジュールを読み込めません');return BW.evalArgs(args,budget);}
  if(name===strideLastName){
   if(args.length!==3||args.some(x=>x.b!==1n))throw Error('range の端点と刻みには整数が必要です');
   return q(strideLast(...args.map(x=>x.a)));
@@ -149,7 +151,8 @@ function parse(source,variables=['n']){
  const known=new Set([...catalogNames,'sum','prod',strideLastName,...Object.keys(clipFns),...Object.keys(strideClipFns),...Object.keys(residueFns)]);
  const functionName=t=>Object.hasOwn(aliases,t)?aliases[t]:t;
  const symbols={'∈':'∈','≡':'≡','≤':'<=','≦':'<=','≥':'>=','≧':'>=','−':'-','×':'*','·':'*','⋅':'*','÷':'/','Σ':'sum','∑':'sum','Π':'prod','∏':'prod','⌊':'floorOpen','⌋':'floorClose','⌈':'ceilOpen','⌉':'ceilClose'};
- const commands={'\\':'substackBreak',substack:'substackOpen',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const commands={'\\':'substackBreak',substack:'substackOpen',limits:'\\limits',in:'∈',equiv:'≡',pmod:'pmodTag',bmod:'%',mod:'%',le:'<=',leq:'<=',lt:'<',ge:'>=',geq:'>=',gt:'>',sum:'sum',prod:'prod',frac:'frac2',dfrac:'frac2',tfrac:'frac2',binom:'binom2',cdot:'*',times:'*',div:'/',left:'',right:'',lfloor:'floorOpen',rfloor:'floorClose',lceil:'ceilOpen',rceil:'ceilClose'};
+ const limitsHint='\\limits は \\sum または \\prod と添字 _{...} の間に指定してください';
  // These TeX commands only size an existing delimiter; skip the command,
  // not the delimiter, so the lexer and diagnostics retain raw offsets.
  const sizedDelimiter=/\s*(\(|\)|\[|\]|[⌊⌋⌈⌉]|\\(?:[lr]floor|[lr]ceil)(?![a-zA-Z]))/y;
@@ -179,9 +182,14 @@ function parse(source,variables=['n']){
  for(let i=0;i<s.length;){
   lexer.lastIndex=i;const a=lexer.exec(s),raw=a[0],pos=i;i=lexer.lastIndex;
   if(/^\s/.test(raw))continue;
-  let v=raw,kind='sym';
+  let v=raw,kind='sym',texAggregateEnd;
   if(raw[0]==='\\'){
    const cmd=raw.slice(1);if([',',';',':','!',' '].includes(cmd))continue;
+   if(cmd==='sum'||cmd==='prod')texAggregateEnd=i;
+   if(cmd==='limits'){
+    const last=tokens.at(-1)?.texAggregateEnd;
+    if(last===undefined||s.slice(last,pos).trim())fail(pos,limitsHint);
+   }
    if(/^(?:[bB]igg?)([lr])?$/.test(cmd)){
     sizedDelimiter.lastIndex=i;const delim=sizedDelimiter.exec(s)?.[1];
     const opens=delim&&/^(?:[(\[⌊⌈]|\\l)/.test(delim);
@@ -205,7 +213,7 @@ function parse(source,variables=['n']){
   else if(raw==='**')v='^';
   else if(!['+','-','*','/','//','%','^','(',')','[',']','{','}',',','!','=','==','..','<','>','<=','>='].includes(raw))fail(pos,'読み取れない文字「'+raw+'」です');
   if(kind!=='sup'&&['sum','prod'].includes(v))kind='id';
-  tokens.push({v,kind,pos});
+  tokens.push(texAggregateEnd===undefined?{v,kind,pos}:{v,kind,pos,texAggregateEnd});
  }
  tokens.push({v:'<end>',kind:'end',pos:endPosition});let i=0,depth=0;
  const peek=()=>tokens[i],take=()=>tokens[i++],eat=(t,msg)=>{if(peek().v!==t)fail(peek().pos,msg||('「'+t+'」が必要です'));return take()};
@@ -445,6 +453,14 @@ function parse(source,variables=['n']){
    x=application(t.v,t);
   }else if(t.kind==='id'){
    take();const name=functionName(t.v),isAgg=name==='sum'||name==='prod';
+   // In TeX \limits only changes where the visual scripts appear. The
+   // bounded-aggregate parser below remains the sole authority on bounds.
+   if(t.texAggregateEnd!==undefined&&peek().v==='\\limits'){
+    const mode=take(),end=mode.pos+mode.v.length,next=peek();
+    const skipped=s.slice(end,next.pos).search(/\S/u);
+    if(skipped>=0)fail(end+skipped,limitsHint);
+    if(next.v!=='_')fail(next.pos,limitsHint);
+   }
    if(isAgg&&peek().v==='_')x=bounded(name,t);
    else if(isAgg&&t===tokens[0]&&hasEnglishRange())x=english(name,t);
    else if(t.v==='a'&&peek().v==='[')x=application('array',t);
@@ -490,7 +506,7 @@ function parse(source,variables=['n']){
     if(a.name==='compositions'){
      if(a.args.length<2||a.args.length>25)fail(pos,'compositions(n, s1, ...) には合計と1〜24種類の部分サイズが必要です');
     }else{
-     const n=a.name===strideLastName||Object.hasOwn(residueFns,a.name)?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
+     const n=a.name===strideLastName||Object.hasOwn(residueFns,a.name)||a.name==='raney'?3:Object.hasOwn(strideClipFns,a.name)?5:a.name==='bounded_walk'?4:two.has(a.name)?2:1;if(a.args.length!==n)fail(pos,a.name+' の引数は '+n+' 個です');
     }
     for(const arg of a.args)validated(arg,scope,d+1);
    }
@@ -576,7 +592,7 @@ function specializeIntegerRanges(ast){
 function freeVariables(ast){const names=new Set();function visit(a,bound){if(a.type==='var'){if(!bound.has(a.name))names.add(a.name);}else if(a.type==='neg')visit(a.x,bound);else if(a.type==='bin'){visit(a.left,bound);visit(a.right,bound);}else if(a.type==='call'){if(a.name==='sum'||a.name==='prod'){if(a.args.length!==4||a.args[1].type!=='var')throw Error('和・積は4引数で添字変数を指定してください');visit(a.args[2],bound);visit(a.args[3],bound);visit(a.args[0],new Set([...bound,a.args[1].name]));}else for(const x of a.args)visit(x,bound);}}visit(ast,new Set());return [...names].sort((a,b)=>{const rank=x=>x==='n'?0:x==='m'?1:2;return rank(a)-rank(b)||a.localeCompare(b);});}
 function evaluate(ast,n,budget={steps:0},env={n:q(n)}){if(++budget.steps>600000)throw Error('計算量の上限に達しました。項数または式を小さくしてください');let E=x=>evaluate(x,n,budget,env);
  if(ast.type==='num')return ast.value;if(ast.type==='var'){if(env[ast.name]===undefined)throw Error('変数 '+ast.name+' の値が必要です');return env[ast.name];}if(ast.type==='neg')return E(ast.x).neg();if(ast.type==='bin'){let a=E(ast.left),b=E(ast.right);return ast.op==='+'?a.add(b):ast.op==='-'?a.sub(b):ast.op==='*'?a.mul(b):ast.op==='/'?a.div(b):pow(a,b)}
- if(ast.name==='sum'){const T=trinomialModule(),tn=T?.match(ast);if(tn)return T.exact(E(tn),budget);const W=squareModule(),weights=W?.match(ast);if(weights)return W.exact(E(ast.args[3]),...weights,budget);const F=franelModule();if(F?.isFullRow(ast))return F.exact(E(ast.args[3]),budget,true);}
+ if(ast.name==='sum'){const R=raneyModule(),forest=R?.convolution(ast);if(forest)return R.evalArgs(forest.map(E),budget);const T=trinomialModule(),tn=T?.match(ast);if(tn)return T.exact(E(tn),budget);const W=squareModule(),weights=W?.match(ast);if(weights)return W.exact(E(ast.args[3]),...weights,budget);const F=franelModule();if(F?.isFullRow(ast))return F.exact(E(ast.args[3]),budget,true);}
  if(ast.name==='sum'||ast.name==='prod'){let [body,v,lo,hi]=ast.args,l=integer(E(lo),-512,512),h=integer(E(hi),-512,512);if(h-l>512)throw Error('和・積は 513 項までです');let r=q(ast.name==='sum'?0:1);for(let i=l;i<=h;i++){let x=evaluate(body,n,budget,{...env,[v.name]:q(i)});r=ast.name==='sum'?r.add(x):r.mul(x)}return r}return budget.functions&&budget.functions[ast.name]?budget.functions[ast.name](...ast.args.map(E)):fn(ast.name,ast.args.map(E),budget);
 }
 // Canonical text preserves grouping when parsed again: a signed/fractional
@@ -595,6 +611,7 @@ function simplify(a,steps=[],allowIdentities=true){let old=format(a);if(a.type==
  if(a.type==='call'){a={...a,args:a.args.map((x,i)=>simplify(x,steps,allowIdentities&&!(i===0&&(a.name==='sum'||a.name==='prod')&&a.args[1].name==='n')))};if(a.name==='sum'||a.name==='prod'){let [body,k,lo,hi]=a.args,N=v('n');let bounds=allowIdentities&&k.name!=='n'&&lo.type==='num'&&hi.type==='var'&&hi.name==='n';if(bounds&&lo.value.eq(0)&&a.name==='sum'&&body.type==='call'&&body.args.length===2&&format(body.args[0])==='n'&&format(body.args[1])===format(k)){if(body.name==='binomial')a=bin('^',num(2),N);if(body.name==='stirling2')a=call('bell',N);if(body.name==='stirling1')a=call('factorial',N)}
  if(bounds&&lo.value.eq(0)&&a.name==='sum'&&body.type==='bin'&&body.op==='^'&&format(body.right)==='2'&&body.left.type==='call'&&body.left.name==='binomial'&&format(body.left.args[0])==='n'&&format(body.left.args[1])===format(k))a=call('binomial',bin('*',num(2),N),N);
  if(bounds&&a.name==='sum'&&franelModule()?.isFullRow(a))a=call('franel',N);
+ if(bounds&&a.name==='sum'){const forest=raneyModule()?.convolution(a);if(forest)a=call('raney',...forest);}
  if(bounds&&lo.value.eq(1)&&format(body)===format(k)&&a.name==='prod')a=call('factorial',N);
  if(bounds&&lo.value.eq(1)&&format(body)===format(k)&&a.name==='sum')a=bin('/',bin('*',N,bin('+',N,num(1))),num(2));
  }}if(format(a)!==old)steps.push(old+' → '+format(a));return a;
@@ -611,7 +628,7 @@ function algebraicGF(seq){
  const length=seq.length,train=length-8,powers=[Array.from({length},(_,i)=>q(i===0?1:0)),seq];let squared=Array.from({length},zero);for(let n=0;n<length;n++)for(let k=0;k<=n;k++)squared[n]=squared[n].add(seq[k].mul(seq[n-k]));powers.push(squared);
  for(let dx=1;dx<=2;dx++){let cols=3*(dx+1);if(train<cols+4)continue;let row=n=>powers.flatMap(p=>Array.from({length:dx+1},(_,k)=>n<k?zero():p[n-k]));let c=nullVector(Array.from({length:train},(_,n)=>row(n)),cols);if(!c||c.slice(2*(dx+1)).every(x=>x.zero()))continue;let valid=true;for(let n=train;n<length;n++){let r=row(n).reduce((s,x,i)=>s.add(x.mul(c[i])),zero());if(!r.zero()){valid=false;break}}if(valid){let formula=[];for(let j=0;j<3;j++){let p=c.slice(j*(dx+1),(j+1)*(dx+1));if(p.every(x=>x.zero()))continue;formula.push('('+polyText(p,'x')+')'+(j?' G(x)'+(j===2?'²':''):''))}return {kind:'代数的な通常母関数（推測）',formula:formula.join(' + ')+' = 0',proven:false,algebraic:true,coefficients:Array.from({length:3},(_,j)=>c.slice(j*(dx+1),(j+1)*(dx+1)))}}}return null;
 }
-function generating(ast,g,seq){const O=compositionModule(),parts=O?.partSet(ast);if(parts)return {kind:'通常母関数',formula:'1 / ('+polyText(O.denominator(parts),'x')+')',proven:true};const T=trinomialModule();if(T?.match(ast))return {kind:'通常母関数',formula:T.formula,proven:true};const w=squareModule()?.match(ast);if(w){const [a,b]=w;return {kind:'通常母関数',formula:'1 / √('+polyText([q(1),q(-2n*(a+b)),q((a-b)**2n)],'x')+')',proven:true};}let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
+function generating(ast,g,seq){const f=ast?.name==='raney'?raneyModule()?.series(ast):null;if(f)return {kind:'通常母関数',formula:'T(x)^'+f.r+'、T(x)=1+x T(x)^'+f.p,proven:true};const O=compositionModule(),parts=O?.partSet(ast);if(parts)return {kind:'通常母関数',formula:'1 / ('+polyText(O.denominator(parts),'x')+')',proven:true};const T=trinomialModule();if(T?.match(ast))return {kind:'通常母関数',formula:T.formula,proven:true};const w=squareModule()?.match(ast);if(w){const [a,b]=w;return {kind:'通常母関数',formula:'1 / √('+polyText([q(1),q(-2n*(a+b)),q((a-b)**2n)],'x')+')',proven:true};}let s=format(ast),known={ 'bell(n)':['指数型母関数','exp(exp(x) − 1)'],'factorial(n)':['指数型母関数','1 / (1 − x)'],'fibonacci(n)':['通常母関数','x / (1 − x − x²)'],'lucas(n)':['通常母関数','(2 − x) / (1 − x − x²)'],'catalan(n)':['通常母関数','(1 − √(1 − 4x)) / (2x)'],'partition(n)':['通常母関数','∏ⱼ≥₁ (1 − xʲ)⁻¹'],'bernoulli(n)':['指数型母関数','x / (exp(x) − 1)'],'euler(n)':['指数型母関数','1 / cosh(x)'],'harmonic(n)':['通常母関数','−log(1 − x) / (1 − x)'],'derangement(n)':['指数型母関数','exp(−x) / (1 − x)']};if(known[s])return {kind:known[s][0],formula:known[s][1],proven:true};if(g&&g.degree===0){let den=g.p.map(p=>p[0]).reverse(),numer=[];for(let i=0;i<g.order;i++){let x=zero();for(let j=0;j<=i;j++)x=x.add(den[j].mul(seq[i-j]));numer.push(x)}return {kind:'通常母関数（推測）',formula:'('+polyText(numer,'x')+') / ('+polyText(den,'x')+')',proven:false}}return null}
 // A bound AST supplied internally by the query entry point has already passed
 // both input and normalized-tree validation. Only raw text needs parsing here.
 function analyze(source,{count=40,start=0,skipGuess=false}={},boundAst=null){if(!Number.isInteger(count)||count<24||count>768)throw Error('項数は 24〜768 の整数です');if(!Number.isInteger(start)||start<0||start>128)throw Error('開始 n は 0〜128 の整数です');let ast=boundAst??parse(source),steps=[],simple=simplify(ast,steps),seq=[];let budget={steps:0};for(let n=start;n<start+count;n++){try{seq.push(evaluate(ast,n,budget))}catch(e){throw Error('n = '+n+': '+e.message)}}let g=skipGuess?null:guess(seq,start),gf=start===0?generating(simple,g,seq):null;if(start===0){let extra={'binomial((2*n),n)':'1 / √(1 − 4x)','(2^n)':'1 / (1 − 2x)'};if(extra[format(simple)])gf={kind:'通常母関数',formula:extra[format(simple)],proven:true}}if(start===0&&!gf&&!skipGuess)gf=algebraicGF(seq);return {source,ast,simple,steps,seq,g,gf,start,count}}
