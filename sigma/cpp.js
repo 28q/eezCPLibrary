@@ -86,6 +86,11 @@ for(const name of ['rising','falling'])
  builtin(name,2,'int k=ix(y,0,256);Q r(1);for(int i=0;i<k;i++)r=r*(x'+(name==='rising'?'+':'-')+'Q(i));return r;',['ix']);
 builtin('binomial',2,'return Q(choose(ix(x,-512,512),ix(y,-512,512)),1);',['ix','choose']);
 builtin('catalan',1,'int n=ix(x,0,256);return Q(choose(2*n,n)/(n+1),1);',['ix','choose']);
+define('central_trinomial',`inline Q central_trinomial(const Q& x){
+ if(x.b!=1)throw runtime_error("integer index required");if(x.a<0)return Q(0);
+ int n=ix(x,0,1024);if(!n)return Q(1);Z p=1,c=1;
+ for(long long i=2;i<=n;i++){Z next=((2*i-1)*c+3*(i-1)*p)/i;p=c;c=next;}return Q(c,1);
+}`,['ix']);
 define('weighted_binomial_square',`inline Q weighted_binomial_square(const Q& x,long long a,long long b){
  if(x.b!=1)throw runtime_error("integer index required");if(x.a<0)return Q(0);
  int n=ix(x,0,1024);if(!n)return Q(1);long long s=a+b;
@@ -158,6 +163,8 @@ function emit(a,needed,scope=new Map([['n','n']]),depth=0){
  }
  if(a.type!=='call')throw Error('未対応の式です');
  if(a.name==='sum'||a.name==='prod'){
+  const T=root.SigmaCentralTrinomial||(typeof require==='function'?require('./sigma-central-trinomial.js'):null);
+  const tn=T?.match(a);if(tn){needed.add('central_trinomial');return 'central_trinomial('+E(tn)+')';}
   const W=root.SigmaWeightedSquares||(typeof require==='function'?require('./sigma-weighted-squares.js'):null),w=W?.match(a);
   if(w){needed.add('weighted_binomial_square');return 'weighted_binomial_square('+E(a.args[3])+','+w[0]+','+w[1]+')';}
   needed.add('range');const [body,v,lo,hi]=a.args,b='bound'+depth;

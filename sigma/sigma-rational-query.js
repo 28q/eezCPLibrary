@@ -26,13 +26,13 @@ function match(expression){
   condition:'証明済みの一変数母関数が法 998244353 で多項式に簡約される場合。'+domain,
   derivation:'分母の定数項で分子を割る。分子の範囲内だけ係数を参照し、それより先は 0 を返す。'
  };
- const growth=degree===1?'O(H+1+K log(U+2)+Q)':'O((H+1)·(t+1)+K·s² log(U+2)+Q)';
- const symbols=degree===1?'':' t は非零ラグ数、s は分子・分母の係数列の大きい方の長さ。';
+ const growth=degree===1?'O(H+1+K log(U+2)+Q)':'O((H+L+1)·(t+1)+K·s² log(U+2)+Q)';
+ const symbols=degree===1?'':' L は遠方で漸化式を進める項数、t は非零ラグ数、s は分子・分母の係数列の大きい方の長さ。';
  return {...common,
   name:degree===1?'等比型の係数を累乗 / 一括前計算':'有理母関数のクエリ列 → 係数の単項計算 / 一括前計算',
-  cost:'整列 O(Q log Q)（入力順が昇順なら O(Q)）。密な先頭区間と疎な残りに分け、'+growth+'。Q はクエリ数、U は最大添字、H は前計算の末尾（なしなら −1）、K は残りの異なる添字数。'+symbols,
+  cost:'整列 O(Q log Q)（入力順が昇順なら O(Q)）。密な先頭区間と疎な残りに分け、'+growth+'。Q はクエリ数、U は最大添字、H は前計算の末尾（なしなら −1）、K は単項計算する異なる添字数。'+symbols,
   condition:'証明済みの一変数の有理母関数。分母次数≤24、分子の係数列の長さ≤32。前計算の末尾 H は 2²¹ 未満、疎計算は推定1.2億演算まで。'+domain,
-  derivation:'クエリを添字で整列して同じ添字をまとめる。推定演算量を比べ、密な先頭区間だけを一度前計算する。'+(degree===1?'残りは初期係数を参照するか、二分累乗で等比型の末尾の係数を求める。':'残りは証明済み母関数に Bostan–Mori / 漸化式を適用し、必要な係数だけを取り出す。')+'結果は入力順に戻す。'
+  derivation:'クエリを添字で整列して同じ添字をまとめる。推定演算量を比べ、密な先頭区間だけを一度前計算する。'+(degree===1?'残りは初期係数を参照するか、二分累乗で等比型の末尾の係数を求める。':'残りは Bostan–Mori / 漸化式で取り出す。2²¹ 以上の添字が連続するときは、分母次数ぶんの項だけを求め、その先は厳密な漸化式で進める。')+'結果は入力順に戻す。'
  };
 }
 function cpp(plan,{field}){
@@ -43,13 +43,35 @@ function cpp(plan,{field}){
  const nth='namespace sigma_rq_nth {\n'+make('nth')+'\n}\n';
  if(!plan.degree)return {defs:nth,body:'for(const auto& query:qs)answer[query.id]=mint(sigma_rq_nth::coefficient('+coordinate+').v);'};
  const dense='namespace sigma_rq_dense {\n'+make('prefix')+'\n}\n';
- const dimension=Math.max(plan.numerator,plan.degree+1);
+ const dimension=Math.max(plan.numerator,plan.degree+1),d=plan.degree,cluster=d>=2;
  // Mirrors the existing nth generator's near-origin recurrence threshold.
  const cutoff=Math.max(1,Math.min(4096,Math.floor(12*plan.degree*plan.degree/plan.taps)));
  const work=plan.degree===1
   ?'return n < '+plan.numerator+' ? 1ULL : 2ULL*sigma_rq_bits(n)+2;'
   :'if(n <= '+cutoff+')return (n+1)*'+(plan.taps+1)+'ULL; return '+(2*dimension*dimension)+'ULL*(sigma_rq_bits(n)+1);';
- const defs=nth+dense+String.raw`
+ // Since all clustered indices are >= 2^21 > deg(P), P has no
+ // contribution there. Q(0)=1 and [z^n] Q(z) A(z)=0 give the exact roll.
+ const normalized=cluster?F.rationalData(plan.sequence).taps:[];
+ const advance=cluster?'mint sigma_rq_advance(const mint* history,int cursor){return '+normalized.map(([lag,weight])=>
+  (weight===1n?'':'mint('+weight+')*')+'history[cursor+'+(d-lag)+']').join('+')+';}\n':'';
+ const countWork=cluster?String.raw`
+ const auto index=${coordinate};
+ far_run=last>prefix_max && index==last+1?far_run+1:1;
+ last=index;
+ work+=far_run>${d}?${plan.taps+1}ULL:sigma_rq_work(last);`:
+  String.raw`last=${coordinate};work+=sigma_rq_work(last);`;
+ const point=cluster?String.raw`
+ if(${coordinate}>prefix_max){
+  if(last<=prefix_max || ${coordinate}!=last+1){cursor=0;seeded=0;}
+  if(seeded==${d})value=sigma_rq_advance(history,cursor);
+  else{value=mint(sigma_rq_nth::coefficient(${coordinate}).v);++seeded;}
+  // Duplicate the cyclic buffer so every lag is a simple contiguous index.
+  history[cursor]=history[cursor+${d}]=value;
+  if(++cursor==${d})cursor=0;
+ }else value=mint(sigma_rq_nth::coefficient(${coordinate}).v);
+ last=${coordinate};`:
+  String.raw`last=${coordinate};value=mint(sigma_rq_nth::coefficient(last).v);`;
+ const defs=nth+dense+advance+String.raw`
 unsigned sigma_rq_bits(unsigned long long n){
  unsigned b=0;while(n){++b;n>>=1;}return b;
 }
@@ -75,22 +97,23 @@ const auto by_index=[](const Query& a,const Query& b){return a.${field(plan.vari
 if(!is_sorted(qs.begin(),qs.end(),by_index))sort(qs.begin(),qs.end(),by_index);
 unsigned long long work=0,best_saving=0,covered_work=0;
 long long last=-1,split=-1;
+${cluster?'int far_run=0;':''}
 for(const auto& query:qs)if(${coordinate}!=last){
- last=${coordinate};
- work+=sigma_rq_work(last);
+ ${countWork}
  if(last<=prefix_max){
   const auto dense_work=(last+1)*${plan.taps+1}ULL;
   if(dense_work<=work && work-dense_work>=best_saving){best_saving=work-dense_work;split=last;covered_work=work;}
  }
 }
 if(work-covered_work>sparse_budget)throw runtime_error("sparse rational query work limit exceeded (120000000 estimated operations)");
-// Minimize estimated total work: prefix work + distinct sparse-tail work.
+// Minimize estimated total work: prefix work + tail nth calls + recurrence steps.
 const auto prefix=split<0?sigma_rq_dense::Poly{}:emit_prefix(split);
 last=-1;
 mint value=0;
+${cluster?'mint history['+(2*d)+'];int cursor=0,seeded=0;':''}
 for(const auto& query:qs){
  if(${coordinate}<=split){answer[query.id]=mint(prefix[${coordinate}].v);continue;}
- if(${coordinate}!=last){last=${coordinate};value=mint(sigma_rq_nth::coefficient(last).v);}
+ if(${coordinate}!=last){${point}}
  answer[query.id]=value;
 }
 `;
