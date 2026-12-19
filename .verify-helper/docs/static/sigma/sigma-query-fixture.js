@@ -2,9 +2,9 @@
 'use strict';
 const O=root.SigmaOptimize||(typeof require!=='undefined'?require('./optimize.js'):null);
 const Q=root.SigmaQueries||(typeof require!=='undefined'?require('./queries.js'):null);
-const APS=(root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null))?.affinePowerSum;
+const power=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
 const Digits=(root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null))?.radixDigits;
-const domains=[APS,Digits].filter(Boolean);
+const domains=[power?.affinePowerSum,Digits,power?.reciprocal].filter(Boolean);
 const MOD=998244353n,LIMIT=1000000000000;
 const invalid=message=>({status:'unavailable',message});
 const qualified=plan=>!!plan&&plan.proven!==false&&plan.guessed!==true&&

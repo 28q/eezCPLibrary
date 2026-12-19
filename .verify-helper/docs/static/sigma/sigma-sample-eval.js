@@ -19,6 +19,10 @@ function parseRows(text,names){
  const points=[];
  let first=true;
  for(const [i,line] of text.split(/\r?\n/).entries()){
+  // Tabs can mark empty spreadsheet cells; splitting on whitespace alone
+  // would drop them and shift the axes of a malformed pasted TSV row.
+  if(!line.includes(',')&&line.includes('\t')&&line.split('\t').some(cell=>!cell.trim()))
+   throw rowError(i+1,'空の座標欄があります。列順: '+names.join(' → '));
   const stripped=line.trim();
   if(!stripped)continue;
   const parts=(stripped.includes(',')?stripped.split(','):stripped.split(/\s+/)).map(s=>s.trim());

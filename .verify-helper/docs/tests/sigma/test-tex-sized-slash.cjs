@@ -58,7 +58,7 @@ for(const raw of [
 const pole=S.match(E.parse(two,null));
 assert.throws(()=>S.evalAt(pole,{a:1,b:1,c:0,l:2,r:3}),/元の和の分母が0/);
 assert.equal(String(S.evalAt(pole,{a:1,b:p,c:1,l:0,r:0})),'1/'+String(p*(p+1n)));
-assert.match(output(normal),/retained denominator is zero modulo/);checked+=3;
+assert.match(output(normal),/retained denominator needs additional cancellation modulo/);checked+=3;
 for(const [raw,token,hint] of [
  [visual('\\bigl/'),'\\bigl',/l・r のない/],
  [visual('\\bigr/'),'\\bigr',/l・r のない/],
