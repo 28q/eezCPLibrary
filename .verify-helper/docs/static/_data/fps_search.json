@@ -1,0 +1,176 @@
+{
+  "daily/fps/FPS.hpp": {
+    "problem": "多項式を掛けたり割ったりし、指定した長さまで逆元・対数・指数・冪・平方根を求める。",
+    "how": "Series の演算子と inv, log, exp, pow, sqrt を使う。省略した精度は入力長。",
+    "cost": "積・除算と基本関数は O(N log N) 時間、O(N) 領域。",
+    "tags": "FPS 形式的冪級数 formal power series 微分 積分 divmod Taylor shift 平行移動 疎な多項式 998244353"
+  },
+  "daily/fps/CountingSeries.hpp": {
+    "problem": "各品物を選んで合計 S 以下になる組合せを、合計ごとに数える。個数制限や重みも扱える。",
+    "how": "個数制限に応じて部分和の関数を選ぶ。集合・多重集合・列・巡回の母関数も構成できる。",
+    "cost": "M 個の品物で O(M + S log S) 時間、O(S) 追加領域。",
+    "tags": "FPS 形式的冪級数 Sharp P Subset Sum 部分和 個数 有界 ナップサック 多重集合 分割数 Euler変換 Bell数 Stirling数 スターリング数 EGF"
+  },
+  "daily/fps/SeriesComposition.hpp": {
+    "problem": "級数 f に g を代入する。逆に、g を代入した結果が x になる級数を求める。",
+    "how": "内側の定数項を 0 にして compose や revert を使う。合成の転置で全ての冪の指定次数を取り出せる。",
+    "cost": "長さ N で O(N log² N) 時間、合成は O(N log N) 領域。",
+    "tags": "FPS 形式的冪級数 関数合成 合成逆関数 逆写像 べき射影 冪射影 ラグランジュ反転公式 power projection compositional inverse reversion"
+  },
+  "daily/fps/PolynomialTools.hpp": {
+    "problem": "多項式の最大公約式・剰余逆元・剰余累乗を計算し、共通因子をもつ複数の法での合同式を解く。",
+    "how": "拡張 GCD で一次合同式を解いてまとめる。有理式の和や連続する係数も計算できる。",
+    "cost": "長さ D の拡張 GCD は O(D log² D) 時間。",
+    "tags": "FPS 形式的冪級数 Half-GCD polynomial gcd extgcd inv_mod pow_mod CRT 中国剰余定理 多項式合同式 ユークリッド 連続項 累乗和 有理関数"
+  },
+  "daily/fps/DifferentialSeries.hpp": {
+    "problem": "初期値と微分方程式から解の係数を求める。形式的な三角関数と逆三角関数も計算する。",
+    "how": "線形方程式は積分因子を使う。一般の一階方程式は右辺と偏微分を渡して解く。",
+    "cost": "標準演算は O(N log N) 時間。一般の方程式は右辺の評価費用が別途必要。",
+    "tags": "FPS 形式的冪級数 微分方程式 一階 ODE Riccati リッカチ sin cos tan arcsin arctan"
+  },
+  "daily/fps/MultivariateSeries.hpp": {
+    "problem": "複数の変数を含む母関数で、各変数に個別の次数上限を設けて積や逆元を計算する。",
+    "how": "各軸を広げて積で起こる添字の桁上がりを防ぐ。",
+    "cost": "拡張後の要素数 P に対して積は O(P log P) 時間。",
+    "tags": "FPS 形式的冪級数 多変数 多次元 畳み込み 直方体 Kronecker substitution マルチ変数 母関数"
+  },
+  "daily/fps/MatrixSeries.hpp": {
+    "problem": "各成分が級数の行列を掛け、逆行列や連立一次方程式の解を低次から求める。",
+    "how": "定数項の行列を反転し、必要な次数まで精度を倍増する。",
+    "cost": "d 次行列・長さ N の逆行列は O(d³ N log N) 時間。",
+    "tags": "FPS 形式的冪級数 行列形式的冪級数 多項式行列 逆行列 matrix inverse solve matrix power"
+  },
+  "daily/fps/OnlineSeries.hpp": {
+    "problem": "列の値が一つ決まるたびに畳み込みの対応項を求める。移動時間別の重みをもつグラフの DP にも使える。",
+    "how": "片側固定の積、二乗、逆元、指数に push で入力する。グラフには ConvolutionDP を使う。",
+    "cost": "逐次演算は N 回合計 O(N log² N) 時間。",
+    "tags": "FPS 形式的冪級数 オンライン 逐次 半オンライン semi relaxed convolution 畳み込みDP グラフ上のDP push"
+  },
+  "daily/fps/RationalQueries.hpp": {
+    "problem": "同じ有理母関数や定数係数の漸化式について、遠く離れた複数の項をまとめて求める。",
+    "how": "添字の下位ビットが同じ照会で計算を共有する。連続項や 2 の冪ごとの間引きにも対応。",
+    "cost": "次数 D、最大 B ビット、K 件、訪問 V 節点で O(K(B+1) + V D log D) 時間。",
+    "tags": "FPS 形式的冪級数 Bostan Mori ボスタン モリ 第K項 第n項 複数クエリ 一括 間引き 等差部分列 連続項 batch"
+  },
+  "daily/fps/PartialFractions.hpp": {
+    "problem": "分母の根と重複度から有理関数を部分分数に分解する。分解した項を元の有理式にも戻せる。",
+    "how": "各根で局所的に級数除算し、重極ごとの係数を取り出す。",
+    "cost": "最大長 D で O(D log² D) 時間、O(D log D) 領域。",
+    "tags": "FPS 形式的冪級数 部分分数分解 重根 重極 留数 極 Hermite partial fraction decomposition"
+  },
+  "daily/fps/ImplicitSystem.hpp": {
+    "problem": "複数の未知の母関数が相互に依存する連立方程式や連立微分方程式の解を求める。",
+    "how": "各成分の式を渡して線形化する。陰関数では初期点でのヤコビ行列が可逆であることが必要。",
+    "cost": "評価費を除き d 変数、長さ N の連立陰関数で O(d³ N log N) 時間。",
+    "tags": "FPS 形式的冪級数 連立陰関数 連立ODE 自動微分 ヤコビ行列 非線形 相互再帰 Newton"
+  },
+  "daily/fps/SeriesJet.hpp": {
+    "problem": "母関数の式を評価しながら、複数の方向について入力を動かしたときの微分を求める。",
+    "how": "値と方向微分を組にして積や合成関数の微分を伝える。",
+    "cost": "d 方向の積・除算・対数・指数は O((d+1) N log N) 時間。",
+    "tags": "FPS 形式的冪級数 自動微分 前進モード 偏微分 方向微分 Jacobian dual number jet"
+  },
+  "daily/fps/SetSeries.hpp": {
+    "problem": "集合の各部分集合に重みがあるとき、互いに素なブロックへの分割を重み付きで数える。",
+    "how": "マスク順の表に対して集合畳み込み、逆元、指数、対数、合成を使う。",
+    "cost": "n 要素の基本演算と分割は O(n² 2ⁿ) 時間、O(n 2ⁿ) 領域。",
+    "tags": "FPS 形式的冪級数 集合冪級数 集合べき級数 集合分割 部分集合畳み込み set power series subset convolution exp log"
+  },
+  "daily/fps/LabeledStructures.hpp": {
+    "problem": "連結グラフ・有向非巡回グラフ・写像・葉の個数別の木をラベル付きで数える。",
+    "how": "成分の組合せは assemblies、逆変換は components を使う。各構造の個数を直接返す関数もある。",
+    "cost": "上限 N で O(N log² N) 時間以内。連結グラフ・DAG は O(N log N) 時間。",
+    "tags": "FPS 形式的冪級数 ラベル付き グラフ数え上げ 連結成分 DAG functional graph 関数グラフ 木の葉 順列 巡回 指数型母関数"
+  },
+  "daily/fps/ProductTree.hpp": {
+    "problem": "多項式を一つずつ除いた積の指定係数を、全ての除外位置について求める。",
+    "how": "積木の根から重みを伝える。定数項が 0 の多項式でも除算を使わずに処理できる。",
+    "cost": "総入力長 L、因子 m 個で O(L log L log(m+2)) 時間。",
+    "tags": "FPS 形式的冪級数 除外積 一つ除く 全方位 積木 product tree pullback 随伴 逆伝播"
+  },
+  "daily/fps/ModFPS.hpp": {
+    "problem": "998244353 以外の固定法で多項式の積や級数の逆元・指数・対数を計算する。",
+    "how": "ModFPS に法を指定する。合成数の法では、割る係数や整数が可逆か確認する。",
+    "cost": "長さ N の積・逆元・指数・対数は O(N log N) 時間、O(N) 領域。",
+    "tags": "FPS 形式的冪級数 任意mod 任意法 1000000007 1e9+7 合成数 CRT Garner 3素数 NTT"
+  },
+  "daily/convolution/ArbitraryModConvolution.hpp": {
+    "problem": "任意の 32 ビットの固定法で、二つの係数列の畳み込みを求める。",
+    "how": "NTT 用の素数で積を求めてから目的の法へ戻す。法が合成数でも使える。",
+    "cost": "出力長 N で O(N log N) 時間、O(N) 領域。",
+    "tags": "FPS 形式的冪級数 任意mod 任意法 convolution arbitrary modulus 1000000007 1e9+7 Garner CRT 3素数"
+  },
+  "daily/fps/GeometricMoments.hpp": {
+    "problem": "等差数列の各項に等比の重みを掛けた累乗和を、全次数について求める。",
+    "how": "指数型母関数でまとめる。多項式の平行移動の和や、差分からの復元も扱える。",
+    "cost": "係数数 D で O(D log D) 時間と公比の累乗計算。",
+    "tags": "FPS 形式的冪級数 等比重み 累乗和 離散積分 不定和 差分方程式 等差数列 多項式の和 geometric moments"
+  },
+  "daily/fps/RationalHadamard.hpp": {
+    "problem": "二つの有理母関数の同じ添字の係数を掛けて得られる数列の母関数を求める。",
+    "how": "分母の対数微分で特性根の累乗和を求める。根の列挙は不要。",
+    "cost": "分母次数の積と多項式部分の長さの和を N として O(N log N) 時間。",
+    "tags": "FPS 形式的冪級数 Hadamard積 アダマール積 点ごとの積 係数ごとの積 漸化式 要素積 部分和 差分"
+  },
+  "daily/fps/BivariateRational.hpp": {
+    "problem": "二変数の有理関数から一方の次数を巨大な K に固定し、他方の最初の n 項を取り出す。",
+    "how": "各行を多項式として並べて Bostan–Mori で行番号を半減する。",
+    "cost": "行数 d、L=dn として O(L log L log(K+2)) 時間。",
+    "tags": "FPS 形式的冪級数 二変数母関数 2変数 係数抽出 行抽出 rational slice bivariate Bostan Mori"
+  },
+  "daily/fps/OnlineFunctions.hpp": {
+    "problem": "一項ずつ決まる係数から級数の商・対数・冪・平方根や sin と cos の最新の項を求める。",
+    "how": "push を呼ぶたびに、その時点までの入力だけで現在の係数を返す。",
+    "cost": "N 回合計 O(N log² N) 時間、O(N) 追加領域。",
+    "tags": "FPS 形式的冪級数 オンライン 逐次 除算 log pow sqrt 三角関数 relaxed convolution"
+  },
+  "daily/fps/PointPlan.hpp": {
+    "problem": "多点評価と補間を繰り返す。重み付き累乗和をまとめて求め、逆に累乗和から各点の重みを復元する。",
+    "how": "点列の積木を再利用して Vandermonde 行列と転置、逆行列の積を計算する。Cauchy 行列の連立方程式にも対応。",
+    "cost": "入出力長の最大 L に対し O(L log² L) 時間、O(L log L) 領域。",
+    "tags": "FPS 形式的冪級数 転置多点評価 転置補間 ヴァンデルモンド 行列 コーシー 行列 べき和 multipoint evaluation interpolation"
+  },
+  "daily/fps/HomogeneousTransform.hpp": {
+    "problem": "多項式に一次分数式を代入して分母を払う。変換を K 回反復した結果を求める。",
+    "how": "係数行列を先に累乗し、平行移動と係数の反転で変換する。",
+    "cost": "次数 N で O(N log N + log(K+2)) 時間。",
+    "tags": "FPS 形式的冪級数 一次分数変換 メビウス変換 射影変換 二項形式 斉次多項式 Möbius transformation"
+  },
+  "daily/fps/RiordanArray.hpp": {
+    "problem": "列全体に Stirling 変換や逆変換を施す。多項式を下降階乗の基底で表す。",
+    "how": "指数型母関数の合成と転置を使う。Riordan 配列の積や逆行列も求められる。",
+    "cost": "長さ N の Stirling 変換は O(N log² N)、Lah 変換は O(N log N) 時間。",
+    "tags": "FPS 形式的冪級数 スターリング変換 スターリング数 第一種 第二種 Lah数 下降階乗 階乗冪 基底変換 Riordan array falling factorial"
+  },
+  "daily/fps/QPolynomial.hpp": {
+    "problem": "順列や重複文字を含む列を転倒数別に数える。標準 Young 盤の major index の分布も求める。",
+    "how": "q 階乗・q 二項係数・q 多項係数を必要な次数まで展開する。",
+    "cost": "入力列長 L、最大次数 D で O(L + D log(D+2)) 時間。",
+    "tags": "FPS 形式的冪級数 転倒数分布 マホニアン Mahonian inversion q-binomial Gaussian ガウス二項係数 qアナログ フック長公式 ヤング盤 面積 分割"
+  },
+  "daily/fps/ContinuedFraction.hpp": {
+    "problem": "多項式の有限連分数から分子と分母を取り出す。三項漸化式で定義した多項式も計算する。",
+    "how": "各段の変換を 2 次正方行列に表し、分割統治で積を取る。",
+    "cost": "項数 N と全係数数の和 L で O(L log L log(N+2)) 時間。",
+    "tags": "FPS 形式的冪級数 連分数 直交多項式 行列式 continuant 三重対角"
+  },
+  "daily/fps/TridiagonalWalk.hpp": {
+    "problem": "有限区間を左右に移動し、K 歩後に目的地にいる場合や K 歩目に初到達する場合を数える。",
+    "how": "各点の移動と足踏みの重みを与え、歩道を表す有理母関数の係数を取り出す。",
+    "cost": "N 点で構築 O(N log² N)、第 K 項は O(N log N log(K+2)) 時間。",
+    "tags": "FPS 形式的冪級数 一次元ランダムウォーク 数直線 初到達 初帰還 三重対角行列 特性多項式 遷移行列 Motzkin path"
+  },
+  "daily/fps/CyclicSeries.hpp": {
+    "problem": "K 回の選択の和を N で割った余りごとに数える。巡回シフトごとの内積も求める。",
+    "how": "周期 N の巡回畳み込み、相関、冪、等比和を使う。",
+    "cost": "入力の読み取りを除き積は O(N log N)、冪は O(N log N log(K+2)) 時間以内。",
+    "tags": "FPS 形式的冪級数 円環 巡回畳み込み 巡回相関 余り別 剰余別 cyclic convolution circular correlation"
+  },
+  "daily/fps/PolynomialMatrixProduct.hpp": {
+    "problem": "係数が添字の多項式である線形漸化式の第 n 項を求める。等差数列上の行列の積も求める。",
+    "how": "遷移行列の連続積を区間に分け、補間を使ってブロック長を倍増する。",
+    "cost": "行列サイズと次数が定数なら O(√n log²(n+2)) 時間以内。",
+    "tags": "FPS 形式的冪級数 多項式係数線形漸化式 P-recursive holonomic recurrence 階乗 高速階乗 行列階乗 連続積 Catalan"
+  }
+}

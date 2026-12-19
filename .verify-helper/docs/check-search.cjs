@@ -27,6 +27,29 @@ function top(query, mode = "guide") {
     .map(([record]) => record.path);
 }
 
+// New headers may not yet have a generated page in the preview checkout.
+// Check every available FPS card, including the tags used in guide mode.
+const fpsGuides = JSON.parse(fs.readFileSync(path.join(__dirname, "static/_data/fps_search.json"), "utf8"));
+for (const [file, guide] of Object.entries(fpsGuides)) {
+  const record = records.find(r => r.path === file);
+  if (!record) continue;
+  const data = record.card.dataset;
+  assert.equal(data.guideProblem, guide.problem, file);
+  assert.equal(data.guideCost, guide.cost, file);
+  assert.equal(data.guideHow, guide.how, file);
+  assert.equal(data.tags.trim(), guide.tags, file);
+}
+for (const [q, name] of [
+  ["合成逆関数", "SeriesComposition"],
+  ["重極", "PartialFractions"],
+  ["半オンライン", "OnlineSeries"],
+  ["転倒数分布", "QPolynomial"],
+  ["初到達", "TridiagonalWalk"]
+]) {
+  const file = "daily/fps/" + name + ".hpp";
+  if (records.some(r => r.path === file)) assert.ok(top(q).includes(file), q);
+}
+
 const rankings = [
   ["せぐき", "daily/data-structure/SegmentTree.hpp"],
   ["セグ木", "daily/data-structure/SegmentTree.hpp"],
