@@ -989,9 +989,9 @@ data:
       title: "\u591A\u9805\u5F0F\u306E\u7D42\u7D50\u5F0F"
     - icon: ':warning:'
       path: daily/fps/PolynomialTools.hpp
-      title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
-        \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
-        \u4E57\u548C"
+      title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
+        \u5270\u4F59\u74B0\u306E\u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\
+        \u7D9A\u9805\u3068\u7D2F\u4E57\u548C"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PrimeFieldPolynomialRoots.hpp
       title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"

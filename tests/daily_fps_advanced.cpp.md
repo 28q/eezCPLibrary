@@ -24,9 +24,9 @@ data:
       \u51AA"
   - icon: ':warning:'
     path: daily/fps/PolynomialTools.hpp
-    title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
-      \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
-      \u4E57\u548C"
+    title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
+      \u5270\u4F59\u74B0\u306E\u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\
+      \u7D9A\u9805\u3068\u7D2F\u4E57\u548C"
   - icon: ':heavy_check_mark:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
@@ -672,27 +672,62 @@ data:
     #line 2 \"daily/fps/PolynomialTools.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
     #line 4 \"daily/fps/PolynomialTools.hpp\"\n\nnamespace eez::daily::fps998 {\n\
     using ntt998::mint;\nusing ntt998::usize;\n\nstruct PolynomialBezout { Series\
-    \ gcd,x,y; };\n\n// Classical extended Euclid. Use direct cancellation for short\
-    \ quotients.\ninline PolynomialBezout extgcd(Series a,Series b) {\n    a.trim();\n\
-    \    b.trim();\n    Series x{1},y{},u{},v{1};\n    while (!b.empty()) {\n    \
-    \    Series q;\n        if (a.size()>=b.size()) {\n            q.resize(a.size()-b.size()+1);\n\
-    \            const mint inv=b.back().inv();\n            while (a.size()>=b.size())\
-    \ {\n                const usize d=a.size()-b.size();\n                q[d]=a.back()*inv;\n\
-    \                for (usize i=0; i<b.size(); ++i) a[d+i]-=q[d]*b[i];\n       \
-    \         a.trim();\n            }\n        }\n        a.swap(b);\n        x-=u*q;\n\
-    \        y-=v*q;\n        x.swap(u);\n        y.swap(v);\n    }\n    if (a.empty())\
-    \ return {};\n    const mint s=a.back().inv();\n    x.trim();\n    y.trim();\n\
-    \    return {a*s,x*s,y*s};\n}\ninline Series gcd(Series a,Series b) {\n    return\
-    \ extgcd(std::move(a),std::move(b)).gcd;\n}\ninline std::optional<Series> inv_mod(Series\
-    \ a,Series m) {\n    m.trim();\n    if (m.empty()) throw std::invalid_argument(\"\
-    zero polynomial modulus\");\n    if (m.size()==1) return Series{};\n    auto r=extgcd(std::move(a),m);\n\
-    \    if (r.gcd.size()!=1) return std::nullopt;\n    return r.x%m;\n}\ninline Series\
-    \ pow_mod(Series a,std::uint64_t k,Series m) {\n    m.trim();\n    if (m.empty())\
-    \ throw std::invalid_argument(\"zero polynomial modulus\");\n    if (m.size()==1)\
-    \ return {};\n    if (!k) return {1};\n    const usize d=m.size()-1;\n    if (a.size()>d)\
-    \ a=a%m;\n    const auto rec=m.rev().inv(d);\n    // Products of reduced inputs\
-    \ have degree <2d. Reuse the reversed inverse.\n    auto reduce=[&](Series f)\
-    \ {\n        if (f.size()>d) {\n            auto q=f.rev().mul(rec,f.size()-d).rev();\n\
+    \ gcd,x,y; };\n\nnamespace euclid_detail {\nstruct Matrix {\n    Series a{1},b{},c{},d{1};\n\
+    \n    // Left multiplication by the Euclidean step [0 1; 1 -q].\n    void step(const\
+    \ Series& q) {\n        a-=q*c;\n        b-=q*d;\n        a.trim();\n        b.trim();\n\
+    \        a.swap(c);\n        b.swap(d);\n    }\n    void apply(Series& f,Series&\
+    \ g) const {\n        auto u=a*f+b*g,v=c*f+d*g;\n        u.trim();\n        v.trim();\n\
+    \        f=std::move(u);\n        g=std::move(v);\n    }\n    Matrix operator*(const\
+    \ Matrix& r) const {\n        Matrix m{a*r.a+b*r.c,a*r.b+b*r.d,c*r.a+d*r.c,c*r.b+d*r.d};\n\
+    \        m.a.trim();\n        m.b.trim();\n        m.c.trim();\n        m.d.trim();\n\
+    \        return m;\n    }\n};\n\n// Preconditions: deg f > deg g. Stop at the\
+    \ first pair with deg g < k,\n// where k=ceil(deg(f_initial)/2). Only high coefficients\
+    \ determine the\n// early quotients, so recurse on truncated polynomials and lift\
+    \ the matrix.\ninline Matrix half(Series f,Series g) {\n    const usize k=f.size()/2;\n\
+    \    if (g.size()<=k) return {};\n    if (f.size()<=64) {\n        Matrix m;\n\
+    \        while (g.size()>k) {\n            auto [q,r]=f.divmod(g);\n         \
+    \   m.step(q);\n            f=std::move(g);\n            g=std::move(r);\n   \
+    \     }\n        return m;\n    }\n    auto m=half(f>>k,g>>k);\n    m.apply(f,g);\n\
+    \    if (g.size()<=k) return m;\n    auto [q,r]=f.divmod(g);\n    m.step(q);\n\
+    \    if (r.size()<=k) return m;\n    // The shifted degree of g is twice the remaining\
+    \ degree drop.\n    const usize shift=2*k-(g.size()-1);\n    return half(g>>shift,r>>shift)*m;\n\
+    }\n\ntemplate<bool extended>\nPolynomialBezout run(Series a,Series b) {\n    a.trim();\n\
+    \    b.trim();\n    Matrix m;\n    while (!b.empty()) {\n        if (a.size()>64\
+    \ && a.size()>b.size() && b.size()>a.size()/2) {\n            auto h=half(a,b);\n\
+    \            h.apply(a,b);\n            if constexpr (extended) m=h*m;\n     \
+    \       if (b.empty()) break;\n        }\n        auto [q,r]=a.divmod(b);\n  \
+    \      if constexpr (extended) m.step(q);\n        a=std::move(b);\n        b=std::move(r);\n\
+    \    }\n    if (a.empty()) return {};\n    const mint s=a.back().inv();\n    a*=s;\n\
+    \    if constexpr (extended) return {std::move(a),m.a*s,m.b*s};\n    return {std::move(a),{},{}};\n\
+    }\n} // namespace euclid_detail\n\ninline PolynomialBezout extgcd(Series a,Series\
+    \ b) {\n    return euclid_detail::run<true>(std::move(a),std::move(b));\n}\ninline\
+    \ Series gcd(Series a,Series b) {\n    return euclid_detail::run<false>(std::move(a),std::move(b)).gcd;\n\
+    }\ninline std::optional<Series> inv_mod(Series a,Series m) {\n    m.trim();\n\
+    \    if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\");\n\
+    \    if (m.size()==1) return Series{};\n    auto r=extgcd(std::move(a),m);\n \
+    \   if (r.gcd.size()!=1) return std::nullopt;\n    return r.x%m;\n}\nstruct PolynomialCongruence\
+    \ { Series residue,modulus; };\n\n// All solutions of a*x = b mod m, represented\
+    \ modulo the monic m/gcd(a,m).\ninline std::optional<PolynomialCongruence> solve_congruence(Series\
+    \ a,Series b,Series m) {\n    m.trim();\n    if (m.empty()) throw std::invalid_argument(\"\
+    zero polynomial modulus\");\n    const mint scale=m.back().inv();\n    auto [g,u,v]=extgcd(std::move(a),m);\n\
+    \    auto [rhs,r]=b.divmod(g);\n    if (!r.empty()) return std::nullopt;\n   \
+    \ auto mod=m.divmod(g).first*scale;\n    return PolynomialCongruence{(rhs*u)%mod,std::move(mod)};\n\
+    }\n\ninline std::optional<PolynomialCongruence>\npolynomial_crt(std::span<const\
+    \ PolynomialCongruence> equations) {\n    if (equations.empty()) return PolynomialCongruence{{},{1}};\n\
+    \    if (equations.size()==1) {\n        auto [r,m]=equations[0];\n        m.trim();\n\
+    \        if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\"\
+    );\n        m/=m.back();\n        return PolynomialCongruence{r%m,std::move(m)};\n\
+    \    }\n    const auto mid=equations.size()/2;\n    auto a=polynomial_crt(equations.first(mid));\n\
+    \    auto b=polynomial_crt(equations.subspan(mid));\n    if (!a || !b) return\
+    \ std::nullopt;\n    auto t=solve_congruence(a->modulus,b->residue-a->residue,std::move(b->modulus));\n\
+    \    if (!t) return std::nullopt;\n    // deg(t.residue)<deg(t.modulus), so the\
+    \ result is already reduced.\n    return PolynomialCongruence{a->residue+a->modulus*t->residue,a->modulus*t->modulus};\n\
+    }\n\ninline Series pow_mod(Series a,std::uint64_t k,Series m) {\n    m.trim();\n\
+    \    if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\");\n\
+    \    if (m.size()==1) return {};\n    if (!k) return {1};\n    const usize d=m.size()-1;\n\
+    \    if (a.size()>d) a=a%m;\n    const auto rec=m.rev().inv(d);\n    // Products\
+    \ of reduced inputs have degree <2d. Reuse the reversed inverse.\n    auto reduce=[&](Series\
+    \ f) {\n        if (f.size()>d) {\n            auto q=f.rev().mul(rec,f.size()-d).rev();\n\
     \            f-=q*m;\n            f.resize(d);\n        }\n        f.trim();\n\
     \        return f;\n    };\n    Series r{1};\n    for (; k; k>>=1) {\n       \
     \ if (k&1) r=reduce(r*a);\n        if (k>1) a=reduce(a*a);\n    }\n    return\
@@ -776,8 +811,31 @@ data:
     \        assert(multiply(a,box.inv(a))==p);\n        assert(box.exp(box.log(a))==a);\n\
     \        for (usize i=1; i<=20; ++i) {\n            p=multiply(p,b)/mint(i);\n\
     \            r+=p;\n        }\n        assert(box.exp(b)==r);\n        assert(box.pow(b,3)==multiply(b,multiply(b,b)));\n\
-    \    }\n}\nint main() {\n    boxes();\n    equations();\n    substitution();\n\
-    \    polynomials();\n}\n"
+    \    }\n}\nstatic P slow_gcd(P a,P b) {\n    a.trim();\n    b.trim();\n    while\
+    \ (!b.empty()) {\n        const auto z=b.back().inv();\n        while (a.size()>=b.size())\
+    \ {\n            const usize k=a.size()-b.size();\n            const mint t=a.back()*z;\n\
+    \            for (usize i=0; i<b.size(); ++i) a[i+k]-=t*b[i];\n            a.trim();\n\
+    \        }\n        a.swap(b);\n    }\n    if (!a.empty()) a/=a.back();\n    return\
+    \ a;\n}\nstatic void check_euclid(const P& a,const P& b) {\n    auto [g,x,y]=extgcd(a,b);\n\
+    \    auto e=a*x+b*y;\n    e.trim();\n    assert(e==g && g==slow_gcd(a,b) && g==gcd(a,b));\n\
+    }\nstatic void congruences() {\n    check_euclid({},{});\n    check_euclid({},{0,2,0});\n\
+    \    for (int i=0; i<85; ++i) {\n        P d=gen(1+rng()%32);\n        auto a=gen(51+rng()%310)*d;\n\
+    \        auto b=gen(i%2 ? a.size() : 1+rng()%310)*d;\n        check_euclid(a,b);\n\
+    \        check_euclid(b,a);\n    }\n    P a{1},b{0,1};\n    for (usize i=0; i<1200;\
+    \ ++i) {\n        auto c=(b<<1)+a;\n        a=std::move(b);\n        b=std::move(c);\n\
+    \    }\n    check_euclid(a,b);\n    auto inv=inv_mod(a,b);\n    assert(inv &&\
+    \ (a*(*inv))%b==P{1});\n    auto z=solve_congruence({0,2},{0,6},{0,0,4});\n  \
+    \  assert(z && z->residue==P{3} && z->modulus==P({0,1}));\n    assert(!solve_congruence({0,1},{1},{0,0,1}));\n\
+    \    assert(!solve_congruence({},{1},{1,1}));\n    std::vector<PolynomialCongruence>\
+    \ c{{{1,2},{0,0,1}},{{1},{0,1}},{{4},{2,-2}}};\n    auto r=polynomial_crt(c);\n\
+    \    assert(r && r->residue==P({1,2,1}) && r->modulus==P({0,0,-1,1}));\n    c[1].residue={2};\n\
+    \    assert(!polynomial_crt(c));\n    assert(polynomial_crt({})->modulus==P{1});\n\
+    \    auto f=gen(750);\n    f.trim();\n    c.clear();\n    for (int i=0; i<20;\
+    \ ++i) {\n        auto m=gen(72)*P{1,2,3};\n        c.push_back({f%m,m});\n  \
+    \  }\n    r=polynomial_crt(c);\n    assert(r && r->residue==f && r->modulus.back()==1);\n\
+    \    for (auto& q:c) assert((r->modulus%q.modulus).empty());\n}\nint main() {\n\
+    \    congruences();\n    boxes();\n    equations();\n    substitution();\n   \
+    \ polynomials();\n}\n"
   code: "#include \"../daily/fps/MultivariateSeries.hpp\"\n#include \"../daily/fps/DifferentialSeries.hpp\"\
     \n#include \"../daily/fps/SeriesComposition.hpp\"\n#include \"../daily/fps/PolynomialTools.hpp\"\
     \n#include <cassert>\n#include <random>\n\nusing namespace eez::daily::fps998;\n\
@@ -833,8 +891,31 @@ data:
     \        assert(multiply(a,box.inv(a))==p);\n        assert(box.exp(box.log(a))==a);\n\
     \        for (usize i=1; i<=20; ++i) {\n            p=multiply(p,b)/mint(i);\n\
     \            r+=p;\n        }\n        assert(box.exp(b)==r);\n        assert(box.pow(b,3)==multiply(b,multiply(b,b)));\n\
-    \    }\n}\nint main() {\n    boxes();\n    equations();\n    substitution();\n\
-    \    polynomials();\n}\n"
+    \    }\n}\nstatic P slow_gcd(P a,P b) {\n    a.trim();\n    b.trim();\n    while\
+    \ (!b.empty()) {\n        const auto z=b.back().inv();\n        while (a.size()>=b.size())\
+    \ {\n            const usize k=a.size()-b.size();\n            const mint t=a.back()*z;\n\
+    \            for (usize i=0; i<b.size(); ++i) a[i+k]-=t*b[i];\n            a.trim();\n\
+    \        }\n        a.swap(b);\n    }\n    if (!a.empty()) a/=a.back();\n    return\
+    \ a;\n}\nstatic void check_euclid(const P& a,const P& b) {\n    auto [g,x,y]=extgcd(a,b);\n\
+    \    auto e=a*x+b*y;\n    e.trim();\n    assert(e==g && g==slow_gcd(a,b) && g==gcd(a,b));\n\
+    }\nstatic void congruences() {\n    check_euclid({},{});\n    check_euclid({},{0,2,0});\n\
+    \    for (int i=0; i<85; ++i) {\n        P d=gen(1+rng()%32);\n        auto a=gen(51+rng()%310)*d;\n\
+    \        auto b=gen(i%2 ? a.size() : 1+rng()%310)*d;\n        check_euclid(a,b);\n\
+    \        check_euclid(b,a);\n    }\n    P a{1},b{0,1};\n    for (usize i=0; i<1200;\
+    \ ++i) {\n        auto c=(b<<1)+a;\n        a=std::move(b);\n        b=std::move(c);\n\
+    \    }\n    check_euclid(a,b);\n    auto inv=inv_mod(a,b);\n    assert(inv &&\
+    \ (a*(*inv))%b==P{1});\n    auto z=solve_congruence({0,2},{0,6},{0,0,4});\n  \
+    \  assert(z && z->residue==P{3} && z->modulus==P({0,1}));\n    assert(!solve_congruence({0,1},{1},{0,0,1}));\n\
+    \    assert(!solve_congruence({},{1},{1,1}));\n    std::vector<PolynomialCongruence>\
+    \ c{{{1,2},{0,0,1}},{{1},{0,1}},{{4},{2,-2}}};\n    auto r=polynomial_crt(c);\n\
+    \    assert(r && r->residue==P({1,2,1}) && r->modulus==P({0,0,-1,1}));\n    c[1].residue={2};\n\
+    \    assert(!polynomial_crt(c));\n    assert(polynomial_crt({})->modulus==P{1});\n\
+    \    auto f=gen(750);\n    f.trim();\n    c.clear();\n    for (int i=0; i<20;\
+    \ ++i) {\n        auto m=gen(72)*P{1,2,3};\n        c.push_back({f%m,m});\n  \
+    \  }\n    r=polynomial_crt(c);\n    assert(r && r->residue==f && r->modulus.back()==1);\n\
+    \    for (auto& q:c) assert((r->modulus%q.modulus).empty());\n}\nint main() {\n\
+    \    congruences();\n    boxes();\n    equations();\n    substitution();\n   \
+    \ polynomials();\n}\n"
   dependsOn:
   - daily/fps/MultivariateSeries.hpp
   - daily/fps/FPS.hpp
@@ -851,7 +932,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fps_advanced.cpp
   requiredBy: []
-  timestamp: '2026-12-20 03:47:08+09:00'
+  timestamp: '2026-12-20 13:07:45+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fps_advanced.cpp

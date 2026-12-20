@@ -15,9 +15,9 @@ data:
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
   - icon: ':warning:'
     path: daily/fps/PolynomialTools.hpp
-    title: "\u591A\u9805\u5F0F\u306E\u62E1\u5F35 GCD\u30FB\u5270\u4F59\u74B0\u306E\
-      \u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\u7D9A\u9805\u3068\u7D2F\
-      \u4E57\u548C"
+    title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
+      \u5270\u4F59\u74B0\u306E\u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\
+      \u7D9A\u9805\u3068\u7D2F\u4E57\u548C"
   - icon: ':heavy_check_mark:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
@@ -537,39 +537,74 @@ data:
     \ a){ return a.inv(); });\n    }\n};\n\nnamespace fps998 { using Series=FPS<ntt998::mint>;\
     \ }\n} // namespace eez::daily\n#line 4 \"daily/fps/PolynomialTools.hpp\"\n\n\
     namespace eez::daily::fps998 {\nusing ntt998::mint;\nusing ntt998::usize;\n\n\
-    struct PolynomialBezout { Series gcd,x,y; };\n\n// Classical extended Euclid.\
-    \ Use direct cancellation for short quotients.\ninline PolynomialBezout extgcd(Series\
-    \ a,Series b) {\n    a.trim();\n    b.trim();\n    Series x{1},y{},u{},v{1};\n\
-    \    while (!b.empty()) {\n        Series q;\n        if (a.size()>=b.size())\
-    \ {\n            q.resize(a.size()-b.size()+1);\n            const mint inv=b.back().inv();\n\
-    \            while (a.size()>=b.size()) {\n                const usize d=a.size()-b.size();\n\
-    \                q[d]=a.back()*inv;\n                for (usize i=0; i<b.size();\
-    \ ++i) a[d+i]-=q[d]*b[i];\n                a.trim();\n            }\n        }\n\
-    \        a.swap(b);\n        x-=u*q;\n        y-=v*q;\n        x.swap(u);\n  \
-    \      y.swap(v);\n    }\n    if (a.empty()) return {};\n    const mint s=a.back().inv();\n\
-    \    x.trim();\n    y.trim();\n    return {a*s,x*s,y*s};\n}\ninline Series gcd(Series\
-    \ a,Series b) {\n    return extgcd(std::move(a),std::move(b)).gcd;\n}\ninline\
-    \ std::optional<Series> inv_mod(Series a,Series m) {\n    m.trim();\n    if (m.empty())\
-    \ throw std::invalid_argument(\"zero polynomial modulus\");\n    if (m.size()==1)\
-    \ return Series{};\n    auto r=extgcd(std::move(a),m);\n    if (r.gcd.size()!=1)\
-    \ return std::nullopt;\n    return r.x%m;\n}\ninline Series pow_mod(Series a,std::uint64_t\
-    \ k,Series m) {\n    m.trim();\n    if (m.empty()) throw std::invalid_argument(\"\
-    zero polynomial modulus\");\n    if (m.size()==1) return {};\n    if (!k) return\
-    \ {1};\n    const usize d=m.size()-1;\n    if (a.size()>d) a=a%m;\n    const auto\
-    \ rec=m.rev().inv(d);\n    // Products of reduced inputs have degree <2d. Reuse\
-    \ the reversed inverse.\n    auto reduce=[&](Series f) {\n        if (f.size()>d)\
-    \ {\n            auto q=f.rev().mul(rec,f.size()-d).rev();\n            f-=q*m;\n\
-    \            f.resize(d);\n        }\n        f.trim();\n        return f;\n \
-    \   };\n    Series r{1};\n    for (; k; k>>=1) {\n        if (k&1) r=reduce(r*a);\n\
-    \        if (k>1) a=reduce(a*a);\n    }\n    return r;\n}\n\n// A single recurrence\
-    \ jump gives a linear combination of d consecutive\n// coefficients. Sliding this\
-    \ functional over the initial prefix gives the window.\ninline Series rational_window(Series\
-    \ p,Series q,std::uint64_t start,usize count) {\n    if (q.coeff(0)==0) throw\
-    \ std::invalid_argument(\"denominator constant\");\n    if (!count) return {};\n\
-    \    if (count>ntt998::max_size/2) throw std::length_error(\"window length\");\n\
-    \    q.trim();\n    p.trim();\n    Series ans(count);\n    if (p.size()>=q.size())\
-    \ {\n        auto [poly,rem]=p.divmod(q);\n        if (start<poly.size())\n  \
-    \          std::copy_n(poly.begin()+start,std::min(count,poly.size()-usize(start)),ans.begin());\n\
+    struct PolynomialBezout { Series gcd,x,y; };\n\nnamespace euclid_detail {\nstruct\
+    \ Matrix {\n    Series a{1},b{},c{},d{1};\n\n    // Left multiplication by the\
+    \ Euclidean step [0 1; 1 -q].\n    void step(const Series& q) {\n        a-=q*c;\n\
+    \        b-=q*d;\n        a.trim();\n        b.trim();\n        a.swap(c);\n \
+    \       b.swap(d);\n    }\n    void apply(Series& f,Series& g) const {\n     \
+    \   auto u=a*f+b*g,v=c*f+d*g;\n        u.trim();\n        v.trim();\n        f=std::move(u);\n\
+    \        g=std::move(v);\n    }\n    Matrix operator*(const Matrix& r) const {\n\
+    \        Matrix m{a*r.a+b*r.c,a*r.b+b*r.d,c*r.a+d*r.c,c*r.b+d*r.d};\n        m.a.trim();\n\
+    \        m.b.trim();\n        m.c.trim();\n        m.d.trim();\n        return\
+    \ m;\n    }\n};\n\n// Preconditions: deg f > deg g. Stop at the first pair with\
+    \ deg g < k,\n// where k=ceil(deg(f_initial)/2). Only high coefficients determine\
+    \ the\n// early quotients, so recurse on truncated polynomials and lift the matrix.\n\
+    inline Matrix half(Series f,Series g) {\n    const usize k=f.size()/2;\n    if\
+    \ (g.size()<=k) return {};\n    if (f.size()<=64) {\n        Matrix m;\n     \
+    \   while (g.size()>k) {\n            auto [q,r]=f.divmod(g);\n            m.step(q);\n\
+    \            f=std::move(g);\n            g=std::move(r);\n        }\n       \
+    \ return m;\n    }\n    auto m=half(f>>k,g>>k);\n    m.apply(f,g);\n    if (g.size()<=k)\
+    \ return m;\n    auto [q,r]=f.divmod(g);\n    m.step(q);\n    if (r.size()<=k)\
+    \ return m;\n    // The shifted degree of g is twice the remaining degree drop.\n\
+    \    const usize shift=2*k-(g.size()-1);\n    return half(g>>shift,r>>shift)*m;\n\
+    }\n\ntemplate<bool extended>\nPolynomialBezout run(Series a,Series b) {\n    a.trim();\n\
+    \    b.trim();\n    Matrix m;\n    while (!b.empty()) {\n        if (a.size()>64\
+    \ && a.size()>b.size() && b.size()>a.size()/2) {\n            auto h=half(a,b);\n\
+    \            h.apply(a,b);\n            if constexpr (extended) m=h*m;\n     \
+    \       if (b.empty()) break;\n        }\n        auto [q,r]=a.divmod(b);\n  \
+    \      if constexpr (extended) m.step(q);\n        a=std::move(b);\n        b=std::move(r);\n\
+    \    }\n    if (a.empty()) return {};\n    const mint s=a.back().inv();\n    a*=s;\n\
+    \    if constexpr (extended) return {std::move(a),m.a*s,m.b*s};\n    return {std::move(a),{},{}};\n\
+    }\n} // namespace euclid_detail\n\ninline PolynomialBezout extgcd(Series a,Series\
+    \ b) {\n    return euclid_detail::run<true>(std::move(a),std::move(b));\n}\ninline\
+    \ Series gcd(Series a,Series b) {\n    return euclid_detail::run<false>(std::move(a),std::move(b)).gcd;\n\
+    }\ninline std::optional<Series> inv_mod(Series a,Series m) {\n    m.trim();\n\
+    \    if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\");\n\
+    \    if (m.size()==1) return Series{};\n    auto r=extgcd(std::move(a),m);\n \
+    \   if (r.gcd.size()!=1) return std::nullopt;\n    return r.x%m;\n}\nstruct PolynomialCongruence\
+    \ { Series residue,modulus; };\n\n// All solutions of a*x = b mod m, represented\
+    \ modulo the monic m/gcd(a,m).\ninline std::optional<PolynomialCongruence> solve_congruence(Series\
+    \ a,Series b,Series m) {\n    m.trim();\n    if (m.empty()) throw std::invalid_argument(\"\
+    zero polynomial modulus\");\n    const mint scale=m.back().inv();\n    auto [g,u,v]=extgcd(std::move(a),m);\n\
+    \    auto [rhs,r]=b.divmod(g);\n    if (!r.empty()) return std::nullopt;\n   \
+    \ auto mod=m.divmod(g).first*scale;\n    return PolynomialCongruence{(rhs*u)%mod,std::move(mod)};\n\
+    }\n\ninline std::optional<PolynomialCongruence>\npolynomial_crt(std::span<const\
+    \ PolynomialCongruence> equations) {\n    if (equations.empty()) return PolynomialCongruence{{},{1}};\n\
+    \    if (equations.size()==1) {\n        auto [r,m]=equations[0];\n        m.trim();\n\
+    \        if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\"\
+    );\n        m/=m.back();\n        return PolynomialCongruence{r%m,std::move(m)};\n\
+    \    }\n    const auto mid=equations.size()/2;\n    auto a=polynomial_crt(equations.first(mid));\n\
+    \    auto b=polynomial_crt(equations.subspan(mid));\n    if (!a || !b) return\
+    \ std::nullopt;\n    auto t=solve_congruence(a->modulus,b->residue-a->residue,std::move(b->modulus));\n\
+    \    if (!t) return std::nullopt;\n    // deg(t.residue)<deg(t.modulus), so the\
+    \ result is already reduced.\n    return PolynomialCongruence{a->residue+a->modulus*t->residue,a->modulus*t->modulus};\n\
+    }\n\ninline Series pow_mod(Series a,std::uint64_t k,Series m) {\n    m.trim();\n\
+    \    if (m.empty()) throw std::invalid_argument(\"zero polynomial modulus\");\n\
+    \    if (m.size()==1) return {};\n    if (!k) return {1};\n    const usize d=m.size()-1;\n\
+    \    if (a.size()>d) a=a%m;\n    const auto rec=m.rev().inv(d);\n    // Products\
+    \ of reduced inputs have degree <2d. Reuse the reversed inverse.\n    auto reduce=[&](Series\
+    \ f) {\n        if (f.size()>d) {\n            auto q=f.rev().mul(rec,f.size()-d).rev();\n\
+    \            f-=q*m;\n            f.resize(d);\n        }\n        f.trim();\n\
+    \        return f;\n    };\n    Series r{1};\n    for (; k; k>>=1) {\n       \
+    \ if (k&1) r=reduce(r*a);\n        if (k>1) a=reduce(a*a);\n    }\n    return\
+    \ r;\n}\n\n// A single recurrence jump gives a linear combination of d consecutive\n\
+    // coefficients. Sliding this functional over the initial prefix gives the window.\n\
+    inline Series rational_window(Series p,Series q,std::uint64_t start,usize count)\
+    \ {\n    if (q.coeff(0)==0) throw std::invalid_argument(\"denominator constant\"\
+    );\n    if (!count) return {};\n    if (count>ntt998::max_size/2) throw std::length_error(\"\
+    window length\");\n    q.trim();\n    p.trim();\n    Series ans(count);\n    if\
+    \ (p.size()>=q.size()) {\n        auto [poly,rem]=p.divmod(q);\n        if (start<poly.size())\n\
+    \            std::copy_n(poly.begin()+start,std::min(count,poly.size()-usize(start)),ans.begin());\n\
     \        p=std::move(rem);\n    }\n    if (p.empty()) return ans;\n    const usize\
     \ d=q.size()-1;\n    if (d>ntt998::max_size/2-count+1) throw std::length_error(\"\
     window order\");\n    Series shift=pow_mod({0,1},start,q.rev());\n    if (shift.empty())\
@@ -703,7 +738,7 @@ data:
   path: daily/fps/RationalQueries.hpp
   requiredBy:
   - tests/daily_rational_queries.cpp
-  timestamp: '2026-12-20 03:47:08+09:00'
+  timestamp: '2026-12-20 13:07:45+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/RationalQueries.hpp
