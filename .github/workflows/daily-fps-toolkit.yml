@@ -21,6 +21,9 @@ on:
       - 'tests/daily_online_functions.cpp'
       - 'tests/daily_fps_points.cpp'
       - 'tests/daily_fps_transforms.cpp'
+      - 'tests/daily_fps_steps.cpp'
+      - 'daily/math/LagrangeInterpolation.hpp'
+      - 'daily/math/BatchInverse.hpp'
       - 'tests/daily_fps_matrix.cpp'
       - 'tests/daily_fps_shortcuts.cpp'
       - 'tests/daily_fps_toolkit.cpp'
@@ -70,7 +73,9 @@ jobs:
           /tmp/daily_fps_points
           "$CXX" "${flags[@]}" tests/daily_fps_transforms.cpp -o /tmp/daily_fps_transforms
           /tmp/daily_fps_transforms
-          for h in RiordanArray QPolynomial PointPlan HomogeneousTransform OnlineFunctions RationalHadamard BivariateRational ../convolution/ArbitraryModConvolution ModFPS GeometricMoments ProductTree SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
+          "$CXX" "${flags[@]}" tests/daily_fps_steps.cpp -o /tmp/daily_fps_steps
+          /tmp/daily_fps_steps
+          for h in ContinuedFraction TridiagonalWalk CyclicSeries PolynomialMatrixProduct PolynomialSamples RiordanArray QPolynomial PointPlan HomogeneousTransform OnlineFunctions RationalHadamard BivariateRational ../convolution/ArbitraryModConvolution ModFPS GeometricMoments ProductTree SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             # Liquid parses fenced examples before Markdown, even on newly generated pages.
             if grep -nF -e '{{' -e '{%' /tmp/example.cpp; then
