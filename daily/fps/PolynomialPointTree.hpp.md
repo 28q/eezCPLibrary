@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PointPlan.hpp
+    title: "\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593\u30FB\u8EE2\u7F6E Vandermonde\u30FB\
+      Cauchy \u884C\u5217"
+  - icon: ':warning:'
+    path: tests/daily_fps_points.cpp
+    title: tests/daily_fps_points.cpp
+  - icon: ':warning:'
     path: tests/polynomial_point_tree.cpp
     title: tests/polynomial_point_tree.cpp
   _extendedVerifiedWith:
@@ -72,14 +79,18 @@ data:
     \ {\n        if (points_.size() > tree_.max_size() / 4)\n            throw std::length_error(\"\
     too many polynomial points\");\n        if (!points_.empty()) {\n            tree_.resize(4\
     \ * points_.size());\n            build(1, 0, points_.size());\n        }\n  \
-    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly evaluate(Span\
-    \ coefficients) const {\n        Poly out(size(), zero_);\n        if (size()\
-    \ <= cutoff) {\n            if (size()) evaluate_at(1, 0, size(), coefficients,\
-    \ out);\n        } else {\n            evaluate_at(1, 0, size(), remainder(coefficients,\
-    \ tree_[1]), out);\n        }\n        return out;\n    }\n\n    template<class\
-    \ Inverse>\n    Poly interpolate(Span values, Inverse inverse) const {\n     \
-    \   if (values.size() != size()) throw std::invalid_argument(\"wrong number of\
-    \ values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
+    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly product()\
+    \ const { return size() ? tree_[1] : Poly{one_}; }\n\n    // sum_i w[i] product_{j!=i}\
+    \ (X - points[j]), including repeated points.\n    Poly weighted_sum(Span w) const\
+    \ {\n        if (w.size() != size()) throw std::invalid_argument(\"wrong number\
+    \ of weights\");\n        return size() ? recover(1, 0, size(), w) : Poly{};\n\
+    \    }\n\n    Poly evaluate(Span coefficients) const {\n        Poly out(size(),\
+    \ zero_);\n        if (size() <= cutoff) {\n            if (size()) evaluate_at(1,\
+    \ 0, size(), coefficients, out);\n        } else {\n            evaluate_at(1,\
+    \ 0, size(), remainder(coefficients, tree_[1]), out);\n        }\n        return\
+    \ out;\n    }\n\n    template<class Inverse>\n    Poly interpolate(Span values,\
+    \ Inverse inverse) const {\n        if (values.size() != size()) throw std::invalid_argument(\"\
+    wrong number of values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
     \ zero_), prefix(size() + 1, one_);\n        T i = one_;\n        for (Size j\
     \ = 1; j <= size(); ++j, i = i + one_)\n            derivative[j - 1] = tree_[1][j]\
     \ * i;\n        Poly weights = evaluate(derivative);\n        for (Size j = 0;\
@@ -143,14 +154,18 @@ data:
     \ {\n        if (points_.size() > tree_.max_size() / 4)\n            throw std::length_error(\"\
     too many polynomial points\");\n        if (!points_.empty()) {\n            tree_.resize(4\
     \ * points_.size());\n            build(1, 0, points_.size());\n        }\n  \
-    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly evaluate(Span\
-    \ coefficients) const {\n        Poly out(size(), zero_);\n        if (size()\
-    \ <= cutoff) {\n            if (size()) evaluate_at(1, 0, size(), coefficients,\
-    \ out);\n        } else {\n            evaluate_at(1, 0, size(), remainder(coefficients,\
-    \ tree_[1]), out);\n        }\n        return out;\n    }\n\n    template<class\
-    \ Inverse>\n    Poly interpolate(Span values, Inverse inverse) const {\n     \
-    \   if (values.size() != size()) throw std::invalid_argument(\"wrong number of\
-    \ values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
+    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly product()\
+    \ const { return size() ? tree_[1] : Poly{one_}; }\n\n    // sum_i w[i] product_{j!=i}\
+    \ (X - points[j]), including repeated points.\n    Poly weighted_sum(Span w) const\
+    \ {\n        if (w.size() != size()) throw std::invalid_argument(\"wrong number\
+    \ of weights\");\n        return size() ? recover(1, 0, size(), w) : Poly{};\n\
+    \    }\n\n    Poly evaluate(Span coefficients) const {\n        Poly out(size(),\
+    \ zero_);\n        if (size() <= cutoff) {\n            if (size()) evaluate_at(1,\
+    \ 0, size(), coefficients, out);\n        } else {\n            evaluate_at(1,\
+    \ 0, size(), remainder(coefficients, tree_[1]), out);\n        }\n        return\
+    \ out;\n    }\n\n    template<class Inverse>\n    Poly interpolate(Span values,\
+    \ Inverse inverse) const {\n        if (values.size() != size()) throw std::invalid_argument(\"\
+    wrong number of values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
     \ zero_), prefix(size() + 1, one_);\n        T i = one_;\n        for (Size j\
     \ = 1; j <= size(); ++j, i = i + one_)\n            derivative[j - 1] = tree_[1][j]\
     \ * i;\n        Poly weights = evaluate(derivative);\n        for (Size j = 0;\
@@ -165,8 +180,10 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialPointTree.hpp
   requiredBy:
+  - daily/fps/PointPlan.hpp
   - tests/polynomial_point_tree.cpp
-  timestamp: '2026-12-16 00:53:57+09:00'
+  - tests/daily_fps_points.cpp
+  timestamp: '2026-12-20 13:02:43+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
@@ -187,6 +204,8 @@ title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593
   実際に呼ばれたとき、長さが異なると `std::length_error` を送出します。短い積は組み込みの素朴な積を使います。
   空列の畳み込みは内部で処理します。係数型は可換環（`+`、`-`、`*`）を仮定します。
 - `size()`：登録した点数。
+- `product()` は全点の一次因子の積を返します。空積は 1 です。
+- `weighted_sum(w)` は各点の一次因子を一つずつ除いた積の重み付き和を返します。重複点でも使えます。時間は補間と同じ上界です。
 - `evaluate(coefficients)`：係数列を各登録点で評価し、元の点順に返します。重複点も利用でき、逆元は不要です。
 - `interpolate(values, inverse)`：登録点で指定された値を取る、次数が点数未満の多項式を復元します。
   返す係数列の長さは点数と同じです。点を $x_i$、積を $P(X)=\prod_i(X-x_i)$ とすると、すべての $P'(x_i)$ が係数環で可逆である必要があります。体なら相異なる点で十分です。

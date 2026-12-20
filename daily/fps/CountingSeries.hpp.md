@@ -42,6 +42,14 @@ data:
       \u6570\u5225\u306E\u6728\u3068\u30E9\u30D9\u30EB\u4ED8\u304D\u69CB\u9020\u306E\
       \u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
+    path: daily/fps/QPolynomial.hpp
+    title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\u6A19\
+      \u6E96 Young \u76E4\u306E major index"
+  - icon: ':warning:'
+    path: daily/fps/RiordanArray.hpp
+    title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
+      Riordan \u914D\u5217"
+  - icon: ':warning:'
     path: tests/daily_fps_enumeration.cpp
     title: tests/daily_fps_enumeration.cpp
   - icon: ':warning:'
@@ -50,6 +58,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_transforms.cpp
+    title: tests/daily_fps_transforms.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -723,11 +734,14 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_moments.cpp
-  - daily/fps/LabeledStructures.hpp
+  - daily/fps/QPolynomial.hpp
   - daily/fps/GeometricMoments.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

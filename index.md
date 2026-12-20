@@ -921,6 +921,10 @@ data:
       path: daily/fps/HermitePointTree.hpp
       title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':warning:'
+      path: daily/fps/HomogeneousTransform.hpp
+      title: "\u4E8C\u9805\u5F62\u5F0F\u306E\u7DDA\u5F62\u5909\u63DB\u30FB\u4E00\u6B21\
+        \u5206\u6570\u5909\u63DB\u306E\u53CD\u5FA9"
+    - icon: ':warning:'
       path: daily/fps/ImplicitAlgebraicSeries.hpp
       title: "\u4EE3\u6570\u65B9\u7A0B\u5F0F\u3092\u6E80\u305F\u3059\u5F62\u5F0F\u7684\
         \u51AA\u7D1A\u6570"
@@ -967,6 +971,10 @@ data:
       path: daily/fps/PartialFractions.hpp
       title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
         \u89E3\u3068\u518D\u5408\u6210"
+    - icon: ':warning:'
+      path: daily/fps/PointPlan.hpp
+      title: "\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593\u30FB\u8EE2\u7F6E Vandermonde\u30FB\
+        Cauchy \u884C\u5217"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
@@ -992,6 +1000,10 @@ data:
       title: "\u5168\u56E0\u5B50\u306E\u9664\u5916\u7A4D\u306E\u6307\u5B9A\u4FC2\u6570\
         \u30FB\u591A\u9805\u5F0F\u7A4D\u306E\u4FC2\u6570\u306B\u95A2\u3059\u308B\u504F\
         \u5FAE\u5206"
+    - icon: ':warning:'
+      path: daily/fps/QPolynomial.hpp
+      title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\
+        \u6A19\u6E96 Young \u76E4\u306E major index"
     - icon: ':heavy_check_mark:'
       path: daily/fps/RationalFunctionCoefficient.hpp
       title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
@@ -1010,6 +1022,10 @@ data:
       path: daily/fps/ReedSolomonDecode.hpp
       title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
         \u9805\u5F0F\u5FA9\u5143"
+    - icon: ':warning:'
+      path: daily/fps/RiordanArray.hpp
+      title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
+        Riordan \u914D\u5217"
     - icon: ':warning:'
       path: daily/fps/SeriesComposition.hpp
       title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
@@ -4113,6 +4129,9 @@ data:
       path: tests/daily_fps_moments.cpp
       title: tests/daily_fps_moments.cpp
     - icon: ':warning:'
+      path: tests/daily_fps_points.cpp
+      title: tests/daily_fps_points.cpp
+    - icon: ':warning:'
       path: tests/daily_fps_rational_algebra.cpp
       title: tests/daily_fps_rational_algebra.cpp
     - icon: ':warning:'
@@ -4124,6 +4143,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_fps_toolkit.cpp
       title: tests/daily_fps_toolkit.cpp
+    - icon: ':warning:'
+      path: tests/daily_fps_transforms.cpp
+      title: tests/daily_fps_transforms.cpp
     - icon: ':warning:'
       path: tests/daily_fraction_free_smooth_chebyshev.cpp
       title: tests/daily_fraction_free_smooth_chebyshev.cpp

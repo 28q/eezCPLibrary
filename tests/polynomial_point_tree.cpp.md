@@ -68,14 +68,18 @@ data:
     \ {\n        if (points_.size() > tree_.max_size() / 4)\n            throw std::length_error(\"\
     too many polynomial points\");\n        if (!points_.empty()) {\n            tree_.resize(4\
     \ * points_.size());\n            build(1, 0, points_.size());\n        }\n  \
-    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly evaluate(Span\
-    \ coefficients) const {\n        Poly out(size(), zero_);\n        if (size()\
-    \ <= cutoff) {\n            if (size()) evaluate_at(1, 0, size(), coefficients,\
-    \ out);\n        } else {\n            evaluate_at(1, 0, size(), remainder(coefficients,\
-    \ tree_[1]), out);\n        }\n        return out;\n    }\n\n    template<class\
-    \ Inverse>\n    Poly interpolate(Span values, Inverse inverse) const {\n     \
-    \   if (values.size() != size()) throw std::invalid_argument(\"wrong number of\
-    \ values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
+    \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly product()\
+    \ const { return size() ? tree_[1] : Poly{one_}; }\n\n    // sum_i w[i] product_{j!=i}\
+    \ (X - points[j]), including repeated points.\n    Poly weighted_sum(Span w) const\
+    \ {\n        if (w.size() != size()) throw std::invalid_argument(\"wrong number\
+    \ of weights\");\n        return size() ? recover(1, 0, size(), w) : Poly{};\n\
+    \    }\n\n    Poly evaluate(Span coefficients) const {\n        Poly out(size(),\
+    \ zero_);\n        if (size() <= cutoff) {\n            if (size()) evaluate_at(1,\
+    \ 0, size(), coefficients, out);\n        } else {\n            evaluate_at(1,\
+    \ 0, size(), remainder(coefficients, tree_[1]), out);\n        }\n        return\
+    \ out;\n    }\n\n    template<class Inverse>\n    Poly interpolate(Span values,\
+    \ Inverse inverse) const {\n        if (values.size() != size()) throw std::invalid_argument(\"\
+    wrong number of values\");\n        if (!size()) return {};\n        Poly derivative(size(),\
     \ zero_), prefix(size() + 1, one_);\n        T i = one_;\n        for (Size j\
     \ = 1; j <= size(); ++j, i = i + one_)\n            derivative[j - 1] = tree_[1][j]\
     \ * i;\n        Poly weights = evaluate(derivative);\n        for (Size j = 0;\
@@ -243,7 +247,7 @@ data:
   isVerificationFile: false
   path: tests/polynomial_point_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:53:57+09:00'
+  timestamp: '2026-12-20 13:02:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/polynomial_point_tree.cpp

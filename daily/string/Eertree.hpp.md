@@ -116,9 +116,9 @@ data:
   isVerificationFile: false
   path: daily/string/Eertree.hpp
   requiredBy:
+  - daily/string/WeightedPalindromePartition.hpp
   - tests/daily_weighted_palindrome_partition.cpp
   - tests/eertree.cpp
-  - daily/string/WeightedPalindromePartition.hpp
   timestamp: '2026-12-15 23:12:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

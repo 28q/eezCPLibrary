@@ -111,9 +111,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/SegmentTriangleSection3D.hpp
   requiredBy:
-  - tests/daily_triangle_box_section_3d.cpp
-  - tests/daily_segment_triangle_section_3d.cpp
   - daily/geometry/TriangleBoxSection3D.hpp
+  - tests/daily_segment_triangle_section_3d.cpp
+  - tests/daily_triangle_box_section_3d.cpp
   timestamp: '2026-12-19 04:24:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
