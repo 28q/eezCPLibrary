@@ -213,48 +213,48 @@ data:
   isVerificationFile: false
   path: daily/fps/TaylorShift.hpp
   requiredBy:
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_fps_toolkit.cpp
+  - daily/fps/QPolynomial.hpp
+  - daily/fps/SetSeries.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PointPlan.hpp
+  - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/ContinuedFraction.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
-  - tests/daily_mod_fps.cpp
+  - tests/daily_fps_transforms.cpp
   - tests/daily_fps_shortcuts.cpp
-  - tests/daily_rational_queries.cpp
-  - tests/daily_fps_points.cpp
-  - tests/daily_online_functions.cpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_fps_moments.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_transforms.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_points.cpp
+  - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/RiordanArray.hpp
-  - daily/fps/QPolynomial.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/HomogeneousTransform.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/ContinuedFraction.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/BivariateRational.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/TridiagonalWalk.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/SetSeries.hpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

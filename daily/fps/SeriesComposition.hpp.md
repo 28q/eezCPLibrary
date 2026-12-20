@@ -662,11 +662,11 @@ data:
   isVerificationFile: false
   path: daily/fps/SeriesComposition.hpp
   requiredBy:
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_transforms.cpp
-  - daily/fps/LabeledStructures.hpp
   - daily/fps/RiordanArray.hpp
+  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_enumeration.cpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

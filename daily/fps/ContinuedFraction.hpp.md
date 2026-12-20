@@ -676,8 +676,8 @@ data:
   isVerificationFile: false
   path: daily/fps/ContinuedFraction.hpp
   requiredBy:
-  - tests/daily_fps_steps.cpp
   - daily/fps/TridiagonalWalk.hpp
+  - tests/daily_fps_steps.cpp
   timestamp: '2026-12-20 13:16:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

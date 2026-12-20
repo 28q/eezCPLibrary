@@ -187,11 +187,11 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialPointTree.hpp
   requiredBy:
+  - daily/fps/PointPlan.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   - tests/daily_fps_steps.cpp
   - tests/polynomial_point_tree.cpp
   - tests/daily_fps_points.cpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-20 13:02:43+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
