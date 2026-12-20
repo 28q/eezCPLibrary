@@ -42,6 +42,11 @@ data:
       \u6570\u5225\u306E\u6728\u3068\u30E9\u30D9\u30EB\u4ED8\u304D\u69CB\u9020\u306E\
       \u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
     path: daily/fps/QPolynomial.hpp
     title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\u6A19\
       \u6E96 Young \u76E4\u306E major index"
@@ -55,6 +60,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_moments.cpp
     title: tests/daily_fps_moments.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   - icon: ':warning:'
     path: tests/daily_fps_toolkit.cpp
     title: tests/daily_fps_toolkit.cpp
@@ -734,14 +742,16 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_steps.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_transforms.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/RiordanArray.hpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/GeometricMoments.hpp
-  - daily/fps/RiordanArray.hpp
-  - daily/fps/LabeledStructures.hpp
-  - tests/daily_fps_transforms.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

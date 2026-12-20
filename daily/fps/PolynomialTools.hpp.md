@@ -32,9 +32,22 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/ContinuedFraction.hpp
+    title: "\u591A\u9805\u5F0F\u306E\u9023\u5206\u6570\u30FB\u4E09\u9805\u6F38\u5316\
+      \u5F0F\u30FB\u9023\u7D9A\u884C\u5217\u5F0F"
+  - icon: ':warning:'
+    path: daily/fps/CyclicSeries.hpp
+    title: "\u5DE1\u56DE\u7573\u307F\u8FBC\u307F\u30FB\u5270\u4F59\u5225\u306E\u500B\
+      \u6570\u30FB\u7D2F\u4E57\u3068\u7B49\u6BD4\u548C"
+  - icon: ':warning:'
     path: daily/fps/PartialFractions.hpp
     title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
       \u89E3\u3068\u518D\u5408\u6210"
+  - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
     path: daily/fps/RationalHadamard.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E Hadamard \u7A4D\u30FB\u7D2F\u7A4D\
@@ -44,11 +57,18 @@ data:
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u2013\
       Mori\u30FB\u7B49\u9593\u9694\u306E\u9805\u306E\u62BD\u51FA"
   - icon: ':warning:'
+    path: daily/fps/TridiagonalWalk.hpp
+    title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB\
+      \u521D\u5230\u9054\u30FB\u521D\u5E30\u9084\u306E\u6BCD\u95A2\u6570"
+  - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
   - icon: ':warning:'
     path: tests/daily_fps_rational_algebra.cpp
     title: tests/daily_fps_rational_algebra.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   - icon: ':warning:'
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
@@ -737,12 +757,17 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialTools.hpp
   requiredBy:
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
+  - tests/daily_fps_steps.cpp
   - tests/daily_fps_advanced.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/TridiagonalWalk.hpp
   timestamp: '2026-12-20 13:07:45+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

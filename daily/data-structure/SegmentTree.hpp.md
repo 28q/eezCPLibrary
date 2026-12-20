@@ -230,46 +230,46 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
-  - daily/tree/TreePathSubpathExtrema.hpp
-  - daily/data-structure/MaxSubarrayTree.hpp
-  - daily/data-structure/RollbackLazySegmentTree.hpp
-  - daily/data-structure/DynamicArithmeticSubarrays.hpp
-  - daily/data-structure/OfflineRangeMex.hpp
-  - daily/data-structure/LazySegmentTree.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/DualSegmentTree.hpp
-  - daily/data-structure/DenseSegmentTree2D.hpp
-  - daily/data-structure/ClampedWalkIndex.hpp
-  - daily/data-structure/RetroactivePriorityQueue.hpp
-  - daily/dp/MinDistinctWeightPartition.hpp
-  - daily/dp/MinSumOfSegmentMaxima.hpp
-  - daily/dp/MonotoneSubsequenceOpt.hpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
-  - daily/geometry/RectangleIntersectionPairs.hpp
-  - daily/string/DynamicStringHash.hpp
-  - daily/string/DynamicParentheses.hpp
-  - tests/daily_text_edits_and_ladders.cpp
-  - tests/daily_clamped_walk.cpp
-  - tests/daily_advanced_range_maps.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_retroactive_priority.cpp
   - tests/daily_standard_structures.cpp
-  - tests/daily_text_selection.cpp
+  - tests/daily_retroactive_priority.cpp
   - tests/daily_dynamic_arithmetic_subarrays.cpp
-  - tests/daily_rectangle_intersection_pairs.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - tests/daily_tree_path_subpath_extrema.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_advanced_range_maps.cpp
+  - tests/daily_clamped_walk.cpp
+  - tests/daily_text_edits_and_ladders.cpp
+  - tests/daily_rectangle_intersection_pairs.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - daily/geometry/RectangleIntersectionPairs.hpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - daily/data-structure/LazySegmentTree.hpp
+  - daily/data-structure/DynamicArithmeticSubarrays.hpp
+  - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/OfflineRangeMex.hpp
+  - daily/data-structure/RollbackLazySegmentTree.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/ClampedWalkIndex.hpp
+  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/data-structure/RetroactivePriorityQueue.hpp
+  - daily/tree/TreePathSubpathExtrema.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MonotoneSubsequenceOpt.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/string/DynamicParentheses.hpp
+  - daily/string/DynamicStringHash.hpp
   timestamp: '2026-12-18 18:18:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SegmentTree.hpp
 layout: document
 title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\

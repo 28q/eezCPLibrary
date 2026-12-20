@@ -7,8 +7,15 @@ data:
     title: "\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593\u30FB\u8EE2\u7F6E Vandermonde\u30FB\
       Cauchy \u884C\u5217"
   - icon: ':warning:'
+    path: daily/fps/PolynomialMatrixProduct.hpp
+    title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
+      \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
+  - icon: ':warning:'
     path: tests/daily_fps_points.cpp
     title: tests/daily_fps_points.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   - icon: ':warning:'
     path: tests/polynomial_point_tree.cpp
     title: tests/polynomial_point_tree.cpp
@@ -180,9 +187,11 @@ data:
   isVerificationFile: false
   path: daily/fps/PolynomialPointTree.hpp
   requiredBy:
-  - daily/fps/PointPlan.hpp
+  - tests/daily_fps_steps.cpp
   - tests/polynomial_point_tree.cpp
   - tests/daily_fps_points.cpp
+  - daily/fps/PointPlan.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-20 13:02:43+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

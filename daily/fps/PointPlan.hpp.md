@@ -35,8 +35,15 @@ data:
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PolynomialMatrixProduct.hpp
+    title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
+      \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
+  - icon: ':warning:'
     path: tests/daily_fps_points.cpp
     title: tests/daily_fps_points.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -694,7 +701,9 @@ data:
   isVerificationFile: false
   path: daily/fps/PointPlan.hpp
   requiredBy:
+  - tests/daily_fps_steps.cpp
   - tests/daily_fps_points.cpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-20 13:02:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

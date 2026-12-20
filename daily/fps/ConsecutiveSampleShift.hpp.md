@@ -2,6 +2,15 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/fps/PolynomialMatrixProduct.hpp
+    title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
+      \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
+  - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
   - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
@@ -11,6 +20,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_factorial_coprime_and_chain.cpp
     title: tests/daily_factorial_coprime_and_chain.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
@@ -86,14 +98,17 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
-  - daily/math/PrimeFactorialIndex.hpp
-  - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/daily_fps_steps.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - daily/math/PrimeFactorialIndex.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-19 02:13:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
 documentation_of: daily/fps/ConsecutiveSampleShift.hpp
 layout: document
 title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\u52D5"

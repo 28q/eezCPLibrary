@@ -886,9 +886,17 @@ data:
       title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
         \u52D5"
     - icon: ':warning:'
+      path: daily/fps/ContinuedFraction.hpp
+      title: "\u591A\u9805\u5F0F\u306E\u9023\u5206\u6570\u30FB\u4E09\u9805\u6F38\u5316\
+        \u5F0F\u30FB\u9023\u7D9A\u884C\u5217\u5F0F"
+    - icon: ':warning:'
       path: daily/fps/CountingSeries.hpp
       title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirling\
         \ \u6570\u30FBBell \u6570\u3068\u6BCD\u95A2\u6570"
+    - icon: ':warning:'
+      path: daily/fps/CyclicSeries.hpp
+      title: "\u5DE1\u56DE\u7573\u307F\u8FBC\u307F\u30FB\u5270\u4F59\u5225\u306E\u500B\
+        \u6570\u30FB\u7D2F\u4E57\u3068\u7B49\u6BD4\u548C"
     - icon: ':warning:'
       path: daily/fps/CyclotomicPolynomial.hpp
       title: "\u5186\u5206\u591A\u9805\u5F0F"
@@ -975,6 +983,10 @@ data:
       path: daily/fps/PointPlan.hpp
       title: "\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593\u30FB\u8EE2\u7F6E Vandermonde\u30FB\
         Cauchy \u884C\u5217"
+    - icon: ':warning:'
+      path: daily/fps/PolynomialMatrixProduct.hpp
+      title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
+        \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
     - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
@@ -987,6 +999,11 @@ data:
     - icon: ':warning:'
       path: daily/fps/PolynomialResultant.hpp
       title: "\u591A\u9805\u5F0F\u306E\u7D42\u7D50\u5F0F"
+    - icon: ':warning:'
+      path: daily/fps/PolynomialSamples.hpp
+      title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+        \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+        \u6563\u7573\u307F\u8FBC\u307F"
     - icon: ':warning:'
       path: daily/fps/PolynomialTools.hpp
       title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
@@ -1052,6 +1069,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/fps/TaylorShift.hpp
       title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
+    - icon: ':warning:'
+      path: daily/fps/TridiagonalWalk.hpp
+      title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB\
+        \u521D\u5230\u9054\u30FB\u521D\u5E30\u9084\u306E\u6BCD\u95A2\u6570"
     - icon: ':heavy_check_mark:'
       path: daily/fps/fps998.hpp
       title: "FPS \u9006\u5143\u3068\u7DDA\u5F62\u6F38\u5316\u5F0F\uFF08daily\uFF09"
@@ -4137,6 +4158,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_fps_shortcuts.cpp
       title: tests/daily_fps_shortcuts.cpp
+    - icon: ':warning:'
+      path: tests/daily_fps_steps.cpp
+      title: tests/daily_fps_steps.cpp
     - icon: ':warning:'
       path: tests/daily_fps_system.cpp
       title: tests/daily_fps_system.cpp

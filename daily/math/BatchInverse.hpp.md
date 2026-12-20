@@ -3,9 +3,17 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
     path: daily/math/LagrangeInterpolation.hpp
     title: "\u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u30FB\u9023\u7D9A\u70B9\
       \u4E0A\u306E\u591A\u9805\u5F0F\u8A55\u4FA1"
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   - icon: ':warning:'
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
@@ -45,8 +53,10 @@ data:
   isVerificationFile: false
   path: daily/math/BatchInverse.hpp
   requiredBy:
-  - daily/math/LagrangeInterpolation.hpp
+  - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
+  - daily/math/LagrangeInterpolation.hpp
+  - daily/fps/PolynomialSamples.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

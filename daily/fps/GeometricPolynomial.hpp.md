@@ -3,6 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/CyclicSeries.hpp
+    title: "\u5DE1\u56DE\u7573\u307F\u8FBC\u307F\u30FB\u5270\u4F59\u5225\u306E\u500B\
+      \u6570\u30FB\u7D2F\u4E57\u3068\u7B49\u6BD4\u548C"
+  - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
+  - icon: ':warning:'
     path: tests/geometric_polynomial.cpp
     title: tests/geometric_polynomial.cpp
   _extendedVerifiedWith:
@@ -156,7 +168,10 @@ data:
   isVerificationFile: false
   path: daily/fps/GeometricPolynomial.hpp
   requiredBy:
+  - tests/daily_fps_steps.cpp
   - tests/geometric_polynomial.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/CyclicSeries.hpp
   timestamp: '2026-12-16 01:56:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -6,6 +6,14 @@ data:
     title: "\u9006\u5143\u306E\u4E00\u62EC\u8A08\u7B97"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/fps/PolynomialSamples.hpp
+    title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
+      \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
+      \u6563\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
+  - icon: ':warning:'
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
   _extendedVerifiedWith: []
@@ -97,7 +105,9 @@ data:
   isVerificationFile: false
   path: daily/math/LagrangeInterpolation.hpp
   requiredBy:
+  - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
+  - daily/fps/PolynomialSamples.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

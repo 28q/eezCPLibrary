@@ -36,8 +36,15 @@ data:
     title: "\u9023\u7ACB\u975E\u7DDA\u5F62\u65B9\u7A0B\u5F0F\u3068\u9023\u7ACB\u5FAE\
       \u5206\u65B9\u7A0B\u5F0F\u3092\u81EA\u52D5\u5FAE\u5206\u3067\u89E3\u304F"
   - icon: ':warning:'
+    path: daily/fps/PolynomialMatrixProduct.hpp
+    title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
+      \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
+  - icon: ':warning:'
     path: tests/daily_fps_matrix.cpp
     title: tests/daily_fps_matrix.cpp
+  - icon: ':warning:'
+    path: tests/daily_fps_steps.cpp
+    title: tests/daily_fps_steps.cpp
   - icon: ':warning:'
     path: tests/daily_fps_system.cpp
     title: tests/daily_fps_system.cpp
@@ -627,9 +634,11 @@ data:
   isVerificationFile: false
   path: daily/fps/MatrixSeries.hpp
   requiredBy:
-  - daily/fps/ImplicitSystem.hpp
+  - tests/daily_fps_steps.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_matrix.cpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-20 03:47:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
