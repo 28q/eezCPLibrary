@@ -172,5 +172,11 @@
     "how": "遷移行列の連続積を区間に分け、補間を使ってブロック長を倍増する。",
     "cost": "行列サイズと次数が定数なら O(√n log²(n+2)) 時間以内。",
     "tags": "FPS 形式的冪級数 多項式係数線形漸化式 P-recursive holonomic recurrence 階乗 高速階乗 行列階乗 連続積 Catalan"
+  },
+  "daily/fps/PolynomialSamples.hpp": {
+    "problem": "多項式の連続した点での値だけから、遠い区間の等比重み付き和や前進差分を求める。",
+    "how": "SampleSum に先頭 N 点と公比を渡す。区間和は半開区間で指定し、隣り合う部分和もまとめて取り出せる。",
+    "cost": "構築 O(N)、右端 R の区間和は O(N + log(R+2)) 時間。",
+    "tags": "FPS 形式的冪級数 連続サンプル 多項式補間 等比重み付き区間和 サンプル点シフト 前進差分 離散畳み込み 等比点 SampleSum shift_of_sampling_points"
   }
 }

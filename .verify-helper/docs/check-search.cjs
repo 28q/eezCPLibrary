@@ -44,7 +44,8 @@ for (const [q, name] of [
   ["重極", "PartialFractions"],
   ["半オンライン", "OnlineSeries"],
   ["転倒数分布", "QPolynomial"],
-  ["初到達", "TridiagonalWalk"]
+  ["初到達", "TridiagonalWalk"],
+  ["前進差分", "PolynomialSamples"]
 ]) {
   const file = "daily/fps/" + name + ".hpp";
   if (records.some(r => r.path === file)) assert.ok(top(q).includes(file), q);
