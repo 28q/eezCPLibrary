@@ -25,6 +25,7 @@ public:
     enum class Location { outside, boundary, inside };
 
 private:
+    friend class IndexedDynamicHull;
     static Wide turn(Point a, Point b, Point c) {
         return (Wide(b.first)-a.first)*(Wide(c.second)-a.second)
              - (Wide(b.second)-a.second)*(Wide(c.first)-a.first);
