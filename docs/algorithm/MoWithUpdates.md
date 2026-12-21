@@ -25,7 +25,7 @@ documentation_of: ../../daily/algorithm/MoWithUpdates.hpp
 
 ## 計算量
 
-$N$ 要素、$Q$ 照会、$U$ 更新では、並べ替えと準備が $O(N+U+Q\log(Q+1))$、領域が $O(N+U+Q)$。
+$N$ 要素、$Q$ 照会、$U$ 更新では、並べ替えと準備が $O(N+U+Q\log Q)$、領域が $O(N+U+Q)$。整列する照会が $1$ 件以下なら整列は定数時間。
 ブロック長を $B$、区間端が属するブロック数を $L=\lfloor N/B\rfloor+1$ とすると、
 区間端は $O(QB+NL)$ 回、時刻は $O(U\min(Q,L^2))$ 回動く。
 $U,Q=\Theta(N)$、既定のブロック長では $O(N^{5/3})$ 回の状態操作。

@@ -13,7 +13,7 @@ documentation_of: ../../daily/optimization/MaximumSubarrayModulo.hpp
 ## 制約（適用条件）
 
 - 要素は `INT64_MIN` を含む `int64_t` 全域。法は `UINT64_MAX` までの正の `uint64_t` で、法0は空列でも `invalid_argument`。接頭辞和は作らず、剰余だけを安全に更新する。
-- 接頭辞剰余の順序付き集合で、現在値を超える最小の既出剰余を探す。列長 $N$ に対し時間 $O(N\log(N+1))$、空間 $O(N)$。
+- 接頭辞剰余の順序付き集合で、現在値を超える最小の既出剰余を探す。列長 $N$ に対し時間 $O(N\log N)$（$N\ge2$、$N\le1$ は定数時間）、空間 $O(N)$。
 
 検索例：部分配列和のmod最大化、負数ありの区間最適化、maximum subarray sum modulo.
 

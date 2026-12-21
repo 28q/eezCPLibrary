@@ -13,7 +13,7 @@ documentation_of: ../../daily/math/BinomialPrefixQueries.hpp
 
 ## 計算量
 
-最大の $n$ を $N$、クエリ数を $Q$ とし、$k$ をブロックに分けて各ブロック内を $n$ の昇順に処理する。時間 $O((N+1)(1+\sqrt Q)+Q\log(Q+1)+\sqrt p)$、領域 $O(N+Q+1)$。
+最大の $n$ を $N$、クエリ数を $Q$ とし、$k$ をブロックに分けて各ブロック内を $n$ の昇順に処理する。$Q\ge2$ では時間 $O(N\sqrt Q+Q\log Q+\sqrt p)$、領域 $O(N+Q)$。$Q=1$ は $O(N+\sqrt p)$ 時間。空の照会列も法を検査するため $O(\sqrt p)$ 時間・定数領域。
 
 ~~~cpp
 #include "daily/math/BinomialPrefixQueries.hpp"

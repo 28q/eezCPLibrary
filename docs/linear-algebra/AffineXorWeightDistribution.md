@@ -22,7 +22,7 @@ documentation_of: ../../daily/linear-algebra/AffineXorWeightDistribution.hpp
 ## 計算量
 
 幅 \\(W\\)、生成元数 \\(N\\)、\\(s=\min(r,c)\\) に対して、
-時間 \\(O(NW+W^2+2^s)\\)、補助空間 \\(O(W+1)\\)。
+$W>0$ では時間 $O(NW+W^2+2^s)$、補助領域 $O(W)$。$W=0$ でも生成元は検査するため、空でない入力では $O(N)$ 時間、領域は定数。
 階数が小さければ独立な基底の XOR を Gray 符号順に列挙する。
 余次元が小さければ直交補空間 \\(C^\perp\\) を列挙し、アフィンオフセット \\(v\\) の符号を用いて
 MacWilliams の公式

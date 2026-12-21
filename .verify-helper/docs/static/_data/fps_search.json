@@ -86,8 +86,62 @@
   "daily/fps/RationalQueries.hpp": {
     "problem": "同じ有理母関数や定数係数の漸化式について、遠く離れた複数の項をまとめて求める。",
     "how": "添字の下位ビットが同じ照会で計算を共有する。連続項や 2 の冪ごとの間引きにも対応。",
-    "cost": "次数 D、最大 B ビット、K 件、訪問 V 節点で O(K(B+1) + V D log D) 時間。",
-    "tags": "FPS 形式的冪級数 Bostan Mori ボスタン モリ 第K項 第n項 複数クエリ 一括 間引き 等差部分列 連続項 batch"
+    "cost": "最大係数列長 D、照会 K 件、根を含む H 層・訪問 V 節点で時間 O(KH+VM(D))、領域 O(K+DH)。M(D) は多項式積の時間。",
+    "tags": "FPS 形式的冪級数 Bostan Mori ボスタン モリ 第K項 第n項 複数クエリ 一括 間引き 等差部分列 連続項 batch",
+    "cost_parts": [
+      {
+        "text": "最大係数列長 "
+      },
+      {
+        "text": "D",
+        "tex": "D"
+      },
+      {
+        "text": "、照会 "
+      },
+      {
+        "text": "K",
+        "tex": "K"
+      },
+      {
+        "text": " 件、根を含む "
+      },
+      {
+        "text": "H",
+        "tex": "H"
+      },
+      {
+        "text": " 層・訪問 "
+      },
+      {
+        "text": "V",
+        "tex": "V"
+      },
+      {
+        "text": " 節点で時間 "
+      },
+      {
+        "text": "O(KH+VM(D))",
+        "tex": "O(KH+VM(D))"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(K+DH)",
+        "tex": "O(K+DH)"
+      },
+      {
+        "text": "。"
+      },
+      {
+        "text": "M(D)",
+        "tex": "M(D)"
+      },
+      {
+        "text": " は多項式積の時間。"
+      }
+    ]
   },
   "daily/fps/PartialFractions.hpp": {
     "problem": "分母の根と重複度から有理関数を部分分数に分解する。分解した項を元の有理式にも戻せる。",
@@ -104,14 +158,77 @@
   "daily/fps/SeriesJet.hpp": {
     "problem": "母関数の式を評価しながら、複数の方向について入力を動かしたときの微分を求める。",
     "how": "値と方向微分を組にして積や合成関数の微分を伝える。",
-    "cost": "d 方向の積・除算・対数・指数は O((d+1) N log N) 時間。",
-    "tags": "FPS 形式的冪級数 自動微分 前進モード 偏微分 方向微分 Jacobian dual number jet"
+    "cost": "値と方向微分を合わせて R 本、長さ N≥2 の積・除算・対数・指数は O(RN log N) 時間。N≤1 は本数に比例。",
+    "tags": "FPS 形式的冪級数 自動微分 前進モード 偏微分 方向微分 Jacobian dual number jet",
+    "cost_parts": [
+      {
+        "text": "値と方向微分を合わせて "
+      },
+      {
+        "text": "R",
+        "tex": "R"
+      },
+      {
+        "text": " 本、長さ "
+      },
+      {
+        "text": "N≥2",
+        "tex": "N\\ge2"
+      },
+      {
+        "text": " の積・除算・対数・指数は "
+      },
+      {
+        "text": "O(RN log N)",
+        "tex": "O(RN\\log N)"
+      },
+      {
+        "text": " 時間。"
+      },
+      {
+        "text": "N≤1",
+        "tex": "N\\le1"
+      },
+      {
+        "text": " は本数に比例。"
+      }
+    ]
   },
   "daily/fps/SetSeries.hpp": {
     "problem": "集合の各部分集合に重みがあるとき、互いに素なブロックへの分割を重み付きで数える。",
     "how": "マスク順の表に対して集合畳み込み、逆元、指数、対数、合成を使う。",
-    "cost": "n 要素の基本演算と分割は O(n² 2ⁿ) 時間、O(n 2ⁿ) 領域。",
-    "tags": "FPS 形式的冪級数 集合冪級数 集合べき級数 集合分割 部分集合畳み込み set power series subset convolution exp log"
+    "cost": "n>0 の基本演算・分割は時間 O(n² 2ⁿ)、追加領域 O(n 2ⁿ)。n=0 では定数。整数冪のためのスカラー計算は別。",
+    "tags": "FPS 形式的冪級数 集合冪級数 集合べき級数 集合分割 部分集合畳み込み set power series subset convolution exp log",
+    "cost_parts": [
+      {
+        "text": "n>0",
+        "tex": "n>0"
+      },
+      {
+        "text": " の基本演算・分割は時間 "
+      },
+      {
+        "text": "O(n² 2ⁿ)",
+        "tex": "O(n^2 2^n)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(n 2ⁿ)",
+        "tex": "O(n2^n)"
+      },
+      {
+        "text": "。"
+      },
+      {
+        "text": "n=0",
+        "tex": "n=0"
+      },
+      {
+        "text": " では定数。整数冪のためのスカラー計算は別。"
+      }
+    ]
   },
   "daily/fps/LabeledStructures.hpp": {
     "problem": "連結グラフ・有向非巡回グラフ・写像・葉の個数別の木をラベル付きで数える。",
@@ -247,24 +364,45 @@
     "how": "非零項をたどる係数漸化式を使う。横軸と縦軸の微分を使い分け、長辺の次数を超える整数で割らない。",
     "search_how": "SparseBivariateSeries<F> inverse divide log exp unit_power unit_root / sparse two dimensional formal power series / 稀疎 二変数 母関数 格子路",
     "tags": "FPS 形式的冪級数 2変数 二変数 疎 sparse bivariate 逆元 除算 指数 対数 整数乗 累乗根 格子路 Pascal",
-    "cost": "非定数の非零項数 S、係数表 H×W に対し、漸化式 O(HW(S+1))、追加領域 O(HW)。根・冪にはスカラー累乗のコストも加わる。",
+    "cost": "非定数項数 S>0、表 H×W で漸化式は O(HWS) 時間、追加領域 O(HW)。S=0 の時間は出力項数に比例。根・冪のスカラー累乗は別。",
     "cost_parts": [
       {
-        "text": "非定数の非零項数 S、係数表 H×W に対し、漸化式 "
+        "text": "非定数項数 "
       },
       {
-        "text": "O(HW(S+1))",
-        "tex": "O(HW(S+1))"
+        "text": "S>0",
+        "tex": "S>0"
       },
       {
-        "text": "、追加領域 "
+        "text": "、表 "
+      },
+      {
+        "text": "H×W",
+        "tex": "H\\times W"
+      },
+      {
+        "text": " で漸化式は "
+      },
+      {
+        "text": "O(HWS)",
+        "tex": "O(HWS)"
+      },
+      {
+        "text": " 時間、追加領域 "
       },
       {
         "text": "O(HW)",
         "tex": "O(HW)"
       },
       {
-        "text": "。根・冪にはスカラー累乗のコストも加わる。"
+        "text": "。"
+      },
+      {
+        "text": "S=0",
+        "tex": "S=0"
+      },
+      {
+        "text": " の時間は出力項数に比例。根・冪のスカラー累乗は別。"
       }
     ],
     "examples": {

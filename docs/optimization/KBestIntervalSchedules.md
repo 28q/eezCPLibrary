@@ -14,6 +14,6 @@ documentation_of: ../../daily/optimization/KBestIntervalSchedules.hpp
 
 - 時刻・重みは `int64_t`。$K=0$ なら区間を検査せず空の結果を返す。$K>0$ で端点が $l\ge r$ なら `std::invalid_argument`。
   上位を選ぶ比較中に計算した総重みが範囲外なら `std::overflow_error`。実際に返る解の重みだけが範囲内でも十分とは限らない。
-- 区間数 $N$、出力される添字数の総和 $L$ として、時間 $O(N\log(N+1)+KN+L)$、出力以外の空間 $O((K+1)N)$。
+- 区間数 $N$、出力される添字数の総和 $L$ として、$N\ge2$、$K>0$ で時間 $O(N\log N+KN+L)$、出力以外の領域 $O(KN)$。$N\le1$ または $K=0$ なら定数時間・領域。
 
 検索例：重ならない区間の上位Kスケジュール、次善の区間選択、k-best weighted interval schedules.

@@ -47,7 +47,7 @@ public:
             const F inv = a[i].inv();
             for (int j = 0; j < i; ++j) a[j] *= inv;
             rhs *= inv;
-            // Allocate a short row so stored pivot i occupies O(i+1).
+            // Store the i coefficients below the implicit unit pivot, plus the right-hand side.
             std::vector<F> row(a.begin(), a.begin() + i);
             row.push_back(std::move(rhs));
             history_.push_back(i);

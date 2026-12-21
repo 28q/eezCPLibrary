@@ -18,7 +18,7 @@ documentation_of: ../../daily/convolution/ntt998.hpp
 
 ## 計算量
 
-非空入力では $O(L\log(L+1))$ 時間、$O(L)$ 領域。
+$L\ge2$ では $O(L\log L)$ 時間と $O(L)$ 追加領域。$L=1$ は定数。
 短い方の長さが32以下なら素朴な積を使い、時間は $O(|a|\,|b|)$。
 空入力時の `convolution` は定数時間だが、`convolution_mod` は空の判定前に入力の型変換を行うため、時間・領域ともに入力長の合計に比例する。
 

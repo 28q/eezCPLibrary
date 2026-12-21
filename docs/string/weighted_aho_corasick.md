@@ -40,7 +40,7 @@ documentation_of: ../../daily/string/weighted_aho_corasick.hpp
 
 パターン総長を (M)、パターン数を (P)、状態数を (V) とします。
 
-- 構築: 時間 `O(M + 26V)`、領域 `O(26V + P)`
+- 構築: 時間 `O(M+V)`、領域 `O(V+P)`
 - 重みの加算・単一状態の重み取得: `O(log V)`
 - 1 文字の遷移: `O(1)`
 - テキスト全体のスコア: `O(|text| log V)`

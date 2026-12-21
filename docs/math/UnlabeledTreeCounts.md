@@ -17,7 +17,7 @@ documentation_of: ../../daily/math/UnlabeledTreeCounts.hpp
 
 ## 計算量
 
-時間 \(O(n^2)\)、領域 \(O(n+1)\)。
+$n>0$ で時間 $O(n^2)$、領域 $O(n)$。$n=0$ はいずれも定数。
 
 ## 使用例
 

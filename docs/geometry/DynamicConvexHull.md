@@ -54,7 +54,9 @@ H は辺の途中の点を除く頂点数。空間は O(N) です。
 | `tangents(q)` | 外部点 q からの接点対。空集合・内部・境界なら nullopt | O(log N) |
 | `kth(k)` | 辞書順最小から反時計回りで 0 始まりの第 k 頂点。範囲外なら nullopt | O(log N) |
 | `neighbors(p)` | 反時計回りで p の直前・直後の頂点。頂点でないか H < 2 なら nullopt | O(log N) |
-| `vertices()` | kth と同じ順の頂点列。末尾に始点を繰り返さない | O(1 + H log N) |
+| `vertices()` | kth と同じ順の頂点列。末尾に始点を繰り返さない | O(H log N) |
+
+凸包の頂点列挙は $N\le1$ なら定数時間。
 
 - a,b は符号付き 64 bit、c は Wide。`intersects` では (a,b) ≠ (0,0) とします。
 - 接点対 (u,v) は全点 p に対して外積 (u−q)×(p−q) ≥ 0、(v−q)×(p−q) ≤ 0 を満たします。

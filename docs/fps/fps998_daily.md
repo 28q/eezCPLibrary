@@ -20,8 +20,8 @@ documentation_of: ../../daily/fps/fps998.hpp
 
 ## 計算量
 
-$n>0$ の逆元は時間 $O(n\log(n+1))$、領域 $O(n)$。$n=0$ は定数時間。
-漸化式の照会は $k<d$ なら $O(1)$、それ以外なら時間 $O(d\log(d+1)\log(k+1))$、領域 $O(d)$。
+逆元の結果長 $n\ge2$ では時間 $O(n\log n)$、領域 $O(n)$。$n\le1$ はいずれも定数。
+漸化式の照会は $k<d$ なら定数時間。$k\ge d$ では $b$ を $k$ のビット長として、$d\ge2$ なら時間 $O(bd\log d)$、$d=1$ なら $O(b)$。領域は $O(d)$。
 
 ~~~cpp
 #include "daily/fps/fps998.hpp"

@@ -15,7 +15,7 @@ documentation_of: ../../daily/math/ExtendedGcd.hpp
 
 ## 計算量
 
-拡張互除法は最大絶対値を $A$ として $O(\log(A+1))$ 時間（$A=0$ は定数）、逆元は $O(\log(m+1))$ 時間。追加領域はいずれも $O(1)$。
+拡張互除法は最大絶対値 $A\ge2$ で $O(\log A)$ 時間。逆元は法 $m\ge2$ に対して $O(\log m)$ 時間。$A\le1$、$m=1$ はそれぞれ定数時間。追加領域はいずれも $O(1)$。
 
 ~~~cpp
 #include <cassert>

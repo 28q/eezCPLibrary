@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/GomoryHuTree.hpp
 
 ## 計算量
 
-前処理で最大流を $\max(N-1,0)$ 回解く。Dinic の一般上界で時間 $O(N^3M+N^2+N\log N)$、領域 $O(M+N\log N)$。値の照会は $O(\log N)$、分離集合の復元は時間・一時領域とも $O(N)$。頂点数 0 は構築できるが、有効な照会はない。カット木上の二頂点間の最小重み辺が答えに対応する。
+前処理で最大流を $\max(N-1,0)$ 回解く。Dinic の一般上界で時間 $O(N^3M+N^2)$、領域 $O(M+N\log N)$。値の照会は $O(\log N)$、分離集合の復元は時間・一時領域とも $O(N)$。頂点数 0 は構築できるが、有効な照会はない。カット木上の二頂点間の最小重み辺が答えに対応する。
 
 ```cpp
 #include "daily/graph/GomoryHuTree.hpp"

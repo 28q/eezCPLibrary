@@ -19,5 +19,5 @@ documentation_of: ../../daily/algorithm/LongestMonotoneSubsequenceCount.hpp
 
 ## 計算量
 
-$N$ 要素に対して時間 $O(N\log(N+1))$、領域 $O(N)$。
+$N$ 要素に対して時間 $O(N\log N)$、領域 $O(N)$。$N\le1$ の場合は定数時間。
 値の比較と個数の加算は定数時間とする。

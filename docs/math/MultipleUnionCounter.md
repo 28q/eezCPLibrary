@@ -19,7 +19,7 @@ documentation_of: ../../daily/math/MultipleUnionCounter.hpp
 
 ## 計算量
 
-構築 \(O(D^2+DS\log(S+1))\)、領域 \(O(D+S)\)、照会 \(O(S)\)。
+$S\ge2$ では構築 $O(D^2+DS\log S)$、領域 $O(D+S)$、照会 $O(S)$。$S\le1$ では構築 $O(D^2)$、照会は定数時間。空の候補列は定数時間・領域。
 
 ## 使用例
 
