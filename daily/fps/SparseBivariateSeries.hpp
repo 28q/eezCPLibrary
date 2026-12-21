@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
