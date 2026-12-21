@@ -1,4 +1,36 @@
 {
+  "fast/fps/Analytic998.hpp": {
+    "problem": "法 998244353 の係数列と精度 N に対して、指数・対数・非負整数冪・平方根の先頭 N 項を求める。",
+    "how": "exp, log, pow, sqrt を使う。非零項の少ない級数は漸化式、密な級数は AVX2 の NTT に切り替える。sqrt のスカラー根は呼び出し側が指定する。",
+    "cost": "時間 O(N log N)、領域 O(N)。整数冪はスカラー冪、平方根はスカラー平方根の時間を加える。",
+    "tags": "FPS 形式的冪級数 冪乗 指数 対数 べき乗 平方根 ニュートン法 疎 polynomial formal power series exponential logarithm power square root NTT AVX2 998244353",
+    "examples": {
+      "exp_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp",
+      "log_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp",
+      "pow_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp",
+      "sqrt_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp"
+    },
+    "statement": "法 998244353 の係数列と精度 N に対して、指数・対数・非負整数冪・平方根の先頭 N 項を求める。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。整数冪はスカラー冪、平方根はスカラー平方根の時間を加える。"
+      }
+    ]
+  },
   "daily/fps/FPS.hpp": {
     "problem": "多項式を掛けたり割ったりし、指定した長さまで逆元・対数・指数・冪・平方根を求める。",
     "how": "Series の演算子と inv, log, exp, pow, sqrt を使う。省略した精度は入力長。",

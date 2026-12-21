@@ -40,7 +40,7 @@ EEZ_FPS998_ALWAYS_INLINE nd::vec neg8(nd::vec x) noexcept{
     return nd::sub8(_mm256_setzero_si256(),x);
 }
 EEZ_FPS998_ALWAYS_INLINE void zero_n(mint* p,usize n) noexcept{
-    if(n) std::memset(p,0,n*sizeof(mint));
+    std::fill_n(p,n,mint{});
 }
 EEZ_FPS998_ALWAYS_INLINE void copy_n(mint* dst,const mint* src,usize n) noexcept{
     if(n) std::memcpy(dst,src,n*sizeof(mint));
