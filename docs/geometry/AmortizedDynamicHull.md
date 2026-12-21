@@ -16,6 +16,8 @@ documentation_of: ../../fast/geometry/AmortizedDynamicHull.hpp
 両方とも空間は O(N) です。面積・頂点数・k 番目の頂点が必要な場合は後者を使ってください。
 この実装では 1 回の更新で全点を再構築することがあります。
 
+挿入時に点の失効時刻が分かる場合は、[ScheduledDynamicHull](ScheduledDynamicHull.md) で更新を償却 O(log N)、支持点・接線を最悪 O(log N) にできます。
+
 ```cpp
 #include "fast/geometry/AmortizedDynamicHull.hpp"
 #include <cassert>
