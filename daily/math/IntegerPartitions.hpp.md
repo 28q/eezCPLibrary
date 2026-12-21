@@ -6,12 +6,12 @@ data:
     path: tests/daily_ring_and_combinatorics.cpp
     title: tests/daily_ring_and_combinatorics.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html
@@ -87,7 +87,7 @@ data:
   requiredBy:
   - tests/daily_ring_and_combinatorics.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
 documentation_of: daily/math/IntegerPartitions.hpp
@@ -107,7 +107,7 @@ title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570"
 
 ## 計算量
 
-無制限版は五角数定理から $O(N\sqrt N)$ 時間。制限付き2種は上限を $K$ として $O(N(1+\min(N,K)))$ 時間。$K=0$ でも長さ $N+1$ の作業配列を初期化する。いずれも $O(N)$ 領域。
+無制限版は五角数定理から $O(N\sqrt N)$ 時間。制限付き2種は $H=\min(N,K)>0$ なら $O(NH)$、$K=0$ では配列の初期化に $O(N)$。いずれも追加領域は $O(N)$。
 
 ~~~cpp
 #include "daily/math/IntegerPartitions.hpp"

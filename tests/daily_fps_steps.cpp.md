@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
@@ -25,7 +25,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"

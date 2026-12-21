@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFloorTable.hpp
     title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
       \u304D\u7D2F\u7A4D\u548C"

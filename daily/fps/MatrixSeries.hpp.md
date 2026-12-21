@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -672,7 +672,7 @@ title: "\u884C\u5217\u4FC2\u6570 FPS \u306E\u7A4D\u30FB\u9006\u884C\u5217\u30FB\
 ## 計算量
 
 行列の行数・列数の最大値を d とする。積・逆・連立方程式は $O(d^3 n\\log n)$ 時間、$O(d^2 n)$ 追加領域。
-冪は $O(d^3 n\\log n\\log(k+2))$ 時間。引数を値渡しする際のコピーは別。
+冪は $O(d^3 n\log n\log k)$ 時間。引数を値渡しする際のコピーは別。
 各畳み込みの全長は $2^{23}$ 以下。n が $2^{22}$ 以下ならこの条件を満たす。
 
 ## 使用例

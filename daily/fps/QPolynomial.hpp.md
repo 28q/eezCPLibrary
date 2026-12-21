@@ -13,7 +13,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -726,7 +726,7 @@ title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\u6A
 
 ## 計算量
 
-入力列長を L とすると時間 $O(L+D\log(D+2))$、追加領域 $O(D)$。$D<2^{22}$。
+入力列長を L とすると時間 $O(L+D\log D)$、追加領域 $O(D)$。$D<2^{22}$。
 各因子 $1-q^i$ の指数をまとめて Euler 変換する。Young 盤は q フック長公式を使い、最小次数を超えない範囲で必要なフックを数える。
 
 ## 使用例

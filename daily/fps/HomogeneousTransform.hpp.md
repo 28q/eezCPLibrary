@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -606,7 +606,7 @@ title: "\u4E8C\u9805\u5F62\u5F0F\u306E\u7DDA\u5F62\u5909\u63DB\u30FB\u4E00\u6B21
 
 ## 計算量
 
-変換は $O(N\log N)$ 時間、$O(N)$ 領域。反復回数に対して追加で $O(\log(k+2))$ 時間。
+変換は $O(N\log N)$ 時間、$O(N)$ 領域。反復回数に対して追加で $O(\log k)$ 時間。
 畳み込みの全長 $2N+1$ は $2^{23}$ 以下。
 
 ## 使用例

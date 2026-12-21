@@ -162,10 +162,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
   - icon: ':x:'

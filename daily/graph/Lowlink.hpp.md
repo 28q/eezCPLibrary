@@ -23,12 +23,12 @@ data:
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
     title: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html
@@ -134,7 +134,7 @@ data:
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
 documentation_of: daily/graph/Lowlink.hpp

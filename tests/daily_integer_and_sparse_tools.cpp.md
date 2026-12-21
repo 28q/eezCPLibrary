@@ -8,11 +8,11 @@ data:
   - icon: ':warning:'
     path: daily/fps/SparsePolynomial.hpp
     title: "\u5DE8\u5927\u6307\u6570\u3092\u542B\u3080\u758E\u591A\u9805\u5F0F"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/PackedBitMatrixProduct.hpp
     title: "\u30D3\u30C3\u30C8\u8A70\u3081\u3057\u305F\u4E8C\u5143\u884C\u5217\u306E\
       \u7A4D"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
   - icon: ':question:'
@@ -22,10 +22,10 @@ data:
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/SignedDecimalInteger.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
   _extendedRequiredBy: []

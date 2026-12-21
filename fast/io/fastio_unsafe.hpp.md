@@ -9,15 +9,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp
     title: verify/verify-yosupo-convolution/yosupo-convolution-mod-large-ntt998.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
     title: verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
     title: verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/io/fastio_unsafe.hpp.html
@@ -549,7 +549,7 @@ data:
   requiredBy:
   - IO/fastio_unsafe.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-io/yosupo-many-aplusb.test.cpp
   - verify/verify-yosupo-io/yosupo-many-aplusb-128bit.test.cpp

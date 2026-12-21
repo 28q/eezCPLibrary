@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/IncrementalBridgeForest.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
       \u9023\u7D50\u6210\u5206 (IncrementalBridgeForest)"

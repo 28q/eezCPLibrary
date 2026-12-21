@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -812,12 +812,12 @@ title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30F
 ## 計算量
 
 最大入力長を D、$M(n)=O(n\log n)$ とする。
-GCD・拡張 GCD・逆元・単一の合同式は上位係数から商をまとめて求める Half-GCD で $O(M(D)\log(D+2))$ 時間。
-CRT は総入力長 L、式の個数 r で $O(M(L)\log(L+2)\log(r+2))$ 時間。
-剰余累乗は $O(M(D)\log(k+2))$ 時間。
-連続項は $O(M(D)\log(\mathrm{start}+2)+M(D+\mathrm{count}))$ 時間。
-一括和は総入力長 L、個数 r で $O(M(L)\log(r+2))$ 時間。
-累乗和は入力個数 N として $O(M(N)\log(N+2)+M(k+1))$ 時間。
+GCD・拡張 GCD・逆元・単一の合同式は上位係数から商をまとめて求める Half-GCD で $O(M(D)\log D)$ 時間。
+CRT は総入力長 L、式の個数 r で $O(M(L)\log L\log r)$ 時間。
+剰余累乗は $O(M(D)\log k)$ 時間。
+連続項は $O(M(D)\log(\mathrm{start})+M(D+\mathrm{count}))$ 時間。
+一括和は総入力長 L、個数 r で $O(M(L)\log r)$ 時間。
+累乗和は入力個数 $N$、出力長 $K=k+1$ に対し $O(M(N)\log N+M(K))$ 時間。
 各演算の追加領域は入出力長の和に線形。各畳み込みの全長は $2^{23}$ 以下。連続項は分母次数と count の和が $2^{22}+1$ 以下、k の列挙は $2^{22}-1$ 以下。
 
 ## 使用例

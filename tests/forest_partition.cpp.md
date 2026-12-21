@@ -5,7 +5,7 @@ data:
     path: fast/graph/ForestPartition.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
       \u304D\u7DCF\u548C"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []

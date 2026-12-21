@@ -174,8 +174,8 @@ title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9
 
 ## 計算量
 
-時間 $O(N+M)$、領域 $O(N+M)$。
-頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+時間・領域ともに $O(N)$。
+頂点数を $N$ とします。C++20、AVX2 不要です。
 
 ```cpp
 #include "daily/tree/SignedMaximumTreePath.hpp"

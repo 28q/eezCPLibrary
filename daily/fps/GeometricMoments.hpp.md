@@ -13,7 +13,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -739,7 +739,7 @@ title: "\u7B49\u5DEE\u6570\u5217\u306E\u7D2F\u4E57\u548C\u30FB\u6307\u6570\u91CD
 ## 計算量
 
 必要な係数数 D に対して、列挙・平行移動の和・差分逆演算・区間和の前処理は $O(D\\log D)$ 時間、$O(D)$ 追加領域。公比の累乗には指数のビット数に線形の時間が加わる。
-区間照会は端点を R として $O(D+\\log(R+2))$ 時間、$O(1)$ 追加領域。D は $2^{22}-1$ 以下を推奨。
+区間照会は端点を R として $O(D+\log R)$ 時間、$O(1)$ 追加領域。D は $2^{22}-1$ 以下を推奨。
 
 ## 使用例
 

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/BinomialPrefixQueries.hpp.html
@@ -101,7 +101,7 @@ data:
   requiredBy:
   - tests/daily_integer_and_sparse_tools.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
 documentation_of: daily/math/BinomialPrefixQueries.hpp

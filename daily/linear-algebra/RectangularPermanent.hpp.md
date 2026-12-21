@@ -141,7 +141,7 @@ title: "\u9577\u65B9\u5F62\u884C\u5217\u306E\u30D1\u30FC\u30DE\u30CD\u30F3\u30C8
 列の部分集合ごとの行和の積を、二項係数付きの包除原理で合計します。
 偏微分は行の前方・後方積と、マスクの繰り上がりを使った集約で求めます。
 時間は O(rows·2^cols+cols²) 回の環演算。追加領域は偏微分ありで
-O(rows·cols+cols)、なしで O(rows+cols) です。2^cols 個の配列は作りません。
+$O(\mathrm{rows}\cdot\mathrm{cols})$（非空の入力）、なしで $O(\mathrm{rows}+\mathrm{cols})$。2^cols 個の配列は作りません。
 
 ```cpp
 #include <cassert>

@@ -13,7 +13,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -743,8 +743,8 @@ title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB
 
 ## 計算量
 
-構築と各母関数の取得は $O(N\log^2(N+2))$ 時間、追加領域 $O(N)$。
-特性多項式の取得は $O(N)$。第 K 項の抽出は $O(N\log(N+2)\log(K+2))$ 時間。
+構築と各母関数の取得は $O(N\log^2 N)$ 時間、追加領域 $O(N)$。
+特性多項式の取得は $O(N)$。第 K 項の抽出は $O(N\log N\log K)$ 時間。
 各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例

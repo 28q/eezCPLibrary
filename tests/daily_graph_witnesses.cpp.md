@@ -7,7 +7,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/BridgeAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   - icon: ':warning:'

@@ -12,7 +12,7 @@ data:
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/LinearConsistencyPlan.hpp
     title: "\u53F3\u8FBA\u3092\u53D6\u308A\u66FF\u3048\u308B\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F\u3068\u77DB\u76FE\u8A3C\u660E"

@@ -131,8 +131,8 @@ title: "\u68EE\u306E\u6307\u5B9A\u30D1\u30B9\u3092\u8986\u3046\u6700\u5C0F\u9802
 
 ## 計算量
 
-指定パス数を $Q$ として時間 $O((N+Q)\log(N+2)+Q\log(Q+2))$、領域 $O(N\log(N+2)+Q)$。
-頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+指定パス数を $Q$ として時間 $O((N+Q)\log(N+Q))$、領域 $O(N\log N+Q)$。$N\le1$ の前処理は定数。
+頂点数を $N$ とします。C++20、AVX2 不要です。
 
 ```cpp
 #include "daily/tree/MinimumTreePathStabbing.hpp"

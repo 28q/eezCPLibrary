@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   - icon: ':x:'
@@ -153,7 +153,7 @@ $L,R$ は符号なし64ビット。$L>R$ は空区間として扱う。空でな
 
 ## 計算量
 
-前処理の時間は $O(B\log\log(B+3))$、一時領域は $O(B)$、前処理後に保持する素数表は $O(\pi(B))$。
+前処理の時間は $O(B\log\log B)$（$B\ge4$）、一時領域は $O(B)$、前処理後に保持する素数表は $O(\pi(B))$。
 照会の時間は $O(W+\pi(\sqrt R)+F)$、追加領域は $O(W)$。
 $W$ は区間長、$F$ は素因数の重複込み個数、$\pi$ は素数計数関数。
 コールバックや乗算が定数時間でない場合、その実行費用は別途加える。

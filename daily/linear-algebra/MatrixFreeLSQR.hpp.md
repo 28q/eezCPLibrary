@@ -193,8 +193,7 @@ initial を省略した場合はゼロから開始する。不正な長さや設
 
 ## 計算量
 
-行数 \\(M\\)、列数 \\(N\\)、反復数 \\(I\\) として、
-行列ベクトル積を除いた時間は \\(O((I+1)(M+N))\\)、作業領域 \\(O(M+N)\\)。
+行数を $M$、列数を $N$ とする。行列ベクトル積を除き、初期化と各反復はそれぞれ $O(M+N)$ 時間、作業領域は $O(M+N)$。
 各反復は Golub–Kahan 双対角化と Givens 回転で更新し、必要な段階で直接残差を検査する。
 
 [Paige・Saunders の LSQR 論文](https://web.stanford.edu/group/SOL/software/lsqr/lsqr-toms82a.pdf) に基づく。

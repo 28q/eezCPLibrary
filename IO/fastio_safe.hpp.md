@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/io/fastio_safe.hpp
     title: fastio_safe
   _extendedRequiredBy: []

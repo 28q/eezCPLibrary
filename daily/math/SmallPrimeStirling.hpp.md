@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   _extendedRequiredBy:
@@ -178,8 +178,7 @@ title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D
 
 ## 計算量
 
-前計算・保存領域は \\(O(p^2)\\)。各クエリは Lucas の定理で
-\\(O(1+\log_p(n+1))\\) 時間。\\(p\\) 未満の細かな係数だけを漸化式で表にする。
+前計算・保存領域は \\(O(p^2)\\)。Lucas の定理を使い、照会時間は $n$ の $p$ 進桁数に比例する。$p$ 未満の細かな係数だけを漸化式で表にする。
 
 第 1 種では下降階乗の長さ \\(p\\) のブロックが \\(x^p-x\\) になる。
 \\(n=qp+r\\) とすると \\(x^q(x^{p-1}-1)^q\\) と長さ \\(r\\) の下降階乗の積なので、

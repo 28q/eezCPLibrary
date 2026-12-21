@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -638,7 +638,7 @@ title: "\u5168\u56E0\u5B50\u306E\u9664\u5916\u7A4D\u306E\u6307\u5B9A\u4FC2\u6570
 ## 計算量
 
 因子数を m、各因子を少なくとも 1 項として数えた総入力長を L とする。
-構築、pullback、except_coefficient は各 $O(L\\log L\\log(m+2))$ 時間、積木は $O(L\\log(m+2))$ 領域。product は定数時間。各畳み込みの全長は $2^{23}$ 以下。
+構築、pullback、except_coefficient は各 $O(L\log L\log m)$ 時間、積木は $O(L\log m)$ 領域。product は定数時間。各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例
 

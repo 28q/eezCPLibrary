@@ -9,7 +9,7 @@ data:
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/GaussianBinomial.hpp
     title: "\u30AC\u30A6\u30B9\u4E8C\u9805\u4FC2\u6570"
   - icon: ':question:'

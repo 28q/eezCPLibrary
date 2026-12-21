@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -26,7 +26,7 @@ data:
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PartialBellPolynomials.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
       \u3042\u308B\u96C6\u5408\u5206\u5272"

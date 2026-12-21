@@ -7,11 +7,11 @@ data:
   - icon: ':warning:'
     path: daily/dp/MatrixChainPlan.hpp
     title: "\u884C\u5217\u7A4D\u306E\u6700\u9069\u306A\u62EC\u308A\u65B9"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
       \u306A\u7D44\u6570"
@@ -23,16 +23,16 @@ data:
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeSieve.hpp
     title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
   - icon: ':warning:'

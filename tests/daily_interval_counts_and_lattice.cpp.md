@@ -19,7 +19,7 @@ data:
     path: daily/math/GaussLattice2D.hpp
     title: "\u4E8C\u6B21\u5143\u6574\u6570\u683C\u5B50\u306E\u6700\u77ED\u30FB\u6700\
       \u8FD1\u30D9\u30AF\u30C8\u30EB"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   - icon: ':question:'

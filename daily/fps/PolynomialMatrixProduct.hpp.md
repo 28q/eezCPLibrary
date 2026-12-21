@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
@@ -13,7 +13,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -891,10 +891,10 @@ title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB
 ## 計算量
 
 行列サイズを h、最大係数長から 1 を引いた値を D とする。
-定数行列なら $O(h^3\log(n+2))$ 時間。その他は法 $p=998244353$ ごとの周期と余りに分ける。
+定数行列なら $O(h^3\log n)$ 時間。その他は法 $p=998244353$ ごとの周期と余りに分ける。
 長さ $N\le p$ の区間で、$DB^2\ge N$ となる最小の 2 冪 B を採用する。
 $L=DB+1$ として、時間 $O(h^2 L\log^2 L+h^3 L)$、領域 $O(h^2 L+L\log L)$。
-周期の累乗には別途 $O(h^3\log(n+2))$ 時間を使う。D が小さければ L はおよそ $\sqrt{ND}$。
+周期の累乗には別途 $O(h^3\log n)$ 時間を使う。D が小さければ L はおよそ $\sqrt{ND}$。
 ブロック計算には $L\le 2^{22}$ が必要。短い区間は直接積を取る。漸化式は h=r、分母を追跡する場合は h=r+1。
 
 ## 使用例

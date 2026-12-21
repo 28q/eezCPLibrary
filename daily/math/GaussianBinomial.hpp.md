@@ -6,12 +6,12 @@ data:
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html
@@ -109,7 +109,7 @@ data:
   requiredBy:
   - tests/daily_q_binomial_and_krylov.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
 documentation_of: daily/math/GaussianBinomial.hpp
@@ -128,7 +128,7 @@ $n,k,q$ に対してガウス二項係数 $\binom{n}{k}_q$ を求める。素数
 
 ## 計算量
 
-1行の取得は $K=\min(n,k)$ として $O(n(1+K))$ 時間、$O(1+K)$ 領域。素数版は $O(N+\sqrt p)$ 前計算、$O(N)$ 領域（$N=0$ は定数）、$O(1+\log_p(N+1))$ 照会。位数で分けたあと通常の Lucas 則を使う。
+1行の出力長を $L$ とすると、時間 $O(nL)$、領域 $O(L)$。素数版は $O(N+\sqrt p)$ 前計算、$O(N)$ 領域。照会は $n$ の $p$ 進桁数に比例する時間で、位数で分けたあと通常の Lucas 則を使う。
 
 ~~~cpp
 #include "daily/math/GaussianBinomial.hpp"

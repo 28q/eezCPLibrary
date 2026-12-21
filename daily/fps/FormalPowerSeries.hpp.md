@@ -134,7 +134,7 @@ data:
     path: daily/fps/WeightedCycleOrbits.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
       \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PartialBellPolynomials.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
       \u3042\u308B\u96C6\u5408\u5206\u5272"
@@ -220,12 +220,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
     title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html
@@ -455,7 +455,7 @@ data:
   - daily/fps/PolynomialMatrixProduct.hpp
   - daily/fps/SetSeries.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
@@ -483,7 +483,7 @@ title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570
 `inverse` は単元の定数項、`logarithm` は定数項 1、`exponential` は定数項 0 が必要。
 対数・指数では精度未満の各正整数が単元であること。冪は `power(a,k,n)` で、指数は `std::uint64_t`。0乗は1、1乗は切り詰め・零詰めだけ。先頭次数 \(v\) の移動後に計算が残る場合は先頭非零係数と、正規化後の精度 \(n-kv\) 未満の正整数が単元であること。
 `square_root(a,n,choose)` の `choose` は先頭非零係数の平方根1個を `std::optional<F>` で返す。最初の非零次数が奇数、根なし、またはコールバックが誤った根を返せば `std::nullopt`。非零の入力には2が単元であること、Newton 更新を要する場合には選んだ根も単元であることが必要。零に切り詰まる入力には零列を返す。単元不足と `nullopt` は別扱い。
-\(M(N)\) は長さ \(N\) の畳み込み時間。\(M(N)/N\) が非減少のときの計算量で、冪の先頭定数の累乗には別途 \(O(\log(k+2))\) 環演算。
+\(M(N)\) は長さ \(N\) の畳み込み時間。\(M(N)/N\) が非減少のときの計算量で、冪の先頭定数の累乗には別途 \(O(\log k)\) 環演算。
 
 ## 計算量
 

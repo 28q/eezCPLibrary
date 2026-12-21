@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -690,8 +690,8 @@ title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
 ## 計算量
 
 $P=\\prod_i(2d_i-1)$、$D=1+\\sum_i(d_i-1)$ とする。桁上がりを防ぐため各軸を広げるので、**P が $2^{23}$ 以下**であること。変数が多い場合は入力長より P が大幅に大きくなる。
-積は $O(P\\log P)$ 時間。逆元・対数・指数は全次数の精度を倍化し、$O(P\\log P\\log(D+1))$ 時間。
-整数冪は $O(P\\log P\\log(k+2))$ 時間。各演算の追加領域は $O(P)$。
+積は $O(P\log P)$ 時間。逆元・対数・指数は全次数の精度を倍化し、$O(P\log P\log D)$ 時間。
+整数冪は $O(P\log P\log k)$ 時間。各演算の追加領域は $O(P)$。
 
 単元の根は $f$ を定数項で正規化してから対数・指数を各 1 回計算する。分岐の定数項の検証に $O(\log k)$ のスカラー演算が加わる。
 

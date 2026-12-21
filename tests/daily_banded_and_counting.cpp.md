@@ -12,7 +12,7 @@ data:
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/BernoulliNumbers.hpp
     title: "Bernoulli \u6570\u3068\u7D2F\u4E57\u548C"
   - icon: ':question:'

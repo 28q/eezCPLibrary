@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -772,7 +772,7 @@ title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u591A\u30AF\u30A8\u30EA Bostan\u201
 分子・分母の最大長を $D$、照会数を $K$、根を含む最大階層数を $H$（最大添字のビット数に1を足した値）、訪れた節点数を $V$ とする。$M(D)$ は多項式積の時間。
 構築は $O(D)$。一括照会は $O(KH+VM(D))$ 時間、$O(K+DH)$ 領域。$V\le KH$ で、すべての照会が高速化される保証はない。照会列が空なら定数時間。
 `nth` と `section` は対象ビット数 $b>0$ で $O(bM(D))$ 時間。ビット数が0でも初期のコピーに最大 $O(D)$ 時間かかる。
-window は `rational_window` と同じく $O(M(D)\\log(\\mathrm{start}+2)+M(D+\\mathrm{count}))$ 時間。積の全長は各回 $2^{23}$ 以下。
+window は `rational_window` と同じく $O(M(D)\log(\mathrm{start})+M(D+\mathrm{count}))$ 時間。積の全長は各回 $2^{23}$ 以下。
 
 ## 使用例
 

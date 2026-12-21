@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -10,12 +10,12 @@ data:
     path: tests/daily_counts_and_cg.cpp
     title: tests/daily_counts_and_cg.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/PartialBellPolynomials.hpp.html
@@ -175,7 +175,7 @@ data:
   requiredBy:
   - tests/daily_counts_and_cg.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
 documentation_of: daily/math/PartialBellPolynomials.hpp
@@ -201,7 +201,7 @@ title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C
 
 ## 計算量
 
-表は時間 \(O((N+1)(K+1)(\min(N,S)+1))\)、領域 \(O((N+1)(K+1))\)。列は時間 \(O(M(N)+N)\)、追加領域 \(O(N)\) と畳み込み領域。
+表の行数を $A=N+1$、列数を $B=K+1$ とする。ブロック重みがあり $N>0$ のとき、時間 $O(AB\min(N,S))$、領域 $O(AB)$。重みが空なら表を初期化するだけ。列だけを求める場合は時間 $O(M(N)+N)$、追加領域 $O(N)$ と畳み込み領域。
 
 ## 使用例
 

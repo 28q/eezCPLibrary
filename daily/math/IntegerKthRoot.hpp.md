@@ -6,14 +6,14 @@ data:
     path: daily/linear-algebra/PatersonStockmeyer.hpp
     title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
       \u4FA1"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/math/SegmentedMultiplicativeValues.hpp
     title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
       \u6CD5\u7684\u95A2\u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/SquarefreeCount.hpp
     title: "\u5E73\u65B9\u56E0\u5B50\u3092\u6301\u305F\u306A\u3044\u6574\u6570\u306E\
       \u500B\u6570"
@@ -33,10 +33,10 @@ data:
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - icon: ':x:'
@@ -44,7 +44,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html
@@ -87,7 +87,7 @@ data:
   - daily/math/SegmentedMultiplicativeValues.hpp
   - daily/math/PrimeFactorialIndex.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp

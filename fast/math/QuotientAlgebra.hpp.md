@@ -6,7 +6,7 @@ data:
     path: tests/quotient_algebra.cpp
     title: tests/quotient_algebra.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
     title: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
   - icon: ':x:'
@@ -14,7 +14,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html
@@ -144,7 +144,7 @@ data:
   requiredBy:
   - tests/quotient_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
   - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp

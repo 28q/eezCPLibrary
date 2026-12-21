@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/BellmanFord.hpp
     title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   - icon: ':heavy_check_mark:'

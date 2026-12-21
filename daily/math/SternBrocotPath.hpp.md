@@ -6,12 +6,12 @@ data:
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/SternBrocotPath.hpp.html
@@ -101,7 +101,7 @@ data:
   requiredBy:
   - tests/daily_polynomial_and_count_indices.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
 documentation_of: daily/math/SternBrocotPath.hpp
@@ -120,7 +120,7 @@ title: "Stern\u2013Brocot \u6728\u306E\u5727\u7E2E\u30D1\u30B9"
 
 ## 計算量
 
-正の分数の符号化は $O(\log(1+\min(a,b)))$ 回の除算。パスを受け取る処理は入力された圧縮列の長さに対して線形。
+正の分数の符号化は $U=\min(a,b)>1$ で $O(\log U)$ 回の除算。片方が1なら定数回。パスを受け取る処理は入力された圧縮列の長さに対して線形。
 
 ~~~cpp
 #include "daily/math/SternBrocotPath.hpp"

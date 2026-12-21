@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
   - icon: ':x:'
@@ -22,10 +22,10 @@ data:
     path: verify/custom/atcoder-dp-y.cpp
     title: verify/custom/atcoder-dp-y.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
   - icon: ':x:'
@@ -36,7 +36,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html
@@ -109,7 +109,7 @@ data:
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp

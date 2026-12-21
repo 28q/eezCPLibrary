@@ -267,6 +267,6 @@ int main() {
 
 ## 計算量
 
-長さ $N\ge2$ で構築時間 $O(N\log N)$。構築後の空間は $O(10\lceil(N+1)/64\rceil+\lfloor N/R\rfloor+1)$ ワード（固定長のバイト頻度表を除く）。
+長さ $N\ge2$ で構築時間 $O(N\log N)$。構築後の空間は $O(\lceil(N+1)/64\rceil+\lfloor N/R\rfloor)$ ワード（固定長のバイト頻度表を除く）。
 長さ $M>0$ の `interval`・`count` は $O(M)$（各バイトで9段の rank）、空パターンは定数時間。
-`locate` の LF 遷移は高々 $\min(R-1,N)$ 回。`occurrences` は一致数を $K$ として $O(M+1+K\min(R,N+1))$ 時間。
+`locate` の LF 遷移は高々 $\min(R-1,N)$ 回。`occurrences` は一致数を $K$ として $O(M+K\min(R,N+1))$ 時間（$M=K=0$ では定数時間）。

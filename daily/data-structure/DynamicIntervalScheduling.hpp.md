@@ -187,7 +187,7 @@ int main() {
 | --- | --- |
 | 構築 | O(N log N) |
 | set | O(B) |
-| count | $O(1+M\log(B+1)+B)$ |
-| select | $O(1+M\log(B+1)+K)$ |
+| count | $O(M\log(B+1)+B)$ |
+| select | $O(M\log(B+1)+K)$ |
 
-保持するデータは O(N) 領域です。C++20 で動作し、AVX2 は不要です。
+登録が0件のときの復元は定数時間。保持領域は $O(N)$。C++20 で動作し、AVX2 は不要です。

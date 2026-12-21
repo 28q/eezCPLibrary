@@ -11,7 +11,7 @@ data:
   - icon: ':warning:'
     path: daily/fastio.hpp
     title: daily/fastio.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/fps998.hpp
     title: "FPS \u9006\u5143\u3068\u7DDA\u5F62\u6F38\u5316\u5F0F\uFF08daily\uFF09"
   - icon: ':warning:'

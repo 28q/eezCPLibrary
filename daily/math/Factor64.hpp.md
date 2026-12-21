@@ -138,7 +138,7 @@ data:
   - icon: ':warning:'
     path: daily/math/BinomialValuationHistogram.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/CompositeBinomial.hpp
     title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
   - icon: ':x:'
@@ -154,10 +154,10 @@ data:
   - icon: ':x:'
     path: daily/math/PowerTower.hpp
     title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeKthRootCosets.hpp
     title: "\u7D20\u6570\u6CD5\u306E k \u4E57\u6839\u96C6\u5408"
   - icon: ':x:'
@@ -272,13 +272,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
     title: verify/verify-yosupo-math/binomial_coefficient.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/kth_root_mod.test.cpp
     title: verify/verify-yosupo-math/kth_root_mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - icon: ':x:'

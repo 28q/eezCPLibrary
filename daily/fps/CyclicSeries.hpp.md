@@ -9,7 +9,7 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -838,9 +838,9 @@ title: "\u5DE1\u56DE\u7573\u307F\u8FBC\u307F\u30FB\u5270\u4F59\u5225\u306E\u500B
 ## 計算量
 
 各操作で入力の読み取りに線形時間かかる。追加領域は $O(N)$。
-畳み込みと相関は $O(N\log(N+2))$ 時間。N が $998244352$ を割り切り、2 冪または $3N-2\le 2^{23}$ なら、
-NTT または等比数列上の多点評価を使う。累乗と等比和は $O(N(\log(N+2)+\log(K+2)))$、逆元は $O(N\log(N+2))$ 時間。
-その他の周期では累乗と等比和が $O(N\log(N+2)\log(K+2))$、逆元が $O(N\log^2(N+2))$ 時間。
+畳み込みと相関は $O(N\log N)$ 時間。N が $998244352$ を割り切り、2 冪または $3N-2\le 2^{23}$ なら、
+NTT または等比数列上の多点評価を使う。累乗と等比和は $O(N(\log N+\log K))$、逆元は $O(N\log N)$ 時間。
+その他の周期では累乗と等比和が $O(N\log N\log K)$、逆元が $O(N\log^2 N)$ 時間。
 周期は 1 以上 $2^{22}$ 以下、または $2^{23}$。各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例
