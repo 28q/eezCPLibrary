@@ -26871,5 +26871,41 @@
         "text": " 領域。"
       }
     ]
+  },
+  "daily/math/PolynomialExtensionField.hpp": {
+    "problem": "基礎体とモニック多項式を入力し、その多項式を法として元の四則演算と累乗を求める。",
+    "how": "PolynomialExtensionField に多項式を渡す。可逆なら try_inverse で逆元を取得。",
+    "cost": "拡大次数 D。積・逆元 O(D²)、加減算 O(D) 回の基礎体演算。",
+    "tags": "体拡大 多項式基底 商代数 field extension quotient polynomial basis 逆元 有理数"
+  },
+  "daily/math/FiniteExtensionTransforms.hpp": {
+    "problem": "有限体の元を入力し、共役列、トレース・ノルム、最小多項式を求める。",
+    "how": "既約多項式で作った体から FiniteExtensionTransforms を準備し、部分体も次数で指定。",
+    "cost": "拡大次数 D。一段の Frobenius O(D²)、絶対トレース O(D) 回の基礎体演算。",
+    "tags": "有限体 体拡大 フロベニウス 共役 トレース ノルム 最小多項式 部分体 Frobenius trace norm minimal polynomial"
+  },
+  "daily/math/QuadraticExtension.hpp": {
+    "problem": "u²=D を満たす u と係数 a,b に対し、a+bu の演算や累乗を求める。",
+    "how": "QuadraticExtension<F,D> は係数2個を保持し、共役・トレース・ノルムと検査付き除算を提供。",
+    "cost": "四則演算・平方は O(1)。指数 n≥2 の累乗は O(log n) 回の基礎体演算。",
+    "tags": "二次拡大 二次拡大体 平方根 共役 ノルム トレース quadratic extension surd dual numbers"
+  },
+  "daily/math/PrimeFieldIrreducibility.hpp": {
+    "problem": "素数体上の多項式を入力し、既約かを判定する。",
+    "how": "is_irreducible_prime_field で判定。try_make_prime_field_extension は既約なら拡大体を構築。",
+    "cost": "次数 D≥2、標数 p に対して O(D³ log p) 回の基礎体演算（入力の正規化を除く）。",
+    "tags": "既約 既約多項式 Rabin 素数体 finite field irreducibility 体拡大"
+  },
+  "daily/math/PolynomialExtensionMap.hpp": {
+    "problem": "多項式商代数と生成元の像を入力し、元を別の多項式基底で表す。",
+    "how": "PolynomialExtensionMap は指定した生成元の像を検査。preimage_plan で逆像・階数・核を取得。",
+    "cost": "元と先の次数が S,T のとき、適用 O(ST) 回の基礎体演算。",
+    "tags": "体拡大 埋め込み 基底変換 商代数 準同型 逆像 核 field extension map embedding change of basis"
+  },
+  "daily/math/BinaryFieldAffinePlan.hpp": {
+    "problem": "二元拡大体上の線形化多項式を入力し、写像の像・反復・逆像を求める。",
+    "how": "BinaryFieldAffinePlan は F₂ 上のアフィン写像に変換し、反復と XOR 核の利用を可能にする。",
+    "cost": "拡大次数 B≤64。単発の像・特定の逆像の取得は O(B) ワード演算。",
+    "tags": "標数2 二元拡大体 線形化多項式 逆像 核 反復 GF(2^n) Frobenius linearized polynomial affine preimage"
   }
 }
