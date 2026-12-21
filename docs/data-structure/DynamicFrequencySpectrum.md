@@ -25,7 +25,7 @@ documentation_of: ../../daily/data-structure/DynamicFrequencySpectrum.hpp
 ## 計算量
 
 上限を $C$、現在の種類数を $D$ とする。構築 $O(C)$、領域 $O(C+D)$。
-更新は $O(1+\log(C+1)+\log(D+1))$、頻度分布・順位・H-index の照会は $O(\log(C+2))$。
+更新は $O(\log(C+D+2))$、頻度分布・順位・H-index の照会は $O(\log(C+2))$。
 変更なしや削除失敗では頻度木を更新しない。指定値の頻度は $O(\log(D+2))$、最頻値、総出現数、種類数、組数、二乗和は $O(1)$。指定頻度の列挙は $O(\log(D+2)+K)$（$K$ 個を出力）。
 値の比較・コピーを定数時間とする。
 

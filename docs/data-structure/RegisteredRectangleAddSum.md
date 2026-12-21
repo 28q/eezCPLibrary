@@ -20,5 +20,5 @@ documentation_of: ../../daily/data-structure/RegisteredRectangleAddSum.hpp
 ## 計算量
 
 入力の登録件数を $P$（重複・空領域を含む）、異なる非空長方形を $R$ 件、その四隅の異なる座標対を $K$ 個とする。
-前計算 $O(1+P\log(P+1))$、領域 $O(1+P+K\log(K+1))$。
+前計算 $O(P\log P)$、領域 $O(P+K\log(K+1))$。$P\le1$ の前計算は定数時間。
 有効な長方形への加算は登録の検索 $O(\log(R+2))$ と四隅への更新 $O(\log^2(K+2))$。照会は $O(\log^2(K+2))$、空領域の加算・長方形和は定数時間。

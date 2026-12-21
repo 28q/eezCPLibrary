@@ -20,7 +20,7 @@ documentation_of: ../../daily/graph/BatchEdgeFailureConnectivity.hpp
 ## 計算量
 
 頂点数 $N$、辺数 $M$、質問数 $Q$、除去リストの総長 $R$、各照会内の重複を除いた総長 $D$ とする。
-$Q\geq 1$ の時間は $O(N+M+Q+R+(M+Q+D\log(Q+2))\log(N+2))$、領域は $O(N+M+Q+D\log(Q+2))$。
+$Q\geq 1$ の時間は $O(N+R+(M+Q+D\log(Q+2))\log(N+2))$、領域は $O(N+M+Q+D\log(Q+2))$。
 $Q=0$ なら入力辺の検査だけを行い、時間 $O(M)$、追加領域 $O(1)$。この検査は辺がなければ定数時間。一度も消されない辺を先に併合し、残りの有効質問区間をセグメント木に載せて巻き戻し Union–Find を使う。
 
 ```cpp

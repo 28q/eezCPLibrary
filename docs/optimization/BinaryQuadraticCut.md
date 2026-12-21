@@ -23,7 +23,7 @@ documentation_of: ../../daily/optimization/BinaryQuadraticCut.hpp
   元の目的関数は悪化しません。全ビットを復元できたときは `exact_value` も返ります。
   一般の二次目的関数を厳密に最小化する機能ではありません。
 
-構築時間 O(n+m log(m+1))、証明検査 O(n+m)、領域 O(n+m)。
+辺の項が $m\ge2$ 個なら構築 $O(n+m\log m)$ 時間。$m\le1$ なら構築は頂点数に比例する。証明検査・領域は $O(n+m)$。
 最大流の計算量は呼び出し側の解法に依存します。
 
 ```cpp

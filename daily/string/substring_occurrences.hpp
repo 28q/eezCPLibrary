@@ -108,7 +108,7 @@ class SubstringOccurrences {
     }
 
 public:
-    // O(n log(n+1)) construction time/space. The text is not retained.
+    // O(n log n) construction time/space for n >= 2; constant otherwise. The text is not retained.
     explicit SubstringOccurrences(std::string_view s) {
         if (s.size() >= std::size_t(std::numeric_limits<int>::max()))
             throw std::length_error("text too long");
@@ -144,7 +144,7 @@ public:
         }
     }
 
-    // Count overlapping occurrences of S[a:b] fully inside S[l:r]. O(log(n+1)).
+    // Count overlapping occurrences of S[a:b] fully inside S[l:r]. O(log n) for n >= 2; constant otherwise.
     int count(int a, int b, int l, int r) const {
         check(a, b, l, r);
         const int len = b - a;
@@ -154,7 +154,7 @@ public:
     }
 
     // Return the k-th starting position in increasing order (zero-indexed).
-    // Out-of-range k returns nullopt. O(log(n+1)).
+    // Out-of-range k returns nullopt. O(log n) for n >= 2; constant otherwise.
     std::optional<int> kth(int a, int b, int l, int r, int k) const {
         check(a, b, l, r);
         const int len = b - a;

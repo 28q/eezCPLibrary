@@ -24,6 +24,6 @@ documentation_of: ../../daily/data-structure/RangeOccurrenceIndex.hpp
 ## 計算量
 
 $N$ 要素、$D$ 個の異なる値、照会値の全体出現数 $F$ に対して
-構築 $O(N\log N)$、領域 $O(N)$、各照会 $O(1+\log(D+1)+\log(F+1))$。$N\le1$ の構築は定数時間。空区間でも値の検索は行う。
+構築 $O(N\log N)$、領域 $O(N)$、各照会 $O(\log(D+F+2))$。$N\le1$ の構築は定数時間。空区間でも値の検索は行う。
 ビューを作った後の添字アクセスは $O(1)$、$K$ 要素の列挙は $O(K)$。
 値の比較・コピーは定数時間とする。

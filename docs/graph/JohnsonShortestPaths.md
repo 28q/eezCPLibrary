@@ -19,7 +19,7 @@ documentation_of: ../../daily/graph/JohnsonShortestPaths.hpp
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$。前処理は Bellman–Ford 法で $O(NM+N+M)$。負辺がない場合は $O(N+M)$。
+頂点数 $N$、辺数 $M$。前処理は Bellman–Ford 法で $O(NM+N)$。負辺がない場合は $O(N+M)$。
 始点ごとに Dijkstra 法を実行し、時間 $O(N+M\log M)$（$M\le1$ では $O(N)$）。
 構築済みグラフと一行分の作業領域は $O(N+M)$。
 行は保存せず必要なものだけ計算する。経路復元は辺数に比例する。

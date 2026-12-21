@@ -16,6 +16,6 @@ documentation_of: ../../daily/optimization/WeightedMatroidGreedy.hpp
 ## 制約（適用条件）
 
 - 独立集合族にはマトロイドの交換公理が必要。任意の独立制約で最適とは限らない。重みの総和はこの API では計算しない。
-- 要素数 $N$ で、オラクル以外の時間 $O(N\log(N+1))$、空間 $O(N)$、オラクル呼び出しは最大 $N$ 回。
+- 要素数 $N$ で、オラクル以外の時間 $O(N\log N)$（$N\ge2$、$N\le1$ は定数時間）、空間 $O(N)$、オラクル呼び出しは最大 $N$ 回。
 
 検索例：負辺も含む最大重み全域森、重み付き基底、weighted matroid greedy with rank target.

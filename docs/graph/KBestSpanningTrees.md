@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/KBestSpanningTrees.hpp
 
 ## 計算量
 
-時間 $O(M\log(M+2)+KN(M\alpha(N)+N+K+\log(KN+2)))$、領域 $O(M+KN(N+K))$。
+時間 $O(M\log(M+2)+KN(M\alpha(N)+N+K))$、領域 $O(M+KN(N+K))$。
 頂点数を $N$、辺数を $M$ とします。$K=0$ の場合は、端点の検査だけを $O(M)$ 時間・$O(1)$ 追加領域で行います。この検査は辺がなければ定数時間。C++20、AVX2 不要です。
 
 ```cpp
