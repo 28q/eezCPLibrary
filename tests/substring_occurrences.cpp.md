@@ -60,8 +60,8 @@ data:
     \ int> interval(int a, int need) const {\n        const int p = rank_[a];\n  \
     \      const int x = boundary(1, 0, base_, 1, p + 1, need, true);\n        const\
     \ int y = boundary(1, 0, base_, p + 1, n_, need, false);\n        return {std::max(0,\
-    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log(n+1)) construction\
-    \ time/space. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
+    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log n) construction time/space\
+    \ for n >= 2; constant otherwise. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
     \ s) {\n        if (s.size() >= std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"text too long\");\n        n_ = static_cast<int>(s.size());\n\
     \        bits_ = std::bit_width(static_cast<unsigned>(n_ ? n_ - 1 : 0));\n   \
@@ -81,19 +81,20 @@ data:
     \                const int to = z[i] != z[i+1] ? z[i] : z.back() + (i - z[i]);\n\
     \                temp[to] = sa[i];\n            }\n            sa.swap(temp);\n\
     \        }\n    }\n\n    // Count overlapping occurrences of S[a:b] fully inside\
-    \ S[l:r]. O(log(n+1)).\n    int count(int a, int b, int l, int r) const {\n  \
-    \      check(a, b, l, r);\n        const int len = b - a;\n        if (r - l <\
-    \ len) return 0;\n        auto [i, j] = interval(a, len);\n        return less(i,\
-    \ j, r - len + 1) - less(i, j, l);\n    }\n\n    // Return the k-th starting position\
-    \ in increasing order (zero-indexed).\n    // Out-of-range k returns nullopt.\
-    \ O(log(n+1)).\n    std::optional<int> kth(int a, int b, int l, int r, int k)\
-    \ const {\n        check(a, b, l, r);\n        const int len = b - a;\n      \
-    \  if (k < 0 || r - l < len) return std::nullopt;\n        auto [i, j] = interval(a,\
-    \ len);\n        const int skip = less(i, j, l);\n        if (k >= j - i - skip)\
-    \ return std::nullopt;\n        const int pos = select(i, j, k + skip);\n    \
-    \    if (pos > r - len) return std::nullopt;\n        return pos;\n    }\n};\n\
-    } // namespace eez::daily\n#line 2 \"tests/substring_occurrences.cpp\"\n#include\
-    \ <cassert>\n#include <random>\n#include <string>\n\nusing eez::daily::SubstringOccurrences;\n\
+    \ S[l:r]. O(log n) for n >= 2; constant otherwise.\n    int count(int a, int b,\
+    \ int l, int r) const {\n        check(a, b, l, r);\n        const int len = b\
+    \ - a;\n        if (r - l < len) return 0;\n        auto [i, j] = interval(a,\
+    \ len);\n        return less(i, j, r - len + 1) - less(i, j, l);\n    }\n\n  \
+    \  // Return the k-th starting position in increasing order (zero-indexed).\n\
+    \    // Out-of-range k returns nullopt. O(log n) for n >= 2; constant otherwise.\n\
+    \    std::optional<int> kth(int a, int b, int l, int r, int k) const {\n     \
+    \   check(a, b, l, r);\n        const int len = b - a;\n        if (k < 0 || r\
+    \ - l < len) return std::nullopt;\n        auto [i, j] = interval(a, len);\n \
+    \       const int skip = less(i, j, l);\n        if (k >= j - i - skip) return\
+    \ std::nullopt;\n        const int pos = select(i, j, k + skip);\n        if (pos\
+    \ > r - len) return std::nullopt;\n        return pos;\n    }\n};\n} // namespace\
+    \ eez::daily\n#line 2 \"tests/substring_occurrences.cpp\"\n#include <cassert>\n\
+    #include <random>\n#include <string>\n\nusing eez::daily::SubstringOccurrences;\n\
     \nvoid check(std::string_view s) {\n    const SubstringOccurrences index(s);\n\
     \    const int n = s.size();\n    for (int a = 0; a < n; ++a) for (int b = a +\
     \ 1; b <= n; ++b)\n        for (int l = 0; l <= n; ++l) for (int r = l; r <= n;\
@@ -153,7 +154,7 @@ data:
   isVerificationFile: false
   path: tests/substring_occurrences.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 18:42:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/substring_occurrences.cpp

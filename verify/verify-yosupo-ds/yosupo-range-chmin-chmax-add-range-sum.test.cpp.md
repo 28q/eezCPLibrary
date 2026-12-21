@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/data-structure/TravelBeats.hpp
     title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\
       \u91CF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum
@@ -123,7 +123,7 @@ data:
   path: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
 layout: document

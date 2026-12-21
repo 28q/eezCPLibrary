@@ -6,12 +6,12 @@ data:
     path: tests/inversion_table.cpp
     title: tests/inversion_table.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/data-structure/InversionTable.hpp.html
@@ -161,7 +161,7 @@ data:
   requiredBy:
   - tests/inversion_table.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
 documentation_of: fast/data-structure/InversionTable.hpp
@@ -179,7 +179,7 @@ title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u548C
 - 負座標、区間条件違反は `std::out_of_range`。配列長の不一致や非正のブロック幅は `std::invalid_argument`。 $n>\texttt{INT_MAX}/2$ またはセル予算超過は `std::length_error`。
 - `F` は 0 で構築・コピーでき、正確な加算・減算・乗算を備える環。加法は可換、積は非可換でもよい。比較・除算は不要。機械整数を使う場合は途中の表や包除も含めて収まる型を選ぶ。
 
-ブロック幅を $B$、個数を $m=\lceil n/B\rceil$ とする。前処理 $O(n\log n+nm)$、各クエリ $O(1+\min(B,n))$、領域 $O(nm)$。予算が制限するのは `F` の表セルちょうど $(n+1)(m+1)$ 個（空でも 1 個）。ブロック幅 512、10 万要素で表だけで 19,700,197 セル、64 ビットなら約 150 MiB。ソート、重み、配列ヘッダ、環要素が所有する領域などは別。
+ブロック幅を $B$、個数を $m=\lceil n/B\rceil$ とする。前処理 $O(n\log n+nm)$、各クエリ $O(\min(B,n))$、領域 $O(nm)$。予算が制限するのは `F` の表セルちょうど $(n+1)(m+1)$ 個（空でも 1 個）。ブロック幅 512、10 万要素で表だけで 19,700,197 セル、64 ビットなら約 150 MiB。ソート、重み、配列ヘッダ、環要素が所有する領域などは別。 空列の照会は定数時間。
 
 ```cpp
 #include "fast/data-structure/InversionTable.hpp"

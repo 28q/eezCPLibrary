@@ -9,12 +9,12 @@ data:
     path: tests/int32_min_tree.cpp
     title: tests/int32_min_tree.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
     title: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/data-structure/Int32MinTree.hpp.html
@@ -141,7 +141,7 @@ data:
   - benchmarks/point_segment_trees.cpp
   - tests/int32_min_tree.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
 documentation_of: fast/data-structure/Int32MinTree.hpp
@@ -184,7 +184,7 @@ int main(){
 端数の最小をベクトルのまま集約し、最後に水平最小を取る。
 点代入でグループの最小が変わらなければそこで伝播が止まる。
 閾値探索は最初に条件を満たすグループを見つけ、比較マスクから該当レーンを選ぶ。
-構築・領域 $O(N)$、点代入・区間最小・閾値探索は最悪 $O(\log_8(N+1))$、点取得・全最小は $O(1)$。
+構築・領域 $O(N)$、点代入・区間最小・閾値探索は最悪 $O(\log_8 N)$、点取得・全最小は $O(1)$。 $N\le1$ の構築・操作は定数時間。
 格納領域は $N>0$ で、$N_j=\lceil N/8^j\rceil$ が $1$ になる段までの $32\sum_{j\ge 1} N_j$ バイト
 （$N=1$ でも $j=1$ の32バイトを格納。管理情報と構築中の入力を除く）。
 

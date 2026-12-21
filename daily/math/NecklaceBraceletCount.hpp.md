@@ -90,7 +90,7 @@ $n$ は `uint64_t`。$n=0$ の結果はいずれも1で、`divide` は呼ばな�
 
 ## 計算量
 
-時間 \(O(\sqrt{n}+\tau(n)\log(n+1))\)、領域 \(O(\tau(n))\)
+$n\ge2$ で時間 $O(\sqrt n+\tau(n)\log n)$、領域 $O(\tau(n))$。$n=1$ は定数。
 
 ## 使用例
 

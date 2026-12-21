@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -14,12 +14,12 @@ data:
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeInversions.hpp.html
@@ -155,7 +155,7 @@ data:
   requiredBy:
   - tests/daily_partition_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 documentation_of: daily/algorithm/OfflineRangeInversions.hpp

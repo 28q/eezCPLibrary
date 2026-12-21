@@ -10,7 +10,7 @@ data:
     path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
     title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
       \u5206\u5E03"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
@@ -40,12 +40,12 @@ data:
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html
@@ -107,7 +107,7 @@ data:
   - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_partition_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 documentation_of: daily/algorithm/MoOrder.hpp

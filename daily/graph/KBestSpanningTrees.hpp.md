@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -191,7 +191,7 @@ title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanning
 
 ## 計算量
 
-時間 $O(M\log(M+2)+KN(M\alpha(N)+N+K+\log(KN+2)))$、領域 $O(M+KN(N+K))$。
+時間 $O(M\log(M+2)+KN(M\alpha(N)+N+K))$、領域 $O(M+KN(N+K))$。
 頂点数を $N$、辺数を $M$ とします。$K=0$ の場合は、端点の検査だけを $O(M)$ 時間・$O(1)$ 追加領域で行います。この検査は辺がなければ定数時間。C++20、AVX2 不要です。
 
 ```cpp

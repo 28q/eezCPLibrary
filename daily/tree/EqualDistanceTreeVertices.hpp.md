@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -368,7 +368,9 @@ title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042
 ## 計算量
 
 元の頂点数を $N$、0 長辺縮約後の頂点数を $C$ とする。非空木で構築 $O(N\alpha(N))$、領域 $O(N)$。
-照会 $O(\log^2(C+1))$、重み更新 $O(\log(C+1))$。同じ縮約頂点への照会は $O(1)$。空木には有効な頂点照会・更新はない。
+照会 $O(\log^2 C)$、重み更新 $O(\log C)$。同じ縮約頂点への照会は $O(1)$。空木には有効な頂点照会・更新はない。
+
+縮約頂点数 $C=1$ の照会・重み更新は定数時間。
 
 長さ 0 の辺を縮約する。二頂点間のパスの中点が頂点なら、そこから双方へ向かう二方向の成分を除く。中点が正長の辺の内部なら該当する頂点はない。
 

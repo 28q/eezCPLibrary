@@ -6,18 +6,18 @@ data:
     path: tests/newton_basis_plan.cpp
     title: tests/newton_basis_plan.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
     title: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
     title: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
     title: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html
@@ -123,7 +123,7 @@ data:
   requiredBy:
   - tests/newton_basis_plan.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/newton_stirling_second.test.cpp
   - verify/verify-yosupo-fps/newton_basis_plan.test.cpp
@@ -152,8 +152,7 @@ title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\u4E
 
 積木の左半分のモニック多項式で商と余りに分けて変換します。
 逆方向では左半分の積と右側の係数多項式を掛け、左側を足します。
-準線形な多項式積 M(N) を使うと構築・各変換は O(M(N) log(N+1))。
-計画が保持する積木は O(N log(N+1)) 係数です。
+節点数 $N\ge2$ とし、多項式積の時間を $M(N)$ とする。準線形な積では構築・各変換は $O(M(N)\log N)$ 時間、積木の保存は $O(N\log N)$ 係数。$N\le1$ はいずれも定数。
 
 節点 0,1,2,… を選ぶと下降階乗基底になり、第1種・第2種 Stirling 数は
 それぞれ逆方向・順方向の特殊例です。

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/data-structure/RangeLinearMin.hpp
     title: "\u4E00\u6B21\u5F0F\u306E\u533A\u9593\u52A0\u7B97\u3068\u50BE\u304D\u4ED8\
       \u304D\u6700\u5C0F\u5024"

@@ -75,7 +75,7 @@ data:
       path: daily/algorithm/MinimumMonotoneChainCover.hpp
       title: "\u5217\u3092\u6700\u5C11\u672C\u6570\u306E\u5358\u8ABF\u90E8\u5206\u5217\
         \u306B\u5206\u5272"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/MoOrder.hpp
       title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\
         \u8FFD\u52A0\u30FB\u524A\u9664\uFF09"
@@ -114,7 +114,7 @@ data:
       path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
       title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
         \u5206\u5E03"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/OfflineRangeInversions.hpp
       title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
     - icon: ':warning:'
@@ -141,7 +141,7 @@ data:
       path: daily/algorithm/ParallelBinarySearch.hpp
       title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
         \u306B\u306A\u308B\u6642\u523B"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
@@ -379,7 +379,7 @@ data:
       path: daily/data-structure/EliasFano.hpp
       title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
         \u5727\u7E2E\u3068\u63A2\u7D22"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/FenwickTree.hpp
       title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
         \u9593\u548C\uFF09"
@@ -555,7 +555,7 @@ data:
       path: daily/data-structure/PersistentUnionFind.hpp
       title: "\u5B8C\u5168\u6C38\u7D9A Union-Find\uFF08\u5206\u5C90\u3067\u304D\u308B\
         \u9023\u7D50\u6027\uFF09"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/PersistentXorTrie.hpp
       title: "\u5168\u8981\u7D20 XOR \u3068\u9806\u4F4D\u691C\u7D22\u304C\u3067\u304D\
         \u308B\u5B8C\u5168\u6C38\u7D9A\u30C8\u30E9\u30A4"
@@ -641,10 +641,10 @@ data:
       path: daily/data-structure/RollbackLazySegmentTree.hpp
       title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u7BC4\u56F2\u66F4\
         \u65B0\u3092\u5DFB\u304D\u623B\u3059"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/RollbackLiChao.hpp
       title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D Li Chao \u6728 (RollbackLiChao)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/RollbackPotentialDSU.hpp
       title: "\u975E\u53EF\u63DB\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u5236\u7D04\u306E\
         \u30ED\u30FC\u30EB\u30D0\u30C3\u30AF Union-Find (RollbackPotentialDSU)"
@@ -659,7 +659,7 @@ data:
       path: daily/data-structure/SegmentTreeBeats.hpp
       title: "\u533A\u9593 min\u30FBmax\u30FB\u52A0\u7B97\u66F4\u65B0\u3068\u533A\u9593\
         \u96C6\u7D04"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/SeparableRectangleSum.hpp
       title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
         \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
@@ -708,7 +708,7 @@ data:
     - icon: ':warning:'
       path: daily/data-structure/StaticRangeXorBasis.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\u5E95"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/data-structure/UnionFind.hpp
       title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
         \u6210\u5206\u4E00\u89A7\uFF09"
@@ -724,7 +724,7 @@ data:
       path: daily/data-structure/WaveletRangeSum.hpp
       title: "\u30AD\u30FC\u3068\u91CD\u307F\u3092\u5206\u96E2\u3057\u305F Wavelet\
         \ Matrix \u533A\u9593\u548C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/range_parallel_union.hpp
       title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
   - name: daily/dp
@@ -931,7 +931,7 @@ data:
       path: daily/fps/GeometricPolynomial.hpp
       title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
         \u9805\u5F0F\u88DC\u9593"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/HermitePointTree.hpp
       title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':warning:'
@@ -964,7 +964,7 @@ data:
       title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
         \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
         \u51AA"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/NewtonBasisPlan.hpp
       title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\
         \u4E92\u5909\u63DB"
@@ -3303,11 +3303,11 @@ data:
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/Int32MinTree.hpp
       title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\
         \u533A\u9593\u6700\u5C0F\u306EAVX2\u6728"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/InversionTable.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u548C"
     - icon: ':heavy_check_mark:'
@@ -3326,19 +3326,19 @@ data:
       path: fast/data-structure/OnlineRectangle.hpp
       title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
         \u96C6\u7D04"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/PowerRope.hpp
       title: "\u5727\u7E2E\u30FB\u7E70\u308A\u8FD4\u3057\u53EF\u80FD\u306A\u6C38\u7D9A\
         \u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/RangeLinearMin.hpp
       title: "\u4E00\u6B21\u5F0F\u306E\u533A\u9593\u52A0\u7B97\u3068\u50BE\u304D\u4ED8\
         \u304D\u6700\u5C0F\u5024"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/RangeStableSort.hpp
       title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
         \u304D\u96C6\u7D04"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/data-structure/TravelBeats.hpp
       title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\
         \u91CF"
@@ -3382,11 +3382,11 @@ data:
       path: fast/dp/LaminarDAG.hpp
       title: "\u30E9\u30DF\u30CA\u30FC\u533A\u9593\u306E\u52D5\u7684 DAG \u6700\u77ED\
         \u30FB\u6700\u9577\u8DEF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/dp/RangeLIS.hpp
       title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
         \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/dp/SubunitMongeProduct.hpp
       title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
         \ min-plus \u7A4D"
@@ -3407,7 +3407,7 @@ data:
     - icon: ':x:'
       path: fast/fps/BoxSeries.hpp
       title: "\u7BB1\u578B\u6253\u3061\u5207\u308A\u591A\u5909\u6570\u7D1A\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/CompositionPlan.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\
         \u30FB\u9006\u7D1A\u6570"
@@ -3429,7 +3429,7 @@ data:
       path: fast/fps/PrimePolynomial.hpp
       title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04\
         \u6027"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/RecurrenceWindow.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"
     - icon: ':x:'
@@ -5632,75 +5632,75 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
       title: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
       title: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
       title: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
       title: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
       title: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
       title: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
       title: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
       title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
   - name: verify/verify-yosupo-fps
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
       title: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
       title: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
       title: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
       title: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
       title: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
       title: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
       title: verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
       title: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
     - icon: ':x:'

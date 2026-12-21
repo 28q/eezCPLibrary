@@ -161,4 +161,4 @@ title: "\u6700\u5927\u91CD\u307F\u306E\u5358\u8ABF\u90E8\u5206\u5217"
 
 - 比較器は狭義弱順序。キーは `span<const T>`、重みは同じ長さの `span<const long long>`。長さ不一致は `std::invalid_argument`。
   最大得点が `long long` で表せなければ `std::overflow_error`。個数型の加算は必要範囲を正しく扱えるものを渡す（例：剰余型）。
-- $N$ を列長として、時間 $O(N\log(N+1))$、空間 $O(N)$。
+- $N$ を列長として、時間 $O(N\log N)$、空間 $O(N)$。 $N\le1$ の場合は定数時間。

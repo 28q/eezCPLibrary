@@ -6,12 +6,12 @@ data:
     path: tests/range_parallel_union.cpp
     title: tests/range_parallel_union.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/range_parallel_union.hpp.html
@@ -89,7 +89,7 @@ data:
   requiredBy:
   - tests/range_parallel_union.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
 documentation_of: daily/data-structure/range_parallel_union.hpp

@@ -140,7 +140,9 @@ title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
 
 ## 計算量
 
-構築時間と最大領域 $O(N\log(N+2))$、更新 $O(\log^2(N+2))$、照会 $O(\log(N+2))$。状態が変わらない `set_active` と `active` は $O(1)$。重心分解の祖先ごとに、有効頂点への距離の最小値を保つ。
+構築時間と最大領域 $O(N\log N)$、更新 $O(\log^2 N)$、照会 $O(\log N)$。状態が変わらない `set_active` と `active` は $O(1)$。重心分解の祖先ごとに、有効頂点への距離の最小値を保つ。
+
+頂点数 $1$ 以下では、構築と有効な各操作の時間・領域は定数。
 
 ```cpp
 #include "daily/tree/NearestActiveTreeVertex.hpp"

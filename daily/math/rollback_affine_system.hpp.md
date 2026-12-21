@@ -34,10 +34,10 @@ data:
     \ continue;\n            if (!pivot_[i].empty()) {\n                eliminate(a,\
     \ rhs, i);\n                continue;\n            }\n            const F inv\
     \ = a[i].inv();\n            for (int j = 0; j < i; ++j) a[j] *= inv;\n      \
-    \      rhs *= inv;\n            // Allocate a short row so stored pivot i occupies\
-    \ O(i+1).\n            std::vector<F> row(a.begin(), a.begin() + i);\n       \
-    \     row.push_back(std::move(rhs));\n            history_.push_back(i);\n   \
-    \         pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
+    \      rhs *= inv;\n            // Store the i coefficients below the implicit\
+    \ unit pivot, plus the right-hand side.\n            std::vector<F> row(a.begin(),\
+    \ a.begin() + i);\n            row.push_back(std::move(rhs));\n            history_.push_back(i);\n\
+    \            pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
     \        }\n        bool bad = !(rhs == F(0));\n        history_.push_back(bad\
     \ ? conflict : dependent);\n        conflicts_ += bad;\n    }\n\n    // Use a\
     \ checkpoint on the current history, not from a discarded branch.\n    Size snapshot()\
@@ -85,10 +85,10 @@ data:
     \ continue;\n            if (!pivot_[i].empty()) {\n                eliminate(a,\
     \ rhs, i);\n                continue;\n            }\n            const F inv\
     \ = a[i].inv();\n            for (int j = 0; j < i; ++j) a[j] *= inv;\n      \
-    \      rhs *= inv;\n            // Allocate a short row so stored pivot i occupies\
-    \ O(i+1).\n            std::vector<F> row(a.begin(), a.begin() + i);\n       \
-    \     row.push_back(std::move(rhs));\n            history_.push_back(i);\n   \
-    \         pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
+    \      rhs *= inv;\n            // Store the i coefficients below the implicit\
+    \ unit pivot, plus the right-hand side.\n            std::vector<F> row(a.begin(),\
+    \ a.begin() + i);\n            row.push_back(std::move(rhs));\n            history_.push_back(i);\n\
+    \            pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
     \        }\n        bool bad = !(rhs == F(0));\n        history_.push_back(bad\
     \ ? conflict : dependent);\n        conflicts_ += bad;\n    }\n\n    // Use a\
     \ checkpoint on the current history, not from a discarded branch.\n    Size snapshot()\
@@ -119,7 +119,7 @@ data:
   path: daily/math/rollback_affine_system.hpp
   requiredBy:
   - tests/rollback_affine_system.cpp
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 18:42:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/rollback_affine_system.hpp

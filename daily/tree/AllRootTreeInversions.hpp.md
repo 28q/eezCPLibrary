@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -229,7 +229,9 @@ title: "\u5168\u3066\u306E\u6839\u3067\u306E\u6728\u306E\u8EE2\u5012\u6570 (AllR
 
 ## 計算量
 
-時間 $O(N\log(N+2))$、領域 $O(N)$。
+時間 $O(N\log N)$、領域 $O(N)$。
+
+入力サイズが $1$ 以下なら定数時間・領域。
 $N$ は頂点数。値の比較は定数時間とします。 C++20、AVX2 不要です。
 
 部分木を DFS 順の区間とし、値順に頂点を追加して必要な個数を Fenwick 木で求める。根を隣接頂点に移すと、消える組の祖先は元の根、増える組の祖先は新しい根に限られる。

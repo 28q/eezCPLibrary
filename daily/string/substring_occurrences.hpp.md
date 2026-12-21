@@ -62,8 +62,8 @@ data:
     \ int> interval(int a, int need) const {\n        const int p = rank_[a];\n  \
     \      const int x = boundary(1, 0, base_, 1, p + 1, need, true);\n        const\
     \ int y = boundary(1, 0, base_, p + 1, n_, need, false);\n        return {std::max(0,\
-    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log(n+1)) construction\
-    \ time/space. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
+    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log n) construction time/space\
+    \ for n >= 2; constant otherwise. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
     \ s) {\n        if (s.size() >= std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"text too long\");\n        n_ = static_cast<int>(s.size());\n\
     \        bits_ = std::bit_width(static_cast<unsigned>(n_ ? n_ - 1 : 0));\n   \
@@ -83,18 +83,19 @@ data:
     \                const int to = z[i] != z[i+1] ? z[i] : z.back() + (i - z[i]);\n\
     \                temp[to] = sa[i];\n            }\n            sa.swap(temp);\n\
     \        }\n    }\n\n    // Count overlapping occurrences of S[a:b] fully inside\
-    \ S[l:r]. O(log(n+1)).\n    int count(int a, int b, int l, int r) const {\n  \
-    \      check(a, b, l, r);\n        const int len = b - a;\n        if (r - l <\
-    \ len) return 0;\n        auto [i, j] = interval(a, len);\n        return less(i,\
-    \ j, r - len + 1) - less(i, j, l);\n    }\n\n    // Return the k-th starting position\
-    \ in increasing order (zero-indexed).\n    // Out-of-range k returns nullopt.\
-    \ O(log(n+1)).\n    std::optional<int> kth(int a, int b, int l, int r, int k)\
-    \ const {\n        check(a, b, l, r);\n        const int len = b - a;\n      \
-    \  if (k < 0 || r - l < len) return std::nullopt;\n        auto [i, j] = interval(a,\
-    \ len);\n        const int skip = less(i, j, l);\n        if (k >= j - i - skip)\
-    \ return std::nullopt;\n        const int pos = select(i, j, k + skip);\n    \
-    \    if (pos > r - len) return std::nullopt;\n        return pos;\n    }\n};\n\
-    } // namespace eez::daily\n"
+    \ S[l:r]. O(log n) for n >= 2; constant otherwise.\n    int count(int a, int b,\
+    \ int l, int r) const {\n        check(a, b, l, r);\n        const int len = b\
+    \ - a;\n        if (r - l < len) return 0;\n        auto [i, j] = interval(a,\
+    \ len);\n        return less(i, j, r - len + 1) - less(i, j, l);\n    }\n\n  \
+    \  // Return the k-th starting position in increasing order (zero-indexed).\n\
+    \    // Out-of-range k returns nullopt. O(log n) for n >= 2; constant otherwise.\n\
+    \    std::optional<int> kth(int a, int b, int l, int r, int k) const {\n     \
+    \   check(a, b, l, r);\n        const int len = b - a;\n        if (k < 0 || r\
+    \ - l < len) return std::nullopt;\n        auto [i, j] = interval(a, len);\n \
+    \       const int skip = less(i, j, l);\n        if (k >= j - i - skip) return\
+    \ std::nullopt;\n        const int pos = select(i, j, k + skip);\n        if (pos\
+    \ > r - len) return std::nullopt;\n        return pos;\n    }\n};\n} // namespace\
+    \ eez::daily\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/substring_occurrences.hpp\n\
     // https://28q.github.io/eezCPLibrary/daily/string/substring_occurrences.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <limits>\n\
@@ -145,8 +146,8 @@ data:
     \ int> interval(int a, int need) const {\n        const int p = rank_[a];\n  \
     \      const int x = boundary(1, 0, base_, 1, p + 1, need, true);\n        const\
     \ int y = boundary(1, 0, base_, p + 1, n_, need, false);\n        return {std::max(0,\
-    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log(n+1)) construction\
-    \ time/space. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
+    \ x), y == -1 ? n_ : y};\n    }\n\npublic:\n    // O(n log n) construction time/space\
+    \ for n >= 2; constant otherwise. The text is not retained.\n    explicit SubstringOccurrences(std::string_view\
     \ s) {\n        if (s.size() >= std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"text too long\");\n        n_ = static_cast<int>(s.size());\n\
     \        bits_ = std::bit_width(static_cast<unsigned>(n_ ? n_ - 1 : 0));\n   \
@@ -166,24 +167,25 @@ data:
     \                const int to = z[i] != z[i+1] ? z[i] : z.back() + (i - z[i]);\n\
     \                temp[to] = sa[i];\n            }\n            sa.swap(temp);\n\
     \        }\n    }\n\n    // Count overlapping occurrences of S[a:b] fully inside\
-    \ S[l:r]. O(log(n+1)).\n    int count(int a, int b, int l, int r) const {\n  \
-    \      check(a, b, l, r);\n        const int len = b - a;\n        if (r - l <\
-    \ len) return 0;\n        auto [i, j] = interval(a, len);\n        return less(i,\
-    \ j, r - len + 1) - less(i, j, l);\n    }\n\n    // Return the k-th starting position\
-    \ in increasing order (zero-indexed).\n    // Out-of-range k returns nullopt.\
-    \ O(log(n+1)).\n    std::optional<int> kth(int a, int b, int l, int r, int k)\
-    \ const {\n        check(a, b, l, r);\n        const int len = b - a;\n      \
-    \  if (k < 0 || r - l < len) return std::nullopt;\n        auto [i, j] = interval(a,\
-    \ len);\n        const int skip = less(i, j, l);\n        if (k >= j - i - skip)\
-    \ return std::nullopt;\n        const int pos = select(i, j, k + skip);\n    \
-    \    if (pos > r - len) return std::nullopt;\n        return pos;\n    }\n};\n\
-    } // namespace eez::daily\n"
+    \ S[l:r]. O(log n) for n >= 2; constant otherwise.\n    int count(int a, int b,\
+    \ int l, int r) const {\n        check(a, b, l, r);\n        const int len = b\
+    \ - a;\n        if (r - l < len) return 0;\n        auto [i, j] = interval(a,\
+    \ len);\n        return less(i, j, r - len + 1) - less(i, j, l);\n    }\n\n  \
+    \  // Return the k-th starting position in increasing order (zero-indexed).\n\
+    \    // Out-of-range k returns nullopt. O(log n) for n >= 2; constant otherwise.\n\
+    \    std::optional<int> kth(int a, int b, int l, int r, int k) const {\n     \
+    \   check(a, b, l, r);\n        const int len = b - a;\n        if (k < 0 || r\
+    \ - l < len) return std::nullopt;\n        auto [i, j] = interval(a, len);\n \
+    \       const int skip = less(i, j, l);\n        if (k >= j - i - skip) return\
+    \ std::nullopt;\n        const int pos = select(i, j, k + skip);\n        if (pos\
+    \ > r - len) return std::nullopt;\n        return pos;\n    }\n};\n} // namespace\
+    \ eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/string/substring_occurrences.hpp
   requiredBy:
   - tests/substring_occurrences.cpp
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 18:42:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/substring_occurrences.hpp
@@ -226,5 +228,5 @@ auto z = q.count(0, 3, 1, 4);       // 0
 窓に収まる範囲に絞って wavelet matrix で数える・選ぶ。
 
 長さを $n$ として前処理の時間・空間は $O(n\log n)$、
-各クエリは $O(\log n)$。各ビット段で `int` の累積個数を
+各クエリは $O(\log n)$（$n\ge2$）。$n\le1$ では前処理・照会は定数時間。各ビット段で `int` の累積個数を
 保存するので、大きな入力ではメモリ制限に注意。

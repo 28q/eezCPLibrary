@@ -6,12 +6,12 @@ data:
     path: tests/rollback_potential_dsu.cpp
     title: tests/rollback_potential_dsu.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackPotentialDSU.hpp.html
@@ -107,7 +107,7 @@ data:
   requiredBy:
   - tests/rollback_potential_dsu.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
 documentation_of: daily/data-structure/RollbackPotentialDSU.hpp
@@ -165,7 +165,7 @@ u 側の根を v 側の根の下につなぐ辺の値は `V * x * inverse(U)` �
 経路圧縮はせず、サイズで併合します。制約追加・相対値取得・連結判定・
 成分の矛盾判定は、有効な頂点に対し $O(\log(N+2))$ 回以下の群演算。履歴配列の拡張を含む制約追加の時間は償却上界。
 全体の矛盾判定とスナップショットは O(1)、ロールバックは
-戻す変更が $K$ 件なら $O(K+1)$（値の代入を定数時間とする）。真の併合は最大 n−1 回で、
+戻す変更が $K$ 件なら $O(K)$（値の代入は定数時間と仮定）。取り消しなしは定数時間。真の併合は最大 n−1 回で、
 矛盾の記録は新たに矛盾成分に入る頂点へ割り当てられるため、
 現在の履歴も含め、領域は O(n) です。
 `OfflineLifetimes` と組み合わせると、追加・削除を含む制約の

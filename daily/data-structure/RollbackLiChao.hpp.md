@@ -6,12 +6,12 @@ data:
     path: tests/rollback_li_chao.cpp
     title: tests/rollback_li_chao.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
     title: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html
@@ -119,7 +119,7 @@ data:
   requiredBy:
   - tests/rollback_li_chao.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
 documentation_of: daily/data-structure/RollbackLiChao.hpp
@@ -168,9 +168,9 @@ int main() {
 数値が同じでも、破棄された分岐や `commit` 前のトークンは再利用しないでください。
 `value` は符号付き 128 bit で、全 64 bit 範囲の座標・係数を正確に比較します。
 
-重複込みの入力座標数を $M$、登録された異なる座標数を $N$ とする。構築は $O(1+M\log(M+1))$。
+重複込みの入力座標数を $M$、登録された異なる座標数を $N$ とする。構築は $O(M\log M)$。$M\le1$ の構築は定数時間。
 一点照会は最悪 $O(\log(N+2))$。履歴記録の配列拡張を含め、全体追加は償却 $O(\log(N+2))$、区間追加は償却 $O(\log^2(N+2))$。
-空の登録集合に直線を追加しても何も起きず、有効な問い合わせ座標はない。履歴を $K$ 件取り消す巻き戻しは $O(K+1)$。
+空の登録集合に直線を追加しても何も起きず、有効な問い合わせ座標はない。履歴を $K$ 件取り消す巻き戻しは $O(K)$。その件数が $0$ の場合は定数時間。
 木は $O(N)$ 領域を使い、これに上書き履歴の確保済み容量が加わる。
 `commit` 後も履歴の確保済み容量は再利用します。
 GCC / Clang の 128 bit 整数を使いますが、SIMD は不要です。

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -226,4 +226,4 @@ int main() {
 
 ## 計算量
 
-長さ $N$ に対して、構築時間 $O(N\log(N+1))$、構築後の空間 $O(N)$、照会 $O(1)$。空列の構築は定数時間・空間。
+長さ $N$ に対して、構築時間 $O(N\log N)$、構築後の空間 $O(N)$、照会 $O(1)$。$N\le1$ の構築は定数時間・領域。

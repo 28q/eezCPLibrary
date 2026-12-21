@@ -6,12 +6,12 @@ data:
     path: tests/range_stable_sort.cpp
     title: tests/range_stable_sort.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
     title: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/data-structure/RangeStableSort.hpp.html
@@ -307,7 +307,7 @@ data:
   requiredBy:
   - tests/range_stable_sort.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
 documentation_of: fast/data-structure/RangeStableSort.hpp

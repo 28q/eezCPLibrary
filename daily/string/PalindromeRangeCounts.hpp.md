@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -204,6 +204,6 @@ int main() {
 
 ## 計算量
 
-列長を $N$、照会数を $Q$ として、時間 $O(1+(N+Q)\log(N+2))$、追加領域 $O(N+Q)$。等値比較は定数時間とする。クエリが空でも長さ $N$ の列に対する走査は行う。
+列長を $N$、照会数を $Q$ として、時間 $O((N+Q)\log(N+2))$、追加領域 $O(N+Q)$。等値比較は定数時間とする。クエリが空でも長さ $N$ の列に対する走査は行う。$N=Q=0$ なら定数時間・領域。
 
 Manacher の各半径を左半分では左端、右半分では右端で切る。完全な半径の和からの減少分を、事前にまとめた境界ごとに Fenwick 木で集計する。

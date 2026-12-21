@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
@@ -211,5 +211,5 @@ title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C
 ## 計算量
 
 入力の登録件数を $P$（重複・空領域を含む）、異なる非空長方形を $R$ 件、その四隅の異なる座標対を $K$ 個とする。
-前計算 $O(1+P\log(P+1))$、領域 $O(1+P+K\log(K+1))$。
+前計算 $O(P\log P)$、領域 $O(P+K\log(K+1))$。$P\le1$ の前計算は定数時間。
 有効な長方形への加算は登録の検索 $O(\log(R+2))$ と四隅への更新 $O(\log^2(K+2))$。照会は $O(\log^2(K+2))$、空領域の加算・長方形和は定数時間。

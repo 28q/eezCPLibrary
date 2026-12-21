@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/dp/RangeLIS.hpp
     title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
       \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
@@ -13,12 +13,12 @@ data:
     path: tests/subunit_monge_product.cpp
     title: tests/subunit_monge_product.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html
@@ -156,7 +156,7 @@ data:
   - tests/range_lis.cpp
   - tests/subunit_monge_product.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
 documentation_of: fast/dp/SubunitMongeProduct.hpp
