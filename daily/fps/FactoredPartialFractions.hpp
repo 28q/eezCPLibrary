@@ -1,6 +1,5 @@
-// eez CP Library: https://28q.github.io/eezCPLibrary/
-// Guide: https://github.com/28q/eezCPLibrary/blob/main/docs/fps/FactoredPartialFractions.md
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/FactoredPartialFractions.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/FactoredPartialFractions.hpp.html
 #include "PolynomialTools.hpp"
 #include <bit>
 

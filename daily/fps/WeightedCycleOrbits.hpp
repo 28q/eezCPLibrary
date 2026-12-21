@@ -1,6 +1,5 @@
-// eez CP Library: https://28q.github.io/eezCPLibrary/
-// Guide: https://github.com/28q/eezCPLibrary/blob/main/docs/fps/WeightedCycleOrbits.md
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/WeightedCycleOrbits.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/WeightedCycleOrbits.hpp.html
 #include "CountingSeries.hpp"
 
 namespace eez::daily::fps998 {
