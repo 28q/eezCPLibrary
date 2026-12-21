@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/SubsetIntersectionHistogram.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/SubsetIntersectionHistogram.hpp.html
 #include "../dp/SubsetZeta.hpp"
 #include <algorithm>
 #include <bit>

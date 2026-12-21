@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ImplicitSystem.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/ImplicitSystem.hpp.html
 #include "SeriesJet.hpp"
 #include "MatrixSeries.hpp"
 #include "OnlineSeries.hpp"

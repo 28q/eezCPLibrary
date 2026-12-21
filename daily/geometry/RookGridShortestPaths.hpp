@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RookGridShortestPaths.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/RookGridShortestPaths.hpp.html
 #include <cstddef>
 #include <cstdint>
 #include <limits>

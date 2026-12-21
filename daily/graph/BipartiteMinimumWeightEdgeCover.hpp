@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMinimumWeightEdgeCover.hpp.html
 #include "MinCostFlow.hpp"
 #include <algorithm>
 #include <cstddef>

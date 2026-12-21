@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/TopologicalSort.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <functional>

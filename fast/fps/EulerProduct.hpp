@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/EulerProduct.hpp
+// https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html
 #include <algorithm>
 #include <climits>
 #include <cstddef>

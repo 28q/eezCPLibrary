@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SubstringDocumentFrequency.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/SubstringDocumentFrequency.hpp.html
 #include "../data-structure/WaveletMatrix.hpp"
 #include "SuffixIndex.hpp"
 #include <algorithm>

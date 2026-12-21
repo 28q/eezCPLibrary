@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RunLengthIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/RunLengthIndex.hpp.html
 #include "RunLengthPatternMatching.hpp"
 #include <algorithm>
 #include <cstddef>

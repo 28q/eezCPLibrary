@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PythagoreanTriples.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/PythagoreanTriples.hpp.html
 #include <algorithm>
 #include <cstdint>
 #include <optional>

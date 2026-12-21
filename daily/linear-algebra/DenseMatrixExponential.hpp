@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/DenseMatrixExponential.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrixExponential.hpp.html
 #include <algorithm>
 #include <array>
 #include <cmath>

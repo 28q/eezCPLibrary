@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RectangularPermanent.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html
 // Rectangular permanent and optionally every formal entry derivative, division-free.
 
 #include <bit>

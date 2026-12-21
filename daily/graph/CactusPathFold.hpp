@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusPathFold.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/CactusPathFold.hpp.html
 // Sum of ordered path products in a static cactus multigraph.
 
 #include <cstddef>

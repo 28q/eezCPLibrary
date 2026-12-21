@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/PermutationGroup.hpp
+// https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html
 #include <algorithm>
 #include <cstdint>
 #include <numeric>

@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/Int32MinTree.hpp
+// https://28q.github.io/eezCPLibrary/fast/data-structure/Int32MinTree.hpp.html
 #ifndef __AVX2__
 #error "Int32MinTree requires AVX2 (-mavx2)."
 #endif

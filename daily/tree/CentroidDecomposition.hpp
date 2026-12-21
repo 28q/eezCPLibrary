@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/CentroidDecomposition.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html
 #include <algorithm>
 #include <span>
 #include <stdexcept>

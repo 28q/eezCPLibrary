@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/Geometry3D.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/Geometry3D.hpp.html
 #include <cmath>
 #include <limits>
 #include <stdexcept>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/MatrixKrylov.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixKrylov.hpp.html
 #include <cstddef>
 #include <cstdint>
 #include <limits>

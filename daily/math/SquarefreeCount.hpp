@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SquarefreeCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/SquarefreeCount.hpp.html
 #include "IntegerKthRoot.hpp"
 #include <cstddef>
 #include <cstdint>

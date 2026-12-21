@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalBridgeForest.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html
 
 #include <cassert>
 #include <cstddef>

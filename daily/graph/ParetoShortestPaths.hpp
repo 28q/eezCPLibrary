@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ParetoShortestPaths.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/ParetoShortestPaths.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

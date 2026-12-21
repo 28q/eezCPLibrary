@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MaximumAreaQuadrilateral.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/MaximumAreaQuadrilateral.hpp.html
 #include "IntegerGeometry.hpp"
 #include <algorithm>
 #include <array>

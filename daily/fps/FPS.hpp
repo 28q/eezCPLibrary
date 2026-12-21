@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/FPS.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/FPS.hpp.html
 #include "../convolution/ntt998.hpp"
 #include "../math/ModularSquareRoots.hpp"
 #include "FormalPowerSeries.hpp"

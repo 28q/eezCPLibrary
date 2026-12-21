@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridIslandStats.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/GridIslandStats.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

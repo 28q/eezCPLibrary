@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexMinkowski.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexMinkowski.hpp.html
 #include "IntegerGeometry.hpp"
 #include <algorithm>
 #include <cstddef>

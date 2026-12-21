@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/string/OnlineSubstrings.hpp
+// https://28q.github.io/eezCPLibrary/fast/string/OnlineSubstrings.hpp.html
 #include <climits>
 #include <deque>
 #include <cstdint>

@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/maximal_minors.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html
 #include <cstddef>
 #include <numeric>
 #include <stdexcept>

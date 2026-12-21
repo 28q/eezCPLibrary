@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultiplicativeFloorTable.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html
 // Summatory multiplicative functions on every floor quotient of a fixed N.
 
 #include <cstddef>

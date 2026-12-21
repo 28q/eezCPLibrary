@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PartialFractions.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/PartialFractions.hpp.html
 #include "HermitePointTree.hpp"
 #include "PolynomialTools.hpp"
 

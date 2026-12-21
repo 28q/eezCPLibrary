@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/Montgomery64.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/Montgomery64.hpp.html
 #include <cstdint>
 #include <optional>
 #include <stdexcept>

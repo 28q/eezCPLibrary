@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AffineFloorMoments.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/AffineFloorMoments.hpp.html
 // First and quadratic moments of an affine floor sequence modulo any positive modulus.
 
 #include <cstdint>

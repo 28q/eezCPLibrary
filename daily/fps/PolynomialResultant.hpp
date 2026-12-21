@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialResultant.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialResultant.hpp.html
 #include <cstddef>
 #include <utility>
 #include <vector>

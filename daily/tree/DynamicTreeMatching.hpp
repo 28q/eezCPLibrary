@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMatching.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMatching.hpp.html
 #include "HeavyLightDecomposition.hpp"
 #include <algorithm>
 #include <cstddef>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/BoxUnionSurfaceArea.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/BoxUnionSurfaceArea.hpp.html
 #include "BoxUnionVolume.hpp"
 #include <algorithm>
 #include <array>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/WeightedNoncrossingMatching.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/WeightedNoncrossingMatching.hpp.html
 #include <cstddef>
 #include <functional>
 #include <limits>

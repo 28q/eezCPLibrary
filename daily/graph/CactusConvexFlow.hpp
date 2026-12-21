@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusConvexFlow.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/CactusConvexFlow.hpp.html
 // Exact bounded convex-cost balances on a cactus multigraph.
 
 #include <algorithm>

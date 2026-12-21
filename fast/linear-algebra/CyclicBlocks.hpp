@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/CyclicBlocks.hpp
+// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html
 #include <algorithm>
 #include <climits>
 #include <cstdint>

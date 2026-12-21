@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/StaticTreePathXorBasis.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/StaticTreePathXorBasis.hpp.html
 #include "HeavyLightDecomposition.hpp"
 #include "../linear-algebra/XorBasis.hpp"
 #include <algorithm>

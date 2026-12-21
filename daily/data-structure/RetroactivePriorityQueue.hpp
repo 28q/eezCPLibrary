@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactivePriorityQueue.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactivePriorityQueue.hpp.html
 #include "SegmentTree.hpp"
 #include <algorithm>
 #include <cstddef>

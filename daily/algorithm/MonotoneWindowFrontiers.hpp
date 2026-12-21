@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MonotoneWindowFrontiers.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneWindowFrontiers.hpp.html
 #include <cstddef>
 #include <cstdint>
 #include <limits>

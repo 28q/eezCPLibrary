@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/lattice.hpp
+// https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html
 // C++20, GCC/Clang. All entry points are in namespace lattice.
 // Totals on [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),
 // sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.

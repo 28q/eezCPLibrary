@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/arborescence_weights.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html
 #include <stdexcept>
 #include <tuple>
 #include <utility>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/SmallTerminalSteinerForest.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html
 #include "../data-structure/UnionFind.hpp"
 #include <bit>
 #include <cstddef>

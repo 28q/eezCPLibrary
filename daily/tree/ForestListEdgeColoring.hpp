@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/ForestListEdgeColoring.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/ForestListEdgeColoring.hpp.html
 #include "../graph/BipartiteMatching.hpp"
 #include <algorithm>
 #include <cstddef>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MonotoneSubsequenceOpt.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/MonotoneSubsequenceOpt.hpp.html
 #include "../data-structure/SegmentTree.hpp"
 #include <algorithm>
 #include <cstddef>

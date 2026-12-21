@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalGraphFold.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraphFold.hpp.html
 #include "FunctionalGraph.hpp"
 #include <cstddef>
 #include <cstdint>

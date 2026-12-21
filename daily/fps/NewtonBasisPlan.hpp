@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/NewtonBasisPlan.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <span>

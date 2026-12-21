@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRangeCounts.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeCounts.hpp.html
 #include "../data-structure/FenwickTree.hpp"
 #include "Manacher.hpp"
 #include <cstddef>

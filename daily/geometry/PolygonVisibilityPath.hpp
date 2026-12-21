@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonVisibilityPath.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonVisibilityPath.hpp.html
 #include "SimplePolygon.hpp"
 #include <algorithm>
 #include <cmath>

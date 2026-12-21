@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/RationalReconstruction.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/RationalReconstruction.hpp.html
 #include <cstdint>
 #include <numeric>
 #include <optional>

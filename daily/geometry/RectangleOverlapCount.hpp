@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RectangleOverlapCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/RectangleOverlapCount.hpp.html
 #include "../data-structure/FenwickTree.hpp"
 #include <algorithm>
 #include <cstddef>

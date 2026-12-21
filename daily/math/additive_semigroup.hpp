@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/additive_semigroup.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/additive_semigroup.hpp.html
 #include <algorithm>
 #include <concepts>
 #include <cstdint>

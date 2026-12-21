@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AbsorbingMarkovChain.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/AbsorbingMarkovChain.hpp.html
 #include <algorithm>
 #include <cmath>
 #include <cstddef>

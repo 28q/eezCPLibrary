@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ParameterizedMatching.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/ParameterizedMatching.hpp.html
 #include <array>
 #include <cstddef>
 #include <map>

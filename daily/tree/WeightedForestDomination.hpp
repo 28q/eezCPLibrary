@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/WeightedForestDomination.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/WeightedForestDomination.hpp.html
 #include <array>
 #include <cstddef>
 #include <cstdint>

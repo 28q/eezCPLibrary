@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/WeightedManhattanMedian.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/WeightedManhattanMedian.hpp.html
 #include <algorithm>
 #include <cstdint>
 #include <limits>

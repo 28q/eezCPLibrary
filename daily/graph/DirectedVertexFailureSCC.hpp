@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedVertexFailureSCC.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/DirectedVertexFailureSCC.hpp.html
 #include <bit>
 #include <cstddef>
 #include <limits>

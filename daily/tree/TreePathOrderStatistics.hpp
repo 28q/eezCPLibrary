@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathOrderStatistics.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html
 #include "TreePathLift.hpp"
 #include <algorithm>
 #include <cstddef>

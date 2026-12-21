@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MoWithUpdates.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html
 #include <algorithm>
 #include <cmath>
 #include <cstddef>

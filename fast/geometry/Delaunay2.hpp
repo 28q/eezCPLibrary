@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/Delaunay2.hpp
+// https://28q.github.io/eezCPLibrary/fast/geometry/Delaunay2.hpp.html
 #include <algorithm>
 #include <climits>
 #include <cstddef>

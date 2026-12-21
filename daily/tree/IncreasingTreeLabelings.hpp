@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/IncreasingTreeLabelings.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/IncreasingTreeLabelings.hpp.html
 #include "HeavyLightDecomposition.hpp"
 #include <cstddef>
 #include <cstdint>

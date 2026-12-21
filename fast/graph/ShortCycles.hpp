@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/ShortCycles.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/ShortCycles.hpp.html
 #include <algorithm>
 #include <climits>
 #include <cstddef>

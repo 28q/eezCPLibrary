@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ConstrainedAdjacentSwaps.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/ConstrainedAdjacentSwaps.hpp.html
 #include "AdjacentSwapStringDistance.hpp"
 #include <algorithm>
 #include <cstddef>

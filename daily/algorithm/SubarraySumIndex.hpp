@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarraySumIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySumIndex.hpp.html
 #include "detail/SignedPrefixSum.hpp"
 #include "../data-structure/FenwickTree.hpp"
 #include <algorithm>

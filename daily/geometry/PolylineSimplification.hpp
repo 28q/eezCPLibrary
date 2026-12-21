@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolylineSimplification.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/PolylineSimplification.hpp.html
 #include "PlanarProjection.hpp"
 #include <cmath>
 #include <cstddef>

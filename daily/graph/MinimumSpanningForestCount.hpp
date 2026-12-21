@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumSpanningForestCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/MinimumSpanningForestCount.hpp.html
 #include "KruskalForest.hpp"
 #include "../linear-algebra/FieldLinearSystem.hpp"
 #include <algorithm>

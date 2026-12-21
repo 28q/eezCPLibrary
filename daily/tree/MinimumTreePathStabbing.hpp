@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/MinimumTreePathStabbing.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/MinimumTreePathStabbing.hpp.html
 #include <algorithm>
 #include <bit>
 #include <cstddef>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PerfectPowerPairs.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/PerfectPowerPairs.hpp.html
 #include "Factor64.hpp"
 #include <cstddef>
 #include <cstdint>

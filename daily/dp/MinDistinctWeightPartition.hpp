@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MinDistinctWeightPartition.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/MinDistinctWeightPartition.hpp.html
 #include "../data-structure/LazySegmentTree.hpp"
 #include <algorithm>
 #include <cstddef>

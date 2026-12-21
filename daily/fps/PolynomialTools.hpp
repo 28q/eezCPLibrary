@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialTools.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialTools.hpp.html
 #include "FPS.hpp"
 
 namespace eez::daily::fps998 {

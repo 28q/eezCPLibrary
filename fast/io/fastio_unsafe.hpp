@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/io/fastio_unsafe.hpp
+// https://28q.github.io/eezCPLibrary/fast/io/fastio_unsafe.hpp.html
 
 #include <algorithm>
 #include <array>

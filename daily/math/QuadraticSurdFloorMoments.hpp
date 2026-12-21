@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/QuadraticSurdFloorMoments.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html
 // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer storage.
 
 #include <cstddef>

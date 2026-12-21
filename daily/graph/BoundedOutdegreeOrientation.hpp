@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BoundedOutdegreeOrientation.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/BoundedOutdegreeOrientation.hpp.html
 #include "MaxFlow.hpp"
 #include "OutdegreeParityOrientation.hpp"
 #include <algorithm>

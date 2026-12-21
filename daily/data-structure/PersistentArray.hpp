@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentArray.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentArray.hpp.html
 #include <cstdint>
 #include <memory>
 #include <optional>

@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/detail/fps998_inv.hpp
+// https://28q.github.io/eezCPLibrary/fast/fps/detail/fps998_inv.hpp.html
 #include <algorithm>
 #include <bit>
 #include <cstddef>

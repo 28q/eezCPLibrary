@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/OnlineFunctions.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/OnlineFunctions.hpp.html
 #include "OnlineSeries.hpp"
 #include "../math/ModularSquareRoots.hpp"
 

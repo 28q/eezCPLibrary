@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubsequenceCounter.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubsequenceCounter.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

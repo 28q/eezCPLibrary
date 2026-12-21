@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SlidingFoldQueue.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/SlidingFoldQueue.hpp.html
 #include <cstddef>
 #include <stdexcept>
 #include <utility>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/WeightedPalindromePartition.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/WeightedPalindromePartition.hpp.html
 #include "Eertree.hpp"
 #include <algorithm>
 #include <cstddef>

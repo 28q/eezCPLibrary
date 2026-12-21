@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OutdegreeParityOrientation.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html
 #include <cstddef>
 #include <limits>
 #include <span>

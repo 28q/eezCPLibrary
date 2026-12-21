@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/StringSetLCP.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/StringSetLCP.hpp.html
 #include "../data-structure/RangeExtremumIndex.hpp"
 #include <algorithm>
 #include <cstddef>

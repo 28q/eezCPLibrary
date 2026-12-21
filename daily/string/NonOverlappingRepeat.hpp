@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/NonOverlappingRepeat.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/NonOverlappingRepeat.hpp.html
 #include "SuffixIndex.hpp"
 #include <algorithm>
 #include <optional>

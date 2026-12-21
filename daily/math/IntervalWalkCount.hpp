@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntervalWalkCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/IntervalWalkCount.hpp.html
 #include <cstdint>
 #include <limits>
 #include <stdexcept>

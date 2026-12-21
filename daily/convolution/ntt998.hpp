@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/ntt998.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html
 #include <algorithm>
 #include <bit>
 #include <concepts>

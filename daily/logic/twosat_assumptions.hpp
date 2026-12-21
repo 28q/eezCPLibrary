@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/logic/twosat_assumptions.hpp
+// https://28q.github.io/eezCPLibrary/daily/logic/twosat_assumptions.hpp.html
 #include "../graph/StronglyConnectedComponents.hpp"
 #include <algorithm>
 #include <cstddef>

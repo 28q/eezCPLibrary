@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UnicyclicGraphDiameter.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/UnicyclicGraphDiameter.hpp.html
 #include "../tree/TreeDiameter.hpp"
 #include <algorithm>
 #include <cstddef>

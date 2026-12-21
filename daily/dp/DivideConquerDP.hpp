@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DivideConquerDP.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html
 #include <cstddef>
 #include <stdexcept>
 #include <vector>

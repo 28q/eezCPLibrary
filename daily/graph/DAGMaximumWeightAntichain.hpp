@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGMaximumWeightAntichain.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/DAGMaximumWeightAntichain.hpp.html
 #include "MaxFlow.hpp"
 #include "TopologicalSort.hpp"
 #include <cstddef>

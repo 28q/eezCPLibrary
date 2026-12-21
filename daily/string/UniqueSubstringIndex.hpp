@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/UniqueSubstringIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/UniqueSubstringIndex.hpp.html
 #include "SuffixIndex.hpp"
 #include "../data-structure/RangeExtremumIndex.hpp"
 #include <algorithm>

@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/io/fastio.hpp
+// https://28q.github.io/eezCPLibrary/daily/io/fastio.hpp.html
 #include <charconv>
 #include <concepts>
 #include <cstdio>

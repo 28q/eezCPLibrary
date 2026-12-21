@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCycleBasis.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCycleBasis.hpp.html
 #include "../data-structure/UnionFind.hpp"
 #include <algorithm>
 #include <bit>

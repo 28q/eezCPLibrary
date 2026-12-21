@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/OnlineSeries.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/OnlineSeries.hpp.html
 #include "../convolution/ntt998.hpp"
 #include "../convolution/RelaxedConvolution.hpp"
 

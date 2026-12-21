@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/RequiredEdgeWalk.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/RequiredEdgeWalk.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <limits>

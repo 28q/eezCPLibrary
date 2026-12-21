@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/RingKaratsuba.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/RingKaratsuba.hpp.html
 #include <algorithm>
 #include <bit>
 #include <cstddef>

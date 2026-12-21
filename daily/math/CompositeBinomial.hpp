@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/CompositeBinomial.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/CompositeBinomial.hpp.html
 // Reusable binomial coefficient plan for an arbitrary positive modulus.
 
 #include <algorithm>

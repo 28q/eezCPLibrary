@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SimplePolygon.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html
 #include "IntegerGeometry.hpp"
 #include <cstddef>
 #include <cstdint>

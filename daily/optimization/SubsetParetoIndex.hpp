@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SubsetParetoIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/SubsetParetoIndex.hpp.html
 // Meet-in-the-middle signed knapsack with ordered witness ties.
 
 #include <algorithm>

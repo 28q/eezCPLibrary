@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/GeometricMoments.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/GeometricMoments.hpp.html
 #include "CountingSeries.hpp"
 
 namespace eez::daily::fps998 {

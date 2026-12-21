@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BinomialPrefixQueries.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/BinomialPrefixQueries.hpp.html
 #include "PrimeCombinatorics.hpp"
 #include <algorithm>
 #include <cmath>
