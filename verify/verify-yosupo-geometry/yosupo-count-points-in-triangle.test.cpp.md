@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/geometry/PolygonWeights.hpp
     title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
       \u5916\u5074\u306E\u91CD\u307F\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/count_points_in_triangle
@@ -119,7 +119,7 @@ data:
   path: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
 layout: document

@@ -5,7 +5,7 @@ data:
     path: daily/geometry/GridIslandStats.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5CF6\u30E9\u30D9\u30EB\u30FB\u9762\u7A4D\
       \u30FB\u5468\u9577\u30FB\u5916\u63A5\u67A0"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

@@ -6,12 +6,12 @@ data:
     path: tests/independent_set_index.cpp
     title: tests/independent_set_index.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
     title: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/IndependentSetIndex.hpp.html
@@ -133,7 +133,7 @@ data:
   requiredBy:
   - tests/independent_set_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
 documentation_of: daily/graph/IndependentSetIndex.hpp

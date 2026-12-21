@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexPolygonIndex.hpp
     title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
       \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"

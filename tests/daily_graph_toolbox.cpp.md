@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/graph/BellmanFord.hpp
     title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ComplementGraph.hpp
     title: "\u88DC\u30B0\u30E9\u30D5\u306E BFS\u30FB\u9023\u7D50\u6210\u5206"
   - icon: ':warning:'

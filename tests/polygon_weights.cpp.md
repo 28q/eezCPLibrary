@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/geometry/PolygonWeights.hpp
     title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
       \u5916\u5074\u306E\u91CD\u307F\u548C"

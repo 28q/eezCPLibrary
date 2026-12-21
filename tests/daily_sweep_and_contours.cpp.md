@@ -5,7 +5,7 @@ data:
     path: daily/geometry/GridRegionBoundary.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\
       \u659C\u3081\u63A5\u89E6"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

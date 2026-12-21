@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteMatchingAnalysis.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
       \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"

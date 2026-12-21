@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ComplementGraph.hpp
     title: "\u88DC\u30B0\u30E9\u30D5\u306E BFS\u30FB\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/connected_components_of_complement_graph
@@ -73,7 +73,7 @@ data:
   path: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
 layout: document

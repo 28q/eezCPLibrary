@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/SmallTerminalSteinerForest.hpp
     title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
       \u30FC\u68EE (SmallTerminalSteinerForest)"

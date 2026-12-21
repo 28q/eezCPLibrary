@@ -5,7 +5,7 @@ data:
     path: daily/dp/StockTradePlan.hpp
     title: "\u624B\u6570\u6599\u30FB\u51B7\u5374\u671F\u9593\u3064\u304D\u306E\u6700\
       \u5927\u53D6\u5F15\u76CA"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"

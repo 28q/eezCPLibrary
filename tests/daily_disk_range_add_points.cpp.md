@@ -5,7 +5,7 @@ data:
     path: daily/geometry/DiskRangeAddPoints.hpp
     title: "\u56FA\u5B9A\u70B9\u96C6\u5408\u3078\u306E\u5186\u677F\u4E00\u62EC\u52A0\
       \u7B97"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy: []

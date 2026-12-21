@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/tree/TourForest.hpp
     title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/dynamic_components.cpp
     title: tests/dynamic_components.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/graph/DynamicComponents.hpp.html
@@ -352,7 +352,7 @@ data:
   requiredBy:
   - tests/dynamic_components.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
 documentation_of: fast/graph/DynamicComponents.hpp

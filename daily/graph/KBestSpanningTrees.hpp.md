@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
   _extendedRequiredBy:
@@ -17,12 +17,12 @@ data:
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/KBestSpanningTrees.hpp.html
@@ -164,7 +164,7 @@ data:
   requiredBy:
   - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
 documentation_of: daily/graph/KBestSpanningTrees.hpp

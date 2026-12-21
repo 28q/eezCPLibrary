@@ -5,7 +5,7 @@ data:
     path: daily/geometry/CirclePolygonArea.hpp
     title: "\u5186\u677F\u3068\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5171\u901A\u9762\
       \u7A4D"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
@@ -16,7 +16,7 @@ data:
     path: daily/geometry/Geometry3D.hpp
     title: "3\u6B21\u5143\u306E\u5916\u7A4D\u30FB\u4F53\u7A4D\u3068\u5E73\u9762\u306E\
       \u4EA4\u5DEE"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

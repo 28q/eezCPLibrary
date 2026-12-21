@@ -5,7 +5,7 @@ data:
     path: daily/graph/DisjointDirectedPaths.hpp
     title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
       \u30B9\u306E\u6700\u5927\u96C6\u5408"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'

@@ -5,7 +5,7 @@ data:
     path: daily/graph/OnlineIncrementalSCC.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30AA\u30F3\u30E9\u30A4\
       \u30F3\u5F37\u9023\u7D50\u6210\u5206 (OnlineIncrementalSCC)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
@@ -12,7 +12,7 @@ data:
     path: daily/geometry/ConvexTranslationContact.hpp
     title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
       \u884C\u79FB\u52D5"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

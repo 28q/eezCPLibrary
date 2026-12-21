@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/IndependentSetIndex.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
       \u70B9\u5236\u7D04"

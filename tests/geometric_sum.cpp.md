@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/fps/GeometricSum.hpp
     title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
       \u7B97"

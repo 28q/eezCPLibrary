@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/optimization/ConvexCostFlow.hpp
     title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/optimization/DifferenceProgram.hpp
     title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
       \u5206\u5236\u7D04\u6700\u9069\u5316"

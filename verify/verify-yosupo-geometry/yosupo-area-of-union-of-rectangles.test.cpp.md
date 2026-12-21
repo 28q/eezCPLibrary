@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/geometry/RectangleCoverage.hpp
     title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\
       \u5468\u9577"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/area_of_union_of_rectangles
@@ -115,7 +115,7 @@ data:
   path: verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp
 layout: document

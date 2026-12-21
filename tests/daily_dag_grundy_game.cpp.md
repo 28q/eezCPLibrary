@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DAGGrundyGame.hpp
     title: "DAG \u4E0A\u306E Grundy \u6570\u3068\u5FC5\u52DD\u624B (DAGGrundyGame)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"

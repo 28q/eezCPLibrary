@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/geometry/Delaunay2.hpp
     title: "\u30C9\u30ED\u30CD\u30FC\u4E09\u89D2\u5F62\u5206\u5272\u3068\u30E6\u30FC\
       \u30AF\u30EA\u30C3\u30C9\u6700\u5C0F\u5168\u57DF\u6728"

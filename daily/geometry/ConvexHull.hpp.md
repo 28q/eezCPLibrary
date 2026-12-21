@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -9,7 +9,7 @@ data:
     path: daily/geometry/ConvexTranslationContact.hpp
     title: "\u51F8\u56F3\u5F62\u304C\u63A5\u89E6\u3059\u308B\u6700\u77ED\u306E\u5E73\
       \u884C\u79FB\u52D5"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
   - icon: ':warning:'
@@ -46,15 +46,15 @@ data:
     path: tests/daily_polygon_cycle_isometries.cpp
     title: tests/daily_polygon_cycle_isometries.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html
@@ -130,7 +130,7 @@ data:
   - daily/geometry/PointSetDiameter.hpp
   - daily/geometry/ConvexTranslationContact.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
   - verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp

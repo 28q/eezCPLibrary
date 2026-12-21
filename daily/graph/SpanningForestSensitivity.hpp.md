@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -10,12 +10,12 @@ data:
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
     title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/SpanningForestSensitivity.hpp.html
@@ -235,7 +235,7 @@ data:
   requiredBy:
   - tests/spanning_forest_sensitivity.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
 documentation_of: daily/graph/SpanningForestSensitivity.hpp

@@ -9,7 +9,7 @@ data:
     path: daily/graph/DirectedVertexFailureSCC.hpp
     title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
       \u6027"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
   - icon: ':warning:'
@@ -133,7 +133,7 @@ data:
     path: verify/custom/virtual_forest.cpp
     title: verify/custom/virtual_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
     title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - icon: ':x:'
@@ -141,7 +141,7 @@ data:
     title: verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html
@@ -323,7 +323,7 @@ data:
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   - verify/verify-yosupo-tree/yosupo-vertex-set-path-composite.test.cpp

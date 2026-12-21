@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
   - icon: ':warning:'
@@ -22,18 +22,18 @@ data:
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html
@@ -114,7 +114,7 @@ data:
   - daily/graph/KBestSpanningTrees.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp

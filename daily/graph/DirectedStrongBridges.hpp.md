@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:

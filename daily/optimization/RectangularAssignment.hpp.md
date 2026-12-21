@@ -13,12 +13,12 @@ data:
     path: tests/daily_cluster_and_ranked_assignment.cpp
     title: tests/daily_cluster_and_ranked_assignment.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
     title: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html
@@ -96,7 +96,7 @@ data:
   - tests/daily_assignment_and_schedules.cpp
   - daily/optimization/KBestAssignments.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
 documentation_of: daily/optimization/RectangularAssignment.hpp

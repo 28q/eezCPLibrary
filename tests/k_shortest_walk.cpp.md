@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KShortestWalk.hpp
     title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
       \u306B\u5217\u6319 (KShortestWalk)"

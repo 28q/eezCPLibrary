@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
     path: daily/graph/MaximumDensitySubgraph.hpp
     title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ParetoShortestPaths.hpp
     title: "\u8CC7\u6E90\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u30D1\u30EC\u30FC\
       \u30C8\u6700\u77ED\u8DEF"

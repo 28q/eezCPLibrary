@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
@@ -67,12 +67,12 @@ data:
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
     title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html
@@ -214,7 +214,7 @@ data:
   - daily/graph/BoundedFlow.hpp
   - daily/graph/BoundedOutdegreeOrientation.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 documentation_of: daily/graph/MaxFlow.hpp

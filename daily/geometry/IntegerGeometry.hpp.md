@@ -21,7 +21,7 @@ data:
     path: daily/geometry/ConvexEnclosingStrip.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
       \u884C\u5E2F"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
@@ -133,7 +133,7 @@ data:
   - icon: ':warning:'
     path: daily/geometry/PointMultisetCongruence.hpp
     title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/PointSetDiameter.hpp
     title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
   - icon: ':warning:'
@@ -320,15 +320,15 @@ data:
     path: tests/daily_triangle_point_containment_counts.cpp
     title: tests/daily_triangle_point_containment_counts.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html
@@ -472,7 +472,7 @@ data:
   - daily/geometry/CollinearTripleCount.hpp
   - daily/geometry/ExactPlanarAffineMap.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
   - verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp

@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"

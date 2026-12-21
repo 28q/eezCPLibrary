@@ -25,7 +25,7 @@ data:
     path: daily/fps/PointPlan.hpp
     title: "\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593\u30FB\u8EE2\u7F6E Vandermonde\u30FB\
       Cauchy \u884C\u5217"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/PolynomialPointTree.hpp
     title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   - icon: ':question:'

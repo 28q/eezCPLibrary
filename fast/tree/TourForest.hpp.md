@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/DynamicComponents.hpp
     title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
   - icon: ':warning:'
@@ -12,7 +12,7 @@ data:
     path: tests/tour_forest.cpp
     title: tests/tour_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html
@@ -188,7 +188,7 @@ data:
   - tests/dynamic_components.cpp
   - fast/graph/DynamicComponents.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp

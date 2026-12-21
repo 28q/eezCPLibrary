@@ -5,10 +5,10 @@ data:
     path: daily/geometry/ConvexAreaChord.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u6307\u5B9A\u9762\u7A4D\u6BD4\u306B\u6700\
       \u3082\u8FD1\u3044\u5BFE\u89D2\u7DDA"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy: []

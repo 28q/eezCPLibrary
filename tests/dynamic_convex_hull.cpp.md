@@ -20,23 +20,23 @@ data:
     \ sec. 1.1 (Overmars--van Leeuwen).\nclass DynamicConvexHull {\npublic:\n    using\
     \ Point = std::pair<std::int32_t, std::int32_t>;\n    using Wide = __int128_t;\n\
     \    using Pair = std::pair<Point, Point>;\n    enum class Location { outside,\
-    \ boundary, inside };\n\nprivate:\n    // Prefix of a chain: number of edges and\
-    \ sum of determinants.\n    struct Prefix {\n        Wide area = 0;\n        int\
-    \ rank = 0;\n        void add(const Prefix& d) { area += d.area; rank += d.rank;\
-    \ }\n    };\n    struct Bridge {\n        Point a, b;\n        int cut;      \
-    \ // rank of a in the left child\n        Prefix shift;  // add to prefixes in\
-    \ the right child to get parent prefixes\n    };\n    struct Node;\n    using\
-    \ Ptr = std::unique_ptr<Node>;\n    struct Node {\n        Ptr child[2];\n   \
-    \     Point first;\n        int height = 0, copies = 1;\n        Bridge link[2];\
-    \ // lower, upper, both in lexicographic order\n        explicit Node(Point p)\
-    \ : first(p) {}\n        bool leaf() const { return height == 0; }\n        int\
-    \ balance() const { return child[0]->height - child[1]->height; }\n    };\n  \
-    \  Ptr root;\n    int total = 0;\n    Point last{};\n    Prefix end[2]{};\n\n\
-    \    static Wide det(Point a, Point b) {\n        return Wide(a.first)*b.second\
-    \ - Wide(a.second)*b.first;\n    }\n    static Wide turn(Point a, Point b, Point\
-    \ p) {\n        return (Wide(b.first)-a.first)*(Wide(p.second)-a.second)\n   \
-    \          - (Wide(b.second)-a.second)*(Wide(p.first)-a.first);\n    }\n    static\
-    \ Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
+    \ boundary, inside };\n\nprivate:\n    friend class IndexedDynamicHull;\n    //\
+    \ Prefix of a chain: number of edges and sum of determinants.\n    struct Prefix\
+    \ {\n        Wide area = 0;\n        int rank = 0;\n        void add(const Prefix&\
+    \ d) { area += d.area; rank += d.rank; }\n    };\n    struct Bridge {\n      \
+    \  Point a, b;\n        int cut;       // rank of a in the left child\n      \
+    \  Prefix shift;  // add to prefixes in the right child to get parent prefixes\n\
+    \    };\n    struct Node;\n    using Ptr = std::unique_ptr<Node>;\n    struct\
+    \ Node {\n        Ptr child[2];\n        Point first;\n        int height = 0,\
+    \ copies = 1;\n        Bridge link[2]; // lower, upper, both in lexicographic\
+    \ order\n        explicit Node(Point p) : first(p) {}\n        bool leaf() const\
+    \ { return height == 0; }\n        int balance() const { return child[0]->height\
+    \ - child[1]->height; }\n    };\n    Ptr root;\n    int total = 0;\n    Point\
+    \ last{};\n    Prefix end[2]{};\n\n    static Wide det(Point a, Point b) {\n \
+    \       return Wide(a.first)*b.second - Wide(a.second)*b.first;\n    }\n    static\
+    \ Wide turn(Point a, Point b, Point p) {\n        return (Wide(b.first)-a.first)*(Wide(p.second)-a.second)\n\
+    \             - (Wide(b.second)-a.second)*(Wide(p.first)-a.first);\n    }\n  \
+    \  static Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
     \    }\n\n    // x' = x + eps*y makes lexicographic order strict even on vertical\
     \ edges.\n    // Evaluate each candidate line at the first point of the right\
     \ subtree.\n    struct Line {\n        long long dx, dy;\n        Wide h;\n  \
@@ -322,7 +322,7 @@ data:
   isVerificationFile: false
   path: tests/dynamic_convex_hull.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:49:59+09:00'
+  timestamp: '2026-12-22 00:03:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/dynamic_convex_hull.cpp

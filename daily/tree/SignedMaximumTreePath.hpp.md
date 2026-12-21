@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
   - icon: ':x:'

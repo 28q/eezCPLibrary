@@ -8,7 +8,7 @@ data:
     path: daily/graph/BatchEdgeFailureConnectivity.hpp
     title: "\u8907\u6570\u8FBA\u3092\u540C\u6642\u306B\u9664\u3044\u305F\u9023\u7D50\
       \u6027"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/CanonicalShortestRoutes.hpp
     title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700\
       \u77ED\u8DEF"
@@ -16,7 +16,7 @@ data:
     path: daily/graph/CriticalPathSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
       \u30C6\u30A3\u30AB\u30EB\u30D1\u30B9"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"

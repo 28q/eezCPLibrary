@@ -8,7 +8,7 @@ data:
     path: daily/optimization/PrecedenceMaxCostSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u3064\u304D\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\
       \u306E\u6700\u5927\u8CBB\u7528\u6700\u5C0F\u5316"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   - icon: ':warning:'

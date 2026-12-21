@@ -5,7 +5,7 @@ data:
     path: daily/geometry/CollinearTripleCount.hpp
     title: "\u540C\u4E00\u76F4\u7DDA\u4E0A\u306B\u3042\u308B\u4E09\u70B9\u7D44\u306E\
       \u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy: []

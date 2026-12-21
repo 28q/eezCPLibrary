@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -10,12 +10,12 @@ data:
     path: tests/daily_small_terminal_steiner_forest.cpp
     title: tests/daily_small_terminal_steiner_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
     title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html
@@ -187,7 +187,7 @@ data:
   requiredBy:
   - tests/daily_small_terminal_steiner_forest.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
 documentation_of: daily/graph/SmallTerminalSteinerForest.hpp

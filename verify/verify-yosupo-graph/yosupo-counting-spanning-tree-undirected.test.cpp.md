@@ -4,18 +4,18 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/ForestPartition.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
       \u304D\u7DCF\u548C"
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/counting_spanning_tree_undirected
@@ -254,7 +254,7 @@ data:
   path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
 layout: document

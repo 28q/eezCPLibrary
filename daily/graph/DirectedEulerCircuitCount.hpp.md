@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/maximal_minors.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
       \u62EC\u8A08\u7B97"
@@ -14,12 +14,12 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html
@@ -118,7 +118,7 @@ data:
   requiredBy:
   - tests/daily_capacity_and_euler.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
 documentation_of: daily/graph/DirectedEulerCircuitCount.hpp

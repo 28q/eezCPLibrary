@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
   _extendedRequiredBy:
@@ -9,7 +9,7 @@ data:
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
       \u9805\u5F0F\u5FA9\u5143"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
   - icon: ':warning:'
@@ -25,7 +25,7 @@ data:
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - icon: ':x:'
@@ -33,7 +33,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html
@@ -179,7 +179,7 @@ data:
   - daily/fps/ReedSolomonDecode.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp

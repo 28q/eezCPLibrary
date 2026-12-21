@@ -5,7 +5,7 @@ data:
     path: daily/tree/DynamicTreeIndependentSet.hpp
     title: "\u9802\u70B9\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\
       \u6700\u5927\u72EC\u7ACB\u96C6\u5408 (DynamicTreeIndependentSet)"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"

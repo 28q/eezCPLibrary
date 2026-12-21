@@ -5,10 +5,10 @@ data:
     path: daily/linear-algebra/BandedLinearSystem.hpp
     title: "\u5E2F\u884C\u5217\u306E\u884C\u5217\u5F0F\u3068\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"

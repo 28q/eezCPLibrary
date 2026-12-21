@@ -102,7 +102,7 @@ data:
     - icon: ':warning:'
       path: daily/algorithm/OfflineDominance3D.hpp
       title: "3\u6B21\u5143\u306E\u7D2F\u7A4D\u91CD\u307F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/OfflineLifetimes.hpp
       title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
         \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
@@ -149,7 +149,7 @@ data:
       path: daily/algorithm/SlidingWindowExtrema.hpp
       title: "\u56FA\u5B9A\u5E45\u306E\u5168\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\
         \u5927\u4F4D\u7F6E"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/Smawk.hpp
       title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
         \u9069\u5316"
@@ -708,7 +708,7 @@ data:
     - icon: ':warning:'
       path: daily/data-structure/StaticRangeXorBasis.hpp
       title: "\u9759\u7684\u533A\u9593\u306E\u90E8\u5206\u96C6\u5408 XOR \u57FA\u5E95"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/UnionFind.hpp
       title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
         \u6210\u5206\u4E00\u89A7\uFF09"
@@ -927,7 +927,7 @@ data:
       title: "\u7B49\u5DEE\u6570\u5217\u306E\u7D2F\u4E57\u548C\u30FB\u6307\u6570\u91CD\
         \u307F\u4ED8\u304D\u591A\u9805\u5F0F\u306E\u533A\u9593\u548C\u3068\u5DEE\u5206\
         \u9006\u6F14\u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/GeometricPolynomial.hpp
       title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
         \u9805\u5F0F\u88DC\u9593"
@@ -993,7 +993,7 @@ data:
       path: daily/fps/PolynomialMatrixProduct.hpp
       title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
         \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
     - icon: ':heavy_check_mark:'
@@ -1093,7 +1093,7 @@ data:
       title: "FPS \u9006\u5143\u3068\u7DDA\u5F62\u6F38\u5316\u5F0F\uFF08daily\uFF09"
   - name: daily/geometry
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ArgumentSort.hpp
       title: "\u6574\u6570\u70B9\u306E\u504F\u89D2\u30BD\u30FC\u30C8"
     - icon: ':warning:'
@@ -1134,7 +1134,7 @@ data:
       path: daily/geometry/CircularMaximinSpacing.hpp
       title: "\u5186\u5468\u4E0A\u3067\u306E\u6700\u5C0F\u9593\u9694\u306E\u6700\u5927\
         \u5316"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ClosestPair2D.hpp
       title: "\u5E73\u9762\u30FB\u5186\u7B52\u30FB\u30C8\u30FC\u30E9\u30B9\u306E\u6700\
         \u8FD1\u70B9\u5BFE"
@@ -1158,11 +1158,11 @@ data:
       path: daily/geometry/ConvexEnclosingStrip.hpp
       title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
         \u884C\u5E2F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexFarthest.hpp
       title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
         \u9060\u70B9"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexHull.hpp
       title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
     - icon: ':warning:'
@@ -1177,7 +1177,7 @@ data:
       path: daily/geometry/ConvexPolygonClip.hpp
       title: "\u51F8\u591A\u89D2\u5F62\u306E\u534A\u5E73\u9762\u5207\u65AD\u3068\u5171\
         \u901A\u9818\u57DF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ConvexPolygonIndex.hpp
       title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
         \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"
@@ -1244,7 +1244,7 @@ data:
       path: daily/geometry/HalfPlanePolygon.hpp
       title: "\u6574\u6570\u534A\u5E73\u9762\u3068\u7BB1\u306E\u5171\u901A\u90E8\u5206\
         \u306E\u9802\u70B9\u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/IntegerGeometry.hpp
       title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
     - icon: ':warning:'
@@ -1274,7 +1274,7 @@ data:
       path: daily/geometry/ManhattanDistancePairs.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u304C\u95BE\u5024\u4EE5\
         \u4E0B\u306E\u70B9\u5BFE\u6570\u3068\u9806\u4F4D\u9078\u629E"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/ManhattanMST.hpp
       title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
         \u57DF\u6728"
@@ -1306,7 +1306,7 @@ data:
       path: daily/geometry/MinimumCostPolygonTriangulation.hpp
       title: "\u5BFE\u89D2\u7DDA\u306E\u8CBB\u7528\u3068\u7981\u6B62\u6761\u4EF6\u304C\
         \u3042\u308B\u6700\u9069\u4E09\u89D2\u5F62\u5206\u5272"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/MinimumEnclosingCircle.hpp
       title: "\u6574\u6570\u5EA7\u6A19\u306E\u6700\u5C0F\u5305\u542B\u5186"
     - icon: ':warning:'
@@ -1359,7 +1359,7 @@ data:
     - icon: ':warning:'
       path: daily/geometry/PointMultisetCongruence.hpp
       title: "\u70B9\u306E\u591A\u91CD\u96C6\u5408\u306E\u5408\u540C\u5224\u5B9A"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/geometry/PointSetDiameter.hpp
       title: "\u70B9\u96C6\u5408\u306E\u76F4\u5F84\u30FB\u6700\u9060\u70B9\u5BFE"
     - icon: ':warning:'
@@ -1489,7 +1489,7 @@ data:
         \u548C\u306E\u6700\u5C0F\u5316"
   - name: daily/graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/AbsoluteGraphCenter.hpp
       title: "\u8FBA\u306E\u5185\u90E8\u3092\u542B\u3080\u7121\u5411\u30B0\u30E9\u30D5\
         \u306E\u7D76\u5BFE\u4E2D\u5FC3\u3068\u6700\u5C0F\u76F4\u5F84\u5168\u57DF\u6728"
@@ -1507,15 +1507,15 @@ data:
     - icon: ':warning:'
       path: daily/graph/BipartiteDegreeRealization.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u6B21\u6570\u5217\u5B9F\u73FE (BipartiteDegreeRealization)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteEdgeColoring.hpp
       title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
         \u8272"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteMatching.hpp
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
         \u9802\u70B9\u88AB\u8986"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteMatchingAnalysis.hpp
       title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
         \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
@@ -1523,14 +1523,14 @@ data:
       path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
         \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteWeightedVertexCover.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
         \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipolarOrientation.hpp
       title: "\u53CC\u6975\u5411\u304D\u4ED8\u3051\u30FBst \u756A\u53F7\u4ED8\u3051"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BlockCutForest.hpp
       title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
         \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
@@ -1559,7 +1559,7 @@ data:
     - icon: ':warning:'
       path: daily/graph/CactusPathFold.hpp
       title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/CanonicalShortestRoutes.hpp
       title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700\
         \u77ED\u8DEF"
@@ -1575,7 +1575,7 @@ data:
       path: daily/graph/CertifiedMinimumMeanCycle.hpp
       title: "\u6700\u5C0F\u5E73\u5747\u6709\u5411\u30B5\u30A4\u30AF\u30EB\u3068\u6700\
         \u9069\u6027\u8A3C\u660E"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/ComplementGraph.hpp
       title: "\u88DC\u30B0\u30E9\u30D5\u306E BFS\u30FB\u9023\u7D50\u6210\u5206"
     - icon: ':warning:'
@@ -1602,7 +1602,7 @@ data:
       path: daily/graph/DegreeTwoKernel.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6B21\u6570 2 \u306E\u9396\u5727\
         \u7E2E (DegreeTwoKernel)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/DirectedEulerCircuitCount.hpp
       title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
         \u6570 (DirectedEulerCircuitCount)"
@@ -1613,7 +1613,7 @@ data:
     - icon: ':warning:'
       path: daily/graph/DirectedShortestCycles.hpp
       title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/DirectedSimpleCycles.hpp
       title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
     - icon: ':warning:'
@@ -1631,10 +1631,10 @@ data:
       path: daily/graph/DisjointDirectedPaths.hpp
       title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
         \u30B9\u306E\u6700\u5927\u96C6\u5408"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/DominatorTree.hpp
       title: "\u652F\u914D\u6728 (DominatorTree)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/DulmageMendelsohn.hpp
       title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
         \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
@@ -1646,7 +1646,7 @@ data:
       path: daily/graph/EdgeFailureConnectivity.hpp
       title: "\u8FBA\u3092\u4E00\u672C\u9664\u3044\u305F\u3068\u304D\u306E\u9023\u7D50\
         \u6027"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/EulerTrailCover.hpp
       title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\
         \u6700\u5C0F\u5206\u89E3"
@@ -1654,7 +1654,7 @@ data:
       path: daily/graph/ExactColorSpanningForest.hpp
       title: "\u6307\u5B9A\u8272\u306E\u8FBA\u6570\u304C\u3061\u3087\u3046\u3069 K\
         \ \u306E\u6700\u5C0F\u5168\u57DF\u68EE (ExactColorSpanningForest)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/ExactGraphColoring.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u53B3\u5BC6\u306A\u6700\u5C0F\u5F69\
         \u8272"
@@ -1728,7 +1728,7 @@ data:
       path: daily/graph/IncrementalXorWalks.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B XOR \u6B69\u9053\u7A7A\
         \u9593 (IncrementalXorWalks)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/IndependentSetIndex.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
         \u70B9\u5236\u7D04"
@@ -1739,7 +1739,7 @@ data:
       path: daily/graph/JohnsonShortestPaths.hpp
       title: "\u758E\u306A\u6709\u5411\u30B0\u30E9\u30D5\u306E\u8CA0\u8FBA\u3064\u304D\
         \u6700\u77ED\u8DEF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/KBestSpanningTrees.hpp
       title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
     - icon: ':warning:'
@@ -1753,11 +1753,11 @@ data:
       path: daily/graph/KShortestSimplePaths.hpp
       title: "\u77ED\u3044\u9806\u306B K \u672C\u306E\u9802\u70B9\u5358\u7D14\u30D1\
         \u30B9"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/KShortestWalk.hpp
       title: "\u540C\u3058\u7D42\u70B9\u3078\u306E\u77ED\u3044\u6B69\u9053\u3092\u9806\
         \u306B\u5217\u6319 (KShortestWalk)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/KruskalForest.hpp
       title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\
         \u57DF\u68EE"
@@ -1768,7 +1768,7 @@ data:
     - icon: ':x:'
       path: daily/graph/Lowlink.hpp
       title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/MaxFlow.hpp
       title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
     - icon: ':warning:'
@@ -1795,7 +1795,7 @@ data:
       path: daily/graph/MinimumParityOddCycle.hpp
       title: "\u8FBA\u30E9\u30D9\u30EB\u306E XOR \u304C 1 \u3068\u306A\u308B\u6700\
         \u77ED\u9589\u8DEF (MinimumParityOddCycle)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/MinimumSpanningForestCount.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
     - icon: ':warning:'
@@ -1824,7 +1824,7 @@ data:
       path: daily/graph/OutdegreeParityOrientation.hpp
       title: "\u51FA\u6B21\u6570\u306E\u5076\u5947\u3092\u6307\u5B9A\u3059\u308B\u8FBA\
         \u306E\u5411\u304D\u4ED8\u3051 (OutdegreeParityOrientation)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/ParetoShortestPaths.hpp
       title: "\u8CC7\u6E90\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u30D1\u30EC\u30FC\
         \u30C8\u6700\u77ED\u8DEF"
@@ -1853,7 +1853,7 @@ data:
       path: daily/graph/ScheduledEarliestArrival.hpp
       title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9\
         \u5230\u7740 (ScheduledEarliestArrival)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/ShortestPath.hpp
       title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
         Dijkstra"
@@ -1868,14 +1868,14 @@ data:
       path: daily/graph/SmallBudgetVertexCover.hpp
       title: "\u500B\u6570\u4E0A\u9650\u4ED8\u304D\u6700\u5C0F\u9802\u70B9\u88AB\u8986\
         \ (SmallBudgetVertexCover)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/SmallTerminalSteinerForest.hpp
       title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
         \u30FC\u68EE (SmallTerminalSteinerForest)"
     - icon: ':warning:'
       path: daily/graph/SmallTerminalTJoin.hpp
       title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u91CD\u307F T-join (SmallTerminalTJoin)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/SpanningForestSensitivity.hpp
       title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
     - icon: ':warning:'
@@ -1885,7 +1885,7 @@ data:
     - icon: ':warning:'
       path: daily/graph/StableMatching.hpp
       title: "\u4E8C\u90E8\u5B89\u5B9A\u30DE\u30C3\u30C1\u30F3\u30B0"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/SteinerIndex.hpp
       title: "\u6839\u3068\u7AEF\u70B9\u96C6\u5408\u3092\u9078\u3079\u308B\u6709\u5411\
         \u30B7\u30E5\u30BF\u30A4\u30CA\u30FC\u6728"
@@ -1896,14 +1896,14 @@ data:
       path: daily/graph/StrongOrientation.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u306A\u5411\u304D\
         \u4ED8\u3051"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/graph/StronglyConnectedComponents.hpp
       title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
     - icon: ':warning:'
       path: daily/graph/TopologicalOrderIndex.hpp
       title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u306E\u500B\u6570\u30FB\
         \u9806\u4F4D\u30FB\u9078\u629E"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/TopologicalSort.hpp
       title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
         \u8DEF"
@@ -1930,7 +1930,7 @@ data:
       path: daily/graph/WeightedDAGPathCover.hpp
       title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
         \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
         \u6728\u306E\u91CD\u307F\u548C"
@@ -1938,13 +1938,13 @@ data:
       path: daily/graph/complement_bipartite_matching.hpp
       title: "\u4E8C\u90E8\u88DC\u30B0\u30E9\u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\
         \u30F3\u30B0"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/incremental_scc_events.hpp
       title: "\u8FBA\u8FFD\u52A0\u306B\u4F34\u3046\u5F37\u9023\u7D50\u6210\u5206\u306E\
         \u4F75\u5408\u30A4\u30D9\u30F3\u30C8"
   - name: daily/graph/detail
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/detail/WideGraphSum.hpp
       title: daily/graph/detail/WideGraphSum.hpp
   - name: daily/io
@@ -1987,13 +1987,13 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/CholeskyFactor.hpp
       title: "Cholesky \u5206\u89E3\u3068\u968E\u6570 1 \u66F4\u65B0"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/linear-algebra/DenseMatrix.hpp
       title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
     - icon: ':warning:'
       path: daily/linear-algebra/DenseMatrixExponential.hpp
       title: "\u5BC6\u5B9F\u884C\u5217\u306E\u6307\u6570\u95A2\u6570"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/linear-algebra/FieldLinearSystem.hpp
       title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
         \u6570"
@@ -2442,7 +2442,7 @@ data:
       path: daily/math/additive_semigroup.hpp
       title: "\u52A0\u6CD5\u534A\u7FA4\uFF08\u4F5C\u308C\u308B\u548C\u306E\u5224\u5B9A\
         \u3068\u533A\u9593\u5185\u306E\u500B\u6570\uFF09"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/math/maximal_minors.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
         \u62EC\u8A08\u7B97"
@@ -2568,7 +2568,7 @@ data:
       path: daily/optimization/PreemptiveDeadlineSchedule.hpp
       title: "\u4E2D\u65AD\u53EF\u80FD\u306A\u4ED5\u4E8B\u306E\u6700\u5927\u9045\u308C\
         \u3092\u6700\u5C0F\u5316"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/optimization/RectangularAssignment.hpp
       title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
     - icon: ':warning:'
@@ -3099,7 +3099,7 @@ data:
     - icon: ':warning:'
       path: daily/tree/ForestListEdgeColoring.hpp
       title: "\u68EE\u306E\u30EA\u30B9\u30C8\u8FBA\u5F69\u8272 (ForestListEdgeColoring)"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/tree/HeavyLightDecomposition.hpp
       title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
         \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -3284,7 +3284,7 @@ data:
       path: fast/convolution/ResidueProduct.hpp
       title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\
         \u7F6E"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/convolution/SetPartitions.hpp
       title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
     - icon: ':heavy_check_mark:'
@@ -3404,20 +3404,20 @@ data:
       path: fast/fps/BostanMori.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u7B2C K \u9805\uFF08Bostan\u2013\
         Mori\uFF09"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/BoxSeries.hpp
       title: "\u7BB1\u578B\u6253\u3061\u5207\u308A\u591A\u5909\u6570\u7D1A\u6570"
     - icon: ':heavy_check_mark:'
       path: fast/fps/CompositionPlan.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\
         \u30FB\u9006\u7D1A\u6570"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/EulerEquation.hpp
       title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
     - icon: ':x:'
       path: fast/fps/EulerProduct.hpp
       title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/fps/GeometricSum.hpp
       title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
         \u7B97"
@@ -3445,7 +3445,7 @@ data:
       title: fast/fps/detail/fps998_inv_ntt.hpp
   - name: fast/geometry
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/geometry/ActiveHull.hpp
       title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\
         \u89E3"
@@ -3453,7 +3453,7 @@ data:
       path: fast/geometry/AmortizedDynamicHull.hpp
       title: "\u66F4\u65B0\u304C\u591A\u3044\u52D5\u7684\u51F8\u5305\u3092\u511F\u5374\
         \ O(log N) \u3067\u66F4\u65B0\u3059\u308B (AmortizedDynamicHull)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/geometry/Delaunay2.hpp
       title: "\u30C9\u30ED\u30CD\u30FC\u4E09\u89D2\u5F62\u5206\u5272\u3068\u30E6\u30FC\
         \u30AF\u30EA\u30C3\u30C9\u6700\u5C0F\u5168\u57DF\u6728"
@@ -3461,7 +3461,11 @@ data:
       path: fast/geometry/DynamicConvexHull.hpp
       title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762\
         \u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\u6301\u70B9 (DynamicConvexHull)"
-    - icon: ':x:'
+    - icon: ':warning:'
+      path: fast/geometry/IndexedDynamicHull.hpp
+      title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
+        \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
+    - icon: ':heavy_check_mark:'
       path: fast/geometry/PolygonWeights.hpp
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
         \u5916\u5074\u306E\u91CD\u307F\u548C"
@@ -3473,65 +3477,70 @@ data:
       path: fast/geometry/RadicalGrid.hpp
       title: "\u591A\u5E73\u65B9\u6839\u306E\u4E00\u6B21\u5236\u7D04\u306B\u3088\u308B\
         \u683C\u5B50\u70B9\u96C6\u7D04"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/geometry/RectangleCoverage.hpp
       title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\
         \u5468\u9577"
+    - icon: ':warning:'
+      path: fast/geometry/ScheduledDynamicHull.hpp
+      title: "\u5931\u52B9\u6642\u523B\u3092\u6307\u5B9A\u3057\u3066\u52D5\u7684\u51F8\
+        \u5305\u306E\u66F4\u65B0\u3068\u554F\u3044\u5408\u308F\u305B\u3092 O(log N)\
+        \ \u3067\u884C\u3046 (ScheduledDynamicHull)"
     - icon: ':warning:'
       path: fast/geometry/lattice.hpp
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
   - name: fast/graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/CertifiedArborescence.hpp
       title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
         \u57DF\u6728"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/Chordal.hpp
       title: "\u5F26\u30B0\u30E9\u30D5\u306E\u8A8D\u8B58\u30FB\u5F69\u8272\u30FB\u91CD\
         \u307F\u4ED8\u304D\u72EC\u7ACB\u96C6\u5408"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/CliqueCircuit.hpp
       title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\
         \u9806\u4F4D\u30A2\u30AF\u30BB\u30B9"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicComponents.hpp
       title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicStarCut.hpp
       title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
         \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/EdgeCutIndex.hpp
       title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
         \u5206"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/EulerCompletion.hpp
       title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
         \u88DC\u5B8C\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/ForestPartition.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
         \u304D\u7DCF\u548C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/GallaiEdmonds.hpp
       title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\
         \u66F4\u3068 Gallai\u2013Edmonds \u5206\u89E3"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/HypergraphPotts.hpp
       title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/IntervalMSF.hpp
       title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
     - icon: ':warning:'
       path: fast/graph/NegativeEdgeSSSP.hpp
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
         \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/ShortCycles.hpp
       title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u91CD\u307F\u548C\u3068\
         \u611F\u5EA6"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/graph/WeightedBlossom.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u4E00\u822C\u30B0\u30E9\u30D5\u30DE\u30C3\u30C1\
         \u30F3\u30B0\u3068\u6700\u9069\u6027\u8A3C\u660E"
@@ -3565,7 +3574,7 @@ data:
     - icon: ':x:'
       path: fast/linear-algebra/HafnianMinors.hpp
       title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/linear-algebra/MinorIndex.hpp
       title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
     - icon: ':x:'
@@ -3586,17 +3595,17 @@ data:
       title: modint998
   - name: fast/optimization
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/optimization/AssignmentSensitivity.hpp
       title: "\u5272\u5F53\u554F\u984C\u306E\u5358\u4E00\u8FBA\u5909\u66F4\u306B\u5BFE\
         \u3059\u308B\u611F\u5EA6\u5206\u6790"
     - icon: ':warning:'
       path: fast/optimization/BoundedILP2.hpp
       title: "\u6709\u754C 2 \u5909\u6570\u6574\u6570\u7DDA\u5F62\u8A08\u753B (BoundedILP2)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/optimization/ConvexCostFlow.hpp
       title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/optimization/DifferenceProgram.hpp
       title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
         \u5206\u5236\u7D04\u6700\u9069\u5316"
@@ -3660,7 +3669,7 @@ data:
       path: fast/tree/PathActionForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\
         \u7528"
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/tree/TourForest.hpp
       title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   - name: fps
@@ -5084,6 +5093,9 @@ data:
       path: tests/independent_set_index.cpp
       title: tests/independent_set_index.cpp
     - icon: ':warning:'
+      path: tests/indexed_dynamic_hull.cpp
+      title: tests/indexed_dynamic_hull.cpp
+    - icon: ':warning:'
       path: tests/int32_min_tree.cpp
       title: tests/int32_min_tree.cpp
     - icon: ':warning:'
@@ -5293,6 +5305,9 @@ data:
     - icon: ':warning:'
       path: tests/runs.cpp
       title: tests/runs.cpp
+    - icon: ':warning:'
+      path: tests/scheduled_dynamic_hull.cpp
+      title: tests/scheduled_dynamic_hull.cpp
     - icon: ':warning:'
       path: tests/separable_rectangle_sum.cpp
       title: tests/separable_rectangle_sum.cpp
@@ -5787,215 +5802,215 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
       title: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
       title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation-on-geometric-sequence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp
       title: verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
       title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
       title: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
   - name: verify/verify-yosupo-geometry
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-area-of-union-of-rectangles.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-furthest-pair-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-static-convex-hull-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
       title: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
   - name: verify/verify-yosupo-graph
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
       title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
       title: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
       title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
       title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
       title: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
       title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
       title: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
       title: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
       title: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
       title: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
       title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
       title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
       title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
       title: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
       title: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
       title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
       title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
       title: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
       title: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
       title: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
       title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp
       title: verify/verify-yosupo-graph/yosupo-general-matching-gallai-edmonds.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
       title: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
       title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
       title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
       title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
       title: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
       title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
       title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
       title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-shortest-path-canonical.test.cpp
       title: verify/verify-yosupo-graph/yosupo-shortest-path-canonical.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-shortest-path-pareto-zero-resource.test.cpp
       title: verify/verify-yosupo-graph/yosupo-shortest-path-pareto-zero-resource.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
       title: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
       title: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
       title: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
     - icon: ':x:'

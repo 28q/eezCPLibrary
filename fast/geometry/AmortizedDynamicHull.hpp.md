@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: fast/geometry/IndexedDynamicHull.hpp
+    title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
+      \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
+  - icon: ':warning:'
     path: tests/amortized_dynamic_hull.cpp
     title: tests/amortized_dynamic_hull.cpp
+  - icon: ':warning:'
+    path: tests/indexed_dynamic_hull.cpp
+    title: tests/indexed_dynamic_hull.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -22,71 +29,72 @@ data:
     \ and proof.\ntemplate<int K = 8>\nclass AmortizedDynamicHull {\n    static_assert(K\
     \ >= 1 && K <= 64);\npublic:\n    using Point = std::pair<std::int32_t, std::int32_t>;\n\
     \    using Pair = std::pair<Point, Point>;\n    using Wide = __int128_t;\n   \
-    \ enum class Location { outside, boundary, inside };\n\nprivate:\n    static Wide\
-    \ turn(Point a, Point b, Point c) {\n        return (Wide(b.first)-a.first)*(Wide(c.second)-a.second)\n\
-    \             - (Wide(b.second)-a.second)*(Wide(c.first)-a.first);\n    }\n  \
-    \  static Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
-    \    }\n    // Both chains run from lexicographic minimum to maximum.\n    struct\
-    \ Links { int to[2] = {-1,-1}; }; // predecessor, successor\n    struct Bridge\
-    \ {\n        int at[2] = {-1,-1};  // left and right endpoint\n        int old[2]\
-    \ = {-1,-1}; // links overwritten when splicing\n    };\n    struct Node {\n \
-    \       int lo = -1, hi = -1;\n        Bridge e[2];\n    };\n    struct Block\
-    \ {\n        struct Item {\n            Point p;\n            Links chain[2]{};\n\
-    \            bool live = true;\n        };\n        std::vector<Item> a;\n   \
-    \     std::vector<Node> t; // preorder, 2m-1 nodes\n\n        int& link(int i,\
-    \ int d, int side) { return a[i].chain[d].to[side]; }\n        int link(int i,\
-    \ int d, int side) const { return a[i].chain[d].to[side]; }\n        Wide orient(int\
-    \ i, int j, int k, int d) const {\n            Wide z = turn(a[i].p,a[j].p,a[k].p);\n\
-    \            return d ? -z : z;\n        }\n        void splice(Bridge& e, int\
-    \ d, int x, int y) {\n            e = {{x,y},{link(x,d,1),link(y,d,0)}};\n   \
-    \         link(x,d,1) = y;\n            link(y,d,0) = x;\n        }\n        void\
-    \ build(int v, int l, int r) {\n            Node& u = t[v];\n            u.lo\
-    \ = l;\n            u.hi = r-1;\n            if (r-l == 1) return;\n         \
-    \   int m = l+(r-l)/2;\n            build(v+1,l,m);\n            build(v+2*(m-l),m,r);\n\
-    \            for (int d : {0,1}) {\n                int x = m-1, y = m;\n    \
-    \            for (;;) {\n                    int i = link(x,d,0), j = link(y,d,1);\n\
-    \                    if (i >= 0 && orient(x,y,i,d) <= 0) x = i;\n            \
-    \        else if (j >= 0 && orient(x,y,j,d) <= 0) y = j;\n                   \
-    \ else break;\n                }\n                splice(u.e[d],d,x,y);\n    \
-    \        }\n        }\n\n        // Undo the two splices on descent. A bridge\
-    \ needs repair only when\n        // one of its endpoints is removed. Empty children\
-    \ are bypassed.\n        void remove(int v, int l, int r, int id) {\n        \
-    \    Node& u = t[v];\n            if (r-l == 1) {\n                u.lo = u.hi\
-    \ = -1;\n                a[id].live = false;\n                return;\n      \
-    \      }\n            int m = l+(r-l)/2, c[2] = {v+1,v+2*(m-l)}, s = id >= m;\n\
-    \            Node& left = t[c[0]];\n            Node& right = t[c[1]];\n     \
-    \       if (left.lo >= 0 && right.lo >= 0) {\n                for (int d : {0,1})\
-    \ {\n                    const Bridge& e = u.e[d];\n                    link(e.at[0],d,1)\
-    \ = e.old[0];\n                    link(e.at[1],d,0) = e.old[1];\n           \
-    \     }\n            }\n            remove(c[s],s ? m : l,s ? r : m,id);\n   \
-    \         if (left.lo < 0 || right.lo < 0) {\n                const Node& rest\
-    \ = left.lo < 0 ? right : left;\n                u.lo = rest.lo;\n           \
-    \     u.hi = rest.hi;\n                return;\n            }\n            u.lo\
-    \ = left.lo;\n            u.hi = right.hi;\n            for (int d : {0,1}) {\n\
-    \                Bridge& e = u.e[d];\n                int x = e.at[s], y = e.at[1-s];\n\
-    \                if (id == x) {\n                    // In scan order the affected\
-    \ child comes first. Start\n                    // just past the gap, then both\
-    \ cursors move backwards.\n                    x = e.old[s];\n               \
-    \     if (x < 0) x = s ? right.lo : left.hi;\n                    for (;;) {\n\
-    \                        int i = link(x,d,s), j = link(y,d,s);\n             \
-    \           if (i >= 0 && orient(x,y,i,d^s) <= 0) x = i;\n                   \
-    \     else if (j >= 0 && orient(x,y,j,d^s) < 0) y = j;\n                     \
-    \   else break;\n                    }\n                }\n                splice(e,d,s\
-    \ ? y : x,s ? x : y);\n            }\n        }\n        void erase(int id) {\
-    \ remove(0,0,int(a.size()),id); }\n        void append(std::vector<Point>& out)\
-    \ const {\n            for (const auto& item : a) if (item.live) out.push_back(item.p);\n\
-    \        }\n\n        // A clipped child chain is always an interval of the original\
-    \ one.\n        template<class Right>\n        int search(int d, Right go_right)\
-    \ const {\n            int v = 0, l = 0, r = int(a.size()), lo = t[0].lo, hi =\
-    \ t[0].hi;\n            while (lo != hi) {\n                int m = l+(r-l)/2;\n\
-    \                bool right = lo >= m;\n                if (!right && hi >= m)\
-    \ {\n                    const auto& e = t[v].e[d];\n                    int x\
-    \ = e.at[0], y = e.at[1];\n                    right = go_right(a[x].p,a[y].p);\n\
-    \                    if (right) lo = y;\n                    else hi = x;\n  \
-    \              }\n                if (right) { v += 2*(m-l); l = m; }\n      \
-    \          else { ++v; r = m; }\n            }\n            return lo;\n     \
-    \   }\n        Point support(Wide x, Wide y) const {\n            int i = search(y\
-    \ > 0,[=](Point p, Point q) {\n                return dot(p,x,y) < dot(q,x,y);\n\
+    \ enum class Location { outside, boundary, inside };\n\nprivate:\n    friend class\
+    \ IndexedDynamicHull;\n    static Wide turn(Point a, Point b, Point c) {\n   \
+    \     return (Wide(b.first)-a.first)*(Wide(c.second)-a.second)\n             -\
+    \ (Wide(b.second)-a.second)*(Wide(c.first)-a.first);\n    }\n    static Wide dot(Point\
+    \ p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n    }\n    //\
+    \ Both chains run from lexicographic minimum to maximum.\n    struct Links { int\
+    \ to[2] = {-1,-1}; }; // predecessor, successor\n    struct Bridge {\n       \
+    \ int at[2] = {-1,-1};  // left and right endpoint\n        int old[2] = {-1,-1};\
+    \ // links overwritten when splicing\n    };\n    struct Node {\n        int lo\
+    \ = -1, hi = -1;\n        Bridge e[2];\n    };\n    struct Block {\n        struct\
+    \ Item {\n            Point p;\n            Links chain[2]{};\n            bool\
+    \ live = true;\n        };\n        std::vector<Item> a;\n        std::vector<Node>\
+    \ t; // preorder, 2m-1 nodes\n\n        int& link(int i, int d, int side) { return\
+    \ a[i].chain[d].to[side]; }\n        int link(int i, int d, int side) const {\
+    \ return a[i].chain[d].to[side]; }\n        Wide orient(int i, int j, int k, int\
+    \ d) const {\n            Wide z = turn(a[i].p,a[j].p,a[k].p);\n            return\
+    \ d ? -z : z;\n        }\n        void splice(Bridge& e, int d, int x, int y)\
+    \ {\n            e = {{x,y},{link(x,d,1),link(y,d,0)}};\n            link(x,d,1)\
+    \ = y;\n            link(y,d,0) = x;\n        }\n        void build(int v, int\
+    \ l, int r) {\n            Node& u = t[v];\n            u.lo = l;\n          \
+    \  u.hi = r-1;\n            if (r-l == 1) return;\n            int m = l+(r-l)/2;\n\
+    \            build(v+1,l,m);\n            build(v+2*(m-l),m,r);\n            for\
+    \ (int d : {0,1}) {\n                int x = m-1, y = m;\n                for\
+    \ (;;) {\n                    int i = link(x,d,0), j = link(y,d,1);\n        \
+    \            if (i >= 0 && orient(x,y,i,d) <= 0) x = i;\n                    else\
+    \ if (j >= 0 && orient(x,y,j,d) <= 0) y = j;\n                    else break;\n\
+    \                }\n                splice(u.e[d],d,x,y);\n            }\n   \
+    \     }\n\n        // Undo the two splices on descent. A bridge needs repair only\
+    \ when\n        // one of its endpoints is removed. Empty children are bypassed.\n\
+    \        void remove(int v, int l, int r, int id) {\n            Node& u = t[v];\n\
+    \            if (r-l == 1) {\n                u.lo = u.hi = -1;\n            \
+    \    a[id].live = false;\n                return;\n            }\n           \
+    \ int m = l+(r-l)/2, c[2] = {v+1,v+2*(m-l)}, s = id >= m;\n            Node& left\
+    \ = t[c[0]];\n            Node& right = t[c[1]];\n            if (left.lo >= 0\
+    \ && right.lo >= 0) {\n                for (int d : {0,1}) {\n               \
+    \     const Bridge& e = u.e[d];\n                    link(e.at[0],d,1) = e.old[0];\n\
+    \                    link(e.at[1],d,0) = e.old[1];\n                }\n      \
+    \      }\n            remove(c[s],s ? m : l,s ? r : m,id);\n            if (left.lo\
+    \ < 0 || right.lo < 0) {\n                const Node& rest = left.lo < 0 ? right\
+    \ : left;\n                u.lo = rest.lo;\n                u.hi = rest.hi;\n\
+    \                return;\n            }\n            u.lo = left.lo;\n       \
+    \     u.hi = right.hi;\n            for (int d : {0,1}) {\n                Bridge&\
+    \ e = u.e[d];\n                int x = e.at[s], y = e.at[1-s];\n             \
+    \   if (id == x) {\n                    // In scan order the affected child comes\
+    \ first. Start\n                    // just past the gap, then both cursors move\
+    \ backwards.\n                    x = e.old[s];\n                    if (x < 0)\
+    \ x = s ? right.lo : left.hi;\n                    for (;;) {\n              \
+    \          int i = link(x,d,s), j = link(y,d,s);\n                        if (i\
+    \ >= 0 && orient(x,y,i,d^s) <= 0) x = i;\n                        else if (j >=\
+    \ 0 && orient(x,y,j,d^s) < 0) y = j;\n                        else break;\n  \
+    \                  }\n                }\n                splice(e,d,s ? y : x,s\
+    \ ? x : y);\n            }\n        }\n        void erase(int id) { remove(0,0,int(a.size()),id);\
+    \ }\n        void append(std::vector<Point>& out) const {\n            for (const\
+    \ auto& item : a) if (item.live) out.push_back(item.p);\n        }\n\n       \
+    \ // A clipped child chain is always an interval of the original one.\n      \
+    \  template<class Right>\n        int search(int d, Right go_right) const {\n\
+    \            int v = 0, l = 0, r = int(a.size()), lo = t[0].lo, hi = t[0].hi;\n\
+    \            while (lo != hi) {\n                int m = l+(r-l)/2;\n        \
+    \        bool right = lo >= m;\n                if (!right && hi >= m) {\n   \
+    \                 const auto& e = t[v].e[d];\n                    int x = e.at[0],\
+    \ y = e.at[1];\n                    right = go_right(a[x].p,a[y].p);\n       \
+    \             if (right) lo = y;\n                    else hi = x;\n         \
+    \       }\n                if (right) { v += 2*(m-l); l = m; }\n             \
+    \   else { ++v; r = m; }\n            }\n            return lo;\n        }\n \
+    \       Point support(Wide x, Wide y) const {\n            int i = search(y >\
+    \ 0,[=](Point p, Point q) {\n                return dot(p,x,y) < dot(q,x,y);\n\
     \            });\n            return a[i].p;\n        }\n\n        // Keep a constant-size\
     \ witness for the directions seen from q.\n        // Include the far endpoint\
     \ as well if a tangent follows an edge.\n        void witness(Point q, std::vector<Point>&\
@@ -200,71 +208,72 @@ data:
     \ and proof.\ntemplate<int K = 8>\nclass AmortizedDynamicHull {\n    static_assert(K\
     \ >= 1 && K <= 64);\npublic:\n    using Point = std::pair<std::int32_t, std::int32_t>;\n\
     \    using Pair = std::pair<Point, Point>;\n    using Wide = __int128_t;\n   \
-    \ enum class Location { outside, boundary, inside };\n\nprivate:\n    static Wide\
-    \ turn(Point a, Point b, Point c) {\n        return (Wide(b.first)-a.first)*(Wide(c.second)-a.second)\n\
-    \             - (Wide(b.second)-a.second)*(Wide(c.first)-a.first);\n    }\n  \
-    \  static Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
-    \    }\n    // Both chains run from lexicographic minimum to maximum.\n    struct\
-    \ Links { int to[2] = {-1,-1}; }; // predecessor, successor\n    struct Bridge\
-    \ {\n        int at[2] = {-1,-1};  // left and right endpoint\n        int old[2]\
-    \ = {-1,-1}; // links overwritten when splicing\n    };\n    struct Node {\n \
-    \       int lo = -1, hi = -1;\n        Bridge e[2];\n    };\n    struct Block\
-    \ {\n        struct Item {\n            Point p;\n            Links chain[2]{};\n\
-    \            bool live = true;\n        };\n        std::vector<Item> a;\n   \
-    \     std::vector<Node> t; // preorder, 2m-1 nodes\n\n        int& link(int i,\
-    \ int d, int side) { return a[i].chain[d].to[side]; }\n        int link(int i,\
-    \ int d, int side) const { return a[i].chain[d].to[side]; }\n        Wide orient(int\
-    \ i, int j, int k, int d) const {\n            Wide z = turn(a[i].p,a[j].p,a[k].p);\n\
-    \            return d ? -z : z;\n        }\n        void splice(Bridge& e, int\
-    \ d, int x, int y) {\n            e = {{x,y},{link(x,d,1),link(y,d,0)}};\n   \
-    \         link(x,d,1) = y;\n            link(y,d,0) = x;\n        }\n        void\
-    \ build(int v, int l, int r) {\n            Node& u = t[v];\n            u.lo\
-    \ = l;\n            u.hi = r-1;\n            if (r-l == 1) return;\n         \
-    \   int m = l+(r-l)/2;\n            build(v+1,l,m);\n            build(v+2*(m-l),m,r);\n\
-    \            for (int d : {0,1}) {\n                int x = m-1, y = m;\n    \
-    \            for (;;) {\n                    int i = link(x,d,0), j = link(y,d,1);\n\
-    \                    if (i >= 0 && orient(x,y,i,d) <= 0) x = i;\n            \
-    \        else if (j >= 0 && orient(x,y,j,d) <= 0) y = j;\n                   \
-    \ else break;\n                }\n                splice(u.e[d],d,x,y);\n    \
-    \        }\n        }\n\n        // Undo the two splices on descent. A bridge\
-    \ needs repair only when\n        // one of its endpoints is removed. Empty children\
-    \ are bypassed.\n        void remove(int v, int l, int r, int id) {\n        \
-    \    Node& u = t[v];\n            if (r-l == 1) {\n                u.lo = u.hi\
-    \ = -1;\n                a[id].live = false;\n                return;\n      \
-    \      }\n            int m = l+(r-l)/2, c[2] = {v+1,v+2*(m-l)}, s = id >= m;\n\
-    \            Node& left = t[c[0]];\n            Node& right = t[c[1]];\n     \
-    \       if (left.lo >= 0 && right.lo >= 0) {\n                for (int d : {0,1})\
-    \ {\n                    const Bridge& e = u.e[d];\n                    link(e.at[0],d,1)\
-    \ = e.old[0];\n                    link(e.at[1],d,0) = e.old[1];\n           \
-    \     }\n            }\n            remove(c[s],s ? m : l,s ? r : m,id);\n   \
-    \         if (left.lo < 0 || right.lo < 0) {\n                const Node& rest\
-    \ = left.lo < 0 ? right : left;\n                u.lo = rest.lo;\n           \
-    \     u.hi = rest.hi;\n                return;\n            }\n            u.lo\
-    \ = left.lo;\n            u.hi = right.hi;\n            for (int d : {0,1}) {\n\
-    \                Bridge& e = u.e[d];\n                int x = e.at[s], y = e.at[1-s];\n\
-    \                if (id == x) {\n                    // In scan order the affected\
-    \ child comes first. Start\n                    // just past the gap, then both\
-    \ cursors move backwards.\n                    x = e.old[s];\n               \
-    \     if (x < 0) x = s ? right.lo : left.hi;\n                    for (;;) {\n\
-    \                        int i = link(x,d,s), j = link(y,d,s);\n             \
-    \           if (i >= 0 && orient(x,y,i,d^s) <= 0) x = i;\n                   \
-    \     else if (j >= 0 && orient(x,y,j,d^s) < 0) y = j;\n                     \
-    \   else break;\n                    }\n                }\n                splice(e,d,s\
-    \ ? y : x,s ? x : y);\n            }\n        }\n        void erase(int id) {\
-    \ remove(0,0,int(a.size()),id); }\n        void append(std::vector<Point>& out)\
-    \ const {\n            for (const auto& item : a) if (item.live) out.push_back(item.p);\n\
-    \        }\n\n        // A clipped child chain is always an interval of the original\
-    \ one.\n        template<class Right>\n        int search(int d, Right go_right)\
-    \ const {\n            int v = 0, l = 0, r = int(a.size()), lo = t[0].lo, hi =\
-    \ t[0].hi;\n            while (lo != hi) {\n                int m = l+(r-l)/2;\n\
-    \                bool right = lo >= m;\n                if (!right && hi >= m)\
-    \ {\n                    const auto& e = t[v].e[d];\n                    int x\
-    \ = e.at[0], y = e.at[1];\n                    right = go_right(a[x].p,a[y].p);\n\
-    \                    if (right) lo = y;\n                    else hi = x;\n  \
-    \              }\n                if (right) { v += 2*(m-l); l = m; }\n      \
-    \          else { ++v; r = m; }\n            }\n            return lo;\n     \
-    \   }\n        Point support(Wide x, Wide y) const {\n            int i = search(y\
-    \ > 0,[=](Point p, Point q) {\n                return dot(p,x,y) < dot(q,x,y);\n\
+    \ enum class Location { outside, boundary, inside };\n\nprivate:\n    friend class\
+    \ IndexedDynamicHull;\n    static Wide turn(Point a, Point b, Point c) {\n   \
+    \     return (Wide(b.first)-a.first)*(Wide(c.second)-a.second)\n             -\
+    \ (Wide(b.second)-a.second)*(Wide(c.first)-a.first);\n    }\n    static Wide dot(Point\
+    \ p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n    }\n    //\
+    \ Both chains run from lexicographic minimum to maximum.\n    struct Links { int\
+    \ to[2] = {-1,-1}; }; // predecessor, successor\n    struct Bridge {\n       \
+    \ int at[2] = {-1,-1};  // left and right endpoint\n        int old[2] = {-1,-1};\
+    \ // links overwritten when splicing\n    };\n    struct Node {\n        int lo\
+    \ = -1, hi = -1;\n        Bridge e[2];\n    };\n    struct Block {\n        struct\
+    \ Item {\n            Point p;\n            Links chain[2]{};\n            bool\
+    \ live = true;\n        };\n        std::vector<Item> a;\n        std::vector<Node>\
+    \ t; // preorder, 2m-1 nodes\n\n        int& link(int i, int d, int side) { return\
+    \ a[i].chain[d].to[side]; }\n        int link(int i, int d, int side) const {\
+    \ return a[i].chain[d].to[side]; }\n        Wide orient(int i, int j, int k, int\
+    \ d) const {\n            Wide z = turn(a[i].p,a[j].p,a[k].p);\n            return\
+    \ d ? -z : z;\n        }\n        void splice(Bridge& e, int d, int x, int y)\
+    \ {\n            e = {{x,y},{link(x,d,1),link(y,d,0)}};\n            link(x,d,1)\
+    \ = y;\n            link(y,d,0) = x;\n        }\n        void build(int v, int\
+    \ l, int r) {\n            Node& u = t[v];\n            u.lo = l;\n          \
+    \  u.hi = r-1;\n            if (r-l == 1) return;\n            int m = l+(r-l)/2;\n\
+    \            build(v+1,l,m);\n            build(v+2*(m-l),m,r);\n            for\
+    \ (int d : {0,1}) {\n                int x = m-1, y = m;\n                for\
+    \ (;;) {\n                    int i = link(x,d,0), j = link(y,d,1);\n        \
+    \            if (i >= 0 && orient(x,y,i,d) <= 0) x = i;\n                    else\
+    \ if (j >= 0 && orient(x,y,j,d) <= 0) y = j;\n                    else break;\n\
+    \                }\n                splice(u.e[d],d,x,y);\n            }\n   \
+    \     }\n\n        // Undo the two splices on descent. A bridge needs repair only\
+    \ when\n        // one of its endpoints is removed. Empty children are bypassed.\n\
+    \        void remove(int v, int l, int r, int id) {\n            Node& u = t[v];\n\
+    \            if (r-l == 1) {\n                u.lo = u.hi = -1;\n            \
+    \    a[id].live = false;\n                return;\n            }\n           \
+    \ int m = l+(r-l)/2, c[2] = {v+1,v+2*(m-l)}, s = id >= m;\n            Node& left\
+    \ = t[c[0]];\n            Node& right = t[c[1]];\n            if (left.lo >= 0\
+    \ && right.lo >= 0) {\n                for (int d : {0,1}) {\n               \
+    \     const Bridge& e = u.e[d];\n                    link(e.at[0],d,1) = e.old[0];\n\
+    \                    link(e.at[1],d,0) = e.old[1];\n                }\n      \
+    \      }\n            remove(c[s],s ? m : l,s ? r : m,id);\n            if (left.lo\
+    \ < 0 || right.lo < 0) {\n                const Node& rest = left.lo < 0 ? right\
+    \ : left;\n                u.lo = rest.lo;\n                u.hi = rest.hi;\n\
+    \                return;\n            }\n            u.lo = left.lo;\n       \
+    \     u.hi = right.hi;\n            for (int d : {0,1}) {\n                Bridge&\
+    \ e = u.e[d];\n                int x = e.at[s], y = e.at[1-s];\n             \
+    \   if (id == x) {\n                    // In scan order the affected child comes\
+    \ first. Start\n                    // just past the gap, then both cursors move\
+    \ backwards.\n                    x = e.old[s];\n                    if (x < 0)\
+    \ x = s ? right.lo : left.hi;\n                    for (;;) {\n              \
+    \          int i = link(x,d,s), j = link(y,d,s);\n                        if (i\
+    \ >= 0 && orient(x,y,i,d^s) <= 0) x = i;\n                        else if (j >=\
+    \ 0 && orient(x,y,j,d^s) < 0) y = j;\n                        else break;\n  \
+    \                  }\n                }\n                splice(e,d,s ? y : x,s\
+    \ ? x : y);\n            }\n        }\n        void erase(int id) { remove(0,0,int(a.size()),id);\
+    \ }\n        void append(std::vector<Point>& out) const {\n            for (const\
+    \ auto& item : a) if (item.live) out.push_back(item.p);\n        }\n\n       \
+    \ // A clipped child chain is always an interval of the original one.\n      \
+    \  template<class Right>\n        int search(int d, Right go_right) const {\n\
+    \            int v = 0, l = 0, r = int(a.size()), lo = t[0].lo, hi = t[0].hi;\n\
+    \            while (lo != hi) {\n                int m = l+(r-l)/2;\n        \
+    \        bool right = lo >= m;\n                if (!right && hi >= m) {\n   \
+    \                 const auto& e = t[v].e[d];\n                    int x = e.at[0],\
+    \ y = e.at[1];\n                    right = go_right(a[x].p,a[y].p);\n       \
+    \             if (right) lo = y;\n                    else hi = x;\n         \
+    \       }\n                if (right) { v += 2*(m-l); l = m; }\n             \
+    \   else { ++v; r = m; }\n            }\n            return lo;\n        }\n \
+    \       Point support(Wide x, Wide y) const {\n            int i = search(y >\
+    \ 0,[=](Point p, Point q) {\n                return dot(p,x,y) < dot(q,x,y);\n\
     \            });\n            return a[i].p;\n        }\n\n        // Keep a constant-size\
     \ witness for the directions seen from q.\n        // Include the far endpoint\
     \ as well if a tangent follows an edge.\n        void witness(Point q, std::vector<Point>&\
@@ -372,8 +381,10 @@ data:
   isVerificationFile: false
   path: fast/geometry/AmortizedDynamicHull.hpp
   requiredBy:
+  - tests/indexed_dynamic_hull.cpp
   - tests/amortized_dynamic_hull.cpp
-  timestamp: '2026-12-21 16:55:53+09:00'
+  - fast/geometry/IndexedDynamicHull.hpp
+  timestamp: '2026-12-22 00:03:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/geometry/AmortizedDynamicHull.hpp
@@ -394,6 +405,8 @@ title: "\u66F4\u65B0\u304C\u591A\u3044\u52D5\u7684\u51F8\u5305\u3092\u511F\u5374
 
 両方とも空間は O(N) です。面積・頂点数・k 番目の頂点が必要な場合は後者を使ってください。
 この実装では 1 回の更新で全点を再構築することがあります。
+
+挿入時に点の失効時刻が分かる場合は、[ScheduledDynamicHull](ScheduledDynamicHull.md) で更新を償却 O(log N)、支持点・接線を最悪 O(log N) にできます。
 
 ```cpp
 #include "fast/geometry/AmortizedDynamicHull.hpp"

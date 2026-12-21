@@ -13,7 +13,7 @@ data:
     path: daily/geometry/GridDistanceTransform.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u8DDD\
       \u96E2\u5909\u63DB"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

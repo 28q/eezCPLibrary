@@ -6,7 +6,7 @@ data:
     path: tests/geometric_sum.cpp
     title: tests/geometric_sum.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
     title: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
   - icon: ':x:'
@@ -17,7 +17,7 @@ data:
     title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/fps/GeometricSum.hpp.html
@@ -173,7 +173,7 @@ data:
   requiredBy:
   - tests/geometric_sum.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
   - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp

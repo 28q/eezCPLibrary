@@ -5,10 +5,10 @@ data:
     path: daily/graph/DAGMaximumWeightAntichain.hpp
     title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u6700\u5927\u91CD\u307F\u53CD\u9396\
       \ (DAGMaximumWeightAntichain)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"

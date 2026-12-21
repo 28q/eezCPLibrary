@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/HypergraphPotts.hpp
     title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
   - icon: ':warning:'
@@ -15,21 +15,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html
@@ -231,7 +231,7 @@ data:
   - tests/set_partitions.cpp
   - fast/graph/HypergraphPotts.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
   - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp

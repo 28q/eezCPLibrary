@@ -13,10 +13,10 @@ data:
     path: daily/graph/ExactColorSpanningForest.hpp
     title: "\u6307\u5B9A\u8272\u306E\u8FBA\u6570\u304C\u3061\u3087\u3046\u3069 K \u306E\
       \u6700\u5C0F\u5168\u57DF\u68EE (ExactColorSpanningForest)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
@@ -24,10 +24,10 @@ data:
     path: daily/graph/MinimumCycleBasis.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u91CD\u307F\u30B5\u30A4\
       \u30AF\u30EB\u57FA\u5E95 (MinimumCycleBasis)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/SmallTerminalSteinerForest.hpp
     title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
       \u30FC\u68EE (SmallTerminalSteinerForest)"
@@ -96,21 +96,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
     title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html
@@ -198,7 +198,7 @@ data:
   - daily/string/SuffixPrefixOverlapIndex.hpp
   - daily/string/RepeatedSubstringProfile.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp

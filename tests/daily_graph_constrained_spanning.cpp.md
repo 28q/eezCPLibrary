@@ -1,28 +1,28 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
   - icon: ':warning:'
     path: daily/graph/ShortestPathCriticality.hpp
     title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
   - icon: ':warning:'

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/euler_completion.cpp
     title: tests/euler_completion.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html
@@ -267,7 +267,7 @@ data:
   requiredBy:
   - tests/euler_completion.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
 documentation_of: fast/graph/EulerCompletion.hpp

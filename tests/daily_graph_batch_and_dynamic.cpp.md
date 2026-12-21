@@ -11,7 +11,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/ProductShortestPath.hpp
     title: "\u72B6\u614B\u5236\u7D04\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
@@ -19,7 +19,7 @@ data:
     path: daily/graph/ShortestWalkCount.hpp
     title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
       \u5224\u5B9A"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'

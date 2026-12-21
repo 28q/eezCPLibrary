@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
     path: daily/geometry/ConvexMaxTriangle.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u9802\u70B9\u304B\u3089\u6700\u5927\u9762\
       \u7A4D\u306E\u4E09\u89D2\u5F62"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'

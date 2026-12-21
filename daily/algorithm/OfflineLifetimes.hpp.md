@@ -16,12 +16,12 @@ data:
     path: tests/rollback_potential_dsu.cpp
     title: tests/rollback_potential_dsu.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html
@@ -80,7 +80,7 @@ data:
   - tests/daily_offline_dynamic_reachability.cpp
   - daily/graph/OfflineDynamicReachability.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
 documentation_of: daily/algorithm/OfflineLifetimes.hpp

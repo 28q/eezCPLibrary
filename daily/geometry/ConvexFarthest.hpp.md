@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -10,12 +10,12 @@ data:
     path: tests/smawk_convex_farthest.cpp
     title: tests/smawk_convex_farthest.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html
@@ -98,7 +98,7 @@ data:
   requiredBy:
   - tests/smawk_convex_farthest.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
 documentation_of: daily/geometry/ConvexFarthest.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/optimization/ConvexCostFlow.hpp
     title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/difference_program.cpp
     title: tests/difference_program.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
     title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/optimization/DifferenceProgram.hpp.html
@@ -266,7 +266,7 @@ data:
   requiredBy:
   - tests/difference_program.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 documentation_of: fast/optimization/DifferenceProgram.hpp

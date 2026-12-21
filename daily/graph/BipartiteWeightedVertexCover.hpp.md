@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
     title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html
@@ -137,7 +137,7 @@ data:
   requiredBy:
   - tests/daily_bipartite_tools.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 documentation_of: daily/graph/BipartiteWeightedVertexCover.hpp

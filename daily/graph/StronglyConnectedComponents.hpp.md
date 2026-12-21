@@ -9,7 +9,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DirectedShortestCycles.hpp
     title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
   - icon: ':warning:'
@@ -19,7 +19,7 @@ data:
     path: daily/graph/DirectedWalkPeriod.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u9589\u6B69\u9053\u9577\u306E\u5468\
       \u671F\u3068\u5270\u4F59 (DirectedWalkPeriod)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
@@ -65,13 +65,13 @@ data:
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
     title: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
     title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - icon: ':x:'
@@ -79,7 +79,7 @@ data:
     title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html
@@ -163,7 +163,7 @@ data:
   - daily/graph/DirectedShortestCycles.hpp
   - daily/graph/ShortestWalkCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp

@@ -5,7 +5,7 @@ data:
     path: daily/graph/BoundedOutdegreeOrientation.hpp
     title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D\
       \u4ED8\u3051 (BoundedOutdegreeOrientation)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'

@@ -9,7 +9,7 @@ data:
   - icon: ':warning:'
     path: daily/dp/CausalMongeDP.hpp
     title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
@@ -32,12 +32,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
     title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html
@@ -107,7 +107,7 @@ data:
   - daily/convolution/ConvexKernelMin.hpp
   - daily/dp/CausalMongeDP.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/DynamicStarCut.hpp
     title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
       \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"

@@ -13,7 +13,7 @@ data:
     path: daily/optimization/KBestAssignments.hpp
     title: "\u8CBB\u7528\u306E\u5C0F\u3055\u3044\u9806\u306B\u5217\u6319\u3059\u308B\
       \u9577\u65B9\u5F62\u5272\u5F53"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   - icon: ':warning:'

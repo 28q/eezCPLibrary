@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/EulerCompletion.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
       \u88DC\u5B8C\u6570"
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []

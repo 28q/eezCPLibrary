@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/EulerCompletion.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
       \u88DC\u5B8C\u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/graph/ForestPartition.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
       \u304D\u7DCF\u548C"
@@ -20,13 +20,13 @@ data:
     path: tests/minor_index.cpp
     title: tests/minor_index.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
   - icon: ':x:'
@@ -34,7 +34,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html
@@ -200,7 +200,7 @@ data:
   - fast/graph/EulerCompletion.hpp
   - fast/graph/ForestPartition.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp

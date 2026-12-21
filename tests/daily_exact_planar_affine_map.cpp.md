@@ -5,7 +5,7 @@ data:
     path: daily/geometry/ExactPlanarAffineMap.hpp
     title: "\u6574\u6570\u306E\u5BFE\u5FDC\u70B9\u3092\u901A\u308B\u5E73\u9762\u30A2\
       \u30D5\u30A3\u30F3\u5909\u63DB"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy: []

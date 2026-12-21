@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/geometry/ArgumentSort.hpp
     title: "\u6574\u6570\u70B9\u306E\u504F\u89D2\u30BD\u30FC\u30C8"
   - icon: ':warning:'
