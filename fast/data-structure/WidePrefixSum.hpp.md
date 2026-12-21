@@ -9,12 +9,12 @@ data:
     path: tests/wide_prefix_sum.cpp
     title: tests/wide_prefix_sum.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
     title: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html
@@ -173,7 +173,7 @@ data:
   - benchmarks/wide_prefix_sum.cpp
   - tests/wide_prefix_sum.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
 documentation_of: fast/data-structure/WidePrefixSum.hpp

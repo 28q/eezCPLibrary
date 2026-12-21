@@ -12,7 +12,7 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/RangeModuloSum.hpp
     title: "\u533A\u9593\u5270\u4F59\u66F4\u65B0\u3068\u533A\u9593\u548C"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"

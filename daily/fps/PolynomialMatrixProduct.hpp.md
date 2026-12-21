@@ -8,7 +8,7 @@ data:
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\

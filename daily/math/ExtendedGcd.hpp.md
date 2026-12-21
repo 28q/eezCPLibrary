@@ -19,7 +19,7 @@ data:
   - icon: ':warning:'
     path: daily/math/LinearDiophantineBox.hpp
     title: "\u9577\u65B9\u5F62\u5185\u306E\u4E00\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -131,6 +131,9 @@ data:
     path: tests/daily_sparse_and_spectrum.cpp
     title: tests/daily_sparse_and_spectrum.cpp
   - icon: ':warning:'
+    path: tests/daily_sparse_bivariate_series.cpp
+    title: tests/daily_sparse_bivariate_series.cpp
+  - icon: ':warning:'
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
   - icon: ':warning:'
@@ -146,13 +149,13 @@ data:
     path: verify/custom/cses-counting-tilings.cpp
     title: verify/custom/cses-counting-tilings.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
     title: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
   - icon: ':x:'
@@ -178,7 +181,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html
@@ -231,6 +234,7 @@ data:
   - tests/daily_dual_number.cpp
   - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_exact_walk_and_ring.cpp
+  - tests/daily_sparse_bivariate_series.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_alias_bernstein.cpp
@@ -266,7 +270,7 @@ data:
   - tests/daily_number_algebra.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp

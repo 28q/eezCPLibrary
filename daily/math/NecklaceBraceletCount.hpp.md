@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
+  - icon: ':warning:'
+    path: tests/daily_weighted_cycle_orbits.cpp
+    title: tests/daily_weighted_cycle_orbits.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -60,6 +63,7 @@ data:
   isVerificationFile: false
   path: daily/math/NecklaceBraceletCount.hpp
   requiredBy:
+  - tests/daily_weighted_cycle_orbits.cpp
   - tests/daily_banded_and_counting.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

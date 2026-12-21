@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"

@@ -13,7 +13,7 @@ data:
     path: daily/data-structure/IntervalOverlapIndex.hpp
     title: "\u5897\u6E1B\u3059\u308B\u533A\u9593\u306E\u4EA4\u5DEE\u3092ID\u4ED8\u304D\
       \u3067\u5217\u6319"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -21,11 +21,11 @@ data:
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
       \u90E8\u5206\u5217\u548C"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/PersistentLiChao.hpp
     title: "\u904E\u53BB\u306E\u7248\u304B\u3089\u5206\u5C90\u3067\u304D\u308B\u76F4\
       \u7DDA\u30FB\u7DDA\u5206\u6700\u5C0F\u5024"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"

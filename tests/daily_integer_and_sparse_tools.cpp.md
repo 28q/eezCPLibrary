@@ -15,11 +15,11 @@ data:
   - icon: ':x:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':x:'

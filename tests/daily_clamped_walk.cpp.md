@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
       \u6210\u3068\u9006\u50CF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"

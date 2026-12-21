@@ -8,7 +8,7 @@ data:
     path: daily/fps/CountingSeries.hpp
     title: "\u90E8\u5206\u548C\u306E\u500B\u6570\u30FBEuler \u5909\u63DB\u30FBStirling\
       \ \u6570\u30FBBell \u6570\u3068\u6BCD\u95A2\u6570"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -28,7 +28,7 @@ data:
     path: daily/fps/RiordanArray.hpp
     title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
       Riordan \u914D\u5217"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/SeriesComposition.hpp
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
       Lagrange \u53CD\u8EE2"

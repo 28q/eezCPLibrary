@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/convolution/subset_convolution.hpp
     title: "\u90E8\u5206\u96C6\u5408\u7573\u307F\u8FBC\u307F"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\

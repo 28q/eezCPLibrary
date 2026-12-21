@@ -15,7 +15,7 @@ data:
   - icon: ':x:'
     path: daily/math/BernoulliNumbers.hpp
     title: "Bernoulli \u6570\u3068\u7D2F\u4E57\u548C"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -23,7 +23,7 @@ data:
     path: daily/math/JosephusSurvivor.hpp
     title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\u306E\u6700\u5F8C\u306E\u751F\u5B58\
       \u8005"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'

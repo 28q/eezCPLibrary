@@ -5,11 +5,11 @@ data:
     path: daily/data-structure/DenseSegmentTree2D.hpp
     title: "\u70B9\u4EE3\u5165\u4ED8\u304D\u306E\u5BC6\u306A\u9577\u65B9\u5F62\u96C6\
       \u7D04"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/OrderedFoldMap.hpp
     title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D\
       \u533A\u9593\u7A4D\u30DE\u30C3\u30D7"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/PersistentDistinctRange.hpp
     title: "\u7167\u4F1A\u3092\u5148\u8AAD\u307F\u3057\u306A\u3044\u9759\u7684\u533A\
       \u9593\u306E\u7A2E\u985E\u6570"
@@ -17,7 +17,7 @@ data:
     path: daily/data-structure/RollbackLazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u7BC4\u56F2\u66F4\
       \u65B0\u3092\u5DFB\u304D\u623B\u3059"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"

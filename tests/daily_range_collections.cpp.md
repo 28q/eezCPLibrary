@@ -11,11 +11,11 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/FenwickTree2D.hpp
     title: "2\u6B21\u5143 Fenwick \u6728\uFF08\u5BC6\u306A\u683C\u5B50\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/RangeModeIndex.hpp
     title: "\u9759\u7684\u533A\u9593\u6700\u983B\u5024\uFF08\u7167\u4F1A\u306E\u4E8B\
       \u524D\u767B\u9332\u4E0D\u8981\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTreeBeats.hpp
     title: "\u533A\u9593 min\u30FBmax\u30FB\u52A0\u7B97\u66F4\u65B0\u3068\u533A\u9593\
       \u96C6\u7D04"

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/PersistentRangeFold.hpp
     title: "\u533A\u9593\u4F5C\u7528\u30FB\u5C65\u6B74\u9593\u30B3\u30D4\u30FC\u30FB\
       \u9806\u5E8F\u4ED8\u304D\u96C6\u7D04 (PersistentRangeFold)"

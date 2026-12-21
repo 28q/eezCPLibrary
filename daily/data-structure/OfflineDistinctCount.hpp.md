@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -10,12 +10,12 @@ data:
     path: tests/daily_range_queries_and_sets.cpp
     title: tests/daily_range_queries_and_sets.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineDistinctCount.hpp.html
@@ -113,7 +113,7 @@ data:
   requiredBy:
   - tests/daily_range_queries_and_sets.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
 documentation_of: daily/data-structure/OfflineDistinctCount.hpp

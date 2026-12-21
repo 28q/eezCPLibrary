@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/DynamicArithmeticSubarrays.hpp
     title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u7B49\u5DEE\u90E8\u5206\u914D\u5217\
       \u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"

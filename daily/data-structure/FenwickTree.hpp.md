@@ -13,14 +13,14 @@ data:
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/OfflineDistinctCount.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/data-structure/OfflineDynamicRangeKth.hpp
     title: "\u70B9\u4EE3\u5165\u3092\u542B\u3080\u30AA\u30D5\u30E9\u30A4\u30F3\u533A\
       \u9593\u7B2Ck\u8981\u7D20"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/OfflinePointRectangleSum.hpp
     title: "\u9759\u7684\u306A\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u548C"
   - icon: ':warning:'
@@ -134,13 +134,13 @@ data:
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - icon: ':x:'
@@ -148,7 +148,7 @@ data:
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html
@@ -296,7 +296,7 @@ data:
   - tests/daily_palindrome_range_counts.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp

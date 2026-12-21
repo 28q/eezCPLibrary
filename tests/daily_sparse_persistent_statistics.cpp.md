@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -9,7 +9,7 @@ data:
     path: daily/data-structure/HeavyHitters.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u983B\u51FA\u5019\u88DC\u3068\u983B\u5EA6\u306E\
       \u4E0A\u4E0B\u754C"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/PersistentUnionFind.hpp
     title: "\u5B8C\u5168\u6C38\u7D9A Union-Find\uFF08\u5206\u5C90\u3067\u304D\u308B\
       \u9023\u7D50\u6027\uFF09"
@@ -20,7 +20,7 @@ data:
     path: daily/data-structure/RectangleSparseTable.hpp
     title: "\u9759\u7684\u306A\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u5024\u30FB\u51AA\
       \u7B49\u96C6\u7D04"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"

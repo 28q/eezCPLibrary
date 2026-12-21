@@ -8,26 +8,26 @@ data:
     path: daily/data-structure/EliasFano.hpp
     title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
       \u5727\u7E2E\u3068\u63A2\u7D22"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
       \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
   - icon: ':warning:'
     path: daily/data-structure/StaticBitVector.hpp
     title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []

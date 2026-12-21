@@ -6,7 +6,7 @@ data:
     path: math/modint998.hpp
     title: math/modint998.hpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
   - icon: ':x:'
@@ -17,7 +17,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/math/modint998.hpp.html
@@ -233,7 +233,7 @@ data:
   requiredBy:
   - math/modint998.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp

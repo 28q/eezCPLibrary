@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: fast/data-structure/PowerRope.hpp
     title: "\u5727\u7E2E\u30FB\u7E70\u308A\u8FD4\u3057\u53EF\u80FD\u306A\u6C38\u7D9A\
       \u5217"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/point_set_range_composite_large_array
@@ -140,7 +140,7 @@ data:
   path: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
 layout: document

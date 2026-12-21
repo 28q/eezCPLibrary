@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -34,6 +34,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
+  - icon: ':warning:'
+    path: tests/daily_sparse_bivariate_series.cpp
+    title: tests/daily_sparse_bivariate_series.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -573,11 +576,20 @@ data:
     \            auto delta=f-logarithm(g,h);\n            delta[0]+=1;\n        \
     \    g=mul(g,delta);\n            // Correct through total degree 2m-1, including\
     \ the inverse for the next step.\n            if (2*m<limit) h=extend_inverse(g,h);\n\
-    \        }\n        return g;\n    }\n    Series pow(Series f,std::uint64_t k)\
-    \ const {\n        check(f);\n        Series g(size());\n        g[0]=1;\n   \
-    \     if (f[0]==0 && k>=limit) return Series(size());\n        for (; k; k>>=1)\
-    \ {\n            if (k&1) g=mul(g,f);\n            if (k>1) f=mul(f,f);\n    \
-    \    }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n"
+    \        }\n        return g;\n    }\n    // Root of a unit with prescribed constant\
+    \ term; no claim about nonunit roots.\n    std::optional<Series> unit_root(const\
+    \ Series& f,std::uint64_t k,mint root_constant) const {\n        check(f);\n \
+    \       if (!k) throw std::invalid_argument(\"box zeroth root\");\n        const\
+    \ mint inv_c=f[0].inv(),inv_k=mint(k).inv();\n        if (root_constant.pow(k)!=f[0])\
+    \ return std::nullopt;\n        if (k==1) return f;\n        return exp(log(f*inv_c)*inv_k)*root_constant;\n\
+    \    }\n    std::optional<Series> unit_sqrt(const Series& f) const {\n       \
+    \ check(f);\n        if (f[0]==0) throw std::domain_error(\"box square root needs\
+    \ a unit\");\n        auto r=modular_sqrt_prime(f[0].val(),ntt998::mod);\n   \
+    \     return r?unit_root(f,2,mint(*r)):std::nullopt;\n    }\n    Series pow(Series\
+    \ f,std::uint64_t k) const {\n        check(f);\n        Series g(size());\n \
+    \       g[0]=1;\n        if (f[0]==0 && k>=limit) return Series(size());\n   \
+    \     for (; k; k>>=1) {\n            if (k&1) g=mul(g,f);\n            if (k>1)\
+    \ f=mul(f,f);\n        }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/MultivariateSeries.hpp\n\
     // https://28q.github.io/eezCPLibrary/daily/fps/MultivariateSeries.hpp.html\n\
     #include \"FPS.hpp\"\n\nnamespace eez::daily::fps998 {\nusing ntt998::mint;\n\
@@ -619,11 +631,20 @@ data:
     \            auto delta=f-logarithm(g,h);\n            delta[0]+=1;\n        \
     \    g=mul(g,delta);\n            // Correct through total degree 2m-1, including\
     \ the inverse for the next step.\n            if (2*m<limit) h=extend_inverse(g,h);\n\
-    \        }\n        return g;\n    }\n    Series pow(Series f,std::uint64_t k)\
-    \ const {\n        check(f);\n        Series g(size());\n        g[0]=1;\n   \
-    \     if (f[0]==0 && k>=limit) return Series(size());\n        for (; k; k>>=1)\
-    \ {\n            if (k&1) g=mul(g,f);\n            if (k>1) f=mul(f,f);\n    \
-    \    }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n"
+    \        }\n        return g;\n    }\n    // Root of a unit with prescribed constant\
+    \ term; no claim about nonunit roots.\n    std::optional<Series> unit_root(const\
+    \ Series& f,std::uint64_t k,mint root_constant) const {\n        check(f);\n \
+    \       if (!k) throw std::invalid_argument(\"box zeroth root\");\n        const\
+    \ mint inv_c=f[0].inv(),inv_k=mint(k).inv();\n        if (root_constant.pow(k)!=f[0])\
+    \ return std::nullopt;\n        if (k==1) return f;\n        return exp(log(f*inv_c)*inv_k)*root_constant;\n\
+    \    }\n    std::optional<Series> unit_sqrt(const Series& f) const {\n       \
+    \ check(f);\n        if (f[0]==0) throw std::domain_error(\"box square root needs\
+    \ a unit\");\n        auto r=modular_sqrt_prime(f[0].val(),ntt998::mod);\n   \
+    \     return r?unit_root(f,2,mint(*r)):std::nullopt;\n    }\n    Series pow(Series\
+    \ f,std::uint64_t k) const {\n        check(f);\n        Series g(size());\n \
+    \       g[0]=1;\n        if (f[0]==0 && k>=limit) return Series(size());\n   \
+    \     for (; k; k>>=1) {\n            if (k&1) g=mul(g,f);\n            if (k>1)\
+    \ f=mul(f,f);\n        }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n"
   dependsOn:
   - daily/fps/FPS.hpp
   - daily/convolution/ntt998.hpp
@@ -636,8 +657,9 @@ data:
   isVerificationFile: false
   path: daily/fps/MultivariateSeries.hpp
   requiredBy:
+  - tests/daily_sparse_bivariate_series.cpp
   - tests/daily_fps_advanced.cpp
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 17:25:21+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/MultivariateSeries.hpp
@@ -662,11 +684,16 @@ title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
 - `box.inv(f), box.log(f), box.exp(f)` は定数項がそれぞれ非零、1、0 のときの逆元、対数、指数。
 - `box.pow(f,k)` は非負の 64 ビット整数乗。定数項 0 でもよく、0 乗は 1。
 
+- `box.unit_root(f,k,c)` は定数項が単元の $f$ に対し、定数項が指定値 $c$ である $k$ 乗根を返す。$k>0$ かつ法の倍数でないこと。$c^k$ が $f$ の定数項と一致しない場合は `std::nullopt`。
+- `box.unit_sqrt(f)` は定数項の根を自動で一つ選ぶ平方根。定数項が非平方剰余なら `std::nullopt`、0 なら `std::domain_error`。定数項 0 の根の存在判定ではない。
+
 ## 計算量
 
 $P=\\prod_i(2d_i-1)$、$D=1+\\sum_i(d_i-1)$ とする。桁上がりを防ぐため各軸を広げるので、**P が $2^{23}$ 以下**であること。変数が多い場合は入力長より P が大幅に大きくなる。
 積は $O(P\\log P)$ 時間。逆元・対数・指数は全次数の精度を倍化し、$O(P\\log P\\log(D+1))$ 時間。
 整数冪は $O(P\\log P\\log(k+2))$ 時間。各演算の追加領域は $O(P)$。
+
+単元の根は $f$ を定数項で正規化してから対数・指数を各 1 回計算する。分岐の定数項の検証に $O(\log k)$ のスカラー演算が加わる。
 
 ## 使用例
 

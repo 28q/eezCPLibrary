@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -55,6 +55,10 @@ data:
     title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
       Riordan \u914D\u5217"
   - icon: ':warning:'
+    path: daily/fps/WeightedCycleOrbits.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
+      \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: tests/daily_fps_enumeration.cpp
     title: tests/daily_fps_enumeration.cpp
   - icon: ':warning:'
@@ -69,6 +73,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_transforms.cpp
     title: tests/daily_fps_transforms.cpp
+  - icon: ':warning:'
+    path: tests/daily_weighted_cycle_orbits.cpp
+    title: tests/daily_weighted_cycle_orbits.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -752,10 +759,12 @@ data:
   - daily/fps/RiordanArray.hpp
   - daily/fps/PolynomialSamples.hpp
   - daily/fps/LabeledStructures.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_fps_transforms.cpp
   - tests/daily_fps_moments.cpp
   - tests/daily_fps_enumeration.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
   - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

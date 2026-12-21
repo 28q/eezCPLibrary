@@ -28,11 +28,14 @@ data:
     path: daily/fps/DifferentialSeries.hpp
     title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
       \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
+  - icon: ':warning:'
+    path: daily/fps/FactoredPartialFractions.hpp
+    title: "\u591A\u9805\u5F0F\u3079\u304D\u306E\u90E8\u5206\u5206\u6570\u5206\u89E3"
   - icon: ':warning:'
     path: daily/fps/GeometricMoments.hpp
     title: "\u7B49\u5DEE\u6570\u5217\u306E\u7D2F\u4E57\u548C\u30FB\u6307\u6570\u91CD\
@@ -112,7 +115,7 @@ data:
     path: daily/fps/RiordanArray.hpp
     title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
       Riordan \u914D\u5217"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/SeriesComposition.hpp
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
       Lagrange \u53CD\u8EE2"
@@ -128,6 +131,10 @@ data:
     path: daily/fps/TridiagonalWalk.hpp
     title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB\
       \u521D\u5230\u9054\u30FB\u521D\u5E30\u9084\u306E\u6BCD\u95A2\u6570"
+  - icon: ':warning:'
+    path: daily/fps/WeightedCycleOrbits.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
+      \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
     path: daily/math/BinomialValuationHistogram.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
@@ -162,6 +169,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_exact_math.cpp
     title: tests/daily_exact_math.cpp
+  - icon: ':warning:'
+    path: tests/daily_factored_partial_fractions.cpp
+    title: tests/daily_factored_partial_fractions.cpp
   - icon: ':warning:'
     path: tests/daily_factorial_coprime_and_chain.cpp
     title: tests/daily_factorial_coprime_and_chain.cpp
@@ -217,6 +227,12 @@ data:
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
   - icon: ':warning:'
+    path: tests/daily_sparse_bivariate_series.cpp
+    title: tests/daily_sparse_bivariate_series.cpp
+  - icon: ':warning:'
+    path: tests/daily_weighted_cycle_orbits.cpp
+    title: tests/daily_weighted_cycle_orbits.cpp
+  - icon: ':warning:'
     path: tests/divisor_convolution.cpp
     title: tests/divisor_convolution.cpp
   - icon: ':warning:'
@@ -242,8 +258,14 @@ data:
     path: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
     title: verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
   - icon: ':x:'
+    path: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
   - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
@@ -415,6 +437,7 @@ data:
   - daily/fps/SeriesComposition.hpp
   - daily/fps/BivariateRational.hpp
   - daily/fps/ImplicitSystem.hpp
+  - daily/fps/FactoredPartialFractions.hpp
   - daily/fps/HomogeneousTransform.hpp
   - daily/fps/ProductTree.hpp
   - daily/fps/PolynomialSamples.hpp
@@ -425,6 +448,7 @@ data:
   - daily/fps/LabeledStructures.hpp
   - daily/fps/FPS.hpp
   - daily/fps/ContinuedFraction.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
   - daily/math/BinomialValuationHistogram.hpp
   - daily/math/ModularPowerOrbit.hpp
   - daily/math/PowerTower.hpp
@@ -436,6 +460,7 @@ data:
   - daily/math/PerfectPowerPairs.hpp
   - daily/convolution/DivisorConvolution.hpp
   - tests/daily_fps_steps.cpp
+  - tests/daily_sparse_bivariate_series.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_exact_math.cpp
   - tests/daily_fps_system.cpp
@@ -452,8 +477,10 @@ data:
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_mod_fps.cpp
   - tests/modular_square_roots.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/composite_binomial.cpp
+  - tests/daily_factored_partial_fractions.cpp
   - tests/daily_rank_carry_and_convex.cpp
   - tests/daily_fps_points.cpp
   - tests/daily_rational_queries.cpp
@@ -477,8 +504,10 @@ data:
   - verify/verify-yosupo-math/yosupo-factorize.test.cpp
   - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

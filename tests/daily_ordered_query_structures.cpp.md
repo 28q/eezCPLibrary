@@ -8,11 +8,11 @@ data:
     path: daily/data-structure/FractionalCascade.hpp
     title: "\u8907\u6570\u306E\u6574\u5217\u6E08\u307F\u5217\u3067\u540C\u3058\u5024\
       \u3092\u4E8C\u5206\u63A2\u7D22"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/MinMaxHeap.hpp
     title: "\u6700\u5C0F\u30FB\u6700\u5927\u3092\u53D6\u308A\u51FA\u305B\u308B\u4E21\
       \u7AEF\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/WaveletRangeSum.hpp
     title: "\u30AD\u30FC\u3068\u91CD\u307F\u3092\u5206\u96E2\u3057\u305F Wavelet Matrix\
       \ \u533A\u9593\u548C"

@@ -5,14 +5,14 @@ data:
     path: daily/linear-algebra/MatrixKrylov.hpp
     title: "\u7DDA\u5F62\u5199\u50CF\u306EKrylov\u5217\u3068\u30D9\u30AF\u30C8\u30EB\
       \u7D2F\u4E57"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   - icon: ':x:'
     path: daily/math/GaussianBinomial.hpp
     title: "\u30AC\u30A6\u30B9\u4E8C\u9805\u4FC2\u6570"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []

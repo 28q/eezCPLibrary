@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -49,10 +49,16 @@ data:
   - icon: ':warning:'
     path: tests/daily_fps_transforms.cpp
     title: tests/daily_fps_transforms.cpp
-  _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+  - icon: ':x:'
+    path: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+    title: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/fps/SeriesComposition.hpp.html
@@ -673,8 +679,10 @@ data:
   - tests/daily_fps_transforms.cpp
   - tests/daily_fps_enumeration.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
 documentation_of: daily/fps/SeriesComposition.hpp
 layout: document
 title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\

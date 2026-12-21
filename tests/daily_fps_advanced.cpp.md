@@ -8,7 +8,7 @@ data:
     path: daily/fps/DifferentialSeries.hpp
     title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570\
       \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -30,7 +30,7 @@ data:
   - icon: ':x:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/SeriesComposition.hpp
     title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
       Lagrange \u53CD\u8EE2"
@@ -586,12 +586,21 @@ data:
     \            auto delta=f-logarithm(g,h);\n            delta[0]+=1;\n        \
     \    g=mul(g,delta);\n            // Correct through total degree 2m-1, including\
     \ the inverse for the next step.\n            if (2*m<limit) h=extend_inverse(g,h);\n\
-    \        }\n        return g;\n    }\n    Series pow(Series f,std::uint64_t k)\
-    \ const {\n        check(f);\n        Series g(size());\n        g[0]=1;\n   \
-    \     if (f[0]==0 && k>=limit) return Series(size());\n        for (; k; k>>=1)\
-    \ {\n            if (k&1) g=mul(g,f);\n            if (k>1) f=mul(f,f);\n    \
-    \    }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n#line\
-    \ 2 \"daily/fps/DifferentialSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/DifferentialSeries.hpp.html\n\
+    \        }\n        return g;\n    }\n    // Root of a unit with prescribed constant\
+    \ term; no claim about nonunit roots.\n    std::optional<Series> unit_root(const\
+    \ Series& f,std::uint64_t k,mint root_constant) const {\n        check(f);\n \
+    \       if (!k) throw std::invalid_argument(\"box zeroth root\");\n        const\
+    \ mint inv_c=f[0].inv(),inv_k=mint(k).inv();\n        if (root_constant.pow(k)!=f[0])\
+    \ return std::nullopt;\n        if (k==1) return f;\n        return exp(log(f*inv_c)*inv_k)*root_constant;\n\
+    \    }\n    std::optional<Series> unit_sqrt(const Series& f) const {\n       \
+    \ check(f);\n        if (f[0]==0) throw std::domain_error(\"box square root needs\
+    \ a unit\");\n        auto r=modular_sqrt_prime(f[0].val(),ntt998::mod);\n   \
+    \     return r?unit_root(f,2,mint(*r)):std::nullopt;\n    }\n    Series pow(Series\
+    \ f,std::uint64_t k) const {\n        check(f);\n        Series g(size());\n \
+    \       g[0]=1;\n        if (f[0]==0 && k>=limit) return Series(size());\n   \
+    \     for (; k; k>>=1) {\n            if (k&1) g=mul(g,f);\n            if (k>1)\
+    \ f=mul(f,f);\n        }\n        return g;\n    }\n};\n} // namespace eez::daily::fps998\n\
+    #line 2 \"daily/fps/DifferentialSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/DifferentialSeries.hpp.html\n\
     #line 4 \"daily/fps/DifferentialSeries.hpp\"\n\nnamespace eez::daily::fps998 {\n\
     using ntt998::mint;\nusing ntt998::usize;\n\n// y' = a y + b. The integrating\
     \ factor is 1/E where E=exp(integral a).\ninline Series linear_ode(const Series&\
@@ -935,7 +944,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fps_advanced.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 17:25:21+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fps_advanced.cpp

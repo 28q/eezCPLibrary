@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -40,6 +40,9 @@ data:
     title: "\u5DE1\u56DE\u7573\u307F\u8FBC\u307F\u30FB\u5270\u4F59\u5225\u306E\u500B\
       \u6570\u30FB\u7D2F\u4E57\u3068\u7B49\u6BD4\u548C"
   - icon: ':warning:'
+    path: daily/fps/FactoredPartialFractions.hpp
+    title: "\u591A\u9805\u5F0F\u3079\u304D\u306E\u90E8\u5206\u5206\u6570\u5206\u89E3"
+  - icon: ':warning:'
     path: daily/fps/PartialFractions.hpp
     title: "\u91CD\u6839\u306B\u5BFE\u5FDC\u3057\u305F\u90E8\u5206\u5206\u6570\u5206\
       \u89E3\u3068\u518D\u5408\u6210"
@@ -60,6 +63,9 @@ data:
     path: daily/fps/TridiagonalWalk.hpp
     title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB\
       \u521D\u5230\u9054\u30FB\u521D\u5E30\u9084\u306E\u6BCD\u95A2\u6570"
+  - icon: ':warning:'
+    path: tests/daily_factored_partial_fractions.cpp
+    title: tests/daily_factored_partial_fractions.cpp
   - icon: ':warning:'
     path: tests/daily_fps_advanced.cpp
     title: tests/daily_fps_advanced.cpp
@@ -764,6 +770,7 @@ data:
   requiredBy:
   - daily/fps/RationalHadamard.hpp
   - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/FactoredPartialFractions.hpp
   - daily/fps/PolynomialSamples.hpp
   - daily/fps/CyclicSeries.hpp
   - daily/fps/RationalQueries.hpp
@@ -771,6 +778,7 @@ data:
   - daily/fps/ContinuedFraction.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_fps_advanced.cpp
+  - tests/daily_factored_partial_fractions.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

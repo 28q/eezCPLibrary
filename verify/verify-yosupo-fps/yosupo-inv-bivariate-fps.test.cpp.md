@@ -11,6 +11,11 @@ data:
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
+  - icon: ':x:'
+    path: daily/fps/SparseBivariateSeries.hpp
+    title: "\u758E\u306A2\u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\
+      \u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u5358\u5143\u306E\u51AA\u3068\
+      \u6839"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: true
@@ -141,7 +146,76 @@ data:
     \          std::copy_n(append.data()+i*stride,width,g.data()+(ready+i)*width);\n\
     \        ready=next;\n    }\n    if (!transpose) return g;\n    for (std::size_t\
     \ i=0;i<height;++i)\n        for (std::size_t j=0;j<width;++j) transposed[j*height+i]=g[i*width+j];\n\
-    \    return transposed;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
+    \    return transposed;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\
+    \n// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+    #line 10 \"daily/fps/SparseBivariateSeries.hpp\"\n#include <tuple>\n#line 13 \"\
+    daily/fps/SparseBivariateSeries.hpp\"\n\nnamespace eez::daily {\n\n// A sparse\
+    \ operand in F[x,y]/(x^h,y^w). Results are dense, [x^i y^j] at i*w+j.\ntemplate<class\
+    \ F> class SparseBivariateSeries {\npublic:\n    using size_type=std::size_t;\n\
+    \    using Poly=std::vector<F>;\n    struct Term { size_type x,y; F value; };\n\
+    private:\n    size_type h,w;\n    std::vector<Term> tail;\n    F c=F(0);\n   \
+    \ enum class Op { divide, log, exp, power };\n\n    static F inverse_of(F x) {\n\
+    \        if (x==F(0)) throw std::domain_error(\"sparse bivariate FPS: nonunit\"\
+    );\n        const F u=[&] { if constexpr(requires { x.inv(); }) return x.inv();\
+    \ else return F(1)/x; }();\n        if (!(u*x==F(1))) throw std::domain_error(\"\
+    sparse bivariate FPS: nonunit\");\n        return u;\n    }\n    static F scalar_power(F\
+    \ x,std::uint64_t n) {\n        F v(1);\n        while (n) { if (n&1) v=v*x; n>>=1;\
+    \ if (n) x=x*x; }\n        return v;\n    }\n    static Poly inverse_indices(size_type\
+    \ n) {\n        Poly v(n,F(1));\n        for (size_type i=1;i<n;++i) v[i]=v[i-1]*F(i);\n\
+    \        F r=inverse_of(v.back());\n        for (size_type i=n-1;i>0;--i) { v[i]=v[i-1]*r;\
+    \ r=r*F(i); }\n        return v;\n    }\n\n    template<Op op> Poly solve(Poly\
+    \ a,F alpha,F inv_c) const {\n        if (tail.empty()) {\n            if constexpr(op==Op::divide)\
+    \ for (auto& x:a) x=x*inv_c;\n            return a;\n        }\n        Poly inv;\n\
+    \        if constexpr(op!=Op::divide) inv=inverse_indices(std::max(h,w));\n  \
+    \      for (size_type i=0;i<h;++i) for (size_type j=0;j<w;++j) {\n           \
+    \ const size_type idx=i*w+j;\n            if constexpr(op!=Op::divide) if (!idx)\
+    \ continue;\n            // Use x*d/dx for i>0; the x=0 row only needs y*d/dy.\n\
+    \            const size_type d=i?i:j;\n            F sum(0);\n            for\
+    \ (const auto& t:tail) {\n                if (t.x>i) break;\n                if\
+    \ (t.y>j) continue;\n                F v=t.value*a[(i-t.x)*w+j-t.y];\n       \
+    \         if constexpr(op==Op::divide) sum=sum-v;\n                else {\n  \
+    \                  const auto u=i?t.x:t.y;\n                    if constexpr(op==Op::log)\
+    \ sum=sum-F(d-u)*v;\n                    if constexpr(op==Op::exp) sum=sum+F(u)*v;\n\
+    \                    if constexpr(op==Op::power) sum=sum+(alpha*F(u)-F(d-u))*v;\n\
+    \                }\n            }\n            if constexpr(op==Op::divide) a[idx]=(a[idx]+sum)*inv_c;\n\
+    \            if constexpr(op==Op::log) a[idx]=a[idx]+sum*inv[d];\n           \
+    \ if constexpr(op==Op::exp) a[idx]=sum*inv[d];\n            if constexpr(op==Op::power)\
+    \ a[idx]=sum*inv[d]*inv_c;\n        }\n        return a;\n    }\n    Poly constant(F\
+    \ value) const {\n        Poly a(h*w,F(0)); if (!a.empty()) a[0]=value; return\
+    \ a;\n    }\npublic:\n    SparseBivariateSeries(size_type height,size_type width,std::span<const\
+    \ Term> terms)\n        : h(height),w(width),tail(terms.begin(),terms.end()) {\n\
+    \        if (w && h>std::numeric_limits<size_type>::max()/w) throw std::length_error(\"\
+    sparse bivariate FPS: shape\");\n        for (const auto& t:tail) if (t.x>=h ||\
+    \ t.y>=w) throw std::invalid_argument(\"sparse bivariate FPS: term outside shape\"\
+    );\n        const auto less=[](const Term& a,const Term& b) { return std::tie(a.x,a.y)<std::tie(b.x,b.y);\
+    \ };\n        if (!std::is_sorted(tail.begin(),tail.end(),less)) std::sort(tail.begin(),tail.end(),less);\n\
+    \        size_type n=0;\n        for (const auto& t:tail) {\n            if (!t.x\
+    \ && !t.y) c=c+t.value;\n            else if (n && t.x==tail[n-1].x && t.y==tail[n-1].y)\
+    \ tail[n-1].value=tail[n-1].value+t.value;\n            else tail[n++]=t;\n  \
+    \      }\n        tail.resize(n);\n        std::erase_if(tail,[](const Term& t){return\
+    \ t.value==F(0);});\n    }\n    // Dense numerator divided by this sparse denominator.\n\
+    \    Poly divide(std::span<const F> numerator) const {\n        if (numerator.size()!=h*w)\
+    \ throw std::invalid_argument(\"sparse bivariate FPS: numerator shape\");\n  \
+    \      if (numerator.empty()) return {};\n        return solve<Op::divide>(Poly(numerator.begin(),numerator.end()),F(0),inverse_of(c));\n\
+    \    }\n    Poly inverse() const {\n        if (!h||!w) return {};\n        return\
+    \ solve<Op::divide>(constant(F(1)),F(0),inverse_of(c));\n    }\n    Poly log()\
+    \ const {\n        if (!h||!w) return {};\n        if (!(c==F(1))) throw std::invalid_argument(\"\
+    sparse bivariate FPS: log constant\");\n        Poly r=constant(F(0)); for (const\
+    \ auto& t:tail) r[t.x*w+t.y]=t.value;\n        return solve<Op::log>(std::move(r),F(0),F(1));\n\
+    \    }\n    Poly exp() const {\n        if (!h||!w) return {};\n        if (!(c==F(0)))\
+    \ throw std::invalid_argument(\"sparse bivariate FPS: exp constant\");\n     \
+    \   return solve<Op::exp>(constant(F(1)),F(0),F(1));\n    }\n    // Integer power\
+    \ on a unit; k=0 also works for nonunits. INT64_MIN is supported.\n    Poly unit_power(std::int64_t\
+    \ k) const {\n        if (!h||!w) return {};\n        if (!k) return constant(F(1));\n\
+    \        const F u=inverse_of(c);\n        const auto n=k<0?std::uint64_t(-(k+1))+1:std::uint64_t(k);\n\
+    \        return solve<Op::power>(constant(scalar_power(k<0?u:c,n)),F(k),u);\n\
+    \    }\n    // Select the branch by supplying its constant coefficient. Not a\
+    \ general nonunit root test.\n    std::optional<Poly> unit_root(std::uint64_t\
+    \ k,F root_constant) const {\n        if (!k) throw std::invalid_argument(\"sparse\
+    \ bivariate FPS: zeroth root\");\n        if (!h||!w) return Poly{};\n       \
+    \ const F u=inverse_of(c),a=inverse_of(F(k));\n        if (!(scalar_power(root_constant,k)==c))\
+    \ return std::nullopt;\n        return solve<Op::power>(constant(root_constant),a,u);\n\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
     \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
     \ 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n#line\
     \ 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\nusing\
@@ -197,31 +271,39 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 5 \"verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp\"\
+    \    return out;\n}\n}\n#line 6 \"verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp\"\
     \n#include <iostream>\n\nint main() {\n    std::ios::sync_with_stdio(false);\n\
     \    std::cin.tie(nullptr);\n    using namespace eez::daily;\n    std::size_t\
     \ n,m;\n    if (!(std::cin>>n>>m)) return 0;\n    std::vector<ntt998::mint> f(n*m);\n\
     \    for (auto& value:f) {\n        std::uint32_t x;\n        std::cin>>x;\n \
-    \       value=x;\n    }\n    const auto g=bivariate_series_inverse<ntt998::mint>(f,n,m,ntt998::convolution);\n\
+    \       value=x;\n    }\n    using Sparse=SparseBivariateSeries<ntt998::mint>;\n\
+    \    std::vector<Sparse::Term> terms;\n    for (std::size_t i=0;i<f.size() &&\
+    \ terms.size()<=8;++i)\n        if (f[i]!=0) terms.push_back({i/m,i%m,f[i]});\n\
+    \    const auto g=terms.size()<=8 ? Sparse(n,m,terms).inverse() :\n        bivariate_series_inverse<ntt998::mint>(f,n,m,ntt998::convolution);\n\
     \    for (std::size_t i=0;i<n;++i) for (std::size_t j=0;j<m;++j)\n        std::cout<<g[i*m+j].val()<<(j+1==m?'\\\
     n':' ');\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d\"\
-    \n#include \"../../daily/fps/BivariateSeriesInverse.hpp\"\n#include \"../../daily/convolution/ntt998.hpp\"\
-    \n#include <cstdint>\n#include <iostream>\n\nint main() {\n    std::ios::sync_with_stdio(false);\n\
-    \    std::cin.tie(nullptr);\n    using namespace eez::daily;\n    std::size_t\
-    \ n,m;\n    if (!(std::cin>>n>>m)) return 0;\n    std::vector<ntt998::mint> f(n*m);\n\
-    \    for (auto& value:f) {\n        std::uint32_t x;\n        std::cin>>x;\n \
-    \       value=x;\n    }\n    const auto g=bivariate_series_inverse<ntt998::mint>(f,n,m,ntt998::convolution);\n\
+    \n#include \"../../daily/fps/BivariateSeriesInverse.hpp\"\n#include \"../../daily/fps/SparseBivariateSeries.hpp\"\
+    \n#include \"../../daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#include\
+    \ <iostream>\n\nint main() {\n    std::ios::sync_with_stdio(false);\n    std::cin.tie(nullptr);\n\
+    \    using namespace eez::daily;\n    std::size_t n,m;\n    if (!(std::cin>>n>>m))\
+    \ return 0;\n    std::vector<ntt998::mint> f(n*m);\n    for (auto& value:f) {\n\
+    \        std::uint32_t x;\n        std::cin>>x;\n        value=x;\n    }\n   \
+    \ using Sparse=SparseBivariateSeries<ntt998::mint>;\n    std::vector<Sparse::Term>\
+    \ terms;\n    for (std::size_t i=0;i<f.size() && terms.size()<=8;++i)\n      \
+    \  if (f[i]!=0) terms.push_back({i/m,i%m,f[i]});\n    const auto g=terms.size()<=8\
+    \ ? Sparse(n,m,terms).inverse() :\n        bivariate_series_inverse<ntt998::mint>(f,n,m,ntt998::convolution);\n\
     \    for (std::size_t i=0;i<n;++i) for (std::size_t j=0;j<m;++j)\n        std::cout<<g[i*m+j].val()<<(j+1==m?'\\\
     n':' ');\n}\n"
   dependsOn:
   - daily/fps/BivariateSeriesInverse.hpp
   - daily/fps/FormalPowerSeries.hpp
+  - daily/fps/SparseBivariateSeries.hpp
   - daily/convolution/ntt998.hpp
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-21 17:25:21+09:00'
   verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp

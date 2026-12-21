@@ -8,7 +8,7 @@ data:
     path: daily/fps/ContinuedFraction.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u5206\u6570\u30FB\u4E09\u9805\u6F38\u5316\
       \u5F0F\u30FB\u9023\u7D9A\u884C\u5217\u5F0F"
-  - icon: ':warning:'
+  - icon: ':x:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
