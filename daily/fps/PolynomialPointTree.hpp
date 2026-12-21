@@ -9,6 +9,20 @@
 #include <vector>
 
 namespace eez::daily {
+namespace polynomial_point_tree_detail {
+
+inline constexpr std::size_t direct_pair_cutoff = 32;
+
+template<class T>
+T difference_product_naive(std::span<const T> a, T result) {
+    for (std::size_t i = 0; i < a.size(); ++i)
+        for (std::size_t j = i + 1; j < a.size(); ++j)
+            result = result * (a[i] - a[j]);
+    return result;
+}
+
+} // namespace polynomial_point_tree_detail
+
 template<class T, class Convolve>
 class PolynomialPointTree {
     using Poly = std::vector<T>;
@@ -95,6 +109,21 @@ class PolynomialPointTree {
         evaluate_at(2 * v + 1, m, r, remainder(f, tree_[2 * v + 1]), out);
     }
 
+    T difference_product_at(Size v, Size l, Size r, Poly& values) const {
+        if (r - l <= polynomial_point_tree_detail::direct_pair_cutoff)
+            return polynomial_point_tree_detail::difference_product_naive(Span(points_).subspan(l, r - l), one_);
+        const Size m = l + (r - l) / 2;
+        T left = difference_product_at(2 * v, l, m, values);
+        if (left == zero_) return zero_;
+        T right = difference_product_at(2 * v + 1, m, r, values);
+        T result = left * right;
+        if (result == zero_) return zero_;
+        // At each left point, the right product contributes all cross pairs.
+        evaluate_at(2 * v, l, m, remainder(tree_[2 * v + 1], tree_[2 * v]), values);
+        for (Size i = l; i < m; ++i) result = result * values[i];
+        return result;
+    }
+
     Poly recover(Size v, Size l, Size r, Span weights) const {
         if (r - l == 1) return Poly{weights[l]};
         const Size m = l + (r - l) / 2;
@@ -119,6 +148,13 @@ public:
     Size size() const { return points_.size(); }
 
     Poly product() const { return size() ? tree_[1] : Poly{one_}; }
+
+    // Ordered product of (points[i] - points[j]) over i < j.
+    T difference_product() const {
+        if (size() < 2) return one_;
+        Poly values(size(), zero_);
+        return difference_product_at(1, 0, size(), values);
+    }
 
     // sum_i w[i] product_{j!=i} (X - points[j]), including repeated points.
     Poly weighted_sum(Span w) const {

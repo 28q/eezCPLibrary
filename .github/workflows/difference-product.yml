@@ -1,0 +1,32 @@
+name: Difference Product
+on:
+  push:
+    paths: ['daily/fps/DifferenceProduct.hpp', 'daily/fps/PolynomialPointTree.hpp', 'daily/convolution/ntt998.hpp', 'docs/fps/DifferenceProduct.md', 'tests/difference_product*.cpp', '.github/workflows/difference-product.yml']
+  pull_request:
+    paths: ['daily/fps/DifferenceProduct.hpp', 'daily/fps/PolynomialPointTree.hpp', 'daily/convolution/ntt998.hpp', 'docs/fps/DifferenceProduct.md', 'tests/difference_product*.cpp', '.github/workflows/difference-product.yml']
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent oracles and usage example
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/difference_product.cpp -o /tmp/eez-difference-product
+          /tmp/eez-difference-product small
+          "$CXX" "${flags[@]}" tests/difference_product_ring.cpp -o /tmp/eez-difference-product-ring
+          /tmp/eez-difference-product-ring
+          if [[ "$CXX" = g++ ]]; then
+            /tmp/eez-difference-product max
+          fi
+          sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' docs/fps/DifferenceProduct.md >/tmp/eez-difference-product-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/eez-difference-product-example.cpp -o /tmp/eez-difference-product-example
+          /tmp/eez-difference-product-example
