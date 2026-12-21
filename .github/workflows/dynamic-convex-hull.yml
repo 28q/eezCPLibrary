@@ -1,0 +1,26 @@
+name: Online dynamic convex hull
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/DynamicConvexHull.hpp"
+      - "docs/geometry/DynamicConvexHull.md"
+      - "tests/dynamic_convex_hull.cpp"
+      - ".github/workflows/dynamic-convex-hull.yml"
+permissions:
+  contents: read
+jobs:
+  dynamic-hull:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differential tests and examples
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/dynamic_convex_hull.cpp -o /tmp/check
+          /tmp/check
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/DynamicConvexHull.md | sed '1d;$d' > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
+          /tmp/example
