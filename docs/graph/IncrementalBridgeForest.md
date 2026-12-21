@@ -46,9 +46,9 @@ int main() {
 
 各頂点が小さい側の根変更に関与する回数は $O(\log N)$ です。
 閉路の探索は両端から交互に登り、消える橋の個数に比例する回数だけ森のリンクをたどる。各橋の消滅は高々 1 回。
-Union-Find の探索を $O(\log(N+1))$ と数える保守的な上界では、
-初期化は $O(N)$。$N\ge 1$ で $M$ 回の追加全体は時間 $O(N\log^2(N+1)+M\log(N+1))$、領域 $O(N+M)$。
-成分の照会単体は $O(\log(N+1))$、橋の判定と総数の取得は $O(1)$。
+Union-Find の探索を $O(\log N)$ と数える保守的な上界では、
+初期化は $O(N)$。$N\ge2$ で $M$ 回の追加全体は時間 $O(N\log^2 N+M\log N)$、領域 $O(N+M)$。
+成分の照会単体は $O(\log N)$、橋の判定と総数の取得は $O(1)$。頂点が $1$ 個なら、各追加・照会は定数時間。
 再帰を使わず、C++20・SIMD 不要です。
 
 背景: [Westbrook–Tarjan, Maintaining bridge-connected and biconnected components on-line](https://doi.org/10.1007/BF01758773)。

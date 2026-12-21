@@ -18,7 +18,7 @@ documentation_of: ../../daily/linear-algebra/PreconditionedConjugateGradient.hpp
 
 ## 計算量
 
-最終残差と初期状態の検査を含め、時間 \(O((I+1)(N+C+P))\)、追加領域 \(O(N)\)（コールバック内の領域は別）。\(I=0\) でも残差の評価があり得る。
+$I>0$ では最終残差の評価・初期検査を含め $O(I(N+C+P))$ 時間。反復しない場合も最大 $O(N+C+P)$。コールバック内を除く追加領域は $O(N)$。
 
 ## 使用例
 

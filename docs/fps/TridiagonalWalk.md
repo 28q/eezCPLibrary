@@ -20,8 +20,8 @@ documentation_of: ../../daily/fps/TridiagonalWalk.hpp
 
 ## 計算量
 
-構築と各母関数の取得は $O(N\log^2(N+2))$ 時間、追加領域 $O(N)$。
-特性多項式の取得は $O(N)$。第 K 項の抽出は $O(N\log(N+2)\log(K+2))$ 時間。
+構築と各母関数の取得は $O(N\log^2 N)$ 時間、追加領域 $O(N)$。
+特性多項式の取得は $O(N)$。第 K 項の抽出は $O(N\log N\log K)$ 時間。
 各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例

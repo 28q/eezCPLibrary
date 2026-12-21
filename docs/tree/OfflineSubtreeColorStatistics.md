@@ -19,7 +19,7 @@ documentation_of: ../../daily/tree/OfflineSubtreeColorStatistics.hpp
 
 ## 計算量
 
-頂点数を $N$、照会数を $Q$ とすると、非空の森では時間 $O(N\log(N+1)+Q)$、領域 $O(N+Q)$。照会がなくても森と色を前処理する。空の森には有効な照会がなく、照会も空なら定数時間。DSU on tree で重い子の頻度表を残す。色の頻度を 1 増減しても変化するしきい値は一つだけなので、更新と回答は定数時間。
+頂点数を $N$、照会数を $Q$ とすると、非空の森では時間 $O(N\log N+Q)$、領域 $O(N+Q)$。照会がなくても森と色を前処理する。$N=1$ の前処理は定数。空の森には有効な照会がなく、照会も空なら定数時間。DSU on tree で重い子の頻度表を残す。色の頻度を 1 増減しても変化するしきい値は一つだけなので、更新と回答は定数時間。
 
 ```cpp
 #include "daily/tree/OfflineSubtreeColorStatistics.hpp"

@@ -13,7 +13,7 @@ documentation_of: ../../daily/fps/RationalFunctionCoefficient.hpp
 
 ## 計算量
 
-$D$ を係数列の最大長、$M(D)$ を畳み込み時間として $k\ge2$ で $O(D+M(D)\log k)$（最後の逆元計算を除く）。$k=0$ は末尾零除去などに $O(D)$、$k=1$ では畳み込みを高々2回行う。追加領域は畳み込みを除いて $O(D)$。$Q(-x)$ を掛けて偶数項か奇数項を残す操作を繰り返す。
+$D$ を係数列の最大長、$M(D)$ を畳み込み時間（係数列の読み書きを含む）として $k\ge2$ で $O(M(D)\log k)$（最後の逆元計算を除く）。$k=0$ は末尾零除去などに $O(D)$、$k=1$ では畳み込みを高々2回行う。追加領域は畳み込みを除いて $O(D)$。$Q(-x)$ を掛けて偶数項か奇数項を残す操作を繰り返す。
 
 ~~~cpp
 #include "daily/fps/RationalFunctionCoefficient.hpp"

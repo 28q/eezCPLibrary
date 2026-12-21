@@ -18,4 +18,4 @@ documentation_of: ../../daily/data-structure/MexSet.hpp
 
 ## 計算量
 
-異なる値の数を $M$ として、挿入・削除・個数 $O(\log(M+1))$、mex $O(1)$、領域 $O(M)$。
+異なる値の数を $M$ として、挿入・削除・個数 $O(\log M)$、mex $O(1)$、領域 $O(M)$。$M\le1$ の操作は定数時間。

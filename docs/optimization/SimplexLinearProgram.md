@@ -19,7 +19,7 @@ documentation_of: ../../daily/optimization/SimplexLinearProgram.hpp
 
 ## 計算量
 
-時間 \(O((P+1)(m+1)(n+1))\)、領域 \(O((m+1)(n+1))\)
+初期化と一回のピボットは、それぞれ単体表の要素数に比例する。表の要素数は $O((m+1)(n+1))$ で、その分の領域を使う。
 
 ## 使用例
 

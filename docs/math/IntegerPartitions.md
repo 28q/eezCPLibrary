@@ -15,7 +15,7 @@ documentation_of: ../../daily/math/IntegerPartitions.hpp
 
 ## 計算量
 
-無制限版は五角数定理から $O(N\sqrt N)$ 時間。制限付き2種は上限を $K$ として $O(N(1+\min(N,K)))$ 時間。$K=0$ でも長さ $N+1$ の作業配列を初期化する。いずれも $O(N)$ 領域。
+無制限版は五角数定理から $O(N\sqrt N)$ 時間。制限付き2種は $H=\min(N,K)>0$ なら $O(NH)$、$K=0$ では配列の初期化に $O(N)$。いずれも追加領域は $O(N)$。
 
 ~~~cpp
 #include "daily/math/IntegerPartitions.hpp"

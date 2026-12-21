@@ -22,8 +22,8 @@ documentation_of: ../../daily/tree/SignedMaximumTreePath.hpp
 
 ## 計算量
 
-時間 $O(N+M)$、領域 $O(N+M)$。
-頂点数を $N$、辺数を $M$ とします。C++20、AVX2 不要です。
+時間・領域ともに $O(N)$。
+頂点数を $N$ とします。C++20、AVX2 不要です。
 
 ```cpp
 #include "daily/tree/SignedMaximumTreePath.hpp"

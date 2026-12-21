@@ -17,7 +17,7 @@ documentation_of: ../../daily/fps/ContinuedFraction.hpp
 
 ## 計算量
 
-項数と全係数数の和を L とすると $O(L\log(L+2)\log(N+2))$ 時間、$O(L)$ 領域。
+項数と全係数数の和を L とすると $O(L\log L\log N)$ 時間、$O(L)$ 領域。
 各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例

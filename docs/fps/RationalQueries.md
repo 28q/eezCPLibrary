@@ -23,7 +23,7 @@ documentation_of: ../../daily/fps/RationalQueries.hpp
 分子・分母の最大長を $D$、照会数を $K$、根を含む最大階層数を $H$（最大添字のビット数に1を足した値）、訪れた節点数を $V$ とする。$M(D)$ は多項式積の時間。
 構築は $O(D)$。一括照会は $O(KH+VM(D))$ 時間、$O(K+DH)$ 領域。$V\le KH$ で、すべての照会が高速化される保証はない。照会列が空なら定数時間。
 `nth` と `section` は対象ビット数 $b>0$ で $O(bM(D))$ 時間。ビット数が0でも初期のコピーに最大 $O(D)$ 時間かかる。
-window は `rational_window` と同じく $O(M(D)\\log(\\mathrm{start}+2)+M(D+\\mathrm{count}))$ 時間。積の全長は各回 $2^{23}$ 以下。
+window は `rational_window` と同じく $O(M(D)\log(\mathrm{start})+M(D+\mathrm{count}))$ 時間。積の全長は各回 $2^{23}$ 以下。
 
 ## 使用例
 

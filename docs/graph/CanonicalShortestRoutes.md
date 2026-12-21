@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/CanonicalShortestRoutes.hpp
 
 ## 計算量
 
-構築時間 $O(N+M\log(M+2))$、領域 $O(N+M)$。指標の照会は $O(1)$。経路復元は返す頂点数 $L$ に対し $O(L)$、経路がなければ $O(1)$。逆辺で距離・辺数を順に最適化し、値が一致する進行先で辞書順最小のものを選ぶ。
+構築時間 $O(N+M\log M)$、領域 $O(N+M)$。指標の照会は $O(1)$。経路復元は返す頂点数 $L$ に対し $O(L)$、経路がなければ $O(1)$。逆辺で距離・辺数を順に最適化し、値が一致する進行先で辞書順最小のものを選ぶ。辺数が $1$以下なら、その整列費用は入力走査に含まれる。
 
 ```cpp
 #include "daily/graph/CanonicalShortestRoutes.hpp"

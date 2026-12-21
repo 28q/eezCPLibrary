@@ -18,5 +18,5 @@ documentation_of: ../../daily/data-structure/DynamicPermutationCycles.hpp
 
 ## 計算量
 
-頂点数 $N$ に対し、構築は期待 $O(N\log N)$、異なる頂点の出辺交換と個別照会は期待 $O(\log(N+2))$。$N\le1$ の構築は定数時間。
+頂点数 $N$ に対し、構築は期待 $O(N\log N)$、異なる頂点の出辺交換と個別照会は期待 $O(\log N)$。$N\le1$ では構築・個別照会・有効な更新は定数時間。
 巡回数、同じ有効頂点を指定する出辺交換は $O(1)$、領域は $O(N)$。木が偏ったときの一操作は最悪 $O(N)$。

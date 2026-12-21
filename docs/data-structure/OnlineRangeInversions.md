@@ -26,8 +26,8 @@ documentation_of: ../../daily/data-structure/OnlineRangeInversions.hpp
 $L_N=\log(N+1)$、$L_P=\log(P+1)$ とすると、空列を除き次のとおり。
 
 - 構築：$O(N(B+K)+P(L_P+L_N)+NL_NL_P)$。
-- 一点置換：$O(B+K(\log(B+1)+\log(K+1))+L_NL_P)$。
-- 区間照会：長さ $L$ として $O(1+\min(B,L)L_NL_P+\log(K+1))$。長さが $0,1$ なら定数時間。
+- 一点置換：$O(B+K\log(B+K+1)+L_NL_P)$。
+- 区間照会：長さ $L$ として $O(\min(B,L)L_NL_P+\log(K+1))$。長さが $0,1$ なら定数時間。
 - 領域：$O(K^2+PL_N)$。
 
 固定のブロック幅を使うため、既定値は $\sqrt N$ 程度。

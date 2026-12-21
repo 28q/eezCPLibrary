@@ -18,6 +18,6 @@ documentation_of: ../../daily/algorithm/TopKSubarraySums.hpp
 
 ## 計算量
 
-実際の出力件数を $K'$、累積和の 64 要素ブロック数を $B$ とする。
-時間 $O(N+B\log(B+1)+K'\log(N+K'+1))$、領域 $O(N+B\log(B+1)+K')$。
+実際の出力件数を $K'$、累積和の 64 要素ブロック数を $B$ とする。以下は配列の走査を行う場合の上界。
+時間 $O(N+B\log B+K'\log(N+K'))$、領域 $O(N+B\log B+K')$。
 各左端について右端の最良値を RMQ で選び、取り出した右端の両側を候補にする。
