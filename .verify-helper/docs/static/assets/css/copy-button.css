@@ -95,8 +95,8 @@
   color: var(--success);
 }
 
-.document-status.is-untested,
-.document-status.is-unknown {
+.document-status.is-stale,
+.document-status.is-partial {
   border-color: color-mix(in srgb, var(--warning) 45%, var(--line));
   background: var(--warning-soft);
   color: var(--warning);
@@ -191,6 +191,10 @@
   font: 11px/1.4 var(--mono);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.document-meta-value.document-status-detail {
+  white-space: normal;
 }
 
 .document-extra-links {

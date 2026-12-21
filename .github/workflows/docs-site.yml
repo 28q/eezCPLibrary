@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
 
 permissions:
   contents: read
@@ -23,6 +23,14 @@ jobs:
           path: preview
       - name: Install the proposed templates
         run: cp -a .verify-helper/docs/static/. preview/
+      - name: Check and build evidence-aware preview badges
+        run: |
+          python3 .verify-helper/docs/status/test_status.py
+          python3 .verify-helper/docs/status/test_verified_evidence.py
+          python3 -m venv "$RUNNER_TEMP/eez-badge-test"
+          "$RUNNER_TEMP/eez-badge-test/bin/pip" install 'online-judge-verify-helper==5.6.0' 'setuptools<81'
+          PATH="$RUNNER_TEMP/eez-badge-test/bin:$PATH" "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/test_publish.py
+          python3 .verify-helper/docs/status/build_status.py preview
       - name: Add the proposed Markdown to the generated preview
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
