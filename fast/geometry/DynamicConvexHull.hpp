@@ -20,6 +20,7 @@ public:
     enum class Location { outside, boundary, inside };
 
 private:
+    friend class IndexedDynamicHull;
     // Prefix of a chain: number of edges and sum of determinants.
     struct Prefix {
         Wide area = 0;
