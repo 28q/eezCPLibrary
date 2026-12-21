@@ -25181,5 +25181,27 @@
         "text": "相異なる点数 N。更新 O(log² N)、支持点・接線・内外判定・隣接頂点 O(log N)、面積・頂点数 O(1)、空間 O(N)。"
       }
     ]
+  },
+  "fast/geometry/AmortizedDynamicHull.hpp": {
+    "problem": "点の追加・削除が多いオンライン問題で、指定方向に最も遠い頂点や外部からの接点を求める。",
+    "how": "AmortizedDynamicHull<> に座標を insert / erase し、maximum・tangents・locate・neighbors で調べる。",
+    "cost": "相異なる N 点。更新は償却 O(log N)、既定の支持点・接線・内外判定・隣接頂点は O(N^(1/8) log N)、空間 O(N)。",
+    "tags": "動的凸包 動的とつ包 追加 削除 償却対数 削除可能CHT 内積最大 支持点 接線 隣接頂点 点包含 オンライン AmortizedDynamicHull decremental convex hull",
+    "given": [
+      "平面上の整数点を 1 個ずつ挿入・削除する。座標は事前登録不要。"
+    ],
+    "find": [
+      "支持点、接点、内外判定、直線交差、隣接頂点、全頂点列。"
+    ],
+    "constraints": [
+      "符号付き 32 bit 座標。重複を許す。面積・頂点数を頻繁に求めるなら DynamicConvexHull。"
+    ],
+    "summary": "点の追加・削除が多いオンライン問題で、指定方向に最も遠い頂点や外部からの接点を求める。",
+    "statement": "点の追加・削除が多いオンライン問題で、指定方向に最も遠い頂点や外部からの接点を求める。",
+    "cost_parts": [
+      {
+        "text": "相異なる N 点。更新は償却 O(log N)、既定の支持点・接線・内外判定・隣接頂点は O(N^(1/8) log N)、空間 O(N)。"
+      }
+    ]
   }
 }

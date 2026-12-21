@@ -1,0 +1,26 @@
+name: Amortized dynamic hull
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/AmortizedDynamicHull.hpp"
+      - "docs/geometry/AmortizedDynamicHull.md"
+      - "tests/amortized_dynamic_hull.cpp"
+      - ".github/workflows/amortized-dynamic-hull.yml"
+permissions:
+  contents: read
+jobs:
+  amortized-hull:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differential tests and examples
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/amortized_dynamic_hull.cpp -o /tmp/check
+          /tmp/check
+          sed -n '/^```cpp$/,/^```$/p' docs/geometry/AmortizedDynamicHull.md | sed '1d;$d' > /tmp/example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/example.cpp -o /tmp/example
+          /tmp/example
