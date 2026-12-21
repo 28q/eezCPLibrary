@@ -39,6 +39,14 @@ class StatusTest(unittest.TestCase):
         fresh_graph = self.snapshot(prior=prior)
         self.assertEqual(display(fresh_graph, {}, self.b)[self.file], "stale")
 
+    def test_new_include_name_cannot_reuse_ci_graph(self):
+        prior = self.snapshot("verified")
+        self.b["verify/add.hpp"] = "potential-shadow"
+        self.assertEqual(display(prior, {}, self.b)[self.test], "stale")
+        self.assertNotIn(self.file, display(prior, {}, self.b))
+        # A local proof independently rechecked against live include guards may still certify it.
+        self.assertEqual(display(prior, {self.test: "verified"}, self.b)[self.test], "verified")
+
     def test_partial_and_negative(self):
         self.assertEqual(aggregate(["verified", "stale"]), "partial")
         self.assertEqual(aggregate(["verified", "unverified"]), "partial")

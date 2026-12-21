@@ -78,7 +78,13 @@ def make_snapshot(graph, blobs, observed, prior):
             state = "verified"
         records[path] = {"deps": deps, "digest": current, "state": state or "unverified"}
     return {"schema": 1, "drivers": records, "libraries": graph["libraries"],
-            "tree": source_tree(blobs)}
+            "tree": source_tree(blobs), "names": name_digest(blobs)}
+
+
+def name_digest(blobs):
+    # A newly named header can shadow an older include even when all old blobs match.
+    # Only PR previews use a previous graph; releases always have fresh compiler edges.
+    return hashlib.sha256(dump(sorted(blobs))).hexdigest()
 
 
 def source_tree(blobs):
@@ -92,16 +98,17 @@ def display(snapshot, local, blobs, observed=None):
     if set(local.values()) - {"verified", "stale"}:
         raise ValueError("unexpected local evidence state")
     states = dict(local)
+    same_names = snapshot.get("names") == name_digest(blobs)
     for path, record in snapshot.get("drivers", {}).items():
         current = digest(record["deps"], blobs)
         state = record["state"]
-        if not current or record["digest"] != current:
+        if not same_names or not current or record["digest"] != current:
             state = "stale" if state in ("verified", "failed", "stale") else "unverified"
         if state in ("failed", "verified") or path not in states:
             states[path] = state
     # A result just observed by this invocation needs no inference from historical digests.
     states.update(observed or {})
-    fresh_graph = snapshot.get("tree") is not None and snapshot["tree"] == source_tree(blobs)
+    fresh_graph = same_names and snapshot.get("tree") is not None and snapshot["tree"] == source_tree(blobs)
     for path, drivers in snapshot.get("libraries", {}).items():
         if fresh_graph:
             states[path] = aggregate([states.get(d, "unverified") for d in drivers])
