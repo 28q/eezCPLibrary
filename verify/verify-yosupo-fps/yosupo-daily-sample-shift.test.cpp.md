@@ -4,15 +4,15 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial
@@ -128,7 +128,7 @@ data:
   path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
 layout: document

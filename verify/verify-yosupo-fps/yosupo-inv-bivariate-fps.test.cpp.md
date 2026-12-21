@@ -4,23 +4,23 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/BivariateSeriesInverse.hpp
     title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/SparseBivariateSeries.hpp
     title: "\u758E\u306A2\u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\
       \u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u5358\u5143\u306E\u51AA\u3068\
       \u6839"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d
@@ -147,7 +147,7 @@ data:
     \        ready=next;\n    }\n    if (!transpose) return g;\n    for (std::size_t\
     \ i=0;i<height;++i)\n        for (std::size_t j=0;j<width;++j) transposed[j*height+i]=g[i*width+j];\n\
     \    return transposed;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html\n\
     #line 10 \"daily/fps/SparseBivariateSeries.hpp\"\n#include <tuple>\n#line 13 \"\
     daily/fps/SparseBivariateSeries.hpp\"\n\nnamespace eez::daily {\n\n// A sparse\
     \ operand in F[x,y]/(x^h,y^w). Results are dense, [x^i y^j] at i*w+j.\ntemplate<class\
@@ -303,8 +303,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   requiredBy: []
-  timestamp: '2026-12-21 17:25:21+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-21 21:15:33+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
 layout: document

@@ -80,9 +80,9 @@ data:
   isVerificationFile: false
   path: daily/graph/arborescence_weights.hpp
   requiredBy:
-  - daily/graph/DirectedEulerCircuitCount.hpp
   - tests/arborescence.cpp
   - tests/daily_capacity_and_euler.cpp
+  - daily/graph/DirectedEulerCircuitCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:

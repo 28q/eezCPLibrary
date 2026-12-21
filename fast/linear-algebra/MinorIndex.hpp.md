@@ -194,17 +194,17 @@ data:
   isVerificationFile: false
   path: fast/linear-algebra/MinorIndex.hpp
   requiredBy:
-  - fast/graph/EulerCompletion.hpp
-  - fast/graph/ForestPartition.hpp
+  - tests/minor_index.cpp
   - tests/euler_completion.cpp
   - tests/forest_partition.cpp
-  - tests/minor_index.cpp
+  - fast/graph/EulerCompletion.hpp
+  - fast/graph/ForestPartition.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
-  - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
 documentation_of: fast/linear-algebra/MinorIndex.hpp
 layout: document

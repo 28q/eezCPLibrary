@@ -6,17 +6,17 @@ data:
     path: tests/daily_sparse_bivariate_series.cpp
     title: tests/daily_sparse_bivariate_series.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
     title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html
     - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp
-  bundledCode: "#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+  bundledCode: "#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// A sparse\
@@ -86,7 +86,8 @@ data:
     \ const F u=inverse_of(c),a=inverse_of(F(k));\n        if (!(scalar_power(root_constant,k)==c))\
     \ return std::nullopt;\n        return solve<Op::power>(constant(root_constant),a,u);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// A sparse\
@@ -161,8 +162,8 @@ data:
   path: daily/fps/SparseBivariateSeries.hpp
   requiredBy:
   - tests/daily_sparse_bivariate_series.cpp
-  timestamp: '2026-12-21 17:25:21+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-21 21:15:33+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
 documentation_of: daily/fps/SparseBivariateSeries.hpp

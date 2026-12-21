@@ -29,12 +29,12 @@ data:
     path: tests/relaxed_convolution.cpp
     title: tests/relaxed_convolution.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html
@@ -106,15 +106,15 @@ data:
   isVerificationFile: false
   path: daily/convolution/RelaxedConvolution.hpp
   requiredBy:
-  - daily/fps/OnlineFunctions.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/OnlineSeries.hpp
-  - tests/relaxed_convolution.cpp
-  - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_system.cpp
+  - tests/relaxed_convolution.cpp
   - tests/daily_online_functions.cpp
+  - daily/fps/OnlineSeries.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/OnlineFunctions.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
 documentation_of: daily/convolution/RelaxedConvolution.hpp

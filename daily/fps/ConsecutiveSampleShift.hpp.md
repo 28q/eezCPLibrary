@@ -24,7 +24,7 @@ data:
     path: tests/daily_fps_steps.cpp
     title: tests/daily_fps_steps.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
   - icon: ':x:'
@@ -32,7 +32,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html
@@ -102,17 +102,17 @@ data:
   isVerificationFile: false
   path: daily/fps/ConsecutiveSampleShift.hpp
   requiredBy:
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/math/PrimeFactorialIndex.hpp
   - tests/daily_fps_steps.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_exact_structure.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - daily/math/PrimeFactorialIndex.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
 documentation_of: daily/fps/ConsecutiveSampleShift.hpp
 layout: document
 title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\u52D5"

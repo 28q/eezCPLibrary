@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
   _extendedRequiredBy: []

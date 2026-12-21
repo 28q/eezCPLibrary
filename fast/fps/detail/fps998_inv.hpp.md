@@ -1,21 +1,21 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
     title: ntt998
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv_ntt.hpp
     title: fast/fps/detail/fps998_inv_ntt.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
     path: benchmarks/fps_analytic998.cpp
     title: benchmarks/fps_analytic998.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/Analytic998.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\
       \u30FB\u51AA\u30FB\u5E73\u65B9\u6839\uFF08fast\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
     title: "FPS \u9006\u5143\uFF08fast\uFF09"
   - icon: ':warning:'
@@ -28,24 +28,24 @@ data:
     path: tests/fast_analytic998.cpp
     title: tests/fast_analytic998.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
     title: verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
     title: verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
     title: verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
     title: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/fps/detail/fps998_inv.hpp.html
@@ -1107,20 +1107,20 @@ data:
   isVerificationFile: false
   path: fast/fps/detail/fps998_inv.hpp
   requiredBy:
+  - tests/fast_analytic998.cpp
   - fast/fps/Analytic998.hpp
   - fast/fps/fps998.hpp
+  - benchmarks/fps_analytic998.cpp
   - fps/detail/fps998_inv.hpp
   - fps/fps998.hpp
-  - benchmarks/fps_analytic998.cpp
-  - tests/fast_analytic998.cpp
   timestamp: '2026-12-21 17:05:02+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
 documentation_of: fast/fps/detail/fps998_inv.hpp
 layout: document
 redirect_from:

@@ -4,12 +4,12 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/FPS.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -18,19 +18,19 @@ data:
     title: "\u591A\u5909\u6570 FPS \u306E\u9577\u65B9\u5F62\u6253\u3061\u5207\u308A\
       \u7A4D\u30FB\u9006\u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u6574\u6570\
       \u51AA"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/SparseBivariateSeries.hpp
     title: "\u758E\u306A2\u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\
       \u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u5358\u5143\u306E\u51AA\u3068\
       \u6839"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/SparseFormalPowerSeries.hpp
     title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
       \u6570\u306E\u6F14\u7B97"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/TaylorShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':question:'
@@ -44,7 +44,7 @@ data:
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy: []
@@ -54,8 +54,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseBivariateSeries.hpp\n\
+  bundledCode: "#line 2 \"daily/fps/SparseBivariateSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparseBivariateSeries.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// A sparse\
@@ -833,7 +832,7 @@ data:
   isVerificationFile: false
   path: tests/daily_sparse_bivariate_series.cpp
   requiredBy: []
-  timestamp: '2026-12-21 17:25:21+09:00'
+  timestamp: '2026-12-21 21:15:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_sparse_bivariate_series.cpp

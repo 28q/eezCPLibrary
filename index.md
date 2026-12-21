@@ -222,7 +222,7 @@ data:
     - icon: ':warning:'
       path: daily/convolution/KrawtchoukTransform.hpp
       title: "Hamming \u91CD\u307F\u3067\u5727\u7E2E\u3057\u305F Walsh \u5909\u63DB"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/convolution/RelaxedConvolution.hpp
       title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
         \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
@@ -881,10 +881,10 @@ data:
       path: daily/fps/BivariateRational.hpp
       title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\
         \u884C\u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/BivariateSeriesInverse.hpp
       title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/fps/ConsecutiveSampleShift.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
         \u52D5"
@@ -910,7 +910,7 @@ data:
     - icon: ':warning:'
       path: daily/fps/DividedPowerSeries.hpp
       title: "\u5206\u5272\u51AA\u57FA\u5E95\u306E\u7D1A\u6570\u6F14\u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/FPS.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
         \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
@@ -918,7 +918,7 @@ data:
     - icon: ':warning:'
       path: daily/fps/FactoredPartialFractions.hpp
       title: "\u591A\u9805\u5F0F\u3079\u304D\u306E\u90E8\u5206\u5206\u6570\u5206\u89E3"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/fps/FormalPowerSeries.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
         \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -996,7 +996,7 @@ data:
     - icon: ':x:'
       path: daily/fps/PolynomialPointTree.hpp
       title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/PolynomialProductMany.hpp
       title: "\u591A\u9805\u5F0F\u5217\u306E\u4E00\u62EC\u7A4D"
     - icon: ':warning:'
@@ -1015,7 +1015,7 @@ data:
       title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
         \u5270\u4F59\u74B0\u306E\u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\
         \u7D9A\u9805\u3068\u7D2F\u4E57\u548C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/PrimeFieldPolynomialRoots.hpp
       title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
     - icon: ':warning:'
@@ -1027,7 +1027,7 @@ data:
       path: daily/fps/QPolynomial.hpp
       title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\
         \u6A19\u6E96 Young \u76E4\u306E major index"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/fps/RationalFunctionCoefficient.hpp
       title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
     - icon: ':warning:'
@@ -1049,7 +1049,7 @@ data:
       path: daily/fps/RiordanArray.hpp
       title: "Stirling \u5909\u63DB\u30FB\u4E0B\u964D\u968E\u4E57\u57FA\u5E95\u30FB\
         Riordan \u914D\u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/SeriesComposition.hpp
       title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\
         Lagrange \u53CD\u8EE2"
@@ -1061,12 +1061,12 @@ data:
       path: daily/fps/SetSeries.hpp
       title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
         \u5408\u6210\u30FB\u3079\u304D\u5C04\u5F71\u3068\u96C6\u5408\u5206\u5272"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/SparseBivariateSeries.hpp
       title: "\u758E\u306A2\u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\
         \u5143\u30FB\u5BFE\u6570\u30FB\u6307\u6570\u30FB\u5358\u5143\u306E\u51AA\u3068\
         \u6839"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/SparseFormalPowerSeries.hpp
       title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
         \u6570\u306E\u6F14\u7B97"
@@ -1077,7 +1077,7 @@ data:
       path: daily/fps/SquarefreePolynomial.hpp
       title: "\u6709\u9650\u6A19\u6570\u3067\u306E\u591A\u9805\u5F0F\u306E\u5E73\u65B9\
         \u56E0\u5B50\u5206\u89E3"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/TaylorShift.hpp
       title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
     - icon: ':warning:'
@@ -2281,7 +2281,7 @@ data:
     - icon: ':x:'
       path: daily/math/ModularPowerOrbit.hpp
       title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/math/ModularSquareRoots.hpp
       title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
     - icon: ':warning:'
@@ -3284,14 +3284,14 @@ data:
       path: fast/convolution/ResidueProduct.hpp
       title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\
         \u7F6E"
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/convolution/SetPartitions.hpp
       title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
     - icon: ':heavy_check_mark:'
       path: fast/convolution/Torus.hpp
       title: "\u76F4\u7A4D\u5DE1\u56DE\u7FA4\u306E\u7573\u307F\u8FBC\u307F\u3068\u7DDA\
         \u5F62\u65B9\u7A0B\u5F0F"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/convolution/ntt998.hpp
       title: ntt998
   - name: fast/data-structure
@@ -3396,11 +3396,11 @@ data:
         \u7D04"
   - name: fast/fps
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/Analytic998.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\
         \u30FB\u51AA\u30FB\u5E73\u65B9\u6839\uFF08fast\uFF09"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/BostanMori.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u7B2C K \u9805\uFF08Bostan\u2013\
         Mori\uFF09"
@@ -3411,7 +3411,7 @@ data:
       path: fast/fps/CompositionPlan.hpp
       title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u5408\u6210\u30FB\u8EE2\u7F6E\
         \u30FB\u9006\u7D1A\u6570"
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/fps/EulerEquation.hpp
       title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
     - icon: ':x:'
@@ -3421,26 +3421,26 @@ data:
       path: fast/fps/GeometricSum.hpp
       title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
         \u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/PolyEuclid.hpp
       title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
         \u6709\u7406\u5FA9\u5143"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/PrimePolynomial.hpp
       title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04\
         \u6027"
     - icon: ':heavy_check_mark:'
       path: fast/fps/RecurrenceWindow.hpp
       title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/fps998.hpp
       title: "FPS \u9006\u5143\uFF08fast\uFF09"
   - name: fast/fps/detail
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/detail/fps998_inv.hpp
       title: fast/fps/detail/fps998_inv.hpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/detail/fps998_inv_ntt.hpp
       title: fast/fps/detail/fps998_inv_ntt.hpp
   - name: fast/geometry
@@ -5703,88 +5703,88 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
       title: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
       title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-division-of-polynomials.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
       title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
       title: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
       title: verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
       title: verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
       title: verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
       title: verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
       title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
       title: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp
       title: verify/verify-yosupo-fps/yosupo-inv-of-polynomials.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
       title: verify/verify-yosupo-fps/yosupo-kth-term-of-linearly-recurrent-sequence-BostanMori.test.cpp
     - icon: ':x:'

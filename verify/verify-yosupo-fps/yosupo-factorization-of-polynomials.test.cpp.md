@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/PrimePolynomial.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04\
       \u6027"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/factorization_of_polynomials
@@ -163,7 +163,7 @@ data:
   path: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-factorization-of-polynomials.test.cpp
 layout: document

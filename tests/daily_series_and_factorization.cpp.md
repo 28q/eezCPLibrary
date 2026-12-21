@@ -7,7 +7,7 @@ data:
   - icon: ':warning:'
     path: daily/convolution/DirichletSeries.hpp
     title: "\u30C7\u30A3\u30EA\u30AF\u30EC\u7573\u307F\u8FBC\u307F\u3068\u9006\u5143"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
   - icon: ':warning:'

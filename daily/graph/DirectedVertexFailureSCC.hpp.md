@@ -289,8 +289,8 @@ data:
   isVerificationFile: false
   path: daily/graph/DirectedVertexFailureSCC.hpp
   requiredBy:
-  - verify/custom/directed_vertex_failure_scc.cpp
   - tests/directed_vertex_failure_scc.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

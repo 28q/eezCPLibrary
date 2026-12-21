@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
     title: ntt998
   - icon: ':question:'

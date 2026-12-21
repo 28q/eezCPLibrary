@@ -12,7 +12,7 @@ data:
     path: tests/set_partitions.cpp
     title: tests/set_partitions.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
   - icon: ':x:'
@@ -29,7 +29,7 @@ data:
     title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html
@@ -227,11 +227,11 @@ data:
   isVerificationFile: false
   path: fast/convolution/SetPartitions.hpp
   requiredBy:
-  - fast/graph/HypergraphPotts.hpp
   - tests/hypergraph_potts.cpp
   - tests/set_partitions.cpp
+  - fast/graph/HypergraphPotts.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
   - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp

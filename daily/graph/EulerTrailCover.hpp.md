@@ -120,8 +120,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
 documentation_of: daily/graph/EulerTrailCover.hpp
 layout: document
 title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\u6700\

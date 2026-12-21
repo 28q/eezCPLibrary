@@ -7,7 +7,7 @@ data:
   - icon: ':warning:'
     path: daily/dp/MatrixChainPlan.hpp
     title: "\u884C\u5217\u7A4D\u306E\u6700\u9069\u306A\u62EC\u308A\u65B9"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"

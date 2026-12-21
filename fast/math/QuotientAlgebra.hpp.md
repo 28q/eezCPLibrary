@@ -146,8 +146,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
   - verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
+  - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
 documentation_of: fast/math/QuotientAlgebra.hpp
 layout: document
 title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"

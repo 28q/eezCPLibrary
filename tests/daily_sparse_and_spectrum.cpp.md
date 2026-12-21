@@ -4,10 +4,10 @@ data:
   - icon: ':warning:'
     path: daily/convolution/FourierTransform.hpp
     title: "\u4EFB\u610F\u9577\u306E\u8907\u7D20\u96E2\u6563 Fourier \u5909\u63DB"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/PolynomialProductMany.hpp
     title: "\u591A\u9805\u5F0F\u5217\u306E\u4E00\u62EC\u7A4D"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/SparseFormalPowerSeries.hpp
     title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
       \u6570\u306E\u6F14\u7B97"

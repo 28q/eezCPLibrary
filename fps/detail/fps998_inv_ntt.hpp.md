@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
     title: ntt998
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv_ntt.hpp
     title: fast/fps/detail/fps998_inv_ntt.hpp
   _extendedRequiredBy: []

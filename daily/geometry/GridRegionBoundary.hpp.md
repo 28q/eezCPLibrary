@@ -77,9 +77,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/GridRegionBoundary.hpp
   requiredBy:
-  - daily/geometry/OrthogonalPolygonBoolean.hpp
-  - tests/daily_curve_and_box.cpp
   - tests/daily_sweep_and_contours.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/OrthogonalPolygonBoolean.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

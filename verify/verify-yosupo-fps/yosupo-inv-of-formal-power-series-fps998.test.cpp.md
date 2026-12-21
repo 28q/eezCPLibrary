@@ -1,23 +1,23 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/convolution/ntt998.hpp
     title: ntt998
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv.hpp
     title: fast/fps/detail/fps998_inv.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv_ntt.hpp
     title: fast/fps/detail/fps998_inv_ntt.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
     title: "FPS \u9006\u5143\uFF08fast\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/inv_of_formal_power_series
@@ -1095,7 +1095,7 @@ data:
   path: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 17:05:02+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-inv-of-formal-power-series-fps998.test.cpp
 layout: document
