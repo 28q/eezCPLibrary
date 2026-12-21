@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/AmortizedDynamicHull.hpp
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/AmortizedDynamicHull.hpp
+// https://28q.github.io/eezCPLibrary/fast/geometry/AmortizedDynamicHull.hpp.html
 #include <algorithm>
 #include <array>
 #include <bit>
