@@ -15,6 +15,8 @@ documentation_of: ../../daily/fps/PolynomialPointTree.hpp
   空列の畳み込みは内部で処理します。係数型は可換環（`+`、`-`、`*`）を仮定します。
 - `size()`：登録した点数。
 - `product()` は全点の一次因子の積を返します。空積は 1 です。
+- `difference_product()` は登録順のペア差の積 $\prod_{i<j}(x_i-x_j)$ を返します。
+  時間 $O(M(n)\log^2 n)$、一時領域 $O(n)$（畳み込み領域を除く）。係数環の逆元は不要。詳細は [Difference Product](DifferenceProduct.md)。
 - `weighted_sum(w)` は各点の一次因子を一つずつ除いた積の重み付き和を返します。重複点でも使えます。時間は補間と同じ上界です。
 - `evaluate(coefficients)`：係数列を各登録点で評価し、元の点順に返します。重複点も利用でき、逆元は不要です。
 - `interpolate(values, inverse)`：登録点で指定された値を取る、次数が点数未満の多項式を復元します。
