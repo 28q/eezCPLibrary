@@ -22,7 +22,7 @@ documentation_of: ../../daily/data-structure/DynamicBoundedSubarraySums.hpp
 ## 計算量
 
 $B'=\min(B,N)$ とする。
-構築・領域は $O(1+N\log(B'+1))$、一点置換・区間照会は $O(1+B'\log(N+1))$。照会区間が $A$ 未満なら定数時間で解なしを返す。
+構築・領域は $O(N\log(B'+1))$、一点置換・区間照会は $O(B'\log(N+1))$。空列の構築・領域は定数。照会区間が $A$ 未満なら定数時間で解なしを返す。
 長さ上限が小さい用途向け。長さ制約が不要なら `MaxSubarrayTree` を使える。
 
 セグメント木の各節点で、最適区間と上限長までの接頭辞和・接尾辞和を持つ。

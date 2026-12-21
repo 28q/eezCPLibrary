@@ -21,7 +21,7 @@ documentation_of: ../../daily/optimization/ExactCoverDLX.hpp
 
 ## 計算量
 
-構築と領域 \(O(N)\)、時間 \(O(N(S+1))\) とコールバックの時間。
+構築・領域は $O(N)$。探索は内部状態のコピーに $O(N)$、訪問状態ごとに最大 $O(N)$ とコールバックの時間。
 
 ## 使用例
 

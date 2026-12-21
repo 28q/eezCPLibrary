@@ -16,6 +16,6 @@ documentation_of: ../../daily/optimization/WeightedCompletionSchedule.hpp
 - 処理時間と重みは `int64_t` で、負なら `std::invalid_argument`。
   完了時刻や最小目的値が `uint64_t` を超える場合は `std::overflow_error`。重みがすべて0でも、完了時刻の範囲検査は行う。
 - 正の重みの仕事を処理時間÷重みの昇順に並べ、重み0の仕事は後ろに置く。同率の仕事は元の入力順。
-  比を整数演算だけで比較する。仕事数 $N$ と入力された処理時間・重みの最大値 $C$ で$N\ge2$、$C\ge2$ で時間 $O(N\log N\log C)$、領域 $O(N)$。$N\le1$ ならいずれも定数、$C\le1$ なら 1 回の比較が定数時間。
+  比を整数演算だけで比較する。仕事数と処理時間・重みの最大値をそれぞれ $N,C$ とする。$N\ge2$、$C\ge2$ で時間 $O(N\log N\log C)$、領域 $O(N)$。$N\le1$ ならいずれも定数、$C\le1$ なら 1 回の比較が定数時間。
 
 検索例：重み付き平均完了時刻の最小化、Smith則、weighted sum of completion times.

@@ -239,8 +239,20 @@
   "daily/fps/ProductTree.hpp": {
     "problem": "多項式を一つずつ除いた積の指定係数を、全ての除外位置について求める。",
     "how": "積木の根から重みを伝える。定数項が 0 の多項式でも除算を使わずに処理できる。",
-    "cost": "総入力長 L、因子 m 個で O(L log L log(m+2)) 時間。",
-    "tags": "FPS 形式的冪級数 除外積 一つ除く 全方位 積木 product tree pullback 随伴 逆伝播"
+    "cost": "総入力長 L、因子 m 個で O(L log L log m) 時間。",
+    "tags": "FPS 形式的冪級数 除外積 一つ除く 全方位 積木 product tree pullback 随伴 逆伝播",
+    "cost_parts": [
+      {
+        "text": "総入力長 L、因子 m 個で "
+      },
+      {
+        "text": "O(L log L log m)",
+        "tex": "O(L\\log L\\log m)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/ModFPS.hpp": {
     "problem": "998244353 以外の固定法で多項式の積や級数の逆元・指数・対数を計算する。",
@@ -269,8 +281,20 @@
   "daily/fps/BivariateRational.hpp": {
     "problem": "二変数の有理関数から一方の次数を巨大な K に固定し、他方の最初の n 項を取り出す。",
     "how": "各行を多項式として並べて Bostan–Mori で行番号を半減する。",
-    "cost": "行数 d、L=dn として O(L log L log(K+2)) 時間。",
-    "tags": "FPS 形式的冪級数 二変数母関数 2変数 係数抽出 行抽出 rational slice bivariate Bostan Mori"
+    "cost": "行数 d、L=dn として O(L log L log K) 時間。",
+    "tags": "FPS 形式的冪級数 二変数母関数 2変数 係数抽出 行抽出 rational slice bivariate Bostan Mori",
+    "cost_parts": [
+      {
+        "text": "行数 d、L=dn として "
+      },
+      {
+        "text": "O(L log L log K)",
+        "tex": "O(L\\log L\\log K)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/OnlineFunctions.hpp": {
     "problem": "一項ずつ決まる係数から級数の商・対数・冪・平方根や sin と cos の最新の項を求める。",
@@ -287,8 +311,20 @@
   "daily/fps/HomogeneousTransform.hpp": {
     "problem": "多項式に一次分数式を代入して分母を払う。変換を K 回反復した結果を求める。",
     "how": "係数行列を先に累乗し、平行移動と係数の反転で変換する。",
-    "cost": "次数 N で O(N log N + log(K+2)) 時間。",
-    "tags": "FPS 形式的冪級数 一次分数変換 メビウス変換 射影変換 二項形式 斉次多項式 Möbius transformation"
+    "cost": "次数 N で O(N log N + log K) 時間。",
+    "tags": "FPS 形式的冪級数 一次分数変換 メビウス変換 射影変換 二項形式 斉次多項式 Möbius transformation",
+    "cost_parts": [
+      {
+        "text": "次数 N で "
+      },
+      {
+        "text": "O(N log N + log K)",
+        "tex": "O(N\\log N+\\log K)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/RiordanArray.hpp": {
     "problem": "列全体に Stirling 変換や逆変換を施す。多項式を下降階乗の基底で表す。",
@@ -299,38 +335,131 @@
   "daily/fps/QPolynomial.hpp": {
     "problem": "順列や重複文字を含む列を転倒数別に数える。標準 Young 盤の major index の分布も求める。",
     "how": "q 階乗・q 二項係数・q 多項係数を必要な次数まで展開する。",
-    "cost": "入力列長 L、最大次数 D で O(L + D log(D+2)) 時間。",
-    "tags": "FPS 形式的冪級数 転倒数分布 マホニアン Mahonian inversion q-binomial Gaussian ガウス二項係数 qアナログ フック長公式 ヤング盤 面積 分割"
+    "cost": "入力列長 L、最大次数 D で O(L + D log D) 時間。",
+    "tags": "FPS 形式的冪級数 転倒数分布 マホニアン Mahonian inversion q-binomial Gaussian ガウス二項係数 qアナログ フック長公式 ヤング盤 面積 分割",
+    "cost_parts": [
+      {
+        "text": "入力列長 L、最大次数 D で "
+      },
+      {
+        "text": "O(L + D log D)",
+        "tex": "O(L+D\\log D)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/ContinuedFraction.hpp": {
     "problem": "多項式の有限連分数から分子と分母を取り出す。三項漸化式で定義した多項式も計算する。",
     "how": "各段の変換を 2 次正方行列に表し、分割統治で積を取る。",
-    "cost": "項数 N と全係数数の和 L で O(L log L log(N+2)) 時間。",
-    "tags": "FPS 形式的冪級数 連分数 直交多項式 行列式 continuant 三重対角"
+    "cost": "項数 N と全係数数の和 L で O(L log L log N) 時間。",
+    "tags": "FPS 形式的冪級数 連分数 直交多項式 行列式 continuant 三重対角",
+    "cost_parts": [
+      {
+        "text": "項数 N と全係数数の和 L で "
+      },
+      {
+        "text": "O(L log L log N)",
+        "tex": "O(L\\log L\\log N)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/TridiagonalWalk.hpp": {
     "problem": "有限区間を左右に移動し、K 歩後に目的地にいる場合や K 歩目に初到達する場合を数える。",
     "how": "各点の移動と足踏みの重みを与え、歩道を表す有理母関数の係数を取り出す。",
-    "cost": "N 点で構築 O(N log² N)、第 K 項は O(N log N log(K+2)) 時間。",
-    "tags": "FPS 形式的冪級数 一次元ランダムウォーク 数直線 初到達 初帰還 三重対角行列 特性多項式 遷移行列 Motzkin path"
+    "cost": "N 点で構築 O(N log² N)、第 K 項は O(N log N log K) 時間。",
+    "tags": "FPS 形式的冪級数 一次元ランダムウォーク 数直線 初到達 初帰還 三重対角行列 特性多項式 遷移行列 Motzkin path",
+    "cost_parts": [
+      {
+        "text": "N 点で構築 "
+      },
+      {
+        "text": "O(N log² N)",
+        "tex": "O(N\\log^2 N)"
+      },
+      {
+        "text": "、第 K 項は "
+      },
+      {
+        "text": "O(N log N log K)",
+        "tex": "O(N\\log N\\log K)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/CyclicSeries.hpp": {
     "problem": "K 回の選択の和を N で割った余りごとに数える。巡回シフトごとの内積も求める。",
     "how": "周期 N の巡回畳み込み、相関、冪、等比和を使う。",
-    "cost": "入力の読み取りを除き積は O(N log N)、冪は O(N log N log(K+2)) 時間以内。",
-    "tags": "FPS 形式的冪級数 円環 巡回畳み込み 巡回相関 余り別 剰余別 cyclic convolution circular correlation"
+    "cost": "入力の読み取りを除き積は O(N log N)、冪は O(N log N log K) 時間以内。",
+    "tags": "FPS 形式的冪級数 円環 巡回畳み込み 巡回相関 余り別 剰余別 cyclic convolution circular correlation",
+    "cost_parts": [
+      {
+        "text": "入力の読み取りを除き積は "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、冪は "
+      },
+      {
+        "text": "O(N log N log K)",
+        "tex": "O(N\\log N\\log K)"
+      },
+      {
+        "text": " 時間以内。"
+      }
+    ]
   },
   "daily/fps/PolynomialMatrixProduct.hpp": {
     "problem": "係数が添字の多項式である線形漸化式の第 n 項を求める。等差数列上の行列の積も求める。",
     "how": "遷移行列の連続積を区間に分け、補間を使ってブロック長を倍増する。",
-    "cost": "行列サイズと次数が定数なら O(√n log²(n+2)) 時間以内。",
-    "tags": "FPS 形式的冪級数 多項式係数線形漸化式 P-recursive holonomic recurrence 階乗 高速階乗 行列階乗 連続積 Catalan"
+    "cost": "行列サイズと次数が定数なら O(√n log² n) 時間以内。",
+    "tags": "FPS 形式的冪級数 多項式係数線形漸化式 P-recursive holonomic recurrence 階乗 高速階乗 行列階乗 連続積 Catalan",
+    "cost_parts": [
+      {
+        "text": "行列サイズと次数が定数なら "
+      },
+      {
+        "text": "O(√n log² n)",
+        "tex": "O(\\sqrt n\\log^2 n)"
+      },
+      {
+        "text": " 時間以内。"
+      }
+    ]
   },
   "daily/fps/PolynomialSamples.hpp": {
     "problem": "多項式の連続した点での値だけから、遠い区間の等比重み付き和や前進差分を求める。",
     "how": "SampleSum に先頭 N 点と公比を渡す。区間和は半開区間で指定し、隣り合う部分和もまとめて取り出せる。",
-    "cost": "構築 O(N)、右端 R の区間和は O(N + log(R+2)) 時間。",
-    "tags": "FPS 形式的冪級数 連続サンプル 多項式補間 等比重み付き区間和 サンプル点シフト 前進差分 離散畳み込み 等比点 SampleSum shift_of_sampling_points"
+    "cost": "構築 O(N)、右端 R の区間和は O(N + log R) 時間。",
+    "tags": "FPS 形式的冪級数 連続サンプル 多項式補間 等比重み付き区間和 サンプル点シフト 前進差分 離散畳み込み 等比点 SampleSum shift_of_sampling_points",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、右端 R の区間和は "
+      },
+      {
+        "text": "O(N + log R)",
+        "tex": "O(N+\\log R)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ]
   },
   "daily/fps/FactoredPartialFractions.hpp": {
     "problem": "互いに素な多項式のべきの積を分母とする有理関数を部分分数に分解する",

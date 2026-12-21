@@ -18,7 +18,7 @@ documentation_of: ../../daily/convolution/SubsetIntersectionHistogram.hpp
 
 ## 計算量
 
-時間 \(O(d2^d+d^2)\)、領域 \(O(2^d)\)。
+時間 \(O(d2^d)\)、領域 \(O(2^d)\)。\(d=0\) は定数時間。
 
 ## 使用例
 

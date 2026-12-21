@@ -13,6 +13,6 @@ documentation_of: ../../daily/dp/StockTradePlan.hpp
 ## 制約（適用条件）
 
 - 価格と手数料は非負の符号付き64ビット。負なら `std::invalid_argument`。最適利益が表現できない場合は `std::overflow_error`。
-- 日数 $N$、実行可能回数を考慮した上限 $K'$ として、時間・空間 $O(N(K'+1))$。取引不可な場合は価格を検査するだけで、時間 $O(N)$、追加領域 $O(1)$。
+- 日数 $N$、実行可能回数を考慮した上限 $K'$ として、取引可能なら時間・空間 $O(NK')$。取引不可な場合は価格を検査するだけで、時間 $O(N)$、追加領域 $O(1)$。
 
 検索例：最大売買益、売却後クールダウン、売買手数料、stock trading dynamic programming.

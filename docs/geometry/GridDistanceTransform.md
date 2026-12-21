@@ -13,7 +13,7 @@ documentation_of: ../../daily/geometry/GridDistanceTransform.hpp
 
 `feature` は `vector<vector<bool>>`、`true` が印。通行可否や障害物は表さない。行長が異なれば `invalid_argument`、縦横のどちらかが $10^9$ を超えれば `length_error`。空グリッドや列幅0でも入力形状を保つ。座標と平方距離は `int64_t`。
 
-時間 $O(H+HW)$、出力を除く追加領域は $O(H)$。
+時間 $O(HW)$、出力を除く追加領域は $O(H)$。列幅 $0$ なら行の検査と空の出力行を用意する時間は $O(H)$。
 各行で水平最近点を計算し、各列で二次関数の下包絡線を構築して垂直方向を加える。
 
 ## 使用例

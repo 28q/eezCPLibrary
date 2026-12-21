@@ -14,7 +14,7 @@ documentation_of: ../../daily/math/SternBrocotPath.hpp
 
 ## 計算量
 
-正の分数の符号化は $O(\log(1+\min(a,b)))$ 回の除算。パスを受け取る処理は入力された圧縮列の長さに対して線形。
+正の分数の符号化は $U=\min(a,b)>1$ で $O(\log U)$ 回の除算。片方が1なら定数回。パスを受け取る処理は入力された圧縮列の長さに対して線形。
 
 ~~~cpp
 #include "daily/math/SternBrocotPath.hpp"

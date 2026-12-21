@@ -13,6 +13,6 @@ documentation_of: ../../daily/optimization/BottleneckAssignment.hpp
 ## 制約（適用条件）
 
 - 頂点番号は0始まり。負の行・列数は `std::invalid_argument`、範囲外の端点は `std::out_of_range`。辺数は `INT_MAX` 以下、行数は `INT_MAX` 未満（上限違反は `std::length_error`）。
-- 異なる辺費用を候補として二分探索し、各閾値で二部マッチングを解く。辺数 $E$、異なる費用数 $D$、行と列の総数 $V$ とする。費用列のソートは $E\ge2$ で $O(E\log E)$。実際に探索する場合、二部マッチングと許可辺の構築は合計 $O((V+E)\sqrt V\log(D+1))$。追加空間は $O(V+E)$。
+- 異なる辺費用を候補として二分探索し、各閾値で二部マッチングを解く。辺数 $E$、異なる費用数 $D$、行と列の総数 $V$ とする。費用列のソートは $E\ge2$ で $O(E\log E)$。許可辺の構築を含む各マッチング判定は $O((V+E)\sqrt V)$。判定は $D\ge2$ で $O(\log D)$ 回、候補が1つなら一度でよい。追加空間は $O(V+E)$。
 
 検索例：割当で最も悪い費用を下げる、最小最大マッチング、bottleneck assignment.

@@ -17,7 +17,7 @@ documentation_of: ../../daily/geometry/TriangleMeshTopology.hpp
 非連結成分や未使用頂点は許す。座標上の重なりや自己交差は検査しない。
 頂点数 $V$、面数 $F$ に対し時間 $O(V+F\log F)$、領域 $O(V+F)$。
 
-面数 $1$ 以下では時間・領域とも $O(V+1)$。
+面数 $1$ 以下では時間・領域とも $O(V)$（頂点もなければ定数）。
 
 ## 適用例
 

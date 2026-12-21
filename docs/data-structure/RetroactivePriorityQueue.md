@@ -23,7 +23,7 @@ documentation_of: ../../daily/data-structure/RetroactivePriorityQueue.hpp
 
 ## 計算量
 
-初期化・領域 $O(N)$、各履歴編集 $O(\log(N+2))$、最後の状態の照会 $O(1)$。
+初期化・領域 $O(N)$、各履歴編集 $O(\log N)$（$N\le1$ では定数時間）、最後の状態の照会 $O(1)$。
 値の比較・コピーを定数時間とする。時刻の数は `int` の範囲内。
 
 ## 考え方

@@ -18,7 +18,7 @@ documentation_of: ../../daily/linear-algebra/BandedLinearSystem.hpp
 
 ## 計算量
 
-\(n>0\) で前処理 \(O(n(L+1)W\log(W+1))\)、領域および右辺ごとの時間 \(O(nW)\)。\(W+1\) は対角行列（\(W=1\)）の処理も含めるため。空行列は定数時間。
+対角を含めた下帯の幅を $B=L+1$ とする。帯全体の幅 $W\ge2$ では前処理 $O(nBW\log W)$、対角行列は $O(n)$。領域と右辺ごとの時間は $O(nW)$。
 
 ## 使用例
 

@@ -25,8 +25,8 @@ documentation_of: ../../daily/tree/TreePathCoverageIndex.hpp
 ## 計算量
 
 頂点数 $N$、異なるラベル数 $\sigma$、パス数 $K$ とします。
-前処理時間は $O(N\log N)$、保持領域は $O(N\log(\sigma+2))$（空の森は定数）。
-準備は時間 $O(K\log(N+K+1))$、追加領域 $O(K)$。$K=0$ の準備は定数時間です。
+前処理時間は $O(N\log N)$、保持領域は $O(N\log\sigma)$（ラベルが1種なら $O(N)$、空の森は定数）。
+準備は時間 $O(K\log(N+K))$、追加領域 $O(K)$。$K=0$ の準備は定数時間です。
 準備後の範囲件数・順位照会は時間 $O((K+1)\log(\sigma+2))$。`size()` は $O(1)$。
 
 ```cpp

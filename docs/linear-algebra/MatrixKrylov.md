@@ -15,7 +15,7 @@ documentation_of: ../../daily/linear-algebra/MatrixKrylov.hpp
 
 ## 計算量
 
-次元を $N$、列の最小次数を $d$ として、構築は写像適用 $d$ 回と $O(N(1+d^2))$ 体演算。照会は $O(d^2\log(k+1)+Nd+N)$、領域は $O(N(1+d))$。
+次元を $N$、列の最小次数を $d>0$ とする。構築は写像を $d$ 回適用し、そのほかに $O(Nd^2)$ 体演算。$k\ge2$ の照会は $O(d^2\log k+Nd)$、領域は $O(Nd)$。$k\le1$ の照会には $O(Nd)$、零ベクトルから始まる場合には構築・照会とも $O(N)$。
 
 ~~~cpp
 #include "daily/linear-algebra/MatrixKrylov.hpp"

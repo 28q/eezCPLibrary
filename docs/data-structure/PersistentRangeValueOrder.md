@@ -26,7 +26,7 @@ documentation_of: ../../daily/data-structure/PersistentRangeValueOrder.hpp
 ## 計算量
 
 長さを $N$、登録値の数を $K$、重複を含む登録入力と初期値の個数を $P$、
-$L_N=1+\log(N+1)$、$L_K=1+\log(K+1)$ とする。
+$L_N=\log(N+2)$、$L_K=\log(K+2)$ とする。
 
 - 初期構築：$O(P\log(P+1)+NL_NL_K)$。 $N=P=0$ なら定数時間。
 - 点置換：償却 $O(L_NL_K)$（節点配列の拡張を含む）。一点取得・区間順位・値域照会：$O(L_NL_K)$。空区間の照会は定数時間。

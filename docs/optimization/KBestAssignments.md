@@ -13,6 +13,6 @@ documentation_of: ../../daily/optimization/KBestAssignments.hpp
 ## 制約（適用条件）
 
 - 行の長さが一致しなければ `std::invalid_argument`。有効な費用の絶対値は $\lfloor(\lfloor(2^{63}-1)/(8(N+1))\rfloor-1)/(2N+1)\rfloor$ 以下（超過は `std::out_of_range`）。$K=0$ でも形状と費用範囲を検査する。
-- Murty 法で接頭辞固定と辺禁止に分割し、各部分問題を長方形のハンガリー法で解く。入力の検査に $O(NM)$（空行を除く場合）、探索は $1\le N\le M$、$K>0$ で $O(KN^3M+KN\log(KN+2))$。空間は $O(NM+KN(N+M))$。$K$ と行数が小さい場合に向く。
+- Murty 法で接頭辞固定と辺禁止に分割し、各部分問題を長方形のハンガリー法で解く。入力の検査に $O(NM)$（空行を除く場合）、探索は $1\le N\le M$、$K>0$ で $O(KN(N^2M+\log K))$。空間は $O(NM+KN(N+M))$。$K$ と行数が小さい場合に向く。
 
 検索例：最適・次善の割当、割当候補上位K件、Murty k-best rectangular assignment with forbidden edges.

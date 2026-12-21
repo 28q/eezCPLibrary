@@ -21,7 +21,7 @@ documentation_of: ../../daily/fps/ProductTree.hpp
 ## 計算量
 
 因子数を m、各因子を少なくとも 1 項として数えた総入力長を L とする。
-構築、pullback、except_coefficient は各 $O(L\\log L\\log(m+2))$ 時間、積木は $O(L\\log(m+2))$ 領域。product は定数時間。各畳み込みの全長は $2^{23}$ 以下。
+構築、pullback、except_coefficient は各 $O(L\log L\log m)$ 時間、積木は $O(L\log m)$ 領域。product は定数時間。各畳み込みの全長は $2^{23}$ 以下。
 
 ## 使用例
 

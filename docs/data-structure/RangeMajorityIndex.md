@@ -19,4 +19,4 @@ documentation_of: ../../daily/data-structure/RangeMajorityIndex.hpp
 
 ## 計算量
 
-構築 $O(N\log N)$、照会 $O(\log(N+1))$、領域 $O(N)$。$N\le1$ の場合は定数時間。
+構築 $O(N\log N)$、照会 $O(\log N)$、領域 $O(N)$。$N\le1$ の場合は定数時間。

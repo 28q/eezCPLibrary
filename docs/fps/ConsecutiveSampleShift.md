@@ -14,7 +14,7 @@ documentation_of: ../../daily/fps/ConsecutiveSampleShift.hpp
 
 ## 計算量
 
-$M_{\mathrm{conv}}(K)$ を長さ $O(K)$ の畳み込み時間として、$N\ge2$ かつ $M>0$ で $O(M_{\mathrm{conv}}(N+M)+N+M)$ 時間と逆元計算2回。畳み込みを除き $O(N+M)$ 領域。本体の畳み込みには長さ $N$ と $N+M-1$ を渡す。
+$M_{\mathrm{conv}}(K)$ を長さ $O(K)$ の畳み込み時間（係数列の読み書きを含む）として、$N\ge2$ かつ $M>0$ で $O(M_{\mathrm{conv}}(N+M))$ 時間と逆元計算2回。畳み込みを除き $O(N+M)$ 領域。本体の畳み込みには長さ $N$ と $N+M-1$ を渡す。
 
 ~~~cpp
 #include "daily/fps/ConsecutiveSampleShift.hpp"

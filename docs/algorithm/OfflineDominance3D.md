@@ -20,4 +20,4 @@ documentation_of: ../../daily/algorithm/OfflineDominance3D.hpp
 
 ## 計算量
 
-点と照会の合計数を $T$、点の異なる第 3 座標数を $K$ とする。$T\ge2$ で時間 $O(T\log T\,(1+\log(K+1)))$、領域 $O(T)$。照会が空でも点の整列・分割統治は実行する。
+点と照会の合計数を $T$、点の異なる第 3 座標数を $K$ とする。$T\ge2$ で時間 $O(T\log T\log(K+2))$、領域 $O(T)$。照会が空でも点の整列・分割統治は実行する。

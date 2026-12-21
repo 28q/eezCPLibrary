@@ -15,7 +15,7 @@ documentation_of: ../../daily/geometry/OrthogonalPolygonBoolean.hpp
 - 出力辺の左側に領域がある。輪郭は圧縮格子の辺まで細分され、途中の共線点を含み得る。外周と穴の縁の両方を周長に含める。
 
 座標は `int64_t` 全域。面積または周長が `uint64_t` の上限を超えると `overflow_error`。
-全輪郭数を $R$、全頂点数を $N$、相異なるx/y座標からなる圧縮格子のセル数を $S$ とすると、時間 $O(R+N\log(N+1)+S)$、領域 $O(N+S)$。セル数が `cell_budget` を超えれば `length_error`。
+全輪郭数を $R$、全頂点数を $N$、相異なるx/y座標からなる圧縮格子のセル数を $S$ とすると、時間 $O(R+N\log N+S)$、領域 $O(N+S)$。セル数が `cell_budget` を超えれば `length_error`。
 
 ## 適用例
 

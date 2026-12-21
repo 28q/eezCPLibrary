@@ -20,7 +20,7 @@ documentation_of: ../../daily/graph/PosetChainDecomposition.hpp
 
 ## 計算量
 
-DAG の到達閉包を作り、比較可能な順序付けを左右のコピー間の辺として最大マッチングを解く。元の頂点数を $N$、辺数を $M$、異なる頂点の到達可能な順序付き対数を $C$ として時間 $O(M\log(M+2)+N^2+M\lceil N/64\rceil+(N+C)\sqrt N)$、領域 $O(N+M+C+N\lceil N/64\rceil)$。二部グラフの最小頂点被覆から最大反鎖も得る。
+DAG の到達閉包を作り、比較可能な順序付けを左右のコピー間の辺として最大マッチングを解く。元の頂点数を $N$、辺数を $M$、異なる頂点の到達可能な順序付き対数を $C$ として時間 $O(M\log M+N^2+M\lceil N/64\rceil+C\sqrt N)$、領域 $O(M+C+N\lceil N/64\rceil)$。二部グラフの最小頂点被覆から最大反鎖も得る。辺数 $1$ 以下の整列費用は到達閉包の計算に含まれる。空グラフの処理は定数。
 
 ```cpp
 #include "daily/graph/PosetChainDecomposition.hpp"

@@ -15,7 +15,7 @@ documentation_of: ../../daily/math/StirlingNumbers.hpp
 
 ## 計算量
 
-$K=\min(n,k_{\max})$ として 非空入力は $O(n(1+K))$ 環演算、$O(1+K)$ 領域。第1種・第2種の漸化式を大きい添字から更新する。$K=0$ でも $n$ 回の更新がある。$n=0$ は定数時間。
+$K=\min(n,k_{\max})>0$ では $O(nK)$ 環演算と $O(K)$ 領域。第1種・第2種の漸化式を大きい添字から更新する。$K=0$ の更新は $O(n)$、領域は定数。
 
 ~~~cpp
 #include "daily/math/StirlingNumbers.hpp"

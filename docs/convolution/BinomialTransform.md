@@ -14,7 +14,7 @@ documentation_of: ../../daily/convolution/BinomialTransform.hpp
 
 ## 計算量
 
-$M(N)$ を長さ $N$ 同士の積の時間とする。$N\ge2$ で $O(M(N)+N)$ 時間（逆元計算1回は別）、畳み込みを除く領域 $O(N)$。$N\le1$ では定数時間。
+$M(N)$ を長さ $N$ 同士の積の時間（係数列の読み書きを含む）とする。$N\ge2$ で $O(M(N))$ 時間（逆元計算1回は別）、畳み込みを除く領域 $O(N)$。$N\le1$ では定数時間。
 
 ~~~cpp
 #include "daily/convolution/BinomialTransform.hpp"

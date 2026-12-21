@@ -19,4 +19,4 @@ documentation_of: ../../daily/data-structure/IntervalSet.hpp
 
 ## 計算量
 
-区間数を $M$、更新で触れる区間数を $K$ とすると、照会 $O(\log(M+1))$、更新 $O(\log(M+1)+K)$、領域 $O(M)$。
+区間数を $M$、更新で触れる区間数を $K$ とすると、照会 $O(\log M)$、更新 $O(\log M+K)$、領域 $O(M)$。$M\le1$ の操作は定数時間。

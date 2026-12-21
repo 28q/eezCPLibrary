@@ -15,7 +15,7 @@ documentation_of: ../../daily/linear-algebra/PolynomialMatrixDeterminant.hpp
 
 ## 計算量
 
-行列サイズを $N$、入力係数の総数を $S$ とすると、時間は $O((D+1)(N^3+S)+D^2)$。入力を除く格納は $O(N^2+D)$。$D+1$ 点で行列式を評価し、Newton 補間で係数へ戻す。
+行列の次数を $N$、入力係数の総数を $S$、評価点数を $P=D+1$ とする。時間 $O(P(N^3+S)+P^2)$、入力を除く領域 $O(N^2+P)$。各点で行列式を求め、Newton 補間で係数へ戻す。
 
 ~~~cpp
 #include "daily/linear-algebra/PolynomialMatrixDeterminant.hpp"

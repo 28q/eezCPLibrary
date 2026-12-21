@@ -19,7 +19,7 @@ documentation_of: ../../daily/math/SymmetricPolynomialIdentities.hpp
 
 ## 計算量
 
-前二者 \(O(n\min(n+1,E))\)、逆方向 \(O(n^2)\)、領域 \(O(n+1)\)。
+出力の係数数を $L=n+1$ とすると、前二者は $O(L\min(L,E))$、逆方向は $O(L^2)$、領域は $O(L)$。
 
 ## 使用例
 

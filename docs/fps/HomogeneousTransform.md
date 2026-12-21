@@ -19,7 +19,7 @@ documentation_of: ../../daily/fps/HomogeneousTransform.hpp
 
 ## 計算量
 
-変換は $O(N\log N)$ 時間、$O(N)$ 領域。反復回数に対して追加で $O(\log(k+2))$ 時間。
+変換は $O(N\log N)$ 時間、$O(N)$ 領域。反復回数に対して追加で $O(\log k)$ 時間。
 畳み込みの全長 $2N+1$ は $2^{23}$ 以下。
 
 ## 使用例
