@@ -5,7 +5,7 @@ data:
     path: daily/string/NonOverlappingRepeat.hpp
     title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
       \u90E8\u5206\u5217"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

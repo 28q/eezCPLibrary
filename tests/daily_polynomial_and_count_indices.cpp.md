@@ -11,14 +11,14 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/PolynomialMatrixDeterminant.hpp
     title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u884C\u5217\u5F0F"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   - icon: ':heavy_check_mark:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':heavy_check_mark:'

@@ -12,6 +12,9 @@ data:
   - icon: ':warning:'
     path: tests/indexed_dynamic_hull.cpp
     title: tests/indexed_dynamic_hull.cpp
+  - icon: ':warning:'
+    path: tests/integer_line_envelope.cpp
+    title: tests/integer_line_envelope.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -351,9 +354,10 @@ data:
   isVerificationFile: false
   path: fast/geometry/DynamicConvexHull.hpp
   requiredBy:
-  - fast/geometry/IndexedDynamicHull.hpp
   - tests/indexed_dynamic_hull.cpp
   - tests/dynamic_convex_hull.cpp
+  - tests/integer_line_envelope.cpp
+  - fast/geometry/IndexedDynamicHull.hpp
   timestamp: '2026-12-22 00:03:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -367,6 +371,7 @@ title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762
 例えば、各操作後に面積を出力する問題では `area2()` だけで済みます。
 外部の点から見える辺の両端は `tangents(q)`、直線の集合からある x で最小の直線を探すには
 係数 (a,b) を点として登録して `minimum(x,1)` を使えます。
+整数区間でどの直線が最適になるかまとめて列挙するには [IntegerLineEnvelope](IntegerLineEnvelope.md) を使えます。
 
 更新が多い場合は、[AmortizedDynamicHull](AmortizedDynamicHull.md) で挿入・削除を償却 O(log N) にできます。既定の支持点・接線は O(N^(1/8) log N) です。
 

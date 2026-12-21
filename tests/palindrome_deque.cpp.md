@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/string/PalindromeDeque.hpp
     title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
   _extendedRequiredBy: []

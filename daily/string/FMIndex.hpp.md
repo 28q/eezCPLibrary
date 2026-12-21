@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/StaticBitVector.hpp
     title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

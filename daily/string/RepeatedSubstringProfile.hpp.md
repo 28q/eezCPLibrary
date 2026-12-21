@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

@@ -10,7 +10,7 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/BareissDeterminant.hpp
     title: "\u5206\u6570\u3092\u4F7F\u308F\u306A\u3044\u6574\u6570\u884C\u5217\u5F0F"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"

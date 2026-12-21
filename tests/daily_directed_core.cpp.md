@@ -9,14 +9,14 @@ data:
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':heavy_check_mark:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/logic/TwoSat.hpp
     title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
       \u5FA9\u5143"

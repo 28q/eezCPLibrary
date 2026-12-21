@@ -6,12 +6,12 @@ data:
     path: tests/prefix_lcs.cpp
     title: tests/prefix_lcs.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
     title: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/string/PrefixLCS.hpp.html
@@ -161,7 +161,7 @@ data:
   requiredBy:
   - tests/prefix_lcs.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
 documentation_of: fast/string/PrefixLCS.hpp

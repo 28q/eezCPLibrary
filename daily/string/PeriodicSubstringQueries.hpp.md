@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/Runs.hpp
     title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
       \ Lyndon \u63A5\u982D\u8F9E"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/dp/BerlekampMassey.hpp
     title: "\u9010\u6B21 Berlekamp\u2013Massey\u30FB\u6700\u77ED\u7DDA\u5F62\u6F38\
       \u5316\u5F0F"

@@ -19,7 +19,7 @@ data:
     path: daily/graph/ShortestWalkCount.hpp
     title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
       \u5224\u5B9A"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'

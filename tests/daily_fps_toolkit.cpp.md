@@ -26,7 +26,7 @@ data:
     title: "\u7247\u5074\u56FA\u5B9A\u306E\u9010\u6B21\u7573\u307F\u8FBC\u307F\u30FB\
       \u30AA\u30F3\u30E9\u30A4\u30F3\u9006\u5143\u3068\u6307\u6570\u30FB\u30B0\u30E9\
       \u30D5\u4E0A\u306E\u7573\u307F\u8FBC\u307F DP"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
   - icon: ':heavy_check_mark:'
@@ -36,11 +36,11 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/fps/TaylorShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy: []

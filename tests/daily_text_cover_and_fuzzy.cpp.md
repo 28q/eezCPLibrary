@@ -25,11 +25,11 @@ data:
     path: daily/string/RepeatedSubstringProfile.hpp
     title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
       \u5206\u6587\u5B57\u5217"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/ZAlgorithm.hpp
     title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\
       \uFF08Z \u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF09"

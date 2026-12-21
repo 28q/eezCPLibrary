@@ -5,24 +5,24 @@ data:
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/DistinctSubstringIndex.hpp
     title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
       \u8F9E\u66F8\u9806\u9806\u4F4D"
   - icon: ':warning:'
     path: daily/string/LZFactorization.hpp
     title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/Manacher.hpp
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/MultiStringCommonSubstring.hpp
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

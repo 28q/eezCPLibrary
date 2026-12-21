@@ -5,10 +5,10 @@ data:
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
       \u9805\u5F0F\u5FA9\u5143"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
@@ -16,11 +16,11 @@ data:
     path: daily/linear-algebra/LinearConsistencyPlan.hpp
     title: "\u53F3\u8FBA\u3092\u53D6\u308A\u66FF\u3048\u308B\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F\u3068\u77DB\u76FE\u8A3C\u660E"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'

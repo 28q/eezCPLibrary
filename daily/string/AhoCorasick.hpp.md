@@ -44,12 +44,12 @@ data:
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
     title: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html
@@ -167,20 +167,20 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
-  - daily/string/WeightedPatternPacking.hpp
-  - daily/string/DynamicDictionaryOccurrences.hpp
-  - daily/string/MinimumPatternWindow.hpp
-  - daily/string/GappedPattern.hpp
-  - daily/string/DictionarySegmentation.hpp
-  - daily/string/weighted_aho_corasick.hpp
-  - tests/daily_minimum_pattern_window.cpp
   - tests/daily_string_matching.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/weighted_aho_corasick.cpp
-  - tests/daily_text_selection.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_text_selection.cpp
+  - tests/weighted_aho_corasick.cpp
+  - tests/daily_minimum_pattern_window.cpp
+  - daily/string/MinimumPatternWindow.hpp
+  - daily/string/DynamicDictionaryOccurrences.hpp
+  - daily/string/weighted_aho_corasick.hpp
+  - daily/string/DictionarySegmentation.hpp
+  - daily/string/WeightedPatternPacking.hpp
+  - daily/string/GappedPattern.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
 documentation_of: daily/string/AhoCorasick.hpp

@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy:
@@ -173,9 +173,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/ArbitraryModConvolution.hpp
   requiredBy:
-  - daily/fps/ModFPS.hpp
-  - tests/daily_fps_shortcuts.cpp
   - tests/daily_mod_fps.cpp
+  - tests/daily_fps_shortcuts.cpp
+  - daily/fps/ModFPS.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

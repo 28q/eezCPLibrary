@@ -30,18 +30,18 @@ data:
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []

@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/BucketMultiset.hpp
     title: "\u672A\u767B\u9332\u306E\u30AD\u30FC\u3092\u6271\u3046\u9806\u4F4D\u4ED8\
       \u304D\u591A\u91CD\u96C6\u5408"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/data-structure/CartesianTree.hpp
     title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
   - icon: ':warning:'

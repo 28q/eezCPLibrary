@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -136,7 +136,7 @@ data:
     path: daily/fps/WeightedCycleOrbits.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
       \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/SumTwoSquares.hpp
     title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
   - icon: ':warning:'
@@ -215,12 +215,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/ModularSquareRoots.hpp.html
@@ -424,67 +424,67 @@ data:
   isVerificationFile: false
   path: daily/math/ModularSquareRoots.hpp
   requiredBy:
-  - benchmarks/fps_analytic998.cpp
-  - daily/fps/QPolynomial.hpp
-  - daily/fps/OnlineFunctions.hpp
-  - daily/fps/SetSeries.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/TridiagonalWalk.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/RiordanArray.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/BivariateRational.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/FactoredPartialFractions.hpp
-  - daily/fps/HomogeneousTransform.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/ContinuedFraction.hpp
-  - daily/fps/WeightedCycleOrbits.hpp
-  - daily/math/SumTwoSquares.hpp
-  - tests/daily_fps_steps.cpp
   - tests/daily_sparse_bivariate_series.cpp
+  - tests/sum_two_squares.cpp
+  - tests/daily_factored_partial_fractions.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_steps.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_transforms.cpp
-  - tests/daily_fps_shortcuts.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/sum_two_squares.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_matrix.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
   - tests/daily_mod_fps.cpp
   - tests/modular_square_roots.cpp
-  - tests/daily_weighted_cycle_orbits.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_factored_partial_fractions.cpp
-  - tests/daily_fps_points.cpp
+  - tests/daily_fps_shortcuts.cpp
   - tests/daily_rational_queries.cpp
-  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_fps_points.cpp
   - tests/daily_online_functions.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - benchmarks/fps_analytic998.cpp
+  - daily/math/SumTwoSquares.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/QPolynomial.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/PointPlan.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/OnlineFunctions.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
+  - daily/fps/SetSeries.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
-  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
 documentation_of: daily/math/ModularSquareRoots.hpp
 layout: document
 title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"

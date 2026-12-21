@@ -21,7 +21,7 @@ data:
     path: daily/string/LzwCompression.hpp
     title: "\u8F9E\u66F8\u4E0A\u9650\u4ED8\u304DLZW\u306E\u7B26\u53F7\u5316\u3068\u5FA9\
       \u53F7"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

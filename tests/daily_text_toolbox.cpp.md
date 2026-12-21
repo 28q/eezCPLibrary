@@ -22,7 +22,7 @@ data:
     path: daily/string/SubstringConcatenation.hpp
     title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
       \u5217\u306E\u6BD4\u8F03"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

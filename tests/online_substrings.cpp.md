@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/string/OnlineSubstrings.hpp
     title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
       \u7D22\u5F15"

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/CommonIntervalIndex.hpp
     title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
   _extendedRequiredBy: []

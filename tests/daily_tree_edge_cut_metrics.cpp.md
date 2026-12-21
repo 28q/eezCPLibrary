@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreeEdgeCutMetrics.hpp
     title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
       \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"

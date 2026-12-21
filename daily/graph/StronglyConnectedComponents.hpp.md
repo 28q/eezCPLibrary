@@ -30,7 +30,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/StrongConnectivityAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u5F37\u9023\u7D50\u5316"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/logic/TwoSat.hpp
     title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
       \u5FA9\u5143"
@@ -74,12 +74,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
     title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
     title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html
@@ -143,32 +143,32 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
+  - tests/daily_directed_shortest_cycles.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/daily_bipartite_tools.cpp
+  - tests/daily_directed_walk_period.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/daily_directed_strong_bridges.cpp
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
   - daily/graph/DirectedWalkPeriod.hpp
-  - daily/graph/DirectedReachabilityBatch.hpp
-  - daily/graph/DirectedShortestCycles.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
-  - daily/graph/DirectedSimpleCycles.hpp
   - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/ShortestWalkCount.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
+  - daily/graph/DirectedReachabilityBatch.hpp
   - daily/graph/DulmageMendelsohn.hpp
-  - tests/daily_directed_strong_bridges.cpp
-  - tests/daily_directed_shortest_cycles.cpp
-  - tests/daily_bipartite_tools.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/twosat_assumptions.cpp
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_directed_walk_period.cpp
+  - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/DirectedShortestCycles.hpp
+  - daily/graph/ShortestWalkCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

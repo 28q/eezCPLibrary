@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/fps/EulerProduct.hpp
     title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
   _extendedRequiredBy: []

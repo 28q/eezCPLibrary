@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/math/BinomialValuationHistogram.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"

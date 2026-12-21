@@ -9,7 +9,7 @@ data:
     path: daily/string/SubstringDocumentFrequency.hpp
     title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
       \u7167\u4F1A"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"

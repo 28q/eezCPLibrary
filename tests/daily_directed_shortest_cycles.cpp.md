@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DirectedShortestCycles.hpp
     title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []

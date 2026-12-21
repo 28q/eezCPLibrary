@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -20,12 +20,12 @@ data:
     path: tests/runs.cpp
     title: tests/runs.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
     title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/string/Runs.hpp.html
@@ -185,12 +185,12 @@ data:
   isVerificationFile: false
   path: daily/string/Runs.hpp
   requiredBy:
-  - daily/string/PeriodicSubstringQueries.hpp
   - tests/periodic_substring_queries_example.cpp
   - tests/periodic_substring_queries.cpp
   - tests/runs.cpp
+  - daily/string/PeriodicSubstringQueries.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
 documentation_of: daily/string/Runs.hpp

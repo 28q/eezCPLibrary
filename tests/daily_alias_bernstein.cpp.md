@@ -5,7 +5,7 @@ data:
     path: daily/math/BernsteinPolynomial.hpp
     title: "Bernstein \u57FA\u5E95\u306E\u591A\u9805\u5F0F\u30FB\u90E8\u5206\u533A\
       \u9593\u5206\u5272"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -13,7 +13,7 @@ data:
     path: daily/math/IntegerAliasSampler.hpp
     title: "\u6574\u6570\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u96E2\u6563\u30B5\
       \u30F3\u30D7\u30EA\u30F3\u30B0"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []

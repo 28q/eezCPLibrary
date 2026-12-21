@@ -5,11 +5,11 @@ data:
     path: daily/dp/SparseObstaclePaths.hpp
     title: "\u758E\u306A\u901A\u884C\u7981\u6B62\u70B9\u3092\u907F\u3051\u308B\u683C\
       \u5B50\u7D4C\u8DEF\u6570"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':heavy_check_mark:'

@@ -13,6 +13,9 @@ data:
   - icon: ':warning:'
     path: tests/indexed_dynamic_hull.cpp
     title: tests/indexed_dynamic_hull.cpp
+  - icon: ':warning:'
+    path: tests/integer_line_envelope.cpp
+    title: tests/integer_line_envelope.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -755,6 +758,7 @@ data:
   path: fast/geometry/IndexedDynamicHull.hpp
   requiredBy:
   - tests/indexed_dynamic_hull.cpp
+  - tests/integer_line_envelope.cpp
   timestamp: '2026-12-22 00:03:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

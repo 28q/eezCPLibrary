@@ -26,12 +26,12 @@ data:
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
     title: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html
@@ -89,15 +89,15 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_string.cpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/PalindromeRangeCounts.hpp
-  - daily/string/PalindromeRadiiReconstruction.hpp
-  - tests/daily_substring_queries.cpp
-  - tests/daily_palindrome_radii_reconstruction.cpp
-  - tests/daily_string.cpp
-  - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
 documentation_of: daily/string/Manacher.hpp

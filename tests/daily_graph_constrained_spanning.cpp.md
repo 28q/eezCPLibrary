@@ -29,7 +29,7 @@ data:
     path: daily/tree/SignedMaximumTreePath.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
       \ (SignedMaximumTreePath)"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"

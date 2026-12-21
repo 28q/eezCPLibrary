@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/string/WordSubsequences.hpp
     title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\
       \u8F9E\u66F8\u9806\u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_subsequences
@@ -147,7 +147,7 @@ data:
   path: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
   requiredBy: []
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
 layout: document

@@ -7,14 +7,14 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/RingCharacteristicPolynomial.hpp
     title: "\u53EF\u63DB\u74B0\u4E0A\u306E\u7279\u6027\u591A\u9805\u5F0F"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   - icon: ':heavy_check_mark:'
     path: daily/math/IntegerPartitions.hpp
     title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'

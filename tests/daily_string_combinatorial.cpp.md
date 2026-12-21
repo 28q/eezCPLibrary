@@ -8,7 +8,7 @@ data:
   - icon: ':warning:'
     path: daily/string/EditDistance.hpp
     title: "\u7DE8\u96C6\u8DDD\u96E2\u3068\u7DE8\u96C6\u624B\u9806"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/string/LyndonFactorization.hpp
     title: "Lyndon \u5206\u89E3\u3068\u8F9E\u66F8\u9806\u6700\u5C0F\u306E\u5DE1\u56DE\
       \u30B7\u30D5\u30C8"

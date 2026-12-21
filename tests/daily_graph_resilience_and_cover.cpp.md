@@ -27,7 +27,7 @@ data:
   - icon: ':warning:'
     path: daily/tree/NearestActiveTreeVertex.hpp
     title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"

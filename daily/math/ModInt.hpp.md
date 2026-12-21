@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -171,12 +171,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html
@@ -262,64 +262,64 @@ data:
   isVerificationFile: false
   path: daily/math/ModInt.hpp
   requiredBy:
-  - daily/fps/PrimeFieldPolynomialRoots.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/convolution/ArbitraryModConvolution.hpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_exact_walk_and_ring.cpp
+  - tests/daily_q_binomial_and_krylov.cpp
+  - tests/daily_sparse_bivariate_series.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_dual_number.cpp
+  - tests/daily_cauchy_linear_system.cpp
+  - tests/daily_pade_approximant.cpp
+  - tests/daily_dynamic_tree_distance_moments.cpp
+  - tests/daily_sparse_and_polynomial.cpp
+  - tests/daily_poset_codes_and_cholesky.cpp
+  - tests/daily_certificates_and_digits.cpp
+  - tests/daily_periodic_and_radial.cpp
+  - tests/daily_number_algebra.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_exact_structure.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
+  - tests/daily_polynomial_and_count_indices.cpp
+  - tests/daily_counts_and_cg.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/daily_rational_point_interpolation.cpp
+  - tests/daily_fps_shortcuts.cpp
+  - tests/daily_alias_bernstein.cpp
+  - tests/daily_formal_and_tensor.cpp
+  - tests/daily_dimer_svd_and_annealing.cpp
+  - tests/daily_rook_polynomial.cpp
+  - tests/daily_capacity_and_euler.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
+  - tests/daily_lp_and_euclid.cpp
+  - tests/daily_bivariate_series_inverse.cpp
+  - tests/daily_series_and_factorization.cpp
+  - tests/daily_banded_and_counting.cpp
+  - tests/daily_sparse_and_spectrum.cpp
+  - tests/daily_fornberg_stencil.cpp
+  - tests/daily_cyclotomic_polynomial.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - verify/custom/cses-counting-tilings.cpp
   - verify/custom/atcoder-dp-m.cpp
   - verify/custom/atcoder-dp-y.cpp
   - verify/custom/atcoder-abc362-e.cpp
-  - verify/custom/cses-counting-tilings.cpp
-  - tests/daily_dual_number.cpp
-  - tests/daily_sparse_and_polynomial.cpp
-  - tests/daily_exact_walk_and_ring.cpp
-  - tests/daily_sparse_bivariate_series.cpp
-  - tests/daily_formal_and_tensor.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_alias_bernstein.cpp
-  - tests/daily_fps_shortcuts.cpp
-  - tests/daily_quadratic_rank_and_symmetric.cpp
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/daily_dynamic_tree_distance_moments.cpp
-  - tests/daily_capacity_and_euler.cpp
-  - tests/daily_q_binomial_and_krylov.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
-  - tests/daily_polynomial_and_count_indices.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/daily_interval_counts_and_lattice.cpp
-  - tests/daily_certificates_and_digits.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/daily_fornberg_stencil.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/daily_cauchy_linear_system.cpp
-  - tests/daily_cyclotomic_polynomial.cpp
-  - tests/daily_exact_structure.cpp
-  - tests/daily_bivariate_series_inverse.cpp
-  - tests/daily_rook_polynomial.cpp
-  - tests/daily_rational_point_interpolation.cpp
-  - tests/daily_periodic_and_radial.cpp
-  - tests/daily_counts_and_cg.cpp
-  - tests/daily_lp_and_euclid.cpp
-  - tests/daily_poset_codes_and_cholesky.cpp
-  - tests/daily_sparse_and_spectrum.cpp
-  - tests/daily_series_and_factorization.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_pade_approximant.cpp
-  - tests/daily_banded_and_counting.cpp
-  - tests/daily_number_algebra.cpp
-  - tests/daily_dimer_svd_and_annealing.cpp
+  - daily/convolution/ArbitraryModConvolution.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/PrimeFieldPolynomialRoots.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
+  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
 documentation_of: daily/math/ModInt.hpp
 layout: document
 title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"

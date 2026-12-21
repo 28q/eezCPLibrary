@@ -13,12 +13,12 @@ data:
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
     title: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html
@@ -46,11 +46,11 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
-  - daily/string/PrefixCoverIndex.hpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_string.cpp
+  - daily/string/PrefixCoverIndex.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
 documentation_of: daily/string/ZAlgorithm.hpp

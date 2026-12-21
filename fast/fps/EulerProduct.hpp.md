@@ -6,15 +6,15 @@ data:
     path: tests/euler_product.cpp
     title: tests/euler_product.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
     title: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
     title: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html
@@ -156,10 +156,10 @@ data:
   requiredBy:
   - tests/euler_product.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-other/yosupo-partition-function.test.cpp
   - verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
+  - verify/verify-yosupo-other/yosupo-partition-function.test.cpp
 documentation_of: fast/fps/EulerProduct.hpp
 layout: document
 title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"

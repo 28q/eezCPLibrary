@@ -15,12 +15,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html
@@ -184,11 +184,11 @@ data:
   isVerificationFile: false
   path: fast/tree/TourForest.hpp
   requiredBy:
-  - fast/graph/DynamicComponents.hpp
-  - tests/dynamic_components.cpp
   - tests/tour_forest.cpp
+  - tests/dynamic_components.cpp
+  - fast/graph/DynamicComponents.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp

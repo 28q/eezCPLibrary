@@ -11,7 +11,7 @@ data:
     path: daily/algorithm/LongestCommonSubsequence.hpp
     title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\uFF08LCS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/algorithm/LongestIncreasingSubsequence.hpp
     title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"

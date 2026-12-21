@@ -5,7 +5,7 @@ data:
     path: daily/graph/DirectedWalkPeriod.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u9589\u6B69\u9053\u9577\u306E\u5468\
       \u671F\u3068\u5270\u4F59 (DirectedWalkPeriod)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []

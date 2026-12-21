@@ -63,7 +63,7 @@ data:
       path: daily/algorithm/LongestCommonSubsequence.hpp
       title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\uFF08LCS\uFF09\u306E\u9577\
         \u3055\u3068\u5FA9\u5143"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/algorithm/LongestIncreasingSubsequence.hpp
       title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\
         \u3055\u3068\u5FA9\u5143"
@@ -263,7 +263,7 @@ data:
       path: daily/data-structure/CanonicalPersistentArray.hpp
       title: "\u5185\u5BB9\u306E\u7B49\u4FA1\u5224\u5B9A\u3068\u4E09\u8005\u30DE\u30FC\
         \u30B8\u304C\u3067\u304D\u308B\u6C38\u7D9A\u914D\u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/data-structure/CartesianTree.hpp
       title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
     - icon: ':warning:'
@@ -732,7 +732,7 @@ data:
     - icon: ':warning:'
       path: daily/dp/ArithmeticSubsequenceCounts.hpp
       title: "\u9577\u3055\u3054\u3068\u306E\u7B49\u5DEE\u90E8\u5206\u5217\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/dp/BerlekampMassey.hpp
       title: "\u9010\u6B21 Berlekamp\u2013Massey\u30FB\u6700\u77ED\u7DDA\u5F62\u6F38\
         \u5316\u5F0F"
@@ -1027,7 +1027,7 @@ data:
       path: daily/fps/QPolynomial.hpp
       title: "\u8EE2\u5012\u6570\u5206\u5E03\u30FBq \u4E8C\u9805\u4FC2\u6570\u30FB\
         \u6A19\u6E96 Young \u76E4\u306E major index"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/fps/RationalFunctionCoefficient.hpp
       title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
     - icon: ':warning:'
@@ -1896,7 +1896,7 @@ data:
       path: daily/graph/StrongOrientation.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u306A\u5411\u304D\
         \u4ED8\u3051"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/StronglyConnectedComponents.hpp
       title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
     - icon: ':warning:'
@@ -1987,13 +1987,13 @@ data:
     - icon: ':warning:'
       path: daily/linear-algebra/CholeskyFactor.hpp
       title: "Cholesky \u5206\u89E3\u3068\u968E\u6570 1 \u66F4\u65B0"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/DenseMatrix.hpp
       title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
     - icon: ':warning:'
       path: daily/linear-algebra/DenseMatrixExponential.hpp
       title: "\u5BC6\u5B9F\u884C\u5217\u306E\u6307\u6570\u95A2\u6570"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/FieldLinearSystem.hpp
       title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
         \u6570"
@@ -2092,7 +2092,7 @@ data:
         \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
   - name: daily/logic
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/logic/TwoSat.hpp
       title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
         \u5FA9\u5143"
@@ -2190,14 +2190,14 @@ data:
       path: daily/math/ExactBinary64Sum.hpp
       title: "binary64 \u306E\u4E38\u3081\u3092\u4E00\u56DE\u306B\u3059\u308B\u6B63\
         \u78BA\u306A\u7DCF\u548C"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/ExtendedGcd.hpp
       title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
         \u9006\u5143"
     - icon: ':warning:'
       path: daily/math/ExtendedHammingCode.hpp
       title: "\u62E1\u5F35 Hamming \u7B26\u53F7"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/Factor64.hpp
       title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\
         \u5206\u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -2272,7 +2272,7 @@ data:
     - icon: ':warning:'
       path: daily/math/MixedRadixGrayCode.hpp
       title: "\u6DF7\u5408\u57FA\u6570\u306E Gray \u9806\u5217\u6319\u30FB\u9806\u4F4D"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModInt.hpp
       title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
     - icon: ':heavy_check_mark:'
@@ -2281,7 +2281,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/ModularPowerOrbit.hpp
       title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModularSquareRoots.hpp
       title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
     - icon: ':warning:'
@@ -2331,7 +2331,7 @@ data:
     - icon: ':warning:'
       path: daily/math/PosetZetaPlan.hpp
       title: "\u534A\u9806\u5E8F\u306E Zeta\u30FBM\xF6bius \u5909\u63DB"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
     - icon: ':heavy_check_mark:'
@@ -2412,7 +2412,7 @@ data:
     - icon: ':warning:'
       path: daily/math/StirlingNumbers.hpp
       title: "\u30B9\u30BF\u30FC\u30EA\u30F3\u30B0\u6570\u306E1\u884C"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/SumTwoSquares.hpp
       title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
     - icon: ':heavy_check_mark:'
@@ -2630,7 +2630,7 @@ data:
       path: daily/string/AffineGapAlignment.hpp
       title: "\u30A2\u30D5\u30A3\u30F3\u30AE\u30E3\u30C3\u30D7\u8CBB\u7528\u3067\u306E\
         \u5927\u57DF\u30A2\u30E9\u30A4\u30F3\u30E1\u30F3\u30C8"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/AhoCorasick.hpp
       title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
         Corasick\uFF09"
@@ -2696,7 +2696,7 @@ data:
       path: daily/string/DistinctPalindromicSubsequences.hpp
       title: "\u533A\u9593\u306B\u542B\u307E\u308C\u308B\u7570\u306A\u308B\u56DE\u6587\
         \u90E8\u5206\u5217\u306E\u500B\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/DistinctSubstringIndex.hpp
       title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
         \u8F9E\u66F8\u9806\u9806\u4F4D"
@@ -2727,7 +2727,7 @@ data:
       path: daily/string/EditDistanceToAutomaton.hpp
       title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u304C\u53D7\u7406\u3059\u308B\u8A9E\
         \u3078\u306E\u6700\u5C0F\u7DE8\u96C6"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/Eertree.hpp
       title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
     - icon: ':warning:'
@@ -2786,7 +2786,7 @@ data:
       path: daily/string/LongestPalindromicSubsequence.hpp
       title: "\u6700\u9577\u56DE\u6587\u90E8\u5206\u5217\u3068\u6DFB\u5B57\u306E\u5FA9\
         \u5143"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/LyndonFactorization.hpp
       title: "Lyndon \u5206\u89E3\u3068\u8F9E\u66F8\u9806\u6700\u5C0F\u306E\u5DE1\u56DE\
         \u30B7\u30D5\u30C8"
@@ -2794,7 +2794,7 @@ data:
       path: daily/string/LzwCompression.hpp
       title: "\u8F9E\u66F8\u4E0A\u9650\u4ED8\u304DLZW\u306E\u7B26\u53F7\u5316\u3068\
         \u5FA9\u53F7"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/Manacher.hpp
       title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
     - icon: ':warning:'
@@ -2817,7 +2817,7 @@ data:
       path: daily/string/MinimumUniqueAbbreviation.hpp
       title: "\u540C\u3058\u9577\u3055\u306E\u4ED6\u306E\u8A9E\u3068\u533A\u5225\u3067\
         \u304D\u308B\u6700\u77ED\u7565\u8A18"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/MultiStringCommonSubstring.hpp
       title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\
         \u308B\u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
@@ -2915,7 +2915,7 @@ data:
       path: daily/string/RunLengthPatternMatching.hpp
       title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u306E\u307E\u307E\u30D1\
         \u30BF\u30FC\u30F3\u3092\u7167\u5408"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/Runs.hpp
       title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
         \ Lyndon \u63A5\u982D\u8F9E"
@@ -2974,7 +2974,7 @@ data:
       path: daily/string/SubstringDocumentFrequency.hpp
       title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
         \u7167\u4F1A"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/SuffixIndex.hpp
       title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
         \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -3010,7 +3010,7 @@ data:
       path: daily/string/WeightedRegularSubsequence.hpp
       title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u306B\u53D7\u7406\u3055\u308C\u308B\
         \u6700\u5927\u91CD\u307F\u90E8\u5206\u5217"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/WildcardMatching.hpp
       title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u4ED8\u304D\u306E\u5B8C\u5168\
         \u4E00\u81F4"
@@ -3018,7 +3018,7 @@ data:
       path: daily/string/WordLadderIndex.hpp
       title: "\u8F9E\u66F8\u5185\u30671\u6587\u5B57\u305A\u3064\u7F6E\u63DB\u3059\u308B\
         \u6700\u77ED\u7D4C\u8DEF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/string/ZAlgorithm.hpp
       title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\
         \uFF08Z \u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF09"
@@ -3178,7 +3178,7 @@ data:
       path: daily/tree/TreeContourIndex.hpp
       title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
         \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
-    - icon: ':x:'
+    - icon: ':question:'
       path: daily/tree/TreeDiameter.hpp
       title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
         \u96E2"
@@ -3198,7 +3198,7 @@ data:
       path: daily/tree/TreeDistanceRangePairs.hpp
       title: "\u8DDD\u96E2\u533A\u9593\u5185\u306E\u6728\u306E\u9802\u70B9\u5BFE\u6570\
         \ (TreeDistanceRangePairs)"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/tree/TreeEdgeCutMetrics.hpp
       title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
         \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"
@@ -3348,7 +3348,7 @@ data:
         \u533A\u9593\u548C"
   - name: fast/dp
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/dp/BandTransfer.hpp
       title: "\u5358\u8ABF\u5E2F\u306E\u683C\u5B50 DP \u3068\u758E\u306A\u70B9\u4F5C\
         \u7528"
@@ -3414,10 +3414,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/fps/EulerEquation.hpp
       title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/EulerProduct.hpp
       title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/fps/GeometricSum.hpp
       title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
         \u7B97"
@@ -3465,6 +3465,11 @@ data:
       path: fast/geometry/IndexedDynamicHull.hpp
       title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
         \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
+    - icon: ':warning:'
+      path: fast/geometry/IntegerLineEnvelope.hpp
+      title: "\u6574\u6570\u533A\u9593\u3067\u6700\u5C0F\u30FB\u6700\u5927\u306E\u76F4\
+        \u7DDA\u304C\u5207\u308A\u66FF\u308F\u308B\u4F4D\u7F6E\u3092\u5217\u6319\u3059\
+        \u308B"
     - icon: ':heavy_check_mark:'
       path: fast/geometry/PolygonWeights.hpp
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
@@ -3557,7 +3562,7 @@ data:
       title: fastio_unsafe
   - name: fast/linear-algebra
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/BinarySystem.hpp
       title: "\u30D3\u30C3\u30C8\u8A70\u3081\u4E8C\u5143\u9023\u7ACB\u65B9\u7A0B\u5F0F"
     - icon: ':heavy_check_mark:'
@@ -3583,7 +3588,7 @@ data:
         \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
   - name: fast/math
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/math/PermutationGroup.hpp
       title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
         \u7D22\u5F15"
@@ -3635,24 +3640,24 @@ data:
         \u30C9\u4EA4\u5DEE"
   - name: fast/string
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/string/OnlineSubstrings.hpp
       title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
         \u7D22\u5F15"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/string/PalindromeDeque.hpp
       title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/string/PrefixLCS.hpp
       title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
         \u30FC\u30EB\u30D0\u30C3\u30AF"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/string/WordSubsequences.hpp
       title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\
         \u8F9E\u66F8\u9806\u7D22\u5F15"
   - name: fast/tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/tree/CommonIntervalIndex.hpp
       title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
     - icon: ':x:'
@@ -3669,7 +3674,7 @@ data:
       path: fast/tree/PathActionForest.hpp
       title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\
         \u7528"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/tree/TourForest.hpp
       title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   - name: fps
@@ -5099,6 +5104,9 @@ data:
       path: tests/int32_min_tree.cpp
       title: tests/int32_min_tree.cpp
     - icon: ':warning:'
+      path: tests/integer_line_envelope.cpp
+      title: tests/integer_line_envelope.cpp
+    - icon: ':warning:'
       path: tests/interval_bundle_dag.cpp
       title: tests/interval_bundle_dag.cpp
     - icon: ':warning:'
@@ -6194,109 +6202,109 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
       title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp
       title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
       title: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   - name: verify/verify-yosupo-other
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
       title: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp
       title: verify/verify-yosupo-other/yosupo-find-linear-recurrence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
       title: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
       title: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
       title: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
       title: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
       title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
       title: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
       title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
       title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
       title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - name: verify/verify-yosupo-string
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
       title: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
       title: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
       title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
       title: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
       title: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
       title: verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
       title: verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
       title: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
       title: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
       title: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
       title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
       title: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
       title: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
       title: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
   - name: verify/verify-yosupo-tree
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
       title: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
       title: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
       title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
     - icon: ':x:'

@@ -9,7 +9,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
@@ -32,12 +32,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html
@@ -105,19 +105,19 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/DenseMatrix.hpp
   requiredBy:
-  - daily/fps/ReedSolomonDecode.hpp
-  - daily/linear-algebra/FieldLinearSystem.hpp
-  - daily/graph/MinimumSpanningForestCount.hpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_certificates_and_digits.cpp
-  - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
+  - tests/daily_banded_and_counting.cpp
+  - daily/linear-algebra/FieldLinearSystem.hpp
+  - daily/fps/ReedSolomonDecode.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
 documentation_of: daily/linear-algebra/DenseMatrix.hpp
 layout: document
 title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"

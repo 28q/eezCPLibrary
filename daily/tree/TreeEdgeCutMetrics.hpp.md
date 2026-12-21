@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':question:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -10,12 +10,12 @@ data:
     path: tests/daily_tree_edge_cut_metrics.cpp
     title: tests/daily_tree_edge_cut_metrics.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
     title: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/TreeEdgeCutMetrics.hpp.html
@@ -156,7 +156,7 @@ data:
   requiredBy:
   - tests/daily_tree_edge_cut_metrics.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
 documentation_of: daily/tree/TreeEdgeCutMetrics.hpp
