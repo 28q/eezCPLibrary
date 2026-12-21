@@ -25,6 +25,6 @@ documentation_of: ../../daily/data-structure/CyclicGapIndex.hpp
 
 ## 計算量
 
-$M$ 点に対して領域 $O(M+1)$。`size` は $O(1)$、`contains` は最悪 $O(1+\log(M+1))$。
-追加・削除と弧の照会は期待 $O(1+\log(M+1))$。
-距離順の乱数木が偏った場合は最悪 $O(M+1)$。
+$M$ 点に対して領域 $O(M)$。`size` は $O(1)$、`contains` は最悪 $O(\log(M+2))$。
+追加・削除と弧の照会は期待 $O(\log(M+2))$。
+距離順の乱数木が偏った場合は最悪 $O(M)$。

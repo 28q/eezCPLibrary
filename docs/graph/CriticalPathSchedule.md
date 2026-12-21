@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/CriticalPathSchedule.hpp
 
 ## 計算量
 
-時間・領域 $O(1+N+M)$。トポロジカル順に最早開始を、逆順に最遅開始を計算する。前を選んだ情報から一つのクリティカルパスを復元できる。
+時間・領域 $O(N+M)$。トポロジカル順に最早開始を、逆順に最遅開始を計算する。前を選んだ情報から一つのクリティカルパスを復元できる。
 
 ```cpp
 #include "daily/graph/CriticalPathSchedule.hpp"

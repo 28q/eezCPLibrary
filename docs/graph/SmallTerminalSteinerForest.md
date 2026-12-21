@@ -23,7 +23,7 @@ documentation_of: ../../daily/graph/SmallTerminalSteinerForest.hpp
 ## 計算量
 
 時間 $O(N3^K+2^K(N+M)\log(N+M+2)+3^G+P\alpha(N))$、領域 $O(N2^K+M+2^G)$。
-$N,M$ は頂点数・辺数、$K$ は実質的な要求端点数、$G$ は要求の推移的なグループ数、$P$ は重複と同一頂点の組も含む要求数。実質端点がなければ時間 $O(1+N+M+P)$、追加領域 $O(1+N+M)$ で返る。全端点を一つのグループとする場合は、[Library Checker: Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) に対応します。 C++20、AVX2 不要です。
+$N,M$ は頂点数・辺数、$K$ は実質的な要求端点数、$G$ は要求の推移的なグループ数、$P$ は重複と同一頂点の組も含む要求数。実質端点がなければ時間 $O(N+M+P)$、追加領域 $O(N+M)$ で返る。全端点を一つのグループとする場合は、[Library Checker: Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) に対応します。 C++20、AVX2 不要です。
 
 連結を要求する頂点対をグループ化する。端点部分集合ごとの最小シュタイナー木を前処理し、どのグループを同じ木にまとめるかを部分集合 DP で決める。
 

@@ -18,7 +18,7 @@ documentation_of: ../../daily/graph/DynamicFunctionalGraph.hpp
 
 ## 計算量
 
-頂点数 $N$ として、全構築は $O(1+N\log(N+1))$、行き先の変更と `jump`・`orbit` は償却 $O(1+\log(N+1))$、領域 $O(N+1)$。`next(u)`、`size()`、同じ行き先への設定は定数時間。`jump(v,0)` も補助木の操作を行う。
+頂点数 $N$ として、全構築は $O(N\log(N+1))$、行き先の変更と `jump`・`orbit` は償却 $O(\log(N+1))$、領域 $O(N)$。空グラフの構築・領域は定数。`next(u)`、`size()`、同じ行き先への設定は定数時間。`jump(v,0)` も補助木の操作を行う。
 
 各成分の閉路から一辺を外し、残りを根付き link-cut tree で持つ。行き先の変更で閉路が壊れたときは、外していた辺を木へ戻す。
 

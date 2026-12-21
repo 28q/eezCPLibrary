@@ -20,7 +20,7 @@ documentation_of: ../../daily/math/TensorGridInterpolation.hpp
 
 ## 計算量
 
-構築 \(O(V+\sum_i n_i^2)\)、照会 $O((D+1)V+\sum_i n_i)$（0軸では定数時間）、領域 \(O(V+\sum_i n_i)\)。
+構築 \(O(V+\sum_i n_i^2)\)、照会 $O(DV)$（0軸では定数時間）、領域 \(O(V+\sum_i n_i)\)。各軸の標本数 $n_i$ は $V$ 以下。
 
 ## 使用例
 

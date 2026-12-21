@@ -23,7 +23,7 @@ documentation_of: ../../daily/tree/AncestorClosedKnapsack.hpp
 ## 計算量
 
 品物数 $N$、構築時の容量上限 $W$ として、構築時間・領域は $O((N+1)(W+1))$。品物なしでも容量軸の初期化があり、容量が $0$ でも重さ $0$ の品物を判定する。
-`exact_value` は $O(1)$、`exact` は $O(N+1)$、照会時の容量を $C$ とした `best_at_most(C)` は $O(N+C+1)$。前順走査で、選ばない頂点の子孫を一度に飛ばす。
+`exact_value` は $O(1)$、`exact` は $O(N)$、照会時の容量を $C$ とした `best_at_most(C)` は $O(N+C)$。品物も照会容量も $0$ なら復元・照会は定数時間。前順走査で、選ばない頂点の子孫を一度に飛ばす。
 
 ```cpp
 #include "daily/tree/AncestorClosedKnapsack.hpp"

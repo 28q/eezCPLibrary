@@ -17,10 +17,10 @@ documentation_of: ../../daily/graph/BipartiteDegreeRealization.hpp
 
 ## 計算量
 
-判定 $O(1+N+M)$、構成 $O(1+N+M+E\log(N+M+2))$、構成の領域 $O(1+N+M+E)$。
+判定 $O(N+M)$、構成 $O(N+M+E\log(N+M+2))$、構成の領域 $O(N+M+E)$。
 左右の頂点数を $N,M$、実現できる場合の出力辺数を $E$ とする。
 正次数の頂点だけを整列・ヒープに入れるため、その作業に含まれる頂点は両側で高々 $2E$。実現不可と判定した場合は構成の整列を行わない。
-判定だけなら領域 $O(1+N+M)$。一方の頂点数が int の上限を超える入力は std::length_error。 C++20、AVX2 不要です。
+判定だけなら領域 $O(N+M)$。一方の頂点数が int の上限を超える入力は std::length_error。 C++20、AVX2 不要です。
 
 Gale–Ryser の不等式で実現可能性を判定し、残り次数が大きい右頂点から辺を張る。
 

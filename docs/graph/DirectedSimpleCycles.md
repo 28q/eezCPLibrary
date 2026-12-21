@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/DirectedSimpleCycles.hpp
 ## 計算量
 
 Johnson の列挙法。頂点数 $N$、入力辺数 $M$、重複除去後の辺数 $D$、実際にコールバックへ渡した閉路数 $C$ とする。
-コールバックの費用を除く時間は $O(1+N+M\log(M+2)+(C+1)(N+D)\log(N+2))$、領域 $O(1+N+M)$。列挙開始前の端点検査と整列は途中停止でも行う。閉路数は指数的になり得る。強連結成分内で不要な再探索をブロックする。
+コールバックの費用を除く時間は $O(N+M\log(M+2)+(C+1)(N+D)\log(N+2))$、領域 $O(N+M)$。列挙開始前の端点検査と整列は途中停止でも行う。閉路数は指数的になり得る。強連結成分内で不要な再探索をブロックする。
 
 ```cpp
 #include "daily/graph/DirectedSimpleCycles.hpp"

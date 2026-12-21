@@ -13,6 +13,6 @@ documentation_of: ../../daily/optimization/ParallelUnitJobSchedule.hpp
 
 ## 計算量
 
-- 仕事数 $N$ で時間 $O(N\log(N+1))$、空間 $O(N)$。候補のない時間区間は飛ばす。
+- 仕事数 $N$ で時間 $O(N\log N)$、空間 $O(N)$。候補のない時間区間は飛ばす。
 
 検索例：単位時間の仕事を複数台に割り振り締切内の個数を最大化、parallel unit job scheduling.

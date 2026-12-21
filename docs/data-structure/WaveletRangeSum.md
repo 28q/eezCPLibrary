@@ -21,4 +21,4 @@ documentation_of: ../../daily/data-structure/WaveletRangeSum.hpp
 
 ## 計算量
 
-長さ $N$、異なるキー数 $M$ とすると構築 $O(1+N\log(N+1))$、照会 $O(1+\log(M+1))$、領域 $O(1+N(1+\log(M+1)))$。比較・重みの処理を定数時間とする。`smallest_sum(l,r,0)` は範囲を検査した後、定数時間。
+長さ $N$、異なるキー数 $M$ とすると構築 $O(N\log N)$、照会 $O(\log(M+2))$、領域 $O(1+N(1+\log(M+1)))$。$N\le1$ の構築は定数時間。比較・重みの処理を定数時間とする。`smallest_sum(l,r,0)` は範囲を検査した後、定数時間。

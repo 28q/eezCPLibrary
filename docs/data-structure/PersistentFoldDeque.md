@@ -47,7 +47,7 @@ int main() {
 ジャンプごとに両方向の集約を保持し、共通祖先を経由してパスを集約します。
 
 push と reverse は確保のため償却 O(1) です。
-pop・at・fold は $O(1+\log(P+1))$（$P$ はこれまでの push 回数）で、
+pop・at・fold は $O(\log(P+2))$（$P$ はこれまでの push 回数）で、
 pop にはバージョン追加の償却 O(1) が別にかかります。
 size・empty・front・back は O(1) です。
 これらは T のコピーと演算の費用を除いた計算量です。

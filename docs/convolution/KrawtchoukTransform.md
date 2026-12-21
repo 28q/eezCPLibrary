@@ -17,7 +17,7 @@ documentation_of: ../../daily/convolution/KrawtchoukTransform.hpp
 
 ## 計算量
 
-時間 \(O((d+1)^2)\)、領域 \(O(d+1)\)。
+入力長 $N=d+1$ に対して時間 $O(N^2)$、領域 $O(N)$。空列は定数時間・空間。
 
 ## 使用例
 

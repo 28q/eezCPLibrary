@@ -22,7 +22,7 @@ documentation_of: ../../daily/graph/ScheduledEarliestArrival.hpp
 
 ## 計算量
 
-地点数 $N$、便数 $M$ に対し構築 $O(1+N+M\log(M+1))$、保持領域 $O(1+N+M)$。
+地点数 $N$、便数 $M$ に対し構築 $O(N+M\log(M+1))$、保持領域 $O(N+M)$。
 検索で到達済み地点から調べる有向地点対の集合を $A$、その対 $a$ の便数を $m_a$、キューへの到着時刻の登録回数（開始地点を含む）を $S$ とすると、時間 $O(N+\sum_{a\in A}\log(m_a+1)+S\log(S+1))$、一時領域 $O(N+S)$。$S\le |A|+1$。
 結果が持つ領域は $O(N)$、長さ $L$ の経路復元は $O(L+1)$。
 
