@@ -23,7 +23,7 @@ documentation_of: ../../daily/graph/DulmageMendelsohn.hpp
 
 ## 計算量
 
-時間 $O((N+M)\sqrt{N+1})$、領域 $O(N+M)$。
+時間 $O((N+M)\sqrt N)$、領域 $O(N+M)$。
 $N$ は左右の頂点数の和、$M$ は辺数です。 C++20、AVX2 不要です。
 
 最大マッチングの交互グラフで未マッチ頂点から届く領域を分け、残りを強連結成分に分解する。

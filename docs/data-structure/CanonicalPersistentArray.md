@@ -29,7 +29,7 @@ documentation_of: ../../daily/data-structure/CanonicalPersistentArray.hpp
 
 ## 計算量
 
-$H=O(1+\log(N+1))$ を木の高さ、$M$ を現在までに保存した節点数とする。
+$H=O(\log(N+2))$ を木の高さ、$M$ を現在までに保存した節点数とする。
 版全体の等価判定は $O(1)$。一点取得・区間での最初の相違は $O(H)$。
 一点更新・区間上書き・区間コピーは償却 $O(H\log(M+1))$、追加節点は $O(H)$。空の区間では節点を追加しない。
 

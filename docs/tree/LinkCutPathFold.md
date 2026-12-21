@@ -18,7 +18,7 @@ documentation_of: ../../daily/tree/LinkCutPathFold.hpp
 
 ## 計算量
 
-初期化・領域 $O(N+1)$、各木操作は償却 $O(1+\log(N+1))$。有効な同一頂点同士の link・cut・connected と、負順位の kth は定数時間。
+初期化・領域 $O(N)$、各木操作は償却 $O(\log(N+1))$。空の森の初期化・領域は定数。有効な同一頂点同士の link・cut・connected と、負順位の kth は定数時間。
 $N$ は頂点数。集約演算と値のコピーが定数時間の場合の償却計算量です。 C++20、AVX2 不要です。
 
 link-cut tree の各補助木でパスの正順・逆順の集約を保持する。パスの向きを反転するときには二つの集約値も交換する。

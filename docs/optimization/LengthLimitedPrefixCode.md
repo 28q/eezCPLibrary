@@ -17,13 +17,14 @@ documentation_of: ../../daily/optimization/LengthLimitedPrefixCode.hpp
 `lengths` は元の記号順の長さ、`weighted_length` は重み付き合計。符号語自体は生成しない。
 組み合わせた中間の重みや最終費用が固定幅整数に収まらない場合は `std::overflow_error`。
 浮動小数点で計算途中が非有限になる場合も同じ例外。最適性を厳密に扱う用途では丸めのない係数型を使う。
-\(L\) は長さ上限と \(n-1\) のうち小さい方。
+$L=\min(\mathrm{max\_length},N-1)$ とする（$N\ge2$）。
 
 参考: [Larmore and Hirschberg, A Fast Algorithm for Optimal Length-Limited Huffman Codes](https://ics.uci.edu/~dhirschb/pubs/LenLimHuff.pdf)。
 
 ## 計算量
 
-時間 \(O(n\log(n+1)+nL)\)、領域 \(O(nL+n)\)。
+可行な $N\ge2$ では時間・領域ともに $O(NL)$。$L\ge\lceil\log_2 N\rceil$ なので、最初の整列時間もこの上界に含まれる。
+長さ上限が不足するときは重み検査と結果配列の初期化だけで時間・領域 $O(N)$。$N\le1$ は定数。
 
 ## 使用例
 

@@ -25,7 +25,7 @@ documentation_of: ../../daily/data-structure/GlobalRelabelArray.hpp
 ## 計算量
 
 $N$ を配列長、$D$ を現在のラベル種類数、$G$ を累積して生成されたグループ数とする。
-全体置換・交換・個数照会は $O(1+\log(D+1))$。点代入はこれに $O(\alpha(G))$ の償却時間を加える。
+全体置換・交換・個数照会は $O(\log(D+2))$。点代入はこれに $O(\alpha(G))$ の償却時間を加える。
 点取得は償却 $O(\alpha(G))$、復元は償却 $O(N\alpha(G))$。
 領域は $O(N+G)$。比較と値コピーは定数時間とする。
 

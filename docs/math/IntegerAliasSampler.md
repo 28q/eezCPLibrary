@@ -19,7 +19,7 @@ documentation_of: ../../daily/math/IntegerAliasSampler.hpp
 
 ## 計算量
 
-保存領域 $O(N)$、前計算は最悪 $O(N(1+\log N))$。
+保存領域 $O(N)$、前計算は最悪 $O(N\log N)$。
 すべての $Nw_i$ が uint64_t に収まる場合は $O(N)$。
 pick は $O(1)$、sample は整数一様乱数をそれぞれ一回要求する（再試行は分布実装に依存）。
 

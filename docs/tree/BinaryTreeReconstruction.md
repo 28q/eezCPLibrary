@@ -18,7 +18,7 @@ documentation_of: ../../daily/tree/BinaryTreeReconstruction.hpp
 
 ## 計算量
 
-非空入力で時間 $O(N\log(N+1))$、領域 $O(N)$。ラベルのコピーと比較は定数時間とする。空入力や長さが異なる入力では時間・領域とも定数。中順列の各区間を根で左右に分け、明示的スタックで処理する。
+非空入力で時間 $O(N\log N)$、領域 $O(N)$。ラベルのコピーと比較は定数時間とする。空入力や長さが異なる入力では時間・領域とも定数。中順列の各区間を根で左右に分け、明示的スタックで処理する。
 
 ```cpp
 #include "daily/tree/BinaryTreeReconstruction.hpp"

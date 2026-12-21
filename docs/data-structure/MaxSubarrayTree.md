@@ -19,4 +19,4 @@ documentation_of: ../../daily/data-structure/MaxSubarrayTree.hpp
 
 ## 計算量
 
-構築と領域は $O(N+1)$。点代入・符号反転・照会は $O(\log(N+1))$（$N\ge1$）。有効な空区間の照会・反転は定数時間。
+構築と領域は $O(N)$。点代入・符号反転・照会は $O(\log(N+1))$（$N\ge1$）。有効な空区間の照会・反転は定数時間。

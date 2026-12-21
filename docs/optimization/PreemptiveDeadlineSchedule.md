@@ -17,7 +17,7 @@ documentation_of: ../../daily/optimization/PreemptiveDeadlineSchedule.hpp
 ## 計算量
 
 切り替えに費用や時間がかからないものとする。開始可能な未完了の仕事のうち締切が最も早いものを実行する。
-仕事数 $N>0$ で時間 $O(N\log(N+1))$、空間 $O(N)$。実行片の個数も $O(N)$。
+仕事数 $N>0$ で時間 $O(N\log N)$、空間 $O(N)$。実行片の個数も $O(N)$。
 
 ~~~cpp
 #include "daily/optimization/PreemptiveDeadlineSchedule.hpp"

@@ -23,5 +23,5 @@ documentation_of: ../../daily/data-structure/RetroactiveStack.hpp
 
 ## 計算量
 
-$N$ 時刻について初期化・領域 $O(N)$、各操作 $O(1+\log(N+1))$。
+$N$ 時刻について初期化・領域 $O(N)$、各操作 $O(\log(N+2))$。
 値のコピーを定数時間とする。

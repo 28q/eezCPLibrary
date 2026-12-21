@@ -16,7 +16,7 @@ documentation_of: ../../daily/geometry/GridIslandStats.hpp
 
 ## 計算量
 
-高さ $H$、幅 $W$ に対して、時間・領域は $O(1+H+HW)$。
+高さ $H$、幅 $W$ に対して、時間・領域は $O(HW)$。幅0なら行ごとの空列を返すので $O(H)$、高さ0なら $O(1)$。
 
 ## 適用例
 

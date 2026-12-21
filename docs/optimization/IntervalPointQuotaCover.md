@@ -16,7 +16,7 @@ documentation_of: ../../daily/optimization/IntervalPointQuotaCover.hpp
 ## 計算量
 
 右端が早い条件から、必要な分だけ未選択の右端側の点を追加する。
-条件数 $N>0$ に対し時間 $O(N\log(N+1))$、空間 $O(N)$。選択する点が多くても出力区間数は $O(N)$。
+条件数 $N>0$ に対し時間 $O(N\log N)$、空間 $O(N)$。選択する点が多くても出力区間数は $O(N)$。
 
 ~~~cpp
 #include "daily/optimization/IntervalPointQuotaCover.hpp"

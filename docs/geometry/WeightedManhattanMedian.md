@@ -20,7 +20,7 @@ documentation_of: ../../daily/geometry/WeightedManhattanMedian.hpp
 
 ## 計算量
 
-点数を $N$ とすると、時間 $O(N\log(N+1))$、追加領域 $O(N)$。
+点数を $N$ とすると、時間 $O(N\log N)$、追加領域 $O(N)$。
 座標ごとに目的関数を分離し、重み付き中央値の両端を許容範囲に収める。
 
 ## 適用例

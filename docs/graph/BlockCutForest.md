@@ -44,7 +44,7 @@ int main() {
 
 前処理時間・領域は $O(N+M)$。DFS は再帰を使いません。
 `components()`、`is_articulation`、`components_without` は $O(1)$。`incidence_edges()` は $O(N+M)$。
-`connected_without` は削除点 $x$ の切断される DFS 子部分木の数を $S_x$ として $O(1+\log(S_x+1))$。異なる元成分の頂点対、端点自体の削除、削除点が別成分の場合は定数時間。
+`connected_without` は削除点 $x$ の切断される DFS 子部分木の数を $S_x$ として $O(\log(S_x+2))$。異なる元成分の頂点対、端点自体の削除、削除点が別成分の場合は定数時間。
 `low[child] >= tin[x]` を満たす子の DFS 部分木は、x の削除でそれぞれ別の成分になります。
 部分木の区間を二分探索し、区間外の頂点は同じ残り側として判定します。
 

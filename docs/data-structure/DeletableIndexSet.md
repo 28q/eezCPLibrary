@@ -19,4 +19,4 @@ documentation_of: ../../daily/data-structure/DeletableIndexSet.hpp
 
 ## 計算量
 
-構築・領域 $O(N+1)$。$N\ge1$ の削除と前後探索は償却 $O(\alpha(N))$。新たに $K$ 個削除する範囲操作は償却 $O((K+1)\alpha(N))$（コールバック自体の費用は別）。空の範囲でも最初の `next(l)` は行う。
+構築・領域 $O(N)$。$N\ge1$ の削除と前後探索は償却 $O(\alpha(N))$。新たに $K$ 個削除する範囲操作は償却 $O((K+1)\alpha(N))$（コールバック自体の費用は別）。空の範囲でも最初の `next(l)` は行う。
