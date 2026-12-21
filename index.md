@@ -3434,6 +3434,10 @@ data:
       path: fast/geometry/Delaunay2.hpp
       title: "\u30C9\u30ED\u30CD\u30FC\u4E09\u89D2\u5F62\u5206\u5272\u3068\u30E6\u30FC\
         \u30AF\u30EA\u30C3\u30C9\u6700\u5C0F\u5168\u57DF\u6728"
+    - icon: ':warning:'
+      path: fast/geometry/DynamicConvexHull.hpp
+      title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762\
+        \u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\u6301\u70B9 (DynamicConvexHull)"
     - icon: ':heavy_check_mark:'
       path: fast/geometry/PolygonWeights.hpp
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
@@ -4939,6 +4943,9 @@ data:
     - icon: ':warning:'
       path: tests/dynamic_components.cpp
       title: tests/dynamic_components.cpp
+    - icon: ':warning:'
+      path: tests/dynamic_convex_hull.cpp
+      title: tests/dynamic_convex_hull.cpp
     - icon: ':warning:'
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
