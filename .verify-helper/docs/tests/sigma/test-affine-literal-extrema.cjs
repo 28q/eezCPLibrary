@@ -65,7 +65,7 @@ checked+=3;
 for(const [raw,token,hint,at] of [
  ['\\sum_{k\\in\\{0,2,\\ldots,n\\}}{k}','2',/連続する整数範囲/,',2'],
  ['\\sum_{k\\in\\left\\{0,\\dots,n\\}}{k}','\\}',/必要/],
- ['\\sum_{k\\in\\{0,\\ldots,n\\}}{\\max\\{k,3,4\\}}','\\max',/引数は 2 個/],
+ ['\\sum_{k\\in\\{0,\\ldots,n\\}}{\\max(k,3,4)}','\\max',/引数は 2 個/],
  ['\\sum_{k\\in\\{0,\\ldots,n\\}}{\\left\\lfloor\\frac{k+1}{2}\\right\\rceil}', '\\rceil',/床括弧/],
  ['\\sum_{k\\in\\{0,\\ldots,n\\}}{\\begin{cases}k\\end{cases}}','\\begin',/未対応/],
 ]){

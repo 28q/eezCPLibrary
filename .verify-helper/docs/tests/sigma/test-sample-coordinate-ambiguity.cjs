@@ -11,6 +11,17 @@ const permute=(pts,seed)=>{
  for(let i=ans.length-1;i>0;--i){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[ans[i],ans[j]]=[ans[j],ans[i]];}
  return ans;
 };
+// Small ragged inputs can certify an alias from all coordinates, even
+// when there are not enough training values to fit a rival at that degree.
+const constant=new E.Q(13n,17n);
+const shortCases=[
+ {names:['row','col'],pts:[[-2,-3],[-1,-1],[1,3],[3,7]],alias:([x,y])=>y-2*x-1,degree:1,basis:3},
+ {names:['layer','row','col'],pts:[[7,0,0],[7,0,1],[7,1,0],[7,2,2]],alias:([x])=>x-7,degree:1,basis:4},
+ {names:['row','col'],pts:range(6,-2).map(x=>[x,x*x+1]),alias:([x,y])=>y-x*x-1,degree:2,basis:6},
+];
+const shortAnalyze=(names,pts,fn,maxDegree=2,maxUnknowns=96)=>N.analyze(
+ ['"'+names.join('","')+'","value"',...pts.map(p=>[...p,fn(...p)].join(','))].join('\n'),
+ {sampleDimensions:names.length,maxDegree,maxUnknowns});
 const cross=range(21,-10).flatMap(i=>i===0?[[0,0]]:[[i,0],[0,i]]);
 const alternative=(x,y)=>rational(x,y).add(x*y);
 function ambiguous(r){
@@ -22,6 +33,40 @@ function ambiguous(r){
  const witness=r.search.coordinateAmbiguity.coords;assert.ok(witness.every(x=>Number.isSafeInteger(x)&&Math.abs(x)<=1000000));
  assert.ok(!r.samplePoints.some(p=>p.coords.every((x,i)=>x===witness[i])));
  return witness;
+}
+for(const {names,pts,alias,degree,basis} of shortCases){
+ const original=shortAnalyze(names,pts,()=>constant);
+ const witness=ambiguous(original),held=keys(original);
+ assert.deepEqual(original.variables,names);
+ assert.equal(original.grid.complete,false);
+ assert.ok(original.search.train<basis && basis<=pts.length);
+ assert.equal(original.search.holdoutStatus,'not-run');
+ assert.equal(original.search.coordinateAmbiguity.maxCandidateDegree,degree);
+ assert.ok(pts.every(p=>alias(p)===0));assert.notEqual(alias(witness),0);
+ for(let seed=1;seed<=4;seed++){
+  const order=permute(pts,seed);
+  const altered=shortAnalyze(names,order,(...p)=>held.includes(p.join(','))?'123456789/17':constant);
+  assert.deepEqual(ambiguous(altered),witness);
+  assert.deepEqual(keys(altered),held);assert.equal(altered.search.holdoutStatus,'not-run');
+ }
+ // A rival outside the configured model spaces must not suppress a valid fit.
+ for(const constrained of [shortAnalyze(names,pts,()=>constant,degree-1),
+                            shortAnalyze(names,pts,()=>constant,degree,basis-1)]){
+  assert.equal(constrained.search.reason,'holdout-match');assert.equal(constrained.candidate.degree,0);
+  assert.equal(String(N.evaluateCandidate(constrained,pts[0])),String(constant));
+ }
+}
+for(const {names,pts} of [
+ {names:['row','col'],pts:[[-1,0],[0,0],[0,1],[1,2]]},
+ {names:['layer','row','col'],pts:[[-4,-1,7],[-3,-1,7],[-4,0,7],[-4,-1,8]]},
+]){
+ const full=shortAnalyze(names,pts,()=>constant);
+ assert.equal(full.grid.complete,false);assert.equal(full.search.holdoutStatus,'matched');
+ assert.match(C.sampleND(full,false,'affine_rank_control').code,/NOT MATHEMATICALLY PROVEN/);
+ const held=keys(full);
+ const altered=shortAnalyze(names,pts,(...p)=>held.includes(p.join(','))?constant.add(1):constant);
+ assert.equal(altered.search.holdoutStatus,'mismatch');assert.deepEqual(keys(altered),held);
+ assert.equal(altered.candidate,null);assert.equal(altered.search.coordinateAmbiguity,undefined);
 }
 const baseline=run(cross,rational),testKeys=keys(baseline),w=ambiguous(baseline);
 assert.equal(baseline.search.coordinateAmbiguity.maxCandidateDegree,2);

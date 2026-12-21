@@ -490,6 +490,7 @@ function parse(source,variables=['n']){
  }
  function application(name,first){
   const open=take(),end=close[open.v],args=[];
+  const extremaSet=first.kind==='texExtremum'&&(open.v==='\\{'||open.v==='\\left\\{');
   if(peek().v!==end){
    const agg=name==='sum'||name==='prod',list=agg&&open.v==='('&&peek().v==='['&&!squareWithSubscript();
    if(list)take();
@@ -511,9 +512,17 @@ function parse(source,variables=['n']){
      return callAt(name,[args[0],args[1],lo,hi],first.pos);
     }
    }
-   while(peek().v===','){take();args.push(expr())}
+   while(peek().v===','){
+    take();
+    if(extremaSet&&args.length===6)fail(peek().pos,'TeX の集合の最小・最大は引数を2〜6個指定してください');
+    args.push(expr());
+   }
   }
-  eat(end);return callAt(name,args,first.pos);
+  eat(end);
+  // Only visible native-TeX set braces accept 3–6 listed operands.
+  // Build the existing binary AST, preserving written evaluation order.
+  if(extremaSet&&args.length>2)return args.slice(1).reduce((left,right)=>callAt(name,[left,right],first.pos),args[0]);
+  return callAt(name,args,first.pos);
  }
  const wordStop=new Set();
  // A range keyword inside parentheses is just an ordinary identifier.

@@ -13,13 +13,14 @@ function endpoint(a){
  if(a.type==='bin')return ['+','-','*'].includes(a.op)&&endpoint(a.left)&&endpoint(a.right);
  return a.type==='call'&&['min','max'].includes(a.name)&&a.args.length===2&&a.args.every(endpoint);
 }
-function endValue(a,env){
+const endpointLimit=()=>Error('端点式の途中値と最終値の絶対値は10^12以下が必要です');
+function endValue(a,env,overflow=endpointLimit){
  if(a.type==='num')return a.value.a;
  if(a.type==='var')return BigInt(env[a.name]);
- if(a.type==='neg')return -endValue(a.x,env);
- if(a.type==='call')return (a.name==='min'?min:max)(...a.args.map(x=>endValue(x,env)));
- const l=endValue(a.left,env),r=endValue(a.right,env),z=a.op==='+'?l+r:a.op==='-'?l-r:l*r;
- if(abs(z)>LIMIT)throw Error('端点式の途中値と最終値の絶対値は10^12以下が必要です');
+ if(a.type==='neg')return -endValue(a.x,env,overflow);
+ if(a.type==='call')return (a.name==='min'?min:max)(...a.args.map(x=>endValue(x,env,overflow)));
+ const l=endValue(a.left,env,overflow),r=endValue(a.right,env,overflow),z=a.op==='+'?l+r:a.op==='-'?l-r:l*r;
+ if(abs(z)>LIMIT)throw overflow();
  return z;
 }
 const floorDiv=(a,b)=>a/b-(a%b!==0n&&((a<0n)!==(b<0n))?1n:0n);
@@ -384,19 +385,32 @@ function selectorMatch(ast){
   definition:'各区間から整数をひとつずつ選び、指定の min/max 式（最大値、中央値など）を全組について合計する。',
   derivation:'スコア≤t を表す真偽式は min を OR、max を AND としたもの。各真偽配置の選び方を掛け合わせる。端点・定数をまたがない位置では累積個数は次数D以下の多項式なので有限差分で合計できる。'};
 }
-function selectorEval(p,env){
- const bound=a=>{
-  const x=endValue(a,env);
-  if(abs(x)>LIMIT)throw Error('端点と定数の絶対値は10^12以下です');
+class SelectorInputError extends RangeError {}
+function selectorInputs(p,env){
+ const bound=(a,label)=>{
+  const overflow=()=>new SelectorInputError(label+'の途中値・最終値の絶対値は10^12以下が必要です');
+  const x=endValue(a,env,overflow);
+  if(abs(x)>LIMIT)throw overflow();
   return x;
  };
- const L=[],U=[],width=[];let volume=1n;
- for(const {L:a,R:b} of p.axes){
-  const x=bound(a),y=bound(b);
-  if(x>y)return q(0);
-  L.push(x);U.push(y);width.push(y-x+1n);volume*=width.at(-1);
+ const L=[],U=[];
+ // Match C++: inspect both endpoints of each visited axis, then skip
+ // later axes and all score constants if this axis makes the box empty.
+ for(const {L:a,R:b,k} of p.axes){
+  const x=bound(a,k+' の下限'),y=bound(b,k+' の上限');
+  if(x>y)return null;
+  L.push(x);U.push(y);
  }
- const constants=p.constants.map(bound);
+ return {L,U,constants:p.constants.map((a,j)=>bound(a,'定数側の式 '+(j+1)))};
+}
+function selectorInputIssue(p,env){
+ try{selectorInputs(p,env);return '';}
+ catch(error){if(error instanceof SelectorInputError)return error.message;throw error;}
+}
+function selectorEval(p,env){
+ const inputs=selectorInputs(p,env);
+ if(!inputs)return q(0);
+ const {L,U,constants}=inputs,width=L.map((x,j)=>U[j]-x+1n),volume=width.reduce((a,b)=>a*b,1n);
  function score(tree,at){
   if(tree.kind==='constant')return constants[tree.at];
   if(tree.kind==='axis')return at[tree.at];
@@ -494,7 +508,7 @@ for(auto q:qs){${bindings}
 `;
  return {defs:'',body};
 }
-const latticeSelector={ID:SEL_ID,match:selectorMatch,evalAt:selectorEval,cpp:selectorCpp};
+const latticeSelector={ID:SEL_ID,match:selectorMatch,evalAt:selectorEval,inputIssue:selectorInputIssue,cpp:selectorCpp};
 root.SigmaRectangleDifferences={match,evaluate,cpp,latticeSelector};
 if(typeof module!=='undefined')module.exports=root.SigmaRectangleDifferences;
 })(typeof globalThis!=='undefined'?globalThis:this);

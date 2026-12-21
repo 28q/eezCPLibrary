@@ -18,7 +18,7 @@ for(const item of items){
  assert(filter(items,item.title).includes(item),item.title);
 }
 const titles=(search,kind)=>Array.from(filter(items,search,kind),x=>x.title);
-assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み','床・天井関数の混合モーメント','長方形と斜めの境界の格子点','等差数列の桁和']);
+assert.deepEqual(titles('ＦＬＯＯＲ＿ＳＵＭ','number'),['符号付き floor_sum','商の区間分割・べき重み','床・天井関数の混合モーメント','長方形と斜めの境界の格子点','等差数列の桁和','有理直線の帯の格子点']);
 assert.deepEqual(titles('ふぃぼなっち'),['間引き Fibonacci の重み付き和','有理母関数の離散クエリ']);
 assert.deepEqual(titles('VANDERMONDE 畳み込み'),['シフト付きVandermonde']);
 assert.deepEqual(titles('配列','number'),[]);
@@ -26,10 +26,16 @@ assert.deepEqual(titles('階乗   telescoping'),['階乗の望遠鏡和']);
 assert.deepEqual(titles('ＤＩＧＩＴ＿ＣＯＵＮＴ 進法','number'),['等差数列の桁和']);
 assert.deepEqual(titles('変数指数 べき和','sequence'),['入力指数のべき和']);
 assert.deepEqual(titles('affine power sum'),['入力指数のべき和']);
+assert.deepEqual(titles('有理一次式 格子点','number'),['有理直線の帯の格子点']);
+assert.deepEqual(titles('rational strip lattice points'),['有理直線の帯の格子点']);
+assert.deepEqual(titles('滞在 重み','combinatorics'),['滞在・移動の重み付き歩道']);
+assert.deepEqual(titles('weighted stay move'),['滞在・移動の重み付き歩道']);
 const Q=require(path.join(base,'queries.js'));
 for(const [title,plan,exact] of [
  ['等差数列の桁和','affine-radix-digit-sum',['2','4','15']],
- ['入力指数のべき和','affine-input-power-sum',['152','4','165']]
+ ['入力指数のべき和','affine-input-power-sum',['152','4','165']],
+ ['有理直線の帯の格子点','rational-strip-lattice',['10','3','14']],
+ ['滞在・移動の重み付き歩道','weighted-stay-binomial-walk',['12','2','1']]
 ]){
  const item=items.find(x=>x.title===title);
  assert.equal(item.mode,'queries');

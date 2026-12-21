@@ -50,6 +50,35 @@ function unknownFunction(d) {
   // returning to the editor continue to use the original source spelling.
   return identifier===name.toLowerCase()?(ordinary===identifier?d.token:identifier):null;
 }
+// setSelectionRange changes the caret without reliably scrolling a textarea.
+function revealSelection(input,start,end){
+  if(input.scrollHeight<=input.clientHeight)return;
+  const doc=input.ownerDocument,css=doc.defaultView.getComputedStyle(input);
+  const mirror=doc.createElement('div');
+  mirror.setAttribute('aria-hidden','true');
+  const style=mirror.style;
+  Object.assign(style,{position:'fixed',left:'0',top:'0',visibility:'hidden',
+    pointerEvents:'none',boxSizing:'border-box',width:input.clientWidth+'px'});
+  for(const property of ['fontFamily','fontSize','fontWeight','fontStyle','fontVariant',
+    'letterSpacing','wordSpacing','lineHeight','tabSize','whiteSpace','overflowWrap',
+    'wordBreak','textIndent','textTransform','direction','paddingBlockStart',
+    'paddingBlockEnd','paddingInlineStart','paddingInlineEnd'])style[property]=css[property];
+  // The parser reports at or before its 3,000-character limit. Only lay out a
+  // bounded prefix even if the user pasted a much larger invalid formula.
+  const text=doc.createTextNode(input.value.slice(0,Math.max(4096,end+1))+'\u200b');
+  mirror.append(text);doc.body.append(mirror);
+  try{
+    const range=doc.createRange();
+    range.setStart(text,start);range.setEnd(text,Math.max(start+1,end));
+    const line=range.getClientRects()[0];
+    if(!line)return;
+    const top=line.top-mirror.getBoundingClientRect().top;
+    const viewport=input.clientHeight,scroll=input.scrollTop;
+    if(top<scroll||top+line.height>scroll+viewport){
+      input.scrollTop=Math.max(0,top-(viewport-line.height)/2);
+    }
+  }finally{mirror.remove();}
+}
 function mount(doc, parse, {lookup}={}) {
   const get=id=>doc.getElementById(id),input=get('expression'), panel=get('sigma-diagnostic');
   const info=get('sigma-diagnostic-message'),jump=get('sigma-diagnostic-jump'),apply=get('sigma-diagnostic-fix');
@@ -72,7 +101,8 @@ function mount(doc, parse, {lookup}={}) {
   }
   function focus() {
     if(!state || state.source!==input.value) return false;
-    input.focus(); input.setSelectionRange(state.d.start,state.d.end); return true;
+    const {start,end}=state.d;
+    input.focus(); input.setSelectionRange(start,end); revealSelection(input,start,end); return true;
   }
   jump.addEventListener('click',focus);
   find?.addEventListener('click',()=>{

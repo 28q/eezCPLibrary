@@ -198,5 +198,216 @@ function cpp(plan,{integer,bindings}){
   'if(target!=prior){value=bw_reflect_walk(N,H,A,target,use,comb,budget);prior=target;}answer[rows[i].id]=value;}}}';
  return {defs,body};
 }
-const api={ID,NAME,match,evalArgs,evalAt,cpp};root.SigmaBoundedWalk=api;if(typeof module!=='undefined')module.exports=api;
+// The complete binomial transform inserts stay steps without changing
+// heights. In a fixed strip, (sI+tP)^N is a polynomial in the path matrix P.
+const STAY_ID='weighted-stay-binomial-walk';
+function stayedMatch(ast,scalar){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [body,k,lo,N]=ast.args;
+ if(k.type!=='var'||lo.type!=='num'||!lo.value.eq(0))return null;
+ const vars=E.freeVariables(ast);
+ if(vars.length>8||vars.includes(k.name)||
+    [...vars,k.name].some(x=>Object.hasOwn(Object.prototype,x)||x==='prototype'))return null;
+ const same=(a,b)=>E.format(a)===E.format(b);
+ const outer=x=>scalar(x)&&E.freeVariables(x).every(v=>vars.includes(v));
+ const flatten=x=>x.type==='bin'&&x.op==='*'?[...flatten(x.left),...flatten(x.right)]:[x];
+ const factors=flatten(body);
+ if(factors.length<2||factors.length>4||!outer(N))return null;
+ const pick=factors.find(x=>x.type==='call'&&x.name==='binomial'&&x.args.length===2&&same(x.args[0],N)&&same(x.args[1],k));
+ const walk=factors.find(x=>x.type==='call'&&x.name===NAME&&x.args.length===4&&same(x.args[0],k));
+ if(!pick||!walk)return null;
+ const [,H,a,b]=walk.args;
+ if(H.type!=='num'||H.value.b!==1n||H.value.a<0n||H.value.a>63n||!outer(a)||!outer(b))return null;
+ let stay=null,move=null;
+ const remaining={type:'bin',op:'-',left:N,right:k};
+ for(const x of factors)if(x!==pick&&x!==walk){
+  if(x.type!=='bin'||x.op!=='^'||!outer(x.left))return null;
+  if(!stay&&same(x.right,remaining))stay=x.left;
+  else if(!move&&same(x.right,k))move=x.left;
+  else return null;
+ }
+ const one={type:'num',value:E.q(1)};
+ return {id:STAY_ID,proven:true,height:Number(H.value.a),n:N,a,b,stay:stay||one,move:move||one,
+  name:'滞在・移動に重みを持つ高さ制限歩道 → 二項変換と特性多項式',
+  cost:'同じ N と重みの行を共有する整列 O(Q log Q)。D=H+1 とし、小さい N は同じ開始点ごとに O(ND)。大きい N は1組 O(D² log(N+2)) で特性多項式を用いて累乗し、開始点ごとに O(D²)。追加メモリ O(D+Q)。',
+  condition:'Σ[m=0..N] C(N,m)·s^(N−m)·t^m·bounded_walk(m,H,A,B)。固定 H=0..63、整数 0≤A,B≤H、整数 N,s,t は絶対値10¹²以下。N<0 は空和0。C++ は法998244353・1呼出し推定1200万ステップまで。画面は70万DPセル・4万bit以下（零や定数の場合の短絡あり）。',
+  definition:'各歩で高さを保つ（重み s）か ±1 だけ動く（重み t）。高さ 0..H から出ず A から B に達する長さ N の列について、歩ごとの重みの積を合計する。',
+  derivation:'実移動が m 回の列では N 回中 m 回の場所を選べる。隣接行列 P に対して答えは (sI+tP)^N の要素。道グラフの特性多項式 P_D=xP_(D−1)−P_(D−2) を使い、(s+t x)^N を次数 D−1 以下に還元する。'};
+}
+class StayedInputError extends RangeError {}
+function stayedInputs(p,get){
+ const n=get(p.n,'長さ N');if(n<0n)return null;
+ const a=get(p.a,'開始高さ A'),b=get(p.b,'終了高さ B'),h=BigInt(p.height);
+ if(a<0n||a>h||b<0n||b>h)throw new StayedInputError('高さは 0 ≤ A,B ≤ H が必要です');
+ return {n,a,b,h,s:get(p.stay,'滞在重み s'),t:get(p.move,'移動重み t')};
+}
+function stayedInputIssue(p,env){
+ function get(x,label){
+  const bounded=v=>{
+   if(v < -LIMIT||v>LIMIT)throw new StayedInputError(label+' の途中値・最終値の絶対値は10¹²以下が必要です');
+   return v;
+  };
+  // These nodes are the scalar grammar accepted by stayedMatch. Generated
+  // checked_signed calls guard each +/-/* result before the parent uses it.
+  function value(a){
+   if(a.type==='num')return bounded(a.value.a);
+   if(a.type==='var')return BigInt(env[a.name]);
+   if(a.type==='neg')return -value(a.x);
+   if(a.type==='call'&&['min','max'].includes(a.name))return (a.name==='min'?bigMin:bigMax)(value(a.args[0]),value(a.args[1]));
+   if(a.type==='bin'&&['+','-','*'].includes(a.op)){
+    const l=value(a.left),r=value(a.right);
+    return bounded(a.op==='+'?l+r:a.op==='-'?l-r:l*r);
+   }
+   throw new TypeError('invalid weighted-walk scalar');
+  }
+  return bounded(value(x));
+ }
+ try{stayedInputs(p,get);return '';}
+ catch(error){if(error instanceof StayedInputError)return error.message;throw error;}
+}
+function stayedEval(p,env){
+ const scope=Object.fromEntries(Object.entries(env).map(([k,v])=>[k,E.q(v)]));
+ const inputs=stayedInputs(p,x=>{
+  const y=E.evaluate(x,0,{steps:0},scope);
+  if(y.b!==1n||y.a < -LIMIT||y.a>LIMIT)throw new StayedInputError('歩道の入力は絶対値10¹²以下の整数が必要です');
+  return y.a;
+ });
+ if(!inputs)return E.q(0);
+ const {n,a,b,h,s,t}=inputs,abs=y=>y<0n?-y:y;
+ if(!n)return E.q(a===b?1:0);
+ if(abs(a-b)>n)return E.q(0);
+ const fail=()=>Object.assign(new RangeError('画面の重み付き歩道は70万DPセル・4万bitまでです。生成C++は別の上限です。'),{code:'SIGMA_EXACT_PREVIEW_BUDGET'});
+ const bits=x=>abs(x).toString(2).length;
+ const limit=x=>{if(bits(x)>40000)throw fail();return x;};
+ function power(x){
+  if(!x)return 0n;
+  if(abs(x)===1n)return x<0n&&n%2n?-1n:1n;
+  if(n*BigInt(bits(x)-1)>=40000n)throw fail();
+  return limit(x**n);
+ }
+ if(!t||!h)return E.q(a===b?power(s):0n);
+ if(!s){
+  const w=evalArgs([n,h,a,b].map(E.q)).a;
+  return E.q(w?limit(w*power(t)):0n);
+ }
+ const D=p.height+1;
+ if(n*BigInt(D)>700000n)throw fail();
+ let from=Array(D).fill(0n),next=Array(D).fill(0n);from[Number(a)]=1n;
+ for(let i=0;i<Number(n);i++){
+  for(let j=0;j<D;j++)next[j]=limit(s*from[j]+t*((from[j-1]??0n)+(from[j+1]??0n)));
+  [from,next]=[next,from];
+ }
+ return E.q(from[Number(b)]);
+}
+function stayedDefs(d){
+ const square=d<24?String.raw`  fill(tmp.begin(),tmp.end(),mint(0));
+  for(int i=0;i<D;i++)if(x[i].v){
+   tmp[2*i]+=x[i]*x[i];
+   for(int j=0;j<i;j++)if(x[j].v)tmp[i+j]+=mint(2)*x[i]*x[j];
+  }
+`:String.raw`  // Each coefficient receives at most D ordered products of residues.
+  // Accumulate them exactly before reducing, rather than for each term.
+  __uint128_t raw[127]={};
+  for(int i=0;i<D;i++)if(x[i].v){
+   const uint64_t v=x[i].v;
+   raw[2*i]+=v*v;
+   for(int j=0;j<i;j++)if(x[j].v)raw[i+j]+=2*v*x[j].v;
+  }
+  for(int j=0;j<2*D-1;j++)tmp[j].v=int(raw[j]%MOD);
+`;
+ return String.raw`
+void sw_spend(long long cost,long long& budget){
+ if(cost>budget)throw runtime_error("weighted stay/move walk exceeds 12000000 estimated steps");
+ budget-=cost;
+}
+int sw_bits(long long n){int bits=0;for(;n;n>>=1)++bits;return bits;}
+Poly sw_characteristic(int d){
+ Poly previous{1},current{0,1};
+ for(int len=2;len<=d;len++){
+  Poly next(len+1);
+  for(int j=0;j<len;j++)next[j+1]+=current[j];
+  for(int j=0;j<len-1;j++)next[j]-=previous[j];
+  previous.swap(current);current.swap(next);
+ }
+ return current;
+}
+Poly sw_reduce_power(long long n,mint s,mint t,const Poly& characteristic){
+ const int D=(int)characteristic.size()-1;
+ vector<pair<int,mint>> nonzero;
+ for(int j=0;j<D;j++)if(characteristic[j].v)nonzero.push_back({j,characteristic[j]});
+ Poly x(D),tmp(2*D-1);x[0]=1;
+ for(int bit=sw_bits(n)-1;bit>=0;bit--){
+${square}  for(int j=2*D-2;j>=D;j--)if(tmp[j].v)
+   for(auto [k,c]:nonzero)tmp[j-D+k]-=tmp[j]*c;
+  if((n>>bit)&1){
+   const mint carry=t*tmp[D-1];
+   for(int j=0;j<D;j++)x[j]=s*tmp[j]+(j?t*tmp[j-1]:mint(0));
+   if(carry.v)for(auto [j,c]:nonzero)x[j]-=carry*c;
+  }else copy_n(tmp.begin(),D,x.begin());
+ }
+ return x;
+}
+Poly sw_from(int d,int a,long long n,mint s,mint t,const Poly* power){
+ Poly from(d),next(d),out(d);from[a]=1;
+ if(power){
+  for(int j=0;j<d;j++){
+   if((*power)[j].v)for(int i=0;i<d;i++)out[i]+=(*power)[j]*from[i];
+   if(j+1<d){
+    for(int i=0;i<d;i++)next[i]=(i?from[i-1]:mint(0))+(i+1<d?from[i+1]:mint(0));
+    from.swap(next);
+   }
+  }
+  return out;
+ }
+ for(long long j=0;j<n;j++){
+  for(int i=0;i<d;i++)next[i]=s*from[i]+t*((i?from[i-1]:mint(0))+(i+1<d?from[i+1]:mint(0)));
+  from.swap(next);
+ }
+ return from;
+}
+`;
+}
+function stayedCpp(p,{integer,bindings}){
+ const form=a=>'checked_signed('+integer(a)+')';
+ const body=String.raw`
+constexpr int H=${p.height},D=H+1;
+struct Row {long long n;mint s,t;int a,b,id;};
+vector<Row> rows;long long budget=12000000;
+for(auto q:qs){${bindings}
+ const long long steps=${form(p.n)};if(steps<0)continue;
+ const long long a=${form(p.a)},b=${form(p.b)};
+ if(a<0||a>H||b<0||b>H)throw runtime_error("weighted walk requires 0 <= A,B <= H");
+ const mint s=${form(p.stay)},t=${form(p.move)};
+ if(!steps){answer[q.id]=a==b;continue;}
+ if(!t.v||!H){if(a==b)answer[q.id]=s.pow(steps);continue;}
+ if(llabs(a-b)>steps||(!s.v&&((steps+b-a)&1)))continue;
+ rows.push_back({steps,s,t,int(a),int(b),q.id});
+}
+const auto less=[](Row a,Row b){return tuple(a.n,a.s.v,a.t.v,a.a)<tuple(b.n,b.s.v,b.t.v,b.a);};
+if(!is_sorted(rows.begin(),rows.end(),less))sort(rows.begin(),rows.end(),less);
+const Poly characteristic=sw_characteristic(D);
+for(size_t i=0;i<rows.size();){
+ const auto [n,s,t,a,b,id]=rows[i];
+ size_t end=i;int sources=0;
+ while(end<rows.size()&&rows[end].n==n&&rows[end].s.v==s.v&&rows[end].t.v==t.v){
+  if(end==i||rows[end].a!=rows[end-1].a)++sources;
+  ++end;
+ }
+ const long long direct_cost=4*n*D;
+ const long long power_cost=2LL*D*(D+2)*sw_bits(n),vector_cost=2LL*D*D;
+ const bool use_power=direct_cost*sources>power_cost+vector_cost*sources;
+ Poly power;
+ if(use_power){sw_spend(power_cost,budget);power=sw_reduce_power(n,s,t,characteristic);}
+ for(;i<end;){
+  const int a0=rows[i].a;
+  sw_spend(use_power?vector_cost:direct_cost,budget);
+  const auto values=sw_from(D,a0,n,s,t,use_power?&power:nullptr);
+  do{answer[rows[i].id]=values[rows[i].b];++i;}while(i<end&&rows[i].a==a0);
+ }
+}
+`;
+ return {defs:stayedDefs(p.height+1),body};
+}
+const stayed={ID:STAY_ID,match:stayedMatch,evalAt:stayedEval,inputIssue:stayedInputIssue,cpp:stayedCpp};
+const api={ID,NAME,match,evalArgs,evalAt,cpp,stayed};root.SigmaBoundedWalk=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

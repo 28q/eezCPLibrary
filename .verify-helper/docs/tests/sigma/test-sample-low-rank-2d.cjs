@@ -25,16 +25,25 @@ const cases=[
  [axis7,4,2,(x,y)=>new E.Q((x**4n+x+2n)*(y**4n+y+5n)+x**3n*y**3n,11n)],
  [axis9,6,3,(x,y)=>new E.Q((x**6n+x+1n)*(y**6n-y+9n)+(x*x-x)*(y*y+3n)+x**3n*y**4n,3n)],
  [positive,4,2,(x,y)=>q(P+x*y)],
+ [positive,4,2,(x,y)=>q(1n+x**4n*y**4n),true],
+ [positive,4,2,(x,y)=>new E.Q(17n-x**4n*y**4n,17n),true],
  [positive,4,2,(x,y)=>q(P*P+P*x*y)],
  [broad,4,2,(x,y)=>new E.Q((x**4n+2n*x*x)*(y**3n+y+1n)+(x**3n+x*x)*2n*y,7n)],
  [axis7,4,2,(x,y)=>q((x**4n-3n)*(y**4n+2n*y)+x**4n*y**4n*-1n)],
 ];
-for(const [xs,d,rank,f] of cases){
+for(const [xs,d,rank,f,expectUnit] of cases){
  const pts=coords(xs),result=N.analyze(toCSV(pts,f),{sampleDimensions:2,maxDegree:d});
  assert.equal(result.candidate?.kind,'low-rank',result.sampleNotice);
  assert.equal(result.candidate.rank,rank);assert.equal(result.candidate.proven,false);assert.equal(result.polynomialTerms,null);
  assert.equal(result.search.lowRankStatus,'holdout-match');assert.equal(result.search.holdoutMode,'coordinate-slices');
  assert.equal(result.candidate.products.length,rank);assert(result.candidate.degrees.every(k=>k<=d));
+ if(expectUnit){
+  const unit=result.candidate.products[0];
+  assert(unit.scale.eq(1)&&unit.factors.every(p=>p.length===1&&p[0].eq(1)));
+  assert.equal(result.simple.left.type,'num');
+  assert(result.simple.left.value.eq(1));
+  assert.match(E.format(result.simple),/^\(1\s*\+/);
+ }
  const train=xs.slice(0,-1).map(x=>xs.slice(0,-1).map(y=>f(BigInt(x),BigInt(y))));
  assert.equal(denseRank(train),rank);
  assert.deepEqual(result.search.holdoutRows,pts.map(([x,y],i)=>x===xs.at(-1)||y===xs.at(-1)?i:-1).filter(i=>i>=0));
