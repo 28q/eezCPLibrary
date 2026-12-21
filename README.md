@@ -10,7 +10,7 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 
 | 問題 | 選び方 |
 | --- | --- |
-| [予約の追加・取消し](https://28q.github.io/eezCPLibrary/?q=区間スケジューリング) | 最大件数なら DynamicIntervalScheduling。報酬があるなら、長さが短い場合は BoundedJumpDAGDP、区間が交差しない場合は LaminarDAG。 |
+| [予約の追加・取消し](https://28q.github.io/eezCPLibrary/?q=区間スケジューリング) | 全体の最大件数なら [オンライン](docs/data-structure/OnlineIntervalScheduling.md) または [オフライン](docs/data-structure/OfflineIntervalScheduling.md)。時間帯指定・復元なら DynamicIntervalScheduling。報酬付きで長さが短ければ BoundedJumpDAGDP、交差しなければ LaminarDAG。 |
 | [辺を消してもつながるか](https://28q.github.io/eezCPLibrary/?q=辺削除+連結) | 独立な 2 辺故障は EdgeCutIndex。変更が残る場合、時刻が既知なら OfflineLifetimes、オンラインなら DynamicComponents。 |
 | [区間の k 番目](https://28q.github.io/eezCPLibrary/?q=区間+k番目) | 挿入・削除がある列は DynamicWaveletMatrix。区間の値を数えるだけなら range_freq も使えます。 |
 | [線形漸化式](https://28q.github.io/eezCPLibrary/?q=線形漸化式) | 1 項なら daily の linear_recurrence、同じ区間の連続項を初期値だけ変えて求めるなら RecurrenceWindow。 |
