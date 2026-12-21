@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/FiniteExtensionTransforms.hpp
+    title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
+      \u30B9\u30FB\u30CE\u30EB\u30E0\u30FB\u6700\u5C0F\u591A\u9805\u5F0F"
+  - icon: ':warning:'
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
+  - icon: ':warning:'
+    path: tests/field_extensions_interop.cpp
+    title: tests/field_extensions_interop.cpp
+  - icon: ':warning:'
+    path: tests/finite_extension_transforms.cpp
+    title: tests/finite_extension_transforms.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -94,7 +104,10 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/MatrixKrylov.hpp
   requiredBy:
+  - daily/math/FiniteExtensionTransforms.hpp
   - tests/daily_q_binomial_and_krylov.cpp
+  - tests/field_extensions_interop.cpp
+  - tests/finite_extension_transforms.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

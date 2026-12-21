@@ -2136,6 +2136,10 @@ data:
       path: daily/math/BinaryExtensionField.hpp
       title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u6F14\u7B97\u3068\u4E8C\u6B21\u65B9\
         \u7A0B\u5F0F"
+    - icon: ':warning:'
+      path: daily/math/BinaryFieldAffinePlan.hpp
+      title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u7DDA\u5F62\u5316\u591A\u9805\u5F0F\
+        \u3068\u9006\u50CF"
     - icon: ':heavy_check_mark:'
       path: daily/math/BinomialPrefixQueries.hpp
       title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
@@ -2213,6 +2217,10 @@ data:
       path: daily/math/FiniteDifferenceSum.hpp
       title: "\u6709\u9650\u5DEE\u5206\u306B\u3088\u308B\u591A\u9805\u5F0F\u306E\u533A\
         \u9593\u548C"
+    - icon: ':warning:'
+      path: daily/math/FiniteExtensionTransforms.hpp
+      title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
+        \u30B9\u30FB\u30CE\u30EB\u30E0\u30FB\u6700\u5C0F\u591A\u9805\u5F0F"
     - icon: ':warning:'
       path: daily/math/FloatingInterval.hpp
       title: "\u5916\u5074\u4E38\u3081\u533A\u9593\u6F14\u7B97"
@@ -2333,6 +2341,14 @@ data:
       path: daily/math/PermutationKthRoot.hpp
       title: "\u9806\u5217\u306E K \u4E57\u6839\u306E\u69CB\u6210"
     - icon: ':warning:'
+      path: daily/math/PolynomialExtensionField.hpp
+      title: "\u591A\u9805\u5F0F\u3092\u6CD5\u3068\u3059\u308B\u4F53\u62E1\u5927\u30FB\
+        \u5270\u4F59\u74B0\u306E\u56DB\u5247\u6F14\u7B97"
+    - icon: ':warning:'
+      path: daily/math/PolynomialExtensionMap.hpp
+      title: "\u751F\u6210\u5143\u306E\u50CF\u3092\u6307\u5B9A\u3059\u308B\u62E1\u5927\
+        \u4F53\u306E\u5199\u50CF\u30FB\u57FA\u5E95\u5909\u63DB"
+    - icon: ':warning:'
       path: daily/math/PosetZetaPlan.hpp
       title: "\u534A\u9806\u5E8F\u306E Zeta\u30FBM\xF6bius \u5909\u63DB"
     - icon: ':heavy_check_mark:'
@@ -2344,6 +2360,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/PrimeFactorialIndex.hpp
       title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
+    - icon: ':warning:'
+      path: daily/math/PrimeFieldIrreducibility.hpp
+      title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u65E2\u7D04\u5224\u5B9A\
+        \u3068\u62E1\u5927\u4F53\u306E\u69CB\u7BC9"
     - icon: ':heavy_check_mark:'
       path: daily/math/PrimeFloorTable.hpp
       title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
@@ -2357,6 +2377,10 @@ data:
     - icon: ':warning:'
       path: daily/math/PythagoreanTriples.hpp
       title: "\u30D4\u30BF\u30B4\u30E9\u30B9\u6570\u306E\u5217\u6319"
+    - icon: ':warning:'
+      path: daily/math/QuadraticExtension.hpp
+      title: "\u4E8C\u6B21\u62E1\u5927\u306E\u56DB\u5247\u6F14\u7B97\u30FB\u7D2F\u4E57\
+        \u30FB\u30CE\u30EB\u30E0"
     - icon: ':warning:'
       path: daily/math/QuadraticSurdFloorMoments.hpp
       title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u5E8A\u95A2\u6570\u30E2\u30FC\u30E1\
@@ -3746,6 +3770,9 @@ data:
       path: tests/band_transfer.cpp
       title: tests/band_transfer.cpp
     - icon: ':warning:'
+      path: tests/binary_field_affine_plan.cpp
+      title: tests/binary_field_affine_plan.cpp
+    - icon: ':warning:'
       path: tests/binary_quadratic_cut.cpp
       title: tests/binary_quadratic_cut.cpp
     - icon: ':warning:'
@@ -5051,6 +5078,12 @@ data:
       path: tests/fast_analytic998.cpp
       title: tests/fast_analytic998.cpp
     - icon: ':warning:'
+      path: tests/field_extensions_interop.cpp
+      title: tests/field_extensions_interop.cpp
+    - icon: ':warning:'
+      path: tests/finite_extension_transforms.cpp
+      title: tests/finite_extension_transforms.cpp
+    - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
     - icon: ':warning:'
@@ -5225,6 +5258,12 @@ data:
       path: tests/polygon_weights.cpp
       title: tests/polygon_weights.cpp
     - icon: ':warning:'
+      path: tests/polynomial_extension_field.cpp
+      title: tests/polynomial_extension_field.cpp
+    - icon: ':warning:'
+      path: tests/polynomial_extension_map.cpp
+      title: tests/polynomial_extension_map.cpp
+    - icon: ':warning:'
       path: tests/polynomial_point_tree.cpp
       title: tests/polynomial_point_tree.cpp
     - icon: ':warning:'
@@ -5237,6 +5276,9 @@ data:
       path: tests/prefix_lcs.cpp
       title: tests/prefix_lcs.cpp
     - icon: ':warning:'
+      path: tests/prime_field_irreducibility.cpp
+      title: tests/prime_field_irreducibility.cpp
+    - icon: ':warning:'
       path: tests/prime_floor_table.cpp
       title: tests/prime_floor_table.cpp
     - icon: ':warning:'
@@ -5248,6 +5290,9 @@ data:
     - icon: ':warning:'
       path: tests/proximity_knapsack.cpp
       title: tests/proximity_knapsack.cpp
+    - icon: ':warning:'
+      path: tests/quadratic_extension.cpp
+      title: tests/quadratic_extension.cpp
     - icon: ':warning:'
       path: tests/quadratic_surd_floor_moments.cpp
       title: tests/quadratic_surd_floor_moments.cpp

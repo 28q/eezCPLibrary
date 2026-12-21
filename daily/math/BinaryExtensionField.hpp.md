@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/BinaryFieldAffinePlan.hpp
+    title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u7DDA\u5F62\u5316\u591A\u9805\u5F0F\
+      \u3068\u9006\u50CF"
+  - icon: ':warning:'
+    path: tests/binary_field_affine_plan.cpp
+    title: tests/binary_field_affine_plan.cpp
+  - icon: ':warning:'
     path: tests/daily_dyadic_field_and_cover.cpp
     title: tests/daily_dyadic_field_and_cover.cpp
   _extendedVerifiedWith: []
@@ -114,7 +121,9 @@ data:
   isVerificationFile: false
   path: daily/math/BinaryExtensionField.hpp
   requiredBy:
+  - daily/math/BinaryFieldAffinePlan.hpp
   - tests/daily_dyadic_field_and_cover.cpp
+  - tests/binary_field_affine_plan.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -137,6 +137,24 @@ data:
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
   - icon: ':warning:'
+    path: tests/field_extensions_interop.cpp
+    title: tests/field_extensions_interop.cpp
+  - icon: ':warning:'
+    path: tests/finite_extension_transforms.cpp
+    title: tests/finite_extension_transforms.cpp
+  - icon: ':warning:'
+    path: tests/polynomial_extension_field.cpp
+    title: tests/polynomial_extension_field.cpp
+  - icon: ':warning:'
+    path: tests/polynomial_extension_map.cpp
+    title: tests/polynomial_extension_map.cpp
+  - icon: ':warning:'
+    path: tests/prime_field_irreducibility.cpp
+    title: tests/prime_field_irreducibility.cpp
+  - icon: ':warning:'
+    path: tests/quadratic_extension.cpp
+    title: tests/quadratic_extension.cpp
+  - icon: ':warning:'
     path: verify/custom/atcoder-abc362-e.cpp
     title: verify/custom/atcoder-abc362-e.cpp
   - icon: ':warning:'
@@ -234,6 +252,7 @@ data:
   - tests/daily_dual_number.cpp
   - tests/daily_sparse_and_polynomial.cpp
   - tests/daily_exact_walk_and_ring.cpp
+  - tests/polynomial_extension_field.cpp
   - tests/daily_sparse_bivariate_series.cpp
   - tests/daily_formal_and_tensor.cpp
   - tests/daily_graph_optimal_certificates.cpp
@@ -245,11 +264,15 @@ data:
   - tests/daily_capacity_and_euler.cpp
   - tests/daily_q_binomial_and_krylov.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
+  - tests/quadratic_extension.cpp
+  - tests/field_extensions_interop.cpp
   - tests/daily_polynomial_and_count_indices.cpp
+  - tests/polynomial_extension_map.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_certificates_and_digits.cpp
   - tests/daily_mod_fps.cpp
+  - tests/prime_field_irreducibility.cpp
   - tests/daily_fornberg_stencil.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/daily_cauchy_linear_system.cpp
@@ -263,6 +286,7 @@ data:
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
+  - tests/finite_extension_transforms.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp
   - tests/daily_pade_approximant.cpp

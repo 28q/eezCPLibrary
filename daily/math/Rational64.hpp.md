@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rational64.cpp
     title: tests/daily_rational64.cpp
+  - icon: ':warning:'
+    path: tests/polynomial_extension_field.cpp
+    title: tests/polynomial_extension_field.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -140,6 +143,7 @@ data:
   isVerificationFile: false
   path: daily/math/Rational64.hpp
   requiredBy:
+  - tests/polynomial_extension_field.cpp
   - tests/daily_rational64.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

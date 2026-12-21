@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/PolynomialExtensionMap.hpp
+    title: "\u751F\u6210\u5143\u306E\u50CF\u3092\u6307\u5B9A\u3059\u308B\u62E1\u5927\
+      \u4F53\u306E\u5199\u50CF\u30FB\u57FA\u5E95\u5909\u63DB"
+  - icon: ':warning:'
     path: tests/daily_certificates_and_digits.cpp
     title: tests/daily_certificates_and_digits.cpp
+  - icon: ':warning:'
+    path: tests/field_extensions_interop.cpp
+    title: tests/field_extensions_interop.cpp
+  - icon: ':warning:'
+    path: tests/polynomial_extension_map.cpp
+    title: tests/polynomial_extension_map.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp
@@ -99,6 +109,9 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/LinearConsistencyPlan.hpp
   requiredBy:
+  - daily/math/PolynomialExtensionMap.hpp
+  - tests/field_extensions_interop.cpp
+  - tests/polynomial_extension_map.cpp
   - tests/daily_certificates_and_digits.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
