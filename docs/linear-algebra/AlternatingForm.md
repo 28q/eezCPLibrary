@@ -1,18 +1,19 @@
 ---
 title: 交代形式の標準形・ランク・パフィアン
-documentation_of: //daily/linear-algebra/AlternatingForm.hpp
+documentation_of: ../../daily/linear-algebra/AlternatingForm.hpp
 ---
 
-体上の交代行列を、2次の交代ブロックとゼロ部分に合同変換します。
-パフィアンだけでなくランクや根基（radical）の基底も求められます。標数2でも使えます。
+## 問題
+
+体上の交代行列に対して、パフィアンとランク、および2次の交代ブロックとゼロ部分への合同変換を求める。標数2も扱う。
 
 ## API
 
 `eez::daily::reduce_alternating_form<T>(n, matrix, zero, one, inverse, with_basis=false)` を呼び出します。
 `matrix` は n×n の行優先の `std::span<const T>` です。
-`zero` と `one` は体の単位元、`inverse(x)` は非ゼロ元 x の逆元を返す関数です。
+`zero` は加法単位元、`one` は乗法単位元、`inverse(x)` は非ゼロ元 x の逆元を返す関数です。
 対角がゼロで、対角線を挟む成分が互いに負であることを検査します。
-配列の長さやこの条件が合わない場合は `std::invalid_argument` です。
+サイズ $n^2$ が `size_t` に収まらない、配列長が一致しない、または交代行列の条件を満たさない場合は `std::invalid_argument` です。
 
 戻り値は次を持ちます。
 
@@ -21,7 +22,7 @@ documentation_of: //daily/linear-algebra/AlternatingForm.hpp
 - `pivots`：標準形の各2次ブロックの右上成分 α。各ブロックは行優先で `[0, α, -α, 0]` です。
 - `basis`：`with_basis=true` のときだけ、行優先の n×n 変換行列 Q を返します。
   `Q^T * matrix * Q` は上のブロックを並べたものに一致します。
-  0-index で `rank()` 列目以降が根基の基底です。
+  0-index で `rank()` 列目以降が根基の基底です。基底を要求しない場合は `std::nullopt`、$n=0$ で要求した場合は空配列を持つ値が返る。
 
 ```cpp
 #include "daily/convolution/ntt998.hpp"

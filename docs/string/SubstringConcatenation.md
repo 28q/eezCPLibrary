@@ -1,11 +1,11 @@
 ---
-title: 部分列区間をつないだ仮想列の比較
+title: 連続区間をつないだ仮想列の比較
 documentation_of: ../../daily/string/SubstringConcatenation.hpp
 ---
 
 ## 問題
 
-固定列 $S$ の半開区間を並べた2つのリストに対して、各リストの部分列を順に連結した仮想列の共通接頭辞長と辞書順を求める。
+固定列 $S$ の半開区間を並べた2つのリストに対して、各リストの連続区間を順に連結した仮想列の共通接頭辞長と辞書順を求める。
 仮想列自体は生成しない。
 
 ## API
@@ -13,8 +13,8 @@ documentation_of: ../../daily/string/SubstringConcatenation.hpp
 名前空間は `eez::daily`。
 
 - `SubstringConcatenation(s,descending=false)`：バイト列、または整数の `span` を前処理する。 `descending=true` では要素の大小関係だけを逆にし、接頭辞なら短い列が先。
-- `compare(a,b)`：各区間は `pair<int,int>`。空区間・繰り返し・任意の順序を許す。結果の `lcp` は共通接頭辞長、`order` は辞書順比較の $-1,0,1$。
-- 全区間は元の列の範囲内、各仮想列の長さは `size_t` に収まること。
+- `compare(a,b)`：各区間は 0-indexed 半開区間の `std::pair<int,int>`。空区間・繰り返し・任意の順序を許す。結果の `lcp` は共通接頭辞長、`order` は辞書順比較の $-1,0,1$。
+- 最初に両リストの全区間を検査する。不正な区間は、先頭で比較結果が分かる場合も `std::out_of_range`。仮想列の長さが `size_t` を超えるか、元の固定列が `INT_MAX` 以上なら `std::length_error`。
 
 ~~~cpp
 #include "daily/string/SubstringConcatenation.hpp"

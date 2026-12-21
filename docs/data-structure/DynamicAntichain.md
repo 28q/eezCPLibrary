@@ -30,7 +30,7 @@ int main() {
   `parents` は `std::vector<int>`、`weights` は `std::vector<long long>`。
   `parents[v]` は頂点 `v` の親の ID で、根は `-1`。
   頂点を親から先に並べる必要はありません。
-  配列長の不一致、不正な親 ID、閉路には `std::invalid_argument` を送出します。
+  配列長の不一致、不正な親 ID、閉路は `std::invalid_argument`。頂点数が `INT_MAX` を超える場合は `std::length_error`。
 - `void set_weight(int v, long long w)`:
   頂点 `v` の重みを `w` に置き換えます。
 - `long long best_subtree(int v) const`:
@@ -40,7 +40,7 @@ int main() {
 
 重みは負でも構いません。空集合を選べるので、答えは常に 0 以上です。
 正の重みの総和は構築時および各更新後に `long long` の範囲内である必要があります。
-この条件は実行時に検査しない。更新・照会には有効な頂点 ID が必要で、範囲外を例外にする API ではない。
+この条件は実行時に検査しない。最大反鎖の重みだけではなく、選ばれない頂点も含めた正の重みの総和に対する上限。更新・部分木照会の範囲外の頂点はデバッグ時に `assert` するが、例外による検証はしない。
 部分木照会はその部分木の外にある点を選ばず、森全体での最適な選択に条件を追加する照会ではない。
 親子関係の更新や、選んだ頂点の復元には対応しません。
 
@@ -60,9 +60,9 @@ Heavy-Light 分解を使い、重い子の答えを受け取る関数
 
 | 操作 | 時間計算量 |
 | --- | --- |
-| 構築 | O(N) |
-| set_weight | O(log² N) |
-| best_subtree | O(log N) |
+| 構築 | $O(N+1)$ |
+| set_weight | $O(\log^2(N+1))$（$N\ge1$） |
+| best_subtree | $O(\log(N+1))$（$N\ge1$） |
 | best_all | O(1) |
 
-保持するデータは O(N) 領域です。
+保持領域は $O(N+1)$。空の森には有効な更新・部分木照会はない。

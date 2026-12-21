@@ -12,13 +12,13 @@ documentation_of: ../../daily/linear-algebra/SymmetricJacobiEigen.hpp
 ## API
 
 - `symmetric_jacobi_eigen(A,tolerance=1e-14L,max_sweeps=80)`:
-  有限の long double を持つ正方・対称行列を渡す。対称性は値が厳密に一致することを要求する。
+  有限の long double を持つ正方・対称行列を渡す。対称性は値が厳密に一致することを要求する。非対称・非正方・非有限な入力は `std::invalid_argument`。
 - eigenvalues は昇順、eigenvectors[j][i] は第 j 固有ベクトルの第 i 成分。
-  同じ固有値や近い固有値の固有ベクトルの向き・基底は指定しない。
+  同じ固有値や近い固有値の固有ベクトルの向き・基底は指定しない。空行列なら空の固有値・固有ベクトル列が `converged` で返る。
 - status は converged、sweep_limit、overflow。
   converged は正規化して回転した行列の非対角成分の最大絶対値
   max_scaled_off_diagonal が許容誤差以下。sweeps は全組の走査回数。
-  上限停止では打ち切り時の近似を返し、固有値が非有限となるときは結果ベクトルを空にする。
+  `sweep_limit` では打ち切り時の近似を返す。上限0も指定でき、初期状態で許容誤差内なら `converged`、そうでなければ未回転の近似を返す。非有限の固有値があれば `overflow` になり、固有値・固有ベクトルはともに空。
 
 許容誤差は \\(0<\mathrm{tolerance}<1\\)。
 初期行列は最大絶対成分で正規化する（零行列はそのまま）。
