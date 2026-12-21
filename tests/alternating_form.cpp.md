@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/linear-algebra/AlternatingForm.hpp
     title: "\u4EA4\u4EE3\u5F62\u5F0F\u306E\u6A19\u6E96\u5F62\u30FB\u30E9\u30F3\u30AF\
       \u30FB\u30D1\u30D5\u30A3\u30A2\u30F3"

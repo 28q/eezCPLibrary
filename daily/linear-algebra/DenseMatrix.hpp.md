@@ -29,7 +29,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   - icon: ':x:'
@@ -105,19 +105,19 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/DenseMatrix.hpp
   requiredBy:
+  - daily/fps/ReedSolomonDecode.hpp
+  - daily/linear-algebra/FieldLinearSystem.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_certificates_and_digits.cpp
-  - tests/daily_number_algebra.cpp
   - tests/daily_banded_and_counting.cpp
-  - daily/linear-algebra/FieldLinearSystem.hpp
-  - daily/fps/ReedSolomonDecode.hpp
-  - daily/graph/MinimumSpanningForestCount.hpp
+  - tests/daily_number_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
   - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
+  - verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
 documentation_of: daily/linear-algebra/DenseMatrix.hpp
 layout: document
 title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"

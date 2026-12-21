@@ -18,7 +18,7 @@ data:
     path: daily/math/FiniteDifferenceSum.hpp
     title: "\u6709\u9650\u5DEE\u5206\u306B\u3088\u308B\u591A\u9805\u5F0F\u306E\u533A\
       \u9593\u548C"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/ModularOrder.hpp
     title: "\u4E57\u6CD5\u4F4D\u6570\u30FB\u539F\u59CB\u6839"
   - icon: ':warning:'

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/FloorWordFold.hpp
     title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
       \u304D\u3067\u96C6\u7D04 (FloorWordFold)"

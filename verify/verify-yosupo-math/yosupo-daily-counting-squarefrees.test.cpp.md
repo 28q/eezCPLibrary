@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   - icon: ':heavy_check_mark:'

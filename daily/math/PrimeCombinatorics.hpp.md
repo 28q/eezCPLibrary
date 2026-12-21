@@ -5,7 +5,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/SmallPrimeStirling.hpp
     title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
       \u306A Stirling \u6570"
@@ -28,15 +28,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
     title: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
     title: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html
@@ -102,14 +102,14 @@ data:
   isVerificationFile: false
   path: daily/math/PrimeCombinatorics.hpp
   requiredBy:
-  - tests/daily_small_prime_stirling.cpp
-  - tests/daily_math_fundamentals.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - verify/custom/atcoder-dp-y.cpp
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
+  - verify/custom/atcoder-dp-y.cpp
+  - tests/daily_math_fundamentals.cpp
+  - tests/daily_small_prime_stirling.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp

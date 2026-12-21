@@ -22,7 +22,7 @@ data:
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   - icon: ':heavy_check_mark:'

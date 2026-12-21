@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/CongruenceSystem.hpp
     title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
   _extendedRequiredBy: []

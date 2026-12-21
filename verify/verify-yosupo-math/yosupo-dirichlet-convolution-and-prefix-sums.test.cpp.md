@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: fast/math/QuotientAlgebra.hpp
     title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"
   _extendedRequiredBy: []

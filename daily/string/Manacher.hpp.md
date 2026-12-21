@@ -89,13 +89,13 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_palindrome_radii_reconstruction.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/daily_string.cpp
-  - daily/string/PalindromeRadiiReconstruction.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/PalindromeRangeCounts.hpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/daily_string.cpp
+  - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:

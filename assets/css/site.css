@@ -915,7 +915,8 @@ pre {
   color: var(--success);
 }
 
-.library-card-icon-untested {
+.library-card-icon-stale,
+.library-card-icon-partial {
   background: var(--warning-soft);
   color: var(--warning);
 }
@@ -978,8 +979,8 @@ pre {
   color: var(--success);
 }
 
-.library-card .status-badge.is-untested,
-.library-card .status-badge.is-unknown {
+.library-card .status-badge.is-stale,
+.library-card .status-badge.is-partial {
   border-color: color-mix(in srgb, var(--warning) 40%, var(--line));
   background: var(--warning-soft);
   color: var(--warning);

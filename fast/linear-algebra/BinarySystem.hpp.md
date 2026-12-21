@@ -6,7 +6,7 @@ data:
     path: tests/binary_system.cpp
     title: tests/binary_system.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
     title: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
   - icon: ':x:'
@@ -14,7 +14,7 @@ data:
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/linear-algebra/BinarySystem.hpp.html
@@ -190,7 +190,7 @@ data:
   requiredBy:
   - tests/binary_system.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
   - verify/verify-yosupo-math/yosupo-system-of-linear-equations-mod-2.test.cpp

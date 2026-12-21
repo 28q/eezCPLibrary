@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   _extendedRequiredBy: []

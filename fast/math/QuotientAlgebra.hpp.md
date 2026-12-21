@@ -9,12 +9,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
     title: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
     title: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html
@@ -144,10 +144,10 @@ data:
   requiredBy:
   - tests/quotient_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
   - verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
+  - verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
 documentation_of: fast/math/QuotientAlgebra.hpp
 layout: document
 title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"

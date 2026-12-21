@@ -17,7 +17,7 @@ data:
   - icon: ':question:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/QuotientIntervals.hpp
     title: "\u6574\u6570\u9664\u7B97\u306E\u5546\u304C\u4E00\u5B9A\u306A\u533A\u9593"
   - icon: ':warning:'

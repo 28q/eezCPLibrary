@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/linear-algebra/BlackBoxDeterminant.hpp
     title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u304B\u3089\u306E\u8A3C\u660E\
       \u4ED8\u304D\u884C\u5217\u5F0F"

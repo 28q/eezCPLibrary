@@ -11,7 +11,7 @@ data:
     path: daily/math/MonotoneCubicSpline.hpp
     title: "\u5358\u8ABF\u6027\u3092\u4FDD\u3064\u533A\u5206\u4E09\u6B21\u88DC\u9593\
       \ (PCHIP)"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/RencontresNumbers.hpp
     title: "\u5B8C\u5168\u9806\u5217\u3068\u4E0D\u52D5\u70B9\u306E\u500B\u6570"
   _extendedRequiredBy: []

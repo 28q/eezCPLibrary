@@ -66,9 +66,9 @@
       dot.dataset.status = status;
       link.setAttribute(
         "aria-label",
-        `Verify：${label}。ワークフローの実行状況を開く`
+        `Verify CI：${label}。ワークフローの実行状況を開く`
       );
-      link.title = `Verify：${label}`;
+      link.title = `Verify CI：${label}`;
     }
 
     fetch(link.dataset.apiUrl, {

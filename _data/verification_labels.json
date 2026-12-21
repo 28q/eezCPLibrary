@@ -1,0 +1,38 @@
+{
+  "verified": {
+    "key": "verified",
+    "label": "合格",
+    "mark": "✓",
+    "description": "この版に対応する検証で、対象のテストがすべて合格しました。"
+  },
+  "partial": {
+    "key": "partial",
+    "label": "一部合格",
+    "mark": "◐",
+    "description": "合格したテストがありますが、関連するすべてのテストで合格を確認したわけではありません。"
+  },
+  "failed": {
+    "key": "failed",
+    "label": "失敗",
+    "mark": "×",
+    "description": "この版に対応するテストの失敗が記録されています。"
+  },
+  "stale": {
+    "key": "stale",
+    "label": "要再検証",
+    "mark": "↻",
+    "description": "過去の検証結果はありますが、現在の版の合否は確認できていません。"
+  },
+  "unverified": {
+    "key": "unverified",
+    "label": "未確認",
+    "mark": "?",
+    "description": "現在の版について合否を確認できる記録がありません。失敗を意味しません。"
+  },
+  "untested": {
+    "key": "untested",
+    "label": "テストなし",
+    "mark": "–",
+    "description": "このライブラリに紐づいた検証用ファイルはありません。"
+  }
+}

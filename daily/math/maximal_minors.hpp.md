@@ -6,7 +6,7 @@ data:
     path: daily/graph/DirectedEulerCircuitCount.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
       \u6570 (DirectedEulerCircuitCount)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
@@ -20,12 +20,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html
@@ -75,12 +75,12 @@ data:
   isVerificationFile: false
   path: daily/math/maximal_minors.hpp
   requiredBy:
+  - daily/graph/DirectedEulerCircuitCount.hpp
+  - daily/graph/arborescence_weights.hpp
   - tests/arborescence.cpp
   - tests/daily_capacity_and_euler.cpp
-  - daily/graph/arborescence_weights.hpp
-  - daily/graph/DirectedEulerCircuitCount.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp

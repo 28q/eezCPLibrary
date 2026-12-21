@@ -381,9 +381,9 @@ data:
   isVerificationFile: false
   path: fast/geometry/AmortizedDynamicHull.hpp
   requiredBy:
+  - fast/geometry/IndexedDynamicHull.hpp
   - tests/indexed_dynamic_hull.cpp
   - tests/amortized_dynamic_hull.cpp
-  - fast/geometry/IndexedDynamicHull.hpp
   timestamp: '2026-12-22 00:03:14+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -5,7 +5,7 @@ data:
     path: daily/linear-algebra/PatersonStockmeyer.hpp
     title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
       \u4FA1"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   _extendedRequiredBy: []

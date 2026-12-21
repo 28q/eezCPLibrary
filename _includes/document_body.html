@@ -51,18 +51,20 @@
   {% if page.data.verifiedWith.size != 0 %}
   <article class="relation-card panel">
     <header class="relation-card-header">
-      <span class="relation-card-icon relation-card-icon-success" aria-hidden="true">✓</span>
+      <span class="relation-card-icon" aria-hidden="true">↗</span>
       <div>
         <p class="relation-card-eyebrow">Verification</p>
-        <h2>Verified with</h2>
+        <h2>関連する検証コード</h2>
       </div>
     </header>
     <ul class="relation-list">
       {% for item in page.data._extendedVerifiedWith %}
+      {% assign key = site.data.verify_status[item.path] %}
+      {% assign status = site.data.verification_labels[key] | default: site.data.verification_labels.unverified %}
       <li>
         <a href="{{ item.path | absolute_url }}">
           <span class="relation-list-mark" aria-hidden="true">›</span>
-          <span>{{ item.title }}</span>
+          <span>{{ item.title }} <small class="relation-status" data-status="{{ status.key }}">({{ status.label }})</small></span>
           {% if item.title != item.path %}<small>{{ item.path }}</small>{% endif %}
         </a>
       </li>

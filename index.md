@@ -1930,7 +1930,7 @@ data:
       path: daily/graph/WeightedDAGPathCover.hpp
       title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
         \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/arborescence_weights.hpp
       title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
         \u6728\u306E\u91CD\u307F\u548C"
@@ -1954,7 +1954,7 @@ data:
       title: "\u30D0\u30C3\u30D5\u30A1\u4ED8\u304D\u5165\u51FA\u529B\uFF08daily\uFF09"
   - name: daily/linear-algebra
     pages:
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/AffineXorIntersection.hpp
       title: "XOR \u30A2\u30D5\u30A3\u30F3\u7A7A\u9593\u306E\u5171\u901A\u90E8\u5206\
         \u3068\u5206\u96E2\u8A3C\u660E"
@@ -1966,7 +1966,7 @@ data:
       path: daily/linear-algebra/AffineXorWeightDistribution.hpp
       title: "\u30A2\u30D5\u30A3\u30F3 XOR \u7A7A\u9593\u306E\u30CF\u30DF\u30F3\u30B0\
         \u91CD\u307F\u5206\u5E03"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/linear-algebra/AlternatingForm.hpp
       title: "\u4EA4\u4EE3\u5F62\u5F0F\u306E\u6A19\u6E96\u5F62\u30FB\u30E9\u30F3\u30AF\
         \u30FB\u30D1\u30D5\u30A3\u30A2\u30F3"
@@ -2146,7 +2146,7 @@ data:
       path: daily/math/BoundedCompositionCounts.hpp
       title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u6574\u6570\u5217\u306E\u548C\u3054\u3068\
         \u306E\u500B\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/BoundedRationalNeighbors.hpp
       title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
         \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
@@ -2212,7 +2212,7 @@ data:
     - icon: ':warning:'
       path: daily/math/FloatingInterval.hpp
       title: "\u5916\u5074\u4E38\u3081\u533A\u9593\u6F14\u7B97"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/FloorWordFold.hpp
       title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
         \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
@@ -2230,7 +2230,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: daily/math/GaussianBinomial.hpp
       title: "\u30AC\u30A6\u30B9\u4E8C\u9805\u4FC2\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/GaussianEuclid.hpp
       title: "\u30AC\u30A6\u30B9\u6574\u6570\u306E\u9664\u7B97\u30FB\u6700\u5927\u516C\
         \u7D04\u6570\u30FBB\xE9zout \u4FC2\u6570"
@@ -2241,7 +2241,7 @@ data:
       path: daily/math/IntegerAliasSampler.hpp
       title: "\u6574\u6570\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u96E2\u6563\u30B5\
         \u30F3\u30D7\u30EA\u30F3\u30B0"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/IntegerKthRoot.hpp
       title: "\u6574\u6570 k \u4E57\u6839"
     - icon: ':warning:'
@@ -2275,10 +2275,10 @@ data:
     - icon: ':question:'
       path: daily/math/ModInt.hpp
       title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModularOrder.hpp
       title: "\u4E57\u6CD5\u4F4D\u6570\u30FB\u539F\u59CB\u6839"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/ModularPowerOrbit.hpp
       title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
     - icon: ':question:'
@@ -2305,7 +2305,7 @@ data:
       path: daily/math/NecklaceBraceletCount.hpp
       title: "\u56DE\u8EE2\u30FB\u53CD\u8EE2\u3092\u540C\u4E00\u8996\u3057\u305F\u74B0\
         \u72B6\u5F69\u8272\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/Nimber64.hpp
       title: "64\u30D3\u30C3\u30C8 nimber \u306E\u7A4D\u3068\u4F53\u6F14\u7B97"
     - icon: ':warning:'
@@ -2334,7 +2334,7 @@ data:
     - icon: ':x:'
       path: daily/math/PowerTower.hpp
       title: "\u51AA\u5854\u306E\u5270\u4F59\u3068\u4E0A\u9650\u4ED8\u304D\u8A55\u4FA1"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/PrimeCombinatorics.hpp
       title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
     - icon: ':heavy_check_mark:'
@@ -2361,7 +2361,7 @@ data:
       path: daily/math/QuadraticSymbol.hpp
       title: "\u30E4\u30B3\u30D3\u8A18\u53F7\u30FB\u30AF\u30ED\u30CD\u30C3\u30AB\u30FC\
         \u8A18\u53F7"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/QuotientIntervals.hpp
       title: "\u6574\u6570\u9664\u7B97\u306E\u5546\u304C\u4E00\u5B9A\u306A\u533A\u9593"
     - icon: ':warning:'
@@ -2377,14 +2377,14 @@ data:
     - icon: ':warning:'
       path: daily/math/RealRootIsolation.hpp
       title: "\u6574\u6570\u4FC2\u6570\u591A\u9805\u5F0F\u306E\u5B9F\u6839\u5206\u96E2"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/RencontresNumbers.hpp
       title: "\u5B8C\u5168\u9806\u5217\u3068\u4E0D\u52D5\u70B9\u306E\u500B\u6570"
     - icon: ':warning:'
       path: daily/math/SegmentedMultiplicativeValues.hpp
       title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
         \u6CD5\u7684\u95A2\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/SegmentedPrimeSieve.hpp
       title: "\u533A\u9593\u7BE9\u30FB\u5927\u304D\u3044\u533A\u9593\u306E\u7D20\u6570\
         \u5217\u6319"
@@ -2394,7 +2394,7 @@ data:
     - icon: ':warning:'
       path: daily/math/SignedLogNumber.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u5BFE\u6570\u30B9\u30B1\u30FC\u30EB\u306E\u6570"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/SmallPrimeStirling.hpp
       title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
         \u306A Stirling \u6570"
@@ -2415,7 +2415,7 @@ data:
     - icon: ':x:'
       path: daily/math/SumTwoSquares.hpp
       title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/SummatoryDeconvolution.hpp
       title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
         \u5143 (SummatoryDeconvolution)"
@@ -2442,7 +2442,7 @@ data:
       path: daily/math/additive_semigroup.hpp
       title: "\u52A0\u6CD5\u534A\u7FA4\uFF08\u4F5C\u308C\u308B\u548C\u306E\u5224\u5B9A\
         \u3068\u533A\u9593\u5185\u306E\u500B\u6570\uFF09"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: daily/math/maximal_minors.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
         \u62EC\u8A08\u7B97"
@@ -3557,27 +3557,27 @@ data:
       title: fastio_unsafe
   - name: fast/linear-algebra
     pages:
-    - icon: ':x:'
+    - icon: ':question:'
       path: fast/linear-algebra/BinarySystem.hpp
       title: "\u30D3\u30C3\u30C8\u8A70\u3081\u4E8C\u5143\u9023\u7ACB\u65B9\u7A0B\u5F0F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/BlackBoxDeterminant.hpp
       title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u304B\u3089\u306E\u8A3C\u660E\
         \u4ED8\u304D\u884C\u5217\u5F0F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/CongruenceSystem.hpp
       title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/CyclicBlocks.hpp
       title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068\
         \u7D2F\u4E57"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/HafnianMinors.hpp
       title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
     - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/MinorIndex.hpp
       title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: fast/linear-algebra/RankOneMatrix.hpp
       title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\
         \u6570\u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
@@ -3587,10 +3587,10 @@ data:
       path: fast/math/PermutationGroup.hpp
       title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
         \u7D22\u5F15"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/math/QuotientAlgebra.hpp
       title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: fast/math/modint998.hpp
       title: modint998
   - name: fast/optimization
@@ -6113,85 +6113,85 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
       title: verify/verify-yosupo-math/yosupo-dirichlet-convolution-and-prefix-sums.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
       title: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
       title: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp
       title: verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-factorize.test.cpp
       title: verify/verify-yosupo-math/yosupo-factorize.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
       title: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
       title: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
       title: verify/verify-yosupo-math/yosupo-inverse-matrix-mod-2.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
       title: verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
       title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-montmort-number.test.cpp
       title: verify/verify-yosupo-math/yosupo-montmort-number.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
       title: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
       title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
       title: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
       title: verify/verify-yosupo-math/yosupo-primality-test.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
       title: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
       title: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
       title: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
       title: verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
       title: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
       title: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
       title: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
     - icon: ':x:'

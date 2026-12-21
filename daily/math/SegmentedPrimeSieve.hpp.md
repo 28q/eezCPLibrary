@@ -13,12 +13,12 @@ data:
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
     title: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html
@@ -88,11 +88,11 @@ data:
   isVerificationFile: false
   path: daily/math/SegmentedPrimeSieve.hpp
   requiredBy:
-  - tests/daily_math_complements.cpp
-  - tests/daily_interval_counts_and_lattice.cpp
   - daily/math/SegmentedMultiplicativeValues.hpp
+  - tests/daily_interval_counts_and_lattice.cpp
+  - tests/daily_math_complements.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
 documentation_of: daily/math/SegmentedPrimeSieve.hpp

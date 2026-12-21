@@ -6,12 +6,12 @@ data:
     path: tests/hafnian_minors.cpp
     title: tests/hafnian_minors.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html
@@ -163,7 +163,7 @@ data:
   requiredBy:
   - tests/hafnian_minors.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/HafnianMinors.hpp

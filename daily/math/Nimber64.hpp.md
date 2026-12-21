@@ -6,12 +6,12 @@ data:
     path: tests/nimber64.cpp
     title: tests/nimber64.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
     title: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html
@@ -127,7 +127,7 @@ data:
   requiredBy:
   - tests/nimber64.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
 documentation_of: daily/math/Nimber64.hpp

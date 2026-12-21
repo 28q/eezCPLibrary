@@ -83,16 +83,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
-  - tests/daily_spliced_runs_and_thresholds.cpp
-  - tests/daily_temporal_and_subarray_order.cpp
-  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - daily/optimization/BoundedLengthMaxSubarray.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/TopKSubarraySums.hpp
   - daily/algorithm/SortedPairSumIndex.hpp
   - daily/algorithm/SubarraySumThreshold.hpp
+  - daily/algorithm/SubarraySumIndex.hpp
+  - daily/optimization/BoundedLengthMaxSubarray.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - tests/daily_temporal_and_subarray_order.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
+  - tests/daily_spliced_runs_and_thresholds.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
