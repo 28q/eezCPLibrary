@@ -14,7 +14,7 @@ namespace eez::fast::vector_shortest_path {
 using Point = std::vector<long long>;
 using Wide = __int128_t;
 struct Move { Point delta; long long cost; };
-enum class Method { trivial, elimination, enumeration, grid, residue, doubling, none };
+enum class Method { trivial, independent_axes, elimination, enumeration, grid, residue, doubling, none };
 enum class Status { optimal, unreachable, outside_budget, overflow };
 struct Result {
     Status status;
@@ -85,7 +85,8 @@ inline Result eliminate(const Vec& b, const std::vector<Step>& a) {
             Wide r = mag(g), s = mag(h), u = 1, v = 0, p = 0, q = 1;
             while (s) {
                 Wide t = r / s;
-                std::swap(r %= s, s);
+                r %= s;
+                std::swap(r, s);
                 u = combine(1, u, -t, p);
                 v = combine(1, v, -t, q);
                 std::swap(u, p);
@@ -310,11 +311,13 @@ inline Result dispatch(const Vec& b, const std::vector<Step>& a, const Options& 
     Vec cap(m, std::numeric_limits<Wide>::max()), radius(k), width(k);
     Wide sum = 0, max_b = 0, d = 0, p = 0;
     bool monotone = true;
-    long double grid_size = 1, box_size = 1;
+    long double grid_size = 1, box_size = 1, pairs = 1;
     for (Size j = 0; j < k; ++j) {
         sum += b[j];
         max_b = std::max(max_b, b[j]);
         radius[j] = ((Wide(k)+1)*(mx[j]-mn[j])+1)/2;
+        // With three fractional choices, t*(1-t/3) <= 2/3.
+        if (k == 2) radius[j] = (4*(mx[j]-mn[j])+2)/3;
         width[j] = 2*radius[j]+1;
         if (!mn[j]) {
             width[j] = std::min(width[j], b[j]+1);
@@ -323,6 +326,10 @@ inline Result dispatch(const Vec& b, const std::vector<Step>& a, const Options& 
         } else monotone = false;
         grid_size *= b[j]+1;
         box_size *= width[j];
+        // The w largest coefficients of (1+x+...+x^(w-1))^2
+        // sum to w^2 - floor(w^2/4).
+        long double w = width[j];
+        pairs *= w*w - (width[j]/2)*static_cast<long double>((width[j]+1)/2);
     }
     if (k == 1) for (const auto& e : a) {
         Wide v = e.v[0];
@@ -360,7 +367,7 @@ inline Result dispatch(const Vec& b, const std::vector<Step>& a, const Options& 
             height += bits(2*Wide(k)*std::max(mx[j], -mn[j])+1);
     }
     if (box_size <= std::numeric_limits<int>::max()/2)
-        offer(Method::doubling, box_size*box_size*height + n*k,
+        offer(Method::doubling, ((pairs+box_size)/2 + k*box_size)*height + n*k,
               32*box_size + 128.L*k);
 
     std::sort(plans.begin(), plans.end(), [](Plan x, Plan y) { return x.work < y.work; });
@@ -441,6 +448,26 @@ inline Result solve(const Point& from, const Point& to, const std::vector<Move>&
     a.erase(std::unique(a.begin(), a.end(), [](const Step& x, const Step& y) {
         return x.v == y.v;
     }), a.end());
+    // A Cartesian product of independent one-dimensional problems.
+    if (b.size() > 1) {
+        std::vector<std::vector<Step>> groups(b.size());
+        for (const auto& e : a) {
+            Size axis = b.size();
+            for (Size j = 0; j < b.size(); ++j) if (e.v[j]) {
+                if (axis != b.size()) return dispatch(b, a, opt);
+                axis = j;
+            }
+            groups[axis].push_back({{e.v[axis]}, e.c});
+        }
+        U sum = 0;
+        for (Size j = 0; j < b.size(); ++j) if (b[j]) {
+            Result r = dispatch({b[j]}, groups[j], opt);
+            if (r.status == Status::outside_budget) return dispatch(b, a, opt);
+            if (r.status == Status::unreachable) return answer(inf, Method::independent_axes);
+            sum = plus_cost(sum, r.status == Status::overflow ? large : U(r.cost));
+        }
+        return answer(sum, Method::independent_axes);
+    }
     return dispatch(b, a, opt);
 }
 

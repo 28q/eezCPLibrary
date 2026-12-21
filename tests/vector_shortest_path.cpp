@@ -85,6 +85,31 @@ int main() {
     assert(solve({0,0}, {n,0}, signed_moves, {100,128}).status == Status::outside_budget);
     assert(solve({0,0}, {n,0}, signed_moves, {0,1u<<20}).status == Status::outside_budget);
 
+    // The first move disappears, making the second axis monotone too.
+    check(solve({0,0}, {2,1}, {{{3,-1},0}, {{1,2},0}, {{1,0},1}, {{0,1},3}}), 5);
+    std::vector<Move> axes;
+    for (int i = 0; i < 20; ++i) {
+        Point v(20);
+        v[i] = 1;
+        axes.push_back({v,1});
+        v[i] = -1;
+        axes.push_back({v,0});
+    }
+    r = solve(Point(20), Point(20,n), axes);
+    check(r, Wide(20)*n);
+    assert(r.method == Method::independent_axes);
+
+    // Every step costs at least its x increment. (10,10) attains the bound.
+    std::vector<Move> dense;
+    dense.reserve(200000);
+    for (int i = 0; i < 200000; ++i) {
+        I x = i%21-10, y = i/21%21-10;
+        dense.push_back({{x,y}, x == 10 && y == 10 ? 10 : 15});
+    }
+    r = solve({0,0}, {n,n}, dense);
+    check(r, n);
+    assert(r.method == Method::doubling);
+
     std::mt19937 rng(20261221);
     for (int t = 0; t < 2200; ++t) {
         int x = rng()%13, y = rng()%11, m = 1+rng()%8;
